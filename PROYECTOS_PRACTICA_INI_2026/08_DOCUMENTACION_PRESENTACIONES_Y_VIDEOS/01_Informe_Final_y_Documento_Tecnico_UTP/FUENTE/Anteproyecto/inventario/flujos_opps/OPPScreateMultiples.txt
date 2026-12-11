@@ -1,0 +1,23 @@
+### OPPScreateMultiples | creado 2026-09-07 | modificado 2026-10-01 | Started | conexiones: SharePoint, Adobe PDF Services
+DISPARADOR When_a_file_is_created_or_modified_(properties_only) [OpenApiConnection]  shared_sharepointonline.GetOnUpdatedFileItems {"dataset":"https://pancanal.sharepoint.com/sites/OPPS","table":"d0f1b4ee-a9ec-4044-83d3-edec01daae65"}
+- Initialize_variable_varPdf [InitializeVariable] 
+- Get_files_(properties_only) [OpenApiConnection: sharepointonline.GetFileItems] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+- For_each [Foreach] 
+  - Update_file_properties [OpenApiConnection: sharepointonline.PatchFileItem] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+- Condition_2 [If] 
+  - Condition [If] 
+    - Convert_PDF_to_Image [OpenApiConnection: adobepdftools.ExportPDFToImage] 
+    - Create_file [OpenApiConnection: sharepointonline.CreateFile] carpeta=@substring(triggerBody()?['{FullPath}'], 0, add(lastIndexOf(triggerBody()?['{FullPath}'], '/'), 1)) nombre=@outputs('Convert_PDF_to_Image')?['body/fileName']
+    - Extract_folder [OpenApiConnection: sharepointonline.ExtractFolderV2] 
+    - For_each_2 [Foreach] 
+      - Condition_1 [If] 
+        - Get_file_metadata_using_path [OpenApiConnection: sharepointonline.GetFileMetadataByPath] 
+        - Update_file_properties_4 [OpenApiConnection: sharepointonline.PatchFileItem] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+        [si no]
+    - Get_file_content [OpenApiConnection: sharepointonline.GetFileContent] 
+    - Get_files_(properties_only)_2 [OpenApiConnection: sharepointonline.GetFileItems] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65 carpeta=@substring(triggerBody()?['{FullPath}'], 0, add(lastIndexOf(triggerBody()?['{FullPath}'], '/'), 1))
+    - Create_new_folder [OpenApiConnection: sharepointonline.CreateNewFolder] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+    [si no]
+  [si no]
+- Initialize_variable_rutaExport [InitializeVariable] 
+- Delay [Wait] {"count":1,"unit":"Minute"}

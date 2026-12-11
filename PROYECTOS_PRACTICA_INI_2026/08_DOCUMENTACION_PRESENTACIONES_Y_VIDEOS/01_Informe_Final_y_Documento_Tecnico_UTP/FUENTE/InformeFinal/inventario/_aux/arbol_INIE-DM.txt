@@ -1,0 +1,361 @@
+TRIGGERS:
+  Recurrence Recurrence None {"interval": 1, "frequency": "Day", "timeZone": "SA Pacific Standard Time", "startTime": "2026-07-29T07:00:00Z", "schedule": {"hours": ["7"], "minutes": [0]}}
+- Get_items [OpenApiConnection op=GetItems] after(Initialize_variable_4:Succeeded)
+- Initialize_variable_varInicioFlujo [InitializeVariable] after(Initialize_variable_varUpdate:Succeeded)
+- Initialize_variable_varFechaInicio [InitializeVariable] after(Initialize_variable_varTiempo:Succeeded)
+- Initialize_variable_varFechaFinal [InitializeVariable] after(Initialize_variable_varFechaInicio:Succeeded)
+- Initialize_variable_varIdTeam [InitializeVariable] after(Initialize_variable_varFechaFinal:Succeeded)
+- Initialize_variable_sección [InitializeVariable] after(Initialize_variable_varIdTeam:Succeeded)
+- Initialize_variable_semana [InitializeVariable] after(Initialize_variable_sección:Succeeded)
+- Initialize_variable_varAño [InitializeVariable] after(Initialize_variable_semana:Succeeded)
+- Initialize_variable_folderPath [InitializeVariable] after(Initialize_variable_varAño:Succeeded)
+- Initialize_variable_shiftuserid [InitializeVariable] after(Initialize_variable_folderPath:Succeeded)
+- Initialize_variable_ShiftStart [InitializeVariable] after(Initialize_variable_shiftuserid:Succeeded)
+- Initialize_variable_ShiftEnd [InitializeVariable] after(Initialize_variable_ShiftStart:Succeeded)
+- Initialize_variable_varGrupo [InitializeVariable] after(Initialize_variable_ShiftEnd:Succeeded)
+- Initialize_variable_shiftComplete [InitializeVariable] after(Initialize_variable_varGrupo:Succeeded)
+- Initialize_variable_varContador [InitializeVariable] after(Initialize_variable_shiftComplete:Succeeded)
+- Initialize_variable_varVerificarShift [InitializeVariable] after(Initialize_variable_varContador:Succeeded)
+- Initialize_variable0 [InitializeVariable] after(Initialize_variable_varVerificarShift:Succeeded)
+- Inicializar_variable_de_Fechas [InitializeVariable] after(Initialize_variable0:Succeeded)
+- Errores [InitializeVariable] after(Inicializar_variable_de_Fechas:Succeeded)
+- Initialize_variable_varEmailSup [InitializeVariable] after(Initialize_variable_varInicioFlujo:Succeeded)
+- Initialize_variable_varTiempo [InitializeVariable] after(Initialize_variable_varEmailSup:Succeeded)
+- Initialize_variable_varUpdate [InitializeVariable] after()
+- Initialize_variable_varFechaProgramada [InitializeVariable] after(Errores:Succeeded)
+- Initialize_variable_4 [InitializeVariable] after(Initialize_variable_varFechaProgramada:Succeeded)
+- Condition_InicioFlujo_12 [If] after(Condition_5:Succeeded) expr={"and": [{"not": {"equals": ["@variables('varInicioFlujo')", false]}}, {"not": {"equals": ["@empty(trim(string(coalesce(variables('varEmailSup'), ''))))", true]}}]}
+  - Scope_INIE-DM [Scope] after(Set_variable_FOLDERPATH:Succeeded)
+    - Parse_JSON_Shifts [ParseJson] after(Parse_JSON_TimeCards:Succeeded)
+    - Condition_EvaluLengthShifts [If] after(Parse_JSON_Shifts:Succeeded) expr={"and": [{"greater": ["@length(body('Parse_JSON_Shifts')?['value'])", 0]}]}
+      ELSE:
+      - Set_variable_shiftComplete [SetVariable] after(Do_until_ObtenerShiftPasado:Succeeded)
+      - Do_until_ObtenerShiftPasado [Until] after() until=@equals(variables('varVerificarShift'),true)
+        - HTTP_Shifts_1 [Http] after()
+        - Parse_JSON_Shifts_1 [ParseJson] after(HTTP_Shifts_1:Succeeded)
+        - Condition_VerificarShift [If] after(Parse_JSON_Shifts_1:Succeeded) expr={"and": [{"equals": ["@length(body('Parse_JSON_Shifts_1')?['value'])", 0]}]}
+          - Decrement_variable_varContador [DecrementVariable] after()
+          ELSE:
+          - Set_variable_varVerificarShift [SetVariable] after()
+    - Condition_EvaluaLength [If] after(Condition_EvaluLengthShifts:Succeeded) expr={"and": [{"greater": ["@length(body('Parse_JSON_TimeCards')?['value'])", 0]}, {"equals": ["@variables('shiftComplete')", true]}]}
+      - Apply_to_each_TimeCard [Foreach] after() foreach=@body('Parse_JSON_TimeCards')?['value']
+        - Get_user_profile_(V2) [OpenApiConnection op=UserProfile_V2] after()
+        - Filter_array [Query] after(Get_user_profile_(V2):Succeeded)
+        - Set_variable_ShiftStart [SetVariable] after(Filter_array:Succeeded)
+        - Set_variable_ShiftEnd [SetVariable] after(Set_variable_ShiftStart:Succeeded)
+        - Select_Start [Select] after(Set_variable_ShiftEnd:Succeeded)
+        - Join_Start [Join] after(Select_Start:Succeeded)
+        - Select_End [Select] after(Join_Start:Succeeded)
+        - Join_End [Join] after(Select_End:Succeeded)
+        - Add_a_row_into_a_table [OpenApiConnection op=AddRowV2] after(Join_End:Succeeded)
+      - Run_script_Fórmulas [OpenApiConnection op=RunScriptProd] after(Apply_to_each_TimeCard:Succeeded)
+      - Run_script_DayOff+ID+Change+ErrorMarcaciones [OpenApiConnection op=RunScriptProd] after(Run_script_Fórmulas:Succeeded)
+      ELSE:
+      - Apply_to_each_TimeCard_1 [Foreach] after() foreach=@body('Parse_JSON_TimeCards')?['value']
+        - Get_user_profile_(V2)_1 [OpenApiConnection op=UserProfile_V2] after()
+        - Filter_array_1 [Query] after(Get_user_profile_(V2)_1:Succeeded)
+        - Set_variable_ShiftStart_1 [SetVariable] after(Filter_array_1:Succeeded)
+        - Set_variable_ShiftEnd_1 [SetVariable] after(Set_variable_ShiftStart_1:Succeeded)
+        - Select_Start_1 [Select] after(Set_variable_ShiftEnd_1:Succeeded)
+        - Join_Start_1 [Join] after(Select_Start_1:Succeeded)
+        - Select_End_1 [Select] after(Join_Start_1:Succeeded)
+        - Join_End_1 [Join] after(Select_End_1:Succeeded)
+        - Add_a_row_into_a_table_1 [OpenApiConnection op=AddRowV2] after(Join_End_1:Succeeded)
+      - Run_script_Fórmulas_1 [OpenApiConnection op=RunScriptProd] after(Apply_to_each_TimeCard_1:Succeeded)
+      - Run_script_DayOff+ID+Change+ErrorMarcaciones_1 [OpenApiConnection op=RunScriptProd] after(Run_script_Fórmulas_1:Succeeded)
+    - Compose_8 [Compose] after(Condition_EvaluaLength:Succeeded)
+    - Post_message_in_a_chat_or_channel_8 [OpenApiConnection op=PostMessageToConversation] after(Delay_para_pruebas:Succeeded)
+    - Delay_9 [Wait] after(Post_message_in_a_chat_or_channel_8:Succeeded)
+    - Get_tables [OpenApiConnection op=GetTables] after(Delay_9:Succeeded)
+    - List_rows_present_in_a_table [OpenApiConnection op=GetItems] after(Get_tables:Succeeded)
+    - Apply_to_each_1 [Foreach] after(List_rows_present_in_a_table:Succeeded) foreach=@outputs('List_rows_present_in_a_table')?['body/value']
+      - MuchasHoras [If] after() expr={"and": [{"greater": ["@float(\r\n  replace(\r\n    if(empty(trim(string(coalesce(items('Apply_to_each_1')?['Hours Worked Past Scheduled Shift'], '')))), '0', string(items('Apply_to_each_1')?['Hours Worked Past Scheduled Shift'])),\r\n    ',',\r\n    '.'\r\n  )\r\n)", 80]}]}
+        - Update_a_row_4 [OpenApiConnection op=PatchItem] after()
+        - Delay_15min_Update_a_row_4 [Wait] after(Update_a_row_4:Failed/TimedOut)
+        - Update_a_row_4_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_4:Succeeded)
+      - DobleMarcación [If] after(MuchasHoras:Succeeded) expr={"and": [{"not": {"equals": ["@empty(items('Apply_to_each_1')?['HrsExtrDuplicadoMarcaciones'])", true]}}]}
+        - 8hrsError [If] after() expr={"and": [{"greater": ["@float(\r\n  replace(\r\n    if(empty(trim(string(coalesce(items('Apply_to_each_1')?['Hours Worked'], '')))), '0', string(items('Apply_to_each_1')?['Hours Worked'])),\r\n    ',',\r\n    '.'\r\n  )\r\n)", 7.5]}]}
+          - Menor10 [If] after() expr={"and": [{"less": ["@float(\r\n  replace(\r\n    if(empty(trim(string(coalesce(items('Apply_to_each_1')?['Hours Worked'], '')))), '0', string(items('Apply_to_each_1')?['Hours Worked'])),\r\n    ',',\r\n    '.'\r\n  )\r\n)", 10.5]}]}
+            - Update_a_row_4_2 [OpenApiConnection op=PatchItem] after()
+            - Delay_15min_Update_a_row_4_2 [Wait] after(Update_a_row_4_2:Failed/TimedOut)
+            - Update_a_row_4_2_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_4_2:Succeeded)
+    - Delay_7 [Wait] after(Apply_to_each_1:Succeeded/Failed)
+    - Get_tables_1 [OpenApiConnection op=GetTables] after(Delay_7:Succeeded)
+    - List_rows_present_in_a_table_1 [OpenApiConnection op=GetItems] after(Get_tables_1:Succeeded)
+    - Delay_para_pruebas [Wait] after(Compose_8:Succeeded)
+    - Parse_JSON_TimeCards [ParseJson] after(HTTP_Shifts:Succeeded)
+    - HTTP_Shifts [Http] after(HTTP_TimeCards:Succeeded)
+    - HTTP_TimeCards [Http] after(Delay_6_1:Succeeded)
+    - Delay_6_1 [Wait] after(List_rows_present_in_a_table_2:Succeeded)
+    - List_rows_present_in_a_table_2 [OpenApiConnection op=GetItems] after(Get_tables_2:Succeeded)
+    - Get_tables_2 [OpenApiConnection op=GetTables] after(Condition_SupDuplicados_vs_Duplicados:Succeeded)
+    - Condition_SupDuplicados_vs_Duplicados [If] after(DíasLibres:Succeeded) expr={"or": [{"equals": ["@variables('varIdTeam')", "16f29690-079e-4af3-b3cf-c0c8d60b7ede"]}, {"equals": ["@variables('varIdTeam')", "9d0634e2-3adf-4f32-a261-57badf8be63d"]}, {"equals": ["@variables('varIdTeam')", "9b0b0e38-ca3d-43aa-880d-3493fc6ba432"]}, {"equals": ["@variables('varIdTeam')", "ae6020d1-
+      - Run_script_DuplicadosSupervisores [OpenApiConnection op=RunScriptProd] after()
+      ELSE:
+      - Duplicados [OpenApiConnection op=RunScriptProd] after()
+    - DíasLibres [OpenApiConnection op=RunScriptProd] after(Idcolumn:Succeeded)
+    - Idcolumn [OpenApiConnection op=RunScriptProd] after(Idioma:Succeeded)
+    - Idioma [OpenApiConnection op=RunScriptProd] after(Script7:Succeeded)
+    - Script7 [OpenApiConnection op=RunScriptProd] after(Delay_10:Succeeded)
+    - Delay_10 [Wait] after(Update_file_properties_1:Succeeded)
+    - Update_file_properties_1 [OpenApiConnection op=PatchFileItem] after(Update_file_properties:Succeeded)
+    - Update_file_properties [OpenApiConnection op=PatchFileItem] after(Create_file:Succeeded)
+    - Create_file [OpenApiConnection op=CreateFile] after(Get_file_content:Succeeded)
+    - Get_file_content [OpenApiConnection op=GetFileContent] after(Switch_1:Succeeded)
+    - Switch_1 [Switch] after() on=@variables('sección')
+      CASE Case_INIC-IC = INIC-IC
+      - Set_variable_30 [SetVariable] after()
+      CASE Case_INI-CA1_1 = INI-CA1
+      - Set_variable_27 [SetVariable] after()
+      CASE Case_INIC-AR_1 = INIC-AR
+      - Set_variable_28 [SetVariable] after()
+      CASE Case_INI-CA_1 = INI-CA
+      - Set_variable_29 [SetVariable] after()
+      CASE Case_INIC-IE_1 = INIC-IE
+      - Set_variable_31 [SetVariable] after()
+      CASE Case_INIC-IH_1 = INIC-IH
+      - Set_variable_32 [SetVariable] after()
+      CASE Case_INIE-DM_1 = INIE-DM
+      - Set_variable_33 [SetVariable] after()
+      CASE Case_INIE-EE_1 = INIE-EE
+      - Set_variable_34 [SetVariable] after()
+      CASE Case_INIE-SM_1 = INIE-SM
+      - Set_variable_35 [SetVariable] after()
+      CASE Case_INIG-GE_1 = INIG-GE
+      - Set_variable_36 [SetVariable] after()
+      CASE Case_INIG-IG_1 = INIG-IG
+      - Set_variable_37 [SetVariable] after()
+      CASE Case_INIG-LS_1 = INIG-LS
+      - Set_variable_38 [SetVariable] after()
+      CASE Case_INIO-CE_1 = INIO-CE
+      - Set_variable_39 [SetVariable] after()
+      CASE Case_INIO-ES_1 = INIO-ES
+      - Set_variable_40 [SetVariable] after()
+      CASE Case_INIT-HI_1 = INIT-HI
+      - Set_variable_41 [SetVariable] after()
+      CASE Case_INI-PY_1 = INI-PY
+      - Set_variable_42 [SetVariable] after()
+      CASE Case_INIE-SUPERVISORES = INIE-SUPERVISORES
+      - Set_variable_INIE-SUPERVISORES [SetVariable] after()
+    - Filtrar_filas_con_fecha [Query] after(List_rows_present_in_a_table_1:Succeeded)
+  - Apply_to_each [Foreach] after(Scope_INIE-DM:Succeeded) foreach=@body('Filtrar_filas_con_fecha')
+    - EmptyBreak [If] after(Set_variable_InicioTrue:Succeeded) expr={"and": [{"equals": ["@OR(\r\n  empty(items('Apply_to_each')?['Break Start Time']),\r\n  empty(items('Apply_to_each')?['Break End Time'])\r\n)\r\n", "@true"]}]}
+      - Update_a_row_2 [OpenApiConnection op=PatchItem] after()
+      - Delay_15min_Update_a_row_2 [Wait] after(Update_a_row_2:Failed/TimedOut)
+      - Update_a_row_2_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_2:Succeeded)
+      ELSE:
+      - BreakGrtr30Min [If] after(Compose_2:Succeeded) expr={"and": [{"equals": ["@and(\r\n  not(empty(trim(string(items('Apply_to_each')?['Breaks Hours Taken'])))),\r\n  greater(float(trim(string(items('Apply_to_each')?['Breaks Hours Taken']))), 1)\r\n)", "@true"]}]}
+        - Post_adaptive_card_and_wait_for_a_response_2_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after()
+        - LongerBreakDeny [If] after(Post_adaptive_card_and_wait_for_a_response_2_1:Succeeded) expr={"and": [{"equals": ["@body('Post_adaptive_card_and_wait_for_a_response_2_1')", "deny"]}]}
+          - Update_a_row_2_1 [OpenApiConnection op=PatchItem] after()
+          - Delay_15min_Update_a_row_2_1 [Wait] after(Update_a_row_2_1:Failed/TimedOut)
+          - Update_a_row_2_1_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_2_1:Succeeded)
+      - Compose_2 [Compose] after()
+    - Wrkd-Break [If] after(EmptyBreak:Succeeded) expr={"and": [{"greaterOrEquals": ["@sub(\r\n  float(items('Apply_to_each')?['Hours Worked']),\r\n  float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n)", 9]}]}
+      - DayOffHrsExtr [If] after() expr={"and": [{"equals": ["@toLower(trim(coalesce(items('Apply_to_each')?['Change'], '')))", "a"]}]}
+        ELSE:
+        - Compose_1 [Compose] after()
+        - Set_variable0_true [SetVariable] after(Compose_1:Succeeded)
+        - Post_adaptive_card_and_wait_for_a_response [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Set_variable0_true:Succeeded)
+        - Do_until [Until] after(Set_variable0_true:Succeeded) until=@equals(variables('variable0'),false)
+          - Delay [Wait] after()
+        - Condition_1 [If] after(Do_until:Succeeded) expr={"and": [{"equals": ["@variables('variable0')", false]}]}
+          ELSE:
+          - Post_message_in_a_chat_or_channel_1 [OpenApiConnection op=PostMessageToConversation] after()
+        - Set_variable_0_false [SetVariable] after(Post_adaptive_card_and_wait_for_a_response:Succeeded)
+        - Post_adaptive_card_and_wait_for_a_response_6 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Post_adaptive_card_and_wait_for_a_response:TimedOut)
+        - ExtraHrsConfirm [If] after(Post_adaptive_card_and_wait_for_a_response_6:Succeeded/Skipped,Set_variable_0_false:Succeeded/Skipped) expr={"or": [{"equals": ["@or(\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response')?['body/data/response'], 'yes'),\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_6')?['body/data/response'], 'yes')\r\n)", true]}]}
+          - Post_adaptive_card_and_wait_for_a_response_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Set_variable_1_true:Succeeded)
+          - HrsWrkd-8-Break-ExtraHrs [If] after(Set_variable_1_false:Succeeded/Skipped,Compose_6:Succeeded/Skipped) expr={"or": [{"less": ["@sub(\r\n  sub(\r\n    sub(\r\n      float(items('Apply_to_each')?['Hours Worked']),\r\n      float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n    ),\r\n    8\r\n  ),\r\n  float(\r\n    coalesce(\r\n      body('Post_adaptive_card_and_wait_for_a_response_1')?['data']?['actua
+            - Compose_4 [Compose] after()
+            - Post_adaptive_card_and_wait_for_a_response_2_3 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Set_variable23_true:Succeeded)
+            - Condition [If] after(Post_adaptive_card_and_wait_for_a_response_2_3_1:Succeeded/Skipped,Set_variable23_false:Succeeded/Skipped) expr={"or": [{"less": ["@sub(\r\n  sub(\r\n    sub(\r\n      float(items('Apply_to_each')?['Hours Worked']),\r\n      float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n    ),\r\n    8\r\n  ),\r\n  float(\r\n    coalesce(\r\n      body('Post_adaptive_card_and_wait_for_a_response_2_3')?['data']?['act
+              - Post_adaptive_card_and_wait_for_a_response_2 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after()
+              - ApproveExtraHrs [If] after(Post_adaptive_card_and_wait_for_a_response_2:Succeeded) expr={"and": [{"equals": ["@body('Post_adaptive_card_and_wait_for_a_response_2')", "approve"]}]}
+                - Update_a_row_1_1 [OpenApiConnection op=PatchItem] after()
+                - Delay_15min_Update_a_row_1_1 [Wait] after(Update_a_row_1_1:Failed/TimedOut)
+                - Update_a_row_1_1_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1_1:Succeeded)
+              ELSE:
+              - Update_a_row_1_1_2 [OpenApiConnection op=PatchItem] after()
+              - Delay_15min_Update_a_row_1_1_2 [Wait] after(Update_a_row_1_1_2:Failed/TimedOut)
+              - Update_a_row_1_1_2_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1_1_2:Succeeded)
+            - Set_variable23_true [SetVariable] after(Compose_4:Succeeded)
+            - Do_until_2 [Until] after(Set_variable23_true:Succeeded) until=@equals(variables('variable0'),false)
+              - Delay_2 [Wait] after()
+            - Condition_1_1_1 [If] after(Do_until_2:Succeeded/TimedOut) expr={"and": [{"equals": ["@variables('variable0')", false]}]}
+              ELSE:
+              - Post_message_in_a_chat_or_channel_3 [OpenApiConnection op=PostMessageToConversation] after()
+            - Set_variable23_false [SetVariable] after(Post_adaptive_card_and_wait_for_a_response_2_3:Succeeded)
+            - Post_adaptive_card_and_wait_for_a_response_2_3_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Post_adaptive_card_and_wait_for_a_response_2_3:TimedOut)
+            ELSE:
+            - Update_a_row_1 [OpenApiConnection op=PatchItem] after()
+            - Delay_15min_Update_a_row_1 [Wait] after(Update_a_row_1:Failed/TimedOut)
+            - Update_a_row_1_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1:Succeeded)
+          - Set_variable_1_true [SetVariable] after()
+          - Do_until_1 [Until] after(Set_variable_1_true:Succeeded) until=@equals(variables('variable0'),false)
+            - Delay_1 [Wait] after()
+          - Condition_1_1 [If] after(Do_until_1:Succeeded/TimedOut) expr={"and": [{"equals": ["@variables('variable0')", false]}]}
+            ELSE:
+            - Post_message_in_a_chat_or_channel_2 [OpenApiConnection op=PostMessageToConversation] after()
+          - Set_variable_1_false [SetVariable] after(Compose:Succeeded)
+          - Compose [Compose] after(Post_adaptive_card_and_wait_for_a_response_1:Succeeded)
+          - Compose_6 [Compose] after(Post_adaptive_card_and_wait_for_a_response_6_1:Succeeded)
+          - Post_adaptive_card_and_wait_for_a_response_6_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Post_adaptive_card_and_wait_for_a_response_1:TimedOut)
+          ELSE:
+          - Update_a_row_1_2 [OpenApiConnection op=PatchItem] after()
+          - Delay_15min_Update_a_row_1_2 [Wait] after(Update_a_row_1_2:Failed/TimedOut)
+          - Update_a_row_1_2_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1_2:Succeeded)
+      ELSE:
+      - VacHrsLCS [If] after() expr={"and": [{"equals": ["@AND(\r\n  empty(items('Apply_to_each')?['Clock In Time']),\r\n  empty(items('Apply_to_each')?['Clock Out Time'])\r\n)", "@true"]}]}
+        - DayOff [If] after() expr={"and": [{"equals": ["@items('Apply_to_each')?['DayOff']", "yes"]}]}
+          - Update_a_row_5 [OpenApiConnection op=PatchItem] after()
+          - Delay_15min_Update_a_row_5 [Wait] after(Update_a_row_5:Failed/TimedOut)
+          - Update_a_row_5_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_5:Succeeded)
+          ELSE:
+          - Compose6 [Compose] after()
+          - Post_adaptive_card_and_wait_for_a_response_4 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Compose6:Succeeded)
+          - Condition_3 [If] after(Post_adaptive_card_and_wait_for_a_response_4:Succeeded) expr={"and": [{"not": {"equals": ["@outputs('Post_adaptive_card_and_wait_for_a_response_4')?['body/data/response']", "Otro"]}}]}
+            - Update_a_row [OpenApiConnection op=PatchItem] after()
+            - Delay_15min_Update_a_row [Wait] after(Update_a_row:Failed/TimedOut)
+            - Update_a_row_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row:Succeeded)
+            ELSE:
+            - Post_adaptive_card_and_wait_for_a_response_5 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after()
+            - Compose_7 [Compose] after(Post_adaptive_card_and_wait_for_a_response_5:Succeeded)
+            - Update_a_row_3 [OpenApiConnection op=PatchItem] after(Compose_7:Succeeded)
+            - Delay_15min_Update_a_row_3 [Wait] after(Update_a_row_3:Failed/TimedOut)
+            - Update_a_row_3_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_3:Succeeded)
+        ELSE:
+        - DayOffHrsExtr2 [If] after() expr={"and": [{"equals": ["@items('Apply_to_each')?['DayOff']", "yes"]}]}
+          - Update_a_row_4_1 [OpenApiConnection op=PatchItem] after()
+          - Delay_15min_Update_a_row_4_1 [Wait] after(Update_a_row_4_1:Failed/TimedOut)
+          - Update_a_row_4_1_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_4_1:Succeeded)
+          ELSE:
+          - LessThat8Hrs [If] after() expr={"and": [{"less": ["@sub(\r\n  float(items('Apply_to_each')?['Hours Worked']),\r\n  float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n)", 7.5]}, {"not": {"equals": ["@toLower(trim(coalesce(items('Apply_to_each')?['Change'], '')))", "a"]}}]}
+            - Compose_1_1 [Compose] after()
+            - Post_adaptive_card_and_wait_for_a_response_3 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Set_variable_6:Succeeded)
+            - ConfirmVacation [If] after(Post_adaptive_card_and_wait_for_a_response_3_2:Succeeded/Skipped,Set_variable_7:Succeeded/Skipped) expr={"or": [{"equals": ["@or(\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3_2')?['body/data/response'], 'yes'),\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3')?['body/data/response'], 'yes')\r\n)", true]}]}
+              - Post_adaptive_card_and_wait_for_a_response_1_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Set_variable_8:Succeeded)
+              - Compose_3 [Compose] after(Set_variable_9:Succeeded)
+              - Update_a_row_1_1_1 [OpenApiConnection op=PatchItem] after(Compose_3_1:Succeeded)
+              - Set_variable_8 [SetVariable] after()
+              - Set_variable_9 [SetVariable] after(Post_adaptive_card_and_wait_for_a_response_1_1:Succeeded)
+              - Do_until_4 [Until] after(Set_variable_8:Succeeded) until=@equals(variables('variable0'),false)
+                - Delay_4 [Wait] after()
+              - Condition_1_2_1 [If] after(Do_until_4:Succeeded/TimedOut) expr={"and": [{"equals": ["@variables('variable0')", false]}]}
+                ELSE:
+                - Post_message_in_a_chat_or_channel_5 [OpenApiConnection op=PostMessageToConversation] after()
+              - Post_adaptive_card_and_wait_for_a_response_1_1_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Post_adaptive_card_and_wait_for_a_response_1_1:TimedOut)
+              - Compose_3_1 [Compose] after(Post_adaptive_card_and_wait_for_a_response_1_1_1:Succeeded)
+              - Update_a_row_1_1_1_1 [OpenApiConnection op=PatchItem] after(Compose_3:Succeeded)
+              - Delay_8 [Wait] after(Update_a_row_1_1_1:Succeeded/Skipped/Failed/TimedOut,Update_a_row_1_1_1_1:Succeeded/Skipped/Failed/TimedOut,Update_a_row_1_1_1_Reintento:Succeeded/Skipped,Update_a_row_1_1_1_1_Reintento:Succeeded/Skipped)
+              - Delay_15min_Update_a_row_1_1_1 [Wait] after(Update_a_row_1_1_1:Failed/TimedOut)
+              - Update_a_row_1_1_1_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1_1_1:Succeeded)
+              - Delay_15min_Update_a_row_1_1_1_1 [Wait] after(Update_a_row_1_1_1_1:Failed/TimedOut)
+              - Update_a_row_1_1_1_1_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1_1_1_1:Succeeded)
+              ELSE:
+              - ConfirmCapacitación [If] after(Post_adaptive_card_and_wait_for_a_response_3_1_1:Succeeded/Skipped,Set_variable_11:Succeeded/Skipped) expr={"or": [{"equals": ["@or(\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3_1_1')?['body/data/response'], 'yes'),\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3_1')?['body/data/response'], 'yes')\r\n)", true]}]}
+                - Update_a_row_1_1_3 [OpenApiConnection op=PatchItem] after()
+                - Delay_15min_Update_a_row_1_1_3 [Wait] after(Update_a_row_1_1_3:Failed/TimedOut)
+                - Update_a_row_1_1_3_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1_1_3:Succeeded)
+                ELSE:
+                - Post_adaptive_card_and_wait_for_a_response_2_4 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after()
+                - Update_a_row_1_2_2 [OpenApiConnection op=PatchItem] after(Post_adaptive_card_and_wait_for_a_response_2_4:Succeeded)
+                - Delay_15min_Update_a_row_1_2_2 [Wait] after(Update_a_row_1_2_2:Failed/TimedOut)
+                - Update_a_row_1_2_2_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_1_2_2:Succeeded)
+              - Post_adaptive_card_and_wait_for_a_response_3_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Set_variable_10:Succeeded)
+              - Set_variable_10 [SetVariable] after()
+              - Set_variable_11 [SetVariable] after(Post_adaptive_card_and_wait_for_a_response_3_1:Succeeded)
+              - Do_until_5 [Until] after(Set_variable_10:Succeeded) until=@equals(variables('variable0'),false)
+                - Delay_5 [Wait] after()
+              - Condition_1_2_1_1 [If] after(Do_until_5:Succeeded/TimedOut) expr={"and": [{"equals": ["@variables('variable0')", false]}]}
+                ELSE:
+                - Post_message_in_a_chat_or_channel_6 [OpenApiConnection op=PostMessageToConversation] after()
+              - Post_adaptive_card_and_wait_for_a_response_3_1_1 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Post_adaptive_card_and_wait_for_a_response_3_1:TimedOut)
+            - Set_variable_6 [SetVariable] after(Compose_1_1:Succeeded)
+            - Set_variable_7 [SetVariable] after(Post_adaptive_card_and_wait_for_a_response_3:Succeeded)
+            - Do_until_3 [Until] after(Set_variable_6:Succeeded) until=@equals(variables('variable0'),false)
+              - Delay_3 [Wait] after()
+            - Condition_1_2 [If] after(Do_until_3:Succeeded/TimedOut) expr={"and": [{"equals": ["@variables('variable0')", false]}]}
+              ELSE:
+              - Post_message_in_a_chat_or_channel_4 [OpenApiConnection op=PostMessageToConversation] after()
+            - Post_adaptive_card_and_wait_for_a_response_3_2 [OpenApiConnectionWebhook op=PostCardAndWaitForResponse] after(Post_adaptive_card_and_wait_for_a_response_3:TimedOut)
+    - Append_to_array_variable [AppendToArrayVariable] after(Append_to_array_variable_1:Succeeded)
+    - Append_to_array_variable_1 [AppendToArrayVariable] after(Update_a_row_Revisado:Succeeded/Failed/TimedOut,Update_a_row_Revisado_Reintento:Succeeded/Skipped)
+    - Update_a_row_Revisado [OpenApiConnection op=PatchItem] after(Wrkd-Break:Succeeded)
+    - Set_variable_InicioTrue [SetVariable] after()
+    - Delay_15min_Update_a_row_Revisado [Wait] after(Update_a_row_Revisado:Failed/TimedOut)
+    - Update_a_row_Revisado_Reintento [OpenApiConnection op=PatchItem] after(Delay_15min_Update_a_row_Revisado:Succeeded)
+  - Run_script_Separador [OpenApiConnection op=RunScriptProd] after(Apply_to_each:Failed)
+  - Compose_5 [Compose] after(Apply_to_each:Succeeded)
+  - Run_script_Separador1 [OpenApiConnection op=RunScriptProd] after(Compose_5:Succeeded)
+  - Run_script_Excepciones1 [OpenApiConnection op=RunScriptProd] after(Run_script_Separador1:Succeeded)
+  - Run_script_Exepciones2.1 [OpenApiConnection op=RunScriptProd] after(Run_script_Excepciones1:Succeeded)
+  - Delay_6 [Wait] after(Run_script_Exepciones2.1:Succeeded)
+  - Post_card_in_a_chat_or_channel [OpenApiConnection op=PostCardToConversation] after(Do_until_6:Succeeded)
+  - Do_until_6 [Until] after(Delay_6:Succeeded) until=@equals(variables('varUpdate'),true)
+    - Update_file_properties_2 [OpenApiConnection op=PatchFileItem] after()
+    - Set_variable [SetVariable] after(Update_file_properties_2:TimedOut/Failed)
+    - Set_variable_1 [SetVariable] after(Update_file_properties_2:Succeeded)
+    - Delay_6_2 [Wait] after(Set_variable:Succeeded)
+  - Run_script_Excepciones [OpenApiConnection op=RunScriptProd] after(Run_script_Separador:Succeeded)
+  - Run_script_Excepciones2 [OpenApiConnection op=RunScriptProd] after(Run_script_Excepciones:Succeeded)
+  - Compose_5_1_1 [Compose] after(Run_script_Excepciones2:Succeeded)
+  - Post_message_in_a_chat_or_channel_7_1 [OpenApiConnection op=PostMessageToConversation] after(Compose_5_1_1:Succeeded)
+  - Set_variable_FOLDERPATH [SetVariable] after(Set_variable_AÑO:Succeeded)
+  - Set_variable_AÑO [SetVariable] after(Set_variable_SEMANA:Succeeded)
+  - Set_variable_SEMANA [SetVariable] after()
+- Condition_5 [If] after(Get_items:Succeeded) expr={"or": [{"equals": ["@length(body('Get_items')?['value'])", 0]}, {"equals": ["@empty(trim(string(coalesce(first(outputs('Get_items')?['body/value'])?['Supervisor/Email'], first(outputs('Get_items')?['body/value'])?['Supervisor']?['Email'], ''))))", true]}, {"equals": ["@empty(first(outputs('Get_item
+  - Set_variable_2 [SetVariable] after()
+  ELSE:
+  - For_each_1 [Foreach] after() foreach=@outputs('Get_items')?['body/value']
+    - Set_variable_varEmailSup [SetVariable] after()
+    - Set_variable_varFechaProgramada [SetVariable] after(Set_variable_varEmailSup:Succeeded)
+    - Condition_1_3 [If] after(Set_variable_varFechaProgramada:Succeeded) expr={"and": [{"equals": ["@variables('varFechaProgramada')", "@formatDateTime(addDays(utcNow(), 0),'yyyy-MM-dd')"]}]}
+      - Set_variable_varFechaProgramada2 [SetVariable] after()
+    - Condition_2 [If] after(Condition_1_3:Succeeded) expr={"and": [{"equals": ["@variables('varFechaProgramada')", "yes"]}]}
+      - Set_variable_varFechaInicioDiario_1 [SetVariable] after()
+      - Set_variable_varFechaFinalDiario__1 [SetVariable] after(Set_variable_varFechaInicioDiario_1:Succeeded)
+      - Condition_Semanal [If] after(Set_variable_varFechaFinalDiario__1:Succeeded) expr={"and": [{"equals": ["@items('For_each_1')?['Recurrencia/Value']", "Semanal"]}]}
+        - Set_variable_varFechaInicioSemanalC [SetVariable] after()
+        - Set_variable_varFechaFinalSemanalC [SetVariable] after(Set_variable_varFechaInicioSemanalC:Succeeded)
+        - Update_item_4_1 [OpenApiConnection op=PatchItem] after(Set_variable_varFechaFinalSemanalC:Succeeded)
+        ELSE:
+        - Condition_Bisemanal [If] after() expr={"and": [{"equals": ["@items('For_each_1')?['Recurrencia/Value']", "Bisemanal"]}]}
+          - Set_variable_varFechaInicioBisemanalC_1 [SetVariable] after()
+          - Set_variable_varFechaFinalBisemanalC_1 [SetVariable] after(Set_variable_varFechaInicioBisemanalC_1:Succeeded)
+          - Update_item_4_1_1 [OpenApiConnection op=PatchItem] after(Set_variable_varFechaFinalBisemanalC_1:Succeeded)
+          ELSE:
+          - Condition_Quincenal [If] after() expr={"and": [{"equals": ["@items('For_each_1')?['Recurrencia/Value']", "Quincenal"]}]}
+            - Set_variable_varFechaInicioQuincenal [SetVariable] after()
+            - Set_variable_varFechaFinalDiarioQuincenal [SetVariable] after(Set_variable_varFechaInicioQuincenal:Succeeded)
+            - Update_item_4 [OpenApiConnection op=PatchItem] after(Set_variable_varFechaFinalDiarioQuincenal:Succeeded)
+      ELSE:
+      - Switch_Recurencia [Switch] after() on=@items('For_each_1')?['Recurrencia/Value']
+        CASE Case_Diaria = Diaria
+        - Update_item [OpenApiConnection op=PatchItem] after(Set_variable_varFechaFinalDiario_:Succeeded)
+        - Set_variable_varFechaInicioDiario [SetVariable] after()
+        - Set_variable_varFechaFinalDiario_ [SetVariable] after(Set_variable_varFechaInicioDiario:Succeeded)
+        CASE Case_Semanal = Semanal
+        - Set_variable_FechaInicio [SetVariable] after()
+        - Condition_4 [If] after(Update_item_3:Succeeded) expr={"and": [{"equals": ["@variables('varFechaInicio')", "no"]}]}
+          - Set_variable_3_1 [SetVariable] after()
+          ELSE:
+          - Update_item_1 [OpenApiConnection op=PatchItem] after()
+          - Set_variable_varFechaFinalSemanal [SetVariable] after(Update_item_1:Succeeded)
+        - Update_item_3 [OpenApiConnection op=PatchItem] after(Set_variable_FechaInicio:Succeeded)
+        CASE Case_Bisemanal = Bisemanal
+        - Set_variable_varInicioSIA [SetVariable] after()
+        - Set_variable_varFinal [SetVariable] after(Set_variable_varInicioSIA:Succeeded)
+        - Condition_4_1 [If] after(Update_item_3_1:Succeeded) expr={"and": [{"equals": ["@variables('varFechaInicio')", "no"]}]}
+          - Set_variable_3 [SetVariable] after()
+          ELSE:
+          - Update_item_2 [OpenApiConnection op=PatchItem] after()
+        - Update_item_3_1 [OpenApiConnection op=PatchItem] after(Set_variable_varFinal:Succeeded)
+        CASE Case_Quincenal = Quincenal
+        - Set_variable_FechaInicio_1 [SetVariable] after()
+        - Update_item_3_2 [OpenApiConnection op=PatchItem] after(Set_variable_FechaInicio_1:Succeeded)
+        - Condition_4_2 [If] after(Update_item_3_2:Succeeded) expr={"and": [{"equals": ["@variables('varFechaInicio')", "no"]}]}
+          - Set_variable_3_2 [SetVariable] after()
+          ELSE:
+          - Update_item_5 [OpenApiConnection op=PatchItem] after()
+          - Set_variable_varFechaFinalSemanal_1 [SetVariable] after(Update_item_5:Succeeded)

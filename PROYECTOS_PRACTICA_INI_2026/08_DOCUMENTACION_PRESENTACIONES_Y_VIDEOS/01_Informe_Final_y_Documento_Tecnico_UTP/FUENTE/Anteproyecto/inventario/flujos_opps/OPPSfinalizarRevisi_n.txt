@@ -1,0 +1,15 @@
+### OPPSfinalizarRevisión | creado 2026-09-25 | modificado 2026-10-09 | Started | conexiones: SharePoint, SharePoint, Office 365 Outlook
+DISPARADOR manual [Request/PowerAppV2] entradas=ID
+- Get_item [OpenApiConnection: sharepointonline.GetItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+- Condition [If] 
+  - Update_item [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+  - Get_item_Supervisor [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_EncargadoOPPS [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_EncargadoINI [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Send_an_email_(V2) [OpenApiConnection: office365.SendEmailV2] asunto=[OPPS] Planta Arquitectónica - Espera de aprobación - @{firs
+  [si no]
+  - Update_item_1 [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+  - Get_item_Supervisor_1 [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_EncargadoOPPS_1 [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_EncargadoINI_1 [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Send_an_email_(V2)_1 [OpenApiConnection: office365.SendEmailV2] asunto=[OPPS] Planta Arquitectónica - Espera de aprobación - @{firs

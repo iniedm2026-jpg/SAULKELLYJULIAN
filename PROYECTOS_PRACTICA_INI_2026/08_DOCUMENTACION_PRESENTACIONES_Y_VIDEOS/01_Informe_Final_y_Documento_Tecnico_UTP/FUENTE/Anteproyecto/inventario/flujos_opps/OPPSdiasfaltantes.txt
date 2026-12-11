@@ -1,0 +1,14 @@
+### OPPSdiasfaltantes | creado 2026-09-14 | modificado 2026-09-14 | Started | conexiones: SharePoint
+DISPARADOR manual [Request/Button] entradas=
+- Get_items [OpenApiConnection: sharepointonline.GetItems] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+- For_each [Foreach] 
+  - Condition_2 [If] 
+    [si no]
+    - Condition_4 [If] 
+      - Condition [If] 
+        - Condition_3 [If] 
+          - Update_item_1 [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+          [si no]
+          - Update_item [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+        [si no]
+      [si no]

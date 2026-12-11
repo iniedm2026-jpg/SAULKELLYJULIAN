@@ -1,0 +1,162 @@
+Archivos: 35
+YAML: ['Src/scrEditorImagenFinal_2.pa.yaml', 'Src/scrInicio.pa.yaml', 'Src/srcCrear.pa.yaml', 'Src/scrEditorPdf.pa.yaml', 'Src/scrTrazabilidad.pa.yaml', 'Src/App.pa.yaml', 'Src/_EditorState.pa.yaml']
+
+Orígenes de datos:
+  - OPPScreateEncargado | ServiceInfo | shared_logicflows
+  - OPPScreateFolderProy | ServiceInfo | shared_logicflows
+  - OPPScreateSupEncargados | ServiceInfo | shared_logicflows
+  - OPPSfinalizarRevisión | ServiceInfo | shared_logicflows
+  - OPPSgetImg | ServiceInfo | shared_logicflows
+  - OPPSgetPdf | ServiceInfo | shared_logicflows
+  - OPPSguardadofinal | ServiceInfo | shared_logicflows
+  - OPPSpdf | ServiceInfo | shared_logicflows
+  - OPPSpreCreateMultiples | ServiceInfo | shared_logicflows
+  - Office365Users | ServiceInfo | shared_office365users
+  - ComboBoxSample | StaticDataSourceInfo | 
+  - CustomGallerySample | StaticDataSourceInfo | 
+  - Documents | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPPSadjuntosFinales | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPPScomentarios | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPPSencargados | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPPSdocumentosfinales | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPPSproyectos | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPPSrepositorio | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPPScomentarios_1 | ConnectedDataSourceInfo | shared_sharepointonline
+  - OPP-S trazabilidad | ConnectedDataSourceInfo | shared_sharepointonline
+
+=== App (2 controles) tipos: {'appinfo': 1, 'hostControl': 1}
+  App [appinfo] OnStart: Set(verContainerAttchments,false); Set(verContainerComentarios,false); Set(verRotation,270); Set(timerSCRInicio,false); Set(timerSCRInicio,t
+
+=== scrInicio (114 controles) tipos: {'label': 35, 'groupContainer': 24, 'button': 15, 'rectangle': 8, 'image': 5, 'icon': 5, 'modernCombobox': 4, 'gallery': 4}
+  scrInicio [screen] OnVisible: If(lblEstadoInicio_1.Visible=true,Set(timerSCRInicio,true)); Set(timerSCRInicio,false); Set(timerSCRInicio,true);
+        btnActualizarInicio_1 [button] OnSelect: Refresh(OPPSproyectos); Refresh(OPPSencargados); Refresh(OPPScomentarios); Refresh(OPPScomentarios_1); Reset(Gallery2); Reset(Gallery5_1); S
+        btnActualizarInicio_2 [button] OnSelect: Refresh(OPPSproyectos); Set(crearOtraPlanta,false); Set(crearPlanta,true); Set(AgregarEncargado,false); Set(VerPlanta,false); Set(varProyect
+        Combobox2 [modernCombobox] Items: Choices(OPPSproyectos.Estado) 
+        Combobox2_1 [modernCombobox] Items: ForAll( Sequence(25, 2026, 1), {Value: Text(Value)} )
+        Gallery2 [gallery] Items: Sort( Filter( OPPSproyectos, ( Lower('Encargado_INI: Email'.Value) = Lower(User().Email) || Lower('Supervisor_OPPS: Email'.Value) = Lower(Us
+        Rectangle3 [rectangle] OnSelect: Select(Parent)
+        btnAccion1Inicio [button] OnSelect: With( {codigo: First(Split(lblAccionesInicio.Text, "|")).Value}, Switch( codigo, "ASIGNAR", Reset(Gallery5_1); Set(varIDproySeleccionado, Th
+        btnAccion2Inicio [button] OnSelect: With( {codigo: Last(Split(lblAccionesInicio.Text, "|")).Value}, Switch( codigo, "FINALIZAR", Reset(Gallery5_1); Set(varIDproySeleccionado, T
+        btnAdjuntosInicio [button] OnSelect: Set(varAttch, ThisItem.Attachments); Set(varIDproySeleccionado, ThisItem.ID); Set(varIdentifierProySeleccionado, ThisItem.Identifier); Set(v
+        btnTrazabilidadInicio [button] OnSelect: Set(varProyTraza, ThisItem); Navigate(scrTrazabilidad, ScreenTransition.None)
+        Button3 [button] OnSelect: If( !IsEmpty( Filter( Gallery5_1.AllItems As G, IsBlank(G.Combobox3.Selected.Value) ) ), Notify( "Seleccione Aprobar o Rechazar en todos los
+        Icon7_1 [icon] OnSelect: Set(verContainerComentarios,false); Clear(colRevision); Clear(colImagenesAExportar); Set(varIDproySeleccionado,Blank()); Set(varLimpiarCombo
+        Gallery5_1 [gallery] Items: Filter( OPPSrepositorio, ProyID.Value = Text(varIDproySeleccionado) && !IsBlank(ComentariosImagen) )
+        Rectangle4_1 [rectangle] OnSelect: Select(Parent)
+        Image4_1 [image] OnSelect: Select(Parent); Launch(ThisItem.'Link to item');
+        Title4_3 [label] OnSelect: Select(Parent)
+        Label14 [label] OnSelect: Select(Parent)
+        Combobox3 [modernCombobox] Items: //Table( {Value: "Aprobar"}, {Value: "Rechazar"} ) Choices(OPPScomentarios.AprobadoRechazado)
+        Button2_6 [button] OnSelect: Set(varImgWithComentario,ThisItem.ID); If(varEditarRechazado=true && varProyEstado="Comentarios rechazados" , Set(verCtnReemplazo,true); Set
+        Icon7_2 [icon] OnSelect: Set(varFinalizarOPPS,false);
+        Gallery3 [gallery] Items: // Solo la siguiente rechazada que aún no tiene motivo FirstN( Filter( colImagenesAExportar, Estado = "Rechazar" && IsBlank(ComentarioRechaz
+        Image6 [image] OnSelect: Select(Parent); Launch( "https://pancanal.sharepoint.com/sites/OPPS/" & ThisItem.RutaAbsoluta )
+        Title5 [label] OnSelect: Select(Parent)
+        Button4 [button] OnSelect: // Guarda el motivo en la imagen que se está mostrando With( { actual: First( Filter( colImagenesAExportar, Estado = "Rechazar" && IsBlank(C
+        Button3_1 [button] OnSelect:  Set(varErrorGuardado, false); IfError( ForAll( Filter(colImagenesAExportar, !IsBlank(IDComentario)) As Img, Patch( OPPScomentarios, LookUp(
+        Combobox1 [modernCombobox] Items: ["Imagen","PDF"]
+        Icon7 [icon] OnSelect: Set(verContainerAttchments,false); Set(varDisplayMode,Blank());
+        Gallery5 [gallery] Items: Switch( Combobox1.Selected.Value, "Imagen", Filter( OPPSrepositorio, ProyID.Value = varIDproySeleccionado && ( editcreate = "editado" || edi
+        Rectangle4 [rectangle] OnSelect: Select(Parent)
+        Image4 [image] OnSelect: Select(Parent)
+        Title4 [label] OnSelect: Select(Parent)
+        Title4_1 [label] OnSelect: Select(Parent)
+        Button2 [button] OnSelect: Set(timerSCRInicio,false); If( Lower( Last( Split( ThisItem.'Full Path', "." ) ).Value ) in ["png", "jpg", "jpeg", "svg"], Set(InicioTimerEd
+        Button2_1 [button] OnSelect: Launch(ThisItem.'Link to item'); //Set(gblBiblioId,Blank());
+        Icon7_3 [icon] OnSelect: Set(verAgregarEncargado,false);
+        cmbPersonaNueva_1 [combobox] Items: AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), EspecialistaOPPS, First( Split(Lower(Mail), "@") ).Value )
+        cmbSeccionNueva_1 [combobox] Items: Choices([@OPPSencargados].Seccion)
+        btnCrearEncargado_1 [button] OnSelect: Set( varIDOPPSINIencargado, OPPScreateSupEncargados.Run( cmbPersonaNueva_1.Selected.Mail, Lower(User().Email) ).idopps ); Notify("Se ha añad
+        Icon7_4 [icon] OnSelect: Set(verCtnReemplazo,false);
+        Button5 [button] OnSelect: RemoveIf( OPPScomentarios, ID = Value( LookUp( OPPSrepositorio, ID = varIDimgReemplazo, ComentariosImagen.Value ) ) ); RemoveIf( OPPSreposit
+        Button5_1 [button] OnSelect: Set(verCtnReemplazo,false); Set(varEdición,true); Set(InicioTimerEdicionGuardado, true); Set(varTimerRecargarIMG, true); Navigate( scrEditor
+
+=== srcCrear (56 controles) tipos: {'label': 22, 'groupContainer': 7, 'button': 5, 'combobox': 5, 'rectangle': 3, 'icon': 2, 'modernTextInput': 2, 'screen': 1}
+  srcCrear [screen] OnVisible:  NewForm(Form1); Set(gblLookupSup, {Id: 0, Value: ""}); Set(gblLookupOpps, {Id: 0, Value: ""}); Set(gblLookupIni, {Id: 0, Value: ""}); Set(g
+        icoActualizarCrear [icon] OnSelect: Refresh(OPPSencargados); Refresh(OPPSproyectos); Set(varEditarRechazado,false); Set(varIDproySeleccionado,Blank()); Set(verContainerComentar
+        Icon2 [icon] OnSelect: Navigate(scrInicio); Set(varTimerStart,false);
+        btnLimpiarCrear [button] OnSelect: Reset(TextInput1); Reset(TextInput1_1); Reset(ComboBox1); Reset(ComboBox1_1); Reset(ComboBox1_2); Reset(DatePicker1); ResetForm(Form1); NewF
+        btnGuardarCrear [button] OnSelect: If( IsBlank(TextInput1.Text) || IsBlank(TextInput1_1.Text) || IsBlank(ComboBox1.Selected) || IsBlank(ComboBox1_1.Selected) || IsBlank(DatePi
+        Gallery4 [gallery] Items: DataCardValue912.Attachments
+        Rectangle1 [rectangle] OnSelect: Select(Parent)
+        Image5 [image] OnSelect: Select(Parent)
+        Title1 [label] OnSelect: Select(Parent)
+        ComboBox1_2 [combobox] Items: Table( {Value: "Conceptual"}, {Value: "Final"} )
+        ComboBox1 [combobox] Items: AddColumns( Filter( OPPSencargados, Seccion.Value = "OPPS" ), NombreSupervisorOPPS, Encargado.DisplayName )
+        ComboBox1_1 [combobox] Items: AddColumns( Filter( OPPSencargados, Seccion.Value = "INI" ), NombreEncargadoINI,Encargado.DisplayName )
+        DataCardValue912 [attachments] Items: Parent.Default
+      cmbPersonaNueva [combobox] Items: AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), SupervisorOPPS, First( Split(Lower(Mail), "@") ).Value )
+      cmbSeccionNueva [combobox] Items: Choices([@OPPSencargados].Seccion)
+      btnCrearEncargado [button] OnSelect: Set( varIDOPPSINI, OPPScreateSupEncargados.Run( cmbPersonaNueva.Selected.Mail, Lower(User().Email) ) ); Notify("Se ha creado con éxito el Su
+      btnCrearNueva [button] OnSelect: Set(crearOtraPlanta,false); Set(crearPlanta,true); Set( varRespFolder,Blank()); //Borrar todos los valores del formulario de creación. Set(c
+      btnNoCrearNueva [button] OnSelect: Set(crearOtraPlanta,false); Set( varRespFolder,Blank()); Navigate(scrInicio,ScreenTransition.Fade); Set(crearOtraPlanta, false); Set(crearPl
+
+=== scrEditorPdf (31 controles) tipos: {'groupContainer': 9, 'label': 7, 'button': 4, 'icon': 4, 'text': 2, 'timer': 2, 'screen': 1, 'Header': 1}
+  scrEditorPdf [screen] OnVisible: Set(InicioTimerGetPDF,false); Set(InicioTimerGetPDF,true); Set(varIDproySeleccionado,Blank()); Set(pdfZoom,80); Set(gblPdfDoc, Blank()); Set
+        btnPagAnt_3 [button] OnSelect: Set( pagPdf, Max(PdfViewer_3.CurrentPage - 1, 1) )
+        Icon4 [icon] OnSelect: Set(FindPrev,false); Set(FindPrev,true);
+        Icon5 [icon] OnSelect: Set(FindNext,false); Set(FindNext,true);
+        Icon3 [icon] OnSelect: Set(pdfZoom,pdfZoom+10)
+        Icon1 [icon] OnSelect: Set(pdfZoom,pdfZoom-10)
+        btnPagSig_3 [button] OnSelect: Set( pagPdf, Min(PdfViewer_3.CurrentPage + 1, Max(gblPdfPaginas, 1)) )
+        btnInicioPdf_3 [button] OnSelect: Navigate(scrInicio,ScreenTransition.Fade); Set(varEditarRechazado,false); Set(gblPdfDoc,Blank()); Set(pdfZoom,0); Refresh(OPPSproyectos); Re
+        btnEditarPagina_3 [button] OnSelect: Set(gblPdfIdEdit, LabelIdentifier.Text); Set(InicioTimerEdicionGuardado,true); Set(gblPdfPagEdit, If(PdfViewer_3.CurrentPage= 0,1,PdfViewer_
+
+=== scrTrazabilidad (36 controles) tipos: {'label': 14, 'groupContainer': 6, 'htmlViewer': 3, 'button': 2, 'gallery': 2, 'galleryTemplate': 2, 'rectangle': 2, 'screen': 1}
+  scrTrazabilidad [screen] OnVisible: Refresh('OPP-S trazabilidad'); Reset(cmbEstadoTraza); Reset(dpFechaTraza);
+        btnVolverTraza [button] OnSelect: Set(varProyTraza, Blank()); Navigate(scrInicio, ScreenTransition.None)
+        cmbEstadoTraza [modernCombobox] Items: Choices(OPPSproyectos.Estado)
+        btnLimpiarTraza [button] OnSelect: Reset(cmbEstadoTraza); Reset(dpFechaTraza); Refresh('OPP-S trazabilidad')
+        galRegistrosTraza [gallery] Items: SortByColumns( Filter( 'OPP-S trazabilidad', ProyectoID = varProyTraza.ID && ( IsBlank(cmbEstadoTraza.Selected.Value) || Estado = cmbEstadoT
+        rectSelRegTraza [rectangle] OnSelect: Select(Parent)
+        lblEstadoRegTraza [label] OnSelect: Select(Parent)
+        lblFechaRegTraza [label] OnSelect: Select(Parent)
+        lblConteoRegTraza [label] OnSelect: Select(Parent)
+        galAdjTraza [gallery] Items: With( { jAdj: ForAll( Table(ParseJSON(Coalesce(galRegistrosTraza.Selected.AdjuntosJSON, "[]"))) As r, { Adjunto: Text(r.Value.Adjunto), Nomb
+        06172410-42f4-4eb9-a901-e13fb4f0da8c [galleryTemplate] OnSelect: Launch(ThisItem.AbsoluteUri)
+        imgAdjTraza [image] OnSelect: Select(Parent)
+        lblNombreAdjTraza [label] OnSelect: Select(Parent)
+        lblEstadoAdjTraza [label] OnSelect: Select(Parent)
+        lblComentarioAdjTraza [label] OnSelect: Select(Parent)
+
+=== scrEditorImagenFinal_2 (115 controles) tipos: {'label': 37, 'button': 18, 'groupContainer': 14, 'gallery': 10, 'galleryTemplate': 10, 'slider': 9, 'image': 4, 'text': 3}
+  scrEditorImagenFinal_2 [screen] OnVisible: Set(inicioTimer,false); If( InicioTimerEdicionGuardado = true, Set(inicioTimer, true) ); Set(varAviso,false); // Lienzo de trabajo. La ruta 
+        galEditadas_3 [gallery] Items: colEditadas
+        imgEditada_3 [image] OnSelect: Select(Parent)
+        lblNombreEditada_3 [label] OnSelect: Select(Parent)
+        icoQuitarEditada_3 [icon] OnSelect: Remove(colEditadas, ThisItem)
+        galFormas_3 [gallery] Items: colFormas
+        3db650e8-0b47-44e0-ada9-1c28484e4d3e [galleryTemplate] OnSelect: Set(gblSel, ThisItem.Id); Set(gblPulso, true); Set(gblPulso, false)
+        lblForma_3 [label] OnSelect: Select(Parent)
+        icoBorrarForma_3 [icon] OnSelect: Remove(colFormas, ThisItem); Set(gblSel, 0)
+        galFilas_3 [gallery] Items: Sequence( Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1) )
+        galCeldas_3 [gallery] Items: With( { f: ThisItem.Value }, ForAll( Sequence( Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1) ), { Col: ThisRecord.Value, Fil: f } ) )
+        btnCelda_3 [button] OnSelect: With( { nc: Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1), nf: Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1), col: ThisItem.Col -
+        btnInicioImg_3 [button] OnSelect: Set(inicioTimer,false); Set(gblNombre,Blank()); Set(varEditarRechazado,false); Set(varEdición,true); Set(varIDproySeleccionado,Blank()); Nav
+        btnDeshacer_3 [button] OnSelect: Collect( colTrazos, { Id: CountRows(colTrazos) + 1, Uri: With( { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) }, Mid(j, 2, Len(j
+        btnLimpiar_3 [button] OnSelect: Clear(colFormas); Clear(colTrazos); Reset(penTrazos_3); Set(gblSel, 0); Set(gblNumero, 0); Set(gblHayP1, false); Set(gblRecX, 0); Set(gblRec
+        btnFijarTrazos_3 [button] OnSelect: Collect( colTrazos, { Id: CountRows(colTrazos) + 1, Uri: With( { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) }, Mid(j, 2, Len(j
+        btnGuardarEdicion_3 [button] OnSelect: //guardado de trazos If(btnFijarTrazos_3.DisplayMode=DisplayMode.Edit,Collect( colTrazos, { Id: CountRows(colTrazos) + 1, Uri: With( { j: JS
+        btnEnviarPdf_3 [button] OnSelect: If( CountRows(galEditadas_3.AllItems) > 1 , Set(varAviso, true), Set(gblConfirmar, true) ); Reset(txtNombreDestino_2)
+        galHerramientas_3 [gallery] Items: Table( { Cod: "rect", Nom: "Rectángulo" }, { Cod: "ellipse", Nom: "Elipse" }, { Cod: "line", Nom: "Línea" }, { Cod: "arrow", Nom: "Flecha" }
+        btnHerramienta_3 [button] OnSelect: Set(gblHerramienta, ThisItem.Cod); Set(gblHayP1, false); Set( gblEstado, Switch( ThisItem.Cod, "text", "Escribe el texto abajo y toca donde 
+        galColores_3 [gallery] Items: Table( { Hex: "#D13438" }, { Hex: "#FFB900" }, { Hex: "#107C10" }, { Hex: "#0078D4" }, { Hex: "#003E6C" }, { Hex: "#8764B8" }, { Hex: "#0000
+        rectColor_3 [rectangle] OnSelect: Set(gblColor, ThisItem.Hex); If( gblSel > 0, Patch( colFormas, LookUp(colFormas, Id = gblSel), { Color: ThisItem.Hex } ) )
+        galSimbolos_3 [gallery] Items: // Cod = tipo de forma que se guarda en colFormas.Tipo // Nom = texto de la leyenda (se copia a colFormas.Texto) // Col = color de relleno /
+        c367e719-49f4-43aa-8a45-01d04338e999 [galleryTemplate] OnSelect: Set(gblHerramienta, ThisItem.Cod); Set(gblSimNombre, ThisItem.Nom); Set(gblSimColor, ThisItem.Col); Set(gblHayP1, false); Set( gblEstado, "T
+        rectSelSim_3 [rectangle] OnSelect: Select(Parent)
+        lblSimNom_3 [label] OnSelect: Select(Parent)
+        imgSimIcono_3 [image] OnSelect: Select(Parent)
+        btnVerLeyenda_3 [button] OnSelect: Set(gblVerLeyenda, !gblVerLeyenda)
+        galLeyEsquina_3 [gallery] Items: Table( { Cod: "SI", Nom: "Sup. izq." }, { Cod: "SD", Nom: "Sup. der." }, { Cod: "II", Nom: "Inf. izq." }, { Cod: "ID", Nom: "Inf. der." } )
+        btnLeyEsquina_3 [button] OnSelect: Set(gblLeyEsquina, ThisItem.Cod)
+        galLeyTam_3 [gallery] Items: Table( { Px: 75, Nom: "Peq." }, { Px: 100, Nom: "Med." }, { Px: 135, Nom: "Gr." } )
+        btnLeyTam_3 [button] OnSelect: Set(gblLeyTam, ThisItem.Px)
+        galPrecision_3 [gallery] Items: Table( { Px: 20, Nom: "20 px" }, { Px: 30, Nom: "30 px" }, { Px: 40, Nom: "40 px" } )
+        btnPrecision_3 [button] OnSelect: Set(gblCelda, ThisItem.Px); Set( gblEstado, "Celda de " & ThisItem.Px & " px en pantalla." )
+        btnVerRejilla_3 [button] OnSelect: Set(gblVerRejilla, !gblVerRejilla)
+        btnConfCancelar_2 [button] OnSelect: Set(gblConfirmar, false); Set(varEditarRechazado,false); Set(verContainerAttchments,false);
+        btnConfEnviar_2 [button] OnSelect: Set(varEditarRechazado,false); Set(verContainerAttchments,false); If( IsBlank(txtNombreDestino_2.Text) || IsBlank(Trim(txtNombreDestino_2.Te
+        Button1 [button] OnSelect: Set(varEditarRechazado,false); Set(verContainerAttchments,false); If( IsBlank(txtNombreDestino_2.Text) || IsBlank(Trim(txtNombreDestino_2.Te
+        btnConfCancelar_3 [button] OnSelect: Set(varAviso, false);
+        btnConfEnviar_3 [button] OnSelect: If(IsBlank(txtNombreDestino_3) || IsBlank(Trim(txtNombreDestino_3.Text)),Notify( "Favor de completar/corregir el campo del Nombre del archiv

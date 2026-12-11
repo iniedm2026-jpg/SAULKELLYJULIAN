@@ -1,0 +1,132 @@
+{
+ "displayName": "GetEmployeeID - Julian",
+ "created": "2025-11-17T13:30:50.8379447Z",
+ "modified": "2026-07-30T12:36:15.5131758Z",
+ "state": "Started",
+ "definition": {
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+   "$connections": {
+    "defaultValue": {},
+    "type": "Object"
+   },
+   "$authentication": {
+    "defaultValue": {},
+    "type": "SecureObject"
+   }
+  },
+  "triggers": {
+   "manual": {
+    "metadata": {
+     "operationMetadataId": "61987ff6-5348-45d2-8839-a5f9988649bd"
+    },
+    "type": "Request",
+    "kind": "PowerAppV2",
+    "inputs": {
+     "schema": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "title": "Input",
+        "type": "string",
+        "x-ms-dynamically-added": true,
+        "description": "emailID",
+        "x-ms-content-hint": "TEXT"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   }
+  },
+  "actions": {
+   "Compose": {
+    "runAfter": {},
+    "metadata": {
+     "operationMetadataId": "bdf6b460-1d8f-46c0-a0c9-1c63b51de48b"
+    },
+    "type": "Compose",
+    "inputs": "@triggerBody()['text']"
+   },
+   "Get_user_profile_(V2)": {
+    "runAfter": {
+     "Compose": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "fe10cafd-8860-4b35-9ddd-e16842b0017f"
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+      "connectionName": "shared_office365users",
+      "operationId": "UserProfile_V2"
+     },
+     "parameters": {
+      "id": "@outputs('Compose')",
+      "$select": "employeeId"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Compose_2": {
+    "runAfter": {
+     "Get_user_profile_(V2)": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "a3a521d9-3dca-4e3f-a4b2-01bd95ab0bf7"
+    },
+    "type": "Compose",
+    "inputs": "@outputs('Get_user_profile_(V2)')?['body/employeeid']"
+   },
+   "Respond_to_a_Power_App_or_flow": {
+    "runAfter": {
+     "Compose_2": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "1768c765-527a-4524-ae27-3e19cf3d6185"
+    },
+    "type": "Response",
+    "kind": "PowerApp",
+    "inputs": {
+     "statusCode": 200,
+     "body": {
+      "ip": "@{outputs('Compose_2')}"
+     },
+     "schema": {
+      "type": "object",
+      "properties": {
+       "ip": {
+        "title": "IP",
+        "x-ms-dynamically-added": true,
+        "type": "string"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "connectionReferences": {
+  "shared_office365users": {
+   "connectionName": "c9b096f68cc94a0181ef0742568b68ca",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+   "displayName": "Office 365 Users",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1818/1.0.1818.4788/office365users/icon.png",
+   "brandColor": "#FFFFFF",
+   "tier": "Standard",
+   "apiName": "office365users",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  }
+ }
+}

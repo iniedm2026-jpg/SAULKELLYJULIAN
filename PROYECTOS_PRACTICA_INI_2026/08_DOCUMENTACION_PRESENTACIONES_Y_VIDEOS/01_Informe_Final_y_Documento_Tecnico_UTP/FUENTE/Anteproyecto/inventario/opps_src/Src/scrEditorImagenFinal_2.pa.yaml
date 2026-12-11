@@ -1,0 +1,2969 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrEditorImagenFinal_2:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =Set(inicioTimer,false);
+        If(
+            InicioTimerEdicionGuardado = true,
+            Set(inicioTimer, true)
+        );
+
+        Set(varAviso,false);
+
+
+
+        // Lienzo de trabajo. La ruta PDF trae paginas verticales: con el
+        // lienzo 4:3 la pagina cabia (preserveAspectRatio='xMidYMid meet'),
+        // pero quedaba como una franja estrecha centrada, con margenes
+        // blancos enormes a los lados que la rejilla cubria igual.
+        If(
+            Lower(PDForIMG) = "pdf",
+            Set(gblLienzoW, 1224); Set(gblLienzoH, 1584),
+            Set(gblLienzoW, 1600); Set(gblLienzoH, 1200)
+        );
+        Set(gblAncho, gblLienzoW);
+        Set(gblAlto, gblLienzoH);
+        Set(gblRecX, 0);
+        Set(gblRecY, 0);
+        Set(gblRecW, gblLienzoW);
+        Set(gblRecH, gblLienzoH);
+        Set(gblCelda, 20);
+        Set(gblCW, 20);
+        Set(gblCH, 20);
+        Set(gblVerRejilla, false);
+        Set(gblDiag, "Toca una celda para medir la rejilla.");
+        Set(gblDiagImg, "");
+        Set(gblBase64, "");
+        Set(gblNombre, "imagen");
+        Set(gblBiblioUrl, "");
+        Set(gblBiblioNombre, "");
+        Set(gblBiblioMime, "image/png");
+        Set(gblConfirmar, false);
+        Set(gblRutaDestino, "");
+        Set(gblCarpetaActual, "");
+        Set(gblBiblioId, "");
+        Set(gblHerramienta, "rect");
+        Set(gblColor, "#D13438");
+        Set(gblGrosor, 8);
+        Set(gblOpacidad, 100);
+        Set(gblTam, 56);
+        Set(gblSel, 0);
+        Set(gblContador, 0);
+        Set(gblNumero, 0);
+        Set(gblHayP1, false);
+        Set(gblP1X, 0);
+        Set(gblP1Y, 0);
+        // Celda del primer toque. Las formas de area se construyen con las
+        // esquinas exteriores del bloque que va de esta celda a la del
+        // segundo toque, no con los centros de ambas.
+        Set(gblP1Col, 0);
+        Set(gblP1Fil, 0);
+        Set(gblFondoLienzo, "#FFFFFF");
+        Set(gblPulso, false);
+        // gblFondoEsSvg indica como hay que pintar el fondo del lienzo:
+        //   false -> gblBase64 es un data URI  -> se usa <image xlink:href='...'>
+        //   true  -> gblBase64 es marcado <svg> -> se anida tal cual dentro del SVG
+        // Es la unica pieza que faltaba para que las anotaciones se vean
+        // encima de las imagenes que llegan de la biblioteca OPPS.
+        Set(gblFondoEsSvg, false);
+        Set(gblBiblioRaw, "");
+        // ---- Simbolos y leyenda ----
+        // gblSimNombre / gblSimColor guardan el simbolo elegido en galSimbolos_3.
+        // El nombre se copia a la columna Texto de la forma: la leyenda lo lee de
+        // ahi, asi que no hay que repetir la lista de nombres en dos sitios.
+        Set(gblSimNombre, "");
+        Set(gblSimColor, "#FFD700");
+        Set(gblVerLeyenda, true);
+        Set(gblLeyEsquina, "ID");
+        Set(gblLeyTam, 100);
+        Set(gblEstado, "Cargando la imagen del proyecto...");
+        ClearCollect(
+            colFormas,
+            {
+                Id: 0,
+                Tipo: "",
+                X: 0,
+                Y: 0,
+                W: 0,
+                H: 0,
+                Color: "",
+                Grosor: 0,
+                Opacidad: 0,
+                Texto: "",
+                Num: 0,
+                Tam: 0,
+                Ang: 0
+            }
+        );
+        Clear(colFormas);
+        // RX/RY/RW/RH = ventana de recorte vigente cuando se capturo el
+        // trazo. El PenInput cubre solo la parte visible del lienzo, asi que
+        // un trazo hay que repintarlo en esa misma caja y no sobre el lienzo
+        // entero: si no, con recorte activo sale desplazado y estirado.
+        ClearCollect(colTrazos, { Id: 0, Uri: "", RX: 0, RY: 0, RW: 0, RH: 0 });
+        Clear(colTrazos);
+        If(
+            IsEmpty(colEditadas),
+            ClearCollect(
+                colEditadas,
+                { Nombre: "", Uri: "", Svg: "", Formas: "", Cuando: Now() }
+            );
+            Clear(colEditadas)
+        )
+    Children:
+      - ctnRaiz_3:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            PaddingBottom: =12
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =12
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer1_5:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 62, 108, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  X: =40
+                  Y: =40
+                Children:
+                  - Header2_5:
+                      Control: Header@0.0.44
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Fill: |
+                          =RGBA(0,60,109,1)
+                        Logo: =logoblue
+                        Title: ="Editor de Imágenes - OPPS"
+            - ctnCuerpo_3:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                Children:
+                  - ctnOrigen_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingBottom: =10
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =10
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Width: =320
+                      Children:
+                        - lblEditadasTit_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =26
+                              Size: =14
+                              Text: ="Editadas en esta sesión (" & CountRows(colEditadas) & ")"
+                        - galEditadas_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Center
+                              BorderColor: =RGBA(220, 220, 220, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(250, 250, 250, 1)
+                              FillPortions: =0
+                              Height: =170
+                              Items: =colEditadas
+                              TemplatePadding: =2
+                              TemplateSize: =52
+                              Width: =Parent.Width-20
+                              X: =galFormas_3.X+15
+                            Children:
+                              - imgEditada_3:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Height: =44
+                                    Image: =ThisItem.Uri
+                                    OnSelect: =Select(Parent)
+                                    Width: =60
+                                    X: =4
+                                    Y: =4
+                              - lblNombreEditada_3:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =44
+                                    OnSelect: =Select(Parent)
+                                    PaddingLeft: =6
+                                    Size: =9
+                                    Text: =ThisItem.Nombre
+                                    Width: =Parent.TemplateWidth - 112
+                                    X: =68
+                                    Y: =4
+                              - icoQuitarEditada_3:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(184, 0, 0, 1)
+                                    Height: =26
+                                    Icon: =Icon.Cancel
+                                    OnSelect: =Remove(colEditadas, ThisItem)
+                                    Tooltip: ="Quitar de la lista"
+                                    Width: =26
+                                    X: =Parent.TemplateWidth - 34
+                                    Y: =12
+                        - lblFormasTit_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =26
+                              Size: =14
+                              Text: ="2. Ajuste fino (" & CountRows(colFormas) & " formas)"
+                        - galFormas_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(220, 220, 220, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(250, 250, 250, 1)
+                              FillPortions: =0.7
+                              Items: =colFormas
+                              LayoutMinHeight: =230
+                              LayoutMinWidth: =120
+                              OnSelect: |-
+                                =Set(gblSel, ThisItem.Id);
+                                Set(gblPulso, true);
+                                Set(gblPulso, false)
+                              TemplatePadding: =2
+                              TemplateSize: =32
+                              Width: =200
+                            Children:
+                              - lblForma_3:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =If(gblSel = ThisItem.Id, RGBA(255, 255, 255, 1), RGBA(50, 49, 48, 1))
+                                    Fill: =If(gblSel = ThisItem.Id, RGBA(0, 62, 108, 1), RGBA(0, 0, 0, 0))
+                                    Font: =Font.'Segoe UI'
+                                    Height: =30
+                                    OnSelect: =Select(Parent)
+                                    PaddingLeft: =8
+                                    Size: =10
+                                    Text: |-
+                                      =ThisItem.Id & ". " & ThisItem.Tipo &
+                                      If(ThisItem.Tipo = "text", " - " & ThisItem.Texto, "") &
+                                      If(ThisItem.Tipo = "number", " - " & ThisItem.Num, "")
+                                    Width: =Parent.TemplateWidth - 40
+                              - icoBorrarForma_3:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(184, 0, 0, 1)
+                                    Height: =26
+                                    Icon: =Icon.Trash
+                                    OnSelect: |-
+                                      =Remove(colFormas, ThisItem);
+                                      Set(gblSel, 0)
+                                    Width: =1
+                                    Y: =3
+                        - lblAjusteX_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Posición X: " &
+                                If(gblSel > 0, Text(Round(sldX_3.Value, 0)), "-")
+                        - sldX_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =LookUp(colFormas, Id = gblSel, X)
+                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
+                              Height: =26
+                              Max: =gblAncho
+                              OnChange: |-
+                                =// Solo escribe si el valor cambio de verdad. Al crear una
+                                // forma, gblPulso resetea el deslizador y eso dispara
+                                // OnChange; sin esta guarda se reescribe la forma recien
+                                // creada con el valor que el deslizador tuviera.
+                                If(
+                                    gblSel > 0 &&
+                                    sldX_3.Value <> LookUp(colFormas, Id = gblSel, X),
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { X: sldX_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              ValueFill: =RGBA(0, 120, 212, 1)
+                        - lblAjusteY_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Posición Y: " &
+                                If(gblSel > 0, Text(Round(sldY_3.Value, 0)), "-")
+                        - sldY_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =LookUp(colFormas, Id = gblSel, Y)
+                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
+                              Height: =26
+                              Max: =gblAlto
+                              OnChange: |-
+                                =If(
+                                    gblSel > 0 &&
+                                    sldY_3.Value <> LookUp(colFormas, Id = gblSel, Y),
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { Y: sldY_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              ValueFill: =RGBA(0, 120, 212, 1)
+                        - lblAjusteW_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Ancho / desp. X: " &
+                                If(gblSel > 0, Text(Round(sldW_3.Value, 0)), "-")
+                        - sldW_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =LookUp(colFormas, Id = gblSel, W)
+                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
+                              Height: =26
+                              Max: =gblAncho
+                              Min: =-gblAncho
+                              OnChange: |-
+                                =If(
+                                    gblSel > 0 &&
+                                    sldW_3.Value <> LookUp(colFormas, Id = gblSel, W),
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { W: sldW_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              ValueFill: =RGBA(0, 120, 212, 1)
+                        - lblAjusteH_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Alto / desp. Y: " &
+                                If(gblSel > 0, Text(Round(sldH_3.Value, 0)), "-")
+                        - sldH_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =LookUp(colFormas, Id = gblSel, H)
+                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
+                              Height: =26
+                              Max: =gblAlto
+                              Min: =-gblAlto
+                              OnChange: |-
+                                =If(
+                                    gblSel > 0 &&
+                                    sldH_3.Value <> LookUp(colFormas, Id = gblSel, H),
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { H: sldH_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              ValueFill: =RGBA(0, 120, 212, 1)
+                        - lblSimTam_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Tamaño del símbolo: " &
+                                If(gblSel > 0, Text(Round(sldSimTam_3.Value, 0)), "-")
+                        - sldSimTam_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =Abs(LookUp(colFormas, Id = gblSel, W))
+                              DisplayMode: |-
+                                =// Solo para simbolos. Antes se habilitaba para CUALQUIER
+                                // forma seleccionada, y como al dibujar una forma esta se
+                                // autoselecciona y gblPulso resetea todos los deslizadores,
+                                // este tomaba Default = Abs(W) del rectangulo recien hecho,
+                                // lo recortaba a su Max, eso contaba como cambio y disparaba
+                                // su OnChange, que reescribia W y H. La forma se veia bien un
+                                // instante y luego su segunda esquina saltaba. Ademas igualaba
+                                // W y H, asi que todo rectangulo acababa cuadrado.
+                                If(
+                                    gblSel > 0 &&
+                                    LookUp(colFormas, Id = gblSel, Tipo) in [
+                                        "lector", "contacto", "camara", "camaraI",
+                                        "teclado", "sirena", "presencia"
+                                    ],
+                                    DisplayMode.Edit,
+                                    DisplayMode.Disabled
+                                )
+                              Height: =26
+                              Max: =Max(gblAncho, gblAlto)
+                              Min: =8
+                              OnChange: |-
+                                =// Cambia ancho y alto a la vez: los simbolos se mantienen
+                                // cuadrados. Para deformarlos, usa los deslizadores de
+                                // Ancho y Alto de arriba.
+                                //
+                                // La condicion repite la de DisplayMode: un deslizador
+                                // deshabilitado igualmente dispara OnChange cuando Reset lo
+                                // devuelve a Default, asi que la guarda tiene que estar
+                                // tambien aqui.
+                                If(
+                                    gblSel > 0 &&
+                                    LookUp(colFormas, Id = gblSel, Tipo) in [
+                                        "lector", "contacto", "camara", "camaraI",
+                                        "teclado", "sirena", "presencia"
+                                    ],
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { W: sldSimTam_3.Value, H: sldSimTam_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              ValueFill: =RGBA(0, 62, 108, 1)
+                        - lblRotacion_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Rotación: " &
+                                If(gblSel > 0, Text(Round(sldRot_3.Value, 0)) & " grados", "-")
+                        - sldRot_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =Coalesce(LookUp(colFormas, Id = gblSel, Ang), 0)
+                              DisplayMode: |-
+                                =// Solo gira el triangulo de camara y la estrella de sirena.
+                                If(
+                                    gblSel > 0 &&
+                                    LookUp(colFormas, Id = gblSel, Tipo) in ["camara", "camaraI", "sirena"],
+                                    DisplayMode.Edit,
+                                    DisplayMode.Disabled
+                                )
+                              Height: =26
+                              Max: =355
+                              OnChange: |-
+                                =If(
+                                    gblSel > 0 &&
+                                    LookUp(colFormas, Id = gblSel, Tipo) in ["camara", "camaraI", "sirena"] &&
+                                    sldRot_3.Value <> Coalesce(LookUp(colFormas, Id = gblSel, Ang), 0),
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { Ang: sldRot_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              Tooltip: ="Gira el triángulo de cámara y la estrella de sirena."
+                              ValueFill: =RGBA(0, 62, 108, 1)
+                  - ctnLienzoWrap_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =10
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =10
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - ctnLienzo_3:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              Fill: =RGBA(58, 58, 58, 1)
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                            Children:
+                              - imgFoto_3:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Height: =imgLienzo_3.Height
+                                    Image: |-
+                                      =// Capa de respaldo: la imagen sola, sin anotaciones.
+                                      // Queda debajo de imgLienzo_3 y solo se ve mientras no
+                                      // haya recorte (con recorte no coincidiria el encuadre).
+                                      If(
+                                          IsBlank(gblBase64),
+                                          "",
+                                          If(
+                                              gblFondoEsSvg,
+                                              "data:image/svg+xml;utf8," & EncodeUrl(gblBase64),
+                                              gblBase64
+                                          )
+                                      )
+                                    Visible: |-
+                                      =!IsBlank(gblBase64) &&
+                                      gblRecX = 0 && gblRecY = 0 &&
+                                      gblRecW = gblAncho && gblRecH = gblAlto
+                                    Width: =imgLienzo_3.Width
+                                    X: =imgLienzo_3.X
+                                    Y: =imgLienzo_3.Y
+                              - imgLienzo_3:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Height: =Self.Width * gblRecH / Max(gblRecW, 1)
+                                    Image: |-
+                                      =// SVG compuesto = fondo + trazos + formas + rejilla + leyenda.
+                                      // Esta es la capa que hace visibles las ediciones:
+                                      // debe apuntar SIEMPRE a lblSvg_3.Text, nunca a gblBase64.
+                                      If(
+                                          IsBlank(gblBase64),
+                                          "",
+                                          "data:image/svg+xml;utf8," & EncodeUrl(lblSvg_3.Text)
+                                      )
+                                    ImagePosition: =ImagePosition.Fill
+                                    Width: |-
+                                      =Min(
+                                          Parent.Width,
+                                          Parent.Height * gblRecW / Max(gblRecH, 1)
+                                      )
+                                    X: =(Parent.Width - Self.Width) / 2
+                                    Y: =(Parent.Height - Self.Height) / 2
+                              - galFilas_3:
+                                  Control: Gallery@2.15.0
+                                  Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    DisplayMode: =If(IsBlank(gblBase64), DisplayMode.Disabled, DisplayMode.Edit)
+                                    Height: =imgLienzo_3.Height
+                                    Items: |-
+                                      =Sequence(
+                                          Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1)
+                                      )
+                                    ShowScrollbar: =false
+                                    TemplateSize: |-
+                                      =imgLienzo_3.Height /
+                                      Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1)
+                                    Visible: =gblHerramienta <> "pen"
+                                    Width: =imgLienzo_3.Width
+                                    X: =imgLienzo_3.X
+                                    Y: =imgLienzo_3.Y
+                                  Children:
+                                    - galCeldas_3:
+                                        Control: Gallery@2.15.0
+                                        Variant: BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Height: |-
+                                            =imgLienzo_3.Height /
+                                            Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1)
+                                          Items: |-
+                                            =With(
+                                                { f: ThisItem.Value },
+                                                ForAll(
+                                                    Sequence(
+                                                        Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1)
+                                                    ),
+                                                    { Col: ThisRecord.Value, Fil: f }
+                                                )
+                                            )
+                                          ShowScrollbar: =false
+                                          TemplateSize: |-
+                                            =imgLienzo_3.Width /
+                                            Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1)
+                                          Width: =imgLienzo_3.Width
+                                        Children:
+                                          - btnCelda_3:
+                                              Control: Classic/Button@2.2.0
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderThickness: =0
+                                                Color: =RGBA(0, 0, 0, 0)
+                                                Fill: =RGBA(0, 0, 0, 0)
+                                                Height: |-
+                                                  =imgLienzo_3.Height /
+                                                  Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1)
+                                                HoverFill: =RGBA(255, 255, 255, 0.25)
+                                                OnSelect: |-
+                                                  =With(
+                                                      {
+                                                          nc: Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1),
+                                                          nf: Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1),
+                                                          col: ThisItem.Col - 1,
+                                                          fil: ThisItem.Fil - 1
+                                                      },
+                                                      Set(gblCW, imgLienzo_3.Width / nc);
+                                                      Set(gblCH, imgLienzo_3.Height / nf);
+                                                      Set(
+                                                          gblDiag,
+                                                          "col " & col & " fila " & fil &
+                                                          " | celda real " & Round(imgLienzo_3.Width / nc, 2) &
+                                                          " x " & Round(imgLienzo_3.Height / nf, 2) &
+                                                          " px | TW " & Round(Parent.TemplateWidth, 2) &
+                                                          " TH " & Round(Parent.TemplateHeight, 2) &
+                                                          " | lienzo " & Round(imgLienzo_3.Width, 0) & " x " &
+                                                          Round(imgLienzo_3.Height, 0) &
+                                                          " | rejilla " & nc & " x " & nf
+                                                      );
+                                                      With(
+                                                          {
+                                                              // Centro de la celda tocada. Es el punto
+                                                              // correcto para lo que es un marcador:
+                                                              // texto, numero, simbolo, y los extremos
+                                                              // de una linea o una flecha.
+                                                              px: gblRecX + (col + 0.5) * gblRecW / nc,
+                                                              py: gblRecY + (fil + 0.5) * gblRecH / nf,
+
+                                                              // Esquinas EXTERIORES del bloque de celdas
+                                                              // que va desde la primera tocada hasta
+                                                              // esta. Es lo que hay que usar en las
+                                                              // formas de area (rectangulo, elipse) y en
+                                                              // el recorte.
+                                                              //
+                                                              // Antes iban de centro a centro: la esquina
+                                                              // superior izquierda caia media celda mas
+                                                              // abajo y mas a la derecha de donde se
+                                                              // habia empezado, y la figura salia una
+                                                              // celda mas pequena que la seleccion. Media
+                                                              // celda son unos 20 px de imagen, siempre
+                                                              // en la misma diagonal: ese era el
+                                                              // corrimiento hacia abajo y a la derecha.
+                                                              sx1: gblRecX +
+                                                                   Min(gblP1Col, col) * gblRecW / nc,
+                                                              sx2: gblRecX +
+                                                                   (Max(gblP1Col, col) + 1) * gblRecW / nc,
+                                                              sy1: gblRecY +
+                                                                   Min(gblP1Fil, fil) * gblRecH / nf,
+                                                              sy2: gblRecY +
+                                                                   (Max(gblP1Fil, fil) + 1) * gblRecH / nf
+                                                          },
+                                                      Switch(
+                                                      true,
+
+                                                      gblHerramienta = "text",
+                                                      Set(gblContador, gblContador + 1);
+                                                      Collect(
+                                                          colFormas,
+                                                          {
+                                                              Id: gblContador, Tipo: "text",
+                                                              X: px, Y: py, W: 0, H: 0,
+                                                              Color: gblColor, Grosor: gblGrosor,
+                                                              Opacidad: gblOpacidad,
+                                                              Texto: txtTexto_3.Text, Num: 0, Tam: gblTam
+                                                          }
+                                                      );
+                                                      Set(gblSel, gblContador);
+                                                      Set(gblPulso, true);
+                                                      Set(gblPulso, false),
+
+                                                      gblHerramienta = "number",
+                                                      Set(gblContador, gblContador + 1);
+                                                      Set(gblNumero, gblNumero + 1);
+                                                      Collect(
+                                                          colFormas,
+                                                          {
+                                                              Id: gblContador, Tipo: "number",
+                                                              X: px, Y: py, W: 0, H: 0,
+                                                              Color: gblColor, Grosor: gblGrosor,
+                                                              Opacidad: gblOpacidad,
+                                                              Texto: "", Num: gblNumero, Tam: gblTam
+                                                          }
+                                                      );
+                                                      Set(gblSel, gblContador);
+                                                      Set(gblPulso, true);
+                                                      Set(gblPulso, false),
+
+                                                      // Simbolos: un solo toque. Nacen del tamano de
+                                                      // una celda de la rejilla y guardan su nombre
+                                                      // en Texto para que la leyenda lo lea.
+                                                      // X e Y son el CENTRO del simbolo.
+                                                      gblHerramienta in [
+                                                          "lector", "contacto", "camara", "camaraI",
+                                                          "teclado", "sirena", "presencia"
+                                                      ],
+                                                      Set(gblContador, gblContador + 1);
+                                                      Collect(
+                                                          colFormas,
+                                                          {
+                                                              Id: gblContador,
+                                                              Tipo: gblHerramienta,
+                                                              X: px, Y: py,
+                                                              W: Round(gblRecW / nc, 0),
+                                                              H: Round(gblRecH / nf, 0),
+                                                              Color: gblSimColor,
+                                                              Grosor: gblGrosor,
+                                                              Opacidad: gblOpacidad,
+                                                              Texto: gblSimNombre,
+                                                              Num: 0, Tam: gblTam, Ang: 0
+                                                          }
+                                                      );
+                                                      Set(gblSel, gblContador);
+                                                      Set(gblHayP1, false);
+                                                      Set(gblEstado, gblSimNombre & " colocado.");
+                                                      Set(gblPulso, true);
+                                                      Set(gblPulso, false),
+
+                                                      !gblHayP1,
+                                                      Set(gblP1X, px);
+                                                      Set(gblP1Y, py);
+                                                      // Se guarda tambien la CELDA, no solo el punto:
+                                                      // en el segundo toque hace falta saber de que
+                                                      // celda a que celda va la seleccion para poder
+                                                      // tomar sus esquinas exteriores.
+                                                      Set(gblP1Col, col);
+                                                      Set(gblP1Fil, fil);
+                                                      Set(gblHayP1, true);
+                                                      Set(gblEstado, "Primer punto fijado. Toca la esquina opuesta."),
+
+                                                      gblHerramienta = "crop",
+                                                      Set(gblRecX, sx1);
+                                                      Set(gblRecY, sy1);
+                                                      Set(gblRecW, Max(sx2 - sx1, 80));
+                                                      Set(gblRecH, Max(sy2 - sy1, 80));
+                                                      Set(gblHayP1, false);
+                                                      Set(gblEstado, "Recorte aplicado. 'Borrar todo' lo deshace."),
+
+                                                      true,
+                                                      Set(gblContador, gblContador + 1);
+                                                      Collect(
+                                                          colFormas,
+                                                          {
+                                                              Id: gblContador,
+                                                              Tipo: gblHerramienta,
+                                                              // Rectangulo y elipse cubren el bloque de
+                                                              // celdas completo, borde a borde. Linea y
+                                                              // flecha van de centro a centro, que es lo
+                                                              // que se espera de un trazo.
+                                                              X: If(
+                                                                  gblHerramienta in ["rect", "ellipse"],
+                                                                  sx1,
+                                                                  gblP1X
+                                                              ),
+                                                              Y: If(
+                                                                  gblHerramienta in ["rect", "ellipse"],
+                                                                  sy1,
+                                                                  gblP1Y
+                                                              ),
+                                                              W: If(
+                                                                  gblHerramienta in ["rect", "ellipse"],
+                                                                  sx2 - sx1,
+                                                                  px - gblP1X
+                                                              ),
+                                                              H: If(
+                                                                  gblHerramienta in ["rect", "ellipse"],
+                                                                  sy2 - sy1,
+                                                                  py - gblP1Y
+                                                              ),
+                                                              Color: gblColor, Grosor: gblGrosor,
+                                                              Opacidad: gblOpacidad,
+                                                              Texto: "", Num: 0, Tam: gblTam
+                                                          }
+                                                      );
+                                                      Set(gblSel, gblContador);
+                                                      Set(gblHayP1, false);
+                                                      Set(gblEstado, "Forma " & gblContador & " creada.");
+                                                      Set(gblPulso, true);
+                                                      Set(gblPulso, false)
+                                                      )
+                                                      )
+                                                  )
+                                                PressedFill: =RGBA(255, 255, 255, 0.45)
+                                                RadiusBottomLeft: =0
+                                                RadiusBottomRight: =0
+                                                RadiusTopLeft: =0
+                                                RadiusTopRight: =0
+                                                Text: =""
+                                                Width: |-
+                                                  =imgLienzo_3.Width /
+                                                  Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1)
+                              - penTrazos_3:
+                                  Control: PenInput@2.3.0
+                                  Properties:
+                                    BorderColor: =RGBA(255, 255, 255, 0.6)
+                                    BorderThickness: =1
+                                    Color: =ColorValue(gblColor)
+                                    Height: =imgLienzo_3.Height
+                                    ShowControls: =false
+                                    Size: =gblGrosor
+                                    Visible: =gblHerramienta = "pen" && !IsBlank(gblBase64)
+                                    Width: =imgLienzo_3.Width
+                                    X: =imgLienzo_3.X
+                                    Y: =imgLienzo_3.Y
+                              - lblSinImagen_3:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =RGBA(12, 59, 94, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =60
+                                    Size: =14
+                                    Text: |-
+                                      ="La imagen del proyecto está siendo procesada." &
+                                      Char(10) &
+                                      "Por favor, espere mientras finaliza la carga."
+                                    Visible: =IsBlank(gblBase64)
+                                    Width: =Parent.Width
+                                    Y: =(Parent.Height - Self.Height) / 2
+                        - lblDiag_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 62, 108, 1)
+                              Fill: =RGBA(232, 244, 252, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =72
+                              PaddingLeft: =6
+                              Size: =9
+                              Text: |-
+                                =// Geometria en vivo del lienzo + lo que dejo la carga de
+                                // la imagen. Sirve para comprobar de un vistazo si el
+                                // recorte y el tamano detectado son coherentes.
+                                "rec " & Round(gblRecX, 0) & "," & Round(gblRecY, 0) &
+                                "  " & Round(gblRecW, 0) & "x" & Round(gblRecH, 0) &
+                                "  | lienzo " & Round(imgLienzo_3.Width, 0) & "x" &
+                                Round(imgLienzo_3.Height, 0) & Char(10) &
+                                gblDiagImg & Char(10) & gblDiag
+                              Visible: =gblVerRejilla
+                        - ctnAcciones_3:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =46
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                            Children:
+                              - btnInicioImg_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    OnSelect: |-
+                                      =Set(inicioTimer,false);
+                                      Set(gblNombre,Blank());
+
+                                      Set(varEditarRechazado,false);
+
+                                      Set(varEdición,true);
+
+                                      Set(varIDproySeleccionado,Blank());
+
+                                      Navigate(scrInicio,ScreenTransition.Fade);
+                                      Set(InicioTimerEdicionGuardado,false);
+                                      Refresh(OPPSproyectos);
+                                      Reset(Gallery5);
+                                      Reset(Gallery2);
+                                      Reset(galEditadas_3);
+
+                                      Set(InicioTimerGetPDF,false);
+                                      Set(verContainerAttchments,false);
+                                      Set(InicioTimerEdicionGuardado,false);
+                                      Set(varTimerRecargarIMG,false);
+                                      Set(verContainerAttchments,false);
+
+
+                                      Set(gblBiblioId,Blank());
+                                      Refresh(OPPSproyectos);
+                                      Reset(Gallery2);
+                                      Set(InicioTimerEdicionGuardado,false);
+                                      Set(varAviso,false);
+
+                                      Set(gblNombre,Blank());
+                                      Set(imgFullPath,Blank());
+                                      Set(imgFullPath2,Blank());
+                                      Navigate(scrInicio);
+
+                                      Clear(colEditadas);
+
+                                      Reset(galEditadas_3);
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="< Pantalla de Inicio"
+                                    Tooltip: ="Regresar a la pantalla principal"
+                                    Width: =110
+                              - btnDeshacer_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    OnSelect: |-
+                                      =Collect(
+                                          colTrazos,
+                                          {
+                                              Id: CountRows(colTrazos) + 1,
+                                              Uri: With(
+                                                  { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                                                  Mid(j, 2, Len(j) - 2)
+                                              ),
+                                              RX: gblRecX, RY: gblRecY,
+                                              RW: gblRecW, RH: gblRecH
+                                          }
+                                      );
+                                      Reset(penTrazos_3);
+                                      Set(gblEstado, "Trazos fijados como capa.");
+                                      If(
+                                          !IsEmpty(colTrazos),
+                                          Remove(colTrazos, Last(colTrazos)),
+                                          If(!IsEmpty(colFormas), Remove(colFormas, Last(colFormas)))
+                                      );
+                                      Set(gblSel, 0);
+                                      Set(gblHayP1, false)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Deshacer"
+                              - btnLimpiar_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    OnSelect: |-
+                                      =Clear(colFormas);
+                                      Clear(colTrazos);
+                                      Reset(penTrazos_3);
+                                      Set(gblSel, 0);
+                                      Set(gblNumero, 0);
+                                      Set(gblHayP1, false);
+                                      Set(gblRecX, 0);
+                                      Set(gblRecY, 0);
+                                      Set(gblRecW, gblAncho);
+                                      Set(gblRecH, gblAlto);
+                                      Set(gblEstado, "Lienzo limpio y recorte deshecho.")
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Borrar todo"
+                              - btnFijarTrazos_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    DisplayMode: =If(gblHerramienta = "pen", DisplayMode.Edit, DisplayMode.Disabled)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    OnSelect: |-
+                                      =Collect(
+                                          colTrazos,
+                                          {
+                                              Id: CountRows(colTrazos) + 1,
+                                              Uri: With(
+                                                  { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                                                  Mid(j, 2, Len(j) - 2)
+                                              ),
+                                              RX: gblRecX, RY: gblRecY,
+                                              RW: gblRecW, RH: gblRecH
+                                          }
+                                      );
+                                      Reset(penTrazos_3);
+                                      Set(gblEstado, "Trazos fijados como capa.")
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Fijar trazos"
+                              - btnGuardarEdicion_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    DisplayMode: |-
+                                      =If(
+                                          IsBlank(gblBase64) || CountRows(colEditadas) >= 1,
+                                          DisplayMode.Disabled,
+                                          DisplayMode.Edit
+                                      )
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    OnSelect: |
+                                      =//guardado de trazos
+                                      If(btnFijarTrazos_3.DisplayMode=DisplayMode.Edit,Collect(
+                                          colTrazos,
+                                          {
+                                              Id: CountRows(colTrazos) + 1,
+                                              Uri: With(
+                                                  { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                                                  Mid(j, 2, Len(j) - 2)
+                                              ),
+                                              RX: gblRecX, RY: gblRecY,
+                                              RW: gblRecW, RH: gblRecH
+                                          }
+                                      );
+                                      Reset(penTrazos_3););
+                                      //guardado
+                                      Collect(
+                                          colEditadas,
+                                          {
+                                              Nombre:
+                                      gblNombre & "-" &
+                                      Year(Now()) & "-" &
+                                      Text(Month(Now()), "00") & "-" &
+                                      Text(Day(Now()), "00") & "-" &
+                                      Text(Hour(Now()), "00") & "-" &
+                                      Text(Minute(Now()), "00") & "-" &
+                                      Text(Second(Now()), "00") &
+                                      ".svg",
+                                              Uri: imgLienzo_3.Image,
+                                              Svg: lblSvg_3.Text,
+                                              Formas: JSON(colFormas, JSONFormat.Compact),
+                                              Cuando: Now()
+                                          }
+                                      );
+                                      Set(
+                                          gblEstado,
+                                          "Guardadas " & CountRows(colEditadas) &
+                                          " de 2. Pulsa 'Enviar a OPPSpdf' cuando termines."
+                                      );
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Guardar edición (" & CountRows(colEditadas) & "/1)"
+                              - btnEnviarPdf_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    DisplayMode: =If(CountRows(colEditadas) >= 1, DisplayMode.Edit, DisplayMode.Disabled)
+                                    Fill: =RGBA(0, 62, 108, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    HoverFill: =RGBA(16, 110, 190, 1)
+                                    OnSelect: |-
+                                      =If(
+                                          CountRows(galEditadas_3.AllItems) > 1 ,
+                                          Set(varAviso, true),
+                                          Set(gblConfirmar, true)
+                                      );
+
+                                      Reset(txtNombreDestino_2)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Enviar a OPPSpdf"
+                  - ctnHerramientas_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =0
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =6
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingBottom: =10
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =10
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Width: =340
+                      Children:
+                        - lblHerrTit_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =26
+                              Size: =14
+                              Text: ="1. Herramientas de edición"
+                        - txtTexto_3:
+                            Control: Classic/TextInput@2.3.2
+                            Properties:
+                              BorderColor: =RGBA(200, 200, 200, 1)
+                              Default: =""
+                              Font: =Font.'Segoe UI'
+                              Height: =34
+                              HintText: ="Texto a colocar sobre la imagen"
+                              LayoutMinWidth: =200
+                              OnChange: |-
+                                =If(
+                                    gblSel > 0 && LookUp(colFormas, Id = gblSel, Tipo) = "text",
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { Texto: txtTexto_3.Text }
+                                    )
+                                )
+                              Size: =11
+                              Tooltip: ="Ingrese el texto."
+                              Visible: =If(gblHerramienta="text" || galFormas_3.Selected.Tipo ="text",true,false)
+                        - galHerramientas_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =0
+                              Height: =124
+                              Items: |-
+                                =Table(
+                                    { Cod: "rect",    Nom: "Rectángulo" },
+                                    { Cod: "ellipse", Nom: "Elipse" },
+                                    { Cod: "line",    Nom: "Línea" },
+                                    { Cod: "arrow",   Nom: "Flecha" },
+                                    { Cod: "text",    Nom: "Texto" },
+                                    { Cod: "number",  Nom: "Número" },
+                                    { Cod: "crop",    Nom: "Recortar" },
+                                    { Cod: "pen",     Nom: "Lápiz" }
+                                )
+                              ShowScrollbar: =false
+                              TemplatePadding: =3
+                              TemplateSize: =38
+                              WrapCount: =3
+                            Children:
+                              - btnHerramienta_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(gblHerramienta = ThisItem.Cod, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(gblHerramienta = ThisItem.Cod, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    Font: =Font.'Segoe UI'
+                                    Height: =34
+                                    OnSelect: |-
+                                      =Set(gblHerramienta, ThisItem.Cod);
+                                      Set(gblHayP1, false);
+                                      Set(
+                                          gblEstado,
+                                          Switch(
+                                              ThisItem.Cod,
+                                              "text",   "Escribe el texto abajo y toca donde colocarlo.",
+                                              "number", "Toca donde poner el siguiente numero.",
+                                              "crop",   "Toca dos esquinas para recortar.",
+                                              "pen",    "Dibuja a mano y pulsa 'Fijar trazos'.",
+                                              "Toca dos puntos, inicio y fin de la forma."
+                                          )
+                                      );
+                                      If(gblHerramienta <> "pen",
+                                      Collect(
+                                          colTrazos,
+                                          {
+                                              Id: CountRows(colTrazos) + 1,
+                                              Uri: With(
+                                                  { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                                                  Mid(j, 2, Len(j) - 2)
+                                              ),
+                                              RX: gblRecX, RY: gblRecY,
+                                              RW: gblRecW, RH: gblRecH
+                                          }
+                                      );
+                                      Reset(penTrazos_3);
+                                      Set(gblEstado, "Trazos fijados como capa."))
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =10
+                                    Text: =ThisItem.Nom
+                                    Width: =Parent.TemplateWidth - 6
+                        - lblColorTit_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(12, 59, 94, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              Size: =14
+                              Text: ="Color"
+                        - galColores_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =0
+                              Height: =38
+                              Items: |-
+                                =Table(
+                                    { Hex: "#D13438" }, { Hex: "#FFB900" }, { Hex: "#107C10" },
+                                    { Hex: "#0078D4" }, { Hex: "#003E6C" }, { Hex: "#8764B8" },
+                                    { Hex: "#000000" }, { Hex: "#FFFFFF" }
+                                )
+                              ShowScrollbar: =false
+                              TemplatePadding: =2
+                              TemplateSize: =34
+                              WrapCount: =8
+                            Children:
+                              - rectColor_3:
+                                  Control: Rectangle@2.3.0
+                                  Properties:
+                                    BorderColor: =If(gblColor = ThisItem.Hex, RGBA(0, 0, 0, 1), RGBA(200, 200, 200, 1))
+                                    BorderThickness: =If(gblColor = ThisItem.Hex, 3, 1)
+                                    Fill: =ColorValue(ThisItem.Hex)
+                                    Height: =30
+                                    OnSelect: |-
+                                      =Set(gblColor, ThisItem.Hex);
+                                      If(
+                                          gblSel > 0,
+                                          Patch(
+                                              colFormas,
+                                              LookUp(colFormas, Id = gblSel),
+                                              { Color: ThisItem.Hex }
+                                          )
+                                      )
+                                    Width: =Parent.TemplateWidth - 4
+                        - lblGrosor_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Grosor de línea: " & gblGrosor
+                        - sldGrosor_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =gblGrosor
+                              Height: =25
+                              Max: =Max(Round(gblAlto / 25, 0), 10)
+                              Min: =1
+                              OnChange: |-
+                                =Set(gblGrosor, sldGrosor_3.Value);
+                                If(
+                                    gblSel > 0,
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { Grosor: sldGrosor_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              ValueFill: =RGBA(0, 62, 108, 1)
+                        - lblOpacidad_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Opacidad: " & gblOpacidad & " %"
+                        - sldOpacidad_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =100
+                              Height: =25
+                              Min: =10
+                              OnChange: |-
+                                =Set(gblOpacidad, sldOpacidad_3.Value);
+                                If(
+                                    gblSel > 0,
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { Opacidad: sldOpacidad_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              ValueFill: =RGBA(0, 62, 108, 1)
+                        - lblTamano_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                ="Tamaño del texto y numeración: " & gblTam
+                        - sldTam_3:
+                            Control: Classic/Slider@2.1.0
+                            Properties:
+                              Default: =gblTam
+                              Height: =25
+                              Max: =Max(Round(gblAlto / 4, 0), 40)
+                              Min: =8
+                              OnChange: |-
+                                =Set(gblTam, sldTam_3.Value);
+                                If(
+                                    gblSel > 0,
+                                    Patch(
+                                        colFormas,
+                                        LookUp(colFormas, Id = gblSel),
+                                        { Tam: sldTam_3.Value }
+                                    )
+                                )
+                              RailFill: =RGBA(220, 220, 220, 1)
+                              Reset: =gblPulso
+                              ValueFill: =RGBA(0, 62, 108, 1)
+                        - lblSimbolosTit_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =26
+                              Size: =14
+                              Text: ="Símbolos"
+                        - galSimbolos_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(220, 220, 220, 1)
+                              BorderThickness: =1
+                              Fill: =RGBA(250, 250, 250, 1)
+                              FillPortions: =0
+                              Height: =296
+                              Items: |-
+                                =// Cod  = tipo de forma que se guarda en colFormas.Tipo
+                                // Nom  = texto de la leyenda (se copia a colFormas.Texto)
+                                // Col  = color de relleno
+                                // Icono = dibujo para la miniatura de esta lista, en un
+                                //         lienzo de 44 x 44. El dibujo sobre la imagen y el
+                                //         de la leyenda se generan en lblSvg_3.
+                                Table(
+                                    {
+                                        Cod: "lector",
+                                        Nom: "Lector de acceso (Prox.)",
+                                        Col: "#FFD700",
+                                        Icono: "<rect x='7' y='7' width='30' height='30' fill='#FFD700' stroke='#000000' stroke-width='2'/>"
+                                    },
+                                    {
+                                        Cod: "contacto",
+                                        Nom: "Contacto magnético",
+                                        Col: "#22B14C",
+                                        Icono: "<rect x='7' y='7' width='30' height='30' fill='#22B14C' stroke='#000000' stroke-width='2'/>"
+                                    },
+                                    {
+                                        Cod: "camara",
+                                        Nom: "Cámara fija - Exterior",
+                                        Col: "#D13438",
+                                        Icono: "<polygon points='22,8 36,34 8,34' fill='#D13438' stroke='#000000' stroke-width='2'/>"
+                                    },
+                                    {
+                                        Cod: "camaraI",
+                                        Nom: "Cámara fija - Interior",
+                                        Col: "#00eeff",
+                                        Icono: "<polygon points='22,8 36,34 8,34' fill='#00eeff' stroke='#000000' stroke-width='2'/>"
+                                    },
+                                    {
+                                        Cod: "teclado",
+                                        Nom: "Teclado de alarma",
+                                        Col: "#0078D4",
+                                        Icono: "<circle cx='22' cy='22' r='13' fill='#0078D4' stroke='#000000' stroke-width='2'/>"
+                                    },
+                                    {
+                                        Cod: "sirena",
+                                        Nom: "Sirena de Puerta de Emergencia",
+                                        Col: "#8B2FC9",
+                                        Icono: "<polygon points='22,6 26,17 37,17 28,24 31,35 22,29 13,35 16,24 7,17 18,17' fill='#8B2FC9' stroke='#000000' stroke-width='2'/>"
+                                    },
+                                    {
+                                        Cod: "presencia",
+                                        Nom: "Sensor de presencia",
+                                        Col: "#FFFFFF",
+                                        Icono: "<circle cx='22' cy='22' r='12' fill='none' stroke='#FFFFFF' stroke-width='7'/><circle cx='22' cy='22' r='15' fill='none' stroke='#000000' stroke-width='2'/><circle cx='22' cy='22' r='8' fill='none' stroke='#000000' stroke-width='2'/>"
+                                    }
+                                )
+                              OnSelect: |-
+                                =Set(gblHerramienta, ThisItem.Cod);
+                                Set(gblSimNombre, ThisItem.Nom);
+                                Set(gblSimColor, ThisItem.Col);
+                                Set(gblHayP1, false);
+                                Set(
+                                    gblEstado,
+                                    "Toca una celda para colocar: " & ThisItem.Nom
+                                )
+                              TemplatePadding: =2
+                              TemplateSize: =46
+                              Width: =Parent.Width-200
+                            Children:
+                              - rectSelSim_3:
+                                  Control: Rectangle@2.3.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Fill: |-
+                                      =If(
+                                          gblHerramienta = ThisItem.Cod,
+                                          RGBA(0, 62, 108, 0.16),
+                                          RGBA(0, 0, 0, 0)
+                                      )
+                                    Height: =Parent.TemplateHeight
+                                    OnSelect: =Select(Parent)
+                                    Width: =Parent.TemplateWidth
+                              - imgSimIcono_3:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Height: =44
+                                    Image: |-
+                                      ="data:image/svg+xml;utf8," &
+                                      EncodeUrl(
+                                          "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>" &
+                                          ThisItem.Icono &
+                                          "</svg>"
+                                      )
+                                    OnSelect: =Select(Parent)
+                                    Width: =28
+                                    X: =12
+                                    Y: =2
+                              - lblSimNom_3:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: |-
+                                      =If(
+                                          gblHerramienta = ThisItem.Cod,
+                                          RGBA(0, 62, 108, 1),
+                                          RGBA(50, 49, 48, 1)
+                                      )
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =44
+                                    OnSelect: =Select(Parent)
+                                    PaddingLeft: =6
+                                    Size: =9
+                                    Text: =ThisItem.Nom
+                                    Width: =Parent.TemplateWidth - 52
+                                    X: =52
+                                    Y: =1
+                        - lblLeyendaTit_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =26
+                              Size: =14
+                              Text: |-
+                                ="Leyenda (" &
+                                CountRows(
+                                    Distinct(
+                                        Filter(
+                                            colFormas,
+                                            Tipo in [
+                                                "lector", "contacto", "camara", "camaraI",
+                                                "teclado", "sirena", "presencia"
+                                            ]
+                                        ),
+                                        Tipo
+                                    )
+                                ) & ")"
+                        - btnVerLeyenda_3:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 62, 108, 1)
+                              Color: =If(gblVerLeyenda, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                              Fill: =If(gblVerLeyenda, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                              Font: =Font.'Segoe UI'
+                              Height: =30
+                              OnSelect: =Set(gblVerLeyenda, !gblVerLeyenda)
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =10
+                              Text: =If(gblVerLeyenda, "Leyenda visible", "Leyenda oculta")
+                              Tooltip: ="La leyenda se dibuja dentro del SVG, así que viaja con la imagen al guardarla."
+                        - galLeyEsquina_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =0
+                              Height: =72
+                              Items: |-
+                                =Table(
+                                    { Cod: "SI", Nom: "Sup. izq." },
+                                    { Cod: "SD", Nom: "Sup. der." },
+                                    { Cod: "II", Nom: "Inf. izq." },
+                                    { Cod: "ID", Nom: "Inf. der." }
+                                )
+                              ShowScrollbar: =false
+                              TemplatePadding: =3
+                              TemplateSize: =34
+                              WrapCount: =2
+                            Children:
+                              - btnLeyEsquina_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(gblLeyEsquina = ThisItem.Cod, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(gblLeyEsquina = ThisItem.Cod, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    Font: =Font.'Segoe UI'
+                                    Height: =30
+                                    OnSelect: =Set(gblLeyEsquina, ThisItem.Cod)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =10
+                                    Text: =ThisItem.Nom
+                                    Width: =Parent.TemplateWidth - 6
+                        - galLeyTam_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =0
+                              Height: =36
+                              Items: |-
+                                =Table(
+                                    { Px: 75,  Nom: "Peq." },
+                                    { Px: 100, Nom: "Med." },
+                                    { Px: 135, Nom: "Gr." }
+                                )
+                              ShowScrollbar: =false
+                              TemplatePadding: =3
+                              TemplateSize: =34
+                              WrapCount: =3
+                            Children:
+                              - btnLeyTam_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(gblLeyTam = ThisItem.Px, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(gblLeyTam = ThisItem.Px, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    Font: =Font.'Segoe UI'
+                                    Height: =30
+                                    OnSelect: =Set(gblLeyTam, ThisItem.Px)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =10
+                                    Text: =ThisItem.Nom
+                                    Width: =Parent.TemplateWidth - 6
+                        - lblRejilla_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              Size: =11
+                              Text: |-
+                                =// Estaba comentada y apuntaba a imgLienzo_1, que no existe
+                                // en esta pantalla (el control se llama imgLienzo_2).
+                                With(
+                                    {
+                                        nc: Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1),
+                                        nf: Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1)
+                                    },
+                                    "Rejilla " & nc & " x " & nf & " celdas de " &
+                                    Round(imgLienzo_3.Width / nc, 1) & " x " &
+                                    Round(imgLienzo_3.Height / nf, 1) & " px"
+                                )
+                              Visible: =gblVerRejilla
+                        - galPrecision_3:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              FillPortions: =0
+                              Height: =36
+                              Items: |-
+                                =Table(
+                                    { Px: 20, Nom: "20 px" },
+                                    { Px: 30, Nom: "30 px" },
+                                    { Px: 40, Nom: "40 px" }
+                                )
+                              ShowScrollbar: =false
+                              TemplatePadding: =3
+                              TemplateSize: =34
+                              WrapCount: =3
+                            Children:
+                              - btnPrecision_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(gblCelda = ThisItem.Px, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(gblCelda = ThisItem.Px, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    Font: =Font.'Segoe UI'
+                                    Height: =30
+                                    OnSelect: |-
+                                      =Set(gblCelda, ThisItem.Px);
+                                      Set(
+                                          gblEstado,
+                                          "Celda de " & ThisItem.Px & " px en pantalla."
+                                      )
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =10
+                                    Text: =ThisItem.Nom
+                                    Width: =Parent.TemplateWidth - 6
+                        - btnVerRejilla_3:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 62, 108, 1)
+                              Color: =If(gblVerRejilla, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                              Fill: =If(gblVerRejilla, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                              Font: =Font.'Segoe UI'
+                              Height: =30
+                              OnSelect: =Set(gblVerRejilla, !gblVerRejilla)
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =10
+                              Text: ="Ver cuadrícula"
+                              Tooltip: ="Dibuja la rejilla sobre la imagen para comprobar que coincide con los toques"
+      - ctnConfirmar_2:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.45)
+            Height: =Parent.Height
+            Visible: =gblConfirmar
+            Width: =Parent.Width
+          Children:
+            - ctnConfCard_2:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: =555
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Visible: =gblConfirmar
+                  Width: =627
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                Children:
+                  - lblConfTit_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 48, 84, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        Size: =15
+                        Text: ="Confirmar la creación de " & If(CountRows(colEditadas)<2,"una imagen ", CountRows(colEditadas) & " imágenes "," imagen")
+                  - lblRutaSel_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(232, 244, 252, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =32
+                        PaddingLeft: =6
+                        Size: =10
+                        Text: |-
+                          ="Destino: " 
+
+
+                          &
+
+                          Left(
+                              imgFullPath,
+                              Len(imgFullPath) - Len(Last(Split(imgFullPath, "/")).Value)
+                          ) & txtNombreDestino_2.Text & ".svg"
+
+                          //If(IsBlank(gblRutaDestino),"(raiz de la biblioteca)",gblRutaDestino)
+                  - lblConfNombre_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(50, 49, 48, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =22
+                        Size: =11
+                        Text: ="Nombre del archivo (sin extensión)"
+                  - txtNombreDestino_2:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        Default: =gblNombre
+                        DisplayMode: |-
+                          =If(varEdición=true,
+
+                          DisplayMode.Disabled, DisplayMode.Edit)
+                        Font: =Font.'Segoe UI'
+                        Height: =34
+                        HintText: |-
+                          ="Nombre del archivo sin: ""."" ni ""/""."
+                        OnChange: |-
+                          =If(
+                              Or(
+                                  "/" in Self.Text
+                              ),
+                              Reset(Self) && Notify("Solo se permiten nombres que no contengan los siguientes caracteres '/'",NotificationType.Error)
+                          )
+                        Size: =11
+                  - lblConfFinal_2:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(232, 244, 252, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =24
+                        PaddingLeft: =6
+                        Size: =10
+                        Text: |-
+                          ="Se enviará como: " &
+                          With(
+                              { n: Trim(txtNombreDestino_2.Text) },
+                              If(
+                                  IsBlank(n),
+                                  gblNombre,
+                                  If(EndsWith(Lower(n), ".svg"), Left(n, Len(n) - 4), n)
+                              )
+                          ) & ".svg" &
+                          If(CountRows(colEditadas) > 1, " y ...-2.svg", "")
+                  - lblConfTit_4:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 48, 84, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =30
+                        Size: =12
+                        Text: ="Comentario de edición"
+                  - RichTextEditor1:
+                      Control: RichTextEditor@2.7.0
+                      Properties:
+                        BorderColor: =RGBA(245, 245, 245, 1)
+                        Default: |-
+                          ="Archivo editado: " & txtNombreDestino_2.Text
+                        Height: |-
+                          =lblConfTit_2.Height +
+                          lblRutaSel_2.Height +
+                          lblConfNombre_2.Height +
+                          txtNombreDestino_2.Height +
+                          lblConfFinal_2.Height +
+                          lblConfTit_4.Height+ctnConfBotones_2.Height+27
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                  - ctnConfBotones_2:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =40
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                      Children:
+                        - btnConfCancelar_2:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 62, 108, 1)
+                              Color: =RGBA(0, 62, 108, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =38
+                              LayoutMinWidth: =10
+                              OnSelect: |-
+                                =Set(gblConfirmar, false);
+                                Set(varEditarRechazado,false);
+                                Set(verContainerAttchments,false);
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =11
+                              Text: ="Cancelar"
+                        - btnConfEnviar_2:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 62, 108, 1)
+                              Color: =RGBA(255, 255, 255, 1)
+                              DisplayMode: |-
+                                =If(
+                                    CountRows(colEditadas) >= 1,
+                                    DisplayMode.Edit,
+                                    DisplayMode.Disabled
+                                )
+                              Fill: =RGBA(0, 62, 108, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =38
+                              HoverFill: =RGBA(16, 110, 190, 1)
+                              LayoutMinWidth: =10
+                              OnSelect: "=Set(varEditarRechazado,false);\nSet(verContainerAttchments,false);\n\nIf(\n    IsBlank(txtNombreDestino_2.Text) || IsBlank(Trim(txtNombreDestino_2.Text)),\n    Notify(\n        \"Favor de completar/corregir el campo del Nombre del archivo\",\n        NotificationType.Error\n    ),\n    \n    Set(varNombreEnviada,galEditadas_3);\n\n    With(\n        {\n            b: With(\n                { n: Trim(txtNombreDestino_2.Text) },\n                If(\n                    IsBlank(n),\n                    gblNombre,\n                    If(\n                        EndsWith(Lower(n), \".svg\"),\n                        Left(n, Len(n) - 4),\n                        n\n                    )\n                )\n            ),\n            r: Left(\n                imgFullPath2,\n                Len(imgFullPath2) - Len(Last(Split(imgFullPath2, \"/\")).Value)\n            )\n        },\n\n        If(\n            CountRows(\n                Filter(\n                    OPPSrepositorio,\n                    ProyID.Value = varProyIDeditado &&\n                    Lower('File name with extension') =\n                    Lower(\n                        b & If(varEdición=true,\".svg\",\"_img.svg\")\n                    )\n                )\n            ) > 0,\n\n            Notify(\n                \"Ya existe un archivo con ese nombre. Debe cambiar el nombre antes de continuar.\",\n                NotificationType.Error\n            ),\n\n            OPPSpdf.Run(\n                b & If(varEdición=true,\".svg\",\"_img.svg\"),\n                First(colEditadas).Svg,\n                If(CountRows(colEditadas) > 1, b & \"-2.svg\", \"\"),\n                If(CountRows(colEditadas) > 1, Last(colEditadas).Svg, \"\"),\n                r,\n                varProyIDeditado,\n                varIdentifier,\n                Lower(User().Email),\n                RichTextEditor1.HtmlText,\n                varUserUnidad,\n                Label4_4.Text\n            );\n\n            Set(gblRutaDestino, r);\n            Set(gblConfirmar, false);\n\n            Set(\n                gblEstado,\n                \"Enviadas \" & CountRows(colEditadas) &\n                \" imagen(es) a OPPSpdf como \" & b & \".svg\"\n            );\n\n            Notify(\n                \"Archivo editado creado en la carpeta asociada.\",\n                NotificationType.Success\n            );\n\n            Set(gblNombre,Blank());\n            Set(imgFullPath,Blank());\n            Set(imgFullPath2,Blank());\n\n            Navigate(scrInicio);\n\n            Clear(colEditadas);\n\n            Reset(galEditadas_3)\n        )\n    )\n)"
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =11
+                              Text: ="Enviar"
+                        - Button1:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =btnConfEnviar_2.BorderColor
+                              Color: =btnConfEnviar_2.BorderColor
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =btnConfEnviar_2.Height
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(255, 255, 255, 1)
+                              HoverFill: =RGBA(16, 110, 190, 1)
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =10
+                              OnSelect: |-
+                                =Set(varEditarRechazado,false);
+                                Set(verContainerAttchments,false);
+
+                                If(
+                                    IsBlank(txtNombreDestino_2.Text) || IsBlank(Trim(txtNombreDestino_2.Text)),
+                                    Notify(
+                                        "Favor de completar/corregir el campo del Nombre del archivo",
+                                        NotificationType.Error
+                                    ),
+
+                                    Set(varNombreEnviada,galEditadas_3);
+
+                                    With(
+                                        {
+                                            b: With(
+                                                { n: Trim(txtNombreDestino_2.Text) },
+                                                If(
+                                                    IsBlank(n),
+                                                    gblNombre,
+                                                    If(
+                                                        EndsWith(Lower(n), ".svg"),
+                                                        Left(n, Len(n) - 4),
+                                                        n
+                                                    )
+                                                )
+                                            ),
+                                            r: Left(
+                                                imgFullPath2,
+                                                Len(imgFullPath2) - Len(Last(Split(imgFullPath2, "/")).Value)
+                                            )
+                                        },
+
+                                        If(
+                                            CountRows(
+                                                Filter(
+                                                    OPPSrepositorio,
+                                                    ProyID.Value = varProyIDeditado &&
+                                                    Lower('File name with extension') =
+                                                    Lower(b & "_img.svg")
+                                                )
+                                            ) > 0,
+
+                                            Notify(
+                                                "Ya existe un archivo con ese nombre. Debe cambiar el nombre antes de continuar.",
+                                                NotificationType.Error
+                                            ),
+
+                                            OPPSpdf.Run(
+                                                b & "_img.svg",
+                                                First(colEditadas).Svg,
+                                                If(CountRows(colEditadas) > 1, b & "-2.svg", ""),
+                                                If(CountRows(colEditadas) > 1, Last(colEditadas).Svg, ""),
+                                                r,
+                                                varProyIDeditado,
+                                                varIdentifier,
+                                                Lower(User().Email),
+                                                RichTextEditor1.HtmlText,
+                                                varUserUnidad,
+                                                Label4_4.Text
+                                            );
+
+                                            Set(gblRutaDestino, r);
+                                            Set(gblConfirmar, false);
+
+                                            Set(
+                                                gblEstado,
+                                                "Enviadas " & CountRows(colEditadas) &
+                                                " imagen(es) a OPPSpdf como " & b & ".svg"
+                                            );
+
+                                            Notify(
+                                                "Archivo editado creado en la carpeta asociada.",
+                                                NotificationType.Success
+                                            );
+
+                                            Set(gblNombre,Blank());
+                                            Set(imgFullPath,Blank());
+                                            Set(imgFullPath2,Blank());
+
+                                            Reset(galEditadas_3);
+
+                                            Navigate(
+                                                scrEditorPdf,
+                                                ScreenTransition.Fade,
+                                                {
+                                                    varDisplayNamePDF: Label10.Text,
+                                                    varProyIDeditadoPDF: varProyIDeditado,
+                                                    varIdGetPDF: varIdentifier,
+                                                    InicioTimerPDF: true
+                                                }
+                                            );
+
+                                            Clear(colEditadas);
+
+                                            Reset(galEditadas_3)
+                                        )
+                                    )
+                                )
+                              PressedBorderColor: =RGBA(0, 69, 120, 1)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(16, 110, 190, 1)
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =11
+                              Text: ="Editar otra pág y enviar"
+                              Visible: =If(Lower(Label4_4.Text)="pdf", true , false )
+                              Width: =btnConfEnviar_2.Width
+      - lblSvg_3:
+          Control: Label@2.5.1
+          Properties:
+            Height: =1
+            Size: =1
+            Text: |-
+              =If(
+                  IsBlank(gblBase64),
+                  "",
+                  "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' " &
+                  "width='" & Round(gblRecW, 0) & "' height='" & Round(gblRecH, 0) &
+                  "' viewBox='" & Round(gblRecX, 0) & " " & Round(gblRecY, 0) & " " &
+                  Round(gblRecW, 0) & " " & Round(gblRecH, 0) & "'>" &
+
+                  If(
+                      gblFondoLienzo = "none",
+                      "",
+                      "<rect x='" & Round(gblRecX, 0) & "' y='" & Round(gblRecY, 0) &
+                      "' width='" & Round(gblRecW, 0) & "' height='" & Round(gblRecH, 0) &
+                      "' fill='" & gblFondoLienzo & "'/>"
+                  ) &
+
+                  // ======================== FONDO ========================
+                  // Un unico camino para svg, png y jpg: siempre una capa
+                  // <image> que ocupa la caja COMPLETA del lienzo y se encaja
+                  // dentro con preserveAspectRatio='xMidYMid meet'. Lo que
+                  // sobra queda como margen (arriba y abajo, o a los lados)
+                  // del color de gblFondoLienzo, que se pinto justo antes.
+                  //
+                  // Antes el marcado <svg> de la biblioteca se anidaba tal
+                  // cual como primera capa. Un <svg> dentro de otro decide su
+                  // tamano con sus propios atributos width/height, o con su
+                  // ausencia, y cada motor lo resuelve a su manera: el visor
+                  // del editor lo pintaba de una forma y el que genera el
+                  // archivo final de otra. Las formas coincidian al dibujar y
+                  // salian corridas en el resultado. Metido en <image> el
+                  // encaje esta definido igual en todos los motores, y ya no
+                  // hace falta adivinar el tamano original del archivo.
+                  //
+                  // El marcado <svg> se pasa como data URI codificado. Sin
+                  // EncodeUrl romperia el atributo xlink:href (ese era el
+                  // motivo por el que se habia optado por anidarlo).
+                  "<image x='0' y='0' width='" & Round(gblAncho, 0) &
+                  "' height='" & Round(gblAlto, 0) &
+                  "' preserveAspectRatio='xMidYMid meet' xlink:href='" &
+                  If(
+                      gblFondoEsSvg,
+                      "data:image/svg+xml;utf8," & EncodeUrl(gblBase64),
+                      gblBase64
+                  ) &
+                  "'/>" &
+
+                  If(
+                      !gblHayP1,
+                      "",
+                      With(
+                          {
+                              mx: Round(gblP1X, 0),
+                              my: Round(gblP1Y, 0),
+                              mr: Round(Max(gblRecW, gblRecH) / 60, 0),
+                              mg: Max(Round(Max(gblRecW, gblRecH) / 400, 0), 1)
+                          },
+                          "<circle cx='" & mx & "' cy='" & my & "' r='" & mr &
+                          "' fill='none' stroke='#00E5FF' stroke-width='" & mg & "'/>" &
+                          "<line x1='" & (mx - mr) & "' y1='" & my & "' x2='" & (mx + mr) &
+                          "' y2='" & my & "' stroke='#00E5FF' stroke-width='" & mg & "'/>" &
+                          "<line x1='" & mx & "' y1='" & (my - mr) & "' x2='" & mx &
+                          "' y2='" & (my + mr) & "' stroke='#00E5FF' stroke-width='" & mg & "'/>"
+                      )
+                  ) &
+
+                  Concat(
+                      colTrazos,
+                      // Cada trazo se repinta en la ventana que estaba activa
+                      // al capturarlo. Los trazos antiguos (sin RW/RH) caen al
+                      // lienzo completo, que es donde se tomaron.
+                      With(
+                          {
+                              tx: If(ThisRecord.RW > 0, ThisRecord.RX, 0),
+                              ty: If(ThisRecord.RW > 0, ThisRecord.RY, 0),
+                              tw: If(ThisRecord.RW > 0, ThisRecord.RW, gblAncho),
+                              th: If(ThisRecord.RH > 0, ThisRecord.RH, gblAlto),
+                              u:  ThisRecord.Uri
+                          },
+                          "<image x='" & Round(tx, 0) & "' y='" & Round(ty, 0) &
+                          "' width='" & Round(tw, 0) & "' height='" & Round(th, 0) &
+                          "' preserveAspectRatio='none' xlink:href='" & u & "'/>"
+                      ),
+                      ""
+                  ) &
+
+                  Concat(
+                      colFormas,
+                      With(
+                          {
+                              tp: ThisRecord.Tipo,
+                              tx: ThisRecord.Texto,
+                              nu: ThisRecord.Num,
+                              col: ThisRecord.Color,
+                              x1: Round(ThisRecord.X, 0),
+                              y1: Round(ThisRecord.Y, 0),
+                              x2: Round(ThisRecord.X + ThisRecord.W, 0),
+                              y2: Round(ThisRecord.Y + ThisRecord.H, 0),
+                              rx: Round(Min(ThisRecord.X, ThisRecord.X + ThisRecord.W), 0),
+                              ry: Round(Min(ThisRecord.Y, ThisRecord.Y + ThisRecord.H), 0),
+                              rw: Round(Abs(ThisRecord.W), 0),
+                              rh: Round(Abs(ThisRecord.H), 0),
+                              cx: Round(ThisRecord.X + ThisRecord.W / 2, 0),
+                              cy: Round(ThisRecord.Y + ThisRecord.H / 2, 0),
+                              ax: Round(Abs(ThisRecord.W) / 2, 0),
+                              ay: Round(Abs(ThisRecord.H) / 2, 0),
+                              gr: Round(ThisRecord.Grosor, 0),
+                              tm: Round(ThisRecord.Tam, 0),
+                              rn: Round(ThisRecord.Tam / 1.6, 0),
+                              ang: Round(Degrees(Atan2(ThisRecord.W, ThisRecord.H)), 0),
+                              esc: Round(Max(ThisRecord.Grosor, 2) / 2, 0),
+                              // --- valores para los simbolos (X e Y son su centro) ---
+                              s: Round(Max(Abs(ThisRecord.W), 4), 0),
+                              sh: Round(Max(Abs(ThisRecord.H), 4), 0),
+                              rot: Round(Coalesce(ThisRecord.Ang, 0), 0),
+                              bw: Max(Round(Max(Abs(ThisRecord.W), 8) / 12, 0), 1),
+                              op: If(
+                                  ThisRecord.Opacidad >= 100,
+                                  "1",
+                                  "0." & Right("00" & Round(ThisRecord.Opacidad, 0), 2)
+                              )
+                          },
+                          Switch(
+                              tp,
+
+                              "rect",
+                              "<rect x='" & rx & "' y='" & ry & "' width='" & rw & "' height='" & rh &
+                              "' fill='none' stroke='" & col & "' stroke-width='" & gr &
+                              "' stroke-opacity='" & op & "'/>",
+
+                              "ellipse",
+                              "<ellipse cx='" & cx & "' cy='" & cy & "' rx='" & ax & "' ry='" & ay &
+                              "' fill='none' stroke='" & col & "' stroke-width='" & gr &
+                              "' stroke-opacity='" & op & "'/>",
+
+                              "line",
+                              "<line x1='" & x1 & "' y1='" & y1 & "' x2='" & x2 & "' y2='" & y2 &
+                              "' stroke='" & col & "' stroke-width='" & gr &
+                              "' stroke-linecap='round' stroke-opacity='" & op & "'/>",
+
+                              "arrow",
+                              "<line x1='" & x1 & "' y1='" & y1 & "' x2='" & x2 & "' y2='" & y2 &
+                              "' stroke='" & col & "' stroke-width='" & gr &
+                              "' stroke-linecap='round' stroke-opacity='" & op & "'/>" &
+                              "<polygon points='0,-3 6,0 0,3' fill='" & col &
+                              "' fill-opacity='" & op & "' transform='translate(" & x2 & "," & y2 &
+                              ") rotate(" & ang & ") scale(" & esc & ")'/>",
+
+                              "text",
+                              "<text x='" & x1 & "' y='" & y1 &
+                              "' font-family='Segoe UI, Arial, sans-serif' font-size='" & tm &
+                              "' font-weight='bold' fill='" & col & "' fill-opacity='" & op &
+                              "' dominant-baseline='central'>" & EncodeHTML(tx) & "</text>",
+
+                              "number",
+                              "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & rn & "' fill='" & col &
+                              "' fill-opacity='" & op & "' stroke='#FFFFFF' stroke-width='3'/>" &
+                              "<text x='" & x1 & "' y='" & y1 &
+                              "' font-family='Segoe UI, Arial, sans-serif' font-size='" & tm &
+                              "' font-weight='bold' fill='#FFFFFF' text-anchor='middle'" &
+                              " dominant-baseline='central'>" & nu & "</text>",
+
+                              // ---------------- Simbolos ----------------
+                              // Todos se dibujan centrados en (X, Y) y con el borde negro
+                              // proporcional al tamano, para que se vean igual de bien
+                              // en una celda de rejilla que agrandados.
+
+                              "lector",
+                              "<rect x='" & Round(ThisRecord.x1 - s / 2, 0) &
+                              "' y='" & Round(ThisRecord.y1 - sh / 2, 0) &
+                              "' width='" & s & "' height='" & sh &
+                              "' fill='" & col & "' fill-opacity='" & op &
+                              "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                              "contacto",
+                              "<rect x='" & Round(ThisRecord.x1 - s / 2, 0) &
+                              "' y='" & Round(ThisRecord.y1 - sh / 2, 0) &
+                              "' width='" & s & "' height='" & sh &
+                              "' fill='" & col & "' fill-opacity='" & op &
+                              "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                              "camara",
+                              "<polygon points='0," & Round(-sh / 2, 0) & " " &
+                              Round(s / 2, 0) & "," & Round(sh / 2, 0) & " " &
+                              Round(-s / 2, 0) & "," & Round(sh / 2, 0) &
+                              "' fill='" & col & "' fill-opacity='" & op &
+                              "' stroke='#000000' stroke-width='" & bw &
+                              "' transform='translate(" & x1 & "," & y1 &
+                              ") rotate(" & rot & ")'/>",
+
+                              // Mismo triangulo que "camara". Se distingue por
+                              // el color, que viene de Col en galSimbolos_3.
+                              "camaraI",
+                              "<polygon points='0," & Round(-sh / 2, 0) & " " &
+                              Round(s / 2, 0) & "," & Round(sh / 2, 0) & " " &
+                              Round(-s / 2, 0) & "," & Round(sh / 2, 0) &
+                              "' fill='" & col & "' fill-opacity='" & op &
+                              "' stroke='#000000' stroke-width='" & bw &
+                              "' transform='translate(" & x1 & "," & y1 &
+                              ") rotate(" & rot & ")'/>",
+
+                              "teclado",
+                              "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & Round(s / 2, 0) &
+                              "' fill='" & col & "' fill-opacity='" & op &
+                              "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                              "sirena",
+                              // Estrella de 5 puntas: 10 vertices alternando radio
+                              // exterior (s/2) e interior (19 % de s).
+                              "<polygon points='" &
+                              Concat(
+                                  Sequence(10, 0),
+                                  With(
+                                      {
+                                          a: Radians(-90 + ThisRecord.Value * 36 + rot),
+                                          rr: If(
+                                              Mod(ThisRecord.Value, 2) = 0,
+                                              s / 2,
+                                              s * 19 / 100
+                                          )
+                                      },
+                                      Round(x1 + rr * Cos(a), 0) & "," &
+                                      Round(y1 + rr * Sin(a), 0)
+                                  ),
+                                  " "
+                              ) &
+                              "' fill='" & col & "' fill-opacity='" & op &
+                              "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                              "presencia",
+                              // Anillo: el centro queda transparente porque el color
+                              // se pinta como TRAZO de un circulo intermedio, no como
+                              // relleno. Los dos bordes negros son otros dos circulos.
+                              With(
+                                  { ro: Round(s / 2, 0), ri: Round(s / 4, 0) },
+                                  "<circle cx='" & x1 & "' cy='" & y1 &
+                                  "' r='" & Round((ro + ri) / 2, 0) &
+                                  "' fill='none' stroke='" & col &
+                                  "' stroke-opacity='" & op &
+                                  "' stroke-width='" & Max(ro - ri, 1) & "'/>" &
+                                  "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & ro &
+                                  "' fill='none' stroke='#000000' stroke-width='" & bw & "'/>" &
+                                  "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & ri &
+                                  "' fill='none' stroke='#000000' stroke-width='" & bw & "'/>"
+                              ),
+
+                              ""
+                          )
+                      ),
+                      ""
+                  ) &
+
+                  If(
+                      !gblVerRejilla,
+                      "",
+                      With(
+                          {
+                              nc: Max(RoundDown(imgLienzo_3.Width / gblCelda, 0), 1),
+                              nf: Max(RoundDown(imgLienzo_3.Height / gblCelda, 0), 1),
+                              gl: Max(Round(gblRecW / Max(imgLienzo_3.Width, 1), 0), 1)
+                          },
+                          Concat(
+                              Sequence(nc + 1, 0),
+                              "<line x1='" & Round(gblRecX + Value * gblRecW / nc, 0) &
+                              "' y1='" & Round(gblRecY, 0) &
+                              "' x2='" & Round(gblRecX + Value * gblRecW / nc, 0) &
+                              "' y2='" & Round(gblRecY + gblRecH, 0) &
+                              "' stroke='#00E5FF' stroke-opacity='0.45' stroke-width='" & gl & "'/>",
+                              ""
+                          ) &
+                          Concat(
+                              Sequence(nf + 1, 0),
+                              "<line x1='" & Round(gblRecX, 0) &
+                              "' y1='" & Round(gblRecY + Value * gblRecH / nf, 0) &
+                              "' x2='" & Round(gblRecX + gblRecW, 0) &
+                              "' y2='" & Round(gblRecY + Value * gblRecH / nf, 0) &
+                              "' stroke='#00E5FF' stroke-opacity='0.45' stroke-width='" & gl & "'/>",
+                              ""
+                          )
+                      )
+                  ) &
+
+                  // ======================= LEYENDA =======================
+                  // Una fila por tipo de simbolo colocado. El nombre sale de la
+                  // columna Texto de la primera forma de ese tipo.
+                  // Todas las medidas se calculan sobre gblRecW, es decir sobre el
+                  // ancho de lo que se esta mostrando: asi la leyenda ocupa siempre
+                  // la misma proporcion y se ve del mismo tamano en pantalla, sea la
+                  // imagen de 800 o de 4000 px, y no cambia si agrandas los simbolos.
+                  If(
+                      !gblVerLeyenda,
+                      "",
+                      With(
+                          {
+                              sim: Distinct(
+                                  Filter(
+                                      colFormas,
+                                      Tipo in [
+                                          "lector", "contacto", "camara", "camaraI",
+                                          "teclado", "sirena", "presencia"
+                                      ]
+                                  ),
+                                  Tipo
+                              )
+                          },
+                          If(
+                              CountRows(sim) = 0,
+                              "",
+                              With(
+                                  {
+                                      n: CountRows(sim),
+                                      fh: Max(Round(gblRecW * gblLeyTam / 3000, 0), 10),
+                                      pd: Max(Round(gblRecW * gblLeyTam / 12000, 0), 3),
+                                      bl: Max(Round(gblRecW / 900, 0), 1)
+                                  },
+                                  With(
+                                      {
+                                          fs: Max(Round(fh * 58 / 100, 0), 7),
+                                          ic: Max(Round(fh * 68 / 100, 0), 8),
+                                          lh: n * fh + pd * 2,
+                                          largo: Max(
+                                              sim,
+                                              Len(
+                                                  LookUp(
+                                                      colFormas,
+                                                      Tipo = ThisRecord.Tipo,
+                                                      Texto
+                                                  )
+                                              )
+                                          )
+                                      },
+                                      With(
+                                          {
+                                              lw: pd * 3 + ic +
+                                                  Round(largo * fs * 56 / 100, 0)
+                                          },
+                                          With(
+                                              {
+                                                  lx: If(
+                                                      gblLeyEsquina = "ID" ||
+                                                      gblLeyEsquina = "SD",
+                                                      Round(gblRecX + gblRecW - lw - pd, 0),
+                                                      Round(gblRecX + pd, 0)
+                                                  ),
+                                                  ly: If(
+                                                      gblLeyEsquina = "SI" ||
+                                                      gblLeyEsquina = "SD",
+                                                      Round(gblRecY + pd, 0),
+                                                      Round(gblRecY + gblRecH - lh - pd, 0)
+                                                  )
+                                              },
+                                              "<rect x='" & lx & "' y='" & ly &
+                                              "' width='" & lw+15 & "' height='" & lh &
+                                              "' rx='" & pd &
+                                              "' fill='#FFFFFF' fill-opacity='0.60'" &
+                                              " stroke='#000000' stroke-width='" & bl+2 & "'/>" &
+                                              Concat(
+                                                  Sequence(n, 0),
+                                                  With(
+                                                      {
+                                                          cod: Index(sim, ThisRecord.Value + 1).Value,
+                                                          iy: ly + pd +
+                                                              Round(
+                                                                  ThisRecord.Value * fh + fh / 2,
+                                                                  0
+                                                              ),
+                                                          icx: lx + pd + Round(ic / 2, 0),
+                                                          h: Round(ic / 2, 0),
+                                                          b: Max(Round(ic / 12, 0), 1)
+                                                      },
+                                                      With(
+                                                          {
+                                                              cc: LookUp(
+                                                                  colFormas,
+                                                                  Tipo = cod,
+                                                                  Color
+                                                              ),
+                                                              nm: LookUp(
+                                                                  colFormas,
+                                                                  Tipo = cod,
+                                                                  Texto
+                                                              )
+                                                          },
+                                                          Switch(
+                                                              cod,
+
+                                                              "lector",
+                                                              "<rect x='" & (icx - h) &
+                                                              "' y='" & (iy - h) &
+                                                              "' width='" & (h * 2) &
+                                                              "' height='" & (h * 2) &
+                                                              "' fill='" & cc &
+                                                              "' stroke='#000000' stroke-width='" &
+                                                              b & "'/>",
+
+                                                              "contacto",
+                                                              "<rect x='" & (icx - h) &
+                                                              "' y='" & (iy - h) &
+                                                              "' width='" & (h * 2) &
+                                                              "' height='" & (h * 2) &
+                                                              "' fill='" & cc &
+                                                              "' stroke='#000000' stroke-width='" &
+                                                              b & "'/>",
+
+                                                              "camara",
+                                                              "<polygon points='" & icx & "," &
+                                                              (iy - h) & " " & (icx + h) & "," &
+                                                              (iy + h) & " " & (icx - h) & "," &
+                                                              (iy + h) & "' fill='" & cc &
+                                                              "' stroke='#000000' stroke-width='" &
+                                                              b & "'/>",
+
+                                                              "camaraI",
+                                                              "<polygon points='" & icx & "," &
+                                                              (iy - h) & " " & (icx + h) & "," &
+                                                              (iy + h) & " " & (icx - h) & "," &
+                                                              (iy + h) & "' fill='" & cc &
+                                                              "' stroke='#000000' stroke-width='" &
+                                                              b & "'/>",
+
+                                                              "teclado",
+                                                              "<circle cx='" & icx & "' cy='" & iy &
+                                                              "' r='" & h & "' fill='" & cc &
+                                                              "' stroke='#000000' stroke-width='" &
+                                                              b & "'/>",
+
+                                                              "sirena",
+                                                              "<polygon points='" &
+                                                              Concat(
+                                                                  Sequence(10, 0),
+                                                                  With(
+                                                                      {
+                                                                          a: Radians(
+                                                                              -90 +
+                                                                              ThisRecord.Value * 36
+                                                                          ),
+                                                                          rr: If(
+                                                                              Mod(ThisRecord.Value, 2) = 0,
+                                                                              h,
+                                                                              h * 38 / 100
+                                                                          )
+                                                                      },
+                                                                      Round(icx + rr * Cos(a), 0) &
+                                                                      "," &
+                                                                      Round(iy + rr * Sin(a), 0)
+                                                                  ),
+                                                                  " "
+                                                              ) & "' fill='" & cc &
+                                                              "' stroke='#000000' stroke-width='" &
+                                                              b & "'/>",
+
+                                                              "presencia",
+                                                              "<circle cx='" & icx & "' cy='" & iy &
+                                                              "' r='" & Round(h * 3 / 4, 0) &
+                                                              "' fill='none' stroke='" & cc &
+                                                              "' stroke-width='" &
+                                                              Max(Round(h / 2, 0), 1) & "'/>" &
+                                                              "<circle cx='" & icx & "' cy='" & iy &
+                                                              "' r='" & h &
+                                                              "' fill='none' stroke='#000000' stroke-width='" &
+                                                              b & "'/>" &
+                                                              "<circle cx='" & icx & "' cy='" & iy &
+                                                              "' r='" & Round(h / 2, 0) &
+                                                              "' fill='none' stroke='#000000' stroke-width='" &
+                                                              b & "'/>",
+
+                                                              ""
+                                                          ) &
+                                                          "<text x='" & (lx + pd * 2 + ic) &
+                                                          "' y='" & iy &
+                                                          "' font-family='Segoe UI, Arial, sans-serif'" &
+                                                          " font-size='" & fs &
+                                                          "' fill='#000000' dominant-baseline='central'>" &
+                                                          EncodeHTML(nm) & "</text>"
+                                                      )
+                                                  ),
+                                                  ""
+                                              )
+                                          )
+                                      )
+                                  )
+                              )
+                          )
+                      )
+                  ) &
+
+                  "</svg>"
+              )
+            Visible: =false
+            Width: =1
+      - Prueba de ruta_1:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(50, 49, 48, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            Fill: =RGBA(255, 0, 0, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Height: =77
+            Text: |-
+              =gblBiblioId
+
+              //gblBiblioUrl
+            Visible: |
+              =//true
+              false
+            Width: =497
+            X: =361
+            Y: =1
+      - Label4:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =gblBiblioId
+            Visible: =false
+            X: =708
+            Y: =38
+      - Label4_2:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =varDisplayName
+            Visible: =false
+            Width: =342
+            X: =875
+            Y: =19
+      - ctnAvisoCreacion:
+          Control: GroupContainer@1.5.0
+          Variant: ManualLayout
+          Properties:
+            Fill: =RGBA(0, 0, 0, 0.45)
+            Height: =Parent.Height
+            Visible: =varAviso
+            Width: =Parent.Width
+          Children:
+            - ctnConfCard_3:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Height: |-
+                    =lblConfTit_3.Height +
+                    lblRutaSel_3.Height +
+                    lblConfNombre_3.Height +
+                    txtNombreDestino_3.Height +
+                    lblConfFinal_3.Height +
+                    ctnConfBotones_3.Height +
+                    80
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =10
+                  PaddingBottom: =16
+                  PaddingLeft: =16
+                  PaddingRight: =16
+                  PaddingTop: =16
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Visible: =gblConfirmar
+                  Width: =Parent.Width/3
+                  X: =(Parent.Width - Self.Width) / 2
+                  Y: =(Parent.Height - Self.Height) / 2
+                Children:
+                  - lblConfTit_3:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(184, 0, 0, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =50
+                        Size: =15
+                        Text: ="AVISO. Usted está a punto de añadir nuevamente la misma edición."
+                  - lblRutaSel_3:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(184, 0, 0, 1)
+                        Fill: =RGBA(232, 244, 252, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =32
+                        PaddingLeft: =6
+                        Size: =10
+                        Text: ="Usted está a punto de añadir nuevamente la misma edición. ¿Desea continuar y añadir la misma edición?"
+                  - lblConfNombre_3:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(50, 49, 48, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =22
+                        Size: =11
+                        Text: ="Nombre del archivo (sin extensión)"
+                  - txtNombreDestino_3:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        Default: =gblNombre
+                        Font: =Font.'Segoe UI'
+                        Height: =34
+                        HintText: |-
+                          ="Nombre del archivo sin: ""."" ni ""/""."
+                        OnChange: |-
+                          =If(
+                              Or(
+                                  "/" in Self.Text
+                              ),
+                              Reset(Self) && Notify("Solo se permiten nombres que no contengan los siguientes caracteres '/'",NotificationType.Error)
+                          )
+                        Size: =11
+                  - lblConfFinal_3:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(232, 244, 252, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =24
+                        PaddingLeft: =6
+                        Size: =10
+                        Text: |-
+                          ="Se enviará como: " &
+                          With(
+                              { n: Trim(txtNombreDestino_3.Text) },
+                              If(
+                                  IsBlank(n),
+                                  gblNombre,
+                                  If(EndsWith(Lower(n), ".svg"), Left(n, Len(n) - 4), n)
+                              )
+                          ) & ".svg" &
+                          If(CountRows(colEditadas) > 1, " y ...-2.svg", "")
+                  - ctnConfBotones_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0
+                        Height: =40
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                      Children:
+                        - btnConfCancelar_3:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 62, 108, 1)
+                              Color: =RGBA(0, 62, 108, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =38
+                              OnSelect: =Set(varAviso, false);
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =11
+                              Text: ="Cancelar"
+                        - btnConfEnviar_3:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 62, 108, 1)
+                              Color: =RGBA(255, 255, 255, 1)
+                              DisplayMode: |-
+                                =If(
+                                    CountRows(colEditadas) >= 1,
+                                    DisplayMode.Edit,
+                                    DisplayMode.Disabled
+                                )
+                              Fill: =RGBA(0, 62, 108, 1)
+                              FillPortions: =1
+                              Font: =Font.'Segoe UI'
+                              Height: =38
+                              HoverFill: =RGBA(16, 110, 190, 1)
+                              OnSelect: |-
+                                =If(IsBlank(txtNombreDestino_3) || IsBlank(Trim(txtNombreDestino_3.Text)),Notify(
+                                        "Favor de completar/corregir el campo del Nombre del archivo",
+                                        NotificationType.Error
+                                    ),
+
+
+                                With(
+                                    {
+                                        b: With(
+                                            { n: Trim(txtNombreDestino_3.Text) },
+                                            If(
+                                                IsBlank(n),
+                                                gblNombre,
+                                                If(
+                                                    EndsWith(Lower(n), ".svg"),
+                                                    Left(n, Len(n) - 4),
+                                                    n
+                                                )
+                                            )
+                                        ),
+                                        r: Left(
+                                    imgFullPath,
+                                    Len(imgFullPath) - Len(Last(Split(imgFullPath, "/")).Value)
+                                ) 
+
+                                    },
+                                    OPPSpdf.Run(
+                                        b & ".svg",
+                                        First(colEditadas).Svg,
+                                        If(CountRows(colEditadas) > 1, b & "-2.svg", ""),
+                                        If(CountRows(colEditadas) > 1, Last(colEditadas).Svg, ""),
+                                        r,varProyIDeditado,varIdentifier,Lower(User().Email),RichTextEditor1.HtmlText,varUserUnidad,Label4_4.Text
+                                    );
+                                    Set(gblRutaDestino, r);
+                                    Set(varAviso, false);
+                                    Set(
+                                        gblEstado,
+                                        "Enviadas " & CountRows(colEditadas) &
+                                        " imagen(es) a OPPSpdf como " & b & ".svg"
+                                    );
+                                    Notify(
+                                        "Archivo editado creado en la carpeta asociada.",
+                                        NotificationType.Success
+                                    )
+                                ))
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =11
+                              Text: ="Confirmar y enviar"
+      - Label4_3:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Height: =59
+            Text: =PDFIdentifier
+            Visible: =false
+            Width: =514
+            X: =361
+            Y: =18
+      - Label4_4:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =PDForIMG
+            Visible: =false
+            X: =1115
+            Y: =40
+      - Timer3:
+          Control: Timer@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: |-
+              =// OnTimerStart descarga el archivo y OnTimerEnd monta el
+              // lienzo. Ya no hay que medir nada, asi que basta con un
+              // margen corto entre ambos.
+              4000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: |+
+              =
+              // 4) Tamano del lienzo. FIJO, no se detecta nada.
+              //    El flujo no puede devolver alto y ancho, y adivinarlos
+              //    leyendo el marcado fallaba en cuanto llegaba base64 o un
+              //    <svg> sin width/height. Ahora el lienzo mide siempre lo
+              //    mismo y es la imagen la que se encaja dentro, con margen
+              //    arriba y abajo o a los lados segun su proporcion.
+              Set(
+                  gblAncho,
+                  gblLienzoW
+              );
+              Set(
+                  gblAlto,
+                  gblLienzoH
+              );
+              Set(
+                  gblDiagImg,
+                  "lienzo fijo " & gblAncho & " x " & gblAlto &
+                  " | esSvg " & gblFondoEsSvg &
+                  " | bytes " & Len(gblBase64)
+              );
+              Set(
+                  gblRecX,
+                  0
+              );
+              Set(
+                  gblRecY,
+                  0
+              );
+              Set(
+                  gblRecW,
+                  gblAncho
+              );
+              Set(
+                  gblRecH,
+                  gblAlto
+              );
+              Set(
+                  gblTam,
+                  Max(
+                      Round(
+                          gblAlto / 18,
+                          0
+                      ),
+                      12
+                  )
+              );
+              Set(
+                  gblGrosor,
+                  Max(
+                      Round(
+                          gblAlto / 200,
+                          0
+                      ),
+                      2
+                  )
+              );
+              Clear(colFormas);
+              Clear(colTrazos);
+              Reset(penTrazos_3);
+              Set(
+                  gblSel,
+                  0
+              );
+              Set(
+                  gblContador,
+                  0
+              );
+              Set(
+                  gblNumero,
+                  0
+              );
+              Set(
+                  gblHayP1,
+                  false
+              );
+              Set(
+                  gblPulso,
+                  true
+              );
+              Set(
+                  gblPulso,
+                  false
+              );
+              Set(
+                  gblEstado,
+                  If(
+                      IsBlank(gblBase64),
+                      "OPPSgetImg no devolvió contenido para " & gblBiblioNombre & ". Revisa la salida imgsvg del flujo.",
+                      If(
+                          gblFondoEsSvg,
+                          "SVG de biblioteca ",
+                          "Imagen de biblioteca "
+                      ) & gblAncho & " x " & gblAlto & " px. Ya puedes anotar: elige herramienta y toca el lienzo."
+                  )
+              );
+
+            OnTimerStart: "=If(\n    Lower(Label4_4.Text) = \"pdf\",\n    Set(\n        imgFullPath2,\n        LookUp(\n            OPPSrepositorio,\n            NameFilter = Label4_3.Text,\n            'Full Path'\n        )\n    );Set(\n        imgFullPath,\n        LookUp(\n            OPPSrepositorio,\n            NameFilter = Label4_3.Text,\n            'Full Path'\n        )\n    );\n    Set(rutapreviapdf,Label10.Text);\n    \n    ,\n\n    \n    Set(\n        imgFullPath,\n        LookUp(\n            OPPSrepositorio,\n            'Full Path' = Label4_2.Text,\n            'Full Path'\n        )\n    );\n    Set(\n        imgFullPath2,\n        LookUp(\n            OPPSrepositorio,\n            'Full Path' = Label4_2.Text,\n            'Full Path'\n        )\n    )\n);\n\n\n\n\n\n// OJO: aqui va el Identifier.\n//\n// En srcEditorImagenFinal_2.yaml (la version que funciona) esto\n// se asignaba dos veces: primero Identifier y justo despues\n// 'Full Path', que era la que quedaba. O sea, OPPSgetImg.Run\n// recibia la ruta. Al separar imgFullPath para el destino se\n// dejo aqui el Identifier, y OPPSgetImg paso a recibir otra\n// cosa: devuelve un contenido cuyo <svg> no declara el mismo\n// tamano que el dibujo, gblAncho/gblAlto salen mal y el fondo\n// deja de coincidir con el sistema de coordenadas donde se\n// dibujan las formas. De ahi el corrimiento en diagonal.\nSet(\n    gblBiblioId,\n    imgFullPath\n);\n\n// Esta carga automatica es ahora la UNICA via de entrada de la\n// imagen: el panel de seleccion manual (adjunto + biblioteca) se\n// elimino de esta pantalla. Hay que dejar puestas estas\n// variables, que OnTimerEnd si lee:\n//\n//   gblBiblioMime   -> prefijo data: cuando el flujo devuelve\n//                      base64 en vez de marcado <svg>.\n//   gblBiblioNombre -> nombre del archivo y textos de estado.\n//   gblBiblioUrl    -> ruta del archivo, para referencia.\nSet(\n    gblBiblioUrl,\n    imgFullPath\n);\nSet(\n    gblBiblioNombre,\n    First(\n        Split(\n            Label4_2.Text,\n            \".\"\n        )\n    ).Value\n);\nSet(\n    gblBiblioMime,\n    With(\n        {\n            ext: Lower(\n                Last(\n                    Split(\n                        Label4_2.Text,\n                        \".\"\n                    )\n                ).Value\n            )\n        },\n        Switch(\n            ext,\n            \"svg\",  \"image/svg+xml\",\n            \"jpg\",  \"image/jpeg\",\n            \"jpeg\", \"image/jpeg\",\n            \"image/png\"\n        )\n    )\n);\n\n// ---- Descarga del archivo -------------------------------\n// Esto vivia en OnTimerEnd. Se adelanta aqui para que, entre\n// OnTimerStart y OnTimerEnd, gblBase64 este ya cargado.\n// El lienzo tiene tamano fijo (gblLienzoW x gblLienzoH), asi que\n// aqui no se mide nada; solo hace falta que el contenido haya\n// llegado antes de montarlo.\n// El flujo se invocaba dos veces seguidas con el mismo\n// argumento. Se deja una sola llamada.\nSet(\n    gblEstado,\n    \"Cargando \" & gblBiblioNombre & \" ...\"\n);\nSet(\n    gblBiblioResp,\n    OPPSgetImg.Run(gblBiblioId)\n);\n// 1) Texto que devuelve el flujo, sin espacios sobrantes\n//    y sin el prologo <?xml ... ?> (no es valido anidado).\nSet(\n    gblBiblioRaw,\n    Trim(gblBiblioResp.imgsvg)\n);\nSet(\n    gblBiblioRaw,\n    If(\n        StartsWith(\n            gblBiblioRaw,\n            \"<?xml\"\n        ) && Find(\n            \"<svg\",\n            gblBiblioRaw\n        ) > 0,\n        Mid(\n            gblBiblioRaw,\n            Find(\n                \"<svg\",\n                gblBiblioRaw\n            )\n        ),\n        gblBiblioRaw\n    )\n);\n// 2) Que clase de contenido llego. OPPSgetImg devuelve\n//    marcado <svg>; si algun dia devuelve base64 o un\n//    data URI, tambien queda cubierto.\nSet(\n    gblFondoEsSvg,\n    StartsWith(\n        gblBiblioRaw,\n        \"<svg\"\n    )\n);\n// 3) gblBase64 = fondo del lienzo.\n//    SVG -> se guarda el marcado (lblSvg_2 lo anida).\n//    data URI -> tal cual.\n//    base64 puro -> se le anade el prefijo data:.\nSet(\n    gblBase64,\n    Switch(\n        true,\n        IsBlank(gblBiblioRaw),\n        \"\",\n        gblFondoEsSvg,\n        gblBiblioRaw,\n        StartsWith(\n            gblBiblioRaw,\n            \"data:\"\n        ),\n        gblBiblioRaw,\n        \"data:\" & gblBiblioMime & \";base64,\" & Substitute(\n            Substitute(\n                Substitute(\n                    gblBiblioRaw,\n                    Char(13),\n                    \"\"\n                ),\n                Char(10),\n                \"\"\n            ),\n            \" \",\n            \"+\"\n        )\n    )\n);\nSet(\n    gblNombre,\n    Substitute(\n        Substitute(\n            Last(\n                Split(\n                    gblBiblioNombre,\n                    \"/\"\n                )\n            ).Value,\n            \".pdf\",\n            \"\"\n        ),\n        \".PDF\",\n        \"\"\n    )\n)"
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Start: |
+              =inicioTimer
+            Visible: =false
+            X: =544
+            Y: =38
+      - Timer5:
+          Control: Timer@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =15000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: |-
+              =// Refrescar la biblioteca repinta la pantalla entera y vuelve a
+              // medir el lienzo. Si eso cae en medio de un rectangulo de dos
+              // toques, el primer punto y el segundo se toman sobre rejillas
+              // distintas. Solo se refresca cuando no hay nada que editar.
+              If(
+                  IsBlank(gblBase64) && !gblConfirmar && !varAviso,
+                  Refresh(OPPSrepositorio)
+              )
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Repeat: =true
+            Start: |-
+              =// Se detiene mientras hay imagen en el lienzo; vuelve al pulsar
+              // 'Borrar todo' o al salir de la pantalla.
+              varTimerRecargarIMG &&
+              IsBlank(gblBase64) &&
+              !gblConfirmar &&
+              !varAviso
+            Visible: =false
+            X: =40
+            Y: =40
+      - Label10:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Height: =37
+            Text: =rutaPdfPrev
+            Visible: =false
+            Width: =327
+            X: =875
+            Y: =40

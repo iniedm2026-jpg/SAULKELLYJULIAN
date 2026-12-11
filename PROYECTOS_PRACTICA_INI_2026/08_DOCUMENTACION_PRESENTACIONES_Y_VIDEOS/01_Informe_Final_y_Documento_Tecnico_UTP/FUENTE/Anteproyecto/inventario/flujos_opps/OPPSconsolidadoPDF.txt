@@ -1,0 +1,43 @@
+### OPPSconsolidadoPDF | creado 2026-10-09 | modificado 2026-10-09 | Started | conexiones: SharePoint, Excel Online (Business), Adobe PDF Services, Office 365 Outlook
+DISPARADOR When_a_file_is_created_(properties_only) [OpenApiConnection]  shared_sharepointonline.GetOnNewFileItems {"dataset":"https://pancanal.sharepoint.com/sites/OPPS","table":"3c81d773-0665-4319-a183-aeea95ed40b2"}
+- Inicializar_varPdfOk [InitializeVariable] 
+- Inicializar_varRegTraza [InitializeVariable] 
+- Esperar_propiedades [Wait] {"count":30,"unit":"Second"}
+- Obtener_propiedades_html [OpenApiConnection: sharepointonline.GetFileItem] lista=3c81d773-0665-4319-a183-aeea95ed40b2
+- Datos_documento [Compose] 
+- Obtener_proyecto [OpenApiConnection: sharepointonline.GetItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+- Obtener_contenido_html [OpenApiConnection: sharepointonline.GetFileContent] 
+- Ejecutar_script_zip [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=016BTY2DEGWSKR7LEIHZBZVWJ3RR2UEYML
+- Convertir_HTML_a_PDF [OpenApiConnection: adobepdftools.CreatePDFFromStaticHtml] 
+- Marcar_pdf_listo [SetVariable] 
+- Documento_final [Compose] 
+- Condicion_pdf_generado [If] 
+  - Guardar_pdf_en_biblioteca [OpenApiConnection: sharepointonline.CreateFile] carpeta=@{concat('/', triggerBody()?['{Path}'])} nombre=@outputs('Documento_final')?['Nombre']
+  [si no]
+- Adjuntos_del_proyecto [OpenApiConnection: sharepointonline.GetItemAttachments] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+- Filtrar_adjunto_repetido [Query] 
+- Eliminar_adjunto_repetido [Foreach] 
+  - Eliminar_adjunto_anterior [OpenApiConnection: sharepointonline.DeleteAttachment] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+- Adjuntar_al_proyecto [OpenApiConnection: sharepointonline.CreateAttachment] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+- Get_item_EncargadoOPPS [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+- Get_item_EncargadoINI [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+- Get_item_SupervisorOPPS [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+- Select_ids_comentarios [Select] 
+- Obtener_comentarios [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items
+- Filtrar_rechazados [Query] 
+- Select_motivos [Select] 
+- Motivos_rechazo [Compose] 
+- Condicion_tipo_correo [If] 
+  - Enviar_correo_rechazo [OpenApiConnection: office365.SendEmailV2] asunto=[OPPS] Planta Arquitectónica Rechazada - @{outputs('Obtener_
+  [si no]
+  - Enviar_correo_consolidado [OpenApiConnection: office365.SendEmailV2] asunto=[OPPS] Planta Arquitectónica Completada - @{outputs('Obtener
+- Hasta_registro_trazabilidad [Until] 
+  - Esperar_registro [Wait] {"count":1,"unit":"Minute"}
+  - Buscar_registro_trazabilidad [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists/getbytitle('OPP-S trazabilidad')/items
+  - Guardar_id_registro [SetVariable] 
+- Condicion_registro_encontrado [If] 
+  - Adjuntar_a_trazabilidad [OpenApiConnection: sharepointonline.CreateAttachment] lista=OPP-S trazabilidad
+  - Objeto_adjunto_trazabilidad [Compose] 
+  - Datos_actualizar_trazabilidad [Compose] 
+  - Actualizar_registro_trazabilidad [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists/getbytitle('OPP-S trazabilidad')/items(@{variables('varRegTraza')})
+  [si no]

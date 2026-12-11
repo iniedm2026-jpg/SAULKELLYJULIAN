@@ -1,0 +1,35 @@
+### OPPStrazabilidad | creado 2026-10-07 | modificado 2026-10-08 | Started | conexiones: SharePoint
+DISPARADOR When_an_item_is_created_or_modified [OpenApiConnection]  shared_sharepointonline.GetOnUpdatedItems {"dataset":"https://pancanal.sharepoint.com/sites/OPPS","table":"be121953-9e1f-452d-b92a-fb760c3d72aa"}
+- Inicializar_varAdjuntos [InitializeVariable] 
+- Obtener_cambios_del_proyecto [OpenApiConnection: sharepointonline.GetItemChanges] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+- Condicion_cambio_de_Estado [If] 
+  - Condicion_espera_archivos_creacion [If] 
+    - Esperar_carga_de_adjuntos [Wait] {"count":5,"unit":"Minute"}
+    [si no]
+  - Obtener_proyecto [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{triggerBody()
+  - Normalizar_EncargadosOPPS [Compose] 
+  - Select_EncargadosOPPS [Select] 
+  - Normalizar_Comentarios [Compose] 
+  - Select_IdsComentarios [Select] 
+  - Obtener_comentarios [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items
+  - Filtrar_comentarios_proyecto [Query] 
+  - Select_ComentariosHTML [Select] 
+  - Filtrar_comentarios_rechazados [Query] 
+  - Select_RechazadosHTML [Select] 
+  - Obtener_archivos_repositorio [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items
+  - Filtrar_carpeta_proyecto [Query] 
+  - Ruta_carpeta_proyecto [Compose] 
+  - Filtrar_originales [Query] 
+  - Filtrar_SVG [Query] 
+  - Es_etapa_inicial [Compose] 
+  - Archivos_a_guardar [Compose] 
+  - Datos_registro_trazabilidad [Compose] 
+  - Crear_registro_trazabilidad [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists/getbytitle('OPP-S trazabilidad')/items
+  - Para_cada_archivo [Foreach] 
+    - Obtener_contenido_archivo [OpenApiConnection: sharepointonline.GetFileContentByPath] 
+    - Agregar_adjunto [OpenApiConnection: sharepointonline.CreateAttachment] lista=OPP-S trazabilidad
+    - Filtrar_comentario_archivo [Query] 
+    - Agregar_a_varAdjuntos [AppendToArrayVariable] 
+  - Datos_adjuntos_registro [Compose] 
+  - Actualizar_adjuntos_registro [OpenApiConnection: sharepointonline.HttpRequest] uri=_api/web/lists/getbytitle('OPP-S trazabilidad')/items(@{outputs('Crear_registro_trazabilidad')
+  [si no]

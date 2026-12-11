@@ -1,0 +1,285 @@
+- scrSimbolos [Screen]
+    OnVisible: =// Lista OPPSsimbolos (la misma que lee el editor al abrirse). El formulario empieza con un símbolo nuevo. ClearCollect(colSimLista, OPPSsimbolos); Set(gblSimGuardando, false); Set(gblSimEdId, 0); With( { r: LookUp(colSimLista, ID = gblSimEdId) }, Set(gblSimNomEd, r.Title); Set(gblSimForma, Coalesce(r.Forma, "cuadrado")); Set(gblSimColEd, Coalesce(Upper(r.Color), "#22B14C")); Set(gblSimLetraEd, r.Letra); Set(gblSimLetraCol, Coalesce(Upper(r.ColorLetra), "#000000")); Set(gblSimOrdenEd, Coalesce(r.Orden, Coalesce(Max(colSimLista, Orden), 0) + 1)); Set(gblSimActivoEd, Coalesce(r.Estado, "Activo") <> "Inactivo"); Set(gblSimMsg, ""); Set(gblSimMsgError, false); Reset(txtSimNombre); Reset(txtSimColorHex); Reset(txtSimLetra); Reset(txtSimOrden) ); // PP-17: grupos y símbolos oficiales. Empieza como siempre (otros símbolos y el formulario de símbolo genérico). Set(gblSimModo, "generico"); Set(gblSimTab, "otros"); Set(gblSimArbolAbiertas, "|"); Set(gblOfiGuardando, false); Set(gblGrpGuardando, false); Set(gblOfiLeerArch, false); Set(gblOfiDxfConv, false); Set(gblOfiDxfNota, ""); ClearCollect( colSimEstS, Table( { CodE: "s|e:lectorTarjeta||#000000|e", Cat: "Control de acceso", Nom: "Lector de tarjeta", Dib: "<rect x='-50' y='-50' width='100' height='100'/><path d='M-38 0H40' fill='none' stroke-width='{n}'/><g fill='{k}' stroke-width='{t}'><text x='72' y='-31' font-size='32'>C</text><text x='72' y='72' font-size='32'>B</text></g>" }, { CodE: "s|e:lectorBio||#000000|e", Cat: "Control de acceso", Nom: "Lector biométrico", Dib: "<rect x='-50' y='-50' width='100' height='100'/><path d='M-39 2H-30L-15 27 14-24 29 2H38' fill='none' stroke-width='{n}'/><g fill='{k}' stroke-width='{t}'><text x='72' y='-31' font-size='32'>C</text><text x='72' y='72' font-size='32'>F</text></g>" }, { CodE: …[+6633]
+  - ctnRaizSim [GroupContainer@1.5.0/AutoLayout]
+    - ctnHeaderSim [GroupContainer@1.5.0/AutoLayout]
+      - HeaderSim [Header@0.0.44]
+    - ctnBarraSim [GroupContainer@1.5.0/AutoLayout]
+      - btnVolverSim [Classic/Button@2.2.0]
+          OnSelect: =Navigate(scrInicio, ScreenTransition.None)
+          Text: ="Volver al inicio"
+      - lblResumenSim [Label@2.5.1]
+          Text: ="Grupos: " & (3 + CountRows(Filter(colSimLista, Clase = "Grupo" && Estado <> "Inactivo"))) & " | Oficiales: " & (CountRows(colSimEstS) + CountRows(Filter(colSimLista, Clase = "Oficial" && Estado = "Activo"))) & " | Otro …[+176]
+      - btnSimCargarBase [Classic/Button@2.2.0]
+          OnSelect: =// La lista está vacía: se cargan los 8 símbolos de siempre con sus códigos (los archivos ya editados los usan). ForAll( Table( { Title: "Lector de acceso (Prox.)", Codigo: "lector", Forma: "cuadrado", Color: "#FFD700", Letra: "", ColorLetra: "#000000", Orden: 1, Estado: "Activo" }, { Title: "Contacto magnético", Codigo: "contacto", Forma: "cuadrado", Color: "#22B14C", Letra: "", ColorLetra: "#000000", Orden: 2, Estado: "Activo" }, { Title: "Cámara fija", Codigo: "camara", Forma: "triangulo", Color: "#D13438", Letra: "", ColorLetra: "#000000", Orden: 3, Estado: "Activo" }, { Title: "Cámara PTZ", Codigo: "camaraI", Forma: "circulo", Color: "#D13438", Letra: "", ColorLetra: "#000000", Orden: 4, Estado: "Activo" }, { Title: "Teclado de alarma", Codigo: "teclado", Forma: "circulo", Color: "#0078D4", Letra: "", ColorLetra: "#000000", Orden: 5, Estado: "Activo" }, { Title: "Sirena de Puerta de Emergencia", Codigo: "sirena", Forma: "estrella", Color: "#8B2FC9", Letra: "", ColorLetra: "#000000", Orden: 6, Estado: "Activo" }, { Title: "Sensor de presencia", Codigo: "presencia", Forma: "anillo", Color: "#FFFFFF", Letra: "", ColorLetra: "#000000", Orden: 7, Estado: "Activo" }, { Title: "Lector biométrico", Codigo: "biometrico", Forma: "cuadrado", Color: "#FF69B4", Letra: "B", ColorLetra: "#000000", Orden: 8, Estado: "Activo" } ), Patch(OPPSsimbolos, Defaults(OPPSsimbolos), ThisRecord) ); ClearCollect(colSimLista, OPPSsimbolos); Set(gblSimEdId, 0); With( { r: LookUp(colSimLista, ID = gblSimEdId) }, Set(gblSimNomEd, r.Title); Set(gblSimForma, Coalesce(r.Forma, "cuadrado")); Set(gblSimColEd, Coalesce(Upper(r.Color), "#22B14C")); Set(gblSimLetraEd, r.Letra); Set(gblSimLetraCol, Coalesce(Upper(r.ColorLetra), "#000000")); Set(gblSimOrdenEd, Coalesce(r.Orden, Coalesce(Max(colSimLista, O …[+214]
+          Visible: =// Solo si la lista OPPSsimbolos se creó sin filas. IsEmpty(Filter(colSimLista, !(Clase in ["Grupo", "Oficial"])))
+          Text: ="Cargar los 8 símbolos de siempre"
+      - btnNuevoSim [Classic/Button@2.2.0]
+          OnSelect: =Set(gblSimModo, "generico"); Set(gblSimTab, "otros"); Set(gblSimEdId, 0); With( { r: LookUp(colSimLista, ID = gblSimEdId) }, Set(gblSimNomEd, r.Title); Set(gblSimForma, Coalesce(r.Forma, "cuadrado")); Set(gblSimColEd, Coalesce(Upper(r.Color), "#22B14C")); Set(gblSimLetraEd, r.Letra); Set(gblSimLetraCol, Coalesce(Upper(r.ColorLetra), "#000000")); Set(gblSimOrdenEd, Coalesce(r.Orden, Coalesce(Max(colSimLista, Orden), 0) + 1)); Set(gblSimActivoEd, Coalesce(r.Estado, "Activo") <> "Inactivo"); Set(gblSimMsg, ""); Set(gblSimMsgError, false); Reset(txtSimNombre); Reset(txtSimColorHex); Reset(txtSimLetra); Reset(txtSimOrden) )
+          Text: ="Nuevo símbolo"
+      - btnNuevoGrupoSim [Classic/Button@2.2.0]
+          OnSelect: =Set(gblGrpEdId, 0); Set(gblGrpClave, ""); Set(gblGrpEstandar, false); Set(gblGrpNomEd, ""); Set(gblGrpOrdenEd, Coalesce(Max(Filter(colSimLista, Clase = "Grupo"), Orden), 0) + 1); Set(gblGrpActivoEd, true); Set(gblGrpMsg, ""); Set(gblGrpMsgError, false); Reset(txtGrpNombre); Reset(txtGrpOrden); Set(gblSimModo, "grupo"); Set(gblSimTab, "oficiales")
+          Text: ="Nuevo grupo"
+      - btnNuevoOficialSim [Classic/Button@2.2.0]
+          OnSelect: =Set(gblOfiEdId, 0); Set(gblOfiNomEd, ""); Set(gblOfiGira, false); Set(gblOfiOrdenEd, Coalesce(Max(Filter(colSimLista, Clase = "Oficial" && Grupo = gblOfiGrupo), Orden), 0) + 1); Set(gblOfiActivoEd, true); Set(gblOfiDib, ""); Set(gblOfiDibAnt, ""); Set(gblOfiSvgTexto, ""); Set(gblOfiDxfNota, ""); Set(gblOfiSvgConvertido, ""); Set(gblOfiRes, ""); Set(gblOfiMsg, ""); Set(gblOfiMsgError, false); Reset(txtOfiNombre); Reset(txtOfiSvg); Reset(txtOfiOrden); ResetForm(frmOfiArchivo); Set(gblSimModo, "oficial"); Set(gblSimTab, "oficiales")
+          Text: ="Nuevo símbolo oficial (SVG)"
+    - ctnCuerpoSim [GroupContainer@1.5.0/AutoLayout]
+      - ctnListaSim [GroupContainer@1.5.0/AutoLayout]
+        - ctnTabsSim [GroupContainer@1.5.0/AutoLayout]
+          - btnTabOficialesSim [Classic/Button@2.2.0]
+              OnSelect: =Set(gblSimTab, "oficiales")
+              Text: ="Grupos y símbolos oficiales"
+          - btnTabOtrosSim [Classic/Button@2.2.0]
+              OnSelect: =Set(gblSimTab, "otros")
+              Text: ="Otros símbolos (genéricos)"
+        - lblSimListaTit [Label@2.5.1]
+            Text: =If(gblSimTab = "oficiales", "Grupos y sus símbolos (en el orden del editor)", "Otros símbolos (en el orden del editor)")
+        - galSimLista [Gallery@2.15.0/BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0]
+            OnSelect: =Set(gblSimModo, "generico"); Set(gblSimEdId, ThisItem.ID); With( { r: LookUp(colSimLista, ID = gblSimEdId) }, Set(gblSimNomEd, r.Title); Set(gblSimForma, Coalesce(r.Forma, "cuadrado")); Set(gblSimColEd, Coalesce(Upper(r.Color), "#22B14C")); Set(gblSimLetraEd, r.Letra); Set(gblSimLetraCol, Coalesce(Upper(r.ColorLetra), "#000000")); Set(gblSimOrdenEd, Coalesce(r.Orden, Coalesce(Max(colSimLista, Orden), 0) + 1)); Set(gblSimActivoEd, Coalesce(r.Estado, "Activo") <> "Inactivo"); Set(gblSimMsg, ""); Set(gblSimMsgError, false); Reset(txtSimNombre); Reset(txtSimColorHex); Reset(txtSimLetra); Reset(txtSimOrden) )
+            Items: =// Todos los símbolos de la lista, en el orden en que aparecen en el editor (los inactivos no aparecen allí). SortByColumns(Filter(colSimLista, !(Clase in ["Grupo", "Oficial"])), "Orden", SortOrder.Ascending, "ID", SortOrder.Ascending)
+            Visible: =gblSimTab <> "oficiales"
+          - imgSimListaIcono [Image@2.2.3]
+              OnSelect: =Select(Parent)
+              Image: ="data:image/svg+xml;utf8," & EncodeUrl( "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>" & With({ zf: Last(FirstN(Split("s|" & ThisItem.Forma & "|" & ThisItem.Letra & "|" & Coalesce( …[+2570]
+          - lblSimListaNom [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =ThisItem.Title
+          - lblSimListaDet [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =If(ThisItem.Estado = "Inactivo", "Inactivo (no aparece en el editor)", "Activo") & " · Orden " & ThisItem.Orden
+          - rctSimListaSep [Rectangle@2.3.0]
+        - galSimArbol [Gallery@2.15.0/BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0]
+            OnSelect: =Switch( ThisItem.T, "G", // Grupo: se abre o se cierra, y se muestra a la derecha. Set( gblSimArbolAbiertas, If( ("|" & ThisItem.Clave & "|") in gblSimArbolAbiertas, Substitute(gblSimArbolAbiertas, "|" & ThisItem.Clave & "|", "|"), gblSimArbolAbiertas & ThisItem.Clave & "|" ) ); Set(gblGrpClave, ThisItem.Clave); Set(gblGrpEstandar, ThisItem.Std); Set(gblGrpEdId, ThisItem.Id); Set(gblGrpNomEd, ThisItem.Nom); Set(gblGrpOrdenEd, ThisItem.OrdenL); Set(gblGrpActivoEd, ThisItem.Activo); Set(gblGrpMsg, ""); Set(gblGrpMsgError, false); Reset(txtGrpNombre); Reset(txtGrpOrden); Set(gblSimModo, "grupo"), "O", // Símbolo oficial de la lista: se edita a la derecha (nombre, grupo, gira, orden, estado o dibujo nuevo). With( { o: LookUp(colSimLista, ID = ThisItem.Id) }, Set(gblOfiEdId, o.ID); Set(gblOfiNomEd, o.Title); Set(gblOfiGrupo, o.Grupo); Set(gblOfiGira, o.Gira = "Sí"); Set(gblOfiOrdenEd, o.Orden); Set(gblOfiActivoEd, o.Estado <> "Inactivo"); Set(gblOfiDib, o.Dibujo); Set(gblOfiDibAnt, o.Dibujo) ); Set(gblOfiSvgTexto, ""); Set(gblOfiDxfNota, ""); Set(gblOfiSvgConvertido, ""); Set(gblOfiRes, ""); Set(gblOfiMsg, ""); Set(gblOfiMsgError, false); Reset(txtOfiNombre); Reset(txtOfiSvg); Reset(txtOfiOrden); ResetForm(frmOfiArchivo); Set(gblSimModo, "oficial"), Notify("Es uno de los símbolos estándar del editor: no se modifica.", NotificationType.Information) )
+            Items: =// Grupos y, si el grupo está abierto, sus símbolos (estándar y oficiales). SortByColumns(Filter(colSimArbol, T = "G" || ("|" & Clave & "|") in gblSimArbolAbiertas), "Ord", SortOrder.Ascending)
+            Visible: =gblSimTab = "oficiales"
+          - imgSimArbolIcono [Image@2.2.3]
+              OnSelect: =Select(Parent)
+              Visible: =ThisItem.T <> "G"
+              Image: =If(ThisItem.T = "G" || IsBlank(ThisItem.Dib), "", "data:image/svg+xml;utf8," & EncodeUrl(Concatenate("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>", With( { zm: 28 }, With( { zp: M …[+1005]
+          - lblSimArbolNom [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =If( ThisItem.T = "G", If(("|" & ThisItem.Clave & "|") in gblSimArbolAbiertas, "▼ ", "▶ ") & ThisItem.Nom & " (" & CountRows(Filter(colSimArbol, T <> "G" && Clave = ThisItem.Clave)) & ")" & If(ThisItem.Std, " · estándar" …[+62]
+          - lblSimArbolDet [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Visible: =ThisItem.T <> "G"
+              Text: =If( ThisItem.T = "E", "Estándar del editor (no se modifica)", If(ThisItem.Activo, "Activo", "Inactivo (no aparece en el editor)") & " · Orden " & ThisItem.OrdenL )
+      - ctnFormSim [GroupContainer@1.5.0/AutoLayout]
+          Visible: =!(gblSimModo in ["grupo", "oficial"])
+        - lblSimFormTit [Label@2.5.1]
+            Text: =If(gblSimEdId = 0, "Nuevo símbolo", "Editar: " & LookUp(colSimLista, ID = gblSimEdId, Title))
+        - lblSimAyuda [Label@2.5.1]
+            Text: ="Al editar un símbolo, los que ya están colocados en las imágenes no cambian: el cambio se aplica a los que se coloquen desde ahora. Para quitar un símbolo de la lista del editor, márquelo como inactivo."
+        - ctnFilaNombreSim [GroupContainer@1.5.0/AutoLayout]
+          - lblSimNombreTit [Label@2.5.1]
+              Text: ="Nombre (leyenda)"
+          - txtSimNombre [Classic/TextInput@2.3.2]
+              Default: =gblSimNomEd
+        - lblSimFormaTit [Label@2.5.1]
+            Text: ="Forma"
+        - galSimFormas [Gallery@2.15.0/BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0]
+            OnSelect: =Set(gblSimForma, ThisItem.F)
+            Items: =Table( { F: "cuadrado", Nom: "Cuadrado" }, { F: "circulo", Nom: "Círculo" }, { F: "triangulo", Nom: "Triángulo" }, { F: "rombo", Nom: "Rombo" }, { F: "pentagono", Nom: "Pentágono" }, { F: "hexagono", Nom: "Hexágono" }, { F: "estrella", Nom: "Estrella" }, { F: "anillo", Nom: "Anillo" } )
+          - imgSimFormaIcono [Image@2.2.3]
+              OnSelect: =Select(Parent)
+              Image: ="data:image/svg+xml;utf8," & EncodeUrl( "<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>" & With({ zf: Last(FirstN(Split("s|" & ThisItem.F & "|" & Trim(txtSimLetra.Text) & "|" & gblSi …[+2432]
+          - lblSimFormaNom [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =ThisItem.Nom
+          - rctSimFormaSel [Rectangle@2.3.0]
+              Visible: =ThisItem.F = gblSimForma
+        - ctnFilaColorSim [GroupContainer@1.5.0/AutoLayout]
+          - lblSimColorTit [Label@2.5.1]
+              Text: ="Color"
+          - galSimColores [Gallery@2.15.0/BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0]
+              OnSelect: =Set(gblSimColEd, ThisItem.C); Reset(txtSimColorHex)
+              Items: =Table( { C: "#FFD700" }, { C: "#22B14C" }, { C: "#D13438" }, { C: "#0078D4" }, { C: "#8B2FC9" }, { C: "#FF69B4" }, { C: "#FF8C00" }, { C: "#00B7C3" }, { C: "#8E562E" }, { C: "#107C10" }, { C: "#004E8C" }, { C: "#E3008C" }, { C: "#7A7574" }, { C: "#000000" }, { C: "#FFFFFF" }, { C: "#C19C00" } )
+            - rctSimColor [Rectangle@2.3.0]
+                OnSelect: =Select(Parent)
+          - txtSimColorHex [Classic/TextInput@2.3.2]
+              OnChange: =// Color escrito a mano (#RRGGBB). If( IsMatch(Trim(Self.Text), "#[0-9A-Fa-f]{6}"), Set(gblSimColEd, Upper(Trim(Self.Text))); Set(gblSimMsg, ""), Set(gblSimMsgError, true); Set(gblSimMsg, "El color debe tener la forma #RRGGBB, por ejemplo #22B14C.") )
+              Default: =gblSimColEd
+        - ctnFilaLetraSim [GroupContainer@1.5.0/AutoLayout]
+          - lblSimLetraTit [Label@2.5.1]
+              Text: ="Letra (opcional)"
+          - txtSimLetra [Classic/TextInput@2.3.2]
+              Default: =gblSimLetraEd
+          - btnSimLetraNegra [Classic/Button@2.2.0]
+              OnSelect: =Set(gblSimLetraCol, "#000000")
+              Text: ="Letra negra"
+          - btnSimLetraBlanca [Classic/Button@2.2.0]
+              OnSelect: =Set(gblSimLetraCol, "#FFFFFF")
+              Text: ="Letra blanca"
+          - lblSimLetraAyuda [Label@2.5.1]
+              Text: ="1 o 2 caracteres al centro del símbolo."
+        - ctnFilaOrdenSim [GroupContainer@1.5.0/AutoLayout]
+          - lblSimOrdenTit [Label@2.5.1]
+              Text: ="Orden en la lista"
+          - txtSimOrden [Classic/TextInput@2.3.2]
+              Default: =If(IsBlank(gblSimOrdenEd), "", Text(gblSimOrdenEd))
+          - btnSimActivo [Classic/Button@2.2.0]
+              OnSelect: =Set(gblSimActivoEd, true)
+              Text: ="Activo"
+          - btnSimInactivo [Classic/Button@2.2.0]
+              OnSelect: =Set(gblSimActivoEd, false)
+              Text: ="Inactivo"
+          - lblSimActivoAyuda [Label@2.5.1]
+              Text: ="Inactivo: no aparece en el editor, pero las imágenes que ya lo tienen se siguen viendo igual."
+        - lblSimPreviaTit [Label@2.5.1]
+            Text: ="Vista previa"
+        - imgSimPrevia [Image@2.2.3]
+            Image: =// Vista previa con lo que está en el formulario (aún sin guardar): grande, a tamaño real en el plano (hasta 2 px), // un símbolo de 4 px visto con zoom y una fila de la leyenda. With( { ztp: "s|" & gblSimForma & "|" &  …[+11070]
+        - lblSimMsg [Label@2.5.1]
+            Visible: =!IsBlank(gblSimMsg)
+            Text: =gblSimMsg
+        - ctnFilaBotonesSim [GroupContainer@1.5.0/AutoLayout]
+          - btnSimGuardar [Classic/Button@2.2.0]
+              OnSelect: =With( { nom: Trim(txtSimNombre.Text), ltr: Trim(txtSimLetra.Text), hex: Upper(Trim(txtSimColorHex.Text)), ord: IfError(Value(txtSimOrden.Text), 0), prev: LookUp(colSimLista, ID = gblSimEdId) }, If( IsBlank(nom), Set(gblSimMsgError, true); Set(gblSimMsg, "Escriba el nombre del símbolo: es el texto que aparece en la leyenda."), !IsMatch(hex, "#[0-9A-F]{6}"), Set(gblSimMsgError, true); Set(gblSimMsg, "El color debe tener la forma #RRGGBB (por ejemplo #22B14C) o elegirse en la paleta."), "|" in ltr, Set(gblSimMsgError, true); Set(gblSimMsg, "La letra no puede llevar el carácter |."), gblSimActivoEd && !IsBlank(LookUp(colSimLista, Lower(Trim(Title)) = Lower(nom) && ID <> gblSimEdId && Estado <> "Inactivo", ID)), Set(gblSimMsgError, true); Set(gblSimMsg, "Ya hay un símbolo activo con ese nombre. Use otro nombre para no confundirlos en la leyenda."), Set(gblSimGuardando, true); Set( gblSimGuardado, Patch( OPPSsimbolos, If(IsBlank(prev), Defaults(OPPSsimbolos), LookUp(OPPSsimbolos, ID = gblSimEdId)), { Title: nom, // Código nuevo cuando cambia el dibujo o el nombre: los símbolos ya colocados en las imágenes // conservan el suyo (no cambian) y la leyenda no mezcla el símbolo anterior con el nuevo. Codigo: If( IsBlank(prev) || IsBlank(prev.Codigo) || prev.Title <> nom || Upper(prev.Color) <> hex || Coalesce(prev.Forma, "") <> gblSimForma || Coalesce(prev.Letra, "") <> ltr || Upper(Coalesce(prev.ColorLetra, "#000000")) <> gblSimLetraCol, "s|" & gblSimForma & "|" & ltr & "|" & gblSimLetraCol & "|" & Text(Now(), "yymmddhhmmss") & RandBetween(10, 99), prev.Codigo ), Forma: gblSimForma, Color: hex, Letra: ltr, ColorLetra: gblSimLetraCol, Orden: ord, Estado: If(gblSimActivoEd, "Activo", "Inactivo") } ) ); Set(gblSimGuardando, false); If( IsBlank(IfError(gblSimGuardado.ID, Blank())), S …[+608]
+              DisplayMode: =If(gblSimGuardando, DisplayMode.Disabled, DisplayMode.Edit)
+              Text: =If(gblSimEdId = 0, "Crear símbolo", "Guardar cambios")
+          - btnSimDescartar [Classic/Button@2.2.0]
+              OnSelect: =With( { r: LookUp(colSimLista, ID = gblSimEdId) }, Set(gblSimNomEd, r.Title); Set(gblSimForma, Coalesce(r.Forma, "cuadrado")); Set(gblSimColEd, Coalesce(Upper(r.Color), "#22B14C")); Set(gblSimLetraEd, r.Letra); Set(gblSimLetraCol, Coalesce(Upper(r.ColorLetra), "#000000")); Set(gblSimOrdenEd, Coalesce(r.Orden, Coalesce(Max(colSimLista, Orden), 0) + 1)); Set(gblSimActivoEd, Coalesce(r.Estado, "Activo") <> "Inactivo"); Set(gblSimMsg, ""); Set(gblSimMsgError, false); Reset(txtSimNombre); Reset(txtSimColorHex); Reset(txtSimLetra); Reset(txtSimOrden) )
+              Text: ="Descartar cambios"
+      - ctnFormGrupoSim [GroupContainer@1.5.0/AutoLayout]
+          Visible: =gblSimModo = "grupo"
+        - lblGrpTit [Label@2.5.1]
+            Text: =If(gblGrpEstandar, "Grupo estándar: " & gblGrpNomEd, gblGrpEdId = 0, "Nuevo grupo", "Grupo: " & gblGrpNomEd)
+        - lblGrpAyuda [Label@2.5.1]
+            Text: =If( gblGrpEstandar, "Es uno de los 3 grupos estándar del editor: no se puede renombrar. Puede agregarle símbolos oficiales nuevos, que aparecen al final del grupo en el editor.", "El grupo aparece en el panel de símbolo …[+226]
+        - ctnFilaGrpNombre [GroupContainer@1.5.0/AutoLayout]
+          - lblGrpNombreTit [Label@2.5.1]
+              Text: ="Nombre del grupo"
+          - txtGrpNombre [Classic/TextInput@2.3.2]
+              Default: =gblGrpNomEd
+              DisplayMode: =If(gblGrpEstandar, DisplayMode.View, DisplayMode.Edit)
+        - ctnFilaGrpOrden [GroupContainer@1.5.0/AutoLayout]
+            Visible: =!gblGrpEstandar
+          - lblGrpOrdenTit [Label@2.5.1]
+              Text: ="Orden"
+          - txtGrpOrden [Classic/TextInput@2.3.2]
+              Default: =If(IsBlank(gblGrpOrdenEd), "", Text(gblGrpOrdenEd))
+          - btnGrpActivo [Classic/Button@2.2.0]
+              OnSelect: =Set(gblGrpActivoEd, true)
+              Text: ="Activo"
+          - btnGrpInactivo [Classic/Button@2.2.0]
+              OnSelect: =Set(gblGrpActivoEd, false)
+              Text: ="Inactivo"
+          - lblGrpActivoAyuda [Label@2.5.1]
+              Text: ="Inactivo: el grupo y sus símbolos no aparecen en el editor; lo ya colocado se sigue viendo igual."
+        - lblGrpMsg [Label@2.5.1]
+            Visible: =!IsBlank(gblGrpMsg)
+            Text: =gblGrpMsg
+        - ctnFilaGrpBotones [GroupContainer@1.5.0/AutoLayout]
+          - btnGrpGuardar [Classic/Button@2.2.0]
+              OnSelect: =With( { nom: Trim(txtGrpNombre.Text), ord: IfError(Value(txtGrpOrden.Text), 0) }, If( IsBlank(nom), Set(gblGrpMsgError, true); Set(gblGrpMsg, "Escriba el nombre del grupo."), "|" in nom, Set(gblGrpMsgError, true); Set(gblGrpMsg, "El nombre no puede llevar el carácter |."), Lower(nom) in ["control de acceso", "alarma", "video", "otros símbolos", "otros simbolos"] || !IsBlank(LookUp(colSimLista, Clase = "Grupo" && Lower(Trim(Title)) = Lower(nom) && ID <> gblGrpEdId)), Set(gblGrpMsgError, true); Set(gblGrpMsg, "Ya existe un grupo con ese nombre. Use otro nombre."), Set(gblGrpGuardando, true); IfError( With( { r: Patch( OPPSsimbolos, If(gblGrpEdId = 0, Defaults(OPPSsimbolos), LookUp(OPPSsimbolos, ID = gblGrpEdId)), { Title: nom, Clase: "Grupo", Orden: ord, Estado: If(gblGrpActivoEd, "Activo", "Inactivo") } ) }, Set(gblGrpEdId, r.ID); Set(gblGrpClave, "g" & r.ID) ); ClearCollect(colSimLista, OPPSsimbolos); // Grupos (los 3 estándar y los creados aquí) y el árbol de la izquierda: grupos y, dentro, sus símbolos (estándar y // oficiales de la lista; los "Reemplazado" son versiones anteriores: no se muestran). ClearCollect( colSimGruposS, Table( { Clave: "Control de acceso", Nom: "Control de acceso", Std: true, Id: 0, Ord: 1, OrdenL: 0, Activo: true }, { Clave: "Alarma", Nom: "Alarma", Std: true, Id: 0, Ord: 2, OrdenL: 0, Activo: true }, { Clave: "Video", Nom: "Video", Std: true, Id: 0, Ord: 3, OrdenL: 0, Activo: true } ), With( { zg: SortByColumns(Filter(colSimLista, Clase = "Grupo"), "Orden", SortOrder.Ascending, "ID", SortOrder.Ascending) }, ForAll( Sequence(CountRows(zg)) As i, With( { g: Index(zg, i.Value) }, { Clave: "g" & g.ID, Nom: g.Title, Std: false, Id: g.ID, Ord: 3 + i.Value, OrdenL: g.Orden, Activo: g.Estado <> "Inactivo" } ) ) ) ); ClearCollect( colSimArbol, ForAl …[+1223]
+              Visible: =!gblGrpEstandar
+              DisplayMode: =If(gblGrpGuardando, DisplayMode.Disabled, DisplayMode.Edit)
+              Text: =If(gblGrpEdId = 0, "Crear grupo", "Guardar cambios")
+          - btnGrpAgregar [Classic/Button@2.2.0]
+              OnSelect: =Set(gblOfiGrupo, gblGrpClave); Set(gblSimArbolAbiertas, If(("|" & gblGrpClave & "|") in gblSimArbolAbiertas, gblSimArbolAbiertas, gblSimArbolAbiertas & gblGrpClave & "|")); Set(gblOfiEdId, 0); Set(gblOfiNomEd, ""); Set(gblOfiGira, false); Set(gblOfiOrdenEd, Coalesce(Max(Filter(colSimLista, Clase = "Oficial" && Grupo = gblOfiGrupo), Orden), 0) + 1); Set(gblOfiActivoEd, true); Set(gblOfiDib, ""); Set(gblOfiDibAnt, ""); Set(gblOfiSvgTexto, ""); Set(gblOfiDxfNota, ""); Set(gblOfiSvgConvertido, ""); Set(gblOfiRes, ""); Set(gblOfiMsg, ""); Set(gblOfiMsgError, false); Reset(txtOfiNombre); Reset(txtOfiSvg); Reset(txtOfiOrden); ResetForm(frmOfiArchivo); Set(gblSimModo, "oficial"); Set(gblSimTab, "oficiales")
+              Visible: =gblGrpEstandar || gblGrpEdId > 0
+              Text: ="Agregar símbolo oficial a este grupo"
+      - ctnFormOfiSim [GroupContainer@1.5.0/AutoLayout]
+          Visible: =gblSimModo = "oficial"
+        - lblOfiTit [Label@2.5.1]
+            Text: =If(gblOfiEdId = 0, "Nuevo símbolo oficial", "Editar: " & gblOfiNomEd)
+        - lblOfiAyuda [Label@2.5.1]
+            Text: ="Cargue el archivo .dxf exportado de AutoCAD (Guardar como › «AutoCAD 2018 DXF», con «Seleccionar objetos» marcado en Herramientas › Opciones › Opciones DXF, y elija solo el símbolo) o el archivo .svg del símbolo (o peg …[+310]
+        - ctnFilaOfiNombre [GroupContainer@1.5.0/AutoLayout]
+          - lblOfiNombreTit [Label@2.5.1]
+              Text: ="Nombre (leyenda)"
+          - txtOfiNombre [Classic/TextInput@2.3.2]
+              Default: =gblOfiNomEd
+        - lblOfiGrupoTit [Label@2.5.1]
+            Text: ="Grupo (elija uno)"
+        - galOfiGrupos [Gallery@2.15.0/BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0]
+            OnSelect: =Set(gblOfiGrupo, ThisItem.Clave); If(gblOfiEdId = 0, Set(gblOfiOrdenEd, Coalesce(Max(Filter(colSimLista, Clase = "Oficial" && Grupo = ThisItem.Clave), Orden), 0) + 1); Reset(txtOfiOrden))
+            Items: =Filter(colSimGruposS, Activo || Clave = gblOfiGrupo)
+          - lblOfiGrupoNom [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =ThisItem.Nom
+          - rctOfiGrupoSel [Rectangle@2.3.0]
+              Visible: =ThisItem.Clave = gblOfiGrupo
+        - lblOfiSvgTit [Label@2.5.1]
+            Text: ="Dibujo del símbolo (archivo .dxf de AutoCAD o .svg)"
+        - ctnFilaOfiArchivo [GroupContainer@1.5.0/AutoLayout]
+          - frmOfiArchivo [Form@2.4.4/Classic]
+              DataSource: =OPPSproyectos
+              DefaultMode: =FormMode.New
+            - AdjOfiArch_DataCard [TypedDataCard@1.0.7/ClassicAttachmentsEdit]
+                Default: =ThisItem.Attachments
+              - DataCardKeyOfiArch [Label@2.5.1]
+                  Text: =" Archivo .dxf o .svg"
+              - DataCardValueOfiArch [Attachments@2.3.0]
+                  Items: =Parent.Default
+                  DisplayMode: =Parent.DisplayMode
+                  OnAddFile: =Set(gblOfiLeerArch, false); Set(gblOfiLeerArch, true)
+                  MaxAttachments: =1
+              - ErrorMessageOfiArch [Label@2.5.1]
+                  Visible: =Parent.DisplayMode=DisplayMode.Edit
+                  Text: =Parent.Error
+              - StarVisibleOfiArch [Label@2.5.1]
+                  Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                  Text: ="*"
+          - imgOfiArchivo [Image@2.2.3]
+              Visible: =!IsEmpty(DataCardValueOfiArch.Attachments) && EndsWith(Lower(Last(DataCardValueOfiArch.Attachments).Name), ".svg")
+              Image: =If(IsEmpty(DataCardValueOfiArch.Attachments), "", Last(DataCardValueOfiArch.Attachments).Value)
+        - txtOfiSvg [Classic/TextInput@2.3.2]
+            OnChange: =Select(btnOfiConvertir)
+            Default: =gblOfiSvgTexto
+        - ctnFilaOfiConvertir [GroupContainer@1.5.0/AutoLayout]
+          - btnOfiConvertir [Classic/Button@2.2.0]
+              OnSelect: =// Convierte el SVG (texto txtOfiSvg.Text) en la plantilla de un símbolo oficial del editor, igual que los 22 estándar: // cuadro de 100 x 100 centrado en 0,0; sin colores ni grosores (los pone el editor: tinta negra y halo blanco); // relleno oscuro -> {k}, claro -> blanco, ninguno -> none; las letras llevan el halo de las letras ({t}). // Números con decimales fijos ("0.00"): con "0.##" Power Apps escribe "25." y Edge lee mal esos números. // Resultado en gblOfiRes: "OK|<plantilla>" o "ERROR|<motivo>". Va por pasos (colecciones) para no anidar de más. // 1) Sin comentarios <!-- -->. Set( gblOfiS1, With( { zp: Split(Coalesce(txtOfiSvg.Text, ""), "<!--") }, First(zp).Value & Concat(LastN(zp, CountRows(zp) - 1), If(IsBlank(Find("-->", Value)), "", Mid(Value, Find("-->", Value) + 3))) ) ); // 2) Piezas: etiqueta que abre, cierra o se cierra sola, o texto. D: +1 abre, -1 cierra. ClearCollect( colOfiTk, With( { zt: MatchAll(gblOfiS1, "<[^>]+>|[^<]+") }, ForAll( Sequence(CountRows(zt)) As i, With( { t: Index(zt, i.Value).FullMatch, ze: Left(Index(zt, i.Value).FullMatch, 1) = "<" && !(Left(Index(zt, i.Value).FullMatch, 2) in ["<?", "<!"]) }, { I: i.Value, T: t, Tag: ze, Cierra: ze && Left(t, 2) = "</", Sola: ze && EndsWith(Trim(t), "/>"), Nom: If(ze, Lower(Match(t, "^<\/?(?<n>[A-Za-z][A-Za-z0-9:._\-]*)").n), ""), D: If(!ze, 0, Left(t, 2) = "</", -1, EndsWith(Trim(t), "/>"), 0, 1) } ) ) ) ); // 3) Profundidad (DA: después de cada pieza) y los atributos de cada etiqueta que abre (el estilo manda). ClearCollect( colOfiTk2, ForAll( colOfiTk As r, With( { zat: ForAll( MatchAll(If(r.Tag && !r.Cierra, r.T, ""), "(?<a>[A-Za-z_:][A-Za-z0-9_:.\-]*)\s*=\s*(""(?<v>[^""]*)""|'(?<w>[^']*)')"), { A: Lower(a), V: Coalesce(v, w) } ) }, With( { zst: ForAll( Split(Coalesce(LookUp(zat, A = "sty …[+17592]
+              Text: ="Convertir y ver vista previa"
+          - lblOfiConvAyuda [Label@2.5.1]
+              Text: ="La vista previa se actualiza al elegir el archivo o al salir del cuadro del código."
+        - ctnFilaOfiGira [GroupContainer@1.5.0/AutoLayout]
+          - lblOfiGiraTit [Label@2.5.1]
+              Text: ="¿Gira?"
+          - btnOfiGiraSi [Classic/Button@2.2.0]
+              OnSelect: =Set(gblOfiGira, true)
+              Text: ="Sí"
+          - btnOfiGiraNo [Classic/Button@2.2.0]
+              OnSelect: =Set(gblOfiGira, false)
+              Text: ="No"
+          - lblOfiGiraAyuda [Label@2.5.1]
+              Text: ="Sí: en el editor se puede girar con el control de rotación (por ejemplo, cámaras o barreras con dirección)."
+        - ctnFilaOfiOrden [GroupContainer@1.5.0/AutoLayout]
+          - lblOfiOrdenTit [Label@2.5.1]
+              Text: ="Orden en el grupo"
+          - txtOfiOrden [Classic/TextInput@2.3.2]
+              Default: =If(IsBlank(gblOfiOrdenEd), "", Text(gblOfiOrdenEd))
+          - btnOfiActivo [Classic/Button@2.2.0]
+              OnSelect: =Set(gblOfiActivoEd, true)
+              Text: ="Activo"
+          - btnOfiInactivo [Classic/Button@2.2.0]
+              OnSelect: =Set(gblOfiActivoEd, false)
+              Text: ="Inactivo"
+          - lblOfiActivoAyuda [Label@2.5.1]
+              Text: ="Inactivo: no aparece en el editor, pero las imágenes que ya lo tienen se siguen viendo igual."
+        - lblOfiPreviaTit [Label@2.5.1]
+            Visible: =!IsBlank(gblOfiDib)
+            Text: ="Vista previa: así se verá en el panel del editor y sobre un plano (2 a 64 px)"
+        - ctnFilaOfiPanel [GroupContainer@1.5.0/AutoLayout]
+            Visible: =!IsBlank(gblOfiDib)
+          - imgOfiPanelIcono [Image@2.2.3]
+              Image: ="data:image/svg+xml;utf8," & EncodeUrl(Concatenate("<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'>", With( { zm: 28 }, With( { zp: Max(Min(1, zm * 8 / 100), Round(zm / 25, 0)), zn: M …[+948]
+          - lblOfiPanelNom [Label@2.5.1]
+              Text: =Coalesce(Trim(txtOfiNombre.Text), "(sin nombre)")
+        - imgOfiPrevia [Image@2.2.3]
+            Visible: =!IsBlank(gblOfiDib)
+            Image: ="data:image/svg+xml;utf8," & EncodeUrl(Concatenate( "<svg xmlns='http://www.w3.org/2000/svg' width='600' height='132' viewBox='0 0 600 132'><rect width='600' height='132' fill='#FFFFFF'/>", "<path d='M0 66H600M118 0V132 …[+1508]
+        - lblOfiMsg [Label@2.5.1]
+            Visible: =!IsBlank(gblOfiMsg)
+            Text: =gblOfiMsg & If(!gblOfiMsgError && !IsBlank(gblOfiDxfNota), " " & gblOfiDxfNota, "")
+        - ctnFilaOfiBotones [GroupContainer@1.5.0/AutoLayout]
+          - btnOfiGuardar [Classic/Button@2.2.0]
+              OnSelect: =With( { nom: Trim(txtOfiNombre.Text), ord: IfError(Value(txtOfiOrden.Text), 0), prev: LookUp(colSimLista, ID = gblOfiEdId), grp: LookUp(colSimGruposS, Clave = gblOfiGrupo) }, If( IsBlank(nom), Set(gblOfiMsgError, true); Set(gblOfiMsg, "Escriba el nombre del símbolo: es el texto que aparece en el panel del editor y en la leyenda."), IsBlank(grp.Clave), Set(gblOfiMsgError, true); Set(gblOfiMsg, "Elija el grupo del símbolo."), !IsBlank(Trim(txtOfiSvg.Text)) && txtOfiSvg.Text <> gblOfiSvgConvertido, Select(btnOfiConvertir); Set(gblOfiMsgError, true); Set(gblOfiMsg, "Primero se convierte el dibujo: revise la vista previa y vuelva a pulsar el botón para guardar."), IsBlank(gblOfiDib), Set(gblOfiMsgError, true); Set(gblOfiMsg, "Elija el archivo .svg o pegue su código, y revise la vista previa."), !IsBlank(Trim(txtOfiSvg.Text)) && !StartsWith(gblOfiRes, "OK|"), Set(gblOfiMsgError, true); Set(gblOfiMsg, "El dibujo no se pudo convertir: " & Mid(gblOfiRes, 7)), gblOfiActivoEd && !IsBlank( LookUp(colSimLista, Clase = "Oficial" && Grupo = gblOfiGrupo && Lower(Trim(Title)) = Lower(nom) && ID <> gblOfiEdId && !(Estado in ["Inactivo", "Reemplazado"])) ), Set(gblOfiMsgError, true); Set(gblOfiMsg, "Ya hay un símbolo activo con ese nombre en el grupo. Use otro nombre para no confundirlos en la leyenda."), Set(gblOfiGuardando, true); IfError( If( // Nuevo, o con dibujo nuevo: fila nueva con código nuevo; la versión anterior queda "Reemplazado" (lo ya // colocado no cambia). Si solo cambian nombre, grupo, giro, orden o estado, se guarda en la misma fila. IsBlank(prev) || gblOfiDib <> prev.Dibujo, With( { r: Patch( OPPSsimbolos, Defaults(OPPSsimbolos), { Title: nom, Clase: "Oficial", Grupo: gblOfiGrupo, Dibujo: gblOfiDib, Gira: If(gblOfiGira, "Sí", "No"), Orden: ord, Estado: If(gblOfiActivo …[+3017]
+              DisplayMode: =If(gblOfiGuardando || gblOfiDxfConv, DisplayMode.Disabled, DisplayMode.Edit)
+              Text: =If(gblOfiEdId = 0, "Crear símbolo oficial", "Guardar cambios")
+          - btnOfiDescartar [Classic/Button@2.2.0]
+              OnSelect: =If( gblOfiEdId = 0, Set(gblOfiEdId, 0); Set(gblOfiNomEd, ""); Set(gblOfiGira, false); Set(gblOfiOrdenEd, Coalesce(Max(Filter(colSimLista, Clase = "Oficial" && Grupo = gblOfiGrupo), Orden), 0) + 1); Set(gblOfiActivoEd, true); Set(gblOfiDib, ""); Set(gblOfiDibAnt, ""); Set(gblOfiSvgTexto, ""); Set(gblOfiDxfNota, ""); Set(gblOfiSvgConvertido, ""); Set(gblOfiRes, ""); Set(gblOfiMsg, ""); Set(gblOfiMsgError, false); Reset(txtOfiNombre); Reset(txtOfiSvg); Reset(txtOfiOrden); ResetForm(frmOfiArchivo); Set(gblSimModo, "oficial"); Set(gblSimTab, "oficiales"), With( { o: LookUp(colSimLista, ID = gblOfiEdId) }, Set(gblOfiNomEd, o.Title); Set(gblOfiGrupo, o.Grupo); Set(gblOfiGira, o.Gira = "Sí"); Set(gblOfiOrdenEd, o.Orden); Set(gblOfiActivoEd, o.Estado <> "Inactivo"); Set(gblOfiDib, o.Dibujo); Set(gblOfiDibAnt, o.Dibujo) ); Set(gblOfiSvgTexto, ""); Set(gblOfiDxfNota, ""); Set(gblOfiSvgConvertido, ""); Set(gblOfiMsg, ""); Set(gblOfiMsgError, false); Reset(txtOfiNombre); Reset(txtOfiSvg); Reset(txtOfiOrden); ResetForm(frmOfiArchivo) )
+              Text: ="Descartar cambios"
+  - tmrOfiLeer [Timer@2.1.0]
+      OnTimerEnd: =Set(gblOfiLeerArch, false); Set(gblOfiDxfNota, ""); If( IsEmpty(DataCardValueOfiArch.Attachments), false, // .dxf de AutoCAD: lo convierte a SVG el flujo OPPSdxfASvg (Office Script DxfASvg); el SVG sigue el camino de siempre. EndsWith(Lower(Last(DataCardValueOfiArch.Attachments).Name), ".dxf"), Set(gblOfiMsgError, false); Set(gblOfiMsg, "Convirtiendo el dibujo de AutoCAD… puede tardar hasta un minuto."); Set(gblOfiDxfConv, true); Set( gblOfiDxfRes, IfError( OPPSdxfASvg.Run( { name: Last(DataCardValueOfiArch.Attachments).Name, contentBytes: Last(DataCardValueOfiArch.Attachments).Value } ), { ok: "no", svg: "", mensaje: "No se pudo convertir el archivo en este momento. Inténtelo de nuevo en unos minutos.", omitidas: "" } ) ); Set(gblOfiDxfConv, false); If( gblOfiDxfRes.ok = "si" && !IsBlank(gblOfiDxfRes.svg), Set(gblOfiDxfNota, If(IsBlank(gblOfiDxfRes.omitidas), "", "Del dibujo de AutoCAD no se incluyó: " & gblOfiDxfRes.omitidas & ".")); Set(gblOfiSvgTexto, gblOfiDxfRes.svg); Reset(txtOfiSvg); Select(btnOfiConvertir), Set(gblOfiMsgError, true); Set(gblOfiMsg, gblOfiDxfRes.mensaje) ), !EndsWith(Lower(Last(DataCardValueOfiArch.Attachments).Name), ".svg"), Set(gblOfiMsgError, true); Set(gblOfiMsg, "El archivo debe ser .dxf (AutoCAD) o .svg."), // Lee el archivo .svg elegido: JSON(<imagen>, JSONFormat.IncludeBinaryData) da "data:image/svg+xml;base64,...". Se pasa // de base64 a bytes y de bytes (UTF-8) a texto con ParseJSON (\uXXXX). Resultado en gblOfiSvgTexto ("" si no se pudo). Set(gblOfiB64, Last(Split(Substitute(Substitute(Substitute(IfError(JSON(imgOfiArchivo.Image, JSONFormat.IncludeBinaryData), ""), """", ""), Char(10), ""), Char(13), ""), ",")).Value); ClearCollect( colOfiBy, ForAll( Sequence(RoundDown(Len(gblOfiB64) / 4, 0) * 3) As k, With( { c1: Find(Mid(gblOfiB64 …[+1881]
+      Duration: =700
+      Start: =gblOfiLeerArch
+      Visible: =false

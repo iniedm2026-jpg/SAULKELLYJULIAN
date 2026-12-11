@@ -1,0 +1,30 @@
+### OPPScreateSupEncargados | creado 2026-09-02 | modificado 2026-10-09 | Started | conexiones: SharePoint
+DISPARADOR manual [Request/PowerAppV2] entradas=EmailOPPS, EmailINI
+- Condition [If] 
+  - Set_variable_creadoeditado [SetVariable] 
+  - For_each_2 [Foreach] 
+    - Update_item [OpenApiConnection: sharepointonline.PatchItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  [si no]
+  - Create_item_OPPS [OpenApiConnection: sharepointonline.PostItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Set_variable_creadoeditado_1_1_1 [SetVariable] 
+- Condition_1 [If] 
+  - Set_variable_creadoeditado_1 [SetVariable] 
+  - For_each_3 [Foreach] 
+    - Update_item_1 [OpenApiConnection: sharepointonline.PatchItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  [si no]
+  - Create_item_INI [OpenApiConnection: sharepointonline.PostItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Set_variable_creadoeditado_1_1 [SetVariable] 
+- Initialize_variable_existenteOPPS [InitializeVariable] 
+- Initialize_variable_existenteINI [InitializeVariable] 
+- Initialize_variable_creadoeditado [InitializeVariable] 
+- For_each [Foreach] 
+  - Set_variable [SetVariable] 
+- Respond_to_a_Power_App_or_flow_2 [Response] respuesta={"idoppsini":"@{concat(\r\n    string(variables('IDOPPS')),\r\n    ',',\r\n    string(variables('IDINI'))\r\n)}","idopps
+- For_each_1 [Foreach] 
+  - Set_variable_1 [SetVariable] 
+- Initialize_variable_IDOPPS [InitializeVariable] 
+- Set_variable_IDINI [SetVariable] 
+- Initialize_variable_IDINI [InitializeVariable] 
+- Set_variable_IDOPPS [SetVariable] 
+- Get_items_INI [OpenApiConnection: sharepointonline.GetItems] lista=61031f68-c626-41e3-8141-6981e945fa30 filtro=Email eq '@{triggerBody()?['text_1']}'
+- Get_items_OPPS [OpenApiConnection: sharepointonline.GetItems] lista=61031f68-c626-41e3-8141-6981e945fa30 filtro=Email eq '@{triggerBody()?['text']}'

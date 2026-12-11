@@ -1,0 +1,6 @@
+### GetEmployeeID - Julian | creado 2025-11-17 | modificado 2026-07-30 | Started | conexiones: Office 365 Users
+DISPARADOR manual [Request/PowerAppV2] entradas=Input
+- Compose [Compose] 
+- Get_user_profile_(V2) [OpenApiConnection: office365users.UserProfile_V2] 
+- Compose_2 [Compose] 
+- Respond_to_a_Power_App_or_flow [Response] respuesta={"ip":"@{outputs('Compose_2')}"}

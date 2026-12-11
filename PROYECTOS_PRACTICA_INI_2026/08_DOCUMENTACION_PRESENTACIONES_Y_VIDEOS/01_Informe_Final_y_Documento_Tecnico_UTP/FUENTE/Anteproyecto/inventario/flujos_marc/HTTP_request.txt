@@ -1,0 +1,27 @@
+### HTTP request | creado 2026-06-10 | modificado 2026-08-03 | Started | conexiones: 
+DISPARADOR manual [Request/Button] entradas=
+- Initialize_variable_varObjTeam [InitializeVariable] 
+- Apply_to_each [Foreach] 
+  - Set_variable_shiftComplete1 [SetVariable] 
+  - HTTP_TimeCards [Http] GET @concat('https://graph.microsoft.com/v1.0/teams/',items('Apply_to_each')
+  - HTTP__Shifts [Http] GET @concat(
+  'https://graph.microsoft.com/v1.0/teams/',items('Apply_to_each')
+  '/schedule/shifts?$filter=shar
+  - Parse_JSON_TimeCards_INIE-DM [ParseJson] 
+  - Parse_JSON_SHIFTS_INIE-DM_1 [ParseJson] 
+- Initialize_variable_varFechaInicio [InitializeVariable] 
+- Initialize_variable_varFechaFinal [InitializeVariable] 
+- Initialize_variable_varAño [InitializeVariable] 
+- Initialize_variable_semana [InitializeVariable] 
+- Initialize_variable_emailSup [InitializeVariable] 
+- Initialize_variable_varIdTeam [InitializeVariable] 
+- Initialize_variable_htmlRows [InitializeVariable] 
+- Initialize_variable_sección [InitializeVariable] 
+- Initialize_variable_folderPath [InitializeVariable] 
+- ShiftStart_3 [InitializeVariable] 
+- ShiftStart [InitializeVariable] 
+- ShiftEnd [InitializeVariable] 
+- Initialize_variable_shiftComplete [InitializeVariable] 
+- Initialize_variable [InitializeVariable] 
+- Initialize_variable_contador [InitializeVariable] 
+- Initialize_variable_1 [InitializeVariable] 

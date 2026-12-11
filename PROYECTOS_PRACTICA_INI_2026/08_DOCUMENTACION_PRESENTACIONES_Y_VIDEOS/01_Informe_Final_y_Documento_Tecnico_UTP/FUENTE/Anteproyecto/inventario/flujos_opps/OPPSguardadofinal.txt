@@ -1,0 +1,37 @@
+### OPPSguardadofinal | creado 2026-09-15 | modificado 2026-10-09 | Started | conexiones: SharePoint
+DISPARADOR manual [Request/PowerAppV2] entradas=DatosJSON, comentario
+- Condition_AprobadoRechazado [If] 
+  - Update_item_Completado [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+  - Get_item_EncargadoOPPS [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_EncargadoINI [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_SupervisorOPPS [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Parse_JSON [ParseJson] 
+  - Create_new_folder_General [OpenApiConnection: sharepointonline.CreateNewFolder] lista=3c81d773-0665-4319-a183-aeea95ed40b2
+  - Create_new_folder_Finales [OpenApiConnection: sharepointonline.CreateNewFolder] lista=3c81d773-0665-4319-a183-aeea95ed40b2
+  - Apply_to_each [Foreach] 
+    - Get_file_content_using_path [OpenApiConnection: sharepointonline.GetFileContentByPath] 
+    - Create_file [OpenApiConnection: sharepointonline.CreateFile] carpeta=@outputs('Create_new_folder_Finales')?['body/{FullPath}'] nombre=@items('Apply_to_each')?['Nombre']
+    - Append_to_string_variable [AppendToStringVariable] 
+    - Update_file_properties [OpenApiConnection: sharepointonline.PatchFileItem] lista=3c81d773-0665-4319-a183-aeea95ed40b2
+  - Append_to_string_variable_Final [AppendToStringVariable] 
+  - Create_file_1 [OpenApiConnection: sharepointonline.CreateFile] carpeta=@outputs('Create_new_folder_General')?['body/{FullPath}'] nombre=@{outputs('Obtener_proyecto_final')?['body/No']}_Consolidado
+  - Marcar_proyecto_html [OpenApiConnection: sharepointonline.PatchFileItem] lista=3c81d773-0665-4319-a183-aeea95ed40b2
+  [si no]
+  - Update_item_Rechazado [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+  - Get_item_EncargadoOPPS_1 [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_EncargadoINI_1 [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Get_item_SupervisorOPPS_1 [OpenApiConnection: sharepointonline.GetItem] lista=61031f68-c626-41e3-8141-6981e945fa30
+  - Parse_JSON_1 [ParseJson] 
+  - Apply_to_each_1 [Foreach] 
+    - Get_file_content_using_path_1 [OpenApiConnection: sharepointonline.GetFileContentByPath] 
+    - Append_to_string_variable_1 [AppendToStringVariable] 
+  - Append_to_string_variable_Final_1 [AppendToStringVariable] 
+  - Crear_carpeta_rechazo [OpenApiConnection: sharepointonline.CreateNewFolder] lista=3c81d773-0665-4319-a183-aeea95ed40b2
+  - Guardar_html_rechazo [OpenApiConnection: sharepointonline.CreateFile] carpeta=@outputs('Crear_carpeta_rechazo')?['body/{FullPath}'] nombre=@{outputs('Obtener_proyecto_final')?['body/No']}_Rechazo_@{f
+  - Marcar_proyecto_html_R [OpenApiConnection: sharepointonline.PatchFileItem] lista=3c81d773-0665-4319-a183-aeea95ed40b2
+- Get_file_content_using_path_LogoACP [OpenApiConnection: sharepointonline.GetFileContentByPath] 
+- Initialize_variable_varHTML [InitializeVariable] 
+- Initialize_variable_varHTML_1 [InitializeVariable] 
+- Get_file_content_using_path_LogoACP_1 [OpenApiConnection: sharepointonline.GetFileContentByPath] 
+- Inicializar_varInicio [InitializeVariable] 
+- Obtener_proyecto_final [OpenApiConnection: sharepointonline.GetItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa

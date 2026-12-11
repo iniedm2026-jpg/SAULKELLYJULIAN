@@ -1,0 +1,11 @@
+### OPPSpreCreateMultiples | creado 2026-09-28 | modificado 2026-09-29 | Started | conexiones: SharePoint
+DISPARADOR manual [Request/PowerAppV2] entradas=IDproy, RutaFolder, Archivos
+- Condition [If] 
+  - Create_file_1_1 [OpenApiConnection: sharepointonline.CreateFile] carpeta=@triggerBody()?['text_1'] nombre=@triggerBody()?['file']?['name']
+  - Update_file_properties_1 [OpenApiConnection: sharepointonline.PatchFileItem] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+  [si no]
+  - Create_file_1 [OpenApiConnection: sharepointonline.CreateFile] carpeta=@triggerBody()?['text_1'] nombre=@triggerBody()?['file']?['name']
+  - Update_file_properties_2 [OpenApiConnection: sharepointonline.PatchFileItem] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+- Get_files_(properties_only) [OpenApiConnection: sharepointonline.GetFileItems] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65 carpeta=@triggerBody()?['text_1']
+- For_each [Foreach] 
+  - Update_file_properties [OpenApiConnection: sharepointonline.PatchFileItem] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65

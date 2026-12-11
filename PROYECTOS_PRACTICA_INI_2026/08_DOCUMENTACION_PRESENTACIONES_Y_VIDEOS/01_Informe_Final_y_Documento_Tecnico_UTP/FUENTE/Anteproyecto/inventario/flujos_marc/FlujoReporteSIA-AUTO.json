@@ -1,0 +1,1384 @@
+{
+ "displayName": "FlujoReporteSIA-AUTO",
+ "created": "2026-07-22T18:21:54.9391871Z",
+ "modified": "2026-09-14T12:25:02.2105706Z",
+ "state": "Started",
+ "definition": {
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "undefined",
+  "parameters": {
+   "$authentication": {
+    "defaultValue": {},
+    "type": "SecureObject"
+   },
+   "$connections": {
+    "defaultValue": {},
+    "type": "Object"
+   }
+  },
+  "triggers": {
+   "Recurrence": {
+    "recurrence": {
+     "interval": 1,
+     "frequency": "Day",
+     "timeZone": "SA Pacific Standard Time",
+     "schedule": {
+      "hours": [
+       "6"
+      ],
+      "minutes": [
+       50
+      ]
+     },
+     "startTime": "2026-07-30T07:00:00Z"
+    },
+    "evaluatedRecurrence": {
+     "interval": 1,
+     "frequency": "Day",
+     "timeZone": "SA Pacific Standard Time",
+     "schedule": {
+      "hours": [
+       "6"
+      ],
+      "minutes": [
+       50
+      ]
+     },
+     "startTime": "2026-07-30T07:00:00Z"
+    },
+    "type": "Recurrence",
+    "conditions": []
+   }
+  },
+  "actions": {
+   "Initialize_variable_varFechaF": {
+    "runAfter": {
+     "Initialize_variable_varFechaI": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varFechaF",
+       "type": "string",
+       "value": "@formatDateTime(addDays(utcNow(), 0),'yyyy-MM-dd')"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varFechaI": {
+    "runAfter": {},
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varFechaI",
+       "type": "string",
+       "value": "@formatDateTime(addDays(utcNow(), 0),'yyyy-MM-dd')"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varSeccion": {
+    "runAfter": {
+     "Initialize_variable_varFechaF": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccion",
+       "type": "string",
+       "value": "INIEDM"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varResultados": {
+    "runAfter": {
+     "Initialize_variable_varSeccionFP": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varResultados",
+       "type": "array"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_folderPath": {
+    "runAfter": {
+     "Initialize_variable_varAño": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "folderPath",
+       "type": "string",
+       "value": "@concat(\r\n  '/Prueba Marcaciones/',\r\n  variables('varAño'),\r\n  '/',\r\n  variables('varSemana'),\r\n  '/','PRUEBA',\r\n  '/SIA'\r\n  \r\n)"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varAño": {
+    "runAfter": {
+     "Initialize_variable_varSemana": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varAño",
+       "type": "string",
+       "value": "@formatDateTime(variables('varFechaI'),'yyyy')"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varSemana": {
+    "runAfter": {
+     "Initialize_variable_varResultados": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSemana",
+       "type": "string",
+       "value": "@concat(\r\n  'Semana_',\r\n  formatDateTime(\r\n    addDays(\r\n      variables('varFechaI'),\r\n      if(\r\n        equals(dayOfWeek(variables('varFechaI')), 0),\r\n        -6,\r\n        sub(1, dayOfWeek(variables('varFechaI')))\r\n      )\r\n    ),\r\n    'MM-dd'\r\n  ),\r\n  '_al_',\r\n  formatDateTime(\r\n    addDays(\r\n      addDays(\r\n        variables('varFechaI'),\r\n        if(\r\n          equals(dayOfWeek(variables('varFechaI')), 0),\r\n          -6,\r\n          sub(1, dayOfWeek(variables('varFechaI')))\r\n        )\r\n      ),\r\n      6\r\n    ),\r\n    'MM-dd'\r\n  )\r\n)"
+      }
+     ]
+    }
+   },
+   "Condition": {
+    "actions": {
+     "Run_a_query_against_a_dataset_CodRamo": {
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "groupid": "myworkspace",
+        "datasetid": "ec3026d1-a357-42a0-b007-0d153931ce27",
+        "specification/query": "EVALUATE\nSUMMARIZE(\n    'tblTransacciones',\n    'tblTransacciones'[CodRamo]\n)\nORDER BY 'tblTransacciones'[CodRamo]",
+        "specification/serializerSettings/includeNulls": true
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+        "connectionName": "shared_powerbi-2",
+        "operationId": "ExecuteDatasetQuery"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     }
+    },
+    "runAfter": {
+     "Initialize_variable_varFechaProgramada": [
+      "Succeeded"
+     ]
+    },
+    "else": {
+     "actions": {}
+    },
+    "expression": {
+     "and": [
+      {
+       "equals": [
+        "@variables('varAño')",
+        1701
+       ]
+      }
+     ]
+    },
+    "type": "If"
+   },
+   "Initialize_variable_varInicioFlujo": {
+    "runAfter": {
+     "Initialize_variable_folderPath": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varInicioFlujo",
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varEmail": {
+    "runAfter": {
+     "Initialize_variable_varInicioFlujo": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varEmail",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "Get_items_SeccionRecurrencia": {
+    "runAfter": {
+     "Condition": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+      "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+      "$top": 25
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline",
+      "operationId": "GetItems"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Initialize_variable_varSeccionFP": {
+    "runAfter": {
+     "Initialize_variable_varSeccion": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccionFP",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "For_each_1": {
+    "foreach": "@outputs('Get_items_SeccionRecurrencia')?['body/value']",
+    "actions": {
+     "Scope_INIE-DM": {
+      "actions": {
+       "Condition_InicioReporteSIA": {
+        "actions": {
+         "Get_items": {
+          "runAfter": {
+           "Set_variable_folderPath": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/TestTeam",
+            "table": "8b058874-06cc-490e-acc1-05fa8658cfc6",
+            "$filter": "Fecha ge '@{formatDateTime(variables('varFechaI'),'yyyy-MM-dd')}' and Fecha le '@{formatDateTime(variables('varFechaF'),'yyyy-MM-dd')}'\n"
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetItems"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Get_file_content": {
+          "runAfter": {
+           "Get_items": [
+            "Succeeded"
+           ]
+          },
+          "metadata": {
+           "%252fShared%2bDocuments%252fSIA.xlsx": "/Shared Documents/SIA.xlsx"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "id": "%252fShared%2bDocuments%252fSIA.xlsx",
+            "inferContentType": true
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetFileContent"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Run_a_query_against_a_dataset_Consulta_1": {
+          "runAfter": {
+           "Set_variable_varSeccion2": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "groupid": "222dd0f3-c775-4093-855d-42b4b7ffa8ff",
+            "datasetid": "d78e856e-6f3f-4463-a81d-b151c923f3df",
+            "specification/query": "EVALUATE\nADDCOLUMNS(\n    FILTER(\n        'tblTransacciones',\n        DATEVALUE('tblTransacciones'[Fecha]) >= DATEVALUE(\"@{variables('varFechaI')}\")\n            &&\n        DATEVALUE('tblTransacciones'[Fecha]) <= DATEVALUE(\"@{variables('varFechaF')}\")\n            &&\n        'tblTransacciones'[CodRamo] = \"@{variables('varSeccion')}\"\n    ),\n    \"NomUsuario\", RELATED('tblUsuarios'[NomUsuario]),\n    \"NomProyecto\", RELATED('tblProyectos'[NomProyecto]), \n    \n   \n    \"TotalHorasRegularesProyectos\", \n        VAR ProyectoActual = 'tblTransacciones'[CodProyecto]\n        RETURN \n            CALCULATE(\n                SUM('tblTransacciones'[HoraRegular]),\n                REMOVEFILTERS('tblTransacciones'),\n                'tblTransacciones'[CodProyecto] = ProyectoActual\n            ),\n            \n\n    \"SumaTotalHoras\", \n        'tblTransacciones'[HoraRegular] + 'tblTransacciones'[HoraExtra] + 'tblTransacciones'[HoraComp]\n)\nORDER BY\n    'tblTransacciones'[Fecha] ASC",
+            "specification/serializerSettings/includeNulls": true
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+            "connectionName": "shared_powerbi-2",
+            "operationId": "ExecuteDatasetQuery"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Set_variable_varSeccionF": {
+          "runAfter": {
+           "Run_a_query_against_a_dataset_Consulta_1": [
+            "Succeeded"
+           ]
+          },
+          "type": "SetVariable",
+          "inputs": {
+           "name": "varSeccionF",
+           "value": "@if(\r\nequals(variables('varSeccion'),'INIE'),\r\n'INIE-SUPERVISORES',\r\nif(\r\nequals(variables('varSeccion'),'INIEDM'),\r\n'INIE-DM',\r\nif(\r\nequals(variables('varSeccion'),'INIEEE'),\r\n'INIE-EE',\r\nif(\r\nequals(variables('varSeccion'),'INIESM'),\r\n'INIE-SM',\r\nif(\r\nequals(variables('varSeccion'),'INICAR'),\r\n'INIC-AR',\r\nif(\r\nequals(variables('varSeccion'),'INICIC'),\r\n'INIC-IC',\r\nif(\r\nequals(variables('varSeccion'),'INICIE'),\r\n'INIC-IE',\r\nif(\r\nequals(variables('varSeccion'),'INICIH'),\r\n'INIC-IH',\r\nif(\r\nequals(variables('varSeccion'),'INIGGE'),\r\n'INIG-GE',\r\nif(\r\nequals(variables('varSeccion'),'INIGIG'),\r\n'INIG-IG',\r\nif(\r\nequals(variables('varSeccion'),'INIGLS'),\r\n'INIG-LS',\r\nif(\r\nequals(variables('varSeccion'),'INIOCE'),\r\n'INIO-CE',\r\nif(\r\nequals(variables('varSeccion'),'INIOES'),\r\n'INIO-ES',\r\nif(\r\nequals(variables('varSeccion'),'INI-CA'),\r\n'INI-CA',\r\nif(\r\nequals(variables('varSeccion'),'INI-PY'),\r\n'INI-PY',\r\nif(\r\nequals(variables('varSeccion'),'IPIH'),\r\n'INIT-HI',\r\nvariables('varSeccion')\r\n))))))))))))))))\r\n"
+          }
+         },
+         "Update_file_properties": {
+          "runAfter": {
+           "Set_variable_varSeccionF": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "table": "048d6a69-b029-4932-81d3-030e917ce524",
+            "id": "@outputs('Create_file')?['body/ItemId']",
+            "item/Secci_x00f3_n": [
+             {
+              "Value": "@variables('varSeccionF')"
+             }
+            ],
+            "item/FechadeInicio": "@variables('varFechaI')",
+            "item/FechaFinal": "@variables('varFechaF')",
+            "item/seccion2": "@variables('varSeccionF')",
+            "item/Estado/Value": "Finalizado"
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "PatchFileItem"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Update_file_properties_1": {
+          "runAfter": {
+           "Update_file_properties": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "table": "048d6a69-b029-4932-81d3-030e917ce524",
+            "id": "@outputs('Create_file')?['body/ItemId']",
+            "item/Secci_x00f3_n": [
+             {
+              "Value": "@variables('varSeccionF')"
+             }
+            ],
+            "item/FechadeInicio": "@variables('varFechaI')",
+            "item/FechaFinal": "@variables('varFechaF')",
+            "item/seccion2": "@variables('varSeccionF')",
+            "item/Estado/Value": "Finalizado",
+            "item/OData__ExtendedDescription": "@outputs('Update_file_properties')?['body/{Link}']",
+            "item/fechafiltro": "@variables('varFechaI')",
+            "item/tipoArchivo": "SIA"
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "PatchFileItem"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Select_1": {
+          "runAfter": {
+           "Update_file_properties_1": [
+            "Succeeded"
+           ]
+          },
+          "type": "Select",
+          "inputs": {
+           "from": "@body('Run_a_query_against_a_dataset_Consulta_1')?['results'][0]?['tables'][0]?['rows']",
+           "select": {
+            "SIA": "@if(empty(item()?['tblTransacciones[CodProyecto]']), ' ', string(item()?['tblTransacciones[CodProyecto]']))",
+            "NombreProyecto": "@if(empty(item()?['[NomProyecto]']), ' ', item()?['[NomProyecto]'])",
+            "Nombre": "@if(empty(item()?['[NomUsuario]']), ' ', item()?['[NomUsuario]'])",
+            "HorasRegulares": "@float(coalesce(item()?['tblTransacciones[HoraRegular]'], 0))",
+            "HorasExtra": "@float(coalesce(item()?['tblTransacciones[HoraExtra]'], 0))",
+            "HorasComp": "@float(coalesce(item()?['tblTransacciones[HoraComp]'], 0))",
+            "Fecha": "@if(empty(item()?['tblTransacciones[Fecha]']), ' ', formatDateTime(item()?['tblTransacciones[Fecha]'],'yyyy-MM-dd'))",
+            "FechaCreacion": "@if(empty(item()?['tblTransacciones[FechaCreacion]']), ' ', formatDateTime(item()?['tblTransacciones[FechaCreacion]'],'yyyy-MM-dd'))",
+            "IP": "@if(equals(string(item()?['tblTransacciones[IP]']), string(triggerBody()?['text_3'])), 0, if(empty(item()?['tblTransacciones[IP]']), ' ', string(item()?['tblTransacciones[IP]'])))",
+            "HorasTotalesProy": "@float(coalesce(item()?['[TotalHorasRegularesProyectos]'], 0))",
+            "SumaTotalHoras": "@if(or(equals(dayOfWeek(item()?['tblTransacciones[Fecha]']),0),equals(dayOfWeek(item()?['tblTransacciones[Fecha]']),6)),0,float(coalesce(item()?['[SumaTotalHoras]'],0)))",
+            "Equipo": "@item()?['tblTransacciones[CodRamo]']"
+           }
+          }
+         },
+         "Run_script_1": {
+          "runAfter": {
+           "Select_1": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "source": "sites/pancanal.sharepoint.com,d2fa0199-ea48-4ff3-a4bc-5cd0b19d3d58,44963e75-9a74-4de8-b9fc-89657d391cfc",
+            "drive": "b!mQH60kjq80-kvFzQsZ09WHU-lkR0muhNufyJZX05HPxpao0EKbAySYHTAw6RfOUk",
+            "file": "@outputs('Create_file')?['body/Id']",
+            "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMBKZAVVCRNA7BA2NUUK7QFKUMPD",
+            "ScriptParameters/datos": "@body('Select_1')"
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+            "connectionName": "shared_excelonlinebusiness-1",
+            "operationId": "RunScriptProd"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Post_message_in_a_chat_or_channel": {
+          "runAfter": {
+           "Run_script_1": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "poster": "Flow bot",
+            "location": "Chat with Flow bot",
+            "body/recipient": "@items('For_each_1')?['Supervisor/Email']",
+            "body/messageBody": "<p class=\"editor-paragraph\">Buenos días,<br><br>Se informa que el reporte automático del SIA ha sido generado exitosamente y se encuentra disponible para su consulta a través del siguiente enlace:<br><br><a href=\"@{outputs('Update_file_properties_1')?['body/{Link}']}\" class=\"editor-link\">@{outputs('Create_file')?['body/Name']}<br></a><br><i><b><strong class=\"editor-text-bold editor-text-italic\">Nota</strong></b></i><i><em class=\"editor-text-italic\">: Si algún colaborador no aparece incluido en el reporte, es debido a que no registró horas en el SIA durante el período cubierto por el presente informe.</em></i><br><br>Saludos cordiales.</p>"
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+            "connectionName": "shared_teams-1",
+            "operationId": "PostMessageToConversation"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         },
+         "Set_variable_folderPath": {
+          "runAfter": {
+           "Set_variable_varSemana": [
+            "Succeeded"
+           ]
+          },
+          "type": "SetVariable",
+          "inputs": {
+           "name": "folderPath",
+           "value": "@concat(\r\n  '/Prueba Marcaciones/',\r\n  variables('varAño'),\r\n  '/',\r\n  variables('varSemana'),\r\n  '/',variables('varSeccion'),\r\n  '/SIA'\r\n  \r\n)"
+          }
+         },
+         "Set_variable_varSemana": {
+          "runAfter": {
+           "Set_variable_varAño": [
+            "Succeeded"
+           ]
+          },
+          "type": "SetVariable",
+          "inputs": {
+           "name": "varSemana",
+           "value": "@concat(\n  'Semana_',\n  formatDateTime(\n    addDays(\n      variables('varFechaI'),\n      if(\n        equals(dayOfWeek(variables('varFechaI')), 0),\n        -6,\n        sub(1, dayOfWeek(variables('varFechaI')))\n      )\n    ),\n    'MM-dd'\n  ),\n  '_al_',\n  formatDateTime(\n    addDays(\n      addDays(\n        variables('varFechaI'),\n        if(\n          equals(dayOfWeek(variables('varFechaI')), 0),\n          -6,\n          sub(1, dayOfWeek(variables('varFechaI')))\n        )\n      ),\n      6\n    ),\n    'MM-dd'\n  )\n)"
+          }
+         },
+         "Set_variable_varAño": {
+          "type": "SetVariable",
+          "inputs": {
+           "name": "varAño",
+           "value": "@formatDateTime(variables('varFechaI'),'yyyy')"
+          }
+         },
+         "Create_file": {
+          "runAfter": {
+           "Get_file_content": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "folderPath": "@variables('folderPath')",
+            "name": "@concat('Reporte_SIA_',variables('varFechaI'),'_To_',variables('varFechaF'),'_AUTO_',variables('varSeccion'),'_','.xlsx'\r\n)",
+            "body": "@body('Get_file_content')"
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "CreateFile"
+           },
+           "authentication": "@parameters('$authentication')"
+          },
+          "runtimeConfiguration": {
+           "contentTransfer": {
+            "transferMode": "Chunked"
+           }
+          }
+         },
+         "Set_variable_varSeccion2": {
+          "runAfter": {
+           "Create_file": [
+            "Succeeded"
+           ]
+          },
+          "type": "SetVariable",
+          "inputs": {
+           "name": "varSeccion",
+           "value": "@if(\r\nequals(items('For_each_1')?['Seccion'],'INIE-DM'),\r\n'INIEDM',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIE-EE'),\r\n'INIEEE',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIE-SM'),\r\n'INIESM',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIC-AR'),\r\n'INICAR',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIC-CA'),\r\n'INI-CA',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIC-IC'),\r\n'INICIC',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIC-IE'),\r\n'INICIE',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIC-IH'),\r\n'INICIH',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIG-GE'),\r\n'INIGGE',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIG-IG'),\r\n'INIGIG',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIG-LS'),\r\n'INIGLS',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIO-CE'),\r\n'INIOCE',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIO-ES'),\r\n'INIOES',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIT-HI'),\r\n'IPIH',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INI-PY'),\r\n'INI-PY',\r\nif(\r\nequals(items('For_each_1')?['Seccion'],'INIE-SUPERVISORES'),\r\n'INIE',\r\nitems('For_each_1')?['Seccion']\r\n))))))))))))))))"
+          }
+         }
+        },
+        "runAfter": {
+         "Condition_2": [
+          "Succeeded"
+         ]
+        },
+        "else": {
+         "actions": {}
+        },
+        "expression": {
+         "and": [
+          {
+           "not": {
+            "equals": [
+             "@variables('varInicioFlujo')",
+             false
+            ]
+           }
+          }
+         ]
+        },
+        "type": "If"
+       },
+       "Condition_2": {
+        "actions": {
+         "Set_variable_varFechaInicioDiario_1": {
+          "type": "SetVariable",
+          "inputs": {
+           "name": "varFechaI",
+           "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+          }
+         },
+         "Set_variable_varFechaFinalDiario__1": {
+          "runAfter": {
+           "Set_variable_varFechaInicioDiario_1": [
+            "Succeeded"
+           ]
+          },
+          "type": "SetVariable",
+          "inputs": {
+           "name": "varFechaF",
+           "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+          }
+         },
+         "Condition_Semanal": {
+          "actions": {
+           "Set_variable_varFechaInicioSemanalC": {
+            "type": "SetVariable",
+            "inputs": {
+             "name": "varFechaI",
+             "value": "@formatDateTime(addDays(utcNow(), -7),'yyyy-MM-dd')"
+            }
+           },
+           "Set_variable_varFechaFinalSemanalC": {
+            "runAfter": {
+             "Set_variable_varFechaInicioSemanalC": [
+              "Succeeded"
+             ]
+            },
+            "type": "SetVariable",
+            "inputs": {
+             "name": "varFechaF",
+             "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+            }
+           },
+           "Update_item_4_1": {
+            "runAfter": {
+             "Set_variable_varFechaFinalSemanalC": [
+              "Succeeded"
+             ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+             "parameters": {
+              "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+              "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+              "id": "@items('For_each_1')?['ID']",
+              "item/ProximoSIA": "@formatDateTime(addDays(variables('varFechaI'),+14),'yyyy-MM-dd')",
+              "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+             },
+             "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+              "connectionName": "shared_sharepointonline-1",
+              "operationId": "PatchItem"
+             },
+             "authentication": "@parameters('$authentication')"
+            }
+           }
+          },
+          "runAfter": {
+           "Update_item_4_1_2": [
+            "Succeeded"
+           ]
+          },
+          "else": {
+           "actions": {
+            "Condition_Bisemanal": {
+             "actions": {
+              "Set_variable_varFechaInicioBisemanalC_1": {
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaI",
+                "value": "@formatDateTime(addDays(utcNow(), -4),'yyyy-MM-dd')"
+               }
+              },
+              "Set_variable_varFechaFinalBisemanalC_1": {
+               "runAfter": {
+                "Set_variable_varFechaInicioBisemanalC_1": [
+                 "Succeeded"
+                ]
+               },
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaF",
+                "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+               }
+              },
+              "Update_item_4_1_1": {
+               "runAfter": {
+                "Set_variable_varFechaFinalBisemanalC_1": [
+                 "Succeeded"
+                ]
+               },
+               "type": "OpenApiConnection",
+               "inputs": {
+                "parameters": {
+                 "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                 "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                 "id": "@items('For_each_1')?['ID']",
+                 "item/ProximoSIA": "@formatDateTime(addDays(variables('varFechaI'),+6),'yyyy-MM-dd')",
+                 "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                 "connectionName": "shared_sharepointonline-1",
+                 "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+               }
+              }
+             },
+             "else": {
+              "actions": {
+               "Condition_Quincenal": {
+                "actions": {
+                 "Set_variable_varFechaInicioQuincenal": {
+                  "type": "SetVariable",
+                  "inputs": {
+                   "name": "varFechaI",
+                   "value": "@formatDateTime(addDays(utcNow(), -14),'yyyy-MM-dd')"
+                  }
+                 },
+                 "Set_variable_varFechaFinalDiarioQuincenal": {
+                  "runAfter": {
+                   "Set_variable_varFechaInicioQuincenal": [
+                    "Succeeded"
+                   ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                   "name": "varFechaF",
+                   "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+                  }
+                 },
+                 "Update_item_4": {
+                  "runAfter": {
+                   "Set_variable_varFechaFinalDiarioQuincenal": [
+                    "Succeeded"
+                   ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                   "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                    "id": "@items('For_each_1')?['ID']",
+                    "item/ProximoSIA": "@formatDateTime(addDays(variables('varFechaI'),+28),'yyyy-MM-dd')",
+                    "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+                   },
+                   "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline-1",
+                    "operationId": "PatchItem"
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 }
+                },
+                "else": {
+                 "actions": {}
+                },
+                "expression": {
+                 "and": [
+                  {
+                   "equals": [
+                    "@items('For_each_1')?['RecurrenciaSIA/Value']",
+                    "Quincenal"
+                   ]
+                  }
+                 ]
+                },
+                "type": "If"
+               }
+              }
+             },
+             "expression": {
+              "and": [
+               {
+                "equals": [
+                 "@items('For_each_1')?['RecurrenciaSIA/Value']",
+                 "Bisemanal"
+                ]
+               }
+              ]
+             },
+             "type": "If"
+            }
+           }
+          },
+          "expression": {
+           "and": [
+            {
+             "equals": [
+              "@items('For_each_1')?['RecurrenciaSIA/Value']",
+              "Semanal"
+             ]
+            }
+           ]
+          },
+          "type": "If"
+         },
+         "Update_item_4_1_2": {
+          "runAfter": {
+           "Set_variable_varFechaFinalDiario__1": [
+            "Succeeded"
+           ]
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+           "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+            "id": "@items('For_each_1')?['ID']",
+            "item/ProximoSIA": "@formatDateTime(addDays(variables('varFechaI'),+2),'yyyy-MM-dd')",
+            "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+           },
+           "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "PatchItem"
+           },
+           "authentication": "@parameters('$authentication')"
+          }
+         }
+        },
+        "else": {
+         "actions": {
+          "Switch_Recurencia": {
+           "cases": {
+            "Case_Diaria": {
+             "case": "Diaria",
+             "actions": {
+              "Update_item": {
+               "runAfter": {
+                "Set_variable_varFechaFinalDiario_": [
+                 "Succeeded"
+                ]
+               },
+               "type": "OpenApiConnection",
+               "inputs": {
+                "parameters": {
+                 "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                 "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                 "id": "@items('For_each_1')?['ID']",
+                 "item/ProximoSIA": "@formatDateTime(addDays(utcNow(), +1),'yyyy-MM-dd')",
+                 "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                 "connectionName": "shared_sharepointonline-1",
+                 "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+               }
+              },
+              "Set_variable_varFechaInicioDiario": {
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaI",
+                "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+               }
+              },
+              "Set_variable_varFechaFinalDiario_": {
+               "runAfter": {
+                "Set_variable_varFechaInicioDiario": [
+                 "Succeeded"
+                ]
+               },
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaF",
+                "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+               }
+              }
+             }
+            },
+            "Case_Semanal": {
+             "case": "Semanal",
+             "actions": {
+              "Set_variable_FechaInicio": {
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaI",
+                "value": "@if(\r\n    equals(dayOfWeek(utcNow()),1),\r\n    formatDateTime(addDays(utcNow(), -7),'yyyy-MM-dd'),'no'\r\n)"
+               }
+              },
+              "Condition_4": {
+               "actions": {
+                "Set_variable_3_1": {
+                 "type": "SetVariable",
+                 "inputs": {
+                  "name": "varInicioFlujo",
+                  "value": false
+                 }
+                }
+               },
+               "runAfter": {
+                "Update_item_3": [
+                 "Succeeded"
+                ]
+               },
+               "else": {
+                "actions": {
+                 "Update_item_1": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                   "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                    "id": "@items('For_each_1')?['ID']",
+                    "item/ProximoSIA": "@formatDateTime(addDays(utcNow(), +7),'MM-dd-yyyy')"
+                   },
+                   "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PatchItem"
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 },
+                 "Set_variable_varFechaFinalSemanal": {
+                  "runAfter": {
+                   "Update_item_1": [
+                    "Succeeded"
+                   ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                   "name": "varFechaF",
+                   "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+                  }
+                 }
+                }
+               },
+               "expression": {
+                "and": [
+                 {
+                  "equals": [
+                   "@variables('varFechaI')",
+                   "no"
+                  ]
+                 }
+                ]
+               },
+               "type": "If"
+              },
+              "Update_item_3": {
+               "runAfter": {
+                "Set_variable_FechaInicio": [
+                 "Succeeded"
+                ]
+               },
+               "type": "OpenApiConnection",
+               "inputs": {
+                "parameters": {
+                 "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                 "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                 "id": "@items('For_each_1')?['ID']",
+                 "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                 "connectionName": "shared_sharepointonline-1",
+                 "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+               }
+              }
+             }
+            },
+            "Case_Bisemanal": {
+             "case": "Bisemanal",
+             "actions": {
+              "Set_variable_varInicioSIA": {
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaI",
+                "value": "@if(\r\n    equals(dayOfWeek(utcNow()),1),\r\n    formatDateTime(addDays(utcNow(),-4),'yyyy-MM-dd'),\r\n    if(\r\n        equals(dayOfWeek(utcNow()),4),\r\n        formatDateTime(addDays(utcNow(),-3),'yyyy-MM-dd'),'no'\r\n    )\r\n)"
+               }
+              },
+              "Set_variable_varFinal": {
+               "runAfter": {
+                "Set_variable_varInicioSIA": [
+                 "Succeeded"
+                ]
+               },
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaF",
+                "value": "@if(\r\n    equals(dayOfWeek(utcNow()),1),\r\n    formatDateTime(addDays(utcNow(),-1),'yyyy-MM-dd'),\r\n    if(\r\n        equals(dayOfWeek(utcNow()),4),\r\n        formatDateTime(addDays(utcNow(),-1),'yyyy-MM-dd'),'no'\r\n    )\r\n)"
+               }
+              },
+              "Condition_4_1": {
+               "actions": {
+                "Set_variable_3": {
+                 "type": "SetVariable",
+                 "inputs": {
+                  "name": "varInicioFlujo",
+                  "value": false
+                 }
+                }
+               },
+               "runAfter": {
+                "Update_item_3_1": [
+                 "Succeeded"
+                ]
+               },
+               "else": {
+                "actions": {
+                 "Update_item_2": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                   "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                    "id": "@items('For_each_1')?['ID']",
+                    "item/ProximoSIA": "@formatDateTime(addDays(utcNow(), +7),'MM-dd-yyyy')"
+                   },
+                   "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PatchItem"
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 }
+                }
+               },
+               "expression": {
+                "and": [
+                 {
+                  "equals": [
+                   "@variables('varFechaI')",
+                   "no"
+                  ]
+                 }
+                ]
+               },
+               "type": "If"
+              },
+              "Update_item_3_1": {
+               "runAfter": {
+                "Set_variable_varFinal": [
+                 "Succeeded"
+                ]
+               },
+               "type": "OpenApiConnection",
+               "inputs": {
+                "parameters": {
+                 "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                 "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                 "id": "@items('For_each_1')?['ID']",
+                 "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                 "connectionName": "shared_sharepointonline-1",
+                 "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+               }
+              }
+             }
+            },
+            "Case_Quincenal": {
+             "case": "Quincenal",
+             "actions": {
+              "Set_variable_FechaInicio_1": {
+               "type": "SetVariable",
+               "inputs": {
+                "name": "varFechaI",
+                "value": "@if(\r\n    equals(dayOfWeek(utcNow()),1),\r\n    formatDateTime(addDays(utcNow(), -14),'yyyy-MM-dd'),'no'\r\n)"
+               }
+              },
+              "Update_item_3_2": {
+               "runAfter": {
+                "Set_variable_FechaInicio_1": [
+                 "Succeeded"
+                ]
+               },
+               "type": "OpenApiConnection",
+               "inputs": {
+                "parameters": {
+                 "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                 "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                 "id": "@items('For_each_1')?['ID']",
+                 "item/SeccionSIA": "@if(\nequals(variables('varSeccionCorregida'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccionCorregida'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccionCorregida'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccionCorregida'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccionCorregida'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccionCorregida'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccionCorregida'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccionCorregida'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccionCorregida'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccionCorregida'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccionCorregida'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccionCorregida'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccionCorregida'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccionCorregida'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccionCorregida'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccionCorregida'),'IPIH'),\n'INIT-HI',\nvariables('varSeccionCorregida')\n))))))))))))))))\n"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                 "connectionName": "shared_sharepointonline-1",
+                 "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+               }
+              },
+              "Condition_4_2": {
+               "actions": {
+                "Set_variable_3_2": {
+                 "type": "SetVariable",
+                 "inputs": {
+                  "name": "varInicioFlujo",
+                  "value": false
+                 }
+                }
+               },
+               "runAfter": {
+                "Update_item_3_2": [
+                 "Succeeded"
+                ]
+               },
+               "else": {
+                "actions": {
+                 "Update_item_5": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                   "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "0ab1c211-1d69-49b0-96d8-8d9b5315d457",
+                    "id": "@items('For_each_1')?['ID']",
+                    "item/ProximoSIA": "@formatDateTime(addDays(utcNow(), +7),'MM-dd-yyyy')"
+                   },
+                   "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PatchItem"
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 },
+                 "Set_variable_varFechaFinalSemanal_1": {
+                  "runAfter": {
+                   "Update_item_5": [
+                    "Succeeded"
+                   ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                   "name": "varFechaF",
+                   "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+                  }
+                 }
+                }
+               },
+               "expression": {
+                "and": [
+                 {
+                  "equals": [
+                   "@variables('varFechaI')",
+                   "no"
+                  ]
+                 }
+                ]
+               },
+               "type": "If"
+              }
+             }
+            }
+           },
+           "default": {
+            "actions": {}
+           },
+           "expression": "@items('For_each_1')?['RecurrenciaSIA/Value']",
+           "type": "Switch"
+          }
+         }
+        },
+        "expression": {
+         "and": [
+          {
+           "equals": [
+            "@variables('varFechaProgramada')",
+            "yes"
+           ]
+          }
+         ]
+        },
+        "type": "If"
+       }
+      },
+      "runAfter": {
+       "Condition_1": [
+        "Succeeded"
+       ]
+      },
+      "type": "Scope"
+     },
+     "Set_variable_varInicioFlujo": {
+      "runAfter": {
+       "Set_variable_varSeccionCorregida": [
+        "Succeeded"
+       ]
+      },
+      "type": "SetVariable",
+      "inputs": {
+       "name": "varInicioFlujo",
+       "value": true
+      }
+     },
+     "Set_variable_varSeccionCorregida": {
+      "runAfter": {
+       "Set_variable_varSeccion": [
+        "Succeeded"
+       ]
+      },
+      "type": "SetVariable",
+      "inputs": {
+       "name": "varSeccionCorregida",
+       "value": "@item()?['SeccionSIA']"
+      }
+     },
+     "Set_variable_varFechaProgramada": {
+      "runAfter": {
+       "Set_variable_varInicioFlujo": [
+        "Succeeded"
+       ]
+      },
+      "type": "SetVariable",
+      "inputs": {
+       "name": "varFechaProgramada",
+       "value": "@formatDateTime(items('For_each_1')?['ProximoSIA'],'yyyy-MM-dd')"
+      }
+     },
+     "Condition_1": {
+      "actions": {
+       "Set_variable_1": {
+        "type": "SetVariable",
+        "inputs": {
+         "name": "varFechaProgramada",
+         "value": "yes"
+        }
+       }
+      },
+      "runAfter": {
+       "Set_variable_varEmail": [
+        "Succeeded"
+       ]
+      },
+      "else": {
+       "actions": {}
+      },
+      "expression": {
+       "and": [
+        {
+         "equals": [
+          "@variables('varFechaProgramada')",
+          "@formatDateTime(addDays(utcNow(), 0),'yyyy-MM-dd')"
+         ]
+        }
+       ]
+      },
+      "type": "If"
+     },
+     "Set_variable_varEmail": {
+      "runAfter": {
+       "Set_variable_varFechaProgramada": [
+        "Succeeded"
+       ]
+      },
+      "type": "SetVariable",
+      "inputs": {
+       "name": "varEmail",
+       "value": "@item()?['Supervisor/Email']"
+      }
+     },
+     "Set_variable_varSeccion": {
+      "type": "SetVariable",
+      "inputs": {
+       "name": "varSeccion",
+       "value": "@item()?['SeccionSIA']"
+      }
+     }
+    },
+    "runAfter": {
+     "Get_items_SeccionRecurrencia": [
+      "Succeeded"
+     ]
+    },
+    "type": "Foreach"
+   },
+   "Initialize_variable_varSeccionF": {
+    "runAfter": {
+     "Initialize_variable_varEmail": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccionF",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varSeccionCorregida": {
+    "runAfter": {
+     "Initialize_variable_varSeccionF": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccionCorregida",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varFechaProgramada": {
+    "runAfter": {
+     "Initialize_variable_varSeccionCorregida": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varFechaProgramada",
+       "type": "string"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "connectionReferences": {
+  "shared_powerbi-2": {
+   "connectionName": "shared-powerbi-29bf5c83-1fd1-4fbb-b8aa-43a7843786ff",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+   "displayName": "Power BI",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5084/powerbi/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "powerbi",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_sharepointonline": {
+   "connectionName": "d991022512f4426b83cdc04b1f790f98",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+   "displayName": "SharePoint",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "sharepointonline",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_sharepointonline-1": {
+   "connectionName": "shared-sharepointonl-3784819f-1b59-4a68-bcde-8dfb6c814fb9",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+   "displayName": "SharePoint",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "sharepointonline",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_excelonlinebusiness-1": {
+   "connectionName": "shared-excelonlinebu-1f9c471c-1e6c-4a82-9763-f8110c968e21",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+   "displayName": "Excel Online (Business)",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+   "brandColor": "#107C41",
+   "tier": "Standard",
+   "apiName": "excelonlinebusiness",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_teams-1": {
+   "connectionName": "shared-teams-6e7d1d9c-813c-4865-9621-6f632621f613",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_teams",
+   "displayName": "Microsoft Teams",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5088/teams/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "teams",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  }
+ }
+}

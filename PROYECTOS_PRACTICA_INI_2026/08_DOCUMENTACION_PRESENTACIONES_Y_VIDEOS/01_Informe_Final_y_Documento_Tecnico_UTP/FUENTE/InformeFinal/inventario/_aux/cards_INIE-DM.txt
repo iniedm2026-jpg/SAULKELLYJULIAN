@@ -1,0 +1,182 @@
+### /Condition_InicioFlujo_12/Scope_INIE-DM/Post_message_in_a_chat_or_channel_8 op=PostMessageToConversation limit=None runAfter={'Delay_para_pruebas': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">Ya puede ver su proceso de marcaciones de Prueba de nueva funcionalidad del @{outputs('Create_file')?['body/DisplayName']}. Se le notificará cuando finalize la revisión y edición completa de su reporte.</p>
+### /Condition_InicioFlujo_12/Apply_to_each/EmptyBreak/ELSE/BreakGrtr30Min/Post_adaptive_card_and_wait_for_a_response_2_1 op=PostCardAndWaitForResponse limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Esta persona tomó más de 45 minutos de almuerzo el día de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. Por favor, confirma con @{items('Apply_to_each')?['Employee Name']} si esta información es correcta.", "wrap": true, "weight": "Bolder", "size": "Medium" } ], "actions": [ { "type": "Action.Submit", "title": "Esto es correcto", "data": { "approval": "approve" } }, { "type": "Action.Submit", "title": "Esto no es correcto", "data": { "approval": "deny" } } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: Esta persona tomó más de 45 minutos de almuerzo el día de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. Por favor, confirma con @{items('Apply_to_each')?['Employee Name']} si esta información es correcta.
+     ACTION Action.Submit title=Esto es correcto data={"approval": "approve"}
+     ACTION Action.Submit title=Esto no es correcto data={"approval": "deny"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/Post_adaptive_card_and_wait_for_a_response op=PostCardAndWaitForResponse limit={'timeout': 'PT1H'} runAfter={'Set_variable0_true': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Hola, registraste más de 9 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si trabajaste horas extra el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?", "wrap": true } ], "actions": [ { "type": "Action.Submit", "title": "Sí", "data": { "response": "yes" } }, { "type": "Action.Submit", "title": "No", "data": { "response": "no" } } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: Hola, registraste más de 9 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si trabajaste horas extra el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?
+     ACTION Action.Submit title=Sí data={"response": "yes"}
+     ACTION Action.Submit title=No data={"response": "no"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/Condition_1/ELSE/Post_message_in_a_chat_or_channel_1 op=PostMessageToConversation limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">El colaborador @{trim(outputs('Compose_1'))} no ha respondido si trabajó horas extras o no el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/Post_adaptive_card_and_wait_for_a_response_6 op=PostCardAndWaitForResponse limit=None runAfter={'Post_adaptive_card_and_wait_for_a_response': ['TimedOut']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Hola, el colaborador @{trim(outputs('Compose_1'))} todavía no ha respondido si trabajó más de 9 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿El colaborador trabajó horas extra en la fecha indicada?", "wrap": true } ], "actions": [ { "type": "Action.Submit", "title": "Sí", "data": { "response": "yes" } }, { "type": "Action.Submit", "title": "No", "data": { "response": "no" } } ], "version": "1.4" }
+   body/body/updateMessage = Thanks for your response!
+     TXT: Hola, el colaborador @{trim(outputs('Compose_1'))} todavía no ha respondido si trabajó más de 9 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿El colaborador trabajó horas extra en la fecha indicada?
+     ACTION Action.Submit title=Sí data={"response": "yes"}
+     ACTION Action.Submit title=No data={"response": "no"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/ExtraHrsConfirm/Post_adaptive_card_and_wait_for_a_response_1 op=PostCardAndWaitForResponse limit={'timeout': 'PT1H'} runAfter={'Set_variable_1_true': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Por favor, ingresa cuántas horas extra trabajaste el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}" }, { "type": "Input.Number", "id": "actualHours", "placeholder": "p. ej., 1.5" } ], "actions": [ { "type": "Action.Submit", "title": "Enviar" } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: Por favor, ingresa cuántas horas extra trabajaste el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}
+     INPUT Input.Number id=actualHours label=p. ej., 1.5 choices=[] min=None max=None req=None
+     ACTION Action.Submit title=Enviar data=null
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/ExtraHrsConfirm/HrsWrkd-8-Break-ExtraHrs/Post_adaptive_card_and_wait_for_a_response_2_3 op=PostCardAndWaitForResponse limit={'timeout': 'PT1H'} runAfter={'Set_variable23_true': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "En la fecha de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, confirmaste que trabajaste @{outputs('Compose')}@{outputs('Compose_6')}, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo. Es decir que según las horas registradas trabajaste @{outputs('Compose_4')}, pero ingresaste @{outputs('Compose')}@{outputs('Compose_6')}. Por favor, corrige esta situación e ingresa cuántas horas extra trabajaste el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}", "wrap": true, "weight": "Bolder", "size": "Medium" }, { "type": "Input.Number", "id": "actualHours", "placeholder": "p. ej., 1.5" } ], "actions": [ { "type": "Action.Submit", "title": "Enviar" } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: En la fecha de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, confirmaste que trabajaste @{outputs('Compose')}@{outputs('Compose_6')}, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo. Es decir que según las horas registradas trabajaste @{outputs('Compose_4')}, pero ingresaste @{outputs('Compose')}@{outputs('Compose_6')}. Por favor, corrige esta situación e ingresa cuántas horas extra trabajaste el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}
+     INPUT Input.Number id=actualHours label=p. ej., 1.5 choices=[] min=None max=None req=None
+     ACTION Action.Submit title=Enviar data=null
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/ExtraHrsConfirm/HrsWrkd-8-Break-ExtraHrs/Condition/Post_adaptive_card_and_wait_for_a_response_2 op=PostCardAndWaitForResponse limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "En el día de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, el/la empleado/a @{items('Apply_to_each')?['Employee Name']} confirmó que trabajó horas extra, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo, es decir que según las horas registradas el/la empleado/a trabajó @{outputs('Compose_4')} horas extra, pero ingresó @{outputs('Compose')}. Por favor, confirma con el/la empleado/a para aclarar esta situación.", "wrap": true, "weight": "Bolder", "size": "Medium" } ], "actions": [ { "type": "Action.Submit", "title": "Dejar las horas que indicó", "data": { "approval": "approve" } }, { "type": "Action.Submit", "title": "No guardar las horas indicadas", "data": { "approval": "deny" } } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: En el día de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, el/la empleado/a @{items('Apply_to_each')?['Employee Name']} confirmó que trabajó horas extra, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo, es decir que según las horas registradas el/la empleado/a trabajó @{outputs('Compose_4')} horas extra, pero ingresó @{outputs('Compose')}. Por favor, confirma con el/la empleado/a para aclarar esta situación.
+     ACTION Action.Submit title=Dejar las horas que indicó data={"approval": "approve"}
+     ACTION Action.Submit title=No guardar las horas indicadas data={"approval": "deny"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/ExtraHrsConfirm/HrsWrkd-8-Break-ExtraHrs/Condition_1_1_1/ELSE/Post_message_in_a_chat_or_channel_3 op=PostMessageToConversation limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">El colaborador @{trim(outputs('Compose_1'))} no ha corregido cuantas horas extras realizó el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/ExtraHrsConfirm/HrsWrkd-8-Break-ExtraHrs/Post_adaptive_card_and_wait_for_a_response_2_3_1 op=PostCardAndWaitForResponse limit=None runAfter={'Post_adaptive_card_and_wait_for_a_response_2_3': ['TimedOut']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "En la fecha de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, se confirmó que @{trim(outputs('Compose_1'))} trabajó@{outputs('Compose')}@{outputs('Compose_6')}, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo. Es decir que según las horas registradas @{trim(outputs('Compose_1'))} trabajó @{outputs('Compose_4')}, pero se ingresó @{outputs('Compose')}@{outputs('Compose_6')}. Por favor, corrige esta situación e ingresa cuántas horas extra trabajó @{trim(outputs('Compose_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}", "wrap": true, "weight": "Bolder", "size": "Medium" }, { "type": "Input.Number", "id": "actualHours", "placeholder": "p. ej., 1.5" } ], "actions": [ { "type":
+   body/body/updateMessage = Thanks for your response!
+     TXT: En la fecha de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, se confirmó que @{trim(outputs('Compose_1'))} trabajó@{outputs('Compose')}@{outputs('Compose_6')}, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo. Es decir que según las horas registradas @{trim(outputs('Compose_1'))} trabajó @{outputs('Compose_4')}, pero se ingresó @{outputs('Compose')}@{outputs('Compose_6')}. Por favor, corrige esta situación e ingresa cuántas horas extra trabajó @{trim(outputs('Compose_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}
+     INPUT Input.Number id=actualHours label=p. ej., 1.5 choices=[] min=None max=None req=None
+     ACTION Action.Submit title=Enviar data=null
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/ExtraHrsConfirm/Condition_1_1/ELSE/Post_message_in_a_chat_or_channel_2 op=PostMessageToConversation limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">El colaborador @{trim(outputs('Compose_1'))} no ha ingresado cuantas horas extras realizó el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/DayOffHrsExtr/ELSE/ExtraHrsConfirm/Post_adaptive_card_and_wait_for_a_response_6_1 op=PostCardAndWaitForResponse limit=None runAfter={'Post_adaptive_card_and_wait_for_a_response_1': ['TimedOut']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Por favor, ingresa cuántas horas extra trabajó @{trim(outputs('Compose_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}" }, { "type": "Input.Number", "id": "actualHours", "placeholder": "p. ej., 1.5" } ], "actions": [ { "type": "Action.Submit", "title": "Enviar" } ], "version": "1.4" }
+   body/body/updateMessage = Thanks for your response!
+     TXT: Por favor, ingresa cuántas horas extra trabajó @{trim(outputs('Compose_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}
+     INPUT Input.Number id=actualHours label=p. ej., 1.5 choices=[] min=None max=None req=None
+     ACTION Action.Submit title=Enviar data=null
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/DayOff/ELSE/Post_adaptive_card_and_wait_for_a_response_4 op=PostCardAndWaitForResponse limit=None runAfter={'Compose6': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "El colaborador @{trim(outputs('Compose6'))} no realizó una marcación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. Por favor, indique el motivo y especifique si el colaborador se encuentra de vacaciones.", "wrap": true } ], "actions": [ { "type": "Action.Submit", "title": "Vacaciones", "data": { "response": "8Hrs LCS/Vacaciones" } }, { "type": "Action.Submit", "title": "Capacitación", "data": { "response": "Capacitación" } },{ "type": "Action.Submit", "title": "Día Libre", "data": { "response": "Día Libre" } }, { "type": "Action.Submit", "title": "Otro", "data": { "response": "Otro" } } ], "version": "1.4" }
+   body/body/updateMessage = Thanks for your response!
+     TXT: El colaborador @{trim(outputs('Compose6'))} no realizó una marcación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. Por favor, indique el motivo y especifique si el colaborador se encuentra de vacaciones.
+     ACTION Action.Submit title=Vacaciones data={"response": "8Hrs LCS/Vacaciones"}
+     ACTION Action.Submit title=Capacitación data={"response": "Capacitación"}
+     ACTION Action.Submit title=Día Libre data={"response": "Día Libre"}
+     ACTION Action.Submit title=Otro data={"response": "Otro"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/DayOff/ELSE/Condition_3/ELSE/Post_adaptive_card_and_wait_for_a_response_5 op=PostCardAndWaitForResponse limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Por favor, escribe el motivo de la ausencia de marcación de @{trim(outputs('Compose6'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}.", "wrap": true }, { "type": "Input.Text", "id": "actualState", "placeholder": "Ejemplo: Enfermedad..." } ], "actions": [ { "type": "Action.Submit", "title": "Enviar" } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: Por favor, escribe el motivo de la ausencia de marcación de @{trim(outputs('Compose6'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}.
+     INPUT Input.Text id=actualState label=Ejemplo: Enfermedad... choices=[] min=None max=None req=None
+     ACTION Action.Submit title=Enviar data=null
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/Post_adaptive_card_and_wait_for_a_response_3 op=PostCardAndWaitForResponse limit={'timeout': 'PT1H'} runAfter={'Set_variable_6': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Hola, registraste menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si tenías horas de LCS el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?", "wrap": true } ], "actions": [ { "type": "Action.Submit", "title": "Sí", "data": { "response": "yes" } }, { "type": "Action.Submit", "title": "No", "data": { "response": "no" } } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: Hola, registraste menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si tenías horas de LCS el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?
+     ACTION Action.Submit title=Sí data={"response": "yes"}
+     ACTION Action.Submit title=No data={"response": "no"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/ConfirmVacation/Post_adaptive_card_and_wait_for_a_response_1_1 op=PostCardAndWaitForResponse limit={'timeout': 'PT1H'} runAfter={'Set_variable_8': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Por favor, ingresa cuántas horas de LCS tenías el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}" }, { "type": "Input.Number", "id": "actualHours1", "placeholder": "p. ej., 1.5" } ], "actions": [ { "type": "Action.Submit", "title": "Enviar" } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: Por favor, ingresa cuántas horas de LCS tenías el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}
+     INPUT Input.Number id=actualHours1 label=p. ej., 1.5 choices=[] min=None max=None req=None
+     ACTION Action.Submit title=Enviar data=null
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/ConfirmVacation/Condition_1_2_1/ELSE/Post_message_in_a_chat_or_channel_5 op=PostMessageToConversation limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">El colaborador @{trim(outputs('Compose_1_1'))} no ha ingresado cuántas horas de LCS tenía el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/ConfirmVacation/Post_adaptive_card_and_wait_for_a_response_1_1_1 op=PostCardAndWaitForResponse limit=None runAfter={'Post_adaptive_card_and_wait_for_a_response_1_1': ['TimedOut']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Por favor, ingresa cuántas horas de LCS tenía @{trim(outputs('Compose_1_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}" }, { "type": "Input.Number", "id": "actualHours1", "placeholder": "p. ej., 1.5" } ], "actions": [ { "type": "Action.Submit", "title": "Enviar" } ], "version": "1.4" }
+   body/body/updateMessage = Thanks for your response!
+     TXT: Por favor, ingresa cuántas horas de LCS tenía @{trim(outputs('Compose_1_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}
+     INPUT Input.Number id=actualHours1 label=p. ej., 1.5 choices=[] min=None max=None req=None
+     ACTION Action.Submit title=Enviar data=null
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/ConfirmVacation/ELSE/ConfirmCapacitación/ELSE/Post_adaptive_card_and_wait_for_a_response_2_4 op=PostCardAndWaitForResponse limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "El/la empleado/a @{items('Apply_to_each')?['Employee Name']} confirmó que no tomó horas LCS o de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, pero su total de horas trabajadas es menor a 8. Por favor, comunícate con él/ella para confirmar los siguientes pasos.", "wrap": true, "weight": "Bolder", "size": "Medium" } ], "actions": [ { "type": "Action.Submit", "title": "Usar hora de salida por defecto", "data": { "decision": "usar_hora_por_defecto" } }, { "type": "Action.Submit", "title": "Lo corregiré manualmente", "data": { "decision": "corregir_manual" } } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: El/la empleado/a @{items('Apply_to_each')?['Employee Name']} confirmó que no tomó horas LCS o de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, pero su total de horas trabajadas es menor a 8. Por favor, comunícate con él/ella para confirmar los siguientes pasos.
+     ACTION Action.Submit title=Usar hora de salida por defecto data={"decision": "usar_hora_por_defecto"}
+     ACTION Action.Submit title=Lo corregiré manualmente data={"decision": "corregir_manual"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/ConfirmVacation/ELSE/Post_adaptive_card_and_wait_for_a_response_3_1 op=PostCardAndWaitForResponse limit={'timeout': 'PT1H'} runAfter={'Set_variable_10': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Hola, registraste menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si tenías horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?", "wrap": true } ], "actions": [ { "type": "Action.Submit", "title": "Sí", "data": { "response": "yes" } }, { "type": "Action.Submit", "title": "No", "data": { "response": "no" } } ], "version": "1.4" } 
+   body/body/updateMessage = Thanks for your response!
+     TXT: Hola, registraste menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si tenías horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?
+     ACTION Action.Submit title=Sí data={"response": "yes"}
+     ACTION Action.Submit title=No data={"response": "no"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/ConfirmVacation/ELSE/Condition_1_2_1_1/ELSE/Post_message_in_a_chat_or_channel_6 op=PostMessageToConversation limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">El colaborador @{trim(outputs('Compose_1_1'))} no ha confirmado si tenía horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}.</p>
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/ConfirmVacation/ELSE/Post_adaptive_card_and_wait_for_a_response_3_1_1 op=PostCardAndWaitForResponse limit=None runAfter={'Post_adaptive_card_and_wait_for_a_response_3_1': ['TimedOut']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Hola, @{trim(outputs('Compose_1_1'))} registró menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si @{trim(outputs('Compose_1_1'))} tenía horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?", "wrap": true } ], "actions": [ { "type": "Action.Submit", "title": "Sí", "data": { "response": "yes" } }, { "type": "Action.Submit", "title": "No", "data": { "response": "no" } } ], "version": "1.4" }
+   body/body/updateMessage = Thanks for your response!
+     TXT: Hola, @{trim(outputs('Compose_1_1'))} registró menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si @{trim(outputs('Compose_1_1'))} tenía horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?
+     ACTION Action.Submit title=Sí data={"response": "yes"}
+     ACTION Action.Submit title=No data={"response": "no"}
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/Condition_1_2/ELSE/Post_message_in_a_chat_or_channel_4 op=PostMessageToConversation limit=None runAfter=None
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">El colaborador @{trim(outputs('Compose_1_1'))} no ha confirmado si tenía horas de LCS el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>
+### /Condition_InicioFlujo_12/Apply_to_each/Wrkd-Break/ELSE/VacHrsLCS/ELSE/DayOffHrsExtr2/ELSE/LessThat8Hrs/Post_adaptive_card_and_wait_for_a_response_3_2 op=PostCardAndWaitForResponse limit=None runAfter={'Post_adaptive_card_and_wait_for_a_response_3': ['TimedOut']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "Hola, @{trim(outputs('Compose_1_1'))} registró menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿@{trim(outputs('Compose_1_1'))} tenía horas de LCS el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?", "wrap": true } ], "actions": [ { "type": "Action.Submit", "title": "Sí", "data": { "response": "yes" } }, { "type": "Action.Submit", "title": "No", "data": { "response": "no" } } ], "version": "1.4" }
+   body/body/updateMessage = Thanks for your response!
+### /Condition_InicioFlujo_12/Post_card_in_a_chat_or_channel op=PostCardToConversation limit=None runAfter={'Do_until_6': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = { "type": "AdaptiveCard", "body": [ { "type": "TextBlock", "text": "El procesamiento de su @{outputs('Create_file')?['body/DisplayName']} ha finalizado. Le invitamos a revisar su reporte desde el App de Marcaciones o directamente desde la lista de sharepoint.", "wrap": true, "weight": "Bolder", "size": "Medium" } ], "actions": [ { "type": "Action.OpenUrl", "title": "Enlace directo", "url": "@{outputs('Update_file_properties')?['body/{Link}']}" } ], "version": "1.4" }
+     TXT: El procesamiento de su @{outputs('Create_file')?['body/DisplayName']} ha finalizado. Le invitamos a revisar su reporte desde el App de Marcaciones o directamente desde la lista de sharepoint.
+     ACTION Action.OpenUrl title=Enlace directo data=null
+### /Condition_InicioFlujo_12/Post_message_in_a_chat_or_channel_7_1 op=PostMessageToConversation limit=None runAfter={'Compose_5_1_1': ['Succeeded']}
+   poster = Flow bot
+   location = Chat with Flow bot
+   body/recipient = @variables('varEmailSup')
+   body/messageBody = <p class="editor-paragraph">Ha habido un error en el proceso de revisión de marcación .<br><br>El error ocurrió en la fila con el Id #</p>

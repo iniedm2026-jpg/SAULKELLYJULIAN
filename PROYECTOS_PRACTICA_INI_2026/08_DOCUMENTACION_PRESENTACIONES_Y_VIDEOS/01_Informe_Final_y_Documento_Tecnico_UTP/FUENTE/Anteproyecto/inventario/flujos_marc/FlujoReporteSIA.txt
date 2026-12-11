@@ -1,0 +1,37 @@
+### FlujoReporteSIA | creado 2026-07-21 | modificado 2026-09-14 | Started | conexiones: SharePoint, Power BI, Excel Online (Business)
+DISPARADOR manual [Request/PowerAppV2] entradas=varSeccion, varFechaI, varFechaF, ip
+- Initialize_variable_varFechaF [InitializeVariable] 
+- Initialize_variable_varFechaI [InitializeVariable] 
+- Initialize_variable_varSeccion [InitializeVariable] 
+- Compose_rangeFechas [Compose] 
+- Initialize_variable_varResultados [InitializeVariable] 
+- Create_file [OpenApiConnection: sharepointonline.CreateFile] carpeta=@variables('folderPath') nombre=@concat(
+  'Reporte_SIA_',variables('varFechaI'),'_To_',var
+- Get_file_content [OpenApiConnection: sharepointonline.GetFileContent] 
+- Initialize_variable_folderPath [InitializeVariable] 
+- Initialize_variable_varAño [InitializeVariable] 
+- Initialize_variable_varSemana [InitializeVariable] 
+- Initialize_variable_varSeccionE [InitializeVariable] 
+- Get_items [OpenApiConnection: sharepointonline.GetItems] lista=8b058874-06cc-490e-acc1-05fa8658cfc6 filtro=Fecha ge '@{formatDateTime(variables('varFechaI'),'yyyy-MM-dd')}' and Fecha le '
+- Run_script [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+- Initialize_variable_varSeccionF [InitializeVariable] 
+- Condition [If] 
+  [si no]
+- Update_file_properties_2 [OpenApiConnection: sharepointonline.PatchFileItem] lista=048d6a69-b029-4932-81d3-030e917ce524
+- Set_variable_varSeccionF [SetVariable] 
+- Initialize_variable_varSeccionArray [InitializeVariable] 
+- Apply_to_each [Foreach] 
+  - Set_variable_varSeccion2 [SetVariable] 
+  - Run_a_query_against_a_dataset_Consulta [OpenApiConnection: powerbi.ExecuteDatasetQuery] 
+  - Select [Select] 
+  - Apply_to_each_1 [Foreach] 
+    - Append_to_array_variable [AppendToArrayVariable] 
+  - Set_variable_varSeccionF_1 [SetVariable] 
+- Compose_Update [Compose] 
+- Select_Update [Select] 
+- Update_file_properties [OpenApiConnection: sharepointonline.PatchFileItem] lista=048d6a69-b029-4932-81d3-030e917ce524
+- Condition_1 [If] 
+  - Set_variable_FolderPathMúltiples [SetVariable] 
+  [si no]
+  - Set_variable_FolderPathIndividual [SetVariable] 
+- Run_a_query_against_a_dataset_CodRamo [OpenApiConnection: powerbi.ExecuteDatasetQuery] 

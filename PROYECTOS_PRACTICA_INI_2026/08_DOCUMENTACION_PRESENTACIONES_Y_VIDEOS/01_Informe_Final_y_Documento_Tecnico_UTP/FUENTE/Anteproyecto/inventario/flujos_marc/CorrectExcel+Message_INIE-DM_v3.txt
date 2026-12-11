@@ -1,0 +1,171 @@
+### CorrectExcel+Message INIE-DM v3 | creado 2026-05-11 | modificado 2026-05-11 | Started | conexiones: OneDrive for Business, Excel Online (Business), Excel Online (Business), Microsoft Teams, Excel Online (Business), Excel Online (Business)
+DISPARADOR When_a_file_is_created_(properties_only) [OpenApiConnection]  shared_onedriveforbusiness.OnNewFilesV2 {"folderId":"b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X.01ZI33NMD4BPGID5KFDJF25LEONJPKPC2U"}
+- List_rows_present_in_a_table [OpenApiConnection: excelonlinebusiness.GetItems] tabla=AutoTable archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Apply_to_each [Foreach] 
+  - EmptyBreak [If] 
+    - Update_a_row_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+    [si no]
+    - BreakGrtr30Min [If] 
+      - Post_adaptive_card_and_wait_for_a_response_2_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+      - LongerBreakDeny [If] 
+        - Update_a_row_2_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=AutoTable archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+        [si no]
+      [si no]
+    - Compose_2 [Compose] 
+  - Wrkd-Break [If] 
+    - DayOffHrsExtr [If] 
+      [si no]
+      - Compose_1 [Compose] 
+      - Set_variable0_true [SetVariable] 
+      - Post_adaptive_card_and_wait_for_a_response [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+      - Do_until [Until] 
+        - Delay [Wait] {"count":1,"unit":"Minute"}
+      - Condition_1 [If] 
+        [si no]
+        - Post_message_in_a_chat_or_channel_1 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+      - Set_variable_0_false [SetVariable] 
+      - Post_adaptive_card_and_wait_for_a_response_6 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+      - ExtraHrsConfirm [If] 
+        - Post_adaptive_card_and_wait_for_a_response_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        - HrsWrkd-8-Break-ExtraHrs [If] 
+          - Compose_4 [Compose] 
+          - Post_adaptive_card_and_wait_for_a_response_2_3 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - Condition [If] 
+            - Post_adaptive_card_and_wait_for_a_response_2 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - ApproveExtraHrs [If] 
+              - Update_a_row_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+              [si no]
+            [si no]
+            - Update_a_row_1_1_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+          - Set_variable23_true [SetVariable] 
+          - Do_until_2 [Until] 
+            - Delay_2 [Wait] {"count":1,"unit":"Minute"}
+          - Condition_1_1_1 [If] 
+            [si no]
+            - Post_message_in_a_chat_or_channel_3 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+          - Set_variable23_false [SetVariable] 
+          - Post_adaptive_card_and_wait_for_a_response_2_3_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          [si no]
+          - Update_a_row_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+        - Set_variable_1_true [SetVariable] 
+        - Do_until_1 [Until] 
+          - Delay_1 [Wait] {"count":1,"unit":"Minute"}
+        - Condition_1_1 [If] 
+          [si no]
+          - Post_message_in_a_chat_or_channel_2 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+        - Set_variable_1_false [SetVariable] 
+        - Compose [Compose] 
+        - Compose_6 [Compose] 
+        - Post_adaptive_card_and_wait_for_a_response_6_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        [si no]
+        - Update_a_row_1_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+    [si no]
+    - VacHrsLCS [If] 
+      - DayOff [If] 
+        - Update_a_row_5 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+        [si no]
+        - Compose6 [Compose] 
+        - Post_adaptive_card_and_wait_for_a_response_4 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        - Condition_3 [If] 
+          - Update_a_row [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+          [si no]
+          - Post_adaptive_card_and_wait_for_a_response_5 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - Compose_7 [Compose] 
+          - Update_a_row_3 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+      [si no]
+      - DayOffHrsExtr2 [If] 
+        - Update_a_row_4_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+        [si no]
+        - LessThat8Hrs [If] 
+          - Compose_1_1 [Compose] 
+          - Post_adaptive_card_and_wait_for_a_response_3 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - ConfirmVacation [If] 
+            - Post_adaptive_card_and_wait_for_a_response_1_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - Compose_3 [Compose] 
+            - Update_a_row_1_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+            - Set_variable_8 [SetVariable] 
+            - Set_variable_9 [SetVariable] 
+            - Do_until_4 [Until] 
+              - Delay_4 [Wait] {"count":1,"unit":"Minute"}
+            - Condition_1_2_1 [If] 
+              [si no]
+              - Post_message_in_a_chat_or_channel_5 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+            - Post_adaptive_card_and_wait_for_a_response_1_1_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - Compose_3_1 [Compose] 
+            - Update_a_row_1_1_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+            - Delay_8 [Wait] {"count":1,"unit":"Minute"}
+            [si no]
+            - ConfirmCapacitación [If] 
+              - Update_a_row_1_1_3 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+              [si no]
+              - Post_adaptive_card_and_wait_for_a_response_2_4 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+              - DefaultVsManual_1 [If] 
+                - Update_a_row_1_2_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+                [si no]
+            - Post_adaptive_card_and_wait_for_a_response_3_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - Set_variable_10 [SetVariable] 
+            - Set_variable_11 [SetVariable] 
+            - Do_until_5 [Until] 
+              - Delay_5 [Wait] {"count":1,"unit":"Minute"}
+            - Condition_1_2_1_1 [If] 
+              [si no]
+              - Post_message_in_a_chat_or_channel_6 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+            - Post_adaptive_card_and_wait_for_a_response_3_1_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - Set_variable_6 [SetVariable] 
+          - Set_variable_7 [SetVariable] 
+          - Do_until_3 [Until] 
+            - Delay_3 [Wait] {"count":1,"unit":"Minute"}
+          - Condition_1_2 [If] 
+            [si no]
+            - Post_message_in_a_chat_or_channel_4 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+          - Post_adaptive_card_and_wait_for_a_response_3_2 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          [si no]
+  - Append_to_array_variable [AppendToArrayVariable] 
+  - Append_to_array_variable_1 [AppendToArrayVariable] 
+- Get_file_content [OpenApiConnection: onedriveforbusiness.GetFileContent] 
+- Get_tables [OpenApiConnection: excelonlinebusiness.GetTables] archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Finalizar [Terminate] {"runStatus":"Succeeded"}
+- Inicializar_variable_de_Fechas [InitializeVariable] 
+- Compose_5 [Compose] 
+- Initialize_variable0 [InitializeVariable] 
+- Initialize_variable1 [InitializeVariable] 
+- Initialize_variable23 [InitializeVariable] 
+- Initialize_variable3 [InitializeVariable] 
+- Initialize_variable31 [InitializeVariable] 
+- Initialize_variable11 [InitializeVariable] 
+- Run_script_1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Move_or_rename_a_file [OpenApiConnection: onedriveforbusiness.MoveFile] 
+- Idcolumn [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Post_message_in_a_chat_or_channel_7 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+- Post_message_in_a_chat_or_channel_8 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+- Post_adaptive_card_and_wait_for_a_response_Copia [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+- AutoManual [If] 
+  - Copy_file [OpenApiConnection: onedriveforbusiness.CopyDriveFile] 
+  - Post_message_in_a_chat_or_channel [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+  [si no]
+- DíasLibres [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Duplicados [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Run_script_1_1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Delay_6 [Wait] {"count":1,"unit":"Minute"}
+- Errores [InitializeVariable] 
+- Compose_5_1 [Compose] 
+- Get_tables_1 [OpenApiConnection: excelonlinebusiness.GetTables] archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- List_rows_present_in_a_table_1 [OpenApiConnection: excelonlinebusiness.GetItems] tabla=AutoTable archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Delay_7 [Wait] {"count":1,"unit":"Minute"}
+- Apply_to_each_1 [Foreach] 
+  - MuchasHoras [If] 
+    - Update_a_row_4 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+    [si no]
+  - DobleMarcación [If] 
+    - 8hrsError [If] 
+      - Menor10 [If] 
+        - Update_a_row_4_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+        [si no]
+      [si no]
+    [si no]
+- Run_script_5 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Run_script_5_1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Script7 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Idioma [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Run_script [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']
+- Run_script_2 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Move_or_rename_a_file')?['body/Id']

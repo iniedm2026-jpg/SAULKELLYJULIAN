@@ -1,0 +1,145 @@
+SERVICIO OPPScreateEncargado kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPScreateFolderProy kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPScreateSupEncargados kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSfinalizarRevisión kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSgetImg kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSgetPdf kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSguardadofinal kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSpdf kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSpreCreateMultiples kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO Office365Users kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_office365users
+SERVICIO OPPSeliminarProyecto kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSinformeAdjunto kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+SERVICIO OPPSdxfASvg kind=ConnectedWadl api=/providers/microsoft.powerapps/apis/shared_logicflows
+==========================================================================================
+FUENTE Documents | titulo SP: Documents | tabla 16dac70c-46ee-45a0-9df1-495d60c50516 | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+  - MediaServiceImageTags#WssId | 'Image Tags WssId' | array |  | sub=; solo-lectura | 
+  - MediaServiceImageTags | 'Image Tags' | array |  | sub=@odata.type,TermGuid,Value,WssId,Label,Path | Field created by MediaTA
+  - CheckoutUser | 'Checked Out To' | object |  | sub=@odata.type,Claims,DisplayName,Email,Picture,Department,JobTitle; solo-lectura | 
+==========================================================================================
+FUENTE OPPSadjuntosFinales | titulo SP: OPPSadjuntosFinales | tabla 3c81d773-0665-4319-a183-aeea95ed40b2 | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+  - ProyectoId_x003a__x0020_Descripcion | 'ProyectoId: Descripcion' | object |  | sub=@odata.type,Id,Value; solo-lectura | Columna de relación con la lista de proyectos.
+  - EncargadoINI_x003a__x0020_Email | 'EncargadoINI: Email' | object |  | sub=@odata.type,Id,Value; solo-lectura | Columna de relación para obtener la información asociada al encargado de INI.
+  - SupervisorOPPS_x003a__x0020_Email | 'SupervisorOPPS: Email' | object |  | sub=@odata.type,Id,Value; solo-lectura | Columna de relación para obtener la información relacionada al supervisor encargado por parte de OPPS.
+  - EncargadoOPPS_x003a__x0020_Email | 'EncargadoOPPS: Email' | object |  | sub=@odata.type,Id,Value; solo-lectura | Columna de relación para obtener la información asociada al especialista encargado por parte de OPPS.
+  - ProyectoId | 'ProyectoId' | object |  | sub=@odata.type,Id,Value | Columna de relación con la lista de proyectos.
+  - EncargadoINI | 'EncargadoINI' | object |  | sub=@odata.type,Id,Value | Columna de relación para obtener la información asociada al encargado de INI.
+  - SupervisorOPPS | 'SupervisorOPPS' | object |  | sub=@odata.type,Id,Value | Columna de relación para obtener la información relacionada al supervisor encargado por parte de OPPS.
+  - EncargadoOPPS | 'EncargadoOPPS' | object |  | sub=@odata.type,Id,Value | Columna de relación para obtener la información asociada al especialista encargado por parte de OPPS.
+  - CheckoutUser | 'Checked Out To' | object |  | sub=@odata.type,Claims,DisplayName,Email,Picture,Department,JobTitle; solo-lectura | 
+==========================================================================================
+FUENTE OPPScomentarios | titulo SP: OPPScomentarios | tabla c67a28d6-724b-4def-bbcb-8f2803887b0c | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+  - Comentario | 'Comentario' | string/html |  | NO filtrable | Columna para guardar comentarios.
+  - CreadorComentario | 'CreadorComentario' | object |  | sub=@odata.type,Claims,DisplayName,Email,Picture,Department,JobTitle | Columna para identificar el creador del comentario.
+  - UnidadComentario | 'UnidadComentario' | object |  | sub=@odata.type,Value,Id | Columna para identificar la unidad del creador del comentario.
+  - AprobadoRechazado | 'AprobadoRechazado' | object |  | sub=@odata.type,Value,Id | Columna para el filtrado de comentarios. Aprobados o rechazados.
+  - ComentarioRechazado | 'ComentarioRechazado' | string |  | NO filtrable | Comentario en caso de rechazo.
+  - EstadoAnterior | 'EstadoAnterior' | string |  | maxLen=255 | Estado del comentario en la etapa anterior.
+==========================================================================================
+FUENTE OPPSencargados | titulo SP: OPPSencargados | tabla 61031f68-c626-41e3-8141-6981e945fa30 | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+  - Encargado | 'Encargado' | object |  | sub=@odata.type,Claims,DisplayName,Email,Picture,Department,JobTitle | Encargado de la revisión. (Puede ser tanto de OPPS como de INI)
+  - Seccion | 'Seccion' | object |  | sub=@odata.type,Value,Id | Elección desplegable. OPPS o INI.
+  - Email | 'Email' | string |  | maxLen=255 | Email de la persona encargada.
+==========================================================================================
+FUENTE OPPSdocumentosfinales | titulo SP: OPPSdocumentosfinales | tabla 7fe66c5f-50bb-469a-bd75-01596354611c | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+==========================================================================================
+FUENTE OPPSproyectos | titulo SP: OPPSproyectos | tabla be121953-9e1f-452d-b92a-fb760c3d72aa | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+  - No | 'No' | string |  | maxLen=255 | Numeración unica para cada planta arquitectónica.
+  - Descripcion | 'Descripcion' | string |  | maxLen=255 | Descripción breve de la planta arquitectónica.
+  - Supervisor_OPPS_x003a__x0020_Ema | 'Supervisor_OPPS: Email' | object |  | sub=@odata.type,Id,Value; solo-lectura | Supervisor de OPPS
+  - Encargado_OPPS_x003a__x0020_Emai | 'Encargado_OPPS: Email' | object |  | sub=@odata.type,Id,Value; solo-lectura | 
+  - Encargado_INI_x003a__x0020_Email | 'Encargado_INI: Email' | object |  | sub=@odata.type,Id,Value; solo-lectura | Persona encargada de INI.
+  - Recibido_OPPS | 'Recibido_OPPS' | string/date |  |  | Fecha de recepción de la planta por parte de OPPS.
+  - Devuelto_OPPS | 'Devuelto_OPPS' | string/date |  |  | Fecha de devolución por parte de OPPS a INI.
+  - Seguimiento | 'Seguimiento' | string |  | maxLen=255 | Columna de información del seguimiento o proceso.
+  - Estado | 'Estado' | object |  | sub=@odata.type,Value,Id | Se define el estado en base a la fecha de vencimiento.
+  - Fecha_vencimiento | 'Fecha_vencimiento' | string/date |  |  | Fecha de vencimiento por cambio de estado.
+  - Dias_Faltantes | 'Dias_Faltantes' | string |  | maxLen=255 | Días faltantes antes de su vencimiento.
+  - Supervisor_OPPS | 'Supervisor_OPPS' | object |  | sub=@odata.type,Id,Value | Supervisor de OPPS
+  - Comentarios | 'Comentarios' | array |  | sub=@odata.type,Id,Value | Columna Lookup para comentarios asociados a cada proyecto.
+  - Encargado_INI | 'Encargado_INI' | object |  | sub=@odata.type,Id,Value | Persona encargada de INI.
+  - Encargado_OPPS | 'Encargado_OPPS' | object |  | sub=@odata.type,Id,Value | Encargado asignado para la revisión por parte de OPPS.
+  - ConceptualFinal | 'ConceptualFinal' | object |  | sub=@odata.type,Value,Id | Columna para definir si la planta arquitectónica es de tipo conceptual o final.
+  - ComentariosAprobadosRechazados | 'ComentariosAprobadosRechazados' | object |  | sub=@odata.type,Value,Id | Columna para filtrar y manejar las notificaciones en caso de que los comentarios hayan sido aprobados o no.
+==========================================================================================
+FUENTE OPPSrepositorio | titulo SP: OPPSrepositorio | tabla d0f1b4ee-a9ec-4044-83d3-edec01daae65 | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+  - ProyID | 'ProyID' | object |  | sub=@odata.type,Id,Value | Referencia directa al proyecto.
+  - editcreate | 'editcreate' | string |  | maxLen=255 | Columna para filtrar los archivos creados, editados o creados y luego editados.
+  - ImgPDF | 'ImgPDF' | string |  | maxLen=255 | Columna para el filtrado y la identificación de elementos creados mediante la división del PDF o los PDF añadidos
+  - NameFilter | 'NameFilter' | string |  | maxLen=255 | Nombre del documento.
+  - ProyID_x003a__x0020_No | 'ProyID: No' | object |  | sub=@odata.type,Id,Value; solo-lectura | Referencia directa al proyecto.
+  - ProyID_x003a__x0020_Descripcion | 'ProyID: Descripcion' | object |  | sub=@odata.type,Id,Value; solo-lectura | Referencia directa al proyecto.
+  - ComentariosImagen | 'ComentariosImagen' | object |  | sub=@odata.type,Id,Value | Lookup para relacionar los comentarios relacionados a la imagen o edición.
+  - ComentarioAprobado | 'ComentarioAprobado' | object |  | sub=@odata.type,Value,Id | Comentario aprobado o rechazado.
+  - ComentarioDevueltoINI | 'ComentarioDevueltoINI' | object |  | sub=@odata.type,Id,Value | Lookup de comentario por parte de INI post revisión.
+  - AdjuntosPreliminar | 'AdjuntosPreliminar' | object |  | sub=@odata.type,Value,Id | Columna para identificar cada archivo preliminar creado. Filtro para el segundo flujo de creación preliminar.
+  - MediaServiceImageTags#WssId | 'Image Tags WssId' | array |  | sub=; solo-lectura | 
+  - MediaServiceImageTags | 'Image Tags' | array |  | sub=@odata.type,TermGuid,Value,WssId,Label,Path | Field created by MediaTA
+  - CheckoutUser | 'Checked Out To' | object |  | sub=@odata.type,Claims,DisplayName,Email,Picture,Department,JobTitle; solo-lectura | 
+==========================================================================================
+FUENTE OPPScomentarios_1 | titulo SP: OPPScomentarios | tabla c67a28d6-724b-4def-bbcb-8f2803887b0c | permiso read-write
+  requeridas: []
+  - Title | 'Title' | string |  | maxLen=255 | 
+  - Comentario | 'Comentario' | string/html |  | NO filtrable | Columna para guardar comentarios.
+  - CreadorComentario | 'CreadorComentario' | object |  | sub=@odata.type,Claims,DisplayName,Email,Picture,Department,JobTitle | Columna para identificar el creador del comentario.
+  - UnidadComentario | 'UnidadComentario' | object |  | sub=@odata.type,Value,Id | Columna para identificar la unidad del creador del comentario.
+  - AprobadoRechazado | 'AprobadoRechazado' | object |  | sub=@odata.type,Value,Id | Columna para el filtrado de comentarios. Aprobados o rechazados.
+  - ComentarioRechazado | 'ComentarioRechazado' | string |  | NO filtrable | Comentario en caso de rechazo.
+  - EstadoAnterior | 'EstadoAnterior' | string |  | maxLen=255 | Estado del comentario en la etapa anterior.
+==========================================================================================
+FUENTE OPP-S trazabilidad | titulo SP: OPP-S trazabilidad | tabla 1f7b6195-a666-40fe-8dcf-144f2df55883 | permiso read-write
+  requeridas: ['Title']
+  - Title | 'Title' | string | OBLIG | maxLen=255 | 
+  - ProyectoID | 'ProyectoID' | number/double |  |  | ID del proyecto en OPPSproyectos.
+  - Descripcion | 'Descripcion' | string |  | maxLen=255 | DescripciÃ³n del proyecto al momento del cambio de estado.
+  - Estado | 'Estado' | string |  | maxLen=255 | Estado al que cambiÃ³ el proyecto.
+  - ConceptualFinal | 'ConceptualFinal' | string |  | maxLen=255 | Tipo de planta: Conceptual o Final.
+  - Seguimiento | 'Seguimiento' | string |  | maxLen=255 | Seguimiento del proyecto al momento del cambio de estado.
+  - SupervisorOPPS | 'SupervisorOPPS' | string |  | maxLen=255 | Email del supervisor OPPS.
+  - EncargadoOPPS | 'EncargadoOPPS' | string |  | maxLen=255 | Emails de los especialistas OPPS asignados.
+  - EncargadoINI | 'EncargadoINI' | string |  | maxLen=255 | Email del encargado INI.
+  - RecibidoOPPS | 'RecibidoOPPS' | string/date |  |  | Fecha de recepciÃ³n de la planta por parte de OPPS.
+  - DevueltoOPPS | 'DevueltoOPPS' | string/date |  |  | Fecha de devoluciÃ³n por parte de OPPS a INI.
+  - FechaVencimiento | 'FechaVencimiento' | string/date |  |  | Fecha de vencimiento del proyecto.
+  - DiasFaltantes | 'DiasFaltantes' | string |  | maxLen=255 | DÃ­as faltantes al momento del cambio de estado.
+  - ComentariosAprobadosRechazados | 'ComentariosAprobadosRechazados' | string |  | maxLen=255 | Resultado de la revisiÃ³n de comentarios: Aprobados o Rechazados.
+  - FechaCambio | 'FechaCambio' | string/date-time |  |  | Fecha y hora del cambio de estado.
+  - FechaCambioTexto | 'FechaCambioTexto' | string |  | maxLen=255 | Fecha del cambio de estado en texto (yyyy-MM-dd) para filtros delegables.
+  - FechaHoraCambioTexto | 'FechaHoraCambioTexto' | string |  | maxLen=255 | Fecha y hora del cambio de estado en texto (yyyy-MM-dd HH:mm).
+  - ModificadoPor | 'ModificadoPor' | string |  | maxLen=255 | Email de quien realizÃ³ el cambio de estado.
+  - TipoAdjuntos | 'TipoAdjuntos' | string |  | maxLen=255 | Origen de los adjuntos guardados: Originales o SVG editados.
+  - CantidadAdjuntos | 'CantidadAdjuntos' | number/double |  |  | Cantidad de adjuntos guardados en el registro.
+  - AdjuntosJSON | 'AdjuntosJSON' | string |  | NO filtrable | Detalle de los adjuntos en JSON: nombre, ruta, tipo y comentario.
+  - Comentarios | 'Comentarios' | string |  | NO filtrable | Comentarios del proyecto al momento del cambio de estado (HTML).
+  - ComentariosRechazados | 'ComentariosRechazados' | string |  | NO filtrable | Comentarios rechazados al momento del cambio de estado (HTML).
+  - CantidadComentarios | 'CantidadComentarios' | number/double |  |  | Cantidad de comentarios del proyecto.
+  - CantidadRechazados | 'CantidadRechazados' | number/double |  |  | Cantidad de comentarios rechazados.
+==========================================================================================
+FUENTE OPPSsimbolos | titulo SP: OPPSsimbolos | tabla 721c1f4b-a249-461b-9107-81da6d8d92e9 | permiso read-write
+  requeridas: ['Title']
+  - Title | 'Title' | string | OBLIG | maxLen=255 | 
+  - Codigo | 'Codigo' | string |  | maxLen=255 | Tipo que guarda el editor. No cambiar: lo arma la pantalla Simbolos.
+  - Forma | 'Forma' | string |  | maxLen=255 | cuadrado, circulo, triangulo, rombo, pentagono, hexagono, estrella o anillo.
+  - Color | 'Color' | string |  | maxLen=255 | Color de relleno #RRGGBB.
+  - Letra | 'Letra' | string |  | maxLen=255 | Letra opcional al centro (1 o 2 caracteres).
+  - ColorLetra | 'ColorLetra' | string |  | maxLen=255 | Color de la letra #RRGGBB.
+  - Orden | 'Orden' | number/double |  |  | Orden en la lista del editor.
+  - Estado | 'Estado' | string |  | maxLen=255 | Activo o Inactivo (inactivo: no aparece en el editor).
+  - Clase | 'Clase' | string |  | maxLen=255 | Clase
+  - Grupo | 'Grupo' | string |  | maxLen=255 | Grupo
+  - Dibujo | 'Dibujo' | string |  | NO filtrable | Dibujo
+  - Gira | 'Gira' | string |  | maxLen=255 | Gira

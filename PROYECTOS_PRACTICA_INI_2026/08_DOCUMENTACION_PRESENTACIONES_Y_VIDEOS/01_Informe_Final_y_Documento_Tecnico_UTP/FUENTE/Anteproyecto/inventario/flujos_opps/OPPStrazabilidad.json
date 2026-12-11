@@ -1,0 +1,588 @@
+{
+ "displayName": "OPPStrazabilidad",
+ "created": "2026-10-07T19:43:26.0362191Z",
+ "modified": "2026-10-08T16:48:58.6080379Z",
+ "state": "Started",
+ "definition": {
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+   "$authentication": {
+    "defaultValue": {},
+    "type": "SecureObject"
+   },
+   "$connections": {
+    "defaultValue": {},
+    "type": "Object"
+   }
+  },
+  "triggers": {
+   "When_an_item_is_created_or_modified": {
+    "recurrence": {
+     "frequency": "Minute",
+     "interval": 1
+    },
+    "evaluatedRecurrence": {
+     "frequency": "Minute",
+     "interval": 1
+    },
+    "splitOn": "@triggerOutputs()?['body/value']",
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+      "table": "be121953-9e1f-452d-b92a-fb760c3d72aa"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline",
+      "operationId": "GetOnUpdatedItems"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   }
+  },
+  "actions": {
+   "Inicializar_varAdjuntos": {
+    "runAfter": {},
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varAdjuntos",
+       "type": "array",
+       "value": []
+      }
+     ]
+    }
+   },
+   "Obtener_cambios_del_proyecto": {
+    "runAfter": {
+     "Inicializar_varAdjuntos": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+      "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+      "id": "@triggerBody()?['ID']",
+      "since": "@triggerOutputs()?['body/{TriggerWindowStartToken}']",
+      "until": "@triggerOutputs()?['body/{TriggerWindowEndToken}']",
+      "includeDrafts": false
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline",
+      "operationId": "GetItemChanges"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Condicion_cambio_de_Estado": {
+    "actions": {
+     "Condicion_espera_archivos_creacion": {
+      "actions": {
+       "Esperar_carga_de_adjuntos": {
+        "runAfter": {},
+        "type": "Wait",
+        "inputs": {
+         "interval": {
+          "count": 5,
+          "unit": "Minute"
+         }
+        }
+       }
+      },
+      "runAfter": {},
+      "else": {
+       "actions": {}
+      },
+      "expression": {
+       "and": [
+        {
+         "equals": [
+          "@triggerBody()?['Estado']?['Value']",
+          "Pendiente por asignar especialista"
+         ]
+        }
+       ]
+      },
+      "type": "If"
+     },
+     "Obtener_proyecto": {
+      "runAfter": {
+       "Condicion_espera_archivos_creacion": [
+        "Succeeded"
+       ]
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+        "parameters/method": "GET",
+        "parameters/uri": "_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{triggerBody()?['ID']})?$select=ID,No,Descripcion,Seguimiento,Dias_Faltantes,Recibido_OPPS,Devuelto_OPPS,Fecha_vencimiento,ConceptualFinal,ComentariosAprobadosRechazados,Supervisor_OPPS/Email,Encargado_OPPS/Email,Encargado_INI/Email,Comentarios/Id&$expand=Supervisor_OPPS,Encargado_OPPS,Encargado_INI,Comentarios",
+        "parameters/headers": {
+         "Accept": "application/json;odata=nometadata"
+        }
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "connectionName": "shared_sharepointonline",
+        "operationId": "HttpRequest"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     },
+     "Normalizar_EncargadosOPPS": {
+      "runAfter": {
+       "Obtener_proyecto": [
+        "Succeeded"
+       ]
+      },
+      "type": "Compose",
+      "inputs": "@if(startsWith(string(coalesce(body('Obtener_proyecto')?['Encargado_OPPS'], json('[]'))), '['), coalesce(body('Obtener_proyecto')?['Encargado_OPPS'], json('[]')), createArray(body('Obtener_proyecto')?['Encargado_OPPS']))"
+     },
+     "Select_EncargadosOPPS": {
+      "runAfter": {
+       "Normalizar_EncargadosOPPS": [
+        "Succeeded"
+       ]
+      },
+      "type": "Select",
+      "inputs": {
+       "from": "@outputs('Normalizar_EncargadosOPPS')",
+       "select": "@coalesce(item()?['Email'], '')"
+      }
+     },
+     "Normalizar_Comentarios": {
+      "runAfter": {
+       "Select_EncargadosOPPS": [
+        "Succeeded"
+       ]
+      },
+      "type": "Compose",
+      "inputs": "@if(startsWith(string(coalesce(body('Obtener_proyecto')?['Comentarios'], json('[]'))), '['), coalesce(body('Obtener_proyecto')?['Comentarios'], json('[]')), createArray(body('Obtener_proyecto')?['Comentarios']))"
+     },
+     "Select_IdsComentarios": {
+      "runAfter": {
+       "Normalizar_Comentarios": [
+        "Succeeded"
+       ]
+      },
+      "type": "Select",
+      "inputs": {
+       "from": "@outputs('Normalizar_Comentarios')",
+       "select": "@int(coalesce(item()?['Id'], 0))"
+      }
+     },
+     "Obtener_comentarios": {
+      "runAfter": {
+       "Select_IdsComentarios": [
+        "Succeeded"
+       ]
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+        "parameters/method": "GET",
+        "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items?$select=ID,Comentario,AprobadoRechazado,ComentarioRechazado,EstadoAnterior,UnidadComentario,Created,CreadorComentario/EMail,CreadorComentario/Title&$expand=CreadorComentario&$top=5000&$orderby=ID asc&$filter=ID ge @{min(union(createArray(2147483647), body('Select_IdsComentarios')))} and ID le @{max(union(createArray(-1), body('Select_IdsComentarios')))}",
+        "parameters/headers": {
+         "Accept": "application/json;odata=nometadata"
+        }
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "connectionName": "shared_sharepointonline",
+        "operationId": "HttpRequest"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     },
+     "Filtrar_comentarios_proyecto": {
+      "runAfter": {
+       "Obtener_comentarios": [
+        "Succeeded"
+       ]
+      },
+      "type": "Query",
+      "inputs": {
+       "from": "@coalesce(body('Obtener_comentarios')?['value'], json('[]'))",
+       "where": "@contains(body('Select_IdsComentarios'), item()?['ID'])"
+      }
+     },
+     "Select_ComentariosHTML": {
+      "runAfter": {
+       "Filtrar_comentarios_proyecto": [
+        "Succeeded"
+       ]
+      },
+      "type": "Select",
+      "inputs": {
+       "from": "@body('Filtrar_comentarios_proyecto')",
+       "select": "@concat('<div style=\"border-left:4px solid ', if(equals(item()?['AprobadoRechazado'], 'Rechazar'), '#C00000', if(equals(item()?['AprobadoRechazado'], 'Aprobar'), '#38761D', '#003E6C')), ';padding:6px 10px;margin:0 0 10px 0;background:#F7F9FB;\"><b>', coalesce(item()?['CreadorComentario']?['Title'], ''), '</b> (', coalesce(item()?['UnidadComentario'], ''), ') · ', formatDateTime(addHours(item()?['Created'], -5), 'dd/MM/yyyy HH:mm'), ' · <b>', if(equals(item()?['AprobadoRechazado'], 'Aprobar'), 'Aprobado', if(equals(item()?['AprobadoRechazado'], 'Rechazar'), 'Rechazado', 'Sin revisión')), '</b><br/>', coalesce(item()?['Comentario'], ''), if(empty(item()?['ComentarioRechazado']), '', concat('<br/><i>Motivo del rechazo:</i> ', item()?['ComentarioRechazado'])), '</div>')"
+      }
+     },
+     "Filtrar_comentarios_rechazados": {
+      "runAfter": {
+       "Select_ComentariosHTML": [
+        "Succeeded"
+       ]
+      },
+      "type": "Query",
+      "inputs": {
+       "from": "@body('Filtrar_comentarios_proyecto')",
+       "where": "@equals(item()?['AprobadoRechazado'], 'Rechazar')"
+      }
+     },
+     "Select_RechazadosHTML": {
+      "runAfter": {
+       "Filtrar_comentarios_rechazados": [
+        "Succeeded"
+       ]
+      },
+      "type": "Select",
+      "inputs": {
+       "from": "@body('Filtrar_comentarios_rechazados')",
+       "select": "@concat('<div style=\"border-left:4px solid #C00000;padding:6px 10px;margin:0 0 10px 0;background:#FDF3F3;\"><b>', coalesce(item()?['CreadorComentario']?['Title'], ''), '</b> (', coalesce(item()?['UnidadComentario'], ''), ') · ', formatDateTime(addHours(item()?['Created'], -5), 'dd/MM/yyyy HH:mm'), '<br/>', coalesce(item()?['Comentario'], ''), '<br/><i>Motivo del rechazo:</i> ', coalesce(item()?['ComentarioRechazado'], 'Sin motivo registrado.'), '</div>')"
+      }
+     },
+     "Obtener_archivos_repositorio": {
+      "runAfter": {
+       "Select_RechazadosHTML": [
+        "Succeeded"
+       ]
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+        "parameters/method": "GET",
+        "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items?$select=ID,FileLeafRef,FileRef,FileDirRef,FSObjType,editcreate,ImgPDF,ComentariosImagenId,Modified&$filter=ProyIDId eq @{triggerBody()?['ID']}&$top=5000",
+        "parameters/headers": {
+         "Accept": "application/json;odata=nometadata"
+        }
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "connectionName": "shared_sharepointonline",
+        "operationId": "HttpRequest"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     },
+     "Filtrar_carpeta_proyecto": {
+      "runAfter": {
+       "Obtener_archivos_repositorio": [
+        "Succeeded"
+       ]
+      },
+      "type": "Query",
+      "inputs": {
+       "from": "@coalesce(body('Obtener_archivos_repositorio')?['value'], json('[]'))",
+       "where": "@and(equals(string(item()?['FSObjType']), '1'), endsWith(toLower(coalesce(item()?['FileDirRef'], '')), '/oppsrepositorio'))"
+      }
+     },
+     "Ruta_carpeta_proyecto": {
+      "runAfter": {
+       "Filtrar_carpeta_proyecto": [
+        "Succeeded"
+       ]
+      },
+      "type": "Compose",
+      "inputs": "@if(empty(body('Filtrar_carpeta_proyecto')), concat('/sites/OPPS/OPPSrepositorio/', coalesce(body('Obtener_proyecto')?['No'], '')), first(body('Filtrar_carpeta_proyecto'))?['FileRef'])"
+     },
+     "Filtrar_originales": {
+      "runAfter": {
+       "Ruta_carpeta_proyecto": [
+        "Succeeded"
+       ]
+      },
+      "type": "Query",
+      "inputs": {
+       "from": "@coalesce(body('Obtener_archivos_repositorio')?['value'], json('[]'))",
+       "where": "@and(equals(string(item()?['FSObjType']), '0'), equals(toLower(coalesce(item()?['FileDirRef'], '')), toLower(outputs('Ruta_carpeta_proyecto'))), equals(toLower(coalesce(item()?['editcreate'], '')), 'create'), or(equals(toUpper(coalesce(item()?['ImgPDF'], '')), 'IMG'), equals(toUpper(coalesce(item()?['ImgPDF'], '')), 'PDF'), endsWith(toLower(coalesce(item()?['FileLeafRef'], '')), '.pdf')))"
+      }
+     },
+     "Filtrar_SVG": {
+      "runAfter": {
+       "Filtrar_originales": [
+        "Succeeded"
+       ]
+      },
+      "type": "Query",
+      "inputs": {
+       "from": "@coalesce(body('Obtener_archivos_repositorio')?['value'], json('[]'))",
+       "where": "@and(equals(string(item()?['FSObjType']), '0'), endsWith(toLower(coalesce(item()?['FileLeafRef'], '')), '.svg'))"
+      }
+     },
+     "Es_etapa_inicial": {
+      "runAfter": {
+       "Filtrar_SVG": [
+        "Succeeded"
+       ]
+      },
+      "type": "Compose",
+      "inputs": "@or(equals(triggerBody()?['Estado']?['Value'], 'Pendiente por asignar especialista'), equals(triggerBody()?['Estado']?['Value'], 'En revisión'))"
+     },
+     "Archivos_a_guardar": {
+      "runAfter": {
+       "Es_etapa_inicial": [
+        "Succeeded"
+       ]
+      },
+      "type": "Compose",
+      "inputs": "@if(outputs('Es_etapa_inicial'), body('Filtrar_originales'), body('Filtrar_SVG'))"
+     },
+     "Datos_registro_trazabilidad": {
+      "runAfter": {
+       "Archivos_a_guardar": [
+        "Succeeded"
+       ]
+      },
+      "type": "Compose",
+      "inputs": {
+       "Title": "@coalesce(body('Obtener_proyecto')?['No'], triggerBody()?['No'])",
+       "ProyectoID": "@triggerBody()?['ID']",
+       "Descripcion": "@body('Obtener_proyecto')?['Descripcion']",
+       "Estado": "@triggerBody()?['Estado']?['Value']",
+       "ConceptualFinal": "@body('Obtener_proyecto')?['ConceptualFinal']",
+       "Seguimiento": "@body('Obtener_proyecto')?['Seguimiento']",
+       "SupervisorOPPS": "@body('Obtener_proyecto')?['Supervisor_OPPS']?['Email']",
+       "EncargadoOPPS": "@join(body('Select_EncargadosOPPS'), '; ')",
+       "EncargadoINI": "@body('Obtener_proyecto')?['Encargado_INI']?['Email']",
+       "RecibidoOPPS": "@body('Obtener_proyecto')?['Recibido_OPPS']",
+       "DevueltoOPPS": "@body('Obtener_proyecto')?['Devuelto_OPPS']",
+       "FechaVencimiento": "@body('Obtener_proyecto')?['Fecha_vencimiento']",
+       "DiasFaltantes": "@body('Obtener_proyecto')?['Dias_Faltantes']",
+       "ComentariosAprobadosRechazados": "@body('Obtener_proyecto')?['ComentariosAprobadosRechazados']",
+       "FechaCambio": "@triggerBody()?['Modified']",
+       "FechaCambioTexto": "@formatDateTime(addHours(triggerBody()?['Modified'], -5), 'yyyy-MM-dd')",
+       "FechaHoraCambioTexto": "@formatDateTime(addHours(triggerBody()?['Modified'], -5), 'yyyy-MM-dd HH:mm')",
+       "ModificadoPor": "@triggerBody()?['Editor']?['Email']",
+       "TipoAdjuntos": "@if(outputs('Es_etapa_inicial'), 'Originales', 'SVG editados')",
+       "CantidadAdjuntos": 0,
+       "Comentarios": "@join(body('Select_ComentariosHTML'), '')",
+       "ComentariosRechazados": "@join(body('Select_RechazadosHTML'), '')",
+       "CantidadComentarios": "@length(body('Filtrar_comentarios_proyecto'))",
+       "CantidadRechazados": "@length(body('Filtrar_comentarios_rechazados'))"
+      }
+     },
+     "Crear_registro_trazabilidad": {
+      "runAfter": {
+       "Datos_registro_trazabilidad": [
+        "Succeeded"
+       ]
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+        "parameters/method": "POST",
+        "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items",
+        "parameters/headers": {
+         "Accept": "application/json;odata=nometadata",
+         "Content-Type": "application/json;odata=nometadata"
+        },
+        "parameters/body": "@string(outputs('Datos_registro_trazabilidad'))"
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "connectionName": "shared_sharepointonline",
+        "operationId": "HttpRequest"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     },
+     "Para_cada_archivo": {
+      "foreach": "@outputs('Archivos_a_guardar')",
+      "actions": {
+       "Obtener_contenido_archivo": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+         "parameters": {
+          "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+          "path": "@substring(items('Para_cada_archivo')?['FileRef'], length('/sites/OPPS'))",
+          "inferContentType": true
+         },
+         "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+          "connectionName": "shared_sharepointonline",
+          "operationId": "GetFileContentByPath"
+         },
+         "authentication": "@parameters('$authentication')"
+        }
+       },
+       "Agregar_adjunto": {
+        "runAfter": {
+         "Obtener_contenido_archivo": [
+          "Succeeded"
+         ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+         "parameters": {
+          "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+          "table": "OPP-S trazabilidad",
+          "itemId": "@outputs('Crear_registro_trazabilidad')?['body/Id']",
+          "displayName": "@concat(items('Para_cada_archivo')?['ID'], '_', items('Para_cada_archivo')?['FileLeafRef'])",
+          "body": "@body('Obtener_contenido_archivo')"
+         },
+         "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+          "connectionName": "shared_sharepointonline",
+          "operationId": "CreateAttachment"
+         },
+         "authentication": "@parameters('$authentication')"
+        }
+       },
+       "Filtrar_comentario_archivo": {
+        "runAfter": {
+         "Agregar_adjunto": [
+          "Succeeded"
+         ]
+        },
+        "type": "Query",
+        "inputs": {
+         "from": "@coalesce(body('Obtener_comentarios')?['value'], json('[]'))",
+         "where": "@equals(item()?['ID'], items('Para_cada_archivo')?['ComentariosImagenId'])"
+        }
+       },
+       "Agregar_a_varAdjuntos": {
+        "runAfter": {
+         "Filtrar_comentario_archivo": [
+          "Succeeded"
+         ]
+        },
+        "type": "AppendToArrayVariable",
+        "inputs": {
+         "name": "varAdjuntos",
+         "value": {
+          "Nombre": "@items('Para_cada_archivo')?['FileLeafRef']",
+          "Adjunto": "@concat(items('Para_cada_archivo')?['ID'], '_', items('Para_cada_archivo')?['FileLeafRef'])",
+          "Ruta": "@items('Para_cada_archivo')?['FileRef']",
+          "Extension": "@toLower(last(split(items('Para_cada_archivo')?['FileLeafRef'], '.')))",
+          "Tipo": "@if(endsWith(toLower(items('Para_cada_archivo')?['FileLeafRef']), '.svg'), 'SVG', coalesce(items('Para_cada_archivo')?['ImgPDF'], ''))",
+          "IdRepositorio": "@items('Para_cada_archivo')?['ID']",
+          "ModificadoRepositorio": "@items('Para_cada_archivo')?['Modified']",
+          "IdComentario": "@items('Para_cada_archivo')?['ComentariosImagenId']",
+          "Comentario": "@coalesce(first(body('Filtrar_comentario_archivo'))?['Comentario'], '')",
+          "CreadorComentario": "@coalesce(first(body('Filtrar_comentario_archivo'))?['CreadorComentario']?['Title'], '')",
+          "UnidadComentario": "@coalesce(first(body('Filtrar_comentario_archivo'))?['UnidadComentario'], '')",
+          "AprobadoRechazado": "@coalesce(first(body('Filtrar_comentario_archivo'))?['AprobadoRechazado'], '')",
+          "ComentarioRechazado": "@coalesce(first(body('Filtrar_comentario_archivo'))?['ComentarioRechazado'], '')"
+         }
+        }
+       }
+      },
+      "runAfter": {
+       "Crear_registro_trazabilidad": [
+        "Succeeded"
+       ]
+      },
+      "type": "Foreach",
+      "runtimeConfiguration": {
+       "concurrency": {
+        "repetitions": 1
+       }
+      }
+     },
+     "Datos_adjuntos_registro": {
+      "runAfter": {
+       "Para_cada_archivo": [
+        "Succeeded"
+       ]
+      },
+      "type": "Compose",
+      "inputs": {
+       "AdjuntosJSON": "@string(variables('varAdjuntos'))",
+       "CantidadAdjuntos": "@length(variables('varAdjuntos'))"
+      }
+     },
+     "Actualizar_adjuntos_registro": {
+      "runAfter": {
+       "Datos_adjuntos_registro": [
+        "Succeeded"
+       ]
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+        "parameters/method": "POST",
+        "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items(@{outputs('Crear_registro_trazabilidad')?['body/Id']})",
+        "parameters/headers": {
+         "Accept": "application/json;odata=nometadata",
+         "Content-Type": "application/json;odata=nometadata",
+         "IF-MATCH": "*",
+         "X-HTTP-Method": "MERGE"
+        },
+        "parameters/body": "@string(outputs('Datos_adjuntos_registro'))"
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+        "connectionName": "shared_sharepointonline",
+        "operationId": "HttpRequest"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     }
+    },
+    "runAfter": {
+     "Obtener_cambios_del_proyecto": [
+      "Succeeded"
+     ]
+    },
+    "else": {
+     "actions": {}
+    },
+    "expression": {
+     "and": [
+      {
+       "or": [
+        {
+         "equals": [
+          "@outputs('Obtener_cambios_del_proyecto')?['body/ColumnHasChanged/Estado']",
+          true
+         ]
+        },
+        {
+         "equals": [
+          "@outputs('Obtener_cambios_del_proyecto')?['body/SinceVersionExisted']",
+          false
+         ]
+        }
+       ]
+      },
+      {
+       "not": {
+        "equals": [
+         "@coalesce(triggerBody()?['Estado']?['Value'], '')",
+         ""
+        ]
+       }
+      }
+     ]
+    },
+    "type": "If"
+   }
+  },
+  "outputs": {}
+ },
+ "connectionReferences": {
+  "shared_sharepointonline": {
+   "connectionName": "d991022512f4426b83cdc04b1f790f98",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+   "displayName": "SharePoint",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "sharepointonline",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  }
+ }
+}

@@ -1,0 +1,14 @@
+### descargaarchivo | creado 2026-06-16 | modificado 2026-06-18 | Started | conexiones: Office 365 Users, Excel Online (Business)
+DISPARADOR manual [Request/Button] entradas=
+- HTTP [Http] GET @concat(
+  'https://graph.microsoft.com/v1.0/teams/',
+  variables('teamId'),
+  '/schedule/timeCards
+  vari
+- Initialize_variable [InitializeVariable] 
+- Initialize_variable_1 [InitializeVariable] 
+- Initialize_variable_2 [InitializeVariable] 
+- Parse_JSON [ParseJson] 
+- For_each [Foreach] 
+  - Get_user_profile_(V2) [OpenApiConnection: office365users.UserProfile_V2] 
+  - Add_a_row_into_a_table [OpenApiConnection: excelonlinebusiness.AddRowV2] tabla={E7D3CAAF-F047-4DCE-AACF-80D3A11D8372} archivo=01ZI33NMHFGQ55XO7PNBHICZMJB4OPNLA4

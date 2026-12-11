@@ -1,0 +1,460 @@
+{
+  "flowId": "0bc40847-9883-422f-9dc3-b3cfaf710088",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPScreateSupEncargados",
+  "state": "Started",
+  "lastModifiedTime": "2026-10-27T12:13:53.1951687Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "Please enter your input",
+                "title": "EmailOPPS",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_1": {
+                "description": "Please enter your input",
+                "title": "EmailINI",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "required": [
+              "text",
+              "text_1"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Condition": {
+        "actions": {
+          "Set_variable_creadoeditado": {
+            "type": "SetVariable",
+            "inputs": {
+              "name": "creadoeditado",
+              "value": false
+            }
+          },
+          "For_each_2": {
+            "foreach": "@outputs('Get_items_OPPS')?['body/value']",
+            "actions": {
+              "Update_item": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                    "id": "@items('For_each_2')?['ID']",
+                    "item/Seccion/Value": "OPPS"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline-1",
+                    "operationId": "PatchItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Set_variable_creadoeditado": [
+                "Succeeded"
+              ]
+            },
+            "type": "Foreach"
+          }
+        },
+        "runAfter": {
+          "For_each": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Create_item_OPPS": {
+              "runAfter": {
+                "Set_variable_creadoeditado_1_1_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                  "item/Encargado/Claims": "@concat('i:0#.f|membership|',triggerBody()?['text'])",
+                  "item/Seccion/Value": "OPPS",
+                  "item/Email": "@triggerBody()?['text']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "PostItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Set_variable_creadoeditado_1_1_1": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "creadoeditado",
+                "value": true
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "greater": [
+                "@length(outputs('Get_items_OPPS')?['body/value'])",
+                0
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Condition_1": {
+        "actions": {
+          "Set_variable_creadoeditado_1": {
+            "runAfter": {
+              "For_each_3": [
+                "Succeeded"
+              ]
+            },
+            "type": "SetVariable",
+            "inputs": {
+              "name": "creadoeditado",
+              "value": false
+            }
+          },
+          "For_each_3": {
+            "foreach": "@outputs('Get_items_INI')?['body/value']",
+            "actions": {
+              "Update_item_1": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                    "id": "@items('For_each_3')?['ID']",
+                    "item/Seccion/Value": "@if(equals(items('For_each_3')?['Seccion']?['Value'], 'OPPS'), 'OPPS', 'INI')"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline-1",
+                    "operationId": "PatchItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "type": "Foreach"
+          }
+        },
+        "runAfter": {
+          "For_each_1": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Create_item_INI": {
+              "runAfter": {
+                "Set_variable_creadoeditado_1_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                  "item/Encargado/Claims": "@concat('i:0#.f|membership|',triggerBody()?['text_1'])",
+                  "item/Seccion/Value": "INI",
+                  "item/Email": "@triggerBody()?['text_1']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "PostItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Set_variable_creadoeditado_1_1": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "creadoeditado",
+                "value": true
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "greater": [
+                "@length(outputs('Get_items_INI')?['body/value'])",
+                0
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Initialize_variable_existenteOPPS": {
+        "runAfter": {},
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "existenteOPPS",
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_existenteINI": {
+        "runAfter": {
+          "Initialize_variable_existenteOPPS": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "existenteINI",
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_creadoeditado": {
+        "runAfter": {
+          "Initialize_variable_existenteINI": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "creadoeditado",
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        }
+      },
+      "For_each": {
+        "foreach": "@outputs('Get_items_OPPS')?['body/value']",
+        "actions": {
+          "Set_variable": {
+            "type": "SetVariable",
+            "inputs": {
+              "name": "existenteOPPS",
+              "value": "@items('For_each')?['ID']"
+            }
+          }
+        },
+        "runAfter": {
+          "Get_items_OPPS": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach"
+      },
+      "Respond_to_a_Power_App_or_flow_2": {
+        "runAfter": {
+          "Set_variable_IDINI": [
+            "Succeeded"
+          ]
+        },
+        "type": "Response",
+        "kind": "PowerApp",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "idoppsini": {
+                "title": "IDOPPSINI",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "idopps": {
+                "title": "IDOPPS",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "additionalProperties": {}
+          },
+          "statusCode": 200,
+          "body": {
+            "idoppsini": "@{concat(\r\n    string(variables('IDOPPS')),\r\n    ',',\r\n    string(variables('IDINI'))\r\n)}",
+            "idopps": "@{variables('IDOPPS')}"
+          }
+        }
+      },
+      "For_each_1": {
+        "foreach": "@outputs('Get_items_INI')?['body/value']",
+        "actions": {
+          "Set_variable_1": {
+            "type": "SetVariable",
+            "inputs": {
+              "name": "existenteINI",
+              "value": "@items('For_each_1')?['ID']"
+            }
+          }
+        },
+        "runAfter": {
+          "Get_items_INI": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach"
+      },
+      "Initialize_variable_IDOPPS": {
+        "runAfter": {
+          "Initialize_variable_creadoeditado": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "IDOPPS",
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "Set_variable_IDINI": {
+        "runAfter": {
+          "Condition_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "SetVariable",
+        "inputs": {
+          "name": "IDINI",
+          "value": "@if(\r\n    equals(variables('creadoeditado'), false),\r\n    variables('existenteINI'),\r\n    outputs('Create_item_INI')?['body/ID']\r\n)"
+        }
+      },
+      "Initialize_variable_IDINI": {
+        "runAfter": {
+          "Initialize_variable_IDOPPS": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "IDINI",
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "Set_variable_IDOPPS": {
+        "runAfter": {
+          "Condition": [
+            "Succeeded"
+          ]
+        },
+        "type": "SetVariable",
+        "inputs": {
+          "name": "IDOPPS",
+          "value": "@if(\r\n    equals(variables('creadoeditado'), false),\r\n    variables('existenteOPPS'),\r\n    outputs('Create_item_OPPS')?['body/ID']\r\n)"
+        }
+      },
+      "Get_items_INI": {
+        "runAfter": {
+          "Set_variable_IDOPPS": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "61031f68-c626-41e3-8141-6981e945fa30",
+            "$filter": "Email eq '@{triggerBody()?['text_1']}' and (Seccion eq 'OPPS' or Seccion eq 'INI')",
+            "$top": 1
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Get_items_OPPS": {
+        "runAfter": {
+          "Initialize_variable_IDINI": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "61031f68-c626-41e3-8141-6981e945fa30",
+            "$filter": "Email eq '@{triggerBody()?['text']}' and (Seccion eq 'OPPS' or Seccion eq 'INI')",
+            "$top": 1
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline-1": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

@@ -1,0 +1,54 @@
+### CorrectExcel+Message | creado 2025-09-22 | modificado 2025-09-25 | Stopped | conexiones: OneDrive for Business, Excel Online (Business), Microsoft Teams, Microsoft Teams, Excel Online (Business)
+DISPARADOR When_a_file_is_created_(properties_only) [OpenApiConnection]  shared_onedriveforbusiness.OnNewFilesV2 {"folderId":"b!yFfib51QRk-tMvI1WHDUfDk4bKeOQLBIgxRhmJE9SibSceEdsvI6TKXcBMoghQL8.01HELXX5LZLUWRBEDDKJDLNKNX6DB7LQHT","includeSubfolders":false,"maxFileCount":10}
+- Get_file_content [OpenApiConnection: onedriveforbusiness.GetFileContent] 
+- List_rows_present_in_a_table [OpenApiConnection: excelonlinebusiness.GetItems] tabla=AutoTable archivo=@triggerOutputs()?['body/Id']
+- Apply_to_each [Foreach] 
+  - EmptyBreak [If] 
+    - Update_a_row_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=AutoTable archivo=@triggerOutputs()?['body/Id']
+    [si no]
+    - BreakGrtr30Min [If] 
+      - Post_adaptive_card_and_wait_for_a_response_2_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+      - LongerBreakDeny [If] 
+        - Update_a_row_2_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=AutoTable archivo=@triggerOutputs()?['body/Id']
+        [si no]
+      [si no]
+    - Compose_2 [Compose] 
+  - Wrkd-Break [If] 
+    - Post_adaptive_card_and_wait_for_a_response [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+    - ExtraHrsConfirm [If] 
+      - Post_adaptive_card_and_wait_for_a_response_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+      - Compose [Compose] 
+      - HrsWrkd-8-Break-ExtraHrs [If] 
+        - Compose_4 [Compose] 
+        - Post_adaptive_card_and_wait_for_a_response_2_3 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        - Condition [If] 
+          - Post_adaptive_card_and_wait_for_a_response_2 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - ApproveExtraHrs [If] 
+            - Update_a_row_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@triggerOutputs()?['body/Id']
+            [si no]
+          [si no]
+          - Update_a_row_1_1_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@triggerOutputs()?['body/Id']
+        [si no]
+        - Update_a_row_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@triggerOutputs()?['body/Id']
+      [si no]
+      - Update_a_row_1_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@triggerOutputs()?['body/Id']
+    - Compose_1 [Compose] 
+    [si no]
+    - LessThat8Hrs [If] 
+      - Compose_1_1 [Compose] 
+      - Post_adaptive_card_and_wait_for_a_response_3 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+      - ConfirmVacation [If] 
+        - Post_adaptive_card_and_wait_for_a_response_1_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        - Compose_3 [Compose] 
+        - Update_a_row_1_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@triggerOutputs()?['body/Id']
+        [si no]
+        - ConfirmCapacitación [If] 
+          - Update_a_row_1_1_3 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@triggerOutputs()?['body/Id']
+          [si no]
+          - Post_adaptive_card_and_wait_for_a_response_2_4 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - DefaultVsManual_1 [If] 
+            - Update_a_row_1_2_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@triggerOutputs()?['body/Id']
+            [si no]
+        - Post_adaptive_card_and_wait_for_a_response_3_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+      [si no]
+- Run_script [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@triggerOutputs()?['body/Id']

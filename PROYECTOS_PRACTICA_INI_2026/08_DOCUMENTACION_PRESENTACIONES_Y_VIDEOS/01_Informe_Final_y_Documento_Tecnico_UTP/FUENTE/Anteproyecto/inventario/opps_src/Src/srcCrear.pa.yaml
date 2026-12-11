@@ -1,0 +1,1281 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  srcCrear:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =
+        NewForm(Form1);
+        Set(gblLookupSup, {Id: 0, Value: ""});
+        Set(gblLookupOpps, {Id: 0, Value: ""});
+        Set(gblLookupIni, {Id: 0, Value: ""});
+        Set(gblEncargadoLookup, {Id: 0, Value: ""});
+
+        Set(
+            gblEstadoCrear,
+            "Rellena los datos, adjunta los archivos y pulsa Crear planta."
+        );
+        Refresh(OPPSencargados);
+        Refresh(OPPSproyectos)
+    Children:
+      - ctnRaizCrear:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            PaddingBottom: =12
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =12
+            Width: =Parent.Width
+          Children:
+            - HeaderContainerCrear:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 62, 108, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  X: =40
+                  Y: =40
+                Children:
+                  - HeaderCrear:
+                      Control: Header@0.0.44
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Fill: =RGBA(0,60,109,1)
+                        Logo: =logoblue
+                        Title: ="Nueva Planta Arquitectónica - OPPS"
+            - ctnBarraCrear:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  PaddingBottom: =8
+                  PaddingLeft: =12
+                  PaddingRight: =12
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - Icon2:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 120, 212, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =40
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.BackArrow
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =Navigate(scrInicio);
+                          Set(varTimerStart,false);
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =40
+                  - lblTituloCrear:
+                      Control: Label@2.5.1
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 48, 84, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        Text: ="Creación de una planta arquitectónica"
+                        Width: =420
+                  - icoActualizarCrear:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(12, 59, 94, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =40
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Reload
+                        OnSelect: |-
+                          =Refresh(OPPSencargados);
+                          Refresh(OPPSproyectos);
+
+                          Set(varEditarRechazado,false);
+
+
+                          Set(varIDproySeleccionado,Blank());
+                          Set(verContainerComentarios,false);
+
+                          Clear(colRevision);
+
+                          Set(varIDproySeleccionado,Blank());
+
+                          Set(varLimpiarCombo,!varLimpiarCombo);
+                          Set(gblEstadoCrear, "Listas actualizadas desde SharePoint.");
+                          Set(varTimerStart,false);
+                          Set(crearOtraPlanta, false);
+                          Set(crearPlanta, false); // OJO: Lo cambié a false. En tu código original estaba en "true", lo que abría el popup de "1. Supervisor encargado" sin querer.
+
+                          // 1. Limpiar las variables del flujo anterior (ESTO SOLUCIONA TU PROBLEMA)
+                          Set(varRespFolder, Blank());
+                          Set(varIDProy, Blank());
+                          Set(varRutaFolder, Blank());
+
+                          // 2. Asegurar que el temporizador se apague
+                          Set(varTimerStart, false);
+                          Set(verLoading,false);
+
+                          // 3. Borrar todos los valores del formulario de creación
+                          Reset(TextInput1);
+                          Reset(TextInput1_1);
+                          Reset(ComboBox1);
+                          Reset(ComboBox1_1);
+                          Reset(ComboBox1_2);
+                          Reset(DatePicker1);
+                          ResetForm(Form1);
+                          NewForm(Form1);
+                          Reset(Gallery2);
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Tooltip: ="Volver a leer OPPSproyectos y OPPSencargados"
+                        Visible: =false
+                        Width: =40
+                  - btnLimpiarCrear:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =Reset(TextInput1);
+                          Reset(TextInput1_1);
+                          Reset(ComboBox1);
+                          Reset(ComboBox1_1);
+                          Reset(ComboBox1_2);
+                          Reset(DatePicker1);
+                          ResetForm(Form1);
+                          NewForm(Form1);
+
+
+                          Set(gblLookupSup, {Id: 0, Value: ""});
+                          Set(gblLookupOpps, {Id: 0, Value: ""});
+                          Set(gblLookupIni, {Id: 0, Value: ""});
+
+
+                          Set(gblEstadoCrear, "Formulario en blanco.")
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Limpiar"
+                        Tooltip: ="Vaciar el formulario sin guardar"
+                        Width: =120
+                  - btnGuardarCrear:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisplayMode: |-
+                          =//If(IsBlank(TextInput1.Text)||IsBlank(TextInput1_1.Text)||IsBlank(ComboBox1.Selected)||IsBlank(ComboBox1_1.Selected)||IsBlank(DatePicker1.SelectedDate)||IsBlank(ComboBox1_2.Selected)||CountRows(DataCardValue912.Attachments)=0,DisplayMode.Disabled)
+
+                          DisplayMode.Edit
+                        Fill: =RGBA(0, 62, 108, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: "=If(\r\n    IsBlank(TextInput1.Text) ||\r\n    IsBlank(TextInput1_1.Text) ||\r\n    IsBlank(ComboBox1.Selected) ||\r\n    IsBlank(ComboBox1_1.Selected) ||\r\n    IsBlank(DatePicker1.SelectedDate) ||\r\n    IsBlank(ComboBox1_2.Selected) ||\r\n    CountRows(DataCardValue912.Attachments) = 0,\r\n\r\n    Notify(\r\n        \"Debe completar todos los campos requeridos antes de continuar.\",\r\n        NotificationType.Error\r\n    ),\r\n\r\n    Set(\r\n        varRespFolder,\r\n        OPPScreateFolderProy.Run(\r\n            \"new\",\r\n            TextInput1.Text,\r\n            TextInput1_1.Text,\r\n            ComboBox1.Selected.ID,\r\n            ComboBox1_1.Selected.ID,\r\n            Text(DatePicker1.SelectedDate),\r\n            Text(varDiasFaltantes),\r\n            ComboBox1_2.Selected.Value\r\n        )\r\n    );\r\n\r\n    Set(varRutaFolder, varRespFolder.rutafolder);\r\n    Set(varIDProy, Value(varRespFolder.idproy));\r\n\r\n    Set(varTimerStart, false);\r\n    Set(varTimerStart, true);\r\n\r\n    Set(verLoading,true);\r\n    \r\n    \r\n\r\n)"
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Crear planta"
+                        Tooltip: ="Crea el elemento en OPPSproyectos con sus adjuntos"
+                        Width: =220
+            - ctnCuerpoCrear:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                Children:
+                  - Container1:
+                      Control: GroupContainer@1.5.0
+                      Variant: GridLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        LayoutGridColumns: =26
+                        LayoutGridRows: =16
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Visible: =If(ctnEncargadoCrear.Visible=true,false,true)
+                        Width: =200
+                      Children:
+                        - lblFormTitCrear:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =2
+                              LayoutGridRowStart: =1
+                              Size: =14
+                              Text: ="1. Datos de la planta y documentos adjuntos"
+                              X: =28
+                              Y: =135
+                        - TextInput1:
+                            Control: ModernTextInput@1.1.2
+                            Properties:
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =4
+                              LayoutGridRowStart: =3
+                              Placeholder: ="Ingrese el nombre de su planta arquitectónica."
+                              X: =40
+                              Y: =40
+                        - TextInput1_1:
+                            Control: ModernTextInput@1.1.2
+                            Properties:
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =7
+                              LayoutGridRowStart: =5
+                              Placeholder: ="Ingrese la descripción de su planta arquitectónica."
+                              X: =285
+                              Y: =171
+                        - DatePicker1:
+                            Control: ModernDatePicker@1.0.2
+                            Properties:
+                              LayoutGridColumnEnd: =6
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =16
+                              LayoutGridRowStart: =14
+                              OnChange: |-
+                                =Set(
+                                    varDiasFaltantes,
+                                    DateDiff(
+                                        Today(),
+                                        DatePicker1.SelectedDate,
+                                        TimeUnit.Days
+                                    )
+                                );
+
+                                If(
+                                    varDiasFaltantes < 5,
+                                    Set(
+                                        varErrorFecha,
+                                        "La fecha de vencimiento debe ser mayor a 5 días a partir de hoy."
+                                    );
+                                    Reset(DatePicker1);
+                                    Set(varDiasFaltantes, Blank()),
+                                    Set(varErrorFecha, Blank())
+                                )
+                              Placeholder: ="Seleccione la fecha de vencimiento."
+                              X: =633
+                              Y: =490
+                        - Label1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(184, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              LayoutGridColumnEnd: =13
+                              LayoutGridColumnStart: =6
+                              LayoutGridRowEnd: =16
+                              LayoutGridRowStart: =14
+                              Size: =10
+                              Text: |-
+                                =If(
+                                    !IsBlank(varErrorFecha),
+                                    varErrorFecha & " Fecha mínima permitida: " &
+                                    Text(
+                                        DateAdd(
+                                            Today(),
+                                            5,
+                                            TimeUnit.Days
+                                        ),
+                                        "dd/mm/yyyy"
+                                    ),
+                                    If(
+                                        IsBlank(varDiasFaltantes),
+                                        "No ha seleccionado una fecha de vencimiento.",
+                                        varDiasFaltantes
+                                    )
+                                )
+                              X: =40
+                              Y: =40
+                        - Label1_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutGridColumnEnd: =13
+                              LayoutGridColumnStart: =6
+                              LayoutGridRowEnd: =14
+                              LayoutGridRowStart: =13
+                              Size: =11
+                              Text: ="Días faltantes hasta la fecha de vencimiento."
+                              X: =28
+                              Y: =494
+                        - Label1_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutGridColumnEnd: =6
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =14
+                              LayoutGridRowStart: =13
+                              Text: ="Fecha de vencimiento."
+                              X: =28
+                              Y: =529
+                        - Label1_3:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =5
+                              LayoutGridRowStart: =4
+                              Text: ="Descripción"
+                              X: =28
+                              Y: =529
+                        - Label1_4:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =12
+                              LayoutGridRowStart: =11
+                              Text: ="Encargado por parte de INI."
+                              X: =28
+                              Y: =529
+                        - Label1_5:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =10
+                              LayoutGridRowStart: =9
+                              Text: ="Supervisor encargado por parte de OPPS."
+                              X: =28
+                              Y: =529
+                        - Label1_6:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =3
+                              LayoutGridRowStart: =2
+                              Text: ="Nombre."
+                              X: =28
+                              Y: =207
+                        - Gallery4:
+                            Control: Gallery@2.15.0
+                            Variant: BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 1)
+                              Fill: =RGBA(224, 224, 224, 1)
+                              Items: =DataCardValue912.Attachments
+                              LayoutGridColumnEnd: =27
+                              LayoutGridColumnStart: =14
+                              LayoutGridRowEnd: =12
+                              LayoutGridRowStart: =2
+                              X: =40
+                              Y: =40
+                            Children:
+                              - Image5:
+                                  Control: Image@2.2.3
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    BorderThickness: =2
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    Height: =228
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Image: |-
+                                      =If(
+                                          EndsWith(Lower(ThisItem.Name), ".pdf"),
+                                          pdf,
+                                          ThisItem.Value
+                                      )
+                                    ImagePosition: =ImagePosition.Fill
+                                    OnSelect: =Select(Parent)
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    RadiusBottomLeft: =5
+                                    RadiusBottomRight: =5
+                                    RadiusTopLeft: =5
+                                    RadiusTopRight: =5
+                                    Width: =249
+                                    X: =(Parent.TemplateWidth / 2) - (Self.Width / 2)
+                                    Y: =16
+                              - Title1:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Center
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    Font: =Font.'Segoe UI'
+                                    FontWeight: =If(ThisItem.IsSelected, FontWeight.Semibold, FontWeight.Normal)
+                                    Height: =53
+                                    OnSelect: =Select(Parent)
+                                    PaddingBottom: =0
+                                    PaddingLeft: =12
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =14
+                                    Text: =ThisItem.Name
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Width: =Parent.TemplateWidth - 64
+                                    X: =32
+                                    Y: =291
+                              - Rectangle1:
+                                  Control: Rectangle@2.3.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    BorderStyle: =BorderStyle.None
+                                    BorderThickness: =2
+                                    DisabledFill: =RGBA(161, 159, 157, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FocusedBorderThickness: =4
+                                    Height: =Parent.Height
+                                    HoverFill: =RGBA(0, 120, 212, 1)
+                                    OnSelect: =Select(Parent)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    Width: =6
+                        - lblFormTitCrear_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              LayoutGridColumnEnd: =27
+                              LayoutGridColumnStart: =14
+                              LayoutGridRowEnd: =2
+                              LayoutGridRowStart: =1
+                              Size: =14
+                              Text: ="2. Vista previa de documentos adjuntos"
+                              X: =28
+                              Y: =28
+                        - ComboBox1:
+                            Control: Classic/ComboBox@2.4.0
+                            Properties:
+                              BorderColor: =RGBA(245, 245, 245, 1)
+                              ChevronBackground: =RGBA(245, 245, 245, 1)
+                              ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                              ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                              ChevronFill: =RGBA(50, 49, 48, 1)
+                              ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                              ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                              Color: =RGBA(50, 49, 48, 1)
+                              DefaultSelectedItems: |-
+                                =AddColumns(
+                                    Filter(
+                                        OPPSencargados,
+                                        ID = Value(
+                                            First(
+                                                Split(
+                                                    Trim(varIDOPPSINI.idoppsini),
+                                                    ","
+                                                )
+                                            ).Value
+                                        ) &&
+                                        Seccion.Value = "OPPS"
+                                    ),
+                                    NombreSupervisorOPPS,Encargado.DisplayName
+                                )
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              DisplayFields: =["NombreSupervisorOPPS"]
+                              Fill: =RGBA(245, 245, 245, 1)
+                              Font: =Font.'Segoe UI'
+                              HoverBorderColor: =RGBA(16, 110, 190, 1)
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(245, 245, 245, 1)
+                              InputTextPlaceholder: ="Seleccione el supervisor encargado por parte de OPPS."
+                              Items: |-
+                                =AddColumns(
+                                    Filter(
+                                        OPPSencargados,
+                                        Seccion.Value = "OPPS"
+                                    ),
+                                    NombreSupervisorOPPS,
+                                    Encargado.DisplayName
+                                )
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =11
+                              LayoutGridRowStart: =10
+                              PressedBorderColor: =RGBA(16, 110, 190, 1)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(0, 120, 212, 1)
+                              SearchFields: =["NombreSupervisorOPPS"]
+                              SelectionColor: =RGBA(255, 255, 255, 1)
+                              SelectionFill: =RGBA(0, 120, 212, 1)
+                              Size: =11
+                              X: =40
+                              Y: =40
+                        - ComboBox1_1:
+                            Control: Classic/ComboBox@2.4.0
+                            Properties:
+                              BorderColor: =RGBA(245, 245, 245, 1)
+                              ChevronBackground: =RGBA(245, 245, 245, 1)
+                              ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                              ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                              ChevronFill: =RGBA(50, 49, 48, 1)
+                              ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                              ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                              Color: =RGBA(50, 49, 48, 1)
+                              DefaultSelectedItems: |-
+                                =AddColumns(
+                                    Filter(
+                                        OPPSencargados,
+                                        ID = Value(
+                                            Last(
+                                                Split(
+                                                    Trim(varIDOPPSINI.idoppsini),
+                                                    ","
+                                                )
+                                            ).Value
+                                        ) &&
+                                        Seccion.Value = "INI"
+                                    ),
+                                    NombreEncargadoINI,
+                                    Encargado.DisplayName
+                                )
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              DisplayFields: =["NombreEncargadoINI"]
+                              Fill: =RGBA(245, 245, 245, 1)
+                              Font: =Font.'Segoe UI'
+                              HoverBorderColor: =RGBA(16, 110, 190, 1)
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(245, 245, 245, 1)
+                              InputTextPlaceholder: ="Seleccione el encargado por parte de INI."
+                              Items: |-
+                                =AddColumns(
+                                    Filter(
+                                        OPPSencargados,
+                                        Seccion.Value = "INI"
+                                    ),
+                                    NombreEncargadoINI,Encargado.DisplayName
+                                )
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =13
+                              LayoutGridRowStart: =12
+                              PressedBorderColor: =RGBA(16, 110, 190, 1)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(0, 120, 212, 1)
+                              SearchFields: =["ComplianceAssetId"]
+                              SelectionColor: =RGBA(255, 255, 255, 1)
+                              SelectionFill: =RGBA(0, 120, 212, 1)
+                              Size: =11
+                              X: =28
+                              Y: =350
+                        - Label1_7:
+                            Control: Label@2.5.1
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =8
+                              LayoutGridRowStart: =7
+                              Text: ="Conceptual o Final."
+                              X: =28
+                              Y: =100
+                        - ComboBox1_2:
+                            Control: Classic/ComboBox@2.4.0
+                            Properties:
+                              BorderColor: =RGBA(245, 245, 245, 1)
+                              ChevronBackground: =RGBA(245, 245, 245, 1)
+                              ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                              ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                              ChevronFill: =RGBA(50, 49, 48, 1)
+                              ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                              ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              DisabledFill: =RGBA(242, 242, 241, 0)
+                              DisplayFields: =["Value"]
+                              Fill: =RGBA(245, 245, 245, 1)
+                              Font: =Font.'Segoe UI'
+                              HoverBorderColor: =RGBA(16, 110, 190, 1)
+                              HoverColor: =RGBA(50, 49, 48, 1)
+                              HoverFill: =RGBA(245, 245, 245, 1)
+                              InputTextPlaceholder: ="Seleccione si la planta arquitectónica es conceptual o final."
+                              Items: |-
+                                =Table(
+                                    {Value: "Conceptual"},
+                                    {Value: "Final"}
+                                )
+                              LayoutGridColumnEnd: =14
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =9
+                              LayoutGridRowStart: =8
+                              PressedBorderColor: =RGBA(16, 110, 190, 1)
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(0, 120, 212, 1)
+                              SearchFields: =["Value"]
+                              SelectMultiple: =false
+                              SelectionColor: =RGBA(255, 255, 255, 1)
+                              SelectionFill: =RGBA(0, 120, 212, 1)
+                              Size: =11
+                              X: =28
+                              Y: =386
+                        - Form1:
+                            Control: Form@2.4.4
+                            Variant: Classic
+                            Layout: Vertical
+                            Properties:
+                              BorderColor: =RGBA(245, 245, 245, 1)
+                              DataSource: =OPPSproyectos
+                              LayoutGridColumnEnd: =27
+                              LayoutGridColumnStart: =14
+                              LayoutGridRowEnd: =17
+                              LayoutGridRowStart: =12
+                              X: =40
+                              Y: =40
+                            Children:
+                              - Attachments_DataCard1:
+                                  Control: TypedDataCard@1.0.7
+                                  Variant: ClassicAttachmentsEdit
+                                  Properties:
+                                    BorderColor: =RGBA(245, 245, 245, 1)
+                                    DataField: ="{Attachments}"
+                                    Default: =ThisItem.Attachments
+                                    DisplayName: =DataSourceInfo([@OPPSproyectos],DataSourceInfo.DisplayName,Attachments)
+                                    Required: =false
+                                    Update: =DataCardValue912.Attachments
+                                    Width: =Parent.Width
+                                    X: =0
+                                    Y: =0
+                                  Children:
+                                    - DataCardKey11:
+                                        Control: Label@2.5.1
+                                        MetadataKey: FieldName
+                                        Properties:
+                                          AutoHeight: =true
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =34
+                                          PaddingLeft: =0
+                                          Text: ="Archivos adjuntos"
+                                          Width: =Parent.Width - 60
+                                          Wrap: =false
+                                          Y: =10
+                                    - DataCardValue912:
+                                        Control: Attachments@2.3.0
+                                        MetadataKey: FieldValue
+                                        Properties:
+                                          AddAttachmentText: ="Adjunte un documento"
+                                          BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, Color.Red)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          DisplayMode: =Parent.DisplayMode
+                                          Fill: =RGBA(245, 245, 245, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =Container1.Height-(lblFormTitCrear_1.Height+Gallery4.Height)
+                                          HoverColor: =RGBA(50, 49, 48, 1)
+                                          HoverFill: =RGBA(245, 245, 245, 1)
+                                          ItemColor: =RGBA(0, 0, 0, 1)
+                                          ItemFill: =RGBA(0, 120, 212, 1)
+                                          ItemHoverColor: =RGBA(50, 49, 48, 1)
+                                          ItemHoverFill: =RGBA(245, 245, 245, 1)
+                                          ItemSpacing: =12
+                                          Items: =Parent.Default
+                                          MaxAttachmentSize: =64
+                                          MaxAttachments: =15
+                                          MaxAttachmentsText: ="Número máximo de archivos adjuntos alcanzado."
+                                          NoAttachmentsColor: =RGBA(161, 159, 157, 1)
+                                          NoAttachmentsText: ="Inserte los archivos adjuntos asociados a la planta arquitectónica."
+                                          PaddingBottom: =5
+                                          PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                                          PaddingRight: =5
+                                          PaddingTop: =5
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(0, 120, 212, 1)
+                                          Tooltip: =Parent.DisplayName
+                                          Width: =Parent.Width
+                                          Y: =DataCardKey11.Y + DataCardKey11.Height + 5
+                                    - ErrorMessage11:
+                                        Control: Label@2.5.1
+                                        MetadataKey: ErrorMessage
+                                        Properties:
+                                          AutoHeight: =true
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(168, 0, 0, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(168, 0, 0, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =10
+                                          Live: =Live.Assertive
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Text: =Parent.Error
+                                          Visible: =Parent.DisplayMode=DisplayMode.Edit
+                                          Width: =Parent.Width - 60
+                                          X: =30
+                                          Y: =DataCardValue912.Y + DataCardValue912.Height
+                                    - StarVisible11:
+                                        Control: Label@2.5.1
+                                        MetadataKey: FieldRequired
+                                        Properties:
+                                          Align: =Align.Center
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =DataCardKey11.Height
+                                          PaddingLeft: =0
+                                          Text: ="*"
+                                          Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                          Width: =30
+                                          Wrap: =false
+                                          Y: =DataCardKey11.Y
+      - Rectangle5_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            Fill: =RGBA(0, 0, 0, 0.09)
+            FocusedBorderThickness: =4
+            Height: =Parent.Height
+            HoverFill: =RGBA(0, 0, 0, 0.09)
+            PressedFill: =RGBA(0, 0, 0, 0.09)
+            Visible: =crearPlanta
+            Width: =Parent.Width
+      - ctnEncargadoCrear:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderThickness: =2
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =276
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =8
+            PaddingBottom: =10
+            PaddingLeft: =10
+            PaddingRight: =10
+            PaddingTop: =10
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Visible: =crearPlanta
+            Width: =790
+            X: =Parent.Width/2-Self.Width/2
+            Y: =Parent.Height/2-Self.Height/2
+          Children:
+            - lblEncTitCrear:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(0, 48, 84, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =28
+                  Size: =14
+                  Text: ="1. Supervisor encargado"
+            - lblEncAyudaCrear:
+                Control: Label@2.5.1
+                Properties:
+                  AutoHeight: =true
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(96, 94, 92, 1)
+                  Font: =Font.'Segoe UI'
+                  Height: =52
+                  Size: =10
+                  Text: ="¿Cuál es el usuario principal encargado/responsable de la revisión de esta planta arquitectónica?."
+            - cmbPersonaNueva:
+                Control: Classic/ComboBox@2.4.0
+                Properties:
+                  BorderColor: =RGBA(220, 220, 220, 1)
+                  ChevronBackground: =RGBA(245, 245, 245, 1)
+                  ChevronFill: =RGBA(50, 49, 48, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  DisplayFields: =["SupervisorOPPS"]
+                  Fill: =RGBA(245, 245, 245, 1)
+                  Font: =Font.'Segoe UI'
+                  InputTextPlaceholder: ="Seleccione al supervisor encargado por parte de OPPS."
+                  Items: |-
+                    =AddColumns(
+                        Office365Users.SearchUser({
+                            searchTerm: Self.SearchText,
+                            top: 50
+                        }),
+                        SupervisorOPPS,
+                        First(
+                            Split(Lower(Mail), "@")
+                        ).Value
+                    )
+                  SearchFields: =["SupervisorOPPS"]
+                  SelectMultiple: =false
+                  SelectionColor: =RGBA(255, 255, 255, 1)
+                  SelectionFill: =RGBA(0, 120, 212, 1)
+                  Tooltip: ="Directorio de Office 365"
+            - cmbSeccionNueva:
+                Control: Classic/ComboBox@2.4.0
+                Properties:
+                  BorderColor: =RGBA(220, 220, 220, 1)
+                  ChevronBackground: =RGBA(245, 245, 245, 1)
+                  ChevronFill: =RGBA(50, 49, 48, 1)
+                  Color: =RGBA(50, 49, 48, 1)
+                  DefaultSelectedItems: |-
+                    ={ Value: "OPPS" }
+                  DisplayFields: =["Value"]
+                  DisplayMode: =DisplayMode.View
+                  Fill: =RGBA(245, 245, 245, 1)
+                  Font: =Font.'Segoe UI'
+                  InputTextPlaceholder: |-
+                    ="Sección: OPPS o INI"
+                  Items: =Choices([@OPPSencargados].Seccion)
+                  SearchFields: =["Value"]
+                  SelectMultiple: =false
+                  SelectionColor: =RGBA(255, 255, 255, 1)
+                  SelectionFill: =RGBA(0, 120, 212, 1)
+                  Tooltip: ="Sección a la que pertenece"
+            - btnCrearEncargado:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(0, 62, 108, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisplayMode: =If(IsBlank(cmbPersonaNueva.Selected.Mail), DisplayMode.Disabled, DisplayMode.Edit)
+                  Fill: =RGBA(0, 62, 108, 1)
+                  Font: =Font.'Segoe UI'
+                  HoverFill: =RGBA(16, 110, 190, 1)
+                  OnSelect: |-
+                    =Set(
+                        varIDOPPSINI,
+                        OPPScreateSupEncargados.Run(
+                            cmbPersonaNueva.Selected.Mail,
+                            Lower(User().Email)
+                        )
+                    );
+
+                    Notify("Se ha creado con éxito el Supervisor de OPPS encargado",NotificationType.Success);
+                    Set(crearPlanta,false);
+
+                    Set(crearOtraPlanta, false);
+                    Set(crearPlanta, false); // OJO: Lo cambié a false. En tu código original estaba en "true", lo que abría el popup de "1. Supervisor encargado" sin querer.
+
+                    // 1. Limpiar las variables del flujo anterior (ESTO SOLUCIONA TU PROBLEMA)
+                    Set(varRespFolder, Blank());
+                    Set(varIDProy, Blank());
+                    Set(varRutaFolder, Blank());
+
+                    // 2. Asegurar que el temporizador se apague
+                    Set(varTimerStart, false);
+
+                    // 3. Borrar todos los valores del formulario de creación
+                    Reset(TextInput1);
+                    Reset(TextInput1_1);
+                    Reset(ComboBox1);
+                    Reset(ComboBox1_1);
+                    Reset(ComboBox1_2);
+                    Reset(DatePicker1);
+                    ResetForm(Form1);
+                    NewForm(Form1);
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(16, 110, 190, 1)
+                  RadiusBottomLeft: =6
+                  RadiusBottomRight: =6
+                  RadiusTopLeft: =6
+                  RadiusTopRight: =6
+                  Size: =11
+                  Text: ="Crear encargado"
+                  Tooltip: ="Añade la persona a la lista OPPSencargados"
+            - lblEncResumenCrear:
+                Control: Label@2.5.1
+                Properties:
+                  AutoHeight: =true
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(96, 94, 92, 1)
+                  Font: =Font.'Segoe UI'
+                  Size: =10
+                  Text: "=\"Correo del colaborador elegido: \" &\nCoalesce(Lower(cmbPersonaNueva.Selected.Mail), \"ninguno\") "
+      - Label2:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(50, 49, 48, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =168
+            OnSelect: =
+            Text: ="Actualmente no se encuentran archivos adjuntos. Ingrese todos los documentos relacionados a su planta arquitectónica."
+            Visible: =If(ctnEncargadoCrear.Visible=true,false,If( IsEmpty(Gallery4.AllItems),true),true)
+            Width: =281
+            X: =Gallery4.X+Gallery4.Width/2-Self.Width/2
+            Y: =Gallery4.Y+Gallery4.Height/2-Self.Height/2+ ctnBarraCrear.Height+HeaderContainerCrear.Height+16
+      - Timer1:
+          Control: Timer@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =4000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: |
+              =ForAll(
+                  DataCardValue912.Attachments,
+                  OPPSpreCreateMultiples.Run(
+                      varIDProy
+                      ,
+                      varRutaFolder,
+                      {
+                          name: ThisRecord.Name,
+                          contentBytes: ThisRecord.Value
+                      }
+                  )
+              );
+              Notify("Se ha registrado con éxito su planta arquitectónica.", NotificationType.Success);
+              Set(crearOtraPlanta,true);
+              Set(varIDProy, Blank());
+              Set(varRutaFolder, Blank());
+              Set(varRespFolder, Blank());
+              Set(varTimerStart, false);
+              Set(verLoading,false);
+            OnTimerStart: |
+              =Set(verLoading,true);
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Start: =varTimerStart
+            Visible: =false
+            X: =494
+            Y: =472
+      - Rectangle5:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            Fill: =RGBA(0, 0, 0, 0.09)
+            FocusedBorderThickness: =4
+            Height: =Parent.Height
+            HoverFill: =RGBA(0, 0, 0, 0.09)
+            PressedFill: =RGBA(0, 0, 0, 0.09)
+            Visible: =crearOtraPlanta
+            Width: =Parent.Width
+      - ctnNuevoCrear:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =181
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =8
+            PaddingBottom: =10
+            PaddingLeft: =10
+            PaddingRight: =10
+            PaddingTop: =10
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Visible: =crearOtraPlanta
+            Width: =644
+            X: =Parent.Width/2-Self.Width/2
+            Y: =Parent.Height/2-Self.Height/2
+          Children:
+            - lblEncTitCrear_2:
+                Control: Label@2.5.1
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(0, 48, 84, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =28
+                  Size: =14
+                  Text: ="1.1. Registrar un nuevo registro."
+            - lblEncAyudaCrear_2:
+                Control: Label@2.5.1
+                Properties:
+                  AutoHeight: =true
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Color: =RGBA(96, 94, 92, 1)
+                  Font: =Font.'Segoe UI'
+                  Height: =52
+                  Size: =10
+                  Text: ="Su planta arquitectónica fue añadida con éxito. ¿Desea añadir una nueva planta arquitectónica?"
+            - btnCrearNueva:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(0, 62, 108, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  Fill: =RGBA(0, 62, 108, 1)
+                  Font: =Font.'Segoe UI'
+                  HoverFill: =RGBA(16, 110, 190, 1)
+                  OnSelect: |-
+                    =Set(crearOtraPlanta,false);
+                    Set(crearPlanta,true);
+                    Set(
+                            varRespFolder,Blank());
+
+                    //Borrar todos los valores del formulario de creación.
+                    Set(crearOtraPlanta, false);
+                    Set(crearPlanta, true); 
+
+                    // 1. Limpiar las variables del flujo anterior 
+                    Set(varRespFolder, Blank());
+                    Set(varIDProy, Blank());
+                    Set(varRutaFolder, Blank());
+
+                    // 2. Asegurar que el temporizador se apague
+                    Set(varTimerStart, false);
+
+                    // 3. Borrar todos los valores del formulario de creación
+                    Reset(TextInput1);
+                    Reset(TextInput1_1);
+                    Reset(ComboBox1);
+                    Reset(ComboBox1_1);
+                    Reset(ComboBox1_2);
+                    Reset(DatePicker1);
+                    ResetForm(Form1);
+                    NewForm(Form1);
+                    Set(varIDProy, Blank());
+                    Set(varRutaFolder, Blank());
+                    Set(varRespFolder, Blank());
+                    Set(varTimerStart, false);
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(16, 110, 190, 1)
+                  RadiusBottomLeft: =6
+                  RadiusBottomRight: =6
+                  RadiusTopLeft: =6
+                  RadiusTopRight: =6
+                  Size: =11
+                  Text: ="Crear nuevo"
+                  Tooltip: ="Añade la persona a la lista OPPSencargados"
+            - btnNoCrearNueva:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(184, 0, 0, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  Fill: =RGBA(184, 0, 0, 1)
+                  Font: =Font.'Segoe UI'
+                  HoverFill: =RGBA(16, 110, 190, 1)
+                  OnSelect: |-
+                    =Set(crearOtraPlanta,false);
+                    Set(
+                            varRespFolder,Blank());
+                    Navigate(scrInicio,ScreenTransition.Fade);
+                    Set(crearOtraPlanta, false);
+                    Set(crearPlanta, false); // OJO: Lo cambié a false. En tu código original estaba en "true", lo que abría el popup de "1. Supervisor encargado" sin querer.
+
+                    // 1. Limpiar las variables del flujo anterior (ESTO SOLUCIONA TU PROBLEMA)
+                    Set(varRespFolder, Blank());
+                    Set(varIDProy, Blank());
+                    Set(varRutaFolder, Blank());
+
+                    // 2. Asegurar que el temporizador se apague
+                    Set(varTimerStart, false);
+
+                    // 3. Borrar todos los valores del formulario de creación
+                    Reset(TextInput1);
+                    Reset(TextInput1_1);
+                    Reset(ComboBox1);
+                    Reset(ComboBox1_1);
+                    Reset(ComboBox1_2);
+                    Reset(DatePicker1);
+                    ResetForm(Form1);
+                    NewForm(Form1);
+                    Set(varIDProy, Blank());
+                    Set(varRutaFolder, Blank());
+                    Set(varRespFolder, Blank());
+                    Set(varTimerStart, false);
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(16, 110, 190, 1)
+                  RadiusBottomLeft: =6
+                  RadiusBottomRight: =6
+                  RadiusTopLeft: =6
+                  RadiusTopRight: =6
+                  Size: =11
+                  Text: ="Volver a la vista general"
+                  Tooltip: ="Añade la persona a la lista OPPSencargados"
+      - Label6:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(12, 59, 94, 1)
+            BorderThickness: =2
+            Color: =RGBA(12, 59, 94, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =126
+            Size: =18
+            Text: ="Guardando su registro. El supervisor encargado será notificado."
+            Visible: |
+              =verLoading
+            Width: =433
+            X: =Parent.Width/2-Self.Width/2
+            Y: =Parent.Height/2-Self.Height/2

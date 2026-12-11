@@ -1,0 +1,7 @@
+### OPPSgetImg | creado 2026-08-07 | modificado 2026-09-25 | Started | conexiones: SharePoint
+DISPARADOR manual [Request/PowerAppV2] entradas=FileRuta
+- Condition_Image_or_SVG [If] 
+  - Respond_to_a_Power_App_or_flow_SVG [Response] respuesta={"imgsvg":"@{outputs('Get_file_content_using_path')?['body']}"}
+  [si no]
+  - Respond_to_a_Power_App_or_flow_Image [Response] respuesta={"imgsvg":"@{outputs('Get_file_content_using_path')?['body']['$content']}"}
+- Get_file_content_using_path [OpenApiConnection: sharepointonline.GetFileContentByPath] 

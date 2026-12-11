@@ -1,0 +1,22 @@
+### Get_Teams_TimeCards_INI-PY | creado 2026-06-10 | modificado 2026-06-10 | Started | conexiones: SharePoint, Office 365 Users, Mail
+DISPARADOR Recurrence [Recurrence] {"frequency":"Week","interval":1,"startTime":"2026-01-28T10:00:00.000Z","timeZone":"SA Pacific Standard Time","schedule":{"weekDays":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"hours":["7"],"minutes":[0]}}
+- HTTP_TimeCards_INI-PY [Http] GET @concat('https://graph.microsoft.com/v1.0/teams/',variables('varIdTeam'),'/schedule/timeCards
+- Initialize_variable_varFechaAyer [InitializeVariable] 
+- Get_items_INI-PY [OpenApiConnection: sharepointonline.GetItems] lista=96013196-820a-451b-aa11-a0335b891e65 filtro=Title eq 'Supervisor INI-PY'
+- Initialize_variable_varSupINIPY [InitializeVariable] 
+- Initialize_variable_varIdTeam [InitializeVariable] 
+- Parse_JSON_TimeCards_INI-PY [ParseJson] 
+- Condition [If] 
+  - Apply_to_each_TimeCard [Foreach] 
+    - Get_user_profile_(V2) [OpenApiConnection: office365users.UserProfile_V2] 
+    - Select_Start [Select] 
+    - Join_Start [Join] 
+    - Select_End [Select] 
+    - Join_End [Join] 
+    - Append_to_string_variable_htmlRows [AppendToStringVariable] 
+  - Send_an_email_notification_(V3) [OpenApiConnection: sendmail.SendEmailV3] 
+  - Compose_cmp_TotalRegistros [Compose] 
+  - Compose_EmailBody [Compose] 
+  [si no]
+- Initialize_variable_varTablaHTML [InitializeVariable] 
+- Initialize_variable_htmlRows [InitializeVariable] 

@@ -1,0 +1,20 @@
+### OPPSpdf | creado 2026-08-04 | modificado 2026-09-25 | Started | conexiones: SharePoint
+DISPARADOR manual [Request/PowerAppV2] entradas=nombre, img, nombre2, img2, ruta, idproyec, attachid, useremail, Comentario, unidad, pdf
+- Condition_PDF_or_SVG [If] 
+  [si no]
+  - Condition [If] 
+    - Create_file_2_1 [OpenApiConnection: sharepointonline.CreateFile] carpeta=/@{triggerBody()?['text_4']} nombre=@triggerBody()?['text_2']
+    - Update_file_properties [OpenApiConnection: sharepointonline.PatchFileItem] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+    - Create_item_1 [OpenApiConnection: sharepointonline.PostItem] lista=c67a28d6-724b-4def-bbcb-8f2803887b0c
+    - Update_item_1 [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+    - Get_item_1 [OpenApiConnection: sharepointonline.GetItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+    - Compose [Compose] 
+    - Select_1 [Select] 
+    [si no]
+    - Create_file_2 [OpenApiConnection: sharepointonline.CreateFile] carpeta=/@{triggerBody()?['text_4']} nombre=@triggerBody()?['text']
+    - Update_file_properties_1 [OpenApiConnection: sharepointonline.PatchFileItem] lista=d0f1b4ee-a9ec-4044-83d3-edec01daae65
+    - Create_item [OpenApiConnection: sharepointonline.PostItem] lista=c67a28d6-724b-4def-bbcb-8f2803887b0c
+    - Update_item [OpenApiConnection: sharepointonline.PatchItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+    - Get_item [OpenApiConnection: sharepointonline.GetItem] lista=be121953-9e1f-452d-b92a-fb760c3d72aa
+    - Compose_1 [Compose] 
+    - Select [Select] 

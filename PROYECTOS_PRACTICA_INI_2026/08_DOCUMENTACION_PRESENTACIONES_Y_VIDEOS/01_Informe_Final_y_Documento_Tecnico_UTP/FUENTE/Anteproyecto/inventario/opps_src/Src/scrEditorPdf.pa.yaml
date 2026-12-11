@@ -1,0 +1,590 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrEditorPdf:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnHidden: =Set(InicioTimerGetPDF,false)
+      OnVisible: |-
+        =Set(InicioTimerGetPDF,false);
+        Set(InicioTimerGetPDF,true);
+
+        Set(varIDproySeleccionado,Blank());
+
+        Set(pdfZoom,80);
+
+        Set(gblPdfDoc, Blank());
+        Set(gblPdfNombre, "documento");
+        Set(gblPdfId, "");
+        Set(pagPdf, 1);
+        Set(gblPdfPaginas, 1);
+        Set(gblEstadoPdf, "Carga un PDF para empezar.")
+    Children:
+      - ctnRaizPdf_3:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            PaddingBottom: =12
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =12
+            Width: =Parent.Width
+          Children:
+            - HeaderContainerPdf_3:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 62, 108, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - HeaderPdf_3:
+                      Control: Header@0.0.44
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Fill: |
+                          =RGBA(0,60,109,1)
+                        Logo: =logoblue
+                        Title: ="Visor de PDF - OPP-S"
+            - ctnCuerpoPdf_3:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                Children:
+                  - ctnLienzoWrapPdf_3:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =10
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =10
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - ctnNavPag_3:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =40
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                            Children:
+                              - btnPagAnt_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    DisplayMode: |-
+                                      =If(
+                                          PdfViewer_3.CurrentPage <= 1,
+                                          DisplayMode.Disabled,
+                                          DisplayMode.Edit
+                                      )
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =32
+                                    OnSelect: |-
+                                      =Set(
+                                          pagPdf,
+                                          Max(PdfViewer_3.CurrentPage - 1, 1)
+                                      )
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="< pág Anterior"
+                                    Width: =130
+                              - ctnBuscadorPag_3:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Start
+                                    Height: =ctnNavPag_3.Height
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =4
+                                    LayoutJustifyContent: =LayoutJustifyContent.Center
+                                  Children:
+                                    - Label9:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          Color: =RGBA(12, 59, 94, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          FocusedBorderThickness: =4
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          Size: =11
+                                          Text: ="Búsqueda mediante texto."
+                                    - txtBuscarTexto_3:
+                                        Control: Classic/TextInput@2.3.2
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          BorderThickness: =1
+                                          Clear: =true
+                                          Color: =RGBA(0, 48, 84, 1)
+                                          Default: =""
+                                          Font: =Font.'Segoe UI'
+                                          Height: =32
+                                          HintText: ="Búsqueda por texto."
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Size: =11
+                                          Width: =200
+                                    - Icon4:
+                                        Control: Classic/Icon@2.5.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Color: =RGBA(12, 59, 94, 1)
+                                          DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                          DisabledColor: =RGBA(225, 223, 221, 1)
+                                          DisabledFill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          Height: =Icon1.Height
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(16, 110, 190, 1)
+                                          HoverFill: =RGBA(0, 0, 0, 0)
+                                          Icon: =Icon.ChevronUp
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |-
+                                            =Set(FindPrev,false);
+                                            Set(FindPrev,true);
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(16, 110, 190, 1)
+                                          PressedFill: =RGBA(0, 0, 0, 0)
+                                          Width: =Icon1.Width
+                                    - Icon5:
+                                        Control: Classic/Icon@2.5.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Color: =RGBA(12, 59, 94, 1)
+                                          DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                          DisabledColor: =RGBA(225, 223, 221, 1)
+                                          DisabledFill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          Height: =Icon1.Height
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(16, 110, 190, 1)
+                                          HoverFill: =RGBA(0, 0, 0, 0)
+                                          Icon: =Icon.ChevronDown
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |-
+                                            =Set(FindNext,false);
+                                            Set(FindNext,true);
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(16, 110, 190, 1)
+                                          PressedFill: =RGBA(0, 0, 0, 0)
+                                          Width: =Icon1.Width
+                                    - lblPrefijoPag_3:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Align: =Align.Right
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Color: =RGBA(0, 48, 84, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =32
+                                          LayoutMaxWidth: =150
+                                          Size: =12
+                                          Text: ="Página "
+                                          Width: =100
+                                    - txtBuscarPag_3:
+                                        Control: Classic/TextInput@2.3.2
+                                        Properties:
+                                          Align: =Align.Center
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(0, 62, 108, 1)
+                                          BorderThickness: =1
+                                          Color: =RGBA(0, 48, 84, 1)
+                                          Default: =If(PdfViewer_3.CurrentPage=0,1,PdfViewer_3.CurrentPage)
+                                          FillPortions: =0.7
+                                          Font: =Font.'Segoe UI'
+                                          Format: =TextFormat.Number
+                                          Height: =32
+                                          OnChange: |-
+                                            =Set(
+                                                pagPdf,
+                                                Min(Max(Value(Self.Text), 1), gblPdfPaginas)
+                                            )
+                                          RadiusBottomLeft: =4
+                                          RadiusBottomRight: =4
+                                          RadiusTopLeft: =4
+                                          RadiusTopRight: =4
+                                          Size: =12
+                                          Tooltip: ="Escribe la página y presiona Enter"
+                                          Width: =45
+                                    - lblSufijoPag_3:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          Color: =RGBA(0, 48, 84, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =32
+                                          Size: =12
+                                          Text: =" de " & gblPdfPaginas
+                                          Width: =45
+                                    - Container5:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          RadiusBottomLeft: =0
+                                          RadiusBottomRight: =0
+                                          RadiusTopLeft: =0
+                                          RadiusTopRight: =0
+                                          Width: =Icon1.Width+Icon3.Width
+                                        Children:
+                                          - Icon3:
+                                              Control: Classic/Icon@2.5.0
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                Color: =RGBA(12, 59, 94, 1)
+                                                DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                                DisabledColor: =RGBA(225, 223, 221, 1)
+                                                DisabledFill: =RGBA(0, 0, 0, 0)
+                                                FocusedBorderThickness: =4
+                                                Height: =Parent.Height
+                                                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                                HoverColor: =RGBA(16, 110, 190, 1)
+                                                HoverFill: =RGBA(0, 0, 0, 0)
+                                                Icon: =Icon.ZoomIn
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                OnSelect: =Set(pdfZoom,pdfZoom+10)
+                                                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                                PressedColor: =RGBA(16, 110, 190, 1)
+                                                PressedFill: =RGBA(0, 0, 0, 0)
+                                                Width: =Self.Height
+                                          - Icon1:
+                                              Control: Classic/Icon@2.5.0
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                Color: =RGBA(12, 59, 94, 1)
+                                                DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                                DisabledColor: =RGBA(225, 223, 221, 1)
+                                                DisabledFill: =RGBA(0, 0, 0, 0)
+                                                FocusedBorderThickness: =4
+                                                Height: =Parent.Height
+                                                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                                HoverColor: =RGBA(16, 110, 190, 1)
+                                                HoverFill: =RGBA(0, 0, 0, 0)
+                                                Icon: =Icon.ZoomOut
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                OnSelect: =Set(pdfZoom,pdfZoom-10)
+                                                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                                PressedColor: =RGBA(16, 110, 190, 1)
+                                                PressedFill: =RGBA(0, 0, 0, 0)
+                                                Width: =Self.Height
+                                          - Label8:
+                                              Control: Label@2.5.1
+                                              Properties:
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                Text: ="Zoom"
+                              - btnPagSig_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    DisplayMode: |-
+                                      =If(
+                                          PdfViewer_3.CurrentPage >= gblPdfPaginas,
+                                          DisplayMode.Disabled,
+                                          DisplayMode.Edit
+                                      )
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =32
+                                    OnSelect: |-
+                                      =Set(
+                                          pagPdf,
+                                          Min(PdfViewer_3.CurrentPage + 1, Max(gblPdfPaginas, 1))
+                                      )
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Siguiente pág >"
+                                    Width: =130
+                        - ctnEspacioLienzo_3:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              Fill: =RGBA(58, 58, 58, 1)
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                            Children:
+                              - lblSinPdf_3:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Align: =Align.Center
+                                    Color: =RGBA(235, 235, 235, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =60
+                                    Size: =14
+                                    Text: ="Cargando documento PDF. Por favor, permanezca en esta pantalla mientras finaliza el proceso."
+                                    Visible: =IsBlank(gblPdfDoc)
+                                    Width: =Parent.Width
+                                    Y: =(Parent.Height - Self.Height) / 2
+                        - ctnAccionesPdf_3:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =46
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =8
+                            Children:
+                              - btnInicioPdf_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    OnSelect: |-
+                                      =Navigate(scrInicio,ScreenTransition.Fade);
+                                      Set(varEditarRechazado,false);
+
+
+                                      Set(gblPdfDoc,Blank());
+                                      Set(pdfZoom,0);
+                                      Refresh(OPPSproyectos);
+                                      Reset(Gallery5);
+                                      Reset(Gallery2);
+
+                                      Set(gblNombre,Blank());
+
+                                      Set(InicioTimerGetPDF,false);
+                                      Set(verContainerAttchments,false);
+
+
+                                      Set(gblBiblioId,Blank());
+                                      Refresh(OPPSproyectos);
+                                      Reset(Gallery2);
+                                      Set(InicioTimerEdicionGuardado,false);
+                                      Set(varAviso,false);
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="< Pantalla de Inicio"
+                                    Width: =120
+                              - btnEditarPagina_3:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    DisplayMode: =If(gblPdfDoc = Blank(),DisplayMode.Disabled,DisplayMode.Edit)
+                                    Fill: =RGBA(0, 62, 108, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    HoverFill: =RGBA(16, 110, 190, 1)
+                                    OnSelect: "=Set(gblPdfIdEdit, LabelIdentifier.Text);\nSet(InicioTimerEdicionGuardado,true);\nSet(gblPdfPagEdit, If(PdfViewer_3.CurrentPage= 0,1,PdfViewer_3.CurrentPage)); \nSet(pdfZoom,0);\n// Nombre del PNG que el flujo genera para esta pagina:\n// <base del pdf>_<pagina>.png. Se guarda aparte porque el\n// editor lo necesita como varDisplayName y no puede\n// derivarlo si el LookUp de abajo no encuentra el archivo.\nSet(\n    gblPdfImgNombre,\n    \"/\" &\n    Left(\n        PdfRutaFinal,\n        Len(PdfRutaFinal) -\n        Len(\n            Last(\n                Split(\n                    PdfRutaFinal,\n                    \"/\"\n                )\n            ).Value\n        ) - 1\n    ) &\n    \"/\" &\n    Substitute(\n        Substitute(\n            Last(\n                Split(\n                    PdfRutaFinal,\n                    \"/\"\n                )\n            ).Value,\n            \".pdf\",\n            \"\"\n        ),\n        \".PDF\",\n        \"\"\n    ) &\n    \"/\" &\n    Substitute(\n        Substitute(\n            Last(\n                Split(\n                    PdfRutaFinal,\n                    \"/\"\n                )\n            ).Value,\n            \".pdf\",\n            \"\"\n        ),\n        \".PDF\",\n            \"\"\n    ) &\n    \"_\" &\n    Text(\n        If(\n            PdfViewer_3.CurrentPage = 0,\n            1,\n            PdfViewer_3.CurrentPage\n        )\n    ) &\n    \".png\"\n);\n\n// El PNG de la pagina puede haberse creado despues de la\n// ultima lectura de la biblioteca. Sin este Refresh el\n// LookUp devuelve blanco, OPPSgetImg se llama sin ruta y\n// el editor se queda esperando.\nRefresh(OPPSrepositorio);\n\nSet(\n    gblFullPathPDFImg,\n    LookUp(\n        OPPSrepositorio,\n        NameFilter = gblPdfImgNombre,\n        'Full Path'\n    )\n);\nSet(gblPdfNombreEdit, gblPdfNombre);\nSet(\n    gblEstadoPdf,\n    \"Editando la página \" & PdfViewer_3.CurrentPage & \" de \" & gblPdfNombre & \".\"\n);\n\n\nSet(gblPdfDoc,Blank());\n\n// Timer5 del editor reintenta el Refresh de la biblioteca\n// cada 15 s mientras no haya imagen. Solo arranca con esta\n// variable, que hasta ahora se ponia unicamente en la ruta\n// de imagen (scrInicio).\nSet(varTimerRecargarIMG, true);\n\nNavigate(scrEditorImagenFinal_2, ScreenTransition.Fade,\n\n{\n    PDFIdentifier:gblPdfImgNombre,\n    PDForIMG:\"pdf\",rutaPdfPrev:PdfRutaFinal,\n   \n    varDisplayName: gblPdfImgNombre,\n\n    varProyIDeditado: varProyIDeditadoPDF,\n    varIdentifier: varIdGetPDF\n    }\n\n\n);\n"
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Editar esta página (" & If(PdfViewer_3.CurrentPage= 0,1,PdfViewer_3.CurrentPage) & ")"
+                                    Tooltip: ="Abre la página actual en el editor de anotaciones"
+      - PdfViewer_3:
+          Control: PDFViewer@2.5.0
+          Properties:
+            Document: =gblPdfDoc
+            FindNext: =FindNext
+            FindPrevious: =FindPrev
+            FindText: =txtBuscarTexto_3.Text
+            Height: =ctnEspacioLienzo_3.Height
+            Page: =pagPdf
+            Visible: =!IsBlank(gblPdfDoc)
+            Width: =ctnEspacioLienzo_3.Width
+            X: |-
+              =// PDFViewer no admite un GroupContainer como padre, asi que
+              // cuelga de la pantalla y su posicion se calcula sumando la
+              // cadena de contenedores hasta ctnEspacioLienzo_3.
+              ctnRaizPdf_3.X + ctnCuerpoPdf_3.X + ctnLienzoWrapPdf_3.X +
+              ctnEspacioLienzo_3.X
+            Y: |-
+              =ctnRaizPdf_3.Y + ctnCuerpoPdf_3.Y + ctnLienzoWrapPdf_3.Y +
+              ctnEspacioLienzo_3.Y
+            Zoom: =pdfZoom
+      - Timer6:
+          Control: Timer@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =2500
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: |
+              =Set(gblEstadoPdf, "Cargando PDF ...");
+
+              Set(
+                  varPdfResultado,
+                  OPPSgetPdf.Run(
+                      PdfRutaFinal,
+                      "id"
+                  )
+              );
+
+              Set(gblPdfDoc, varPdfResultado.pdf);
+              Set(gblPdfPaginas, Value(varPdfResultado.cantidadpages));
+              Set(pdfZoom,pdfZoom+1);
+              Set(
+                  pagPdf,
+                  If(
+                      gblPdfPaginas > 0,
+                      1,
+                      Blank()
+                  )
+              );
+
+              Set(
+                  gblEstadoPdf,
+                  If(
+                      IsBlank(gblPdfDoc),
+                      "OPPSgetPdf no devolvió contenido. Revisa la salida pdf del flujo.",
+                      "PDF cargado. Indica el número de páginas y elige cuál editar."
+                  )
+              );
+            OnTimerStart: |-
+              =Set(
+                  PdfRutaFinal,
+                  LookUp(
+                      OPPSrepositorio,
+                      'Full Path' = Label5.Text,
+                      'Full Path'
+                  )
+              );
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Start: =InicioTimerGetPDF
+            Visible: =false
+            X: =552
+            Y: =44
+      - Label5:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =varDisplayNamePDF
+            Visible: =false
+            Width: =417
+            X: =483
+            Y: =44
+      - LabelIdentifier:
+          Control: Label@2.5.1
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            Color: =RGBA(50, 49, 48, 1)
+            DisabledBorderColor: =RGBA(0, 0, 0, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            FocusedBorderThickness: =4
+            Font: =Font.'Segoe UI'
+            Text: =varIdGetPDF
+            Visible: =false
+            X: =932
+            Y: =44
+      - Timer2:
+          Control: Timer@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =1000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: =Set(pdfZoom,pdfZoom+1);
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Start: =If(pdfZoom=81,true)
+            Visible: =false
+            X: =552
+            Y: =63

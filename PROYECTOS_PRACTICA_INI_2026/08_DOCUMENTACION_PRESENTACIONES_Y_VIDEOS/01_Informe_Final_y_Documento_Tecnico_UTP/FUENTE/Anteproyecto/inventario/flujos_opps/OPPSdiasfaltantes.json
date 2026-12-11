@@ -1,0 +1,194 @@
+{
+ "displayName": "OPPSdiasfaltantes",
+ "created": "2026-09-14T19:44:38.8520591Z",
+ "modified": "2026-09-14T19:44:40.1795615Z",
+ "state": "Started",
+ "definition": {
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "undefined",
+  "parameters": {
+   "$authentication": {
+    "defaultValue": {},
+    "type": "SecureObject"
+   },
+   "$connections": {
+    "defaultValue": {},
+    "type": "Object"
+   }
+  },
+  "triggers": {
+   "manual": {
+    "type": "Request",
+    "kind": "Button",
+    "inputs": {
+     "schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+     }
+    }
+   }
+  },
+  "actions": {
+   "Get_items": {
+    "runAfter": {},
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+      "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+      "$top": 6000
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline",
+      "operationId": "GetItems"
+     },
+     "authentication": {
+      "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+      "type": "Raw"
+     }
+    }
+   },
+   "For_each": {
+    "foreach": "@outputs('Get_items')?['body/value']",
+    "actions": {
+     "Condition_2": {
+      "actions": {},
+      "else": {
+       "actions": {
+        "Condition_4": {
+         "actions": {
+          "Condition": {
+           "actions": {
+            "Condition_3": {
+             "actions": {
+              "Update_item_1": {
+               "type": "OpenApiConnection",
+               "inputs": {
+                "parameters": {
+                 "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                 "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+                 "id": "@items('For_each')?['ID']",
+                 "item/Estado/Value": "Vencido",
+                 "item/Dias_Faltantes": "0"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                 "connectionName": "shared_sharepointonline",
+                 "operationId": "PatchItem"
+                },
+                "authentication": {
+                 "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                 "type": "Raw"
+                }
+               }
+              }
+             },
+             "else": {
+              "actions": {
+               "Update_item": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                 "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+                  "id": "@items('For_each')?['ID']",
+                  "item/Estado/Value": "Próximo a vencer",
+                  "item/Dias_Faltantes": "@sub(items('For_each')?['Dias_Faltantes'],1)"
+                 },
+                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchItem"
+                 },
+                 "authentication": {
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                  "type": "Raw"
+                 }
+                }
+               }
+              }
+             },
+             "expression": {
+              "and": [
+               {
+                "equals": [
+                 "@items('For_each')?['Dias_Faltantes']",
+                 1
+                ]
+               }
+              ]
+             },
+             "type": "If"
+            }
+           },
+           "else": {
+            "actions": {}
+           },
+           "expression": {
+            "and": [
+             {
+              "lessOrEquals": [
+               "@items('For_each')?['Dias_Faltantes']",
+               5
+              ]
+             }
+            ]
+           },
+           "type": "If"
+          }
+         },
+         "else": {
+          "actions": {}
+         },
+         "expression": {
+          "and": [
+           {
+            "equals": [
+             "@items('For_each')?['Devuelto_OPPS']",
+             ""
+            ]
+           }
+          ]
+         },
+         "type": "If"
+        }
+       }
+      },
+      "expression": {
+       "and": [
+        {
+         "equals": [
+          "@items('For_each')?['Estado/Value']",
+          "Completado"
+         ]
+        }
+       ]
+      },
+      "type": "If"
+     }
+    },
+    "runAfter": {
+     "Get_items": [
+      "Succeeded"
+     ]
+    },
+    "type": "Foreach"
+   }
+  }
+ },
+ "connectionReferences": {
+  "shared_sharepointonline": {
+   "connectionName": "d991022512f4426b83cdc04b1f790f98",
+   "source": "Invoker",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+   "displayName": "SharePoint",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "sharepointonline",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  }
+ }
+}

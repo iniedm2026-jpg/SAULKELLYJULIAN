@@ -1,0 +1,1341 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  ReportesAuto:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |+
+        =Set(verSHIFT,false);
+
+        Set(verfrmsupshift,false);
+
+        Set(vercheckshift2,false);
+
+
+        Set(vercheckshift,false);
+    Children:
+      - ScreenContainer4:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer4:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 54, 100, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - Header1_1:
+                      Control: Header@0.0.44
+                      Properties:
+                        Fill: =RGBA(0, 60, 109, 1)
+                        Logo: ='logopng-removebg-preview'
+                        Title: ="Reportes de Marcaciones (Automáticos)"
+            - Container7:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0.1
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  X: =40
+                  Y: =40
+                Children:
+                  - backhome:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 51, 100, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =50
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(184, 0, 0, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.BackArrow
+                        LayoutMaxHeight: =50
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |-
+                          =Navigate(Reportes,ScreenTransition.Fade);
+                          Set(verBorrarShift,false)
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Tooltip: ="Haga click para regresar a la página de Reportes de Marcaciones Manuales."
+                        Width: =160
+                  - Icon2_3:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 51, 100, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =50
+                        Height: =50
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(122, 138, 143, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Reload
+                        LayoutMaxHeight: =50
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: |
+                          =Refresh('Prueba Marcaciones');
+                          Refresh(SupervisoresMarcaciones);
+
+                          Reset(Gallery2_1);
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Tooltip: ="Haga click para recargar la galería de registros."
+                        Width: =80
+                  - HtmlText4:
+                      Control: HtmlViewer@2.1.0
+                      Properties:
+                        DisabledBorderColor: =RGBA(161, 159, 157, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =Parent.Height
+                        HtmlText: |
+                          ="<div style='text-align:center;'>
+
+                          <b>Se informa que, al registrar este formulario, el reporte será generado utilizando la información comprendida entre el día </b>" &
+
+                          "<font color='#B80000'><b>" &
+                          Text(
+                              DateAdd(
+                                  DataCardValue16_1.SelectedDate,
+                                  Switch(
+                                      DataCardValue15_1.Selected.Value,
+                                      "Diaria",-1,
+                                      "Semanal",-7,
+                                      "Bisemanal",-4,
+                                      "Quincenal",-14,
+                                      0
+                                  ),
+                                  TimeUnit.Days
+                              )
+                          )
+                          &
+                          "</b></font>" &
+
+                          "<b> y el día </b>" &
+
+                          "<font color='#B80000'><b>" &
+                          Text(
+                              DateAdd(
+                                  DataCardValue16_1.SelectedDate,
+                                  -1,
+                                  TimeUnit.Days
+                              )
+                          )
+                          &
+                          "</b></font>" &
+
+                          "<b>.</b><br><br>" &
+
+                          "<b>Asimismo, a partir de la fecha actual, el proceso se ejecutará de forma automática y recurrente con una frecuencia </b>" &
+
+                          "<font color='#B80000'><b>" &
+                          DataCardValue15_1.Selected.Value &
+                          "</b></font>" &
+
+                          "<b>.</b><br><br>" &
+
+                          "<font color='#003364'><b>En caso de requerir una periodicidad diferente, podrá modificar la frecuencia seleccionando una opción distinta antes de guardar la configuración.</b></font>
+
+                          </div>"
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Visible: =If(DataCardKey8_2.Visible=false && varTextoAUTO=true,true,false)
+                  - InformationButton1_1:
+                      Control: ModernInformationButton@1.0.1
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Content: ="En esta pantalla podrá configurar y definir la frecuencia con la que se generarán automáticamente los reportes de marcaciones. Si no desea continuar recibiendo reportes automáticos, seleccione su registro y elimínelo."
+                        Height: =50
+                        LayoutMaxHeight: =50
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Width: =90
+            - SidebarContainer3_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  X: =40
+                  Y: =40
+                Children:
+                  - Container10_2:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =0.09
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        PaddingBottom: =8
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PaddingTop: =8
+                      Children:
+                        - Icon14_1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 51, 100, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(52, 152, 47, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.AddUser
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =ResetForm(frmRecurrenciaShift);
+                                NewForm(frmRecurrenciaShift);
+
+                                Set(SupervisorShift, Blank());
+
+                                UpdateContext({
+                                    newMode: true,
+                                    editMode: false
+                                });
+
+                                Set(verfrmsupshift, true);
+                                Set(vercheckshift, true);
+                                Set(vertrashcanshift, false);
+                                Set(varTextoAUTO, false);
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Tooltip: ="Haga click para agregar un nuevo registro."
+                              Width: =80
+                        - Icon19_1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 51, 100, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(52, 152, 47, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.CheckBadge
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: "=Set(vercheckshift,false);\n\nSet(vercheckshift2,false);\n\n\nSet(verfrmsupshift,false);\n\nPatch(\n    SupervisoresMarcaciones,\n    If(\n        IsBlank(SupervisorShift),\n        Defaults(SupervisoresMarcaciones),\n        SupervisorShift\n    ),\n    {\n        Supervisor: If(\n            IsBlank(DataCardValue8_1.Selected.Mail),\n            SupervisorShift.Supervisor,\n            {\n                Claims: \"i:0#.f|membership|\" & Lower(DataCardValue8_1.Selected.Mail),\n                Department: Coalesce(DataCardValue8_1.Selected.Department, \"\"),\n                DisplayName: DataCardValue8_1.Selected.DisplayName,\n                Email: Lower(DataCardValue8_1.Selected.Mail),\n                JobTitle: \"\",\n                Picture: \"\"\n            }\n        ),\n        Seccion: Combobox1_1.Selected.Value,\n        Recurrencia: {\n            Value: DataCardValue15_1.Selected.Value\n        },\n        \n        ProximaMarcacion: DataCardValue16_1.SelectedDate\n    }\n)\n\n;\nNotify(\"Su registro se ha registrado/actualizado con éxito\",NotificationType.Success);\n\nRefresh(SupervisoresMarcaciones);\nSet(varTextoAUTO,false);\n\n\nReset(Gallery2_1);\n"
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Tooltip: ="Haga click para subir un nuevo registro."
+                              Visible: |-
+                                =If (vercheckshift=false,false,
+                                If(DataCardValue8_1.Selected.DisplayName=Blank() || DataCardValue15_1.Selected.Value = Blank() || DataCardValue16_1.SelectedDate = Blank() || Combobox1_1.Selected.Value = Blank(),If(editMode=true,true,false),true)
+                                )
+                        - Icon22_1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 51, 100, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(255, 191, 0, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Edit
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =
+                                Set(vercheckshift,true);
+
+                                UpdateContext({ newMode: false });
+
+                                Set(varFechaInicio,Switch(DataCardValue15_1.Selected.Value,"Diaria",DateAdd(DataCardValue16_1.SelectedDate,-1,TimeUnit.Days),"Semanal",DateAdd(DataCardValue16_1.SelectedDate,-7,TimeUnit.Days),"Bisemanal",DateAdd(DataCardValue16_1.SelectedDate,-4,TimeUnit.Days),"Quincenal",DateAdd(DataCardValue16_1.SelectedDate,-14,TimeUnit.Days),Blank()));
+                                Set(varFechaFinal,DateAdd(DataCardValue16_1.SelectedDate,-1,TimeUnit.Days));
+
+                                Set(varTextoAUTO,true);
+
+
+
+
+
+
+                                Set(verfrmsupshift, true );If(vercheckshift= true ,EditForm(frmRecurrenciaShift));
+                                UpdateContext({editMode: true ,selectedRecord:Gallery2_1.Selected});
+                                Set(vertrashcanshift, false );
+                                Set(vercheckshift2, true );
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Tooltip: ="Haga click para editar un registro existente nuevo registro."
+                              Visible: |-
+                                =If(
+                                    IsEmpty(Gallery2_1.AllItems)
+                                        || frmRecurrenciaShift.Mode = FormMode.New,
+                                    false,
+                                    true
+                                )
+                        - Icon15_1:
+                            Control: Classic/Icon@2.5.0
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Color: =RGBA(0, 51, 100, 1)
+                              DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                              DisabledColor: =RGBA(225, 223, 221, 1)
+                              DisabledFill: =RGBA(0, 0, 0, 0)
+                              FocusedBorderThickness: =4
+                              HoverBorderColor: =RGBA(0, 0, 0, 0)
+                              HoverColor: =RGBA(184, 0, 0, 1)
+                              HoverFill: =RGBA(0, 0, 0, 0)
+                              Icon: =Icon.Trash
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                              OnSelect: |-
+                                =UpdateContext({ deleteMode: true, selectedRecord: Gallery2_1.Selected });
+                                Set(verBorrarShift,true);
+                                Set(verfrmsupshift,true);
+                                Set(varTextoAUTO,false);
+                              PressedBorderColor: =RGBA(0, 0, 0, 0)
+                              PressedColor: =RGBA(16, 110, 190, 1)
+                              PressedFill: =RGBA(0, 0, 0, 0)
+                              Visible: =vertrashcanshift
+                        - DataCardKey8_2:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              BorderStyle: =BorderStyle.None
+                              BorderThickness: =2
+                              Color: =RGBA(184, 0, 0, 1)
+                              DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                              DisabledColor: =RGBA(161, 159, 157, 1)
+                              FillPortions: =1
+                              FocusedBorderThickness: =4
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =56
+                              PaddingLeft: =0
+                              Text: |-
+                                ="Este formulario se encuentra en modo vista. 
+                                Para editar el formulario haga click en el ícono de edición."
+                              Visible: =If(newMode=false && editMode=false && frmRecurrenciaShift.Visible=true,true,false)
+                              Width: =227
+                              Wrap: =false
+                              X: =3
+                  - Container12_1:
+                      Control: GroupContainer@1.5.0
+                      Variant: GridLayout
+                      Properties:
+                        LayoutGridColumns: =8
+                        LayoutGridRows: =10
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                      Children:
+                        - Container14_1:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              LayoutGridColumnEnd: =If(frmRecurrenciaShift.Visible=false,9,6)
+                              LayoutGridColumnStart: =1
+                              LayoutGridRowEnd: =11
+                              LayoutGridRowStart: =1
+                              X: =40
+                              Y: =40
+                            Children:
+                              - Gallery2_1:
+                                  Control: Gallery@2.15.0
+                                  Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 1)
+                                    BorderThickness: =2
+                                    Fill: =RGBA(232, 232, 232, 1)
+                                    Height: =Parent.Height
+                                    Items: |+
+                                      =Filter(
+                                          SupervisoresMarcaciones,
+                                          (
+                                              varSec1 = "Admin"   ||
+                                              varSec2 = "Admin"   ||
+                                              varSec3 = "Admin"   ||
+                                              varSec4 = "Admin"   ||
+                                              varSec5 = "Admin"   ||
+                                              varSec6 = "Admin"   ||
+                                              varSec7 = "Admin"   ||
+                                              varSec8 = "Admin"   ||
+                                              varSec9 = "Admin"   ||
+                                              varSec10 = "Admin"   ||
+                                              varSec11 = "Admin"   ||
+                                              varSec12 = "Admin"   ||
+                                              varSec13 = "Admin"   ||
+                                              varSec14 = "Admin"   ||
+                                              varSec15 = "Admin"   ||
+                                              varSec16 = "Admin"   ||
+                                              varSec17 = "Admin"   ||
+
+
+
+                                              Seccion = varSec1  ||
+                                              Seccion = varSec2  ||
+                                              Seccion = varSec3  ||
+                                              Seccion = varSec4  ||
+                                              Seccion = varSec5  ||
+                                              Seccion = varSec6  ||
+                                              Seccion = varSec7  ||
+                                              Seccion = varSec8  ||
+                                              Seccion = varSec9  ||
+                                              Seccion = varSec10  ||
+                                              Seccion = varSec11  ||
+                                              Seccion = varSec12  ||
+                                              Seccion = varSec13  ||
+                                              Seccion = varSec14  ||
+                                              Seccion = varSec15  ||
+                                              Seccion = varSec16  ||
+                                              Seccion = varSec17  
+                                          )
+
+                                      )
+
+
+                                    OnSelect: |-
+                                      =Set(SupervisorShift,ThisItem);
+                                      Set(verfrmsupshift,true);
+                                      Set(varTextoAUTO,false);
+
+                                      Set(vercheckshift,false);
+                                      //Set(SupervisorShift,true);
+                                      UpdateContext({ newMode: false });
+                                      UpdateContext({ editMode: false });
+                                      Set(vertrashcanshift,true);
+                                      Set(vercheckshift2,false);
+
+                                      //If(
+                                    TemplateSize: =129
+                                    Width: =Parent.Width
+                                  Children:
+                                    - Image3_1:
+                                        Control: Image@2.2.3
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =2
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledFill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          Height: =61
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverFill: =RGBA(0, 0, 0, 0)
+                                          Image: =ThisItem.Supervisor.Picture
+                                          OnSelect: =Select(Parent)
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedFill: =RGBA(0, 0, 0, 0)
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Width: =62
+                                          X: =21
+                                          Y: =32
+                                    - Title2_1:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          Color: =RGBA(0, 51, 100, 1)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =Self.Size * 1.8
+                                          OnSelect: =Select(Parent)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =12
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =15
+                                          Text: =ThisItem.Supervisor.DisplayName
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =Parent.TemplateWidth - 173
+                                          X: =94
+                                          Y: =15
+                                    - Subtitle3_4:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          Color: =RGBA(184, 0, 0, 1)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =21
+                                          Italic: =true
+                                          OnSelect: =Select(Parent)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =12
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: =ThisItem.Recurrencia.Value
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =178
+                                          X: =184
+                                          Y: =41
+                                    - NextArrow3_1:
+                                        Control: Classic/Icon@2.5.0
+                                        Properties:
+                                          AccessibleLabel: =Self.Tooltip
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          Color: =RGBA(122, 138, 143, 1)
+                                          DisabledBorderColor: =RGBA(56, 56, 56, 1)
+                                          DisabledColor: =RGBA(119, 119, 119, 1)
+                                          Height: =50
+                                          HoverColor: =RGBA(0, 0, 0, 1)
+                                          Icon: =Icon.ChevronRight
+                                          OnSelect: =Select(Parent)
+                                          PaddingBottom: =16
+                                          PaddingLeft: =16
+                                          PaddingRight: =16
+                                          PaddingTop: =16
+                                          Tooltip: ="View item details"
+                                          Width: =50
+                                          X: =Parent.TemplateWidth - Self.Width - 12
+                                          Y: =(Parent.TemplateHeight / 2) - (Self.Height / 2)
+                                    - Separator3_1:
+                                        Control: Rectangle@2.3.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          Height: =8
+                                          OnSelect: =Select(Parent)
+                                          Width: =Parent.TemplateWidth
+                                          Y: =Parent.TemplateHeight - Self.Height
+                                    - Rectangle4_1:
+                                        Control: Rectangle@2.3.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Fill: =RGBA(184, 0, 0, 1)
+                                          Height: =Parent.TemplateHeight - Separator3_1.Height
+                                          OnSelect: =Select(Parent)
+                                          Visible: =ThisItem.IsSelected
+                                          Width: =4
+                                    - Subtitle3_5:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          Color: =RGBA(184, 0, 0, 1)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =26
+                                          Italic: =true
+                                          OnSelect: =Select(Parent)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =12
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: =ThisItem.ProximaMarcacion
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =117
+                                          X: =383
+                                          Y: =62
+                                    - Subtitle3_6:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =16
+                                          OnSelect: =Select(Parent)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =12
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Recurrencia:"
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =103
+                                          X: =94
+                                          Y: =40
+                                    - Subtitle3_7:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =25
+                                          OnSelect: =Select(Parent)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =12
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: ="Fecha del próximo reporte automático:"
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =313
+                                          X: =94
+                                          Y: =61
+                                    - Subtitle3_9:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 1)
+                                          Color: =RGBA(184, 0, 0, 1)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =33
+                                          Italic: =true
+                                          OnSelect: =Select(Parent)
+                                          PaddingBottom: =0
+                                          PaddingLeft: =12
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =12
+                                          Text: |-
+                                            =If(
+                                                !IsBlank(Subtitle3_4.Text) &&
+                                                !IsBlank(Subtitle3_5.Text),
+
+                                                "El reporte abarcará desde el "
+                                                &
+                                                Text(
+                                                    DateAdd(
+                                                        DateValue(Subtitle3_5.Text),
+                                                        Switch(
+                                                            Subtitle3_4.Text,
+                                                            "Diaria", -1,
+                                                            "Semanal", -7,
+                                                            "Bisemanal", -4,
+                                                            "Quincenal", -14,
+                                                            0
+                                                        ),
+                                                        TimeUnit.Days
+                                                    )
+                                                )
+                                                &
+                                                " hasta el "
+                                                &
+                                                Text(
+                                                    DateAdd(
+                                                        DateValue(Subtitle3_5.Text),
+                                                        -1,
+                                                        TimeUnit.Days
+                                                    )
+                                                ),
+
+                                                ""
+                                            )
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =556
+                                          X: =94
+                                          Y: =86
+                              - Container19_1:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: ManualLayout
+                                  Properties:
+                                    BorderThickness: =2
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Height: =271
+                                    Visible: =verBorrarShift
+                                    Width: =508
+                                    X: =Parent.Width/2-Self.Width/2
+                                    Y: =Parent.Height/2-Self.Height/2
+                                  Children:
+                                    - HtmlText3_1:
+                                        Control: HtmlViewer@2.1.0
+                                        Properties:
+                                          DisabledBorderColor: =RGBA(161, 159, 157, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =195
+                                          HtmlText: |-
+                                            ="<b><div style='font-family:Segoe UI; text-align:center;'>
+
+                                                ¿Estimado/a " & Gallery2_1.Selected.Supervisor.DisplayName & ", seguro/a de que desea dejar de recibir los reportes automáticos de las marcaciones?</b>
+
+                                                <br><br>
+
+                                                <font color='#003364'>
+                                                    <b>Si posteriormente desea volver a recibir los reportes automáticos, deberá registrarse nuevamente.</b>
+                                                </font>
+
+                                            </div>"
+                                          Width: =485
+                                          X: =10
+                                          Y: =15
+                                    - Button1_2:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          Fill: =RGBA(0, 51, 100, 1)
+                                          Font: =Font.'Segoe UI'
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(255, 255, 255, 1)
+                                          HoverFill: =RGBA(16, 110, 190, 1)
+                                          OnSelect: |-
+                                            =Remove(
+                                                SupervisoresMarcaciones,
+                                                SupervisorShift
+                                            );
+
+                                            Notify(
+                                                "Registro eliminado correctamente.",
+                                                NotificationType.Success
+                                            );
+                                            Set(vertrashcanshift,false);
+                                            Set(verBorrarShift,false);
+                                            Set(verfrmsupshift,false);
+                                          PressedBorderColor: =RGBA(0, 69, 120, 1)
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(16, 110, 190, 1)
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Text: ="Confirmar"
+                                          X: =40
+                                          Y: =185
+                                    - Button1_3:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          Fill: =RGBA(184, 0, 0, 1)
+                                          Font: =Font.'Segoe UI'
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(255, 255, 255, 1)
+                                          HoverFill: =RGBA(16, 110, 190, 1)
+                                          OnSelect: |-
+                                            =Set(verBorrarShift,false);
+                                            Set(verfrmsupshift,false);
+                                            Set(vertrashcanshift,false)
+                                          PressedBorderColor: =RGBA(0, 69, 120, 1)
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(16, 110, 190, 1)
+                                          RadiusBottomLeft: =8
+                                          RadiusBottomRight: =8
+                                          RadiusTopLeft: =8
+                                          RadiusTopRight: =8
+                                          Text: ="Cancelar"
+                                          X: =298
+                                          Y: =185
+                        - Container18_1:
+                            Control: GroupContainer@1.5.0
+                            Variant: ManualLayout
+                            Properties:
+                              LayoutGridColumnEnd: =9
+                              LayoutGridColumnStart: =6
+                              LayoutGridRowEnd: =11
+                              LayoutGridRowStart: =1
+                              Visible: |+
+                                =verfrmsupshift
+                              X: =40
+                              Y: =40
+                            Children:
+                              - frmRecurrenciaShift:
+                                  Control: Form@2.4.4
+                                  Variant: Classic
+                                  Layout: Vertical
+                                  Properties:
+                                    BorderColor: =RGBA(245, 245, 245, 1)
+                                    DataSource: =SupervisoresMarcaciones
+                                    DefaultMode: =If(newMode, FormMode.New, editMode, FormMode.Edit, FormMode.View)
+                                    Height: =Parent.Height
+                                    Item: =SupervisorShift
+                                    NumberOfColumns: =1
+                                    OnSuccess: |+
+                                      =Set(varTextoAUTO,false);
+                                      Set(vercheckshift2,false);
+                                    Visible: =verfrmsupshift
+                                    Width: =Parent.Width
+                                  Children:
+                                    - Supervisor_DataCard1_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ClassicComboBoxEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="Supervisor"
+                                          Default: =ThisItem.Supervisor
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                            //If(vercheckshift=false, DisplayMode.View, DisplayMode.Edit)
+                                          DisplayName: =DataSourceInfo([@SupervisoresMarcaciones],DataSourceInfo.DisplayName,Supervisor)
+                                          Height: =Parent.Height/6
+                                          Required: =false
+                                          Update: =DataCardValue8_1.Selected
+                                          Width: =Parent.Width
+                                          X: =0
+                                          Y: =0
+                                        Children:
+                                          - DataCardKey8_3:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =34
+                                                PaddingLeft: =0
+                                                Text: =Parent.DisplayName
+                                                Width: =Parent.Width - 60
+                                                Wrap: =false
+                                                X: =30
+                                                Y: =10
+                                          - DataCardValue8_1:
+                                              Control: Classic/ComboBox@2.4.0
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, Color.Red)
+                                                ChevronBackground: =RGBA(245, 245, 245, 1)
+                                                ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                                                ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                                                ChevronFill: =RGBA(50, 49, 48, 1)
+                                                ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                                ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DefaultSelectedItems: |
+                                                  =First(
+                                                      Split(
+                                                          Substitute(SupervisorShift.Supervisor.Claims, "i:0#.f|membership|", ""),
+                                                          "@"
+                                                      )
+                                                  )
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                DisabledFill: =RGBA(242, 242, 241, 0)
+                                                DisplayFields: =["UsuarioMar"]
+                                                DisplayMode: =Parent.DisplayMode
+                                                Fill: =RGBA(245, 245, 245, 1)
+                                                Font: =Font.'Segoe UI'
+                                                HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                                HoverColor: =RGBA(50, 49, 48, 1)
+                                                HoverFill: =RGBA(245, 245, 245, 1)
+                                                InputTextPlaceholder: ="Indique su nombre."
+                                                Items: |-
+                                                  =AddColumns(
+                                                      Office365Users.SearchUser({
+                                                          searchTerm: Self.SearchText,
+                                                          top: 50
+                                                      }),
+                                                      UsuarioMar,
+                                                      First(
+                                                          Split(Lower(Mail), "@")
+                                                      ).Value
+                                                  )
+                                                PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                                                PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                                PressedColor: =RGBA(255, 255, 255, 1)
+                                                PressedFill: =RGBA(0, 120, 212, 1)
+                                                SearchFields: =["UsuarioMar"]
+                                                SelectMultiple: =false
+                                                SelectionColor: =RGBA(255, 255, 255, 1)
+                                                SelectionFill: =RGBA(0, 120, 212, 1)
+                                                Tooltip: =Parent.DisplayName
+                                                Width: =Parent.Width - 60
+                                                X: =30
+                                                Y: =DataCardKey8_3.Y + DataCardKey8_3.Height + 13
+                                          - ErrorMessage7_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(168, 0, 0, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(168, 0, 0, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =10
+                                                Live: =Live.Assertive
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Text: =Parent.Error
+                                                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                                                Width: =Parent.Width - 60
+                                                X: =30
+                                                Y: =DataCardValue8_1.Y + DataCardValue8_1.Height
+                                          - StarVisible7_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =DataCardKey8_3.Height
+                                                PaddingLeft: =0
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Wrap: =false
+                                                Y: =DataCardKey8_3.Y
+                                    - Seccion_DataCard1_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ClassicTextualEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="Seccion"
+                                          Default: =ThisItem.Seccion
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+                                            //If(vercheckshift=false, DisplayMode.View, DisplayMode.Edit)
+                                          DisplayName: =DataSourceInfo([@SupervisoresMarcaciones],DataSourceInfo.DisplayName,Seccion)
+                                          Height: =Parent.Height/6
+                                          MaxLength: =DataSourceInfo([@SupervisoresMarcaciones], DataSourceInfo.MaxLength, Seccion)
+                                          Required: =false
+                                          Update: =Combobox1_1.Selected.Value
+                                          Width: =Parent.Width
+                                          X: =0
+                                          Y: =1
+                                        Children:
+                                          - DataCardKey14_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =34
+                                                PaddingLeft: =0
+                                                Text: ="Equipo"
+                                                Width: =Parent.Width - 60
+                                                Wrap: =false
+                                                X: =30
+                                                Y: =10
+                                          - Combobox1_1:
+                                              Control: ModernCombobox@1.1.1
+                                              Properties:
+                                                DefaultSelectedItems: =[SupervisorShift.Seccion]
+                                                Height: =DataCardValue8_1.Height
+                                                InputTextPlaceholder: ="Indique su sección."
+                                                ItemDisplayText: =ThisItem.Value
+                                                Items: =["INIE-DM","INIE-EE","INIE-SM","INIC-AR","INIC-CA","INIC-IC","INIC-IE","INIC-IH","INIG-GE","INIG-IG","INIG-LS","INIO-CE","INIO-ES","INIT-HI","INI-PY","INIE-SUPERVISORES","IPDX","EIET","IAIA","IAIC","IAIE","IAIG","IAIM","IAIO","INIC","INIG","INIO","IPIA","IPIC","IPIE","IPIG","IPIM","IPIS","IPIT","IPIT-C","IPIT-E","IPIT-H","IPIT-T","IPXI","ISIC","ISIE","ISIG","MMAN","NANA"]
+                                                SelectMultiple: =false
+                                                Width: =DataCardValue8_1.Width
+                                                X: =30
+                                                Y: =DataCardKey14_1.Y + DataCardKey14_1.Height + 13
+                                          - ErrorMessage13_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(168, 0, 0, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(168, 0, 0, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =10
+                                                Live: =Live.Assertive
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Text: =Parent.Error
+                                                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                                                Width: =Parent.Width - 60
+                                                X: =30
+                                                Y: =Combobox1_1.Y + Combobox1_1.Height
+                                          - StarVisible13_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =DataCardKey14_1.Height
+                                                PaddingLeft: =0
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Wrap: =false
+                                                Y: =DataCardKey14_1.Y
+                                    - RecurrenciaSIA_DataCard1_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ClassicComboBoxEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="RecurrenciaSIA"
+                                          Default: =ThisItem.RecurrenciaSIA
+                                          DisplayMode: |-
+                                            =Parent.DisplayMode
+
+                                            //If(vercheckshift=false, DisplayMode.View, DisplayMode.Edit)
+                                          DisplayName: =DataSourceInfo([@SupervisoresMarcaciones],DataSourceInfo.DisplayName,RecurrenciaSIA)
+                                          Height: =Parent.Height/6
+                                          Required: =false
+                                          Update: =DataCardValue15_1.Selected
+                                          Width: =Parent.Width
+                                          X: =0
+                                          Y: =2
+                                        Children:
+                                          - DataCardKey15_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =34
+                                                PaddingLeft: =0
+                                                Text: ="Frecuencia"
+                                                Width: =Parent.Width - 60
+                                                Wrap: =false
+                                                X: =30
+                                                Y: =10
+                                          - DataCardValue15_1:
+                                              Control: Classic/ComboBox@2.4.0
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, Color.Red)
+                                                ChevronBackground: =RGBA(245, 245, 245, 1)
+                                                ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                                                ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                                                ChevronFill: =RGBA(50, 49, 48, 1)
+                                                ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                                ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DefaultSelectedItems: =[SupervisorShift.Recurrencia]
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                DisabledFill: =RGBA(242, 242, 241, 0)
+                                                DisplayFields: =["Value"]
+                                                DisplayMode: =Parent.DisplayMode
+                                                Fill: =RGBA(245, 245, 245, 1)
+                                                Font: =Font.'Segoe UI'
+                                                HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                                HoverColor: =RGBA(50, 49, 48, 1)
+                                                HoverFill: =RGBA(245, 245, 245, 1)
+                                                InputTextPlaceholder: ="Indique la recurrencia de los reportes"
+                                                Items: =["Diaria","Semanal","Bisemanal","Quincenal"]
+                                                PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                                                PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                                PressedColor: =RGBA(255, 255, 255, 1)
+                                                PressedFill: =RGBA(0, 120, 212, 1)
+                                                SearchFields: =["Value"]
+                                                SelectMultiple: =false
+                                                SelectionColor: =RGBA(255, 255, 255, 1)
+                                                SelectionFill: =RGBA(0, 120, 212, 1)
+                                                Tooltip: ="Frecuencia y tamaño de cada reporte del SIA."
+                                                Width: =Parent.Width - 60
+                                                X: =30
+                                                Y: =DataCardKey15_1.Y + DataCardKey15_1.Height + 13
+                                          - ErrorMessage14_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(168, 0, 0, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(168, 0, 0, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =10
+                                                Live: =Live.Assertive
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Text: =Parent.Error
+                                                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                                                Width: =Parent.Width - 60
+                                                X: =30
+                                                Y: =DataCardValue15_1.Y + DataCardValue15_1.Height
+                                          - StarVisible14_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =DataCardKey15_1.Height
+                                                PaddingLeft: =0
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Wrap: =false
+                                                Y: =DataCardKey15_1.Y
+                                    - ProximoSIA_DataCard1_1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ClassicDateEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="ProximoSIA"
+                                          Default: =ThisItem.ProximoSIA
+                                          DisplayMode: |-
+                                            =//
+                                            Parent.DisplayMode
+                                            //If(vercheckshift=false, DisplayMode.View, DisplayMode.Edit)
+                                          DisplayName: =DataSourceInfo([@SupervisoresMarcaciones],DataSourceInfo.DisplayName,ProximoSIA)
+                                          Height: =Parent.Height/6
+                                          Required: =false
+                                          Update: =DataCardValue16_1.SelectedDate
+                                          Width: =Parent.Width
+                                          X: =0
+                                          Y: =3
+                                        Children:
+                                          - DataCardKey16_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =34
+                                                PaddingLeft: =0
+                                                Text: ="Próximo reporte automático"
+                                                Width: =Parent.Width - 60
+                                                Wrap: =false
+                                                X: =30
+                                                Y: =10
+                                          - DataCardValue16_1:
+                                              Control: Classic/DatePicker@2.6.0
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, Color.Red)
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DefaultDate: =SupervisorShift.ProximaMarcacion
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                DisabledFill: =RGBA(219, 213, 213, 1)
+                                                DisplayMode: =Parent.DisplayMode
+                                                EndYear: =Year(Today())+100
+                                                Fill: =RGBA(245, 245, 245, 1)
+                                                Font: =Font.'Segoe UI'
+                                                IconBackground: =RGBA(0, 51, 100, 100)
+                                                IconFill: =RGBA(255, 255, 255, 1)
+                                                IsEditable: =true
+                                                PaddingBottom: =0
+                                                PaddingLeft: =If(Self.DisplayMode = DisplayMode.Edit, 5, 0)
+                                                Size: =13
+                                                StartYear: =1899
+                                                Tooltip: ="Fecha del próximo reporte del SIA."
+                                                Width: =Parent.Width - 60
+                                                X: =30
+                                                Y: =DataCardKey16_1.Y + DataCardKey16_1.Height + 13
+                                          - ErrorMessage15_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                AutoHeight: =true
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(168, 0, 0, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(168, 0, 0, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =10
+                                                Live: =Live.Assertive
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                                Text: =Parent.Error
+                                                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                                                Width: =Parent.Width - 60
+                                                X: =30
+                                                Y: =DataCardValue16_1.Y + DataCardValue16_1.Height
+                                          - StarVisible15_1:
+                                              Control: Label@2.5.1
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: =Align.Center
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                BorderStyle: =BorderStyle.None
+                                                BorderThickness: =2
+                                                Color: =RGBA(50, 49, 48, 1)
+                                                DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                                DisabledColor: =RGBA(161, 159, 157, 1)
+                                                FocusedBorderThickness: =4
+                                                Font: =Font.'Segoe UI'
+                                                FontWeight: =FontWeight.Semibold
+                                                Height: =DataCardKey16_1.Height
+                                                PaddingLeft: =0
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Wrap: =false
+                                                Y: =DataCardKey16_1.Y
+      - Timer3:
+          Control: Timer@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =1000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: |+
+              =Set(varTextoVista,"Formulario en modo vista. Haga click en el ícono de edición.");
+
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Repeat: =true
+            Visible: =false
+            X: =645
+            Y: =35
+      - Timer3_1:
+          Control: Timer@2.1.0
+          Properties:
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =15000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: |-
+              =Refresh(SupervisoresMarcaciones);
+
+              Reset(Gallery2_1)
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Repeat: =true
+            Visible: =false
+            X: =665
+            Y: =55

@@ -1,0 +1,72 @@
+- scrEditorPdf [Screen]
+    OnVisible: =Set(InicioTimerGetPDF,false); Set(InicioTimerGetPDF,true); Set(varIDproySeleccionado,Blank()); Set(pdfZoom,80); Set(gblPdfDoc, Blank()); Set(gblPdfNombre, "documento"); Set(gblPdfId, ""); Set(pagPdf, 1); Set(gblPdfPaginas, 1); Set(gblEstadoPdf, "Carga un PDF para empezar.")
+    OnHidden: =Set(InicioTimerGetPDF,false)
+  - ctnRaizPdf_3 [GroupContainer@1.5.0/AutoLayout]
+    - HeaderContainerPdf_3 [GroupContainer@1.5.0/AutoLayout]
+      - HeaderPdf_3 [Header@0.0.44]
+    - ctnCuerpoPdf_3 [GroupContainer@1.5.0/AutoLayout]
+      - ctnLienzoWrapPdf_3 [GroupContainer@1.5.0/AutoLayout]
+        - ctnNavPag_3 [GroupContainer@1.5.0/AutoLayout]
+          - btnPagAnt_3 [Classic/Button@2.2.0]
+              OnSelect: =Set( pagPdf, Max(PdfViewer_3.CurrentPage - 1, 1) )
+              DisplayMode: =If( PdfViewer_3.CurrentPage <= 1, DisplayMode.Disabled, DisplayMode.Edit )
+              Text: ="< pág Anterior"
+          - ctnBuscadorPag_3 [GroupContainer@1.5.0/AutoLayout]
+            - Label9 [Label@2.5.1]
+                Text: ="Búsqueda mediante texto."
+            - txtBuscarTexto_3 [Classic/TextInput@2.3.2]
+                Default: =""
+            - Icon4 [Classic/Icon@2.5.0]
+                OnSelect: =Set(FindPrev,false); Set(FindPrev,true);
+            - Icon5 [Classic/Icon@2.5.0]
+                OnSelect: =Set(FindNext,false); Set(FindNext,true);
+            - lblPrefijoPag_3 [Label@2.5.1]
+                Text: ="Página "
+            - txtBuscarPag_3 [Classic/TextInput@2.3.2]
+                OnChange: =Set( pagPdf, Min(Max(Value(Self.Text), 1), gblPdfPaginas) )
+                Default: =If(PdfViewer_3.CurrentPage=0,1,PdfViewer_3.CurrentPage)
+            - lblSufijoPag_3 [Label@2.5.1]
+                Text: =" de " & gblPdfPaginas
+            - Container5 [GroupContainer@1.5.0/AutoLayout]
+              - Icon3 [Classic/Icon@2.5.0]
+                  OnSelect: =Set(pdfZoom,pdfZoom+10)
+              - Icon1 [Classic/Icon@2.5.0]
+                  OnSelect: =Set(pdfZoom,pdfZoom-10)
+              - Label8 [Label@2.5.1]
+                  Text: ="Zoom"
+          - btnPagSig_3 [Classic/Button@2.2.0]
+              OnSelect: =Set( pagPdf, Min(PdfViewer_3.CurrentPage + 1, Max(gblPdfPaginas, 1)) )
+              DisplayMode: =If( PdfViewer_3.CurrentPage >= gblPdfPaginas, DisplayMode.Disabled, DisplayMode.Edit )
+              Text: ="Siguiente pág >"
+        - ctnEspacioLienzo_3 [GroupContainer@1.5.0/ManualLayout]
+          - lblSinPdf_3 [Label@2.5.1]
+              Visible: =IsBlank(gblPdfDoc)
+              Text: ="Cargando documento PDF. Por favor, permanezca en esta pantalla mientras finaliza el proceso."
+        - ctnAccionesPdf_3 [GroupContainer@1.5.0/AutoLayout]
+          - btnInicioPdf_3 [Classic/Button@2.2.0]
+              OnSelect: =Navigate(scrInicio,ScreenTransition.Fade); Set(varEditarRechazado,false); Set(gblPdfDoc,Blank()); Set(pdfZoom,0); Refresh(OPPSproyectos); Reset(Gallery5); Reset(Gallery2); Set(gblNombre,Blank()); Set(InicioTimerGetPDF,false); Set(verContainerAttchments,false); Set(gblBiblioId,Blank()); Refresh(OPPSproyectos); Reset(Gallery2); Set(InicioTimerEdicionGuardado,false); Set(varAviso,false);
+              Text: ="< Pantalla de Inicio"
+          - btnEditarPagina_3 [Classic/Button@2.2.0]
+              OnSelect: =Set(gblPdfIdEdit, LabelIdentifier.Text); Set(InicioTimerEdicionGuardado,true); Set(gblPdfPagEdit, If(PdfViewer_3.CurrentPage= 0,1,PdfViewer_3.CurrentPage)); Set(pdfZoom,0); // Nombre del PNG que el flujo genera para esta pagina: // <base del pdf>_<pagina>.png. Se guarda aparte porque el // editor lo necesita como varDisplayName y no puede // derivarlo si el LookUp de abajo no encuentra el archivo. Set( gblPdfImgNombre, "/" & Left( PdfRutaFinal, Len(PdfRutaFinal) - Len( Last( Split( PdfRutaFinal, "/" ) ).Value ) - 1 ) & "/" & Substitute( Substitute( Last( Split( PdfRutaFinal, "/" ) ).Value, ".pdf", "" ), ".PDF", "" ) & "/" & Substitute( Substitute( Last( Split( PdfRutaFinal, "/" ) ).Value, ".pdf", "" ), ".PDF", "" ) & "_" & Text( If( PdfViewer_3.CurrentPage = 0, 1, PdfViewer_3.CurrentPage ) ) & ".png" ); // El PNG de la pagina puede haberse creado despues de la // ultima lectura de la biblioteca. Sin este Refresh el // LookUp devuelve blanco, OPPSgetImg se llama sin ruta y // el editor se queda esperando. Refresh(OPPSrepositorio); Set( gblFullPathPDFImg, LookUp( OPPSrepositorio, NameFilter = gblPdfImgNombre, 'Full Path' ) ); Set(gblPdfNombreEdit, gblPdfNombre); Set( gblEstadoPdf, "Editando la página " & PdfViewer_3.CurrentPage & " de " & gblPdfNombre & "." ); Set(gblPdfDoc,Blank()); // Timer5 del editor reintenta el Refresh de la biblioteca // cada 15 s mientras no haya imagen. Solo arranca con esta // variable, que hasta ahora se ponia unicamente en la ruta // de imagen (scrInicio). Set(varTimerRecargarIMG, true); Navigate(scrEditorImagenFinal_2, ScreenTransition.Fade, { PDFIdentifier:gblPdfImgNombre, PDForIMG:"pdf",rutaPdfPrev:PdfRutaFinal, varDisplayName: gblPdfImgNombre, varProyIDeditado: varProyIDeditadoPDF, varIdentifier: varIdGetPDF } ); 
+              DisplayMode: =If(gblPdfDoc = Blank(),DisplayMode.Disabled,DisplayMode.Edit)
+              Text: ="Editar esta página (" & If(PdfViewer_3.CurrentPage= 0,1,PdfViewer_3.CurrentPage) & ")"
+  - PdfViewer_3 [PDFViewer@2.5.0]
+      Visible: =!IsBlank(gblPdfDoc)
+      Document: =gblPdfDoc
+  - Timer6 [Timer@2.1.0]
+      OnTimerStart: =Set( PdfRutaFinal, LookUp( OPPSrepositorio, 'Full Path' = Label5.Text, 'Full Path' ) );
+      OnTimerEnd: =Set(gblEstadoPdf, "Cargando PDF ..."); Set( varPdfResultado, OPPSgetPdf.Run( PdfRutaFinal, "id" ) ); Set(gblPdfDoc, varPdfResultado.pdf); Set(gblPdfPaginas, Value(varPdfResultado.cantidadpages)); Set(pdfZoom,pdfZoom+1); Set( pagPdf, If( gblPdfPaginas > 0, 1, Blank() ) ); Set( gblEstadoPdf, If( IsBlank(gblPdfDoc), "OPPSgetPdf no devolvió contenido. Revisa la salida pdf del flujo.", "PDF cargado. Indica el número de páginas y elige cuál editar." ) ); 
+      Duration: =2500
+      Start: =InicioTimerGetPDF
+      Visible: =false
+  - Label5 [Label@2.5.1]
+      Visible: =false
+      Text: =varDisplayNamePDF
+  - LabelIdentifier [Label@2.5.1]
+      Visible: =false
+      Text: =varIdGetPDF
+  - Timer2 [Timer@2.1.0]
+      OnTimerEnd: =Set(pdfZoom,pdfZoom+1);
+      Duration: =1000
+      Start: =If(pdfZoom=81,true)
+      Visible: =false

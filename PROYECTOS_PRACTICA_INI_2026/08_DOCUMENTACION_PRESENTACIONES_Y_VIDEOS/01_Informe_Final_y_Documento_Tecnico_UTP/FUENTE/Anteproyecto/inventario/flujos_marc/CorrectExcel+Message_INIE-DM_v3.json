@@ -1,0 +1,3014 @@
+{
+ "displayName": "CorrectExcel+Message INIE-DM v3",
+ "created": "2026-05-11T15:47:16.4514342Z",
+ "modified": "2026-05-11T15:53:08.3028178Z",
+ "state": "Started",
+ "definition": {
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+   "$authentication": {
+    "defaultValue": {},
+    "type": "SecureObject"
+   },
+   "$connections": {
+    "defaultValue": {},
+    "type": "Object"
+   }
+  },
+  "triggers": {
+   "When_a_file_is_created_(properties_only)": {
+    "recurrence": {
+     "frequency": "Minute",
+     "interval": 5
+    },
+    "evaluatedRecurrence": {
+     "frequency": "Minute",
+     "interval": 5
+    },
+    "splitOn": "@triggerOutputs()?['body']",
+    "metadata": {
+     "b!yFfib51QRk-tMvI1WHDUfDk4bKeOQLBIgxRhmJE9SibSceEdsvI6TKXcBMoghQL8.01HELXX5LZLUWRBEDDKJDLNKNX6DB7LQHT": "/Marcaciones",
+     "operationMetadataId": "8312ac13-b9db-486d-b10a-92a6a6a1bd28",
+     "6e202211-2856-4d17-9ded-5beb8b8626b0": "/",
+     "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X.01ZI33NMALU3JSDE5Q5ZHIQC5UQVSSMQN5": "/Marcaciones-Carlos/New folder",
+     "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X.01ZI33NMB66VJZNLDOWZHJXPNXH6VTF4BR": "/Test de marcaciones",
+     "b!zB3JJq1kwEykw9Jq_dau39BqCwj9NDRJhpyj-QEULCamgzROiJipRaACbekMRZin.01SXXURKFN6C2OYMRNHNC3NQVZQRDIDD5N": "/Documents",
+     "b!zB3JJq1kwEykw9Jq_dau39BqCwj9NDRJhpyj-QEULCamgzROiJipRaACbekMRZin.01SXXURKFCJT4AXZVLM5EKM57BN5GVXZYL": "/Documents/MARCACIONES PRUEBA",
+     "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X.01ZI33NMG3PTF3J5OUKJFZQLPWOYMQ5MU6": "/Marcaciones 2",
+     "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X.01ZI33NMD4BPGID5KFDJF25LEONJPKPC2U": "/Marcaciones INIE/INIE-DM"
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "folderId": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X.01ZI33NMD4BPGID5KFDJF25LEONJPKPC2U"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+      "connectionName": "shared_onedriveforbusiness",
+      "operationId": "OnNewFilesV2"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   }
+  },
+  "actions": {
+   "List_rows_present_in_a_table": {
+    "runAfter": {
+     "Get_tables": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "e78843bd-b5ee-40a2-888e-969bb0355651",
+     "tableId": "AutoTable",
+     "01SXXURKE6EYANYQZAMND2ONIXMH2NMLDU": "/Documents/MARCACIONES PRUEBA/TimeSheetExport_2025-11-17_TO_2025-11-17_TEAM_1bfbb03f-b901-40b7-a1d9-cfdb918d13d3_06e4b3d4cb4c4c16a0702c67b0c6bdac.xlsx"
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "table": "AutoTable"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "GetItems"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Apply_to_each": {
+    "foreach": "@outputs('List_rows_present_in_a_table_1')?['body/value']",
+    "actions": {
+     "EmptyBreak": {
+      "actions": {
+       "Update_a_row_2": {
+        "metadata": {
+         "operationMetadataId": "3cb630a2-8d45-47f0-85c0-77ff8976fdf0",
+         "tableId": "@concat('AutoTable')"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+         "parameters": {
+          "source": "me",
+          "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+          "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+          "table": "@concat('AutoTable')",
+          "idColumn": "Id",
+          "id": "@items('Apply_to_each')?['Id']",
+          "item": {
+           "Break Start Time": "@formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    750,\n    'minute'\n  ),\n  'M/d/yyyy h:mm tt'\n)\n",
+           "Break End Time": "@formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    780,\n    'minute'\n  ),\n  'M/d/yyyy h:mm tt'\n)\n"
+          }
+         },
+         "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+          "connectionName": "shared_excelonlinebusiness-2",
+          "operationId": "PatchItem"
+         },
+         "authentication": "@parameters('$authentication')"
+        }
+       }
+      },
+      "else": {
+       "actions": {
+        "BreakGrtr30Min": {
+         "actions": {
+          "Post_adaptive_card_and_wait_for_a_response_2_1": {
+           "metadata": {
+            "operationMetadataId": "b6aaece4-fdc6-490d-be1f-6bf63c33e357"
+           },
+           "type": "OpenApiConnectionWebhook",
+           "inputs": {
+            "parameters": {
+             "poster": "Flow bot",
+             "location": "Chat with Flow bot",
+             "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Esta persona tomó más de 45 minutos de almuerzo el día de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. Por favor, confirma con @{items('Apply_to_each')?['Employee Name']} si esta información es correcta.\",\n      \"wrap\": true,\n      \"weight\": \"Bolder\",\n      \"size\": \"Medium\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Esto es correcto\",\n      \"data\": {\n        \"approval\": \"approve\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Esto no es correcto\",\n      \"data\": {\n        \"approval\": \"deny\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}\n\n",
+             "body/body/updateMessage": "Thanks for your response!",
+             "body/body/recipient/to": "caejaen@pancanal.com"
+            },
+            "host": {
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+             "connectionName": "shared_teams-2",
+             "operationId": "PostCardAndWaitForResponse"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "LongerBreakDeny": {
+           "actions": {
+            "Update_a_row_2_1": {
+             "metadata": {
+              "operationMetadataId": "3cb630a2-8d45-47f0-85c0-77ff8976fdf0",
+              "tableId": "AutoTable"
+             },
+             "type": "OpenApiConnection",
+             "inputs": {
+              "parameters": {
+               "source": "me",
+               "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+               "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+               "table": "AutoTable",
+               "idColumn": "Id",
+               "id": "@items('Apply_to_each')?['Id']",
+               "item": {
+                "Break Start Time": "@formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    750,\n    'minute'\n  ),\n  'M/d/yyyy h:mm tt'\n)\n",
+                "Break End Time": "@formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    780,\n    'minute'\n  ),\n  'M/d/yyyy h:mm tt'\n)\n"
+               }
+              },
+              "host": {
+               "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+               "connectionName": "shared_excelonlinebusiness-1",
+               "operationId": "PatchItem"
+              },
+              "authentication": "@parameters('$authentication')"
+             }
+            }
+           },
+           "runAfter": {
+            "Post_adaptive_card_and_wait_for_a_response_2_1": [
+             "Succeeded"
+            ]
+           },
+           "else": {
+            "actions": {}
+           },
+           "expression": {
+            "and": [
+             {
+              "equals": [
+               "@body('Post_adaptive_card_and_wait_for_a_response_2_1')",
+               "deny"
+              ]
+             }
+            ]
+           },
+           "metadata": {
+            "operationMetadataId": "d324acd1-2a2e-448a-aea9-efeb9503336a"
+           },
+           "type": "If"
+          }
+         },
+         "runAfter": {
+          "Compose_2": [
+           "Succeeded"
+          ]
+         },
+         "else": {
+          "actions": {}
+         },
+         "expression": {
+          "and": [
+           {
+            "equals": [
+             "@and(\r\n  not(empty(trim(string(items('Apply_to_each')?['Breaks Hours Taken'])))),\r\n  greater(float(trim(string(items('Apply_to_each')?['Breaks Hours Taken']))), 1)\r\n)",
+             "@true"
+            ]
+           }
+          ]
+         },
+         "metadata": {
+          "operationMetadataId": "4655dd03-38c9-46fe-ba65-abad762086d0"
+         },
+         "type": "If"
+        },
+        "Compose_2": {
+         "metadata": {
+          "operationMetadataId": "c0c20682-f35f-4365-8d4e-8892b8a6bf30"
+         },
+         "type": "Compose",
+         "inputs": "@{concat('\"', string(items('Apply_to_each')?['Breaks Hours Taken']), '\"')}\n"
+        }
+       }
+      },
+      "expression": {
+       "and": [
+        {
+         "equals": [
+          "@OR(\r\n  empty(items('Apply_to_each')?['Break Start Time']),\r\n  empty(items('Apply_to_each')?['Break End Time'])\r\n)\r\n",
+          "@true"
+         ]
+        }
+       ]
+      },
+      "metadata": {
+       "operationMetadataId": "a39c3f53-4e21-45f6-b9b2-b261f852eb65"
+      },
+      "type": "If"
+     },
+     "Wrkd-Break": {
+      "actions": {
+       "DayOffHrsExtr": {
+        "actions": {},
+        "else": {
+         "actions": {
+          "Compose_1": {
+           "metadata": {
+            "operationMetadataId": "74f42693-9c5a-429a-8012-bf888a80379f"
+           },
+           "type": "Compose",
+           "inputs": "@{concat(split(items('Apply_to_each')?['Employee Name'], ' -')[0], '@pancanal.com')}\n"
+          },
+          "Set_variable0_true": {
+           "runAfter": {
+            "Compose_1": [
+             "Succeeded"
+            ]
+           },
+           "metadata": {
+            "operationMetadataId": "2fb9faf1-61cc-4030-b706-543d17d5b0ee"
+           },
+           "type": "SetVariable",
+           "inputs": {
+            "name": "variable0",
+            "value": true
+           }
+          },
+          "Post_adaptive_card_and_wait_for_a_response": {
+           "runAfter": {
+            "Set_variable0_true": [
+             "Succeeded"
+            ]
+           },
+           "limit": {
+            "timeout": "PT1H"
+           },
+           "metadata": {
+            "operationMetadataId": "fcc01062-857a-4990-985a-1cd35bd6d469"
+           },
+           "type": "OpenApiConnectionWebhook",
+           "inputs": {
+            "parameters": {
+             "poster": "Flow bot",
+             "location": "Chat with Flow bot",
+             "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Hola, registraste más de 9 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si trabajaste horas extra el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Sí\",\n      \"data\": {\n        \"response\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"No\",\n      \"data\": {\n        \"response\": \"no\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}\n",
+             "body/body/updateMessage": "Thanks for your response!",
+             "body/body/recipient/to": "@trim(outputs('Compose_1'))"
+            },
+            "host": {
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+             "connectionName": "shared_teams-2",
+             "operationId": "PostCardAndWaitForResponse"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "Do_until": {
+           "actions": {
+            "Delay": {
+             "metadata": {
+              "operationMetadataId": "ed3c1712-4dcb-43e9-8fc2-be7aeee883d2"
+             },
+             "type": "Wait",
+             "inputs": {
+              "interval": {
+               "count": 1,
+               "unit": "Minute"
+              }
+             }
+            }
+           },
+           "runAfter": {
+            "Set_variable0_true": [
+             "Succeeded"
+            ]
+           },
+           "expression": "@equals(variables('variable0'),false)",
+           "limit": {
+            "count": 2,
+            "timeout": "PT5M"
+           },
+           "metadata": {
+            "operationMetadataId": "84c9bd77-772a-4d27-9b84-7606f22ee1e9"
+           },
+           "type": "Until"
+          },
+          "Condition_1": {
+           "actions": {},
+           "runAfter": {
+            "Do_until": [
+             "Succeeded"
+            ]
+           },
+           "else": {
+            "actions": {
+             "Post_message_in_a_chat_or_channel_1": {
+              "metadata": {
+               "operationMetadataId": "f185e30c-b834-4904-a8ce-81e85b5267a2"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+               "parameters": {
+                "poster": "Flow bot",
+                "location": "Chat with Flow bot",
+                "body/recipient": "caejaen@pancanal.com",
+                "body/messageBody": "<p class=\"editor-paragraph\">El colaborador @{trim(outputs('Compose_1'))} no ha respondido si trabajó horas extras o no el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>"
+               },
+               "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                "connectionName": "shared_teams-2",
+                "operationId": "PostMessageToConversation"
+               },
+               "authentication": "@parameters('$authentication')"
+              }
+             }
+            }
+           },
+           "expression": {
+            "and": [
+             {
+              "equals": [
+               "@variables('variable0')",
+               false
+              ]
+             }
+            ]
+           },
+           "metadata": {
+            "operationMetadataId": "0734d754-3925-433e-90bb-9e37e6c345cd"
+           },
+           "type": "If"
+          },
+          "Set_variable_0_false": {
+           "runAfter": {
+            "Post_adaptive_card_and_wait_for_a_response": [
+             "Succeeded"
+            ]
+           },
+           "metadata": {
+            "operationMetadataId": "d6dbe4e1-a46f-4209-9eb9-71abac429569"
+           },
+           "type": "SetVariable",
+           "inputs": {
+            "name": "variable0",
+            "value": false
+           }
+          },
+          "Post_adaptive_card_and_wait_for_a_response_6": {
+           "runAfter": {
+            "Post_adaptive_card_and_wait_for_a_response": [
+             "TimedOut"
+            ]
+           },
+           "type": "OpenApiConnectionWebhook",
+           "inputs": {
+            "parameters": {
+             "poster": "Flow bot",
+             "location": "Chat with Flow bot",
+             "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Hola, el colaborador @{trim(outputs('Compose_1'))} todavía no ha respondido si trabajó más de 9 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿El colaborador trabajó horas extra en la fecha indicada?\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Sí\",\n      \"data\": {\n        \"response\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"No\",\n      \"data\": {\n        \"response\": \"no\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+             "body/body/updateMessage": "Thanks for your response!",
+             "body/body/recipient/to": "caejaen@pancanal.com"
+            },
+            "host": {
+             "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+             "connectionName": "shared_teams-2",
+             "operationId": "PostCardAndWaitForResponse"
+            },
+            "authentication": "@parameters('$authentication')"
+           }
+          },
+          "ExtraHrsConfirm": {
+           "actions": {
+            "Post_adaptive_card_and_wait_for_a_response_1": {
+             "runAfter": {
+              "Set_variable_1_true": [
+               "Succeeded"
+              ]
+             },
+             "limit": {
+              "timeout": "PT1H"
+             },
+             "metadata": {
+              "operationMetadataId": "e43809c8-5c6e-4ef6-a59c-a41a0b68b6df"
+             },
+             "type": "OpenApiConnectionWebhook",
+             "inputs": {
+              "parameters": {
+               "poster": "Flow bot",
+               "location": "Chat with Flow bot",
+               "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Por favor, ingresa cuántas horas extra trabajaste el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}\"\n    },\n    {\n      \"type\": \"Input.Number\",\n      \"id\": \"actualHours\",\n      \"placeholder\": \"p. ej., 1.5\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Enviar\"\n    }\n  ],\n  \"version\": \"1.4\"\n}\n",
+               "body/body/updateMessage": "Thanks for your response!",
+               "body/body/recipient/to": "@trim(outputs('Compose_1'))"
+              },
+              "host": {
+               "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+               "connectionName": "shared_teams-2",
+               "operationId": "PostCardAndWaitForResponse"
+              },
+              "authentication": "@parameters('$authentication')"
+             }
+            },
+            "HrsWrkd-8-Break-ExtraHrs": {
+             "actions": {
+              "Compose_4": {
+               "metadata": {
+                "operationMetadataId": "90f66f5d-f291-41ba-8692-de5547fe7e92"
+               },
+               "type": "Compose",
+               "inputs": "@sub(\r\n  sub(\r\n    float(items('Apply_to_each')?['Hours Worked']),\r\n    float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n  ),\r\n  8\r\n)\r\n"
+              },
+              "Post_adaptive_card_and_wait_for_a_response_2_3": {
+               "runAfter": {
+                "Set_variable23_true": [
+                 "Succeeded"
+                ]
+               },
+               "limit": {
+                "timeout": "PT1H"
+               },
+               "metadata": {
+                "operationMetadataId": "7cac45fc-d74d-4800-a459-54534cde1b45"
+               },
+               "type": "OpenApiConnectionWebhook",
+               "inputs": {
+                "parameters": {
+                 "poster": "Flow bot",
+                 "location": "Chat with Flow bot",
+                 "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"En la fecha de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, confirmaste que trabajaste @{outputs('Compose')}@{outputs('Compose_6')}, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo. Es decir que según las horas registradas trabajaste @{outputs('Compose_4')}, pero ingresaste @{outputs('Compose')}@{outputs('Compose_6')}. Por favor, corrige esta situación e ingresa cuántas horas extra trabajaste el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}\",\n      \"wrap\": true,\n      \"weight\": \"Bolder\",\n      \"size\": \"Medium\"\n    },\n    {\n      \"type\": \"Input.Number\",\n      \"id\": \"actualHours\",\n      \"placeholder\": \"p. ej., 1.5\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Enviar\"\n    }\n  ],\n  \"version\": \"1.4\"\n}\n\n",
+                 "body/body/updateMessage": "Thanks for your response!",
+                 "body/body/recipient/to": "@trim(outputs('Compose_1'))"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                 "connectionName": "shared_teams-2",
+                 "operationId": "PostCardAndWaitForResponse"
+                },
+                "authentication": "@parameters('$authentication')"
+               }
+              },
+              "Condition": {
+               "actions": {
+                "Post_adaptive_card_and_wait_for_a_response_2": {
+                 "metadata": {
+                  "operationMetadataId": "7cac45fc-d74d-4800-a459-54534cde1b45"
+                 },
+                 "type": "OpenApiConnectionWebhook",
+                 "inputs": {
+                  "parameters": {
+                   "poster": "Flow bot",
+                   "location": "Chat with Flow bot",
+                   "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"En el día de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, el/la empleado/a @{items('Apply_to_each')?['Employee Name']} confirmó que trabajó horas extra, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo, es decir que según las horas registradas el/la empleado/a trabajó @{outputs('Compose_4')} horas extra, pero ingresó @{outputs('Compose')}. Por favor, confirma con el/la empleado/a para aclarar esta situación.\",\n      \"wrap\": true,\n      \"weight\": \"Bolder\",\n      \"size\": \"Medium\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Dejar las horas que indicó\",\n      \"data\": {\n        \"approval\": \"approve\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"No guardar las horas indicadas\",\n      \"data\": {\n        \"approval\": \"deny\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}\n",
+                   "body/body/updateMessage": "Thanks for your response!",
+                   "body/body/recipient/to": "caejaen@pancanal.com"
+                  },
+                  "host": {
+                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                   "connectionName": "shared_teams-2",
+                   "operationId": "PostCardAndWaitForResponse"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                 }
+                },
+                "ApproveExtraHrs": {
+                 "actions": {
+                  "Update_a_row_1_1": {
+                   "metadata": {
+                    "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+                    "tableId": "@concat('AutoTable')"
+                   },
+                   "type": "OpenApiConnection",
+                   "inputs": {
+                    "parameters": {
+                     "source": "me",
+                     "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                     "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                     "table": "@concat('AutoTable')",
+                     "idColumn": "Id",
+                     "id": "@items('Apply_to_each')?['Id']",
+                     "item": {
+                      "Notes": "@{outputs('Compose')}"
+                     }
+                    },
+                    "host": {
+                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                     "connectionName": "shared_excelonlinebusiness-2",
+                     "operationId": "PatchItem"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                   }
+                  }
+                 },
+                 "runAfter": {
+                  "Post_adaptive_card_and_wait_for_a_response_2": [
+                   "Succeeded"
+                  ]
+                 },
+                 "else": {
+                  "actions": {}
+                 },
+                 "expression": {
+                  "and": [
+                   {
+                    "equals": [
+                     "@body('Post_adaptive_card_and_wait_for_a_response_2')",
+                     "approve"
+                    ]
+                   }
+                  ]
+                 },
+                 "metadata": {
+                  "operationMetadataId": "29ae6c24-f4fc-4fb9-84d5-97388ee04998"
+                 },
+                 "type": "If"
+                }
+               },
+               "runAfter": {
+                "Post_adaptive_card_and_wait_for_a_response_2_3_1": [
+                 "Succeeded",
+                 "Skipped"
+                ],
+                "Set_variable23_false": [
+                 "Succeeded",
+                 "Skipped"
+                ]
+               },
+               "else": {
+                "actions": {
+                 "Update_a_row_1_1_2": {
+                  "metadata": {
+                   "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+                   "tableId": "@concat('AutoTable')"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                   "parameters": {
+                    "source": "me",
+                    "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                    "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                    "table": "@concat('AutoTable')",
+                    "idColumn": "Id",
+                    "id": "@items('Apply_to_each')?['Id']",
+                    "item": {
+                     "Notes": "@{outputs('Compose')}"
+                    }
+                   },
+                   "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                    "connectionName": "shared_excelonlinebusiness",
+                    "operationId": "PatchItem"
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 }
+                }
+               },
+               "expression": {
+                "or": [
+                 {
+                  "less": [
+                   "@sub(\r\n  sub(\r\n    sub(\r\n      float(items('Apply_to_each')?['Hours Worked']),\r\n      float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n    ),\r\n    8\r\n  ),\r\n  float(\r\n    coalesce(\r\n      body('Post_adaptive_card_and_wait_for_a_response_2_3')?['data']?['actualHours'],\r\n      body('Post_adaptive_card_and_wait_for_a_response_2_3_1')?['data']?['actualHours'],\r\n      0\r\n    )\r\n  )\r\n)",
+                   -0.5
+                  ]
+                 }
+                ]
+               },
+               "metadata": {
+                "operationMetadataId": "54cda7f4-58ab-44c9-baf3-fe5d1f959768"
+               },
+               "type": "If"
+              },
+              "Set_variable23_true": {
+               "runAfter": {
+                "Compose_4": [
+                 "Succeeded"
+                ]
+               },
+               "metadata": {
+                "operationMetadataId": "8f2fbabd-40d6-4680-8310-9f5b294c2ee1"
+               },
+               "type": "SetVariable",
+               "inputs": {
+                "name": "variable23",
+                "value": true
+               }
+              },
+              "Do_until_2": {
+               "actions": {
+                "Delay_2": {
+                 "metadata": {
+                  "operationMetadataId": "dd5ef623-b27e-42cc-9b40-a2d98b7d2abf"
+                 },
+                 "type": "Wait",
+                 "inputs": {
+                  "interval": {
+                   "count": 1,
+                   "unit": "Minute"
+                  }
+                 }
+                }
+               },
+               "runAfter": {
+                "Set_variable23_true": [
+                 "Succeeded"
+                ]
+               },
+               "expression": "@equals(variables('variable23'),false)",
+               "limit": {
+                "count": 2,
+                "timeout": "PT5M"
+               },
+               "metadata": {
+                "operationMetadataId": "6940f3cd-89d2-4e1a-8d36-a08f861967f2"
+               },
+               "type": "Until"
+              },
+              "Condition_1_1_1": {
+               "actions": {},
+               "runAfter": {
+                "Do_until_2": [
+                 "Succeeded",
+                 "TimedOut"
+                ]
+               },
+               "else": {
+                "actions": {
+                 "Post_message_in_a_chat_or_channel_3": {
+                  "metadata": {
+                   "operationMetadataId": "36ebef97-1182-4ebb-b950-427ec2fda196"
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                   "parameters": {
+                    "poster": "Flow bot",
+                    "location": "Chat with Flow bot",
+                    "body/recipient": "caejaen@pancanal.com",
+                    "body/messageBody": "<p class=\"editor-paragraph\">El colaborador @{trim(outputs('Compose_1'))} no ha corregido cuantas horas extras realizó el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>"
+                   },
+                   "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                    "connectionName": "shared_teams-2",
+                    "operationId": "PostMessageToConversation"
+                   },
+                   "authentication": "@parameters('$authentication')"
+                  }
+                 }
+                }
+               },
+               "expression": {
+                "and": [
+                 {
+                  "equals": [
+                   "@variables('variable23')",
+                   false
+                  ]
+                 }
+                ]
+               },
+               "metadata": {
+                "operationMetadataId": "534a5767-495f-411f-8c99-9f99e20857fa"
+               },
+               "type": "If"
+              },
+              "Set_variable23_false": {
+               "runAfter": {
+                "Post_adaptive_card_and_wait_for_a_response_2_3": [
+                 "Succeeded"
+                ]
+               },
+               "metadata": {
+                "operationMetadataId": "9696c7ff-d4e5-491b-8ff1-87ad44cde4a2"
+               },
+               "type": "SetVariable",
+               "inputs": {
+                "name": "variable23",
+                "value": false
+               }
+              },
+              "Post_adaptive_card_and_wait_for_a_response_2_3_1": {
+               "runAfter": {
+                "Post_adaptive_card_and_wait_for_a_response_2_3": [
+                 "TimedOut"
+                ]
+               },
+               "metadata": {
+                "operationMetadataId": "7cac45fc-d74d-4800-a459-54534cde1b45"
+               },
+               "type": "OpenApiConnectionWebhook",
+               "inputs": {
+                "parameters": {
+                 "poster": "Flow bot",
+                 "location": "Chat with Flow bot",
+                 "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"En la fecha de @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, se confirmó que @{trim(outputs('Compose_1'))} trabajó@{outputs('Compose')}@{outputs('Compose_6')}, pero según la lógica (horas trabajadas - horas de descanso - 8 - horas extra), el resultado es negativo. Es decir que según las horas registradas @{trim(outputs('Compose_1'))} trabajó @{outputs('Compose_4')}, pero se ingresó @{outputs('Compose')}@{outputs('Compose_6')}. Por favor, corrige esta situación e ingresa cuántas horas extra trabajó @{trim(outputs('Compose_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}\",\n      \"wrap\": true,\n      \"weight\": \"Bolder\",\n      \"size\": \"Medium\"\n    },\n    {\n      \"type\": \"Input.Number\",\n      \"id\": \"actualHours\",\n      \"placeholder\": \"p. ej., 1.5\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Enviar\"\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+                 "body/body/updateMessage": "Thanks for your response!",
+                 "body/body/recipient/to": "caejaen@pancanal.com"
+                },
+                "host": {
+                 "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                 "connectionName": "shared_teams-2",
+                 "operationId": "PostCardAndWaitForResponse"
+                },
+                "authentication": "@parameters('$authentication')"
+               }
+              }
+             },
+             "runAfter": {
+              "Set_variable_1_false": [
+               "Succeeded",
+               "Skipped"
+              ],
+              "Compose_6": [
+               "Succeeded",
+               "Skipped"
+              ]
+             },
+             "else": {
+              "actions": {
+               "Update_a_row_1": {
+                "metadata": {
+                 "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+                 "tableId": "@concat('AutoTable')"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                 "parameters": {
+                  "source": "me",
+                  "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                  "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                  "table": "@concat('AutoTable')",
+                  "idColumn": "Id",
+                  "id": "@items('Apply_to_each')?['Id']",
+                  "item": {
+                   "Notes": "@{outputs('Compose')}"
+                  }
+                 },
+                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                  "connectionName": "shared_excelonlinebusiness",
+                  "operationId": "PatchItem"
+                 },
+                 "authentication": "@parameters('$authentication')"
+                }
+               }
+              }
+             },
+             "expression": {
+              "or": [
+               {
+                "less": [
+                 "@sub(\r\n  sub(\r\n    sub(\r\n      float(items('Apply_to_each')?['Hours Worked']),\r\n      float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n    ),\r\n    8\r\n  ),\r\n  float(\r\n    coalesce(\r\n      body('Post_adaptive_card_and_wait_for_a_response_1')?['data']?['actualHours'],\r\n      body('Post_adaptive_card_and_wait_for_a_response_6_1')?['data']?['actualHours'],\r\n      0\r\n    )\r\n  )\r\n)",
+                 -0.5
+                ]
+               }
+              ]
+             },
+             "metadata": {
+              "operationMetadataId": "0b3bbe3a-d666-4ee0-bf69-1406ba6a323d"
+             },
+             "type": "If"
+            },
+            "Set_variable_1_true": {
+             "metadata": {
+              "operationMetadataId": "a05b131a-6c88-4c0b-ae72-2688751caacf"
+             },
+             "type": "SetVariable",
+             "inputs": {
+              "name": "variable1",
+              "value": true
+             }
+            },
+            "Do_until_1": {
+             "actions": {
+              "Delay_1": {
+               "metadata": {
+                "operationMetadataId": "5821f201-3278-4b52-896e-ed8ea743ce5c"
+               },
+               "type": "Wait",
+               "inputs": {
+                "interval": {
+                 "count": 1,
+                 "unit": "Minute"
+                }
+               }
+              }
+             },
+             "runAfter": {
+              "Set_variable_1_true": [
+               "Succeeded"
+              ]
+             },
+             "expression": "@equals(variables('variable1'),false)",
+             "limit": {
+              "count": 2,
+              "timeout": "PT5M"
+             },
+             "metadata": {
+              "operationMetadataId": "ca272fcc-587a-4b0b-9462-1f66be2c3c9b"
+             },
+             "type": "Until"
+            },
+            "Condition_1_1": {
+             "actions": {},
+             "runAfter": {
+              "Do_until_1": [
+               "Succeeded",
+               "TimedOut"
+              ]
+             },
+             "else": {
+              "actions": {
+               "Post_message_in_a_chat_or_channel_2": {
+                "metadata": {
+                 "operationMetadataId": "39f2aca0-6b77-49fa-9b5e-e9c6f7ea3926"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                 "parameters": {
+                  "poster": "Flow bot",
+                  "location": "Chat with Flow bot",
+                  "body/recipient": "caejaen@pancanal.com",
+                  "body/messageBody": "<p class=\"editor-paragraph\">El colaborador @{trim(outputs('Compose_1'))} no ha ingresado cuantas horas extras realizó el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>"
+                 },
+                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                  "connectionName": "shared_teams-2",
+                  "operationId": "PostMessageToConversation"
+                 },
+                 "authentication": "@parameters('$authentication')"
+                }
+               }
+              }
+             },
+             "expression": {
+              "and": [
+               {
+                "equals": [
+                 "@variables('variable1')",
+                 false
+                ]
+               }
+              ]
+             },
+             "metadata": {
+              "operationMetadataId": "cc5a190b-754e-4291-bb94-4a3753264c11"
+             },
+             "type": "If"
+            },
+            "Set_variable_1_false": {
+             "runAfter": {
+              "Compose": [
+               "Succeeded"
+              ]
+             },
+             "metadata": {
+              "operationMetadataId": "7878bbcc-9be1-40ab-a35e-5b6970cde734"
+             },
+             "type": "SetVariable",
+             "inputs": {
+              "name": "variable1",
+              "value": false
+             }
+            },
+            "Compose": {
+             "runAfter": {
+              "Post_adaptive_card_and_wait_for_a_response_1": [
+               "Succeeded"
+              ]
+             },
+             "metadata": {
+              "operationMetadataId": "2e52db9b-6106-4fc9-8e56-7d9b8f714997"
+             },
+             "type": "Compose",
+             "inputs": "@concat(\r\n  body('Post_adaptive_card_and_wait_for_a_response_1')?['data']?['actualHours'], \r\n  ' horas extra'\r\n)\r\n\r\n"
+            },
+            "Compose_6": {
+             "runAfter": {
+              "Post_adaptive_card_and_wait_for_a_response_6_1": [
+               "Succeeded"
+              ]
+             },
+             "metadata": {
+              "operationMetadataId": "2e52db9b-6106-4fc9-8e56-7d9b8f714997"
+             },
+             "type": "Compose",
+             "inputs": "@concat(\r\n  body('Post_adaptive_card_and_wait_for_a_response_6_1')?['data']?['actualHours'], \r\n  ' horas extra'\r\n)\r\n\r\n"
+            },
+            "Post_adaptive_card_and_wait_for_a_response_6_1": {
+             "runAfter": {
+              "Post_adaptive_card_and_wait_for_a_response_1": [
+               "TimedOut"
+              ]
+             },
+             "type": "OpenApiConnectionWebhook",
+             "inputs": {
+              "parameters": {
+               "poster": "Flow bot",
+               "location": "Chat with Flow bot",
+               "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Por favor, ingresa cuántas horas extra trabajó @{trim(outputs('Compose_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}\"\n    },\n    {\n      \"type\": \"Input.Number\",\n      \"id\": \"actualHours\",\n      \"placeholder\": \"p. ej., 1.5\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Enviar\"\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+               "body/body/updateMessage": "Thanks for your response!",
+               "body/body/recipient/to": "caejaen@pancanal.com"
+              },
+              "host": {
+               "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+               "connectionName": "shared_teams-2",
+               "operationId": "PostCardAndWaitForResponse"
+              },
+              "authentication": "@parameters('$authentication')"
+             }
+            }
+           },
+           "runAfter": {
+            "Post_adaptive_card_and_wait_for_a_response_6": [
+             "Succeeded",
+             "Skipped"
+            ],
+            "Set_variable_0_false": [
+             "Succeeded",
+             "Skipped"
+            ]
+           },
+           "else": {
+            "actions": {
+             "Update_a_row_1_2": {
+              "metadata": {
+               "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+               "tableId": "@concat('AutoTable')",
+               "01SXXURKAI6HENH2CDJVE2TAVSZQOQTV74": "/Documents/MARCACIONES PRUEBA/TimeSheetExport_2025-11-4_TO_2025-11-4_TEAM_1bfbb03f-b901-40b7-a1d9-cfdb918d13d3_014970fe806040539060ef5f2333218e (2).xlsx"
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+               "parameters": {
+                "source": "me",
+                "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                "table": "@concat('AutoTable')",
+                "idColumn": "Id",
+                "id": "@items('Apply_to_each')?['Id']",
+                "item": {
+                 "Clock Out Time": "@{formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    930,\n    'minute'\n  ),\n  'M/d/yyyy h:mm tt'\n)\n\n}"
+                }
+               },
+               "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                "connectionName": "shared_excelonlinebusiness-7",
+                "operationId": "PatchItem"
+               },
+               "authentication": "@parameters('$authentication')"
+              }
+             }
+            }
+           },
+           "expression": {
+            "or": [
+             {
+              "equals": [
+               "@or(\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response')?['body/data/response'], 'yes'),\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_6')?['body/data/response'], 'yes')\r\n)",
+               true
+              ]
+             }
+            ]
+           },
+           "metadata": {
+            "operationMetadataId": "a77243d6-a9d4-418b-bbee-7eca7176b29b"
+           },
+           "type": "If"
+          }
+         }
+        },
+        "expression": {
+         "and": [
+          {
+           "equals": [
+            "@toLower(trim(coalesce(items('Apply_to_each')?['Change'], '')))",
+            "a"
+           ]
+          }
+         ]
+        },
+        "type": "If"
+       }
+      },
+      "runAfter": {
+       "EmptyBreak": [
+        "Succeeded"
+       ]
+      },
+      "else": {
+       "actions": {
+        "VacHrsLCS": {
+         "actions": {
+          "DayOff": {
+           "actions": {
+            "Update_a_row_5": {
+             "type": "OpenApiConnection",
+             "inputs": {
+              "parameters": {
+               "source": "me",
+               "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+               "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+               "table": "@concat('AutoTable')",
+               "idColumn": "Id",
+               "id": "@items('Apply_to_each')?['Id']",
+               "item": {
+                "Notes": "Día Libre"
+               }
+              },
+              "host": {
+               "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+               "connectionName": "shared_excelonlinebusiness-1",
+               "operationId": "PatchItem"
+              },
+              "authentication": "@parameters('$authentication')"
+             }
+            }
+           },
+           "else": {
+            "actions": {
+             "Compose6": {
+              "type": "Compose",
+              "inputs": "@concat(split(items('Apply_to_each')?['Employee Name'], ' -')[0], '@pancanal.com')"
+             },
+             "Post_adaptive_card_and_wait_for_a_response_4": {
+              "runAfter": {
+               "Compose6": [
+                "Succeeded"
+               ]
+              },
+              "type": "OpenApiConnectionWebhook",
+              "inputs": {
+               "parameters": {
+                "poster": "Flow bot",
+                "location": "Chat with Flow bot",
+                "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"El colaborador @{trim(outputs('Compose6'))} no realizó una marcación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. Por favor, indique el motivo y especifique si el colaborador se encuentra de vacaciones.\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Vacaciones\",\n      \"data\": {\n        \"response\": \"8Hrs LCS/Vacaciones\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Capacitación\",\n      \"data\": {\n        \"response\": \"Capacitación\"\n      }\n    },{\n      \"type\": \"Action.Submit\",\n      \"title\": \"Día Libre\",\n      \"data\": {\n        \"response\": \"Día Libre\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Otro\",\n      \"data\": {\n        \"response\": \"Otro\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+                "body/body/updateMessage": "Thanks for your response!",
+                "body/body/recipient/to": "caejaen@pancanal.com"
+               },
+               "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                "connectionName": "shared_teams-2",
+                "operationId": "PostCardAndWaitForResponse"
+               },
+               "authentication": "@parameters('$authentication')"
+              }
+             },
+             "Condition_3": {
+              "actions": {
+               "Update_a_row": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                 "parameters": {
+                  "source": "me",
+                  "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                  "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                  "table": "@concat('AutoTable')",
+                  "idColumn": "Id",
+                  "id": "@items('Apply_to_each')?['Id']",
+                  "item": {
+                   "Clock In Time": "@items('Apply_to_each')?['Shift Start Time']",
+                   "Clock Out Time": "@items('Apply_to_each')?['Shift End Time']",
+                   "Notes": "@{outputs('Post_adaptive_card_and_wait_for_a_response_4')?['body/data/response']}"
+                  }
+                 },
+                 "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                  "connectionName": "shared_excelonlinebusiness-1",
+                  "operationId": "PatchItem"
+                 },
+                 "authentication": "@parameters('$authentication')"
+                }
+               }
+              },
+              "runAfter": {
+               "Post_adaptive_card_and_wait_for_a_response_4": [
+                "Succeeded"
+               ]
+              },
+              "else": {
+               "actions": {
+                "Post_adaptive_card_and_wait_for_a_response_5": {
+                 "type": "OpenApiConnectionWebhook",
+                 "inputs": {
+                  "parameters": {
+                   "poster": "Flow bot",
+                   "location": "Chat with Flow bot",
+                   "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Por favor, escribe el motivo de la ausencia de marcación de @{trim(outputs('Compose6'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}.\",\n      \"wrap\": true\n    },\n    {\n      \"type\": \"Input.Text\",\n      \"id\": \"actualState\",\n      \"placeholder\": \"Ejemplo: Enfermedad...\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Enviar\"\n    }\n  ],\n  \"version\": \"1.4\"\n}\n",
+                   "body/body/updateMessage": "Thanks for your response!",
+                   "body/body/recipient/to": "caejaen@pancanal.com"
+                  },
+                  "host": {
+                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                   "connectionName": "shared_teams-2",
+                   "operationId": "PostCardAndWaitForResponse"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                 }
+                },
+                "Compose_7": {
+                 "runAfter": {
+                  "Post_adaptive_card_and_wait_for_a_response_5": [
+                   "Succeeded"
+                  ]
+                 },
+                 "type": "Compose",
+                 "inputs": "@body('Post_adaptive_card_and_wait_for_a_response_5')?['data']?['actualState']"
+                },
+                "Update_a_row_3": {
+                 "runAfter": {
+                  "Compose_7": [
+                   "Succeeded"
+                  ]
+                 },
+                 "type": "OpenApiConnection",
+                 "inputs": {
+                  "parameters": {
+                   "source": "me",
+                   "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                   "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                   "table": "@concat('AutoTable')",
+                   "idColumn": "Id",
+                   "id": "@items('Apply_to_each')?['Id']",
+                   "item": {
+                    "Notes": "@{outputs('Compose_7')}"
+                   }
+                  },
+                  "host": {
+                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                   "connectionName": "shared_excelonlinebusiness-1",
+                   "operationId": "PatchItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                 }
+                }
+               }
+              },
+              "expression": {
+               "and": [
+                {
+                 "not": {
+                  "equals": [
+                   "@outputs('Post_adaptive_card_and_wait_for_a_response_4')?['body/data/response']",
+                   "Otro"
+                  ]
+                 }
+                }
+               ]
+              },
+              "type": "If"
+             }
+            }
+           },
+           "expression": {
+            "and": [
+             {
+              "equals": [
+               "@items('Apply_to_each')?['DayOff']",
+               "yes"
+              ]
+             }
+            ]
+           },
+           "type": "If"
+          }
+         },
+         "else": {
+          "actions": {
+           "DayOffHrsExtr2": {
+            "actions": {
+             "Update_a_row_4_1": {
+              "type": "OpenApiConnection",
+              "inputs": {
+               "parameters": {
+                "source": "me",
+                "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                "table": "@concat('AutoTable')",
+                "idColumn": "Id",
+                "id": "@items('Apply_to_each')?['Id']",
+                "item": {
+                 "Hours Worked Past Scheduled Shift": "Horas extras",
+                 "Notes": "@{concat(\r\n  formatNumber(\r\n    float(replace(coalesce(items('Apply_to_each')?['Hours Worked'],'0'),',','.')),\r\n    '0.00'\r\n   ),\r\n  ' Hrs Extras'\r\n)}"
+                }
+               },
+               "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                "connectionName": "shared_excelonlinebusiness-1",
+                "operationId": "PatchItem"
+               },
+               "authentication": "@parameters('$authentication')"
+              }
+             }
+            },
+            "else": {
+             "actions": {
+              "LessThat8Hrs": {
+               "actions": {
+                "Compose_1_1": {
+                 "metadata": {
+                  "operationMetadataId": "3a3637df-2ca0-4646-b8dc-19454a67198e"
+                 },
+                 "type": "Compose",
+                 "inputs": "@{concat(split(items('Apply_to_each')?['Employee Name'], ' -')[0], '@pancanal.com')}\n"
+                },
+                "Post_adaptive_card_and_wait_for_a_response_3": {
+                 "runAfter": {
+                  "Set_variable_6": [
+                   "Succeeded"
+                  ]
+                 },
+                 "limit": {
+                  "timeout": "PT1H"
+                 },
+                 "metadata": {
+                  "operationMetadataId": "fcc01062-857a-4990-985a-1cd35bd6d469"
+                 },
+                 "type": "OpenApiConnectionWebhook",
+                 "inputs": {
+                  "parameters": {
+                   "poster": "Flow bot",
+                   "location": "Chat with Flow bot",
+                   "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Hola, registraste menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si tenías horas de LCS el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Sí\",\n      \"data\": {\n        \"response\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"No\",\n      \"data\": {\n        \"response\": \"no\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}\n",
+                   "body/body/updateMessage": "Thanks for your response!",
+                   "body/body/recipient/to": "@trim(outputs('Compose_1_1'))"
+                  },
+                  "host": {
+                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                   "connectionName": "shared_teams-2",
+                   "operationId": "PostCardAndWaitForResponse"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                 }
+                },
+                "ConfirmVacation": {
+                 "actions": {
+                  "Post_adaptive_card_and_wait_for_a_response_1_1": {
+                   "runAfter": {
+                    "Set_variable_8": [
+                     "Succeeded"
+                    ]
+                   },
+                   "limit": {
+                    "timeout": "PT1H"
+                   },
+                   "metadata": {
+                    "operationMetadataId": "e43809c8-5c6e-4ef6-a59c-a41a0b68b6df"
+                   },
+                   "type": "OpenApiConnectionWebhook",
+                   "inputs": {
+                    "parameters": {
+                     "poster": "Flow bot",
+                     "location": "Chat with Flow bot",
+                     "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Por favor, ingresa cuántas horas de LCS tenías el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}\"\n    },\n    {\n      \"type\": \"Input.Number\",\n      \"id\": \"actualHours1\",\n      \"placeholder\": \"p. ej., 1.5\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Enviar\"\n    }\n  ],\n  \"version\": \"1.4\"\n}\n",
+                     "body/body/updateMessage": "Thanks for your response!",
+                     "body/body/recipient/to": "@trim(outputs('Compose_1_1'))"
+                    },
+                    "host": {
+                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                     "connectionName": "shared_teams-2",
+                     "operationId": "PostCardAndWaitForResponse"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                   }
+                  },
+                  "Compose_3": {
+                   "runAfter": {
+                    "Set_variable_9": [
+                     "Succeeded"
+                    ]
+                   },
+                   "metadata": {
+                    "operationMetadataId": "937fd661-7807-42b2-b4b3-c2c477bf698d"
+                   },
+                   "type": "Compose",
+                   "inputs": "@concat(\r\n  body('Post_adaptive_card_and_wait_for_a_response_1_1')?['data']?['actualHours1'], \r\n  ' horas LCS'\r\n)\r\n"
+                  },
+                  "Update_a_row_1_1_1": {
+                   "runAfter": {
+                    "Compose_3_1": [
+                     "Succeeded"
+                    ]
+                   },
+                   "metadata": {
+                    "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+                    "tableId": "@concat('AutoTable')"
+                   },
+                   "type": "OpenApiConnection",
+                   "inputs": {
+                    "parameters": {
+                     "source": "me",
+                     "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                     "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                     "table": "@concat('AutoTable')",
+                     "idColumn": "Id",
+                     "id": "@items('Apply_to_each')?['Id']",
+                     "item": {
+                      "Notes": "@{outputs('Compose_3_1')}"
+                     }
+                    },
+                    "host": {
+                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                     "connectionName": "shared_excelonlinebusiness",
+                     "operationId": "PatchItem"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                   }
+                  },
+                  "Set_variable_8": {
+                   "metadata": {
+                    "operationMetadataId": "0dc0ebcd-2d58-4b4f-820b-2b045ba145e0"
+                   },
+                   "type": "SetVariable",
+                   "inputs": {
+                    "name": "variable11",
+                    "value": true
+                   }
+                  },
+                  "Set_variable_9": {
+                   "runAfter": {
+                    "Post_adaptive_card_and_wait_for_a_response_1_1": [
+                     "Succeeded"
+                    ]
+                   },
+                   "metadata": {
+                    "operationMetadataId": "7d6c8e15-dc2a-4b26-8664-9ed3a55ed720"
+                   },
+                   "type": "SetVariable",
+                   "inputs": {
+                    "name": "variable11",
+                    "value": false
+                   }
+                  },
+                  "Do_until_4": {
+                   "actions": {
+                    "Delay_4": {
+                     "metadata": {
+                      "operationMetadataId": "a6a42ec3-2563-427b-a2a8-1e07fd291fe5"
+                     },
+                     "type": "Wait",
+                     "inputs": {
+                      "interval": {
+                       "count": 1,
+                       "unit": "Minute"
+                      }
+                     }
+                    }
+                   },
+                   "runAfter": {
+                    "Set_variable_8": [
+                     "Succeeded"
+                    ]
+                   },
+                   "expression": "@equals(variables('variable11'),false)",
+                   "limit": {
+                    "count": 2,
+                    "timeout": "PT5M"
+                   },
+                   "metadata": {
+                    "operationMetadataId": "a67a3e41-ec10-423a-8b10-74b41277909b"
+                   },
+                   "type": "Until"
+                  },
+                  "Condition_1_2_1": {
+                   "actions": {},
+                   "runAfter": {
+                    "Do_until_4": [
+                     "Succeeded",
+                     "TimedOut"
+                    ]
+                   },
+                   "else": {
+                    "actions": {
+                     "Post_message_in_a_chat_or_channel_5": {
+                      "metadata": {
+                       "operationMetadataId": "238dadf2-7a79-4d62-bdb4-9f6972b34ad1"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                       "parameters": {
+                        "poster": "Flow bot",
+                        "location": "Chat with Flow bot",
+                        "body/recipient": "caejaen@pancanal.com",
+                        "body/messageBody": "<p class=\"editor-paragraph\">El colaborador @{trim(outputs('Compose_1_1'))} no ha ingresado cuántas horas de LCS tenía el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>"
+                       },
+                       "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                        "connectionName": "shared_teams-2",
+                        "operationId": "PostMessageToConversation"
+                       },
+                       "authentication": "@parameters('$authentication')"
+                      }
+                     }
+                    }
+                   },
+                   "expression": {
+                    "and": [
+                     {
+                      "equals": [
+                       "@variables('variable11')",
+                       false
+                      ]
+                     }
+                    ]
+                   },
+                   "metadata": {
+                    "operationMetadataId": "e44c2a17-00d1-4a4e-bdc2-28d0a4f1150d"
+                   },
+                   "type": "If"
+                  },
+                  "Post_adaptive_card_and_wait_for_a_response_1_1_1": {
+                   "runAfter": {
+                    "Post_adaptive_card_and_wait_for_a_response_1_1": [
+                     "TimedOut"
+                    ]
+                   },
+                   "metadata": {
+                    "operationMetadataId": "e43809c8-5c6e-4ef6-a59c-a41a0b68b6df"
+                   },
+                   "type": "OpenApiConnectionWebhook",
+                   "inputs": {
+                    "parameters": {
+                     "poster": "Flow bot",
+                     "location": "Chat with Flow bot",
+                     "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Por favor, ingresa cuántas horas de LCS tenía @{trim(outputs('Compose_1_1'))} el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}\"\n    },\n    {\n      \"type\": \"Input.Number\",\n      \"id\": \"actualHours1\",\n      \"placeholder\": \"p. ej., 1.5\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Enviar\"\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+                     "body/body/updateMessage": "Thanks for your response!",
+                     "body/body/recipient/to": "caejaen@pancanal.com"
+                    },
+                    "host": {
+                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                     "connectionName": "shared_teams-2",
+                     "operationId": "PostCardAndWaitForResponse"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                   }
+                  },
+                  "Compose_3_1": {
+                   "runAfter": {
+                    "Post_adaptive_card_and_wait_for_a_response_1_1_1": [
+                     "Succeeded"
+                    ]
+                   },
+                   "metadata": {
+                    "operationMetadataId": "937fd661-7807-42b2-b4b3-c2c477bf698d"
+                   },
+                   "type": "Compose",
+                   "inputs": "@concat(\r\n  body('Post_adaptive_card_and_wait_for_a_response_1_1_1')?['data']?['actualHours1'], \r\n  ' horas LCS'\r\n)\r\n"
+                  },
+                  "Update_a_row_1_1_1_1": {
+                   "runAfter": {
+                    "Compose_3": [
+                     "Succeeded"
+                    ]
+                   },
+                   "metadata": {
+                    "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+                    "tableId": "@concat('AutoTable')"
+                   },
+                   "type": "OpenApiConnection",
+                   "inputs": {
+                    "parameters": {
+                     "source": "me",
+                     "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                     "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                     "table": "@concat('AutoTable')",
+                     "idColumn": "Id",
+                     "id": "@items('Apply_to_each')?['Id']",
+                     "item": {
+                      "Notes": "@{outputs('Compose_3')}"
+                     }
+                    },
+                    "host": {
+                     "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                     "connectionName": "shared_excelonlinebusiness-1",
+                     "operationId": "PatchItem"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                   }
+                  },
+                  "Delay_8": {
+                   "runAfter": {
+                    "Update_a_row_1_1_1": [
+                     "Succeeded",
+                     "Skipped"
+                    ],
+                    "Update_a_row_1_1_1_1": [
+                     "Succeeded",
+                     "Skipped"
+                    ]
+                   },
+                   "type": "Wait",
+                   "inputs": {
+                    "interval": {
+                     "count": 1,
+                     "unit": "Minute"
+                    }
+                   }
+                  }
+                 },
+                 "runAfter": {
+                  "Post_adaptive_card_and_wait_for_a_response_3_2": [
+                   "Succeeded",
+                   "Skipped"
+                  ],
+                  "Set_variable_7": [
+                   "Succeeded",
+                   "Skipped"
+                  ]
+                 },
+                 "else": {
+                  "actions": {
+                   "ConfirmCapacitación": {
+                    "actions": {
+                     "Update_a_row_1_1_3": {
+                      "metadata": {
+                       "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+                       "tableId": "@concat('AutoTable')"
+                      },
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                       "parameters": {
+                        "source": "me",
+                        "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                        "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                        "table": "@concat('AutoTable')",
+                        "idColumn": "Id",
+                        "id": "@items('Apply_to_each')?['Id']",
+                        "item": {
+                         "Clock In Time": "@formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    420,\n    'minute'\n  ),\n  'h:mm tt'\n)\n",
+                         "Clock Out Time": "@formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    930,\n    'minute'\n  ),\n  'M/d/yyyy h:mm tt'\n)\n\n",
+                         "Notes": "Capacitación"
+                        }
+                       },
+                       "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                        "connectionName": "shared_excelonlinebusiness-2",
+                        "operationId": "PatchItem"
+                       },
+                       "authentication": "@parameters('$authentication')"
+                      }
+                     }
+                    },
+                    "runAfter": {
+                     "Post_adaptive_card_and_wait_for_a_response_3_1_1": [
+                      "Succeeded",
+                      "Skipped"
+                     ],
+                     "Set_variable_11": [
+                      "Succeeded",
+                      "Skipped"
+                     ]
+                    },
+                    "else": {
+                     "actions": {
+                      "Post_adaptive_card_and_wait_for_a_response_2_4": {
+                       "metadata": {
+                        "operationMetadataId": "83ea7fcd-4164-4a94-b5f1-ff2abb5755b2"
+                       },
+                       "type": "OpenApiConnectionWebhook",
+                       "inputs": {
+                        "parameters": {
+                         "poster": "Flow bot",
+                         "location": "Chat with Flow bot",
+                         "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"El/la empleado/a @{items('Apply_to_each')?['Employee Name']} confirmó que no tomó horas LCS o de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}, pero su total de horas trabajadas es menor a 8. Por favor, comunícate con él/ella para confirmar los siguientes pasos.\",\n      \"wrap\": true,\n      \"weight\": \"Bolder\",\n      \"size\": \"Medium\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Usar hora de salida por defecto\",\n      \"data\": {\n        \"decision\": \"usar_hora_por_defecto\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Lo corregiré manualmente\",\n      \"data\": {\n        \"decision\": \"corregir_manual\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}\n\n",
+                         "body/body/updateMessage": "Thanks for your response!",
+                         "body/body/recipient/to": "caejaen@pancanal.com"
+                        },
+                        "host": {
+                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                         "connectionName": "shared_teams-2",
+                         "operationId": "PostCardAndWaitForResponse"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                       }
+                      },
+                      "DefaultVsManual_1": {
+                       "actions": {
+                        "Update_a_row_1_2_2": {
+                         "metadata": {
+                          "operationMetadataId": "f488fb5c-32bd-4c48-a1ed-4b5096db59bc",
+                          "tableId": "@concat('AutoTable')"
+                         },
+                         "type": "OpenApiConnection",
+                         "inputs": {
+                          "parameters": {
+                           "source": "me",
+                           "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+                           "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+                           "table": "@concat('AutoTable')",
+                           "idColumn": "Id",
+                           "id": "@items('Apply_to_each')?['Id']",
+                           "item": {
+                            "Clock Out Time": "@{formatDateTime(\n  addToTime(\n    addDays('1899-12-30', int(items('Apply_to_each')?['Date'])),\n    930,\n    'minute'\n  ),\n  'M/d/yyyy h:mm tt'\n)}"
+                           }
+                          },
+                          "host": {
+                           "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                           "connectionName": "shared_excelonlinebusiness-1",
+                           "operationId": "PatchItem"
+                          },
+                          "authentication": "@parameters('$authentication')"
+                         }
+                        }
+                       },
+                       "runAfter": {
+                        "Post_adaptive_card_and_wait_for_a_response_2_4": [
+                         "Succeeded"
+                        ]
+                       },
+                       "else": {
+                        "actions": {}
+                       },
+                       "expression": {
+                        "and": [
+                         {
+                          "equals": [
+                           "@body('Post_adaptive_card_and_wait_for_a_response_2_4')",
+                           "usar_hora_por_defecto"
+                          ]
+                         }
+                        ]
+                       },
+                       "metadata": {
+                        "operationMetadataId": "e1469cce-a1ef-407d-9fa8-f495603b2327"
+                       },
+                       "type": "If"
+                      }
+                     }
+                    },
+                    "expression": {
+                     "or": [
+                      {
+                       "equals": [
+                        "@or(\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3_1_1')?['body/data/response'], 'yes'),\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3_1')?['body/data/response'], 'yes')\r\n)",
+                        true
+                       ]
+                      }
+                     ]
+                    },
+                    "metadata": {
+                     "operationMetadataId": "4df7b545-de94-47e5-92a2-88543fa9289a"
+                    },
+                    "type": "If"
+                   },
+                   "Post_adaptive_card_and_wait_for_a_response_3_1": {
+                    "runAfter": {
+                     "Set_variable_10": [
+                      "Succeeded"
+                     ]
+                    },
+                    "limit": {
+                     "timeout": "PT1H"
+                    },
+                    "metadata": {
+                     "operationMetadataId": "fcc01062-857a-4990-985a-1cd35bd6d469"
+                    },
+                    "type": "OpenApiConnectionWebhook",
+                    "inputs": {
+                     "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Chat with Flow bot",
+                      "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Hola, registraste menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si tenías horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Sí\",\n      \"data\": {\n        \"response\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"No\",\n      \"data\": {\n        \"response\": \"no\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}\n",
+                      "body/body/updateMessage": "Thanks for your response!",
+                      "body/body/recipient/to": "@trim(outputs('Compose_1_1'))"
+                     },
+                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                      "connectionName": "shared_teams-2",
+                      "operationId": "PostCardAndWaitForResponse"
+                     },
+                     "authentication": "@parameters('$authentication')"
+                    }
+                   },
+                   "Set_variable_10": {
+                    "metadata": {
+                     "operationMetadataId": "044975b8-8fab-46f7-b94a-2e4795987c82"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                     "name": "variable31",
+                     "value": true
+                    }
+                   },
+                   "Set_variable_11": {
+                    "runAfter": {
+                     "Post_adaptive_card_and_wait_for_a_response_3_1": [
+                      "Succeeded"
+                     ]
+                    },
+                    "metadata": {
+                     "operationMetadataId": "62484f05-fe66-4a92-bc5f-77e62959fe1c"
+                    },
+                    "type": "SetVariable",
+                    "inputs": {
+                     "name": "variable31",
+                     "value": false
+                    }
+                   },
+                   "Do_until_5": {
+                    "actions": {
+                     "Delay_5": {
+                      "metadata": {
+                       "operationMetadataId": "046e4281-5f20-4dbd-860e-997cc83add4c"
+                      },
+                      "type": "Wait",
+                      "inputs": {
+                       "interval": {
+                        "count": 1,
+                        "unit": "Minute"
+                       }
+                      }
+                     }
+                    },
+                    "runAfter": {
+                     "Set_variable_10": [
+                      "Succeeded"
+                     ]
+                    },
+                    "expression": "@equals(variables('variable31'),false)",
+                    "limit": {
+                     "count": 2,
+                     "timeout": "PT5M"
+                    },
+                    "metadata": {
+                     "operationMetadataId": "51b149b3-6f87-43b8-a7c6-b3d9c37f389e"
+                    },
+                    "type": "Until"
+                   },
+                   "Condition_1_2_1_1": {
+                    "actions": {},
+                    "runAfter": {
+                     "Do_until_5": [
+                      "Succeeded",
+                      "TimedOut"
+                     ]
+                    },
+                    "else": {
+                     "actions": {
+                      "Post_message_in_a_chat_or_channel_6": {
+                       "metadata": {
+                        "operationMetadataId": "be4b775b-e306-4066-815f-f09ffcc89c8c"
+                       },
+                       "type": "OpenApiConnection",
+                       "inputs": {
+                        "parameters": {
+                         "poster": "Flow bot",
+                         "location": "Chat with Flow bot",
+                         "body/recipient": "caejaen@pancanal.com",
+                         "body/messageBody": "<p class=\"editor-paragraph\">El colaborador @{trim(outputs('Compose_1_1'))} no ha confirmado si tenía horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}.</p>"
+                        },
+                        "host": {
+                         "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                         "connectionName": "shared_teams-2",
+                         "operationId": "PostMessageToConversation"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                       }
+                      }
+                     }
+                    },
+                    "expression": {
+                     "and": [
+                      {
+                       "equals": [
+                        "@variables('variable31')",
+                        false
+                       ]
+                      }
+                     ]
+                    },
+                    "metadata": {
+                     "operationMetadataId": "c06f4069-2eb5-4d66-baa0-614efbe36e36"
+                    },
+                    "type": "If"
+                   },
+                   "Post_adaptive_card_and_wait_for_a_response_3_1_1": {
+                    "runAfter": {
+                     "Post_adaptive_card_and_wait_for_a_response_3_1": [
+                      "TimedOut"
+                     ]
+                    },
+                    "metadata": {
+                     "operationMetadataId": "fcc01062-857a-4990-985a-1cd35bd6d469"
+                    },
+                    "type": "OpenApiConnectionWebhook",
+                    "inputs": {
+                     "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Chat with Flow bot",
+                      "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Hola, @{trim(outputs('Compose_1_1'))} registró menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. ¿Puedes confirmar si @{trim(outputs('Compose_1_1'))} tenía horas de capacitación el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Sí\",\n      \"data\": {\n        \"response\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"No\",\n      \"data\": {\n        \"response\": \"no\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+                      "body/body/updateMessage": "Thanks for your response!",
+                      "body/body/recipient/to": "caejaen@pancanal.com"
+                     },
+                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                      "connectionName": "shared_teams-2",
+                      "operationId": "PostCardAndWaitForResponse"
+                     },
+                     "authentication": "@parameters('$authentication')"
+                    }
+                   }
+                  }
+                 },
+                 "expression": {
+                  "or": [
+                   {
+                    "equals": [
+                     "@or(\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3_2')?['body/data/response'], 'yes'),\r\n  equals(outputs('Post_adaptive_card_and_wait_for_a_response_3')?['body/data/response'], 'yes')\r\n)",
+                     true
+                    ]
+                   }
+                  ]
+                 },
+                 "metadata": {
+                  "operationMetadataId": "58d71cd8-b824-4f57-a5f2-03fa3bdf8ca2"
+                 },
+                 "type": "If"
+                },
+                "Set_variable_6": {
+                 "runAfter": {
+                  "Compose_1_1": [
+                   "Succeeded"
+                  ]
+                 },
+                 "metadata": {
+                  "operationMetadataId": "e6b7d667-4b11-49d8-b1d8-7c658c96ebd5"
+                 },
+                 "type": "SetVariable",
+                 "inputs": {
+                  "name": "variable3",
+                  "value": true
+                 }
+                },
+                "Set_variable_7": {
+                 "runAfter": {
+                  "Post_adaptive_card_and_wait_for_a_response_3": [
+                   "Succeeded"
+                  ]
+                 },
+                 "metadata": {
+                  "operationMetadataId": "acc325f0-01f3-41bd-ae5b-0905911af6d3"
+                 },
+                 "type": "SetVariable",
+                 "inputs": {
+                  "name": "variable3",
+                  "value": false
+                 }
+                },
+                "Do_until_3": {
+                 "actions": {
+                  "Delay_3": {
+                   "metadata": {
+                    "operationMetadataId": "c78ce09c-5557-44f8-801c-2be7b3a45edf"
+                   },
+                   "type": "Wait",
+                   "inputs": {
+                    "interval": {
+                     "count": 1,
+                     "unit": "Minute"
+                    }
+                   }
+                  }
+                 },
+                 "runAfter": {
+                  "Set_variable_6": [
+                   "Succeeded"
+                  ]
+                 },
+                 "expression": "@equals(variables('variable3'),false)",
+                 "limit": {
+                  "count": 2,
+                  "timeout": "PT5M"
+                 },
+                 "metadata": {
+                  "operationMetadataId": "b7cb81a4-3184-4a67-bce0-98810013133a"
+                 },
+                 "type": "Until"
+                },
+                "Condition_1_2": {
+                 "actions": {},
+                 "runAfter": {
+                  "Do_until_3": [
+                   "Succeeded",
+                   "TimedOut"
+                  ]
+                 },
+                 "else": {
+                  "actions": {
+                   "Post_message_in_a_chat_or_channel_4": {
+                    "metadata": {
+                     "operationMetadataId": "37b52924-ccb9-4fb6-8c6a-1a2829ba4d43"
+                    },
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                     "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Chat with Flow bot",
+                      "body/recipient": "caejaen@pancanal.com",
+                      "body/messageBody": "<p class=\"editor-paragraph\">El colaborador @{trim(outputs('Compose_1_1'))} no ha confirmado si tenía horas de LCS el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')} .</p>"
+                     },
+                     "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                      "connectionName": "shared_teams-2",
+                      "operationId": "PostMessageToConversation"
+                     },
+                     "authentication": "@parameters('$authentication')"
+                    }
+                   }
+                  }
+                 },
+                 "expression": {
+                  "and": [
+                   {
+                    "equals": [
+                     "@variables('variable3')",
+                     false
+                    ]
+                   }
+                  ]
+                 },
+                 "metadata": {
+                  "operationMetadataId": "53c03c79-d2a4-4998-bcc3-9d3ba38bec0d"
+                 },
+                 "type": "If"
+                },
+                "Post_adaptive_card_and_wait_for_a_response_3_2": {
+                 "runAfter": {
+                  "Post_adaptive_card_and_wait_for_a_response_3": [
+                   "TimedOut"
+                  ]
+                 },
+                 "metadata": {
+                  "operationMetadataId": "fcc01062-857a-4990-985a-1cd35bd6d469"
+                 },
+                 "type": "OpenApiConnectionWebhook",
+                 "inputs": {
+                  "parameters": {
+                   "poster": "Flow bot",
+                   "location": "Chat with Flow bot",
+                   "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Hola, @{trim(outputs('Compose_1_1'))} registró menos de 8 horas el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}. \n¿@{trim(outputs('Compose_1_1'))} tenía horas de LCS el @{formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')}?\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Sí\",\n      \"data\": {\n        \"response\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"No\",\n      \"data\": {\n        \"response\": \"no\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+                   "body/body/updateMessage": "Thanks for your response!",
+                   "body/body/recipient/to": "caejaen@pancanal.com"
+                  },
+                  "host": {
+                   "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                   "connectionName": "shared_teams-2",
+                   "operationId": "PostCardAndWaitForResponse"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                 }
+                }
+               },
+               "else": {
+                "actions": {}
+               },
+               "expression": {
+                "and": [
+                 {
+                  "less": [
+                   "@sub(\r\n  float(items('Apply_to_each')?['Hours Worked']),\r\n  float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n)",
+                   7.5
+                  ]
+                 },
+                 {
+                  "not": {
+                   "equals": [
+                    "@toLower(trim(coalesce(items('Apply_to_each')?['Change'], '')))",
+                    "a"
+                   ]
+                  }
+                 }
+                ]
+               },
+               "metadata": {
+                "operationMetadataId": "5a0e72ab-540a-4958-ad49-1a164602ebc2"
+               },
+               "type": "If"
+              }
+             }
+            },
+            "expression": {
+             "and": [
+              {
+               "equals": [
+                "@items('Apply_to_each')?['DayOff']",
+                "yes"
+               ]
+              }
+             ]
+            },
+            "type": "If"
+           }
+          }
+         },
+         "expression": {
+          "and": [
+           {
+            "equals": [
+             "@AND(\r\n  empty(items('Apply_to_each')?['Clock In Time']),\r\n  empty(items('Apply_to_each')?['Clock Out Time'])\r\n)",
+             "@true"
+            ]
+           }
+          ]
+         },
+         "type": "If"
+        }
+       }
+      },
+      "expression": {
+       "and": [
+        {
+         "greaterOrEquals": [
+          "@sub(\r\n  float(items('Apply_to_each')?['Hours Worked']),\r\n  float(items('Apply_to_each')?['Breaks Hours Taken'])\r\n)",
+          9
+         ]
+        }
+       ]
+      },
+      "metadata": {
+       "operationMetadataId": "4279faf3-94c3-4b20-8e7c-5a65c85b7649"
+      },
+      "type": "If"
+     },
+     "Append_to_array_variable": {
+      "runAfter": {
+       "Append_to_array_variable_1": [
+        "Succeeded"
+       ]
+      },
+      "metadata": {
+       "operationMetadataId": "2f896d27-a45c-44f1-9bef-6ab57cc8142e"
+      },
+      "type": "AppendToArrayVariable",
+      "inputs": {
+       "name": "Fechas",
+       "value": "@formatDateTime(addDays('1899-12-30', int(items('Apply_to_each')?['Date'])), 'M/d/yyyy')"
+      }
+     },
+     "Append_to_array_variable_1": {
+      "runAfter": {
+       "Wrkd-Break": [
+        "Succeeded"
+       ]
+      },
+      "type": "AppendToArrayVariable",
+      "inputs": {
+       "name": "Errores",
+       "value": "@items('Apply_to_each')?['Id']"
+      }
+     }
+    },
+    "runAfter": {
+     "List_rows_present_in_a_table_1": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "31d5c119-8716-4c3e-952e-8830b0ece378"
+    },
+    "type": "Foreach"
+   },
+   "Get_file_content": {
+    "runAfter": {
+     "Move_or_rename_a_file": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "ade7142f-8e37-4ae5-b543-04a28688b976"
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "id": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "inferContentType": true
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+      "connectionName": "shared_onedriveforbusiness",
+      "operationId": "GetFileContent"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Get_tables": {
+    "runAfter": {
+     "Delay_6": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "11d803b7-96c7-4314-ab58-622fd1cbf4e4",
+     "tableId": null
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness",
+      "operationId": "GetTables"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Finalizar": {
+    "runAfter": {
+     "AutoManual": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "8a7e5550-f516-464e-8e83-20ae74b71e79"
+    },
+    "type": "Terminate",
+    "inputs": {
+     "runStatus": "Succeeded"
+    }
+   },
+   "Inicializar_variable_de_Fechas": {
+    "runAfter": {
+     "Initialize_variable11": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "5d45410a-8d48-4093-9b0e-6c550433f058"
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "Fechas",
+       "type": "array"
+      }
+     ]
+    }
+   },
+   "Compose_5": {
+    "runAfter": {
+     "Apply_to_each": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "bdfd5fc9-f4bd-4a20-a699-bab4bae96b95"
+    },
+    "type": "Compose",
+    "inputs": "@join(union(variables('Fechas'), variables('Fechas')), ', ')"
+   },
+   "Initialize_variable0": {
+    "runAfter": {
+     "List_rows_present_in_a_table": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "b31f0b57-85e9-4053-bdc4-a1d71f773a3d"
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "variable0",
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    }
+   },
+   "Initialize_variable1": {
+    "runAfter": {
+     "Initialize_variable0": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "b0690b5b-d0cb-4c67-aa30-7d434b5af315"
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "variable1",
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    }
+   },
+   "Initialize_variable23": {
+    "runAfter": {
+     "Initialize_variable1": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "30c8390e-b59b-4748-b8e1-7d9faf24ea88"
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "variable23",
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    }
+   },
+   "Initialize_variable3": {
+    "runAfter": {
+     "Initialize_variable23": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "d3668e6a-4805-4737-93b5-d445e960a954"
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "variable3",
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    }
+   },
+   "Initialize_variable31": {
+    "runAfter": {
+     "Initialize_variable3": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "2a96564c-9d13-4f38-b75a-9509c6d0d189"
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "variable31",
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    }
+   },
+   "Initialize_variable11": {
+    "runAfter": {
+     "Initialize_variable31": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "58b54aef-8442-4d77-ae14-29242a050509"
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "variable11",
+       "type": "boolean",
+       "value": true
+      }
+     ]
+    }
+   },
+   "Run_script_1": {
+    "runAfter": {
+     "Compose_5": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMFVBDSRQVYPGZFKXEY3OU2CEZVN"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Move_or_rename_a_file": {
+    "runAfter": {},
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "id": "@triggerOutputs()?['body/Id']",
+      "destination": "@concat(\r\n  '/Marcaciones INIE/INIE-DM/Reporte_del_',\r\n  split(\r\n    split(\r\n      last(\r\n        split(triggerOutputs()?['body/NameNoExt'], 'TimeSheetExport_')\r\n      ),\r\n      '_TO_'\r\n    )[0],\r\n    '_'\r\n  )[0],\r\n  '_To_',\r\n  split(\r\n    split(\r\n      last(\r\n        split(triggerOutputs()?['body/NameNoExt'], '_TO_')\r\n      ),\r\n      '_TEAM_'\r\n    )[0],\r\n    '_'\r\n  )[0],\r\n  '.xlsx'\r\n)\r\n",
+      "overwrite": true
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+      "connectionName": "shared_onedriveforbusiness",
+      "operationId": "MoveFile"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Idcolumn": {
+    "runAfter": {
+     "Idioma": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NME4TK5WBV43SZCIPHSDYPMWC6H3"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Post_message_in_a_chat_or_channel_7": {
+    "runAfter": {
+     "Compose_5_1": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "poster": "Flow bot",
+      "location": "Chat with Flow bot",
+      "body/recipient": "caejaen@pancanal.com",
+      "body/messageBody": "<p class=\"editor-paragraph\">Ha habido un error en el proceso de revisión de marcación @{outputs('Move_or_rename_a_file')?['body/NameNoExt']}.<br><br>El error ocurrió en la fila con el Id #@{outputs('Compose_5_1')}</p>"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+      "connectionName": "shared_teams-2",
+      "operationId": "PostMessageToConversation"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Post_message_in_a_chat_or_channel_8": {
+    "runAfter": {
+     "Get_file_content": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "poster": "Flow bot",
+      "location": "Chat with Flow bot",
+      "body/recipient": "caejaen@pancanal.com",
+      "body/messageBody": "<p class=\"editor-paragraph\">Ha iniciado el proceso de marcaciones del @{outputs('Move_or_rename_a_file')?['body/Name']}.</p>"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+      "connectionName": "shared_teams-2",
+      "operationId": "PostMessageToConversation"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Post_adaptive_card_and_wait_for_a_response_Copia": {
+    "runAfter": {
+     "Run_script": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnectionWebhook",
+    "inputs": {
+     "parameters": {
+      "poster": "Flow bot",
+      "location": "Chat with Flow bot",
+      "body/body/messageBody": "{\n  \"type\": \"AdaptiveCard\",\n  \"body\": [\n    {\n      \"type\": \"TextBlock\",\n      \"text\": \"Ha terminado el proceso de revisión de marcación del/los día/s @{outputs('Compose_5')}.¿Desea que se añada automáticamente su reporte final de marcaciones a la carpeta correspondiente, o prefiere realizar esta acción de forma manual?\",\n      \"wrap\": true\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Automáticamente\",\n      \"data\": {\n        \"response\": \"yes\"\n      }\n    },\n    {\n      \"type\": \"Action.Submit\",\n      \"title\": \"Manualmente\",\n      \"data\": {\n        \"response\": \"no\"\n      }\n    }\n  ],\n  \"version\": \"1.4\"\n}",
+      "body/body/updateMessage": "Thanks for your response!",
+      "body/body/recipient/to": "caejaen@pancanal.com"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+      "connectionName": "shared_teams-2",
+      "operationId": "PostCardAndWaitForResponse"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "AutoManual": {
+    "actions": {
+     "Copy_file": {
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "id": "@outputs('Move_or_rename_a_file')?['body/Id']",
+        "destination": "@concat(\r\n  '/Marcaciones INIE/FINALES_INIE-DM/',outputs('Move_or_rename_a_file')?['body/NameNoExt'],'(f).xlsx'\r\n  )",
+        "overwrite": true
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+        "connectionName": "shared_onedriveforbusiness",
+        "operationId": "CopyDriveFile"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     },
+     "Post_message_in_a_chat_or_channel": {
+      "runAfter": {
+       "Copy_file": [
+        "Succeeded"
+       ]
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "poster": "Flow bot",
+        "location": "Chat with Flow bot",
+        "body/recipient": "caejaen@pancanal.com",
+        "body/messageBody": "<p class=\"editor-paragraph\">Se ha movido con éxito su reporte de marcaciones del/los días @{outputs('Compose_5')}.</p>"
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+        "connectionName": "shared_teams-2",
+        "operationId": "PostMessageToConversation"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     }
+    },
+    "runAfter": {
+     "Post_adaptive_card_and_wait_for_a_response_Copia": [
+      "Succeeded"
+     ]
+    },
+    "else": {
+     "actions": {}
+    },
+    "expression": {
+     "and": [
+      {
+       "equals": [
+        "@outputs('Post_adaptive_card_and_wait_for_a_response_Copia')?['body/data/response']",
+        "yes"
+       ]
+      }
+     ]
+    },
+    "type": "If"
+   },
+   "DíasLibres": {
+    "runAfter": {
+     "Idcolumn": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMCZRCSIPIYTINFJKL3XZDZWZKP7"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Duplicados": {
+    "runAfter": {
+     "DíasLibres": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMGEE7RM4VYKB5GLTT5LXMCDUD33"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Run_script_1_1": {
+    "runAfter": {
+     "Apply_to_each": [
+      "Failed"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMFVBDSRQVYPGZFKXEY3OU2CEZVN"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Delay_6": {
+    "runAfter": {
+     "Duplicados": [
+      "Succeeded"
+     ]
+    },
+    "type": "Wait",
+    "inputs": {
+     "interval": {
+      "count": 1,
+      "unit": "Minute"
+     }
+    }
+   },
+   "Errores": {
+    "runAfter": {
+     "Inicializar_variable_de_Fechas": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "Errores",
+       "type": "array"
+      }
+     ]
+    }
+   },
+   "Compose_5_1": {
+    "runAfter": {
+     "Run_script_2": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "operationMetadataId": "bdfd5fc9-f4bd-4a20-a699-bab4bae96b95"
+    },
+    "type": "Compose",
+    "inputs": "@last(variables('Errores'))"
+   },
+   "Get_tables_1": {
+    "runAfter": {
+     "Delay_7": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "GetTables"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "List_rows_present_in_a_table_1": {
+    "runAfter": {
+     "Get_tables_1": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "table": "AutoTable"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "GetItems"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Delay_7": {
+    "runAfter": {
+     "Apply_to_each_1": [
+      "Succeeded"
+     ]
+    },
+    "type": "Wait",
+    "inputs": {
+     "interval": {
+      "count": 1,
+      "unit": "Minute"
+     }
+    }
+   },
+   "Apply_to_each_1": {
+    "foreach": "@outputs('List_rows_present_in_a_table')?['body/value']",
+    "actions": {
+     "MuchasHoras": {
+      "actions": {
+       "Update_a_row_4": {
+        "type": "OpenApiConnection",
+        "inputs": {
+         "parameters": {
+          "source": "me",
+          "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+          "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+          "table": "@concat('AutoTable')",
+          "idColumn": "Id",
+          "id": "@items('Apply_to_each_1')?['Id']",
+          "item": {
+           "Hours Worked Past Scheduled Shift": "Horas extras",
+           "Notes": "@{concat(\r\n  formatNumber(\r\n    float(replace(coalesce(items('Apply_to_each_1')?['Hours Worked'],'0'),',','.')),\r\n    '0.00'\r\n   ),\r\n  ' Hrs Extras'\r\n)}",
+           "Change": "a"
+          }
+         },
+         "host": {
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+          "connectionName": "shared_excelonlinebusiness-1",
+          "operationId": "PatchItem"
+         },
+         "authentication": "@parameters('$authentication')"
+        }
+       }
+      },
+      "else": {
+       "actions": {}
+      },
+      "expression": {
+       "and": [
+        {
+         "greater": [
+          "@float(\r\n  replace(\r\n    coalesce(items('Apply_to_each_1')?['Hours Worked Past Scheduled Shift'], '0'),\r\n    ',',\r\n    '.'\r\n  )\r\n)",
+          48
+         ]
+        }
+       ]
+      },
+      "type": "If"
+     },
+     "DobleMarcación": {
+      "actions": {
+       "8hrsError": {
+        "actions": {
+         "Menor10": {
+          "actions": {
+           "Update_a_row_4_2": {
+            "type": "OpenApiConnection",
+            "inputs": {
+             "parameters": {
+              "source": "me",
+              "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+              "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+              "table": "@concat('AutoTable')",
+              "idColumn": "Id",
+              "id": "@items('Apply_to_each_1')?['Id']",
+              "item": {
+               "Notes": "@{\r\nconcat(\r\n  formatNumber(\r\n    float(replace(coalesce(items('Apply_to_each_1')?['Hours Worked'],'0'),',','.')),\r\n    '0.00'\r\n  ),\r\n  ' Horas Laboradas, de las cuales ',\r\n  formatNumber(\r\n    max(\r\n      sub(\r\n        float(replace(coalesce(items('Apply_to_each_1')?['Hours Worked Minus Break Hours'],'0'),',','.')),\r\n        8\r\n      ),\r\n      0\r\n    ),\r\n    '0.00'\r\n  ),\r\n  ' son Hrs Extras'\r\n)\r\n\r\n}",
+               "Change": "a"
+              }
+             },
+             "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+              "connectionName": "shared_excelonlinebusiness-1",
+              "operationId": "PatchItem"
+             },
+             "authentication": "@parameters('$authentication')"
+            }
+           }
+          },
+          "else": {
+           "actions": {}
+          },
+          "expression": {
+           "and": [
+            {
+             "less": [
+              "@float(\r\n  replace(\r\n    coalesce(items('Apply_to_each_1')?['Hours Worked'], '0'),\r\n    ',',\r\n    '.'\r\n  )\r\n)",
+              10.5
+             ]
+            }
+           ]
+          },
+          "type": "If"
+         }
+        },
+        "else": {
+         "actions": {}
+        },
+        "expression": {
+         "and": [
+          {
+           "greater": [
+            "@float(\r\n  replace(\r\n    coalesce(items('Apply_to_each_1')?['Hours Worked'], '0'),\r\n    ',',\r\n    '.'\r\n  )\r\n)",
+            7.5
+           ]
+          }
+         ]
+        },
+        "type": "If"
+       }
+      },
+      "runAfter": {
+       "MuchasHoras": [
+        "Succeeded"
+       ]
+      },
+      "else": {
+       "actions": {}
+      },
+      "expression": {
+       "and": [
+        {
+         "not": {
+          "equals": [
+           "@empty(items('Apply_to_each_1')?['HrsExtrDuplicadoMarcaciones'])",
+           true
+          ]
+         }
+        }
+       ]
+      },
+      "type": "If"
+     }
+    },
+    "runAfter": {
+     "Errores": [
+      "Succeeded"
+     ]
+    },
+    "type": "Foreach"
+   },
+   "Run_script_5": {
+    "runAfter": {
+     "Run_script_1": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMG5Z72HMQVLIJHLKMVI4T64HOC5"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Run_script_5_1": {
+    "runAfter": {
+     "Run_script_1_1": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMG5Z72HMQVLIJHLKMVI4T64HOC5"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Script7": {
+    "runAfter": {
+     "Post_message_in_a_chat_or_channel_8": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "01SXXURKGDERDNC7NZPJF23PUEGESV6E2S": "/SCRIPT.xlsx",
+     "tableId": null,
+     "operationMetadataId": "f3256805-7094-454b-a12a-3ca3f2f469c8",
+     "01SXXURKDSHOYKO3BBRNAIKV7CVPLUSZRX": "/Documents/MARCACIONES PRUEBA/TimeSheetExport_2025-12-4_TO_2025-11-4_TEAM_1bfbb03f-b901-40b7-a1d9-cfdb918d13d3_014970fe806040539060ef5f2333218e.xlsx"
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMAO7WC5476CJRC3LGY2ZJ7XEYGV"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Idioma": {
+    "runAfter": {
+     "Script7": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMC6KHAXSNX7FBDKB5C6IW4E72ZG"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Run_script": {
+    "runAfter": {
+     "Run_script_5": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMEQPN6XPKBOGBGLVJ63YWVC3JX2"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Run_script_2": {
+    "runAfter": {
+     "Run_script_5_1": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "me",
+      "drive": "b!bpCMdUs2_kWK5fzojCOdt0vWeMxi5zdNpzJCZyUdaGmasHd3Rjb8RJCYrqk56D-X",
+      "file": "@outputs('Move_or_rename_a_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMEQPN6XPKBOGBGLVJ63YWVC3JX2"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness-1",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   }
+  },
+  "outputs": {},
+  "description": "Flujo de Marcaciones INIE-DM."
+ },
+ "connectionReferences": {
+  "shared_onedriveforbusiness": {
+   "connectionName": "shared-onedriveforbu-a903ed8b-5035-4b1b-89e3-57701aabf819",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+   "displayName": "OneDrive for Business",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4902/onedriveforbusiness/icon.png",
+   "brandColor": "#0078D4",
+   "tier": "Standard",
+   "apiName": "onedriveforbusiness",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_excelonlinebusiness-1": {
+   "connectionName": "df0114f64b134220b68d852d0c62100b",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+   "displayName": "Excel Online (Business)",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+   "brandColor": "#107C41",
+   "tier": "Standard",
+   "apiName": "excelonlinebusiness",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_excelonlinebusiness-2": {
+   "connectionName": "df0114f64b134220b68d852d0c62100b",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+   "displayName": "Excel Online (Business)",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+   "brandColor": "#107C41",
+   "tier": "Standard",
+   "apiName": "excelonlinebusiness",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_teams-2": {
+   "connectionName": "shared-teams-2fc2d5b6-f26e-4444-885f-29a855a13b12",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_teams",
+   "displayName": "Microsoft Teams",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5088/teams/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "teams",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_excelonlinebusiness": {
+   "connectionName": "df0114f64b134220b68d852d0c62100b",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+   "displayName": "Excel Online (Business)",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+   "brandColor": "#107C41",
+   "tier": "Standard",
+   "apiName": "excelonlinebusiness",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_excelonlinebusiness-7": {
+   "connectionName": "df0114f64b134220b68d852d0c62100b",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+   "displayName": "Excel Online (Business)",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+   "brandColor": "#107C41",
+   "tier": "Standard",
+   "apiName": "excelonlinebusiness",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  }
+ }
+}

@@ -1,0 +1,462 @@
+{
+  "flowId": "fdc1695e-8c22-4661-9328-c76859ba50e1",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPSinformeAdjunto",
+  "state": "Started",
+  "lastModifiedTime": "2026-11-19T19:42:41.9420546Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "title": "Tipo",
+                "type": "string",
+                "x-ms-dynamically-added": true,
+                "description": "edicion o revision",
+                "x-ms-content-hint": "TEXT"
+              },
+              "text_1": {
+                "title": "Destino",
+                "type": "string",
+                "x-ms-dynamically-added": true,
+                "description": "Ruta del archivo editado (edicion) o IDs de comentarios separados por coma (revision)",
+                "x-ms-content-hint": "TEXT"
+              },
+              "text_2": {
+                "title": "Proyecto",
+                "type": "string",
+                "x-ms-dynamically-added": true,
+                "description": "ID del proyecto",
+                "x-ms-content-hint": "TEXT"
+              },
+              "file": {
+                "title": "Informe",
+                "type": "object",
+                "x-ms-dynamically-added": true,
+                "description": "Informe adjunto",
+                "x-ms-content-hint": "FILE",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "contentBytes": {
+                    "type": "string",
+                    "format": "byte"
+                  }
+                }
+              }
+            },
+            "required": [
+              "text",
+              "text_1",
+              "text_2",
+              "file"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Responder_a_la_app": {
+        "runAfter": {
+          "Adjuntar_al_proyecto": [
+            "Succeeded",
+            "Failed",
+            "Skipped",
+            "TimedOut"
+          ]
+        },
+        "type": "Response",
+        "kind": "PowerApp",
+        "inputs": {
+          "statusCode": 200,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "resultado": {
+                "title": "resultado",
+                "type": "string",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "additionalProperties": {}
+          },
+          "body": {
+            "resultado": "recibido"
+          }
+        }
+      },
+      "Datos_informe": {
+        "runAfter": {},
+        "type": "Compose",
+        "inputs": {
+          "tipo": "@toLower(trim(coalesce(triggerBody()?['text'], '')))",
+          "sello": "@formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyyMMdd_HHmm')",
+          "ruta": "@trim(coalesce(triggerBody()?['text_1'], ''))",
+          "selloProyecto": "@formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyyMMdd-HHmmss')"
+        }
+      },
+      "Inicializar_idComentario": {
+        "runAfter": {
+          "Responder_a_la_app": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "idComentario",
+              "type": "integer",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "Es_revision": {
+        "actions": {
+          "Comentarios_de_la_revision": {
+            "runAfter": {},
+            "type": "Query",
+            "inputs": {
+              "from": "@split(outputs('Datos_informe')?['ruta'], ',')",
+              "where": "@not(empty(trim(item())))"
+            }
+          },
+          "Para_cada_comentario": {
+            "foreach": "@body('Comentarios_de_la_revision')",
+            "actions": {
+              "Agregar_informe_revision": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c",
+                    "itemId": "@int(trim(items('Para_cada_comentario')))",
+                    "displayName": "@concat('Informe revisión ', outputs('Datos_informe')?['sello'], ' - ', triggerBody()?['file']?['name'])",
+                    "body": "@triggerBody()?['file']?['contentBytes']"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "CreateAttachment"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Comentarios_de_la_revision": [
+                "Succeeded"
+              ]
+            },
+            "type": "Foreach"
+          }
+        },
+        "runAfter": {
+          "Inicializar_idComentario": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Partes_ruta": {
+              "runAfter": {},
+              "type": "Compose",
+              "inputs": {
+                "carpeta": "@concat('/sites/OPPS/', substring(outputs('Datos_informe')?['ruta'], 0, lastIndexOf(outputs('Datos_informe')?['ruta'], '/')))",
+                "archivo": "@toLower(last(split(outputs('Datos_informe')?['ruta'], '/')))"
+              }
+            },
+            "Hasta_encontrar_comentario": {
+              "actions": {
+                "Esperar_10_segundos": {
+                  "runAfter": {},
+                  "type": "Wait",
+                  "inputs": {
+                    "interval": {
+                      "count": 10,
+                      "unit": "Second"
+                    }
+                  }
+                },
+                "Archivos_de_la_carpeta": {
+                  "runAfter": {
+                    "Esperar_10_segundos": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                      "parameters/method": "GET",
+                      "parameters/uri": "_api/web/GetFolderByServerRelativePath(decodedurl='@{encodeUriComponent(replace(outputs('Partes_ruta')?['carpeta'], '''', ''''''))}')/Files?$select=Name,ListItemAllFields/ComentariosImagenId&$expand=ListItemAllFields",
+                      "parameters/headers": {
+                        "Accept": "application/json;odata=nometadata"
+                      }
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "HttpRequest"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Archivo_editado": {
+                  "runAfter": {
+                    "Archivos_de_la_carpeta": [
+                      "Succeeded",
+                      "Failed"
+                    ]
+                  },
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@coalesce(body('Archivos_de_la_carpeta')?['value'], json('[]'))",
+                    "where": "@and(equals(toLower(item()?['Name']), outputs('Partes_ruta')?['archivo']), greater(coalesce(item()?['ListItemAllFields']?['ComentariosImagenId'], 0), 0))"
+                  }
+                },
+                "Hay_comentario": {
+                  "actions": {
+                    "Obtener_comentario": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                          "parameters/method": "GET",
+                          "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items(@{first(body('Archivo_editado'))?['ListItemAllFields']?['ComentariosImagenId']})?$select=ID,Created",
+                          "parameters/headers": {
+                            "Accept": "application/json;odata=nometadata"
+                          }
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                          "connectionName": "shared_sharepointonline",
+                          "operationId": "HttpRequest"
+                        },
+                        "authentication": "@parameters('$authentication')"
+                      }
+                    },
+                    "Es_de_este_envio": {
+                      "actions": {
+                        "Guardar_idComentario": {
+                          "runAfter": {},
+                          "type": "SetVariable",
+                          "inputs": {
+                            "name": "idComentario",
+                            "value": "@body('Obtener_comentario')?['ID']"
+                          }
+                        }
+                      },
+                      "runAfter": {
+                        "Obtener_comentario": [
+                          "Succeeded"
+                        ]
+                      },
+                      "else": {
+                        "actions": {}
+                      },
+                      "expression": {
+                        "and": [
+                          {
+                            "greaterOrEquals": [
+                              "@ticks(body('Obtener_comentario')?['Created'])",
+                              "@ticks(addMinutes(trigger()?['startTime'], -15))"
+                            ]
+                          }
+                        ]
+                      },
+                      "type": "If"
+                    }
+                  },
+                  "runAfter": {
+                    "Archivo_editado": [
+                      "Succeeded"
+                    ]
+                  },
+                  "else": {
+                    "actions": {}
+                  },
+                  "expression": {
+                    "and": [
+                      {
+                        "greater": [
+                          "@length(body('Archivo_editado'))",
+                          0
+                        ]
+                      }
+                    ]
+                  },
+                  "type": "If"
+                }
+              },
+              "runAfter": {
+                "Partes_ruta": [
+                  "Succeeded"
+                ]
+              },
+              "expression": "@greater(variables('idComentario'), 0)",
+              "limit": {
+                "count": 60,
+                "timeout": "PT20M"
+              },
+              "type": "Until"
+            },
+            "Se_encontro_comentario": {
+              "actions": {
+                "Agregar_informe_edicion": {
+                  "runAfter": {},
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                      "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c",
+                      "itemId": "@variables('idComentario')",
+                      "displayName": "@concat('Informe ', outputs('Etiqueta'), ' - ', triggerBody()?['file']?['name'])",
+                      "body": "@triggerBody()?['file']?['contentBytes']"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "CreateAttachment"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Hasta_encontrar_comentario": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {
+                  "Sin_comentario": {
+                    "runAfter": {},
+                    "type": "Terminate",
+                    "inputs": {
+                      "runStatus": "Failed",
+                      "runError": {
+                        "code": "SinComentario",
+                        "message": "@concat('No se encontró el comentario de la edición ', outputs('Datos_informe')?['ruta'])"
+                      }
+                    }
+                  }
+                }
+              },
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@variables('idComentario')",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "type": "If"
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@outputs('Datos_informe')?['tipo']",
+                "revision"
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Obtener_proyecto": {
+        "runAfter": {
+          "Datos_informe": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+            "id": "@int(trim(coalesce(triggerBody()?['text_2'], '0')))"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Etiqueta": {
+        "runAfter": {
+          "Obtener_proyecto": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@if(equals(outputs('Datos_informe')?['tipo'], 'revision'), 'revisión', if(equals(coalesce(outputs('Obtener_proyecto')?['body/Estado/Value'], ''), 'Comentarios rechazados'), 'corrección', 'edición'))"
+      },
+      "Adjuntar_al_proyecto": {
+        "runAfter": {
+          "Etiqueta": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+            "itemId": "@int(trim(coalesce(triggerBody()?['text_2'], '0')))",
+            "displayName": "@concat('Informe ', outputs('Etiqueta'), ' ', outputs('Datos_informe')?['selloProyecto'], ' - ', triggerBody()?['file']?['name'])",
+            "body": "@triggerBody()?['file']?['contentBytes']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "CreateAttachment"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "flowId": "3ef086fd-fef8-4e21-9bf3-d744bae77d7c",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPSeliminarProyecto",
+  "state": "Started",
+  "lastModifiedTime": "2026-11-19T17:32:57.9951137Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "title": "IDProyecto",
+                "type": "string",
+                "x-ms-dynamically-added": true,
+                "description": "ID del proyecto en OPPSproyectos",
+                "x-ms-content-hint": "TEXT"
+              }
+            },
+            "required": [
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Obtener_proyecto": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+            "id": "@int(triggerBody()?['text'])"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Es_nuevo": {
+        "actions": {
+          "Carpetas_del_proyecto": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "parameters/method": "GET",
+                "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items?$select=ID,FileRef&$filter=ProyIDId eq @{int(triggerBody()?['text'])} and FSObjType eq 1&$top=5000",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=nometadata"
+                }
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Para_cada_carpeta": {
+            "foreach": "@body('Carpetas_del_proyecto')?['value']",
+            "actions": {
+              "Reciclar_carpeta": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "parameters/method": "POST",
+                    "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items(@{items('Para_cada_carpeta')?['ID']})/recycle()",
+                    "parameters/headers": {
+                      "Accept": "application/json;odata=nometadata"
+                    }
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "HttpRequest"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Carpetas_del_proyecto": [
+                "Succeeded"
+              ]
+            },
+            "type": "Foreach"
+          },
+          "Archivos_sueltos": {
+            "runAfter": {
+              "Para_cada_carpeta": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "parameters/method": "GET",
+                "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items?$select=ID,FileRef&$filter=ProyIDId eq @{int(triggerBody()?['text'])} and FSObjType eq 0&$top=5000",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=nometadata"
+                }
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Para_cada_archivo": {
+            "foreach": "@body('Archivos_sueltos')?['value']",
+            "actions": {
+              "Reciclar_archivo": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "parameters/method": "POST",
+                    "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items(@{items('Para_cada_archivo')?['ID']})/recycle()",
+                    "parameters/headers": {
+                      "Accept": "application/json;odata=nometadata"
+                    }
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "HttpRequest"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Archivos_sueltos": [
+                "Succeeded"
+              ]
+            },
+            "type": "Foreach"
+          },
+          "Reciclar_proyecto": {
+            "runAfter": {
+              "Para_cada_archivo": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "parameters/method": "POST",
+                "parameters/uri": "_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{int(triggerBody()?['text'])})/recycle()",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=nometadata"
+                }
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Responder_eliminado": {
+            "runAfter": {
+              "Reciclar_proyecto": [
+                "Succeeded"
+              ]
+            },
+            "type": "Response",
+            "kind": "PowerApp",
+            "inputs": {
+              "statusCode": 200,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "resultado": {
+                    "title": "resultado",
+                    "type": "string",
+                    "x-ms-dynamically-added": true
+                  },
+                  "mensaje": {
+                    "title": "mensaje",
+                    "type": "string",
+                    "x-ms-dynamically-added": true
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "body": {
+                "resultado": "eliminado",
+                "mensaje": "El proyecto y sus archivos se enviaron a la papelera de reciclaje del sitio OPPS."
+              }
+            }
+          }
+        },
+        "runAfter": {
+          "Obtener_proyecto": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Responder_no_nuevo": {
+              "runAfter": {},
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "resultado": {
+                      "title": "resultado",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    },
+                    "mensaje": {
+                      "title": "mensaje",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    }
+                  },
+                  "additionalProperties": {}
+                },
+                "body": {
+                  "resultado": "no",
+                  "mensaje": "El proyecto ya no es nuevo (tiene especialista, comentarios o cambió de estado). No se eliminó."
+                }
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@outputs('Obtener_proyecto')?['body/Estado/Value']",
+                "Pendiente por asignar especialista"
+              ]
+            },
+            {
+              "equals": [
+                "@empty(outputs('Obtener_proyecto')?['body/Encargado_OPPS'])",
+                true
+              ]
+            },
+            {
+              "equals": [
+                "@length(coalesce(outputs('Obtener_proyecto')?['body/Comentarios'], json('[]')))",
+                0
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Responder_error": {
+        "runAfter": {
+          "Es_nuevo": [
+            "Failed",
+            "TimedOut",
+            "Skipped"
+          ]
+        },
+        "type": "Response",
+        "kind": "PowerApp",
+        "inputs": {
+          "statusCode": 200,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "resultado": {
+                "title": "resultado",
+                "type": "string",
+                "x-ms-dynamically-added": true
+              },
+              "mensaje": {
+                "title": "mensaje",
+                "type": "string",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "additionalProperties": {}
+          },
+          "body": {
+            "resultado": "error",
+            "mensaje": "No se pudo eliminar el proyecto. Intente de nuevo o avise al administrador."
+          }
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

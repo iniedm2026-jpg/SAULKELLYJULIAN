@@ -1,0 +1,6 @@
+### OPPSgetPdf | creado 2026-08-10 | modificado 2026-09-25 | Started | conexiones: SharePoint
+DISPARADOR manual [Request/PowerAppV2] entradas=PdfRuta, Identifier
+- Get_file_content_using_path [OpenApiConnection: sharepointonline.GetFileContentByPath] 
+- Compose_Uri_To_PDF [Compose] 
+- Respond_to_a_Power_App_or_flow [Response] respuesta={"pdf":"@{outputs('Compose_Uri_To_PDF')}","cantidadpages":"@{outputs('Compose_CantidadPag')}"}
+- Compose_CantidadPag [Compose] 

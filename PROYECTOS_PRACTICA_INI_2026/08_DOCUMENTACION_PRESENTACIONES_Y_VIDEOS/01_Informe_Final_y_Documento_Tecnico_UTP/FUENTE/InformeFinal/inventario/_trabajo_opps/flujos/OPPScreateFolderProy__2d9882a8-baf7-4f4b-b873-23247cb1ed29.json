@@ -1,0 +1,335 @@
+{
+  "flowId": "2d9882a8-baf7-4f4b-b873-23247cb1ed29",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPScreateFolderProy",
+  "state": "Started",
+  "lastModifiedTime": "2026-11-23T16:36:59.284731Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "Please enter your input",
+                "title": "EditCreate",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_1": {
+                "description": "Please enter your input",
+                "title": "Nombre",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_2": {
+                "description": "Please enter your input",
+                "title": "Descripcion",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_3": {
+                "description": "Please enter your input",
+                "title": "SupervisorOPPS",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_4": {
+                "description": "Please enter your input",
+                "title": "EncargadoINI",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_5": {
+                "description": "Please enter your input",
+                "title": "FechaVencimiento",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_6": {
+                "description": "Please enter your input",
+                "title": "DiasFaltantes",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_7": {
+                "description": "Please enter your input",
+                "title": "ConceptualFinal",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "required": [
+              "text",
+              "text_1",
+              "text_2",
+              "text_3",
+              "text_4",
+              "text_5",
+              "text_6",
+              "text_7"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Respond_to_a_Power_App_or_flow": {
+        "runAfter": {
+          "Update_file_properties": [
+            "Succeeded"
+          ]
+        },
+        "type": "Response",
+        "kind": "PowerApp",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "rutafolder": {
+                "title": "RutaFolder",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "idproy": {
+                "title": "IDproy",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "additionalProperties": {}
+          },
+          "statusCode": 200,
+          "body": {
+            "rutafolder": "@{outputs('Create_new_folder')?['body/{FullPath}']}",
+            "idproy": "@{outputs('Create_item')?['body/ID']}"
+          }
+        }
+      },
+      "Create_new_folder": {
+        "runAfter": {
+          "Create_item": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65",
+            "parameters/path": "@concat(triggerBody()?['text_1'],'_',triggerBody()?['text_7'],'_',formatDateTime(utcNow(),'dd_MM_yyyy_HH_mm'))"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "CreateNewFolder"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Create_item": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+            "item/No": "@concat(\r\n    triggerBody()?['text_1'],\r\n    '_',\r\n    triggerBody()?['text_7'],\r\n    '_',\r\n    formatDateTime(\r\n        addHours(\r\n            utcNow(),\r\n            -5\r\n        ),\r\n        'dd_MM_yyyy_HH_mm'\r\n    )\r\n)",
+            "item/Descripcion": "@triggerBody()?['text_2']",
+            "item/Recibido_OPPS": "@formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyy-MM-dd')",
+            "item/Estado/Value": "Pendiente por asignar especialista",
+            "item/Fecha_vencimiento": "@triggerBody()?['text_5']",
+            "item/Dias_Faltantes": "@triggerBody()?['text_6']",
+            "item/Supervisor_OPPS/Id": "@triggerBody()?['text_3']",
+            "item/Encargado_INI/Id": "@triggerBody()?['text_4']",
+            "item/ConceptualFinal/Value": "@triggerBody()?['text_7']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-2",
+            "operationId": "PostItem"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "Update_file_properties": {
+        "runAfter": {
+          "Create_new_folder": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65",
+            "id": "@outputs('Create_new_folder')?['body/ID']",
+            "item/ProyID/Id": "@outputs('Create_item')?['body/ID']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "PatchFileItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Get_item_Supervisor": {
+        "runAfter": {
+          "Respond_to_a_Power_App_or_flow": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "61031f68-c626-41e3-8141-6981e945fa30",
+            "id": "@triggerBody()?['text_3']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Get_item_EncargadoINI": {
+        "runAfter": {
+          "Respond_to_a_Power_App_or_flow": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "61031f68-c626-41e3-8141-6981e945fa30",
+            "id": "@triggerBody()?['text_4']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Send_an_email_(V2)": {
+        "runAfter": {
+          "Update_item": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "request/to": "@{outputs('Get_item_EncargadoINI')?['body/Encargado/Email']};@{outputs('Get_item_Supervisor')?['body/Encargado/Email']}",
+            "request/subject": "[ESI] Nueva Planta Arquitectónica Asignada para Revisión - @{triggerBody()?['text_1']}",
+            "request/text": "<p>Estimados,</p>\n\n<p>\nSe informa que la planta arquitectónica <strong>@{triggerBody()?['text_1']}</strong> ha sido creada y registrada exitosamente en el sistema para su correspondiente revisión y seguimiento.\n</p>\n\n<p>\nComo parte del proceso documental, se han realizado las siguientes asignaciones de responsables:\n</p>\n\n<table style=\"width:100%;border-collapse:collapse;margin-top:15px;\">\n    <tbody><tr>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">\n            Información General\n        </th>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">\n            Detalle\n        </th>\n    </tr>\n\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            Nombre de la Planta Arquitectónica\n        </td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            @{triggerBody()?['text_1']}\n        </td>\n    </tr>\n\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            Descripción\n        </td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            @{triggerBody()?['text_2']}\n        </td>\n    </tr>\n\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            Fecha de Vencimiento\n        </td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            @{if(empty(outputs('Create_item')?['body/Fecha_vencimiento']), triggerBody()?['text_5'], formatDateTime(outputs('Create_item')?['body/Fecha_vencimiento'], 'dd/MM/yyyy'))}\n        </td>\n    </tr>\n\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            Días Restantes\n        </td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            @{triggerBody()?['text_6']}\n        </td>\n    </tr>\n\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            Tipo de Revisión\n        </td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            @{triggerBody()?['text_7']}\n        </td>\n    </tr>\n</tbody></table>\n\n<br>\n\n<table style=\"width:100%;border-collapse:collapse;\">\n    <tbody><tr>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">\n            Responsable\n        </th>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">\n            Asignación\n        </th>\n    </tr>\n\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            Supervisor OPPS\n        </td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            @{outputs('Get_item_Supervisor')?['body/Encargado/Email']}\n        </td>\n    </tr>\n\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            Ingeniero Encargado (INI)\n        </td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">\n            @{outputs('Get_item_EncargadoINI')?['body/Encargado/Email']}\n        </td>\n    </tr>\n</tbody></table>\n\n<br>\n\n<p>\nLa presente notificación tiene como objetivo informar formalmente la creación del registro y confirmar la asignación de los responsables involucrados en el proceso de revisión y seguimiento correspondiente.\n</p>\n\n<p>\nSe solicita a los responsables asignados dar seguimiento oportuno a las actividades requeridas conforme a los procedimientos establecidos mediante el siguiente link directo a la aplicación OPPS: <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/de1315a7-d3c1-4c5d-9a23-28e31de2af5c?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef&amp;hint=2f329e50-62df-4be8-b5a8-5a0b2d672141&amp;sourcetime=1793037381608\" style=\"color:#003e6b; font-weight:bold;\">Acceder a la aplicación OPPS</a>\n</p>\n\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;margin-top:15px;\">\n    <tbody><tr>\n        <td align=\"center\" bgcolor=\"#003e6b\" style=\"background-color:#003e6b;padding:10px 24px;border:1px solid #d9d9d9;\">\n            <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/de1315a7-d3c1-4c5d-9a23-28e31de2af5c?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef&amp;hint=2f329e50-62df-4be8-b5a8-5a0b2d672141&amp;sourcetime=1793037381608\" target=\"_blank\" style=\"color:#ffffff;font-weight:bold;text-decoration:none;\">Abrir la aplicación OPP-S</a>\n        </td>\n    </tr>\n</tbody></table>\n\n<br>\n\n<p>\nAtentamente,\n</p>\n\n<p>\n<strong>Sistema de Gestión OPPS</strong><br>\nCanal de Panamá\n</p>"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+            "connectionName": "shared_sendmail",
+            "operationId": "SendEmailV3"
+          },
+          "retryPolicy": {
+            "type": "fixed",
+            "count": 10,
+            "interval": "PT1M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Update_item": {
+        "runAfter": {
+          "Get_item_EncargadoINI": [
+            "Succeeded"
+          ],
+          "Get_item_Supervisor": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+            "id": "@outputs('Create_item')?['body/ID']",
+            "item/Seguimiento": "Entregado al Supervisor en OPPS."
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "PatchItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline-1": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sharepointonline-2": {
+      "connectionName": "1ae5bb3b80ea4b119696bc120423a802",
+      "source": "Invoker",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sendmail": {
+      "connectionName": "shared-sendmail-160a2b09-d910-4472-b5d9-472b88617019",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+      "displayName": "Mail",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1828/1.0.1828.4914/sendmail/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sendmail",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

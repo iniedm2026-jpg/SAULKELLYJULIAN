@@ -1,0 +1,382 @@
+### CorrectExcel+Message v6 HTTP AUTO INIE-DM | creado 2026-07-14 | modificado 2026-10-14 | Started | conexiones: SharePoint, SharePoint, Office 365 Users, Excel Online (Business), Excel Online (Business), Microsoft Teams, Excel Online (Business), Excel Online (Business)
+DISPARADOR Recurrence [Recurrence] {"interval":1,"frequency":"Day","timeZone":"SA Pacific Standard Time","startTime":"2026-07-29T07:00:00Z","schedule":{"hours":["7"],"minutes":[0]}}
+- Get_items [OpenApiConnection: sharepointonline.GetItems] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457 filtro=Seccion eq 'INIE-DM'
+- Initialize_variable_varInicioFlujo [InitializeVariable] 
+- Initialize_variable_varFechaInicio [InitializeVariable] 
+- Initialize_variable_varFechaFinal [InitializeVariable] 
+- Initialize_variable_varIdTeam [InitializeVariable] 
+- Initialize_variable_sección [InitializeVariable] 
+- Initialize_variable_semana [InitializeVariable] 
+- Initialize_variable_varAño [InitializeVariable] 
+- Initialize_variable_folderPath [InitializeVariable] 
+- Initialize_variable_shiftuserid [InitializeVariable] 
+- Initialize_variable_ShiftStart [InitializeVariable] 
+- Initialize_variable_ShiftEnd [InitializeVariable] 
+- Initialize_variable_varGrupo [InitializeVariable] 
+- Initialize_variable_shiftComplete [InitializeVariable] 
+- Initialize_variable_varContador [InitializeVariable] 
+- Initialize_variable_varVerificarShift [InitializeVariable] 
+- Initialize_variable0 [InitializeVariable] 
+- Inicializar_variable_de_Fechas [InitializeVariable] 
+- Errores [InitializeVariable] 
+- Initialize_variable_varEmailSup [InitializeVariable] 
+- Initialize_variable_varTiempo [InitializeVariable] 
+- Initialize_variable_varUpdate [InitializeVariable] 
+- Initialize_variable_varFechaProgramada [InitializeVariable] 
+- Initialize_variable_4 [InitializeVariable] 
+- Condition_InicioFlujo_12 [If] 
+  - Scope_INIE-DM [Scope] 
+    - Parse_JSON_Shifts [ParseJson] 
+    - Condition_EvaluLengthShifts [If] 
+      [si no]
+      - Set_variable_shiftComplete [SetVariable] 
+      - Do_until_ObtenerShiftPasado [Until] 
+        - HTTP_Shifts_1 [Http] GET @concat(
+  'https://graph.microsoft.com/v1.0/teams/',
+  variables('varIdTeam'),
+  '/schedule/shifts
+  form
+        - Parse_JSON_Shifts_1 [ParseJson] 
+        - Condition_VerificarShift [If] 
+          - Decrement_variable_varContador [DecrementVariable] 
+          [si no]
+          - Set_variable_varVerificarShift [SetVariable] 
+    - Condition_EvaluaLength [If] 
+      - Apply_to_each_TimeCard [Foreach] 
+        - Get_user_profile_(V2) [OpenApiConnection: office365users.UserProfile_V2] 
+        - Filter_array [Query] 
+        - Set_variable_ShiftStart [SetVariable] 
+        - Set_variable_ShiftEnd [SetVariable] 
+        - Select_Start [Select] 
+        - Join_Start [Join] 
+        - Select_End [Select] 
+        - Join_End [Join] 
+        - Add_a_row_into_a_table [OpenApiConnection: excelonlinebusiness.AddRowV2] tabla=AutoTable archivo=@outputs('Create_file')?['body/Id']
+      - Run_script_Fórmulas [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+      - Run_script_DayOff+ID+Change+ErrorMarcaciones [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+      [si no]
+      - Apply_to_each_TimeCard_1 [Foreach] 
+        - Get_user_profile_(V2)_1 [OpenApiConnection: office365users.UserProfile_V2] 
+        - Filter_array_1 [Query] 
+        - Set_variable_ShiftStart_1 [SetVariable] 
+        - Set_variable_ShiftEnd_1 [SetVariable] 
+        - Select_Start_1 [Select] 
+        - Join_Start_1 [Join] 
+        - Select_End_1 [Select] 
+        - Join_End_1 [Join] 
+        - Add_a_row_into_a_table_1 [OpenApiConnection: excelonlinebusiness.AddRowV2] tabla=AutoTable archivo=@outputs('Create_file')?['body/Id']
+      - Run_script_Fórmulas_1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+      - Run_script_DayOff+ID+Change+ErrorMarcaciones_1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+    - Compose_8 [Compose] 
+    - Post_message_in_a_chat_or_channel_8 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+    - Delay_9 [Wait] {"count":15,"unit":"Second"}
+    - Get_tables [OpenApiConnection: excelonlinebusiness.GetTables] archivo=@outputs('Create_file')?['body/Id']
+    - List_rows_present_in_a_table [OpenApiConnection: excelonlinebusiness.GetItems] tabla=AutoTable archivo=@outputs('Create_file')?['body/Id']
+    - Apply_to_each_1 [Foreach] 
+      - MuchasHoras [If] 
+        - Update_a_row_4 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+        - Delay_15min_Update_a_row_4 [Wait] {"count":15,"unit":"Minute"}
+        - Update_a_row_4_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+        [si no]
+      - DobleMarcación [If] 
+        - 8hrsError [If] 
+          - Menor10 [If] 
+            - Update_a_row_4_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+            - Delay_15min_Update_a_row_4_2 [Wait] {"count":15,"unit":"Minute"}
+            - Update_a_row_4_2_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+            [si no]
+          [si no]
+        [si no]
+    - Delay_7 [Wait] {"count":1,"unit":"Minute"}
+    - Get_tables_1 [OpenApiConnection: excelonlinebusiness.GetTables] archivo=@outputs('Create_file')?['body/Id']
+    - List_rows_present_in_a_table_1 [OpenApiConnection: excelonlinebusiness.GetItems] tabla=AutoTable archivo=@outputs('Create_file')?['body/Id']
+    - Delay_para_pruebas [Wait] {"count":10,"unit":"Minute"}
+    - Parse_JSON_TimeCards [ParseJson] 
+    - HTTP_Shifts [Http] GET @concat(
+  'https://graph.microsoft.com/v1.0/teams/',
+  variables('varIdTeam'),
+  '/schedule/shifts
+  form
+    - HTTP_TimeCards [Http] GET @concat('https://graph.microsoft.com/v1.0/teams/',variables('varIdTeam'),'/schedule/timeCards
+    - Delay_6_1 [Wait] {"count":20,"unit":"Second"}
+    - List_rows_present_in_a_table_2 [OpenApiConnection: excelonlinebusiness.GetItems] tabla=AutoTable archivo=@outputs('Create_file')?['body/Id']
+    - Get_tables_2 [OpenApiConnection: excelonlinebusiness.GetTables] archivo=@outputs('Create_file')?['body/Id']
+    - Condition_SupDuplicados_vs_Duplicados [If] 
+      - Run_script_DuplicadosSupervisores [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+      [si no]
+      - Duplicados [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+    - DíasLibres [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+    - Idcolumn [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+    - Idioma [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+    - Script7 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+    - Delay_10 [Wait] {"count":20,"unit":"Second"}
+    - Update_file_properties_1 [OpenApiConnection: sharepointonline.PatchFileItem] lista=048d6a69-b029-4932-81d3-030e917ce524
+    - Update_file_properties [OpenApiConnection: sharepointonline.PatchFileItem] lista=048d6a69-b029-4932-81d3-030e917ce524
+    - Create_file [OpenApiConnection: sharepointonline.CreateFile] carpeta=@variables('folderPath') nombre=@concat(
+  'Reporte_del_',variables('varFechaInicio'),'_To_
+    - Get_file_content [OpenApiConnection: sharepointonline.GetFileContent] 
+    - Switch_1 [Switch] 
+      [caso Case_INIC-IC]
+      - Set_variable_30 [SetVariable] 
+      [caso Case_INI-CA1_1]
+      - Set_variable_27 [SetVariable] 
+      [caso Case_INIC-AR_1]
+      - Set_variable_28 [SetVariable] 
+      [caso Case_INI-CA_1]
+      - Set_variable_29 [SetVariable] 
+      [caso Case_INIC-IE_1]
+      - Set_variable_31 [SetVariable] 
+      [caso Case_INIC-IH_1]
+      - Set_variable_32 [SetVariable] 
+      [caso Case_INIE-DM_1]
+      - Set_variable_33 [SetVariable] 
+      [caso Case_INIE-EE_1]
+      - Set_variable_34 [SetVariable] 
+      [caso Case_INIE-SM_1]
+      - Set_variable_35 [SetVariable] 
+      [caso Case_INIG-GE_1]
+      - Set_variable_36 [SetVariable] 
+      [caso Case_INIG-IG_1]
+      - Set_variable_37 [SetVariable] 
+      [caso Case_INIG-LS_1]
+      - Set_variable_38 [SetVariable] 
+      [caso Case_INIO-CE_1]
+      - Set_variable_39 [SetVariable] 
+      [caso Case_INIO-ES_1]
+      - Set_variable_40 [SetVariable] 
+      [caso Case_INIT-HI_1]
+      - Set_variable_41 [SetVariable] 
+      [caso Case_INI-PY_1]
+      - Set_variable_42 [SetVariable] 
+      [caso Case_INIE-SUPERVISORES]
+      - Set_variable_INIE-SUPERVISORES [SetVariable] 
+      [predeterminado]
+  - Apply_to_each [Foreach] 
+    - EmptyBreak [If] 
+      - Update_a_row_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+      - Delay_15min_Update_a_row_2 [Wait] {"count":15,"unit":"Minute"}
+      - Update_a_row_2_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+      [si no]
+      - BreakGrtr30Min [If] 
+        - Post_adaptive_card_and_wait_for_a_response_2_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        - LongerBreakDeny [If] 
+          - Update_a_row_2_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=AutoTable archivo=@outputs('Create_file')?['body/Id']
+          - Delay_15min_Update_a_row_2_1 [Wait] {"count":15,"unit":"Minute"}
+          - Update_a_row_2_1_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=AutoTable archivo=@outputs('Create_file')?['body/Id']
+          [si no]
+        [si no]
+      - Compose_2 [Compose] 
+    - Wrkd-Break [If] 
+      - DayOffHrsExtr [If] 
+        [si no]
+        - Compose_1 [Compose] 
+        - Set_variable0_true [SetVariable] 
+        - Post_adaptive_card_and_wait_for_a_response [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        - Do_until [Until] 
+          - Delay [Wait] {"count":1,"unit":"Minute"}
+        - Condition_1 [If] 
+          [si no]
+          - Post_message_in_a_chat_or_channel_1 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+        - Set_variable_0_false [SetVariable] 
+        - Post_adaptive_card_and_wait_for_a_response_6 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+        - ExtraHrsConfirm [If] 
+          - Post_adaptive_card_and_wait_for_a_response_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - HrsWrkd-8-Break-ExtraHrs [If] 
+            - Compose_4 [Compose] 
+            - Post_adaptive_card_and_wait_for_a_response_2_3 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - Condition [If] 
+              - Post_adaptive_card_and_wait_for_a_response_2 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+              - ApproveExtraHrs [If] 
+                - Update_a_row_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+                - Delay_15min_Update_a_row_1_1 [Wait] {"count":15,"unit":"Minute"}
+                - Update_a_row_1_1_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+                [si no]
+              [si no]
+              - Update_a_row_1_1_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+              - Delay_15min_Update_a_row_1_1_2 [Wait] {"count":15,"unit":"Minute"}
+              - Update_a_row_1_1_2_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+            - Set_variable23_true [SetVariable] 
+            - Do_until_2 [Until] 
+              - Delay_2 [Wait] {"count":1,"unit":"Minute"}
+            - Condition_1_1_1 [If] 
+              [si no]
+              - Post_message_in_a_chat_or_channel_3 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+            - Set_variable23_false [SetVariable] 
+            - Post_adaptive_card_and_wait_for_a_response_2_3_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            [si no]
+            - Update_a_row_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+            - Delay_15min_Update_a_row_1 [Wait] {"count":15,"unit":"Minute"}
+            - Update_a_row_1_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+          - Set_variable_1_true [SetVariable] 
+          - Do_until_1 [Until] 
+            - Delay_1 [Wait] {"count":1,"unit":"Minute"}
+          - Condition_1_1 [If] 
+            [si no]
+            - Post_message_in_a_chat_or_channel_2 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+          - Set_variable_1_false [SetVariable] 
+          - Compose [Compose] 
+          - Compose_6 [Compose] 
+          - Post_adaptive_card_and_wait_for_a_response_6_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          [si no]
+          - Update_a_row_1_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+          - Delay_15min_Update_a_row_1_2 [Wait] {"count":15,"unit":"Minute"}
+          - Update_a_row_1_2_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+      [si no]
+      - VacHrsLCS [If] 
+        - DayOff [If] 
+          - Update_a_row_5 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+          - Delay_15min_Update_a_row_5 [Wait] {"count":15,"unit":"Minute"}
+          - Update_a_row_5_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+          [si no]
+          - Compose6 [Compose] 
+          - Post_adaptive_card_and_wait_for_a_response_4 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+          - Condition_3 [If] 
+            - Update_a_row [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+            - Delay_15min_Update_a_row [Wait] {"count":15,"unit":"Minute"}
+            - Update_a_row_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+            [si no]
+            - Post_adaptive_card_and_wait_for_a_response_5 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - Compose_7 [Compose] 
+            - Update_a_row_3 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+            - Delay_15min_Update_a_row_3 [Wait] {"count":15,"unit":"Minute"}
+            - Update_a_row_3_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+        [si no]
+        - DayOffHrsExtr2 [If] 
+          - Update_a_row_4_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+          - Delay_15min_Update_a_row_4_1 [Wait] {"count":15,"unit":"Minute"}
+          - Update_a_row_4_1_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+          [si no]
+          - LessThat8Hrs [If] 
+            - Compose_1_1 [Compose] 
+            - Post_adaptive_card_and_wait_for_a_response_3 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - ConfirmVacation [If] 
+              - Post_adaptive_card_and_wait_for_a_response_1_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+              - Compose_3 [Compose] 
+              - Update_a_row_1_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+              - Set_variable_8 [SetVariable] 
+              - Set_variable_9 [SetVariable] 
+              - Do_until_4 [Until] 
+                - Delay_4 [Wait] {"count":1,"unit":"Minute"}
+              - Condition_1_2_1 [If] 
+                [si no]
+                - Post_message_in_a_chat_or_channel_5 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+              - Post_adaptive_card_and_wait_for_a_response_1_1_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+              - Compose_3_1 [Compose] 
+              - Update_a_row_1_1_1_1 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+              - Delay_8 [Wait] {"count":1,"unit":"Minute"}
+              - Delay_15min_Update_a_row_1_1_1 [Wait] {"count":15,"unit":"Minute"}
+              - Update_a_row_1_1_1_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+              - Delay_15min_Update_a_row_1_1_1_1 [Wait] {"count":15,"unit":"Minute"}
+              - Update_a_row_1_1_1_1_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+              [si no]
+              - ConfirmCapacitación [If] 
+                - Update_a_row_1_1_3 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+                - Delay_15min_Update_a_row_1_1_3 [Wait] {"count":15,"unit":"Minute"}
+                - Update_a_row_1_1_3_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+                [si no]
+                - Post_adaptive_card_and_wait_for_a_response_2_4 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+                - Update_a_row_1_2_2 [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+                - Delay_15min_Update_a_row_1_2_2 [Wait] {"count":15,"unit":"Minute"}
+                - Update_a_row_1_2_2_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+              - Post_adaptive_card_and_wait_for_a_response_3_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+              - Set_variable_10 [SetVariable] 
+              - Set_variable_11 [SetVariable] 
+              - Do_until_5 [Until] 
+                - Delay_5 [Wait] {"count":1,"unit":"Minute"}
+              - Condition_1_2_1_1 [If] 
+                [si no]
+                - Post_message_in_a_chat_or_channel_6 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+              - Post_adaptive_card_and_wait_for_a_response_3_1_1 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            - Set_variable_6 [SetVariable] 
+            - Set_variable_7 [SetVariable] 
+            - Do_until_3 [Until] 
+              - Delay_3 [Wait] {"count":1,"unit":"Minute"}
+            - Condition_1_2 [If] 
+              [si no]
+              - Post_message_in_a_chat_or_channel_4 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+            - Post_adaptive_card_and_wait_for_a_response_3_2 [OpenApiConnectionWebhook: teams.PostCardAndWaitForResponse] de=Flow bot en=Chat with Flow bot
+            [si no]
+    - Append_to_array_variable [AppendToArrayVariable] 
+    - Append_to_array_variable_1 [AppendToArrayVariable] 
+    - Update_a_row_Revisado [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+    - Set_variable_InicioTrue [SetVariable] 
+    - Delay_15min_Update_a_row_Revisado [Wait] {"count":15,"unit":"Minute"}
+    - Update_a_row_Revisado_Reintento [OpenApiConnection: excelonlinebusiness.PatchItem] tabla=@concat('AutoTable') archivo=@outputs('Create_file')?['body/Id']
+  - Run_script_Separador [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+  - Compose_5 [Compose] 
+  - Run_script_Separador1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+  - Run_script_Excepciones1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+  - Run_script_Exepciones2.1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+  - Delay_6 [Wait] {"count":1,"unit":"Minute"}
+  - Post_card_in_a_chat_or_channel [OpenApiConnection: teams.PostCardToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+  - Do_until_6 [Until] 
+    - Update_file_properties_2 [OpenApiConnection: sharepointonline.PatchFileItem] lista=048d6a69-b029-4932-81d3-030e917ce524
+    - Set_variable [SetVariable] 
+    - Set_variable_1 [SetVariable] 
+    - Delay_6_2 [Wait] {"count":3,"unit":"Minute"}
+  - Run_script_Excepciones [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+  - Run_script_Excepciones2 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+  - Compose_5_1_1 [Compose] 
+  - Post_message_in_a_chat_or_channel_7_1 [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+  - Set_variable_FOLDERPATH [SetVariable] 
+  - Set_variable_AÑO [SetVariable] 
+  - Set_variable_SEMANA [SetVariable] 
+  [si no]
+- Condition_5 [If] 
+  - Set_variable_2 [SetVariable] 
+  [si no]
+  - For_each_1 [Foreach] 
+    - Set_variable_varEmailSup [SetVariable] 
+    - Set_variable_varFechaProgramada [SetVariable] 
+    - Condition_1_3 [If] 
+      - Set_variable_varFechaProgramada2 [SetVariable] 
+      [si no]
+    - Condition_2 [If] 
+      - Set_variable_varFechaInicioDiario_1 [SetVariable] 
+      - Set_variable_varFechaFinalDiario__1 [SetVariable] 
+      - Condition_Semanal [If] 
+        - Set_variable_varFechaInicioSemanalC [SetVariable] 
+        - Set_variable_varFechaFinalSemanalC [SetVariable] 
+        - Update_item_4_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        [si no]
+        - Condition_Bisemanal [If] 
+          - Set_variable_varFechaInicioBisemanalC_1 [SetVariable] 
+          - Set_variable_varFechaFinalBisemanalC_1 [SetVariable] 
+          - Update_item_4_1_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+          [si no]
+          - Condition_Quincenal [If] 
+            - Set_variable_varFechaInicioQuincenal [SetVariable] 
+            - Set_variable_varFechaFinalDiarioQuincenal [SetVariable] 
+            - Update_item_4 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+            [si no]
+      [si no]
+      - Switch_Recurencia [Switch] 
+        [caso Case_Diaria]
+        - Update_item [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        - Set_variable_varFechaInicioDiario [SetVariable] 
+        - Set_variable_varFechaFinalDiario_ [SetVariable] 
+        [caso Case_Semanal]
+        - Set_variable_FechaInicio [SetVariable] 
+        - Condition_4 [If] 
+          - Set_variable_3_1 [SetVariable] 
+          [si no]
+          - Update_item_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+          - Set_variable_varFechaFinalSemanal [SetVariable] 
+        - Update_item_3 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        [caso Case_Bisemanal]
+        - Set_variable_varInicioSIA [SetVariable] 
+        - Set_variable_varFinal [SetVariable] 
+        - Condition_4_1 [If] 
+          - Set_variable_3 [SetVariable] 
+          [si no]
+          - Update_item_2 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        - Update_item_3_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        [caso Case_Quincenal]
+        - Set_variable_FechaInicio_1 [SetVariable] 
+        - Update_item_3_2 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        - Condition_4_2 [If] 
+          - Set_variable_3_2 [SetVariable] 
+          [si no]
+          - Update_item_5 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+          - Set_variable_varFechaFinalSemanal_1 [SetVariable] 
+        [predeterminado]
