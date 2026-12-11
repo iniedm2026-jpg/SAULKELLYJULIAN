@@ -1,0 +1,633 @@
+<!--meta {"n": 4, "id": "seguridad", "titulo": "Seguridad y manipulación de resinas", "resumen": "Riesgos químicos, ópticos, eléctricos, térmicos y mecánicos del flujo Form 3+, Form Wash y Form Cure; EPP por tarea, FDS de Grey Resin, Flame Retardant Resin e IPA, derrames, exposición, residuos y cuándo interviene Seguridad Ocupacional.", "nivel": "Todos", "icon": "shield"} -->
+
+<section class="sec" id="s4-1">
+  <h2>4.1 Cuadros visuales de seguridad</h2>
+  <p>Lea este capítulo antes de manipular la Form 3+, el Form Wash, el Form Cure o cualquier resina. El laboratorio trabaja con <strong>Grey Resin</strong> (resina gris de uso general) y <strong>Flame Retardant Resin</strong> (resina con retardante de llama, en adelante FR), con <strong>alcohol isopropílico</strong> (IPA) como solvente de lavado y con equipos que usan láser, luz ultravioleta de 405 nm, calor y piezas móviles. Los seis cuadros siguientes resumen los riesgos principales; el resto del capítulo los desarrolla.</p>
+
+  <div class="grid c3">
+    <div class="card">
+      <h4>Resina líquida</h4>
+      <p>Irrita la piel y los ojos y puede causar <strong>alergia cutánea</strong> (sensibilización) que empeora con cada contacto. La FR puede causar <strong>lesiones oculares graves</strong>. Use siempre guantes de nitrilo y gafas. Trate como resina líquida toda pieza sin lavar ni curar.</p>
+    </div>
+    <div class="card">
+      <h4>IPA y solventes</h4>
+      <p>El IPA es un <strong>líquido muy inflamable</strong>: sus vapores pueden encenderse a temperatura ambiente. Mantenga cerrados la cubeta y los recipientes, sin llamas ni chispas cerca y con ventilación. El solvente usado contiene resina disuelta: es residuo peligroso.</p>
+    </div>
+    <div class="card">
+      <h4>Láser y luz de curado</h4>
+      <p>La Form 3+ es un producto láser de clase 1 mientras la cubierta naranja esté cerrada y los interbloqueos funcionen. No anule interbloqueos ni abra carcasas. Una cubierta agrietada se reemplaza (servicio especializado).</p>
+    </div>
+    <div class="card">
+      <h4>Calor y electricidad</h4>
+      <p>El Form Cure calienta la cámara hasta 80 °C (1.ª gen.) o 100 °C (2.ª gen.): la plataforma y las piezas salen calientes. Desconecte el cable antes de limpiar cualquier equipo. Nunca introduzca piezas con solvente sin evaporar en el Form Cure.</p>
+    </div>
+    <div class="card">
+      <h4>Herramientas y partes móviles</h4>
+      <p>Espátulas, alicates, cuchillas y la herramienta para retirar piezas cortan, sobre todo en superficies resbaladizas con resina. Oriéntelas en sentido contrario a usted. No meta las manos en la impresora ni en el Form Wash mientras haya movimiento.</p>
+    </div>
+    <div class="card">
+      <h4>Residuos</h4>
+      <p>Nunca vierta resina, solvente ni agua de enjuague al desagüe. Separe resina líquida, solvente usado, sólidos contaminados y piezas curadas. Exponer al sol no convierte cualquier residuo en basura común: siga la FDS y la política ambiental de la ACP.</p>
+    </div>
+  </div>
+
+  <h3>Palabras de señal usadas en este manual</h3>
+  <p>El manual de la Form 3+ clasifica los avisos con cuatro niveles, que este manual mantiene en los recuadros de color:</p>
+  <dl class="kv">
+    <dt>Peligro</dt><dd>Situación peligrosa inminente que, si no se evita, causa lesiones graves o la muerte.</dd>
+    <dt>Advertencia</dt><dd>Situación potencialmente peligrosa que podría causar lesiones graves.</dd>
+    <dt>Precaución</dt><dd>Situación que podría causar lesiones leves o moderadas.</dd>
+    <dt>Aviso</dt><dd>Información importante para evitar daños al equipo o a la impresión, sin riesgo de lesión.</dd>
+  </dl>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), apartado 3</a> (consultado 2026-12-03).</p>
+
+  <h3>Reglas básicas del laboratorio</h3>
+  <ol>
+    <li>Lea la FDS del producto antes de usarlo por primera vez y cada vez que cambie la versión o el proveedor (<a href="#s4-3">sección 4.3</a>).</li>
+    <li>Use el EPP indicado para la tarea (<a href="#s4-5">sección 4.5</a>); guantes de nitrilo y gafas son el mínimo con resina o solvente.</li>
+    <li>Trabaje solo en la estación de posprocesado señalizada y con ventilación en marcha.</li>
+    <li>Mantenga cerrados los recipientes de resina y solvente y la tapa del Form Wash cuando no esté cargando piezas.</li>
+    <li>No coma, beba ni use el teléfono con guantes contaminados en la zona de trabajo.</li>
+    <li>No intervenga nada marcado como <span class="tag nivel-srv">Servicio especializado</span>.</li>
+    <li>Informe todo derrame, exposición o incidente, aunque parezca menor (<a href="#s4-10">sección 4.10</a>).</li>
+  </ol>
+  <div class="callout acp" data-t="Antes del primer uso">
+    <p>Ningún operador debe usar la impresora ni los equipos de posprocesado sin haber recibido la inducción del laboratorio sobre este capítulo, la ubicación del lavaojos, del extintor y del kit de derrames, y sin haber leído las FDS vigentes de Grey Resin, Flame Retardant Resin y del IPA en uso.</p>
+  </div>
+</section>
+
+<section class="sec" id="s4-2">
+  <h2>4.2 Niveles de intervención y responsabilidades</h2>
+  <p>Cada procedimiento de este manual indica quién puede ejecutarlo. La regla es sencilla: si la tarea exige abrir algo que no se abre con la mano ni aparece en el manual del usuario como tarea del operador, no le corresponde al laboratorio.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Niveles de intervención en seguridad y posprocesado</caption>
+    <thead><tr><th>Nivel</th><th>Quién</th><th>Ejemplos de tareas permitidas</th><th>No debe</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag nivel-op">Operador</span></td><td>Personal capacitado en la inducción del laboratorio</td><td>Retirar plataforma y piezas, lavar, secar, poscurar, retirar soportes, limpiar derrames pequeños en la mesa, medir el solvente con el hidrómetro</td><td>Desmontar piezas de los equipos, cambiar solvente sin capacitación, manipular residuos sin etiqueta</td></tr>
+      <tr><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Responsable técnico del laboratorio</td><td>Cambiar el solvente del Form Wash, limpiar la bandeja de goteo de la Form 3+, gestionar residuos, actualizar firmware de Form Wash y Form Cure, inspecciones periódicas</td><td>Abrir carcasas, la LPU o fuentes de alimentación; anular sensores o interbloqueos</td></tr>
+      <tr><td><span class="tag nivel-srv">Servicio especializado</span></td><td>Soporte de Formlabs o proveedor de servicio autorizado</td><td>Reemplazar la cubierta agrietada, reparar motores, leds o calentadores, limpiar resina dentro de la impresora o en la óptica interna, cualquier desmontaje</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartados 3, 6 y 7.5</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.)</a> (consultados 2026-12-03). La asignación por cargo es recomendación del laboratorio.</p>
+</section>
+
+<section class="sec" id="s4-3">
+  <h2>4.3 Fichas de datos de seguridad (FDS)</h2>
+  <p>La <strong>ficha de datos de seguridad</strong> (FDS; en inglés <em>Safety Data Sheet</em>, SDS) es el documento legal del fabricante que describe los peligros de un producto químico y cómo controlarlos. El manual de la Form 3+ indica que la FDS es la fuente principal de información sobre la resina. Este capítulo resume las FDS vigentes al 2026-12-03, pero <strong>no las sustituye</strong>: ante cualquier duda, manda la FDS de la versión exacta que usted tiene en la mano.</p>
+
+  <h3>Qué secciones consultar y para qué</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Secciones de la FDS más útiles en el laboratorio</caption>
+    <thead><tr><th>Sección</th><th>Contenido</th><th>Úsela cuando…</th></tr></thead>
+    <tbody>
+      <tr><td>2</td><td>Identificación de peligros: clasificación, pictogramas, palabra de advertencia, indicaciones H y consejos P</td><td>Prepare una tarea nueva o rotule un recipiente</td></tr>
+      <tr><td>4</td><td>Primeros auxilios por vía de exposición</td><td>Ocurra un contacto con piel u ojos, inhalación o ingestión</td></tr>
+      <tr><td>5</td><td>Medidas contra incendios y medios de extinción</td><td>Elija el extintor o planifique la respuesta a incendios</td></tr>
+      <tr><td>6</td><td>Medidas en caso de vertido accidental</td><td>Haya un derrame</td></tr>
+      <tr><td>7</td><td>Manipulación y almacenamiento</td><td>Organice el almacén de resinas y solventes</td></tr>
+      <tr><td>8</td><td>Controles de exposición y EPP</td><td>Elija guantes, gafas o protección respiratoria</td></tr>
+      <tr><td>10</td><td>Estabilidad, reactividad e incompatibilidades</td><td>Decida qué puede almacenarse junto</td></tr>
+      <tr><td>13</td><td>Consideraciones relativas a la eliminación</td><td>Gestione residuos</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Resumen de las FDS del laboratorio</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Clasificación GHS de los productos usados en el flujo de trabajo</caption>
+    <thead><tr><th>Producto</th><th>FDS consultada</th><th>Clasificación</th><th>Palabra</th><th>Indicaciones de peligro</th></tr></thead>
+    <tbody>
+      <tr><td>Grey Resin V4.1</td><td>ES (Latinoamérica), FLGPGR41, preparada 12.19.2024</td><td>Irritación cutánea 2; irritación ocular 2A; sensibilización cutánea 1; peligro crónico acuático 2</td><td>Advertencia</td><td>H315, H319, H317, H411</td></tr>
+      <tr><td>Grey Resin V4.1</td><td>EN (EE. UU.), revisión 03.30.2026</td><td>Las anteriores más toxicidad específica en órganos diana, exposición única 3 (irritación respiratoria)</td><td>Warning</td><td>Añade H335</td></tr>
+      <tr><td>Grey Resin (V4)</td><td>ES (Latinoamérica), FLGPGR04, 11.26.2019</td><td>Irritación ocular 2A; sensibilización cutánea 1; peligro crónico acuático 2</td><td>Advertencia</td><td>H319, H317, H411</td></tr>
+      <tr><td>Flame Retardant Resin</td><td>ES (Latinoamérica), FLFRGR01, 09.20.2024; EN (EE. UU.), revisión 03.30.2026</td><td>Irritación cutánea 2; lesiones oculares graves 1; sensibilización cutánea 1; órganos diana exp. única 3 (vías respiratorias); peligro crónico acuático 2</td><td>Peligro</td><td>H315, H318, H317, H335, H411</td></tr>
+      <tr><td>Alcohol isopropílico (ejemplo de proveedor, &gt;95 %)</td><td>Fisher Scientific, 2-Propanol, revisión 18-Dec-2025</td><td>Líquido inflamable 2; irritación ocular 2; órganos diana exp. única 3 (respiratorio, sistema nervioso); exp. repetida 2</td><td>Danger (Peligro)</td><td>Líquido y vapores muy inflamables; irritación ocular grave; irritación respiratoria; somnolencia o vértigo; daño a órganos por exposición prolongada</td></tr>
+    </tbody>
+  </table></div>
+  <p>Significado de las indicaciones: H315 provoca irritación cutánea; H317 puede provocar una reacción alérgica en la piel; H318 provoca lesiones oculares graves; H319 provoca irritación ocular grave; H335 puede irritar las vías respiratorias; H411 tóxico para los organismos acuáticos, con efectos nocivos duraderos.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/41d67ba88e418e39/original/-ESLAT-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">Formlabs — FDS Grey Resin V4.1 (ES-LAT)</a>; <a href="https://media.formlabs.com/m/5dd7afde7dd62165/original/-ENUS-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">Formlabs — SDS Grey Resin V4.1 (EN-US)</a>; <a href="https://media.formlabs.com/m/1447e5e9bb381a35/original/-ESLAT-Safety-Data-Sheet-Grey-Resin.pdf">Formlabs — FDS Grey Resin V4 (ES-LAT)</a>; <a href="https://media.formlabs.com/m/4fa892f37155b62b/original/-ESLAT-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">Formlabs — FDS Flame Retardant Resin (ES-LAT)</a>; <a href="https://media.formlabs.com/m/a1bc5411e78fc6e/original/-ENUS-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">Formlabs — SDS Flame Retardant Resin (EN-US)</a>; <a href="https://www.fishersci.com/store/msds?partNumber=A4164&amp;productDescription=2-PROPANOL+HPLC+4L&amp;vendorId=VN00033897&amp;countryCode=US&amp;language=en">Fisher Scientific — SDS 2-Propanol</a>, sección 2 de cada una (consultadas 2026-12-03).</p>
+
+  <div class="callout warning" data-t="Discrepancia entre versiones de la FDS de Grey Resin V4.1">
+    <p>La FDS en español de Grey Resin V4.1 (12.19.2024) no incluye la irritación respiratoria (H335), pero la revisión en inglés del 03.30.2026 sí la incluye. Mientras Formlabs no publique la actualización en español, el laboratorio aplica la clasificación <strong>más restrictiva</strong>: trabaje con Grey Resin V4.1 con la misma ventilación que exige la FR.</p>
+  </div>
+  <div class="callout verificar" data-t="Versión de la resina y FDS del IPA">
+    <p>Confirme en la etiqueta de cada cartucho si la Grey Resin del laboratorio es V4 o V4.1 (ver <a href="#cap-13">capítulo 13</a>) y archive la FDS que corresponde. La FDS del IPA citada es un ejemplo de proveedor: el laboratorio debe archivar la FDS del IPA que realmente compra, porque la concentración y la clasificación pueden variar. Las FDS vigentes de Formlabs se descargan desde la ficha de cada material en formlabs.com (apartado de hojas de datos); compare siempre la fecha de revisión con la copia archivada.</p>
+  </div>
+  <div class="callout acp" data-t="Archivo de FDS">
+    <p>Mantenga una copia impresa de las FDS vigentes en la estación de posprocesado y otra digital accesible sin contraseña. Revise el archivo cada vez que llegue un lote nuevo o cada seis meses, lo que ocurra primero, y anote en el registro la fecha de revisión de cada ficha.</p>
+  </div>
+  <figure class="fig" data-img="lab-pos-etiqueta-cartucho"></figure>
+</section>
+
+<section class="sec" id="s4-4">
+  <h2>4.4 Riesgos de la resina líquida y de las piezas sin curar</h2>
+  <p>Las resinas de Formlabs son mezclas de oligómeros y monómeros de metacrilato con fotoiniciadores. Mientras están líquidas o parcialmente curadas son químicamente activas. El manual de la Form 3+ recomienda tratarlas con el mismo cuidado que cualquier producto químico doméstico y no ingerirlas; las FDS precisan los peligros.</p>
+
+  <h3>Piel: irritación y sensibilización</h3>
+  <p>Ambas resinas pueden irritar la piel (H315, en Grey V4.1 y FR) y, sobre todo, <strong>sensibilizarla</strong> (H317). La sensibilización es una alergia adquirida: los primeros contactos pueden no causar nada visible, pero el sistema inmunitario «aprende» a reaccionar y, a partir de entonces, cantidades muy pequeñas provocan enrojecimiento, picor, ampollas o eccema. Es irreversible en la práctica, por lo que la persona sensibilizada puede quedar inhabilitada para trabajar con resinas. La prevención es la única defensa real: guantes siempre, cambiarlos en cuanto se contaminen y no tocar nada limpio con guantes sucios.</p>
+
+  <h3>Ojos</h3>
+  <p>Grey Resin provoca <strong>irritación ocular grave</strong> (H319). Flame Retardant Resin está clasificada como causante de <strong>lesiones oculares graves</strong> (H318, categoría 1): su FDS menciona como síntomas posibles el daño corneal y la pérdida de visión, y exige atención médica inmediata tras un contacto. Las salpicaduras ocurren al retirar la plataforma, al raspar piezas, al cortar soportes de piezas sin curar y al trasvasar resina.</p>
+
+  <h3>Inhalación</h3>
+  <p>La FDS de FR (y la revisión 2026 de Grey V4.1) incluyen la irritación de las vías respiratorias (H335), con tos o dificultad respiratoria como síntomas. La FDS de FR añade los consejos P271 (usar solo al aire libre o en un lugar bien ventilado) y P304+P340 (en caso de inhalación, trasladar a la persona al aire libre). Trabaje con la cubierta de la impresora cerrada siempre que sea posible y con la ventilación del área en marcha.</p>
+
+  <h3>Ingestión</h3>
+  <p>No coma, beba ni guarde alimentos en la zona de trabajo. En caso de ingestión, las FDS indican enjuagar la boca, <strong>no provocar el vómito</strong> y buscar atención médica con la FDS en la mano.</p>
+
+  <h3>Medio ambiente</h3>
+  <p>Las dos resinas son tóxicas para los organismos acuáticos con efectos duraderos (H411). Por eso las FDS prohíben su descarga a desagües, alcantarillas o cursos de agua, y lo mismo aplica al solvente o al agua de enjuague que contiene resina disuelta.</p>
+
+  <h3>Piezas sin curar y parcialmente curadas</h3>
+  <p>Una pieza recién impresa está en estado «verde»: su superficie tiene resina líquida y su interior no ha completado la polimerización. Trate como resina líquida, con guantes y gafas:</p>
+  <ul>
+    <li>Las piezas recién retiradas de la impresora, antes y durante el lavado.</li>
+    <li>Las piezas lavadas pero sin poscurar (pueden conservar resina en canales, cavidades y grietas).</li>
+    <li>Los soportes, balsas y piezas fallidas que no se lavaron ni curaron.</li>
+    <li>Los restos de resina curada parcialmente que se retiran del tanque (ver <a href="#cap-8">capítulo 8</a>).</li>
+    <li>Los papeles, guantes y herramientas que tocaron resina.</li>
+  </ul>
+  <p>Solo una pieza lavada, seca y poscurada según las indicaciones de Formlabs se considera sólida para efectos de manipulación sin guantes; aun así, el laboratorio recomienda guantes durante el retiro de soportes y el lijado (<a href="#cap-23">capítulo 23</a>).</p>
+
+  <h3>Almacenamiento e incompatibilidades</h3>
+  <p>Según la sección 7 y la 10 de las FDS de Grey V4.1 y FR:</p>
+  <ul>
+    <li>Almacene en lugar fresco, seco y ventilado, <strong>fuera de la luz solar directa</strong>, protegido de la congelación, lejos del calor y de llamas, con el recipiente cerrado. Evite temperaturas superiores a 38 °C.</li>
+    <li>Materiales incompatibles: iniciadores de polimerización y peróxidos, oxidantes fuertes, alcoholes, bases fuertes, cobre y sus aleaciones, acero al carbono, hierro y herrumbre. No use recipientes ni herramientas de esos metales para guardar o trasvasar resina.</li>
+    <li>La FDS de FR añade «almacenar bajo llave» (P405) y «mantener el recipiente herméticamente cerrado en un lugar bien ventilado» (P403+P233).</li>
+  </ul>
+  <div class="callout acp" data-t="Separación de resinas y solventes">
+    <p>Guarde los cartuchos de resina en un estante propio, separado del IPA y de los demás solventes (los alcoholes figuran como incompatibles en la FDS de la resina), lejos del Form Cure y de cualquier fuente de calor. Guarde la FR en un armario con llave, como indica su FDS.</p>
+  </div>
+  <figure class="fig" data-img="lab-pos-almacen-resinas"></figure>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartado 3.1.3</a>; FDS de <a href="https://media.formlabs.com/m/41d67ba88e418e39/original/-ESLAT-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">Grey Resin V4.1</a> y de <a href="https://media.formlabs.com/m/4fa892f37155b62b/original/-ESLAT-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">Flame Retardant Resin</a>, secciones 2, 4, 7, 10 y 11 (consultadas 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s4-5">
+  <h2>4.5 Equipo de protección personal (EPP)</h2>
+  <p>El manual de la Form 3+ exige guantes de nitrilo o neopreno al manipular resina e IPA, y protección ocular al manipular resina, retirar piezas y cortar soportes. Las FDS de las resinas piden guantes impermeables resistentes a productos químicos, inspeccionados antes de usar, y gafas de seguridad; la FDS del IPA pide gafas conforme a EN 166 u OSHA 29 CFR 1910.133. La tabla aplica esas exigencias a cada tarea del laboratorio.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>EPP mínimo por tarea</caption>
+    <thead><tr><th>Tarea</th><th>Manos</th><th>Ojos</th><th>Cuerpo</th><th>Otros</th></tr></thead>
+    <tbody>
+      <tr><td>Instalar o retirar cartucho y tanque; agitar cartuchos</td><td>Nitrilo</td><td>Gafas de seguridad</td><td>Bata de manga larga</td><td>—</td></tr>
+      <tr><td>Retirar la plataforma y separar piezas (<a href="#cap-20">cap. 20</a>)</td><td>Nitrilo</td><td>Gafas de seguridad</td><td>Bata</td><td>Bandeja bajo la plataforma</td></tr>
+      <tr><td>Lavar en Form Wash o Finish Kit (<a href="#cap-21">cap. 21</a>)</td><td>Nitrilo</td><td>Gafas de seguridad</td><td>Bata</td><td>Ventilación; sin fuentes de ignición</td></tr>
+      <tr><td>Trasvasar o cambiar solvente</td><td>Nitrilo</td><td>Gafas de montura integral</td><td>Bata; delantal resistente a químicos</td><td>Ventilación; absorbente a mano</td></tr>
+      <tr><td>Poscurar en Form Cure (<a href="#cap-22">cap. 22</a>)</td><td>Nitrilo para cargar; guantes térmicos o espera al retirar</td><td>Gafas de seguridad</td><td>Bata</td><td>Superficies calientes</td></tr>
+      <tr><td>Retirar soportes (<a href="#cap-23">cap. 23</a>)</td><td>Nitrilo</td><td>Gafas de seguridad (proyección de fragmentos)</td><td>Bata</td><td>—</td></tr>
+      <tr><td>Lijar, imprimar o pintar</td><td>Nitrilo</td><td>Gafas de seguridad</td><td>Bata</td><td>Mascarilla contra polvo o según la FDS del producto de acabado</td></tr>
+      <tr><td>Limpiar un derrame</td><td>Nitrilo (doble par en derrames grandes)</td><td>Gafas de montura integral</td><td>Bata; delantal; cubrezapatos si hay líquido en el piso</td><td>Kit de derrames</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartados 3.2 y 3.3</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.)</a> (guantes de nitrilo, gafas, delantal, cubrezapatos); FDS de las resinas y del IPA, sección 8; <a href="https://formlabs.com/support/Removing-Support-Marks/">Formlabs — Removing support marks</a> (mascarilla al lijar) (consultados 2026-12-03). La asignación de gafas de montura integral, delantal y doble guante es recomendación del laboratorio.</p>
+
+  <h3>Uso correcto de los guantes</h3>
+  <ul>
+    <li>Revise cada guante antes de ponérselo (agujeros, rasgaduras, decoloración).</li>
+    <li>Cámbielo de inmediato si se rompe o se empapa de resina o solvente; la resina puede atravesar un guante dañado y quedar atrapada contra la piel.</li>
+    <li>Quíteselo sin tocar el exterior con la piel desnuda (tirando desde el puño hacia afuera, dándole la vuelta) y deséchelo como sólido contaminado.</li>
+    <li>No toque pantallas, teclados, manijas de puertas ni el teléfono con guantes contaminados. Si necesita usar la pantalla táctil de la Form 3+ con guantes, use guantes limpios.</li>
+    <li>Lávese las manos con agua y jabón al terminar, aunque haya usado guantes.</li>
+  </ul>
+  <div class="callout warning" data-t="No limpie la piel con IPA">
+    <p>No use IPA ni otros solventes para quitar resina de la piel: el solvente disuelve la resina y puede favorecer que penetre. Lave con abundante agua y jabón (<a href="#proc-contacto-piel">procedimiento de contacto con la piel</a>). El manual de Form Cure (2.ª gen.) lo indica expresamente.</p>
+  </div>
+  <div class="callout verificar" data-t="Especificación de guantes y protección respiratoria">
+    <p>Las FDS no indican espesor ni tiempo de ruptura de los guantes. Confirme con el proveedor de guantes que el modelo de nitrilo del laboratorio resiste IPA y metacrilatos durante la tarea más larga. La protección respiratoria solo es necesaria si la ventilación es insuficiente; la FDS del IPA menciona filtro para vapores orgánicos tipo A (EN 14387) por encima de los límites de exposición. La selección y la prueba de ajuste corresponden a Seguridad Ocupacional.</p>
+  </div>
+  <figure class="fig" data-img="lab-pos-epp"></figure>
+</section>
+
+<section class="sec" id="s4-6">
+  <h2>4.6 Ventilación, higiene, orden y contaminación cruzada</h2>
+
+  <h3>Ventilación</h3>
+  <p>Las FDS de las resinas piden ventilación adecuada y la de FR, un lugar bien ventilado. El manual de Form Wash (2.ª gen.) pide ventilación activa del área donde se usa el solvente. El manual de Form Cure (2.ª gen.) indica que el equipo en sí no tiene requisitos específicos de ventilación, aunque su salida de refrigeración trasera no debe obstruirse. Ubique el Form Wash y la zona de secado donde la ventilación del local renueve el aire, nunca dentro de un armario cerrado.</p>
+
+  <h3>Lavaojos, ducha e higiene</h3>
+  <p>Las FDS de las resinas piden lavaojos y duchas de seguridad en las inmediaciones del lugar de trabajo. Verifique su ubicación antes de empezar y que el acceso esté libre. Lávese las manos antes de comer, beber o ir al baño, y al terminar la jornada. Lave la ropa contaminada antes de volver a usarla (consejo P363).</p>
+
+  <h3>Distribución de la estación por zonas</h3>
+  <p>Separar las zonas evita que la resina «viaje» a superficies limpias. El flujo recomendado va de lo más contaminado a lo menos contaminado y nunca retrocede con guantes sucios.</p>
+  <figure class="fig diagram" data-t="Ilustración: zonas de la estación de posprocesado">
+    <svg viewBox="0 0 960 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial">
+      <rect x="0" y="0" width="960" height="330" fill="#FFFFFF"/>
+      <rect x="10" y="40" width="120" height="120" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="70" y="85" text-anchor="middle" font-size="15" fill="#0B4F8C" font-weight="bold">Zona limpia</text>
+      <text x="70" y="108" text-anchor="middle" font-size="13" fill="#48515C">PC y PreForm</text>
+      <text x="70" y="126" text-anchor="middle" font-size="13" fill="#48515C">sin guantes sucios</text>
+      <rect x="150" y="40" width="120" height="120" rx="8" fill="#FFFFFF" stroke="#F26B1D" stroke-width="2"/>
+      <text x="210" y="85" text-anchor="middle" font-size="15" fill="#F26B1D" font-weight="bold">Form 3+</text>
+      <text x="210" y="108" text-anchor="middle" font-size="13" fill="#48515C">impresión</text>
+      <rect x="290" y="40" width="120" height="120" rx="8" fill="#FFF4EC" stroke="#C0392B" stroke-width="2"/>
+      <text x="350" y="80" text-anchor="middle" font-size="15" fill="#C0392B" font-weight="bold">Manipulación</text>
+      <text x="350" y="103" text-anchor="middle" font-size="13" fill="#48515C">bandeja y jig</text>
+      <text x="350" y="121" text-anchor="middle" font-size="13" fill="#48515C">resina líquida</text>
+      <rect x="430" y="40" width="120" height="120" rx="8" fill="#FFF4EC" stroke="#C0392B" stroke-width="2"/>
+      <text x="490" y="85" text-anchor="middle" font-size="15" fill="#C0392B" font-weight="bold">Lavado</text>
+      <text x="490" y="108" text-anchor="middle" font-size="13" fill="#48515C">Form Wash</text>
+      <text x="490" y="126" text-anchor="middle" font-size="13" fill="#48515C">IPA inflamable</text>
+      <rect x="570" y="40" width="120" height="120" rx="8" fill="#FFF8E5" stroke="#B26A00" stroke-width="2"/>
+      <text x="630" y="85" text-anchor="middle" font-size="15" fill="#B26A00" font-weight="bold">Secado</text>
+      <text x="630" y="108" text-anchor="middle" font-size="13" fill="#48515C">mín. 30 min</text>
+      <text x="630" y="126" text-anchor="middle" font-size="13" fill="#48515C">ventilado</text>
+      <rect x="710" y="40" width="120" height="120" rx="8" fill="#FFF8E5" stroke="#B26A00" stroke-width="2"/>
+      <text x="770" y="85" text-anchor="middle" font-size="15" fill="#B26A00" font-weight="bold">Curado</text>
+      <text x="770" y="108" text-anchor="middle" font-size="13" fill="#48515C">Form Cure</text>
+      <text x="770" y="126" text-anchor="middle" font-size="13" fill="#48515C">calor y 405 nm</text>
+      <rect x="850" y="40" width="100" height="120" rx="8" fill="#EAF6F1" stroke="#0B8F61" stroke-width="2"/>
+      <text x="900" y="85" text-anchor="middle" font-size="15" fill="#0B8F61" font-weight="bold">Acabado</text>
+      <text x="900" y="108" text-anchor="middle" font-size="13" fill="#48515C">soportes</text>
+      <text x="900" y="126" text-anchor="middle" font-size="13" fill="#48515C">lijado</text>
+      <g stroke="#48515C" stroke-width="2" fill="#48515C">
+        <line x1="270" y1="100" x2="286" y2="100"/><polygon points="286,95 290,100 286,105"/>
+        <line x1="410" y1="100" x2="426" y2="100"/><polygon points="426,95 430,100 426,105"/>
+        <line x1="550" y1="100" x2="566" y2="100"/><polygon points="566,95 570,100 566,105"/>
+        <line x1="690" y1="100" x2="706" y2="100"/><polygon points="706,95 710,100 706,105"/>
+        <line x1="830" y1="100" x2="846" y2="100"/><polygon points="846,95 850,100 846,105"/>
+      </g>
+      <text x="480" y="25" text-anchor="middle" font-size="14" fill="#48515C">Flujo de la pieza: de la impresora al acabado, sin retroceder con guantes contaminados</text>
+      <rect x="150" y="200" width="200" height="90" rx="8" fill="#FFFFFF" stroke="#C0392B" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="250" y="235" text-anchor="middle" font-size="14" fill="#C0392B" font-weight="bold">Almacén de inflamables</text>
+      <text x="250" y="258" text-anchor="middle" font-size="13" fill="#48515C">IPA nuevo, separado</text>
+      <text x="250" y="276" text-anchor="middle" font-size="13" fill="#48515C">del calor y del Form Cure</text>
+      <rect x="380" y="200" width="200" height="90" rx="8" fill="#FFFFFF" stroke="#48515C" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="480" y="235" text-anchor="middle" font-size="14" fill="#48515C" font-weight="bold">Residuos etiquetados</text>
+      <text x="480" y="258" text-anchor="middle" font-size="13" fill="#48515C">solvente usado, sólidos</text>
+      <text x="480" y="276" text-anchor="middle" font-size="13" fill="#48515C">contaminados, curados</text>
+      <rect x="610" y="200" width="200" height="90" rx="8" fill="#EAF6F1" stroke="#0B8F61" stroke-width="2"/>
+      <text x="710" y="235" text-anchor="middle" font-size="14" fill="#0B8F61" font-weight="bold">Respuesta</text>
+      <text x="710" y="258" text-anchor="middle" font-size="13" fill="#48515C">lavaojos, extintor,</text>
+      <text x="710" y="276" text-anchor="middle" font-size="13" fill="#48515C">kit de derrames, FDS</text>
+    </svg>
+    <figcaption>Ilustración propia: distribución recomendada por el laboratorio para la estación de posprocesado. No representa la disposición real del local; véase la fotografía pendiente del laboratorio.</figcaption>
+  </figure>
+  <figure class="fig" data-img="lab-pos-estacion-trabajo"></figure>
+
+  <h3>Contaminación cruzada</h3>
+  <ul>
+    <li>Use herramientas dedicadas a la zona de resina; no las lleve a la zona limpia ni al área de acabado sin limpiarlas con IPA.</li>
+    <li>Cubra la mesa de manipulación con una bandeja o superficie lavable; cambie el papel absorbente cuando esté manchado.</li>
+    <li>No mezcle resinas: Grey y FR tienen tanques y, si es posible, cubetas de lavado separados (ver <a href="#cap-11">capítulo 11</a> y <a href="#s21-7">sección 21.7</a>).</li>
+    <li>Etiquete toda botella de enjuague, recipiente y bandeja con su contenido.</li>
+    <li>Mantenga la pantalla táctil y el exterior de la impresora limpios: la resina que gotea sobre la carcasa se endurece con la luz ambiental.</li>
+  </ul>
+
+  <ul class="checklist" id="cl-area-segura" data-t="Área segura antes de empezar">
+    <li>Ventilación del área en funcionamiento.</li>
+    <li>Lavaojos y ducha accesibles, sin obstáculos.</li>
+    <li>Extintor adecuado visible y con la inspección vigente.</li>
+    <li>Kit de derrames completo en su lugar.</li>
+    <li>FDS vigentes de Grey Resin, Flame Retardant Resin e IPA disponibles.</li>
+    <li>EPP disponible en tallas correctas: guantes de nitrilo, gafas, bata.</li>
+    <li>Sin llamas, calentadores ni equipos que produzcan chispas cerca del Form Wash o del IPA.</li>
+    <li>Recipientes de residuos con tapa, etiquetados y con capacidad disponible.</li>
+    <li>Mesa de manipulación limpia y cubierta con bandeja o papel.</li>
+  </ul>
+  <p class="fuente">Fuentes: FDS de <a href="https://media.formlabs.com/m/41d67ba88e418e39/original/-ESLAT-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">Grey Resin V4.1</a> y <a href="https://media.formlabs.com/m/4fa892f37155b62b/original/-ESLAT-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">Flame Retardant Resin</a>, secciones 7 y 8; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.)</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.)</a> (consultados 2026-12-03). La zonificación es recomendación del laboratorio.</p>
+</section>
+
+<section class="sec" id="s4-7">
+  <h2>4.7 IPA y otros solventes</h2>
+  <p>El manual de la Form 3+ recomienda IPA con concentración de al menos 90 % para lavar las piezas, y advierte que es inflamable y puede ser explosivo: mantenga los recipientes cerrados, use guantes y trabaje en un área ventilada. Formlabs también ofrece alternativas (TPM y Resin Washing Solution), descritas en la <a href="#s21-7">sección 21.7</a>.</p>
+
+  <h3>Por qué el IPA exige tanto cuidado</h3>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Punto de inflamación</span><span class="v">12 °C (copa cerrada)</span></div>
+    <div class="spec"><span class="k">Límites de explosividad</span><span class="v">2 a 12 % en volumen en aire</span></div>
+    <div class="spec"><span class="k">Densidad del vapor (aire = 1)</span><span class="v">2.1</span></div>
+    <div class="spec"><span class="k">Autoignición</span><span class="v">425 °C</span></div>
+    <div class="spec"><span class="k">Límite de exposición (ACGIH)</span><span class="v">TWA 200 ppm; STEL 400 ppm</span></div>
+    <div class="spec"><span class="k">Transporte</span><span class="v">UN 1219, clase 3</span></div>
+  </div>
+  <p>Con un punto de inflamación de 12 °C, a la temperatura de cualquier laboratorio en Panamá el IPA ya desprende vapores capaces de encenderse. Esos vapores pesan el doble que el aire: se acumulan a ras del suelo y en zonas bajas y, según la FDS, pueden desplazarse hasta una fuente de ignición y provocar un retroceso de llama. Los recipientes calentados pueden explotar.</p>
+  <p class="fuente">Fuente: <a href="https://www.fishersci.com/store/msds?partNumber=A4164&amp;productDescription=2-PROPANOL+HPLC+4L&amp;vendorId=VN00033897&amp;countryCode=US&amp;language=en">Fisher Scientific — SDS 2-Propanol (rev. 18-Dec-2025)</a>, secciones 5, 8, 9 y 14 (consultado 2026-12-03). Verifique los valores en la FDS de su proveedor.</p>
+
+  <h3>Almacenamiento</h3>
+  <ul>
+    <li>Guarde el IPA nuevo en su envase original o en un recipiente compatible y etiquetado, bien cerrado, en un área o gabinete para inflamables, lejos del calor, del sol, de superficies calientes y del Form Cure.</li>
+    <li>Mantenga en la estación solo la cantidad necesaria para la jornada.</li>
+    <li>Mantenga cerrada la tapa externa del Form Wash cuando no esté cargando o retirando piezas; limita la evaporación.</li>
+    <li>Separe el IPA de oxidantes fuertes, ácidos, halógenos y anhídridos de ácido (incompatibles según la FDS).</li>
+    <li>Guarde el solvente usado en recipientes distintos del IPA nuevo, rotulados como residuo (<a href="#s4-11">sección 4.11</a>).</li>
+  </ul>
+
+  <h3>Fuentes de ignición</h3>
+  <p>El manual de Form Wash (2.ª gen.) prohíbe fumar y usar llamas abiertas cerca del equipo. La FDS del IPA añade: alejar de chispas y superficies calientes, tomar medidas contra las descargas electrostáticas, conectar a tierra y equipotencialmente los recipientes al trasvasar y usar herramientas que no produzcan chispas.</p>
+  <ul>
+    <li>No use pistolas de calor, secadores ni calentadores cerca de piezas mojadas con IPA ni de la cubeta abierta.</li>
+    <li>No coloque el Form Cure en funcionamiento al lado del Form Wash abierto ni de la zona de secado.</li>
+    <li>No conecte o desconecte equipos eléctricos en medio de un derrame de IPA.</li>
+  </ul>
+
+  <div class="proc" id="proc-trasvasar-solvente" data-t="Trasvasar IPA de forma segura">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Mover IPA entre su envase, la cubeta del Form Wash y el recipiente de residuos sin derrames ni acumulación de vapores.</dd>
+      <dt>Cuándo</dt><dd>Al llenar la cubeta por primera vez, al cambiar el solvente o al rellenar botellas de enjuague.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Bomba de sifón (Form Wash 1.ª gen.) o Solvent Pump (Form Wash 2.ª gen.), embudo, recipientes etiquetados con tapa, papel absorbente, bandeja de contención.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de montura integral, bata, delantal resistente a químicos.</dd>
+      <dt>Preparación</dt><dd>Ventilación en marcha; sin fuentes de ignición en el área; kit de derrames a mano.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Coloque</strong> los recipientes de origen y destino dentro de una bandeja de contención, sobre una superficie estable y a baja altura.</p></li>
+      <li><p><strong>Compruebe</strong> que el destino tiene capacidad suficiente y la etiqueta correcta (IPA nuevo o solvente usado).</p></li>
+      <li><p><strong>Use</strong> la bomba de sifón o la Solvent Pump; no vierta directamente desde recipientes grandes sin embudo.</p><figure class="fig" data-img="pos-form-wash-1gen-bomba-sifon"></figure></li>
+      <li><p><strong>Vigile</strong> el nivel del destino durante todo el trasvase y deténgase antes de llenarlo por completo.</p></li>
+      <li><p><strong>Cierre</strong> ambos recipientes inmediatamente al terminar.</p></li>
+      <li><p><strong>Limpie</strong> cualquier goteo con papel absorbente y deséchelo como sólido contaminado.</p></li>
+    </ol>
+    <div class="verify"><p>Recipientes cerrados y etiquetados, sin olor fuerte persistente en el área y sin líquido en la bandeja de contención.</p></div>
+    <div class="stop"><p>Detenga el trasvase si se derrama más de lo que puede absorber con el papel de la estación o si alguien nota mareo, irritación o olor intenso: aplique el <a href="#proc-derrame-solvente">procedimiento de derrame de solvente</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Replacing-IPA/">Formlabs — Replacing IPA</a>; <a href="https://formlabs.com/support/Isopropyl-Alcohol-IPA/">Formlabs — Introduction to isopropyl alcohol (IPA)</a>; FDS del IPA, sección 7 (consultados 2026-12-03). Bandeja de contención y gafas de montura integral: recomendación del laboratorio.</p>
+  </div>
+  <div class="callout verificar" data-t="Puesta a tierra al trasvasar">
+    <p>La FDS del IPA indica conectar a tierra y equipotencialmente los recipientes al trasvasar. Formlabs no detalla este punto para los volúmenes del Form Wash. Seguridad Ocupacional debe definir si se requiere puesta a tierra para los recipientes y volúmenes del laboratorio.</p>
+  </div>
+
+  <h3>Solventes contaminados</h3>
+  <p>El IPA, el TPM o la Resin Washing Solution usados contienen resina disuelta. Formlabs indica que, al gestionarlos, se informe al servicio de residuos de que contienen monómeros y oligómeros de metacrilato y fotoiniciador. Ese solvente conserva la inflamabilidad del IPA y suma los peligros de la resina: guárdelo cerrado, etiquetado y lejos del calor. Formlabs menciona la destilación como vía de reciclado; solo debe hacerla una empresa autorizada.</p>
+
+  <h3>Prevención y respuesta ante incendios</h3>
+  <ul>
+    <li><strong>Medios de extinción del IPA</strong> según su FDS: dióxido de carbono, polvo químico seco, arena seca o espuma resistente al alcohol; el agua puede ser ineficaz.</li>
+    <li><strong>Medios de extinción de la resina</strong> según su FDS: agua nebulizada, dióxido de carbono, polvo químico o espuma resistente al alcohol; no use chorro de agua directo.</li>
+    <li><strong>Incendio eléctrico</strong>: el manual de Form Cure (2.ª gen.) indica no usar agua, desconectar la alimentación si es seguro, mantener cerrada la puerta del equipo salvo que la pieza esté ardiendo (en ese caso, manta ignífuga) y usar un extintor ABC.</li>
+    <li>Evacúe y active la alarma si el fuego no se controla en segundos con un extintor portátil.</li>
+  </ul>
+  <div class="callout danger" data-t="Nunca piezas con IPA en el Form Cure">
+    <p>No introduzca en el Form Cure piezas que no hayan terminado de secar. El calor de la cámara (hasta 80 o 100 °C según la generación) evapora el solvente restante dentro de un recinto cerrado. Formlabs exige dejar secar las piezas al menos 30 minutos tras el lavado con IPA y comprobar que estén completamente secas antes del poscurado (<a href="#s21-6">sección 21.6</a>).</p>
+  </div>
+  <figure class="fig" data-img="lab-pos-almacen-ipa"></figure>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartados 3.1.5, 5.3 y 8.1.2</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.)</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.)</a>; FDS del IPA y de las resinas, secciones 5 y 7 (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s4-8">
+  <h2>4.8 Seguridad óptica, eléctrica, térmica y mecánica</h2>
+
+  <h3>Láser y cubierta</h3>
+  <p>La Form 3+ es un producto láser de <strong>clase 1</strong> conforme a IEC 60825-1: en uso normal no hay exposición al haz. En su interior trabaja un diodo láser violeta de 405 nm y 250 mW. La cubierta naranja filtra la luz del láser y la luz UV ambiente, y unos imanes de bloqueo detectan si está abierta: con la cubierta abierta, el interbloqueo apaga el láser y la pantalla muestra <span class="ui">Cover open</span> (Cubierta abierta). El manual advierte que si el interbloqueo se altera o falla, la exposición puede corresponder a la <strong>clase 3B</strong>, peligrosa para los ojos.</p>
+  <div class="callout danger" data-t="No anule protecciones">
+    <p>No coloque imanes, cintas ni objetos para engañar al sensor de la cubierta, no abra carcasas ni la unidad óptica (LPU) y no mire hacia el interior con la cubierta retirada. Si la cubierta está agrietada de modo que deja pasar luz, retire la impresora de servicio y solicite el reemplazo a servicio especializado.</p>
+  </div>
+
+  <h3>Electricidad</h3>
+  <ul>
+    <li><strong>Desconecte el cable de alimentación</strong> antes de limpiar o inspeccionar cualquier equipo. En la Form 3+, apagar equivale a desconectar el cable.</li>
+    <li>Las carcasas de la Form 3+ solo se retiran con autorización de Formlabs o de un proveedor certificado, y con el equipo desconectado.</li>
+    <li>Form Cure (2.ª gen.): tras desconectarlo, espere al menos 5 minutos antes de manipular componentes, por riesgo de descarga eléctrica.</li>
+    <li>Form Wash: nunca retire el panel inferior.</li>
+    <li>No use regletas ni extensiones improvisadas para el Form Cure (2.ª gen.): requiere una toma dedicada (<a href="#s22-5">sección 22.5</a>).</li>
+    <li>Mantenga los cables lejos del solvente y de la resina; no manipule enchufes con guantes mojados.</li>
+  </ul>
+
+  <h3>Calor</h3>
+  <p>La cámara del Form Cure alcanza 80 °C (1.ª gen.) o 100 °C (2.ª gen.). La plataforma giratoria, las paredes interiores y las piezas salen calientes. Abra, espere unos instantes y retire las piezas con guantes o déjelas enfriar. Mantenga el equipo alejado de paredes, cortinas y materiales combustibles.</p>
+
+  <h3>Partes móviles</h3>
+  <ul>
+    <li>La Form 3+ tiene piezas móviles (eje Z, husillo, mezclador, carro óptico). No abra la cubierta hasta que la pantalla indique que la impresión terminó, y no introduzca las manos mientras haya movimiento: el husillo y la plataforma pueden aplastar los dedos.</li>
+    <li>El Form Wash eleva y baja la plataforma o la cesta automáticamente y tiene un rotor magnético en el fondo de la cubeta. No meta las manos en la cubeta durante un ciclo.</li>
+    <li>La plataforma giratoria del Form Cure gira durante el ciclo.</li>
+  </ul>
+
+  <h3>Herramientas afiladas</h3>
+  <p>El manual de la Form 3+ advierte que la herramienta para retirar piezas, los alicates de corte, la espátula y las pinzas tienen bordes afilados y que, sobre superficies resbaladizas como una plataforma cubierta de resina, pueden moverse de forma imprevista. Oriéntelas siempre en sentido contrario a usted, sobre todo al cortar o raspar, y no use herramientas metálicas ni afiladas dentro del tanque de resina.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartados 3, 5.2.5, 5.4.5, 6 y glosario</a>; <a href="https://media.formlabs.com/m/69c2fa9a102eca23/original/-ES-Form-Wash-Manual.pdf">Manual de Form Wash (1.ª gen.)</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual de Form Cure (1.ª gen.)</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.)</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s4-9">
+  <h2>4.9 Derrames y exposición</h2>
+  <p>El manual de la Form 3+ establece como respuesta general: consultar la FDS, buscar ayuda médica cuando corresponda, mantener cerrados la cubeta del Form Wash y los recipientes de IPA, y, ante un derrame en la impresora, limpiarlo cuanto antes, documentarlo con fotografías y contactar con Formlabs. Los procedimientos siguientes aplican esas indicaciones y las secciones 4 y 6 de las FDS.</p>
+
+  <h3>Kit de derrames del laboratorio</h3>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Mantenga junto a la estación: absorbente inerte (vermiculita, arena u almohadillas químicas), papel absorbente de baja pelusa, bolsas gruesas y un recipiente rígido con tapa, etiquetas de residuo peligroso, recogedor y espátula de plástico, guantes de nitrilo de repuesto, gafas de montura integral, delantal, cubrezapatos y una copia de las FDS. El contenido detallado y su reposición se gestionan en el <a href="#cap-34">capítulo 34</a>.</p>
+  <figure class="fig" data-img="lab-pos-kit-derrames"></figure>
+
+  <div class="proc" id="proc-derrame-resina" data-t="Derrame de resina en la mesa o el piso">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Contener y recoger resina líquida derramada sin exposición ni propagación.</dd>
+      <dt>Cuándo</dt><dd>Goteo o derrame de resina fuera de la impresora (mesa, bandeja, piso).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span> para derrames pequeños que se recogen con el kit; derrames mayores, con Seguridad Ocupacional (<a href="#s4-10">4.10</a>).</dd>
+      <dt>Herramientas</dt><dd>Kit de derrames, papel absorbente, IPA, agua y jabón.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de montura integral, bata; delantal y cubrezapatos si hay resina en el piso.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Avise</strong> a las personas cercanas y aleje a quien no participe en la limpieza.</p></li>
+      <li><p><strong>Póngase</strong> el EPP antes de acercarse; no pise la resina.</p></li>
+      <li><p><strong>Aleje</strong> la resina de la luz solar directa y de desagües; si se extiende, rodéela con absorbente inerte.</p></li>
+      <li><p><strong>Absorba</strong> la resina con papel o absorbente inerte, trabajando desde el borde hacia el centro.</p></li>
+      <li><p><strong>Recoja</strong> el material en una bolsa o recipiente con tapa y etiquételo como residuo con resina.</p></li>
+      <li><p><strong>Limpie</strong> la película restante con papel humedecido en IPA y, después, con agua y jabón.</p></li>
+      <li><p><strong>Deseche</strong> guantes y papeles como sólidos contaminados y lávese las manos.</p></li>
+      <li><p><strong>Registre</strong> el derrame en la bitácora del laboratorio.</p></li>
+    </ol>
+    <div class="verify"><p>La superficie queda sin película pegajosa al tacto con guante limpio y sin olor de resina; el residuo está cerrado y etiquetado.</p></div>
+    <div class="stop"><p>Detenga la limpieza y avise a Seguridad Ocupacional si la resina llegó a un desagüe, a una superficie porosa que no puede limpiarse, a equipos eléctricos o si alguien presenta síntomas.</p></div>
+    <p class="fuente">Fuente: FDS de <a href="https://media.formlabs.com/m/41d67ba88e418e39/original/-ESLAT-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">Grey Resin V4.1</a> y <a href="https://media.formlabs.com/m/4fa892f37155b62b/original/-ESLAT-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">Flame Retardant Resin</a>, sección 6; <a href="https://media.formlabs.com/m/1447e5e9bb381a35/original/-ESLAT-Safety-Data-Sheet-Grey-Resin.pdf">FDS Grey Resin V4</a> (absorbente no reactivo, recipientes cubiertos y etiquetados) (consultadas 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-derrame-solvente" data-t="Derrame de IPA o de solvente usado">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Controlar un derrame de líquido inflamable sin ignición ni exposición a vapores.</dd>
+      <dt>Cuándo</dt><dd>Vuelco de botella, cubeta o recipiente de IPA nuevo o usado.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span> para derrames que absorbe el kit; si no, evacuación y Seguridad Ocupacional.</dd>
+      <dt>Herramientas</dt><dd>Kit de derrames, absorbente inerte, recogedor de plástico, recipiente con tapa.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de montura integral, bata, delantal.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Elimine</strong> las fuentes de ignición: apague llamas y aleje equipos calientes; no conecte ni desconecte aparatos dentro de la zona mojada.</p></li>
+      <li><p><strong>Ventile</strong> el área abriendo puertas o activando la extracción.</p></li>
+      <li><p><strong>Contenga</strong> el líquido con absorbente inerte, evitando que llegue a desagües o a zonas bajas.</p></li>
+      <li><p><strong>Recoja</strong> el absorbente con un recogedor de plástico (sin chispas) y colóquelo en un recipiente cerrado y etiquetado.</p></li>
+      <li><p><strong>Limpie</strong> el remanente con toallas húmedas y deséchelas como residuo peligroso.</p></li>
+      <li><p><strong>Registre</strong> el incidente.</p></li>
+    </ol>
+    <div class="verify"><p>No queda líquido ni olor fuerte; el recipiente de residuo está cerrado y fuera del área de trabajo.</p></div>
+    <div class="stop"><p>Evacúe y llame a emergencias si el derrame no se puede contener con el kit, si hay olor intenso que persiste, si alguien se marea o si existe una fuente de ignición que no puede eliminar.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Isopropyl-Alcohol-IPA/">Formlabs — Introduction to isopropyl alcohol (IPA)</a> (absorber con papel, limpiar con toallas húmedas, desechar como residuo peligroso); <a href="https://www.fishersci.com/store/msds?partNumber=A4164&amp;productDescription=2-PROPANOL+HPLC+4L&amp;vendorId=VN00033897&amp;countryCode=US&amp;language=en">FDS del IPA</a>, sección 6 (consultados 2026-12-03).</p>
+  </div>
+  <div class="callout caution" data-t="Derrames de Resin Washing Solution">
+    <p>Formlabs indica que la Resin Washing Solution (no inflamable según GHS) vuelve resbaladizas las superficies. Absórbala y deséchela como residuo peligroso no inflamable; nunca la vierta al desagüe.</p>
+  </div>
+
+  <div class="proc" id="proc-contacto-piel" data-t="Contacto de resina o solvente con la piel">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar el producto de la piel lo antes posible para reducir irritación y sensibilización.</dd>
+      <dt>Cuándo</dt><dd>Resina o solvente sobre la piel, o guante roto con resina en su interior.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span> (la persona afectada, con ayuda de un compañero).</dd>
+      <dt>Herramientas</dt><dd>Agua corriente, jabón, toallas de papel limpias, FDS.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Quítese</strong> los guantes y la ropa contaminada sin arrastrar la resina hacia piel limpia.</p></li>
+      <li><p><strong>Lave</strong> la zona con abundante agua y jabón. Para el IPA, la FDS indica enjuagar al menos 15 minutos.</p></li>
+      <li><p><strong>No use</strong> IPA, acetona ni otros solventes para limpiar la piel.</p></li>
+      <li><p><strong>Observe</strong> la piel durante los días siguientes: enrojecimiento, picor o erupción indican irritación o reacción alérgica.</p></li>
+      <li><p><strong>Busque</strong> atención médica si aparece irritación o erupción, con la FDS del producto.</p></li>
+      <li><p><strong>Lave</strong> la ropa contaminada antes de reutilizarla y registre el incidente.</p></li>
+    </ol>
+    <div class="verify"><p>No queda resina visible ni sensación pegajosa en la piel.</p></div>
+    <div class="stop"><p>Toda reacción cutánea con resina se comunica a Seguridad Ocupacional: la persona no debe volver a manipular resinas hasta recibir valoración.</p></div>
+    <p class="fuente">Fuente: FDS de las resinas y del IPA, sección 4; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.)</a> (no usar IPA en la piel) (consultados 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-contacto-ojos" data-t="Contacto de resina o solvente con los ojos">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Enjuagar el ojo de inmediato y obtener atención médica cuando corresponda.</dd>
+      <dt>Cuándo</dt><dd>Salpicadura de resina, solvente o polvo de lijado en los ojos.</dd>
+      <dt>Quién</dt><dd>Cualquier persona presente; la persona afectada necesita ayuda.</dd>
+      <dt>Herramientas</dt><dd>Lavaojos o agua corriente tibia; FDS.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Lleve</strong> a la persona al lavaojos sin frotar el ojo.</p></li>
+      <li><p><strong>Enjuague</strong> con agua abundante, manteniendo los párpados abiertos. Las FDS indican enjuagar varios minutos; la FDS de Grey V4 y la del IPA indican al menos 15 minutos.</p></li>
+      <li><p><strong>Retire</strong> los lentes de contacto si es fácil hacerlo y continúe enjuagando. Proteja el ojo no afectado.</p></li>
+      <li><p><strong>Solicite</strong> atención médica inmediata si el producto es Flame Retardant Resin (lesiones oculares graves, consejo P310), aunque no haya dolor.</p></li>
+      <li><p><strong>Solicite</strong> atención médica si la irritación persiste tras el enjuague con Grey Resin o IPA.</p></li>
+      <li><p><strong>Entregue</strong> la FDS al personal médico y registre el incidente.</p></li>
+    </ol>
+    <div class="stop"><p>Todo contacto ocular con FR se trata como emergencia médica: no espere a que aparezcan síntomas.</p></div>
+    <p class="fuente">Fuente: FDS de <a href="https://media.formlabs.com/m/4fa892f37155b62b/original/-ESLAT-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">Flame Retardant Resin</a>, <a href="https://media.formlabs.com/m/41d67ba88e418e39/original/-ESLAT-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">Grey Resin V4.1</a>, <a href="https://media.formlabs.com/m/1447e5e9bb381a35/original/-ESLAT-Safety-Data-Sheet-Grey-Resin.pdf">Grey Resin V4</a> y del IPA, sección 4 (consultadas 2026-12-03).</p>
+  </div>
+
+  <h3>Inhalación e ingestión</h3>
+  <ul>
+    <li><strong>Inhalación</strong>: lleve a la persona al aire libre y manténgala en reposo en una posición cómoda para respirar. Si tiene tos persistente, dificultad para respirar, mareo o somnolencia, busque atención médica.</li>
+    <li><strong>Ingestión</strong>: enjuague la boca, no provoque el vómito y busque atención médica de inmediato con la FDS.</li>
+  </ul>
+
+  <h3>Contaminación de superficies y de la impresora</h3>
+  <p>Mesas y bandejas: limpie con papel e IPA y luego con agua y jabón. Cubierta y carcasas de la Form 3+: el manual indica un paño de microfibra con agua jabonosa o limpiacristales; no aplique IPA sobre la cubierta ni sobre plásticos sin que el manual lo indique (ver <a href="#cap-25">capítulo 25</a>).</p>
+
+  <div class="proc" id="proc-resina-en-impresora" data-t="Resina derramada dentro de la Form 3+">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Limitar el daño cuando cae resina fuera del tanque dentro de la impresora.</dd>
+      <dt>Cuándo</dt><dd>Goteo de la plataforma, tanque volcado, válvula del cartucho con fuga o resina en la bandeja de goteo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span> para la bandeja de goteo; <span class="tag nivel-srv">Servicio especializado</span> si la resina pasó bajo el tanque, a la ventana óptica interna o a la electrónica.</dd>
+      <dt>Herramientas</dt><dd>Papel absorbente sin pelusa, IPA, cámara o teléfono para fotografiar.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Detenga</strong> la impresión desde la pantalla si está en curso, con <span class="ui">Pause</span> (Pausa) y luego cancelación, y espere a que el movimiento se detenga.</p></li>
+      <li><p><strong>Fotografíe</strong> el derrame antes de limpiar, como pide el manual de la Form 3+.</p></li>
+      <li><p><strong>Desconecte</strong> el cable de alimentación.</p></li>
+      <li><p><strong>Retire</strong> la plataforma, el cartucho y el tanque (el cartucho antes que el tanque) y colóquelos sobre una bandeja.</p></li>
+      <li><p><strong>Limpie</strong> la bandeja de goteo con papel absorbente e IPA, según el apartado 6.4.3 del manual.</p></li>
+      <li><p><strong>Inspeccione</strong> sin desmontar nada: si ve resina en la ventana óptica o en zonas inferiores no accesibles, no continúe.</p></li>
+      <li><p><strong>Contacte</strong> con el soporte de Formlabs con las fotografías y registre el incidente.</p></li>
+    </ol>
+    <div class="verify"><p>Bandeja de goteo limpia y seca; ninguna resina visible fuera de las zonas accesibles al operador.</p></div>
+    <div class="stop"><p>Si la resina llegó a la ventana óptica, debajo del soporte del tanque o al interior de la impresora, no aplique herramientas ni solventes: siga las indicaciones del soporte de Formlabs. Formlabs publica una guía para derrames extensos en Form 3/Form 3B que implica desmontajes parciales; el laboratorio la trata como tarea de <span class="tag nivel-srv">Servicio especializado</span>. La limpieza de la ventana óptica se describe en el <a href="#cap-25">capítulo 25</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartados 5.4.2, 5.5 y 6.4.3</a>; <a href="https://formlabs.com/support/Cleaning-after-an-extensive-resin-spill-Form-3-Form-3B/">Formlabs — Cleaning after an extensive resin spill (Form 3/Form 3B)</a> (consultados 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s4-10">
+  <h2>4.10 Cuándo interviene Seguridad Ocupacional</h2>
+  <div class="callout acp" data-t="Criterios del laboratorio">
+    <p>Avise de inmediato a Seguridad Ocupacional de la ACP, además de al responsable del laboratorio, en cualquiera de estos casos:</p>
+    <ul>
+      <li>Contacto ocular con cualquier resina o solvente, y siempre con Flame Retardant Resin.</li>
+      <li>Reacción cutánea (enrojecimiento, picor, erupción) en alguien que manipula resinas, aunque sea leve.</li>
+      <li>Síntomas respiratorios, mareo, somnolencia o dolor de cabeza durante o después de trabajar con IPA o resina.</li>
+      <li>Ingestión accidental.</li>
+      <li>Derrame que no se puede contener con el kit, que llega a un desagüe, al suelo poroso o a equipos eléctricos, o derrame de IPA con olor intenso persistente.</li>
+      <li>Conato de incendio, aunque se haya extinguido.</li>
+      <li>Necesidad de protección respiratoria, de puesta a tierra o de cambiar el tipo de guante.</li>
+      <li>Incorporación de una resina, solvente o producto de acabado nuevo (pintura, imprimación, adhesivo): requiere revisar su FDS antes del primer uso.</li>
+      <li>Dudas sobre la clasificación o el destino de un residuo (en coordinación con la unidad ambiental).</li>
+    </ul>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Contactos de emergencia (complete el laboratorio)</caption>
+    <thead><tr><th>Servicio</th><th>Contacto</th><th>Observaciones</th></tr></thead>
+    <tbody>
+      <tr><td>Emergencias internas de la ACP</td><td><span class="tag verificar">Pendiente de confirmar</span></td><td>Número y extensión vigentes</td></tr>
+      <tr><td>Seguridad Ocupacional de la División</td><td><span class="tag verificar">Pendiente de confirmar</span></td><td>Nombre y teléfono del responsable</td></tr>
+      <tr><td>Servicio médico de referencia</td><td><span class="tag verificar">Pendiente de confirmar</span></td><td>Dirección y horario</td></tr>
+      <tr><td>Centro de información toxicológica</td><td><span class="tag verificar">Pendiente de confirmar</span></td><td>Número nacional vigente en Panamá</td></tr>
+      <tr><td>CHEMTREC (emergencias químicas, citado por Formlabs)</td><td>+1 800 424 9300</td><td>Indicado en el manual de Form Cure (2.ª gen.)</td></tr>
+      <tr><td>Soporte de Formlabs</td><td>A través de formlabs.com/support</td><td>Incidentes con los equipos</td></tr>
+    </tbody>
+  </table></div>
+  <p>Todo incidente, aunque no tenga consecuencias, se anota en la bitácora con fecha, persona, producto, cantidad aproximada, qué se hizo y fotografías. Los cuasi accidentes son la mejor fuente para mejorar este capítulo.</p>
+</section>
+
+<section class="sec" id="s4-11">
+  <h2>4.11 Gestión de residuos</h2>
+  <p>El manual de la Form 3+ indica que la resina líquida, pura, disuelta en alcohol o parcialmente curada, puede clasificarse como residuo peligroso, y que se deben seguir la FDS y la legislación local. Las FDS de las resinas (sección 13) añaden que no se debe descargar a las aguas residuales y que el generador es responsable de caracterizar el residuo. Para el IPA usado, Formlabs remite a la FDS, a la legislación local y al servicio de gestión de residuos.</p>
+
+  <div class="callout danger" data-t="Prohibido el desagüe">
+    <p>No vierta resina, IPA, TPM, Resin Washing Solution, agua de enjuague con solvente ni agua usada para limpiar herramientas al desagüe, al suelo ni a la basura común. Las resinas son tóxicas para la vida acuática con efectos duraderos.</p>
+  </div>
+
+  <div class="table-wrap"><table class="t">
+    <caption>Corrientes de residuos del laboratorio</caption>
+    <thead><tr><th>Residuo</th><th>Ejemplos</th><th>Recogida en el laboratorio</th><th>Destino</th></tr></thead>
+    <tbody>
+      <tr><td>Resina líquida sin curar</td><td>Restos de tanque, resina caducada, restos en cartuchos</td><td>Recipiente cerrado, opaco y etiquetado con el nombre de la resina</td><td>Gestor de residuos peligrosos</td></tr>
+      <tr><td>Resina contaminada</td><td>Resina con trozos curados, mezcla de resinas, resina filtrada</td><td>Igual que la resina líquida; no devolver al cartucho</td><td>Gestor de residuos peligrosos</td></tr>
+      <tr><td>Solvente usado</td><td>IPA, TPM o Resin Washing Solution saturados</td><td>Recipiente cerrado para inflamables, etiquetado «IPA usado con resina (monómeros y oligómeros de metacrilato, fotoiniciador)»</td><td>Gestor de residuos peligrosos o reciclado por destilación autorizada</td></tr>
+      <tr><td>Agua de enjuague</td><td>Agua del enjuague posterior a TPM o RWS</td><td>Recipiente cerrado y etiquetado</td><td>Gestor de residuos peligrosos</td></tr>
+      <tr><td>Sólidos contaminados</td><td>Guantes, papel absorbente, absorbente de derrames, filtros</td><td>Bolsa gruesa dentro de recipiente con tapa</td><td>Gestor de residuos peligrosos</td></tr>
+      <tr><td>Cartuchos vacíos</td><td>Cartuchos Grey o FR agotados</td><td>Escurridos y cerrados; ver <a href="#cap-7">capítulo 7</a></td><td>Según la política ambiental (el enjuague genera solvente usado)</td></tr>
+      <tr><td>Tanques deteriorados</td><td>Película dañada, fin de vida</td><td>Vaciar la resina, limpiar con papel; ver <a href="#cap-8">capítulo 8</a></td><td>Según la política ambiental</td></tr>
+      <tr><td>Piezas fallidas, soportes y balsas</td><td>Sin lavar o sin curar</td><td>Como sólidos contaminados</td><td>Gestor de residuos peligrosos</td></tr>
+      <tr><td>Piezas y soportes curados</td><td>Lavados y poscurados por completo</td><td>Recipiente aparte</td><td>Formlabs: basura común, no reciclable; confirmar con la política ambiental</td></tr>
+      <tr><td>Polvo de lijado</td><td>Polvo de piezas curadas</td><td>Bolsa cerrada; limpieza en húmedo</td><td>Según la política ambiental</td></tr>
+      <tr><td>Equipos electrónicos</td><td>Impresora, Form Wash o Form Cure al final de su vida</td><td>No desmontar</td><td>Residuos de aparatos eléctricos y electrónicos (RAEE)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartado 8.1</a>; FDS de las resinas, sección 13; <a href="https://formlabs.com/support/Isopropyl-Alcohol-IPA/">Formlabs — Introduction to isopropyl alcohol (IPA)</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Formlabs — Introduction to Formlabs Resin Washing Solution</a> (consultados 2026-12-03). La columna «Recogida en el laboratorio» es recomendación del laboratorio.</p>
+
+  <h3>Curado al sol: lo que dice Formlabs y lo que aplica el laboratorio</h3>
+  <p>El manual de la Form 3+ describe, para usuarios <strong>sin acceso a un sistema de residuos químicos</strong>, curar pequeñas cantidades de resina exponiéndolas a la luz solar entre 1 y 10 días antes de desecharlas, y considera desechables como basura común las piezas limpias y la resina totalmente curada. El laboratorio de la ACP sí dispone de gestión institucional de residuos, por lo que:</p>
+  <ul>
+    <li>No usa la exposición al sol como método general de eliminación.</li>
+    <li>No supone que un residuo expuesto al sol queda curado: las capas gruesas, las zonas en sombra, la resina disuelta en solvente y la mezclada con absorbente pueden seguir líquidas o parcialmente curadas, y la resina parcialmente curada sigue siendo potencialmente peligrosa.</li>
+    <li>Solo trata como no peligrosos las piezas y soportes lavados y poscurados por completo, si la política ambiental de la ACP lo permite.</li>
+  </ul>
+  <div class="callout verificar" data-t="Procedimiento institucional de residuos">
+    <p>Confirme con la unidad ambiental de la ACP el procedimiento interno vigente: clasificación de cada corriente, tipo de recipiente, etiqueta, tiempo máximo de almacenamiento, frecuencia de recolección y gestor autorizado. Este capítulo no sustituye la normativa panameña ni la política ambiental de la ACP.</p>
+  </div>
+
+  <div class="proc" id="proc-almacenar-residuos" data-t="Acumular residuos hasta su entrega">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Mantener los residuos segregados, cerrados e identificados hasta que los retire el gestor autorizado.</dd>
+      <dt>Cuándo</dt><dd>Cada vez que se genera un residuo; revisión semanal del área.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Recipientes compatibles con tapa (HDPE para la Resin Washing Solution, según Formlabs), etiquetas, bandeja de contención, bitácora.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Elija</strong> el recipiente de la corriente correcta según la tabla anterior; no mezcle corrientes.</p></li>
+      <li><p><strong>Etiquete</strong> el recipiente antes de usarlo: contenido, peligros principales, fecha de inicio y área.</p></li>
+      <li><p><strong>Deposite</strong> el residuo y cierre la tapa inmediatamente.</p></li>
+      <li><p><strong>Guarde</strong> los recipientes de solvente usado en contención secundaria, lejos del calor, de la luz solar y de fuentes de ignición.</p></li>
+      <li><p><strong>Anote</strong> en la bitácora la cantidad aproximada y la fecha.</p></li>
+      <li><p><strong>Solicite</strong> la recolección cuando el recipiente llegue al nivel definido por la unidad ambiental o al plazo máximo.</p></li>
+    </ol>
+    <div class="verify"><p>Todos los recipientes cerrados, etiquetados y sin derrames en la contención.</p></div>
+    <div class="stop"><p>No acepte residuos sin etiqueta ni recipientes hinchados, agrietados o con fugas: avise a Seguridad Ocupacional.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+, apartado 8.1</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Formlabs — Introduction to Formlabs Resin Washing Solution</a> (recipientes HDPE) (consultados 2026-12-03). Etiquetado, contención y bitácora: recomendación del laboratorio.</p>
+  </div>
+  <figure class="fig" data-img="lab-pos-residuos"></figure>
+</section>
+
+<section class="sec" id="s4-12">
+  <h2>4.12 Lista de verificación diaria de seguridad</h2>
+  <p>Use esta lista al inicio de cada jornada con resina. En el manual interactivo se guarda; en el PDF se imprime con casillas.</p>
+  <ul class="checklist" id="cl-seguridad-diaria" data-t="Seguridad diaria del posprocesado">
+    <li>He leído o repasado las FDS de los productos que usaré hoy.</li>
+    <li>Ventilación en marcha y área sin fuentes de ignición.</li>
+    <li>Lavaojos, extintor y kit de derrames localizados y accesibles.</li>
+    <li>Guantes de nitrilo, gafas y bata puestos antes de tocar resina o solvente.</li>
+    <li>Cubierta de la Form 3+ íntegra, sin grietas.</li>
+    <li>Tapa del Form Wash cerrada y nivel de solvente correcto.</li>
+    <li>Form Cure libre de objetos ajenos y lejos del IPA.</li>
+    <li>Zona de secado preparada (las piezas secarán al menos 30 minutos).</li>
+    <li>Recipientes de residuos cerrados, etiquetados y con espacio.</li>
+    <li>Herramientas afiladas guardadas y con protector.</li>
+    <li>Al terminar: superficies limpias, recipientes cerrados, guantes desechados y manos lavadas.</li>
+  </ul>
+</section>

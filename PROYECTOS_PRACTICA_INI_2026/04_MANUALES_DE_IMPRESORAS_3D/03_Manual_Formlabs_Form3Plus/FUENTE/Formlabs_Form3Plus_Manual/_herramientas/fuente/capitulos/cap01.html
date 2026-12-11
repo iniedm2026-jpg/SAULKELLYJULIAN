@@ -1,0 +1,274 @@
+<!--meta {"n": 1, "id": "introduccion", "titulo": "Introducción", "resumen": "Qué es la Formlabs Form 3+, cómo funciona la estereolitografía de baja fuerza (LFS), en qué se diferencia de otras tecnologías de impresión 3D y por qué el posprocesado y el mantenimiento son parte del proceso.", "nivel": "Todos", "icon": "book"} -->
+
+<section class="sec" id="s1-1">
+  <h2>1.1 Propósito de este manual</h2>
+  <p>Este manual reúne, en un solo documento, lo que necesita saber para operar y mantener la impresora 3D <strong>Formlabs Form 3+</strong> del Laboratorio de impresión 3D de la División de Ingeniería de la Autoridad del Canal de Panamá. Está escrito para dos tipos de lectores: la persona que se acerca por primera vez a la impresora y necesita instrucciones claras, y el técnico con experiencia que busca datos precisos, rutas de menú y criterios de decisión.</p>
+  <p>El contenido se basa en la documentación oficial de Formlabs, en especial en el <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ en español (REV 01, septiembre de 2023)</a> y en los artículos del centro de soporte de Formlabs. Cuando una indicación procede del propio laboratorio y no del fabricante, se identifica con la etiqueta <span class="tag acp">Recomendación del laboratorio</span>. Cuando un dato no se pudo confirmar en una fuente oficial, aparece como <span class="tag verificar">Pendiente de confirmar</span>, con la explicación de dónde se debe verificar.</p>
+  <h3>Cómo leer las etiquetas y avisos</h3>
+  <div class="grid c3">
+    <div class="card"><h4>Niveles de intervención</h4><p><span class="tag nivel-op">Operador</span> tareas de uso diario. <span class="tag nivel-tec">Técnico capacitado</span> tareas que requieren formación específica. <span class="tag nivel-srv">Servicio especializado</span> tareas que solo realiza el soporte de Formlabs o un distribuidor autorizado.</p></div>
+    <div class="card"><h4>Origen de la información</h4><p><span class="tag oficial">Oficial</span> dato o instrucción de Formlabs. <span class="tag acp">Recomendación del laboratorio</span> práctica interna complementaria. <span class="tag verificar">Pendiente de confirmar</span> dato que debe verificarse en el equipo o con el fabricante.</p></div>
+    <div class="card"><h4>Menús en inglés</h4><p>La pantalla de la impresora y PreForm usan nombres en inglés. Este manual los escribe tal como aparecen, por ejemplo <span class="ui">Settings</span> (Ajustes), con la traducción entre paréntesis.</p></div>
+  </div>
+  <div class="callout warning" data-t="Antes de usar la impresora"><p>Formlabs indica que solo deben usar la Form 3+ personas que hayan leído el manual de uso y comprendido sus instrucciones de seguridad, y que los usuarios inexpertos deben trabajar supervisados. Lea el <a href="#cap-4">capítulo 4 (Seguridad y manipulación de resinas)</a> antes de operar el equipo.</p></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §1.1</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-2">
+  <h2>1.2 Qué es la Form 3+</h2>
+  <p>La Form 3+ es una impresora 3D de resina de escritorio fabricada por Formlabs. Construye piezas sólidas a partir de una resina líquida que se endurece cuando recibe luz láser violeta de 405 nm. Formlabs la define como «una herramienta comercial de precisión prevista para su uso en la fabricación aditiva a partir de resina fotopolimerizable de diseños proporcionados por el usuario final».</p>
+  <figure class="fig" data-img="eq-form3plus-hero"></figure>
+  <p>La impresora usa la tecnología <strong>Low Force Stereolithography (LFS)</strong>, que en español podemos llamar «estereolitografía de baja fuerza». Formlabs presentó la tecnología LFS en abril de 2019 con la Form 3 y la Form 3L, y anunció la Form 3+ en enero de 2022 como una versión mejorada de la Form 3. Hoy la página del producto indica que la Form 3+ «ha sido sucedida por la Form 4», que usa otra tecnología (MSLA). Esto tiene una consecuencia práctica: <strong>no todo lo que se publica para la Form 4 sirve para la Form 3+</strong>. Este manual trata exclusivamente de la Form 3+.</p>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Fabricante</span><span class="v">Formlabs</span></div>
+    <div class="spec"><span class="k">Modelo</span><span class="v">Form 3+</span></div>
+    <div class="spec"><span class="k">Tecnología</span><span class="v">LFS (estereolitografía de baja fuerza)</span></div>
+    <div class="spec"><span class="k">Volumen de impresión</span><span class="v">14.5 × 14.5 × 18.5 cm</span></div>
+    <div class="spec"><span class="k">Fuente de luz</span><span class="v">Láser violeta de 405 nm en una Light Processing Unit (LPU)</span></div>
+    <div class="spec"><span class="k">Material</span><span class="v">Resinas en cartucho de 1 L con llenado automático</span></div>
+  </div>
+  <p>La Form 3+ forma parte de un ecosistema: el software <strong>PreForm</strong> (gratuito) prepara los archivos; la impresora fabrica la pieza; la <strong>Form Wash</strong> (lavadora automática) elimina la resina líquida de la superficie, y la <strong>Form Cure</strong> (cámara de poscurado con luz y calor) completa el endurecimiento del material. El servicio en línea <strong>Dashboard</strong> permite supervisar la impresora y el consumo de material.</p>
+  <figure class="fig" data-img="eq-form3plus-ecosistema"></figure>
+  <h3>La Form 3+ dentro de la generación Form 3</h3>
+  <p>Formlabs agrupa como «generación Form 3» a la Form 3, la Form 3+, la Form 3B y la Form 3B+. Muchos artículos de soporte se escribieron para la Form 3 y se aplican a toda la generación. En este manual, cada vez que se use un procedimiento escrito para la Form 3 se indica si la fuente confirma que aplica también a la Form 3+. Las diferencias concretas entre modelos se resumen en la <a href="#s2-17">sección 2.17</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §2.1</a>; <a href="https://formlabs.com/3d-printers/form-3/">Formlabs — Form 3+ Desktop SLA 3D Printer</a>; <a href="https://formlabs.com/blog/introducing-form-3-plus/">Formlabs — Introducing the Form 3+ and Form 3B+</a>; <a href="https://formlabs.com/blog/introducing-form-3-form-3l-low-force-stereolithography/">Formlabs — Introducing the Form 3 and Form 3L</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-3">
+  <h2>1.3 Para qué sirve en el laboratorio</h2>
+  <p>La Form 3+ es adecuada cuando se necesitan piezas con buen detalle, superficies lisas y dimensiones repetibles en un volumen pequeño o mediano (hasta 14.5 × 14.5 × 18.5 cm). Formlabs describe las piezas de estereolitografía como «ideales para prototipos funcionales, pruebas pasa/no pasa, producción de piezas de uso final y ayudas de fabricación», además de modelos conceptuales, prototipado rápido, utillaje rápido, modelos y maquetas.</p>
+  <div class="grid c2">
+    <div class="card"><h4>Prototipos</h4><p>Validar forma, ensamble y ergonomía de un diseño antes de fabricarlo con un proceso convencional. La rapidez para iterar es una de las ventajas principales: se puede corregir el modelo en CAD por la mañana y tener la nueva versión al día siguiente.</p></div>
+    <div class="card"><h4>Maquetas y modelos de presentación</h4><p>Representaciones a escala de estructuras, mecanismos o instalaciones. La calidad superficial reduce el trabajo de lijado previo a la pintura (vea el <a href="#cap-23">capítulo 23</a>).</p></div>
+    <div class="card"><h4>Modelos de ingeniería</h4><p>Piezas de estudio para revisar interferencias, holguras y secuencias de montaje, o para comunicar una propuesta técnica a otras áreas.</p></div>
+    <div class="card"><h4>Piezas funcionales y ayudas de fabricación</h4><p>Plantillas, guías de taladrado, soportes, carcasas y accesorios, siempre con una resina adecuada al esfuerzo, la temperatura y el entorno (vea el <a href="#cap-12">capítulo 12</a>).</p></div>
+  </div>
+  <div class="callout caution" data-t="Componentes industriales y aplicaciones críticas"><p>Formlabs advierte que las propiedades finales de una pieza dependen de cómo se imprimió, lavó y curó, de su diseño y de su uso, y que pueden variar entre lotes e incluso entre piezas de un mismo trabajo. Antes de instalar una pieza impresa en un sistema real, verifique de forma independiente que el material, el proceso y el diseño son adecuados para esa función. Formlabs no garantiza la idoneidad de sus productos para un uso concreto.</p></div>
+  <div class="callout acp" data-t="Criterio del laboratorio"><p>Toda pieza destinada a un uso funcional en instalaciones de la ACP (no solo de demostración) debe pasar por una revisión técnica del área solicitante, con registro del material, la versión de la resina, el lote, los parámetros de lavado y curado y la prueba de aceptación realizada.</p></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/blog/fdm-vs-sla-vs-sls-how-to-choose-the-right-3d-printing-technology/">Formlabs — FDM vs. SLA vs. SLS: 3D Printing Technology Comparison</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §2.1</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-4">
+  <h2>1.4 Cómo funciona la impresión con resina</h2>
+  <p>Las resinas de Formlabs son <strong>fotopolímeros</strong>: líquidos formados por monómeros y oligómeros (moléculas pequeñas y medianas) y un <strong>fotoiniciador</strong>. Cuando la luz de la longitud de onda adecuada (405 nm en la Form 3+) incide sobre la resina, el fotoiniciador activa una reacción que enlaza esas moléculas en una red sólida. Este proceso se llama <strong>fotopolimerización</strong>. Solo se endurece la zona que recibe luz; el resto permanece líquido.</p>
+  <p>La impresora aprovecha esto para fabricar la pieza por <strong>capas</strong>. PreForm corta el modelo 3D en secciones horizontales delgadas y la impresora cura cada sección, una encima de otra, hasta completar la pieza. En la Form 3+ la pieza crece «boca abajo»: queda colgada de la plataforma, que sube un poco después de cada capa.</p>
+  <div class="callout notice" data-t="La resina sigue siendo reactiva"><p>Al terminar la impresión, la pieza todavía tiene resina líquida en la superficie y el material no ha alcanzado sus propiedades finales. Por eso hacen falta el lavado, el secado y el poscurado (<a href="#s1-11">sección 1.11</a>). La resina líquida es un producto químico que puede irritar la piel o causar sensibilización: manipúlela siempre con guantes de nitrilo y gafas de seguridad.</p></div>
+  <h3>Qué es la estereolitografía (SLA)</h3>
+  <p>La <strong>estereolitografía</strong> (SLA, por sus siglas en inglés) es la familia de procesos de impresión 3D que cura resina líquida con luz, capa por capa. En la SLA con láser, un haz recorre el contorno y el relleno de cada sección; unos espejos móviles llamados <strong>galvanómetros</strong> dirigen el haz. Formlabs popularizó la SLA «invertida» en equipos de escritorio: la luz entra desde abajo a través del fondo transparente del tanque, de modo que solo hace falta una capa fina de resina disponible en cada momento.</p>
+  <p>Ese diseño tiene un reto: después de curar cada capa, la pieza queda pegada al fondo del tanque y hay que separarla. Formlabs llama <strong>fuerzas de despegue</strong> (<em>peel forces</em>) a las que aparecen cuando la plataforma sube y la capa recién curada se separa del tanque, y <strong>fuerzas de aplastamiento</strong> (<em>squish forces</em>) a las que aparecen cuando la plataforma baja. Estas fuerzas exigen soportes más robustos y limitan el tamaño de las piezas y los materiales.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/blog/sla-dlp-msla-lcd-resin-3d-printer-comparison/">Formlabs — Guide to Resin 3D Printers: SLA vs. DLP vs. MSLA vs. LCD</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-5">
+  <h2>1.5 Qué es LFS: la estereolitografía de baja fuerza</h2>
+  <p>La tecnología LFS se desarrolló para reducir drásticamente las fuerzas que sufre la pieza durante la impresión. Formlabs la describe como «una forma avanzada de estereolitografía que aprovecha un tanque flexible y una iluminación lineal». Sus elementos clave son:</p>
+  <ul>
+    <li><strong>Tanque con fondo flexible.</strong> El fondo del Resin Tank (tanque de resina) es una película resistente de doble capa. Al ser flexible, la capa curada se despega de forma más suave que de un fondo rígido.</li>
+    <li><strong>Light Processing Unit (LPU).</strong> Es la «unidad de procesamiento de luz»: un conjunto intercambiable que contiene el diodo láser, el galvanómetro y los espejos y lentes que forman y dirigen el haz. La LPU se desplaza de izquierda a derecha (eje X) bajo el tanque, guiada por un husillo.</li>
+    <li><strong>Iluminación lineal.</strong> Mientras la LPU avanza en X, el galvanómetro posiciona el haz en la dirección Y. El haz pasa por un filtro espacial que limpia el punto láser y luego por un espejo plegado y un espejo parabólico, que lo envían siempre perpendicular al plano de impresión.</li>
+    <li><strong>Rodillos y ventana óptica.</strong> La LPU va dentro de un alojamiento de aluminio con un soporte de rodillos que rueda bajo la película del tanque. Entre los rodillos está la <strong>ventana óptica</strong>, un vidrio con recubrimiento antirreflectante que protege los espejos de la LPU del polvo y la resina.</li>
+  </ul>
+  <figure class="fig diagram" data-t="Ilustración: principio de funcionamiento LFS">
+    <svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="760" height="430" fill="#FFFFFF"/>
+      <!-- plataforma -->
+      <rect x="250" y="40" width="260" height="26" rx="4" fill="#48515C"/>
+      <rect x="350" y="18" width="60" height="24" rx="4" fill="#48515C"/>
+      <text x="520" y="58" fill="#48515C">Plataforma de impresión (sube en Z)</text>
+      <!-- pieza -->
+      <rect x="320" y="66" width="120" height="14" fill="#7F8A96"/>
+      <rect x="320" y="80" width="120" height="14" fill="#8E99A4"/>
+      <rect x="320" y="94" width="120" height="14" fill="#9DA7B1"/>
+      <rect x="320" y="108" width="120" height="14" fill="#ACB5BE"/>
+      <rect x="320" y="122" width="120" height="14" fill="#F26B1D" opacity="0.85"/>
+      <text x="455" y="104" fill="#48515C">Pieza: capas ya curadas</text>
+      <text x="455" y="134" fill="#C0392B">Capa en curso</text>
+      <!-- tanque -->
+      <path d="M150 90 L150 175 L610 175 L610 90" fill="none" stroke="#48515C" stroke-width="4"/>
+      <rect x="152" y="140" width="456" height="34" fill="#E8F1FA"/>
+      <text x="160" y="160" fill="#0B4F8C">Resina líquida</text>
+      <!-- pelicula flexible -->
+      <path d="M150 176 Q380 186 610 176" fill="none" stroke="#0B8F61" stroke-width="3"/>
+      <text x="618" y="182" fill="#0B8F61">Película flexible</text>
+      <text x="618" y="198" fill="#0B8F61">(fondo del tanque)</text>
+      <!-- flecha z -->
+      <path d="M230 120 L230 50" stroke="#0B4F8C" stroke-width="2" marker-end="url(#c1-fl)"/>
+      <text x="168" y="88" fill="#0B4F8C">Z</text>
+      <!-- LPU -->
+      <rect x="300" y="215" width="160" height="110" rx="6" fill="#E0E4E9" stroke="#48515C" stroke-width="2"/>
+      <circle cx="320" cy="196" r="10" fill="#48515C"/>
+      <circle cx="440" cy="196" r="10" fill="#48515C"/>
+      <rect x="352" y="190" width="56" height="12" fill="#B9D7F2" stroke="#0B4F8C"/>
+      <text x="470" y="236" fill="#48515C">Rodillos y ventana óptica</text>
+      <text x="320" y="246" fill="#48515C">LPU</text>
+      <rect x="316" y="290" width="30" height="20" fill="#48515C"/>
+      <text x="300" y="342" fill="#48515C">Diodo láser 405 nm</text>
+      <rect x="368" y="282" width="18" height="18" fill="#0B4F8C" transform="rotate(30 377 291)"/>
+      <text x="392" y="314" fill="#0B4F8C">Galvanómetro (Y)</text>
+      <path d="M352 264 Q380 252 410 264" fill="none" stroke="#0B4F8C" stroke-width="3"/>
+      <text x="470" y="270" fill="#0B4F8C">Espejos plegado y parabólico</text>
+      <!-- haz -->
+      <path d="M346 300 L377 291 L380 262 L380 178" stroke="#7B3FE4" stroke-width="3" fill="none"/>
+      <!-- flecha X -->
+      <path d="M260 370 L500 370" stroke="#F26B1D" stroke-width="3" marker-end="url(#c1-fn)" marker-start="url(#c1-fn2)"/>
+      <text x="300" y="395" fill="#F26B1D">La LPU recorre el eje X bajo el tanque</text>
+      <defs>
+        <marker id="c1-fl" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0B4F8C"/></marker>
+        <marker id="c1-fn" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#F26B1D"/></marker>
+        <marker id="c1-fn2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#F26B1D"/></marker>
+      </defs>
+      <text x="20" y="420" fill="#48515C" font-size="11">Esquema simplificado, sin escala. El haz sale siempre perpendicular al plano de impresión.</text>
+    </svg>
+    <figcaption>Ilustración propia: principio de la estereolitografía de baja fuerza (LFS) en la Form 3+, elaborada a partir de las descripciones de Formlabs.</figcaption>
+  </figure>
+  <figure class="fig" data-img="eq-lpu-render-form3plus"></figure>
+  <h3>Ventajas que Formlabs atribuye a LFS</h3>
+  <ul>
+    <li>Fuerzas de impresión mucho menores, que permiten <strong>soportes ligeros</strong> («light-touch») que se retiran con facilidad y dejan marcas más pequeñas.</li>
+    <li>Mejor <strong>calidad superficial</strong> y <strong>precisión</strong> de las piezas.</li>
+    <li>Posibilidad de trabajar con volúmenes mayores y materiales más avanzados que con la SLA invertida de fondo rígido.</li>
+    <li>La LPU, los rodillos y la ventana óptica son componentes <strong>sustituibles</strong>, lo que simplifica las reparaciones ópticas (siempre con la autorización del soporte; vea el <a href="#cap-25">capítulo 25</a>).</li>
+  </ul>
+  <h3>Mejoras propias de la Form 3+</h3>
+  <p>Frente a la Form 3, la Form 3+ incorpora hardware nuevo: una alineación más precisa entre la LPU y la plataforma, que según Formlabs ahorra de 5 a 15 minutos en las primeras capas; un componente de estabilización de la LPU actualizado, que mejora el acabado superficial y la claridad de las resinas transparentes; y un sistema de calentamiento con mejor flujo de aire que lee la temperatura más cerca de la zona de impresión.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-pieza-form2-vs-form3plus"></figure>
+    <figure class="fig" data-img="eq-pieza-claridad-form3plus"></figure>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/blog/form-3-form-2-3d-printer-comparison/">Formlabs — Form 3+ vs. Form 2</a>; <a href="https://formlabs.com/blog/introducing-form-3-form-3l-low-force-stereolithography/">Formlabs — Introducing the Form 3 and Form 3L</a>; <a href="https://formlabs.com/blog/form-3-plus-improvements/">Formlabs — What's Improved on My Form 3+ and Form 3B+ Printer?</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-6">
+  <h2>1.6 LFS frente a SLA, MSLA, DLP y FDM</h2>
+  <p>En el mercado conviven varias tecnologías de impresión 3D. Conocer sus diferencias le ayudará a decidir cuándo conviene la Form 3+ y cuándo otro proceso, y a no aplicar a la Form 3+ consejos pensados para otras máquinas.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Comparación general de tecnologías</caption>
+    <thead><tr><th>Tecnología</th><th>Cómo forma cada capa</th><th>Puntos fuertes</th><th>Limitaciones típicas</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SLA láser</strong></td><td>Un láser guiado por galvanómetros traza la sección sobre resina líquida.</td><td>Bordes curvos realmente redondeados; alta precisión.</td><td>Puede ser más lenta que DLP o MSLA en piezas medianas o grandes y en lotes.</td></tr>
+      <tr><td><strong>LFS (Form 3+)</strong></td><td>SLA láser con tanque de fondo flexible e iluminación lineal desde una LPU que se desplaza en X.</td><td>Fuerzas de despegue bajas; soportes ligeros; buena superficie y precisión.</td><td>Mismo principio de trazado láser: el tiempo depende del área a curar.</td></tr>
+      <tr><td><strong>DLP</strong></td><td>Un proyector con micro-espejos proyecta la capa completa; cada espejo equivale a un vóxel.</td><td>Rápida: cura toda la capa a la vez.</td><td>La precisión puede verse limitada por la distorsión de píxeles en los bordes del área de impresión.</td></tr>
+      <tr><td><strong>MSLA / LCD</strong></td><td>LED que iluminan a través de una pantalla LCD que actúa como máscara de la capa.</td><td>Velocidad comparable a DLP. La Form 4 usa una versión avanzada (LFD).</td><td>Depende de la uniformidad de la luz y de la calidad de la LCD; píxeles más pequeños transmiten menos luz.</td></tr>
+      <tr><td><strong>FDM</strong></td><td>Extrusión de plástico fundido por una boquilla, capa sobre capa.</td><td>Material económico; volúmenes grandes; sin lavado ni curado.</td><td>Líneas de capa visibles; piezas anisótropas (más débiles entre capas); acabado más rugoso.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/blog/sla-dlp-msla-lcd-resin-3d-printer-comparison/">Formlabs — Guide to Resin 3D Printers</a>; <a href="https://formlabs.com/blog/fdm-vs-sla-vs-sls-how-to-choose-the-right-3d-printing-technology/">Formlabs — FDM vs. SLA vs. SLS</a> (consultados 2026-12-03). Son guías del propio fabricante; tenga en cuenta su enfoque comercial.</p>
+  <div class="callout warning" data-t="No traslade prácticas de impresoras FDM"><p>La Form 3+ no tiene cama caliente, boquilla, sensor BLTouch, cabezales IDEX ni un ajuste manual de «Z-offset» como el de las impresoras FDM. No aplique a la Form 3+ lubricantes, herramientas, rutinas de nivelación de cama ni consejos de impresoras de filamento o de impresoras LCD de otras marcas. Sus calibraciones reales se explican en el <a href="#cap-24">capítulo 24</a>.</p></div>
+</section>
+
+<section class="sec" id="s1-7">
+  <h2>1.7 Cómo se construye una pieza capa por capa</h2>
+  <p>Cuando usted envía un trabajo desde PreForm e inicia la impresión en la pantalla táctil, la Form 3+ sigue una secuencia que conviene entender, porque explica muchos mensajes y esperas:</p>
+  <ol>
+    <li><strong>Comprueba los accesorios.</strong> Sus sensores verifican que el tanque, la plataforma y el cartucho estén instalados correctamente.</li>
+    <li><strong>Calienta.</strong> La cámara de impresión y la resina se calientan hasta unos 35 °C. Un ventilador calefactor lleva aire caliente desde la torre trasera hasta el tanque.</li>
+    <li><strong>Llena el tanque.</strong> El brazo dispensador presiona la válvula del cartucho y la resina cae al tanque. Un sensor de nivel situado detrás del tanque, con un flotador, regula la cantidad; la impresión empieza cuando el nivel es correcto, y el nivel se mantiene durante todo el trabajo.</li>
+    <li><strong>Cura cada capa.</strong> La plataforma baja hasta quedar a una capa de distancia de la película; la LPU recorre el tanque y el láser cura la sección de la capa.</li>
+    <li><strong>Separa y repite.</strong> La plataforma sube, la capa se despega de la película flexible y el proceso se repite. El mezclador (<em>mixer</em>) hace circular la resina y limpia el área de impresión.</li>
+    <li><strong>Termina.</strong> La pantalla indica que la impresión terminó y que debe retirar las piezas. No abra la cubierta antes de que la pantalla lo indique: la impresora tiene piezas móviles.</li>
+  </ol>
+  <figure class="fig diagram" data-t="Ilustración: ciclo de impresión">
+    <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect width="760" height="170" fill="#FFFFFF"/>
+      <g>
+        <rect x="10" y="40" width="130" height="70" rx="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="75" y="70" text-anchor="middle" fill="#0B4F8C" font-weight="bold">1. Comprobar</text>
+        <text x="75" y="90" text-anchor="middle" fill="#48515C">tanque, plataforma,</text>
+        <text x="75" y="104" text-anchor="middle" fill="#48515C">cartucho</text>
+        <rect x="160" y="40" width="130" height="70" rx="8" fill="#FDEBDD" stroke="#F26B1D"/>
+        <text x="225" y="70" text-anchor="middle" fill="#B26A00" font-weight="bold">2. Calentar</text>
+        <text x="225" y="90" text-anchor="middle" fill="#48515C">resina a</text>
+        <text x="225" y="104" text-anchor="middle" fill="#48515C">aprox. 35 °C</text>
+        <rect x="310" y="40" width="130" height="70" rx="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="375" y="70" text-anchor="middle" fill="#0B4F8C" font-weight="bold">3. Llenar</text>
+        <text x="375" y="90" text-anchor="middle" fill="#48515C">cartucho → tanque</text>
+        <text x="375" y="104" text-anchor="middle" fill="#48515C">(sensor de nivel)</text>
+        <rect x="460" y="40" width="130" height="70" rx="8" fill="#E7F5EF" stroke="#0B8F61"/>
+        <text x="525" y="70" text-anchor="middle" fill="#0B8F61" font-weight="bold">4. Curar capa</text>
+        <text x="525" y="90" text-anchor="middle" fill="#48515C">LPU recorre X,</text>
+        <text x="525" y="104" text-anchor="middle" fill="#48515C">láser 405 nm</text>
+        <rect x="610" y="40" width="140" height="70" rx="8" fill="#E7F5EF" stroke="#0B8F61"/>
+        <text x="680" y="70" text-anchor="middle" fill="#0B8F61" font-weight="bold">5. Separar</text>
+        <text x="680" y="90" text-anchor="middle" fill="#48515C">plataforma sube;</text>
+        <text x="680" y="104" text-anchor="middle" fill="#48515C">mezclador circula</text>
+        <path d="M140 75 L158 75 M290 75 L308 75 M440 75 L458 75 M590 75 L608 75" stroke="#48515C" stroke-width="2"/>
+        <path d="M680 112 Q680 150 525 150 Q525 150 525 114" fill="none" stroke="#0B8F61" stroke-width="2" stroke-dasharray="5 4"/>
+        <text x="560" y="164" fill="#0B8F61">se repite hasta la última capa</text>
+      </g>
+    </svg>
+    <figcaption>Ilustración propia: secuencia simplificada de una impresión en la Form 3+, según el manual oficial (§5.2.4).</figcaption>
+  </figure>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §5.2.4, §5.2.5 y glosario</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-8">
+  <h2>1.8 Precisión dimensional y calidad superficial</h2>
+  <p>Dos cifras describen la finura de la Form 3+ y conviene no confundirlas:</p>
+  <ul>
+    <li><strong>Tamaño del punto láser: 85 µm.</strong> Es el diámetro del punto focal (medido a media altura, FWHM). Formlabs lo compara con la «punta del pincel».</li>
+    <li><strong>Resolución XY: 25 µm.</strong> Es el paso con que se mueve el láser en X; el láser puede trazar detalles con posiciones más finas que su propio diámetro.</li>
+  </ul>
+  <p>La altura de capa (de 25 a 300 µm en la generación Form 3, según el material) define la resolución en Z. Capas más delgadas dan superficies más suaves en curvas y pendientes, pero alargan la impresión. Formlabs señala además que las piezas SLA son muy <strong>isótropas</strong>: cada pieza es una red polimérica continua, sin la debilidad entre capas propia del FDM, y en pruebas de presión resultaron estancas.</p>
+  <figure class="fig" data-img="eq-pieza-detalle-form3"></figure>
+  <div class="callout tip" data-t="La precisión es del proceso completo"><p>La exactitud final de una pieza no depende solo de la impresora. Influyen la orientación y los soportes elegidos en PreForm (<a href="#cap-16">capítulo 16</a>), el diseño (<a href="#cap-17">capítulo 17</a>), el estado del tanque y de la ventana óptica, el lavado y el poscurado. Para verificar y ajustar la precisión, vea el <a href="#cap-24">capítulo 24</a>.</p></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/blog/form-3-form-2-3d-printer-comparison/">Formlabs — Form 3+ vs. Form 2</a>; <a href="https://formlabs.com/blog/sla-dlp-msla-lcd-resin-3d-printer-comparison/">Formlabs — Guide to Resin 3D Printers</a>; <a href="https://formlabs.com/blog/fdm-vs-sla-vs-sls-how-to-choose-the-right-3d-printing-technology/">Formlabs — FDM vs. SLA vs. SLS</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-9">
+  <h2>1.9 Aplicaciones típicas en ingeniería</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Ejemplos de uso y qué tener en cuenta</caption>
+    <thead><tr><th>Aplicación</th><th>Qué aporta la Form 3+</th><th>Qué vigilar</th><th>Capítulos</th></tr></thead>
+    <tbody>
+      <tr><td>Prototipo de forma y ensamble</td><td>Detalle, superficie lisa, rapidez de iteración.</td><td>Tolerancias de encaje; orientación; contracción en el curado.</td><td>16, 17</td></tr>
+      <tr><td>Maqueta a escala</td><td>Detalles finos y superficies listas para pintar.</td><td>Piezas grandes divididas; marcas de soportes en caras visibles.</td><td>16, 23</td></tr>
+      <tr><td>Modelo de ingeniería</td><td>Geometrías complejas imposibles de mecanizar.</td><td>Cavidades cerradas con resina atrapada; drenaje.</td><td>17</td></tr>
+      <tr><td>Pieza funcional o ayuda de fabricación</td><td>Resinas de ingeniería (rígidas, tenaces, resistentes a la temperatura, retardantes de llama).</td><td>Elegir el material por esfuerzo y temperatura; respetar el curado oficial de cada resina.</td><td>12, 14, 22</td></tr>
+      <tr><td>Componente para entorno industrial</td><td>Piezas a medida en poco tiempo.</td><td>Validación independiente obligatoria; propiedades certificadas solo con el proceso validado.</td><td>12, 14</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="sec" id="s1-10">
+  <h2>1.10 Limitaciones de la tecnología</h2>
+  <p>Conocer los límites evita frustraciones y piezas fallidas:</p>
+  <ul>
+    <li><strong>Volumen limitado.</strong> El volumen de impresión es de 14.5 × 14.5 × 18.5 cm. Piezas mayores deben dividirse y ensamblarse.</li>
+    <li><strong>Material sensible a la luz.</strong> La resina líquida cura con luz ambiental (incluida la luz solar). Formlabs recomienda no orientar la impresora hacia ventanas y mantener la cubierta cerrada.</li>
+    <li><strong>Algunas resinas son sensibles a la exposición prolongada a la luz UV</strong> una vez impresas, lo que puede afectar a piezas expuestas a la intemperie.</li>
+    <li><strong>Necesita soportes.</strong> Casi todas las piezas requieren soportes generados en PreForm, que dejan pequeñas marcas.</li>
+    <li><strong>Posprocesado obligatorio.</strong> Lavado con solvente, secado y poscurado son pasos imprescindibles, con equipos y solventes que tienen sus propios riesgos (alcohol isopropílico inflamable).</li>
+    <li><strong>Geometrías delicadas.</strong> Las piezas huecas o con cavidades cerradas pueden atrapar resina líquida y agrietarse o fugar (vea el <a href="#cap-17">capítulo 17</a>).</li>
+    <li><strong>Variabilidad.</strong> Formlabs advierte que las propiedades pueden variar entre lotes de fabricación y entre piezas de un mismo trabajo, y que estas variaciones pueden no ser evidentes.</li>
+    <li><strong>No es un dispositivo médico ni apto para alimentos</strong> con resinas de uso general. Las resinas biocompatibles de Formlabs se listan para la Form 3B/3B+, no para la Form 3+.</li>
+    <li><strong>Ambiente controlado.</strong> La impresora debe trabajar entre 18 °C y 28 °C.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §2.1, §3.1.3 y §5.1</a>; <a href="https://formlabs.com/support/Receiving-Your-Form-3/">Formlabs — Receiving and unboxing your Form 3/Form 3B</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the Right Material</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-11">
+  <h2>1.11 Importancia del posprocesado</h2>
+  <p>Una pieza recién impresa todavía no está terminada. Formlabs define el acabado como el conjunto de pasos posteriores a la impresión:</p>
+  <ol>
+    <li><strong>Lavado.</strong> Con la Form Wash o el Finish Kit se elimina la resina líquida de la superficie. Los tiempos dependen del material (<a href="#cap-21">capítulo 21</a>).</li>
+    <li><strong>Secado.</strong> Deje secar las piezas al menos 30 minutos para que el alcohol isopropílico (IPA) se evapore por completo.</li>
+    <li><strong>Poscurado.</strong> La Form Cure expone la pieza a luz y calor para estabilizarla y que alcance sus propiedades. Temperatura y tiempo dependen del material, de su versión y de la generación de la Form Cure (<a href="#cap-22">capítulo 22</a>).</li>
+    <li><strong>Posacabado.</strong> Retirada de soportes, lijado, imprimación o pintura (<a href="#cap-23">capítulo 23</a>).</li>
+  </ol>
+  <p>Saltar o acortar un paso tiene consecuencias: una pieza mal lavada queda pegajosa o con residuos; una pieza sin curar no alcanza la rigidez ni la resistencia térmica declaradas en la ficha técnica; un curado incorrecto puede deformarla. En materiales como la Flame Retardant Resin, las propiedades certificadas solo se obtienen con el proceso validado por Formlabs (<a href="#cap-14">capítulo 14</a>).</p>
+  <div class="callout danger" data-t="Alcohol isopropílico"><p>El alcohol isopropílico es inflamable. Mantenga los recipientes cerrados, lejos de calor, chispas y llamas, y trabaje con buena ventilación. No introduzca piezas en la Form Cure con solvente sin evaporar.</p></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §5.3 y §3.1.5</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s1-12">
+  <h2>1.12 Importancia del mantenimiento</h2>
+  <p>La Form 3+ depende de superficies ópticas limpias y de consumibles en buen estado. Una huella en la parte inferior del tanque, una mota de polvo en la ventana óptica o un fragmento de resina curada flotando en el tanque bastan para provocar agujeros, líneas o piezas que no se adhieren. El propio manual de Formlabs relaciona casi todos los fallos de impresión con tres causas: el estado del tanque, la limpieza de las superficies ópticas y la configuración del modelo en PreForm.</p>
+  <div class="grid c3">
+    <div class="card"><h4>Antes de cada impresión</h4><p>Revise el entorno, la válvula del cartucho y el interior del tanque.</p></div>
+    <div class="card"><h4>Cada mes</h4><p>Revise el chip y el lector del cartucho, los contactos del tanque y el exterior del tanque.</p></div>
+    <div class="card"><h4>Cada tres meses</h4><p>Revise cubierta, pantalla, bandeja de goteo, carcasas y husillos de los ejes X y Z.</p></div>
+  </div>
+  <p>Estas frecuencias son las del manual oficial. La página web de Formlabs «Schedule of maintenance» organiza algunas tareas de otra manera (por ejemplo, la ventana óptica cada mes o cuando aparecen defectos). El calendario completo, con ambas fuentes, está en el <a href="#cap-26">capítulo 26</a>, y los procedimientos en el <a href="#cap-25">capítulo 25</a>.</p>
+  <div class="callout warning" data-t="Lo que no debe hacer"><p>No abra la carcasa ni la LPU, no manipule cables ni placas y no desactive el sistema de bloqueo de la cubierta. Formlabs indica que el láser es de clase 1 solo mientras ese sistema funciona; si se altera o falla, existe riesgo de exposición a luz láser de clase 3B. Esas tareas corresponden al <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §3.1.1, §6.1 y §7.4.2</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a> (consultados 2026-12-03).</p>
+</section>

@@ -1,0 +1,149 @@
+<!--meta {"n": 35, "id": "inventario", "titulo": "Control de inventario de resinas, tanques y solventes", "resumen": "Cómo llevar el control de cartuchos, tanques y solvente de lavado del laboratorio con las indicaciones oficiales de almacenamiento y vida útil, y cómo usar las alertas locales del manual interactivo.", "nivel": "Operador", "icon": "inventory"} -->
+<section class="sec" id="s35-1">
+  <h2>35.1 Objetivo y alcance</h2>
+  <p>Un inventario al día evita tres problemas frecuentes en el laboratorio: quedarse sin resina en medio de un trabajo, usar un cartucho vencido o un tanque que ya superó su vida útil, y lavar piezas con un solvente saturado. Este capítulo define qué se controla, con qué datos oficiales y cómo se registra.</p>
+  <p>Se controlan cuatro grupos de elementos:</p>
+  <ul>
+    <li><strong>Cartuchos de resina</strong>, por material, versión, lote y fecha de vencimiento (<a href="#cap-7">capítulo 7</a>).</li>
+    <li><strong>Tanques de resina</strong>, por versión, material asignado, fecha de llenado y estado de la película (<a href="#cap-8">capítulo 8</a>).</li>
+    <li><strong>Solvente de lavado</strong> (alcohol isopropílico, IPA, o TPM), por equipo, fecha de llenado y estado (<a href="#cap-21">capítulo 21</a>).</li>
+    <li><strong>Consumibles del kit</strong> (guantes, papel absorbente, filtros, herramientas), con la lista del <a href="#cap-34">capítulo 34</a>.</li>
+  </ul>
+  <div class="callout notice" data-t="Registro manual">
+    <p>El manual interactivo no se conecta con la impresora, no lee el chip del cartucho ni del tanque y no tiene sensores de inventario. Todos los datos los anota una persona a partir de la etiqueta del producto, la pantalla táctil, PreForm o Dashboard. Los registros se guardan solo en el navegador de la computadora donde se crean y no se sincronizan con otras computadoras.</p>
+  </div>
+</section>
+
+<section class="sec" id="s35-2">
+  <h2>35.2 Datos oficiales que condicionan el inventario</h2>
+  <p>Las reglas de almacenamiento y vida útil provienen de Formlabs. El laboratorio las aplica sin modificarlas; cuando no hay dato oficial, se indica.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Indicaciones oficiales de almacenamiento y vida útil</caption>
+    <thead><tr><th>Tema</th><th>Indicación de Formlabs</th><th>Fuente</th></tr></thead>
+    <tbody>
+      <tr><td>Temperatura de almacenamiento de la resina</td><td>Entre 10 °C y 25 °C, lejos de la luz solar directa.</td><td><a href="https://formlabs.com/support/Resin-Care/">Resin care</a></td></tr>
+      <tr><td>Vida útil de la resina (sin abrir)</td><td>Grey Resin: 24 meses. Flame Retardant Resin: 18 meses. Para otros materiales, consulte la tabla oficial.</td><td><a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a></td></tr>
+      <tr><td>Vida útil al recibir el cartucho</td><td>Los cartuchos se venden con al menos el 25 % de su vida útil restante.</td><td><a href="https://formlabs.com/support/Resin-Care/">Resin care</a></td></tr>
+      <tr><td>Cartucho fuera de la impresora</td><td>Guárdelo en posición vertical, con la tapa de ventilación cerrada y la tapa de la válvula de goma colocada.</td><td>Manual de la Form 3+, §6.5.4</td></tr>
+      <tr><td>Cartucho almacenado</td><td>Agítelo aproximadamente cada dos semanas para mantener uniforme la composición.</td><td>Manual de la Form 3+, §4.3.5</td></tr>
+      <tr><td>Tanque fuera de la impresora</td><td>Guárdelo en su contenedor con la tapa colocada. Etiquete tanque y contenedor con el tipo de resina y la antigüedad.</td><td>Manual §6.5.2; <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Storing resin tanks</a></td></tr>
+      <tr><td>Un tanque por resina</td><td>Use tanques dedicados a cada resina para evitar contaminación.</td><td><a href="https://formlabs.com/support/Resin-Care/">Resin care</a></td></tr>
+      <tr><td>Vida útil del tanque</td><td>Depende del material: se expresa en días con resina u horas de impresión (ver tabla siguiente y <a href="#cap-8">capítulo 8</a>).</td><td><a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Resin tank lifetime</a></td></tr>
+      <tr><td>Resina sobrante</td><td>No la devuelva al cartucho original: puede contaminarlo con restos curados. Use otro tanque o un recipiente adecuado, filtrando si hay restos.</td><td>Manual de la Form 3+, §8.1.1</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: Formlabs, artículos de soporte citados y <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ en español (REV 01)</a> (consultados 2026-12-03).</p>
+  <div class="module-embed" data-mod="tabla-vida-tanques" data-material="grey,flame-retardant"></div>
+  <div class="callout tip"><p>Para calcular el vencimiento real de un cartucho, use la fecha impresa en la etiqueta del producto. Si una etiqueta no es legible, trate el cartucho como «en observación» y consulte al proveedor antes de usarlo en trabajos críticos.</p></div>
+</section>
+
+<section class="sec" id="s35-3">
+  <h2>35.3 Control de cartuchos</h2>
+  <p>Cada cartucho recibe un identificador interno (por ejemplo, <code>CAR-GREY-01</code>) escrito en una etiqueta adhesiva en una zona que no tape el chip, la válvula ni la información del fabricante.</p>
+  <div class="proc" id="proc-registrar-cartucho" data-t="Registrar un cartucho nuevo">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dar de alta un cartucho en el inventario con los datos de su etiqueta.</dd>
+      <dt>Cuándo</dt><dd>Al recibir cada cartucho, antes de guardarlo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Etiqueta adhesiva, marcador permanente, computadora con el manual interactivo.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo si el envase presenta resina en el exterior.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Revise el envase.</strong> Confirme que no hay fugas, golpes ni resina en el exterior. Si hay fuga, no lo guarde: aplique el <a href="#cap-4">capítulo 4</a> y avise al responsable.</p></li>
+      <li><p><strong>Lea la etiqueta.</strong> Anote el material, la versión, el número de lote y la fecha de vencimiento.</p></li>
+      <li><p><strong>Asigne el identificador interno.</strong> Escríbalo en la etiqueta adhesiva y péguela sin cubrir el chip, la válvula ni la etiqueta del fabricante.</p></li>
+      <li><p><strong>Regístrelo.</strong> En <a href="#/inventario?vista=cartuchos">Control de cartuchos</a>, pulse «Agregar cartucho» y complete los campos. Estado: «Sin abrir».</p></li>
+      <li><p><strong>Guárdelo.</strong> En posición vertical, con la cubierta de la válvula y la tapa de ventilación cerradas, entre 10 °C y 25 °C y lejos del sol.</p></li>
+    </ol>
+    <div class="verify"><p>El cartucho aparece en la lista con su lote y vencimiento, y la columna de alertas no muestra «Vencido».</p></div>
+    <div class="stop"><p>el envase gotea, la etiqueta del fabricante no es legible o el material no coincide con el pedido.</p></div>
+    <p class="fuente">Fuente: Manual de la Form 3+ §4.3.5 y §6.5.4; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a> (consultado 2026-12-03). Identificador interno: <span class="tag acp">Recomendación del laboratorio</span></p>
+  </div>
+  <p>Al instalar un cartucho, cambie su estado a «En uso». Cuando se retire con resina, cambie a «Almacenado abierto» y anote la resina restante estimada si la conoce (la pantalla de la impresora y Dashboard informan del nivel del cartucho; anótelo manualmente). Para desechar un cartucho vacío siga el <a href="#cap-7">capítulo 7</a> y la SDS del material.</p>
+  <div class="module-embed" data-mod="control-cartuchos"></div>
+</section>
+
+<section class="sec" id="s35-4">
+  <h2>35.4 Control de tanques</h2>
+  <p>El tanque es un consumible con vida útil limitada que depende del material y del uso. Llevar su historial permite reemplazarlo antes de que afecte a la calidad o provoque una fuga.</p>
+  <div class="proc" id="proc-registrar-tanque" data-t="Registrar y etiquetar un tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Identificar cada tanque con el material asignado y su antigüedad.</dd>
+      <dt>Cuándo</dt><dd>Al llenar por primera vez un tanque con resina y cada vez que se reasigne.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Etiquetas, marcador permanente, contenedor del tanque.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Compruebe la compatibilidad.</strong> Confirme que la versión del tanque es compatible con el material (por ejemplo, Flame Retardant Resin requiere Resin Tank V2 o V2.1). Consulte el <a href="#cap-8">capítulo 8</a>.</p></li>
+      <li><p><strong>Etiquete el tanque y su contenedor.</strong> Indique material, versión del material, identificador interno (por ejemplo, <code>TAN-FR-01</code>) y fecha de llenado.</p></li>
+      <li><p><strong>Regístrelo.</strong> En <a href="#/inventario?vista=tanques">Control de tanques</a>, anote versión, material, fecha de llenado y estado.</p></li>
+      <li><p><strong>Anote cada inspección.</strong> Después de inspeccionar la película (capítulo 8), actualice «Última inspección» y describa en observaciones cualquier raya, nubosidad o residuo.</p></li>
+      <li><p><strong>Guárdelo correctamente.</strong> Si sale de la impresora, colóquelo en su contenedor con la tapa puesta.</p></li>
+    </ol>
+    <div class="verify"><p>El tanque y su contenedor llevan la misma etiqueta, y el registro muestra la fecha de llenado y la última inspección.</p></div>
+    <div class="stop"><p>la película presenta perforaciones, hay resina por debajo de la película o el tanque pierde resina.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Formlabs — Storing resin tanks</a>; <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Resin tank lifetime</a> (consultados 2026-12-03).</p>
+  </div>
+  <div class="module-embed" data-mod="control-tanques"></div>
+</section>
+
+<section class="sec" id="s35-5">
+  <h2>35.5 Control del solvente de lavado</h2>
+  <p>El solvente pierde eficacia a medida que disuelve resina. Registrar cada llenado y su estado ayuda a decidir cuándo cambiarlo con el criterio del <a href="#cap-21">capítulo 21</a>, que contiene las indicaciones oficiales de medición y reemplazo.</p>
+  <ul>
+    <li>Registre el equipo (Form Wash de 1.ª o 2.ª generación, o lavado manual), el solvente, la fecha de llenado y los materiales lavados.</li>
+    <li>Si mide la concentración (por ejemplo, con un hidrómetro), anote el valor y el método.</li>
+    <li>Anote en observaciones el aspecto: color, turbidez u olor anómalo.</li>
+  </ul>
+  <div class="callout warning" data-t="Residuos">
+    <p>No vierta el solvente usado ni la resina por el desagüe. Gestione el solvente usado como residuo químico, según su ficha de datos de seguridad (SDS) y el procedimiento ambiental de la institución. Formlabs indica que los métodos de eliminación del alcohol isopropílico varían según la legislación local.</p>
+  </div>
+  <div class="module-embed" data-mod="control-solventes"></div>
+  <p class="fuente">Fuente: Manual de la Form 3+ §8.1.2 (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s35-6">
+  <h2>35.6 Alertas locales y revisión mensual</h2>
+  <p>El control de inventario calcula alertas con los datos que usted registra. No son lecturas del equipo.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Alertas del control de inventario</caption>
+    <thead><tr><th>Elemento</th><th>Alerta</th><th>Origen del criterio</th></tr></thead>
+    <tbody>
+      <tr><td>Cartucho</td><td>Vencido según la etiqueta, o vence en 30 días o menos</td><td>Fecha del fabricante; aviso de 30 días: <span class="tag acp">Laboratorio</span></td></tr>
+      <tr><td>Cartucho</td><td>Resina restante registrada de 150 mL o menos</td><td><span class="tag acp">Laboratorio</span></td></tr>
+      <tr><td>Tanque</td><td>Más de 75 días con resina o 600 h de impresión: compare con la vida del material</td><td>Valores de la tabla oficial de vida de tanques</td></tr>
+      <tr><td>Tanque</td><td>Sin inspección registrada en 30 días o marcado «En observación»</td><td><span class="tag acp">Laboratorio</span></td></tr>
+      <tr><td>Solvente</td><td>Más de 30 días desde el llenado, estado «Pendiente de cambio» u observaciones de turbidez</td><td><span class="tag acp">Laboratorio</span></td></tr>
+    </tbody>
+  </table></div>
+  <ul class="checklist" id="cl-inventario-mensual" data-t="Revisión mensual del inventario">
+    <li>Cartuchos revisados: vencimiento, lote y estado actualizados.</li>
+    <li>Cartuchos almacenados agitados (aproximadamente cada dos semanas) y guardados en vertical.</li>
+    <li>Tanques almacenados en su contenedor, con tapa y etiqueta legible.</li>
+    <li>Vida de cada tanque comparada con la tabla oficial de su material.</li>
+    <li>Solvente revisado según el capítulo 21 y estado actualizado.</li>
+    <li>Consumibles del kit (capítulo 34) contados y pedido de reposición solicitado si hace falta.</li>
+    <li>Respaldo JSON del inventario exportado y guardado en la carpeta compartida del laboratorio.</li>
+  </ul>
+</section>
+
+<section class="sec" id="s35-7">
+  <h2>35.7 Respaldo y continuidad de los registros</h2>
+  <p>Como los datos se guardan en el navegador, se pierden si se borra el historial de navegación, se cambia de computadora o de navegador.</p>
+  <div class="proc" id="proc-respaldo-inventario" data-t="Respaldar y restaurar el inventario">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Conservar una copia de los registros y poder recuperarlos en otra computadora.</dd>
+      <dt>Cuándo</dt><dd>Al final de cada mes, antes de cambiar de computadora y antes de limpiar el navegador.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Exporte cada inventario.</strong> En cada pestaña (tanques, cartuchos, solvente) pulse «JSON». Se descarga un archivo con la fecha en el nombre.</p></li>
+      <li><p><strong>Guarde los archivos.</strong> Cópielos en la ubicación institucional autorizada por el laboratorio para sus registros.</p></li>
+      <li><p><strong>Restaure cuando sea necesario.</strong> En la otra computadora, abra el manual, vaya a la pestaña correspondiente y pulse «Importar». Los registros con el mismo identificador se actualizan; los nuevos se agregan.</p></li>
+    </ol>
+    <div class="verify"><p>Tras importar, el número de registros coincide con el del archivo exportado.</p></div>
+    <p class="fuente"><span class="tag acp">Recomendación del laboratorio</span></p>
+  </div>
+  <div class="callout acp"><p>No use servicios de almacenamiento externos que no estén autorizados por la institución. Los archivos exportados no contienen contraseñas ni datos de red, pero sí información interna del laboratorio.</p></div>
+</section>

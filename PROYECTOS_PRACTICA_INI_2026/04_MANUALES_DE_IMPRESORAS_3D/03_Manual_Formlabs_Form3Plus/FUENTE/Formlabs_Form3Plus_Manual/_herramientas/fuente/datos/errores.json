@@ -1,0 +1,1277 @@
+[
+ {
+  "id": "dispense-error",
+  "codigo": "",
+  "mensaje": "DISPENSE ERROR",
+  "titulo_es": "Error de dispensado del cartucho",
+  "descripcion": "La impresora intentó dispensar resina y no salió nada del cartucho. El artículo oficial lo llama «Cartridge Dispense Error»; en pantalla aparece el título DISPENSE ERROR con el texto «The cartridge is empty or jammed. Check that the bite valve is fully seated and that the vent cap is open.» y los botones Abort, Continue y Retry.",
+  "causas": [
+   "Cartucho vacío (cada cartucho dispensa de forma fiable 1 L).",
+   "Tapa de ventilación cerrada o con el respiradero obstruido.",
+   "Válvula de mordida mal asentada u obstruida."
+  ],
+  "componente": "Cartucho",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Está vacío el cartucho?",
+   "¿Está abierta la tapa de ventilación y libre su interior?",
+   "¿Se abre la válvula de mordida al apretarla?"
+  ],
+  "solucion": [
+   "Actualice el firmware.",
+   "Abra la tapa de ventilación y compruebe que el respiradero no está bloqueado; considere aflojarla.",
+   "Asiente la válvula de mordida y pulse Retry (Reintentar).",
+   "Si el cartucho está vacío, sustitúyalo.",
+   "Si la impresión no continúa, Formlabs indica verter manualmente una pequeña cantidad de resina del cartucho en el tanque, sin sobrellenarlo, y reintentar."
+  ],
+  "detener": "Si la válvula no se desbloquea o el cartucho tiene resina y no dispensa.",
+  "soporte": "Si persiste, contacte con soporte y adjunte fotografías de la válvula de mordida.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-dispense-error",
+  "nota": "El mismo procedimiento aplica si el tanque no se llena o se queda llenando sin mostrar error."
+ },
+ {
+  "id": "cartridge-low",
+  "codigo": "",
+  "mensaje": "CARTRIDGE LOW",
+  "titulo_es": "Cartucho con poca resina",
+  "descripcion": "Antes de cada impresión la impresora estima la resina del cartucho. Si no alcanza para el trabajo, muestra: «The current print may require more resin than the amount estimated to be in the Resin Cartridge. For more information see formlabs.com/f3-errors.»",
+  "causas": [
+   "Resina estimada insuficiente para el trabajo."
+  ],
+  "componente": "Cartucho",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿Cuánta resina requiere el trabajo según PreForm?",
+   "¿Dispone de un cartucho de repuesto del mismo material?"
+  ],
+  "solucion": [
+   "Sustituya el cartucho por uno lleno antes de empezar, o",
+   "Continúe y vigile la impresión para insertar un cartucho nuevo en cuanto se agote."
+  ],
+  "detener": "No hace falta detener; si se agota a mitad de trabajo la impresora se pausa hasta que inserte un cartucho nuevo. Las pausas largas pueden dejar una línea horizontal en las piezas.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-cartridge-low",
+  "nota": "El artículo indica pulsar Ignore; la captura oficial muestra los botones Abort y Continue. La diferencia probablemente depende de la versión de firmware: Pendiente de confirmar en la pantalla del equipo."
+ },
+ {
+  "id": "cartridge-error",
+  "codigo": "",
+  "mensaje": "CARTRIDGE ERROR",
+  "titulo_es": "Error del cartucho",
+  "descripcion": "Error al leer o escribir el chip EEPROM de cartuchos antiguos o caducados. En pantalla: «A cartridge error was detected when reading the inserted cartridge. This most commonly occurs with expired cartridges manufactured before 2021.»",
+  "causas": [
+   "Cartucho caducado o fabricado antes de 2021."
+  ],
+  "componente": "Cartucho",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Revise las fechas de fabricación y caducidad en la etiqueta inferior del cartucho."
+  ],
+  "solucion": [
+   "Si la resina está caducada, deseche el cartucho según las normas de residuos y use uno nuevo."
+  ],
+  "detener": "Detenga el trabajo con ese cartucho.",
+  "soporte": "Si la resina no está caducada, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-cartridge-error"
+ },
+ {
+  "id": "cartridge-incompatible",
+  "codigo": "",
+  "mensaje": "CARTRIDGE INCOMPATIBLE",
+  "titulo_es": "Cartucho incompatible con ajustes personalizados",
+  "descripcion": "Aparece al imprimir con ajustes personalizados (Print Settings Editor de PreForm) usando la mayoría de cartuchos fabricados antes de 2021. En pantalla: «The inserted cartridge does not support print jobs using custom settings from PreForm's Print Settings Editor.»",
+  "causas": [
+   "Trabajo con ajustes personalizados y cartucho anterior a 2021."
+  ],
+  "componente": "Cartucho",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿El trabajo usa ajustes personalizados?",
+   "Fechas del cartucho."
+  ],
+  "solucion": [
+   "Use un cartucho más reciente o prepare el trabajo con los ajustes estándar.",
+   "Si la resina está caducada, deseche el cartucho."
+  ],
+  "detener": "No inicie el trabajo con ese cartucho.",
+  "soporte": "Si la resina no está caducada, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-cartridge-incompatible"
+ },
+ {
+  "id": "cartridge-worn-out",
+  "codigo": "",
+  "mensaje": "Cartridge Worn Out",
+  "titulo_es": "Cartucho agotado",
+  "descripcion": "Cada cartucho contiene y dispensa de forma fiable 1 L de resina. Una vez dispensado, la impresora lo considera agotado.",
+  "causas": [
+   "Se dispensó el litro completo del cartucho."
+  ],
+  "componente": "Cartucho",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Compruebe el cartucho."
+  ],
+  "solucion": [
+   "Deseche el cartucho según las normas de residuos.",
+   "Inserte uno nuevo y reinicie la impresión."
+  ],
+  "detener": "La impresión no continúa hasta sustituir el cartucho.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "missing-cartridge",
+  "codigo": "",
+  "mensaje": "Missing Cartridge",
+  "titulo_es": "Falta el cartucho",
+  "descripcion": "La impresora no detecta el cartucho insertado. El manual de la Form 3+ lo recoge como «Missing Resin Tank/Missing Cartridge».",
+  "causas": [
+   "Chip de identificación sucio o ausente.",
+   "Cartucho no insertado a fondo."
+  ],
+  "componente": "Cartucho",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿Está el chip en su sitio y limpio?",
+   "¿La parte superior del cartucho queda al ras de la parte trasera de la impresora?"
+  ],
+  "solucion": [
+   "Retire el cartucho por completo.",
+   "Limpie el chip con un hisopo y alcohol isopropílico si está sucio.",
+   "Vuelva a insertarlo a fondo."
+  ],
+  "detener": "No hace falta detener.",
+  "soporte": "Si persiste con varios cartuchos, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "manual",
+  "img": "diag-chip-cartucho"
+ },
+ {
+  "id": "cartridge-warning",
+  "codigo": "",
+  "mensaje": "Cartridge Warning",
+  "titulo_es": "Aviso de cartucho",
+  "descripcion": "Si el tanque se insertó primero, la impresora avisa cuando la resina del cartucho no coincide con la del tanque.",
+  "causas": [
+   "Cartucho de otra resina."
+  ],
+  "componente": "Cartucho",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Compare la resina del cartucho con la del tanque y la del trabajo."
+  ],
+  "solucion": [
+   "Retire el cartucho y coloque uno de la resina que corresponde al tanque."
+  ],
+  "detener": "No imprima con resinas mezcladas.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "missing-resin-tank",
+  "codigo": "",
+  "mensaje": "Missing Resin Tank",
+  "titulo_es": "Falta el tanque de resina",
+  "descripcion": "La impresora no detecta el tanque. El manual de la Form 3+ lo recoge como «Missing Resin Tank/Missing Cartridge».",
+  "causas": [
+   "Chip de identificación sucio o ausente.",
+   "Tanque no encajado en los rieles del soporte."
+  ],
+  "componente": "Tanque",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿Está limpio el chip?",
+   "¿El tanque queda al ras de la parte trasera y encajado en los rieles?"
+  ],
+  "solucion": [
+   "Retire el tanque por completo y vuelva a insertarlo empujando con firmeza; los tanques nuevos requieren más fuerza.",
+   "Limpie el chip con un hisopo y alcohol isopropílico si hace falta."
+  ],
+  "detener": "No hace falta detener.",
+  "soporte": "Si persiste con varios tanques, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "manual",
+  "img": "diag-chip-tanque"
+ },
+ {
+  "id": "resin-tank-cartridge-warning",
+  "codigo": "",
+  "mensaje": "Resin Tank and Cartridge Warning",
+  "titulo_es": "Aviso de tanque y cartucho",
+  "descripcion": "La resina del tanque y del cartucho no coincide con la del trabajo; la impresora pide insertar consumibles que coincidan.",
+  "causas": [
+   "Consumibles de otra resina distinta a la del trabajo."
+  ],
+  "componente": "Tanque y cartucho",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Compare la resina del trabajo con la del tanque y el cartucho."
+  ],
+  "solucion": [
+   "Inserte tanque y cartucho de la resina del trabajo, o prepare de nuevo el trabajo."
+  ],
+  "detener": "No imprima con material no coincidente.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "resin-tank-warning",
+  "codigo": "",
+  "mensaje": "Resin Tank Warning",
+  "titulo_es": "Aviso de tanque",
+  "descripcion": "Si el cartucho se insertó primero, la impresora avisa cuando la resina del tanque no coincide con la del cartucho.",
+  "causas": [
+   "Tanque de otra resina.",
+   "Tanque nuevo y limpio programado con otra resina."
+  ],
+  "componente": "Tanque",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿El tanque está usado con otra resina, o es nuevo y limpio?"
+  ],
+  "solucion": [
+   "Sustituya el tanque por uno de la resina del cartucho.",
+   "Solo si el tanque está sin usar y limpio, pulse Ignore (Ignorar) para reprogramar su tipo de resina."
+  ],
+  "detener": "No use un tanque con restos de otra resina.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "resin-tank-overfilled",
+  "codigo": "",
+  "mensaje": "RESIN TANK OVERFILLED",
+  "titulo_es": "Tanque sobrellenado",
+  "descripcion": "El tanque tiene más resina de la debida. En pantalla: «Please remove material from the resin tank to continue printing.» con los botones Abort, Ignore y Retry.",
+  "causas": [
+   "Exceso de resina en el tanque.",
+   "Lectura falsa: flotador trabado o placa LevelSense dañada."
+  ],
+  "componente": "Tanque / sensor de nivel",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿El nivel supera realmente lo normal?",
+   "¿Se mueve libremente el flotador?"
+  ],
+  "solucion": [
+   "Retire pequeñas cantidades con una jeringa o un vaso desechable y viértalas en un recipiente aparte.",
+   "Si el aviso es falso, compruebe que el flotador se mueve y revise la placa LevelSense en busca de daños."
+  ],
+  "detener": "No continúe sin corregir el nivel.",
+  "soporte": "Si ve daños en la placa LevelSense, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-overfill"
+ },
+ {
+  "id": "tank-lifetime-yellow",
+  "codigo": "",
+  "mensaje": "Tank is nearing the end of its recommended lifetime and could begin leaking in the next few prints.",
+  "titulo_es": "Tanque cerca del final de su vida útil (amarillo)",
+  "descripcion": "Aviso al iniciar una impresión cuando la vida útil restante del tanque llega al 25 %.",
+  "causas": [
+   "Horas de impresión o días de exposición a la resina cerca del máximo del material."
+  ],
+  "componente": "Tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Consulte la vida restante en la pantalla Tank Details (Detalles del tanque)."
+  ],
+  "solucion": [
+   "Planifique el reemplazo del tanque."
+  ],
+  "detener": "Vigile fugas en las próximas impresiones.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/",
+  "origen": "articulo",
+  "img": "diag-msg-tank-lifetime"
+ },
+ {
+  "id": "tank-lifetime-red",
+  "codigo": "",
+  "mensaje": "Tank has reached the end of its recommended lifetime and is likely to begin leaking, which will damage your printer. We recommend that you discard this tank immediately.",
+  "titulo_es": "Tanque al final de su vida útil (rojo)",
+  "descripcion": "Aviso cuando la vida útil del tanque llega al 0 %.",
+  "causas": [
+   "Vida útil agotada."
+  ],
+  "componente": "Tanque",
+  "gravedad": "critico",
+  "comprobaciones": [
+   "Confirme el estado en Tank Details."
+  ],
+  "solucion": [
+   "Deseche el tanque según las normas de residuos.",
+   "Instale un tanque nuevo."
+  ],
+  "detener": "No imprima con ese tanque: una fuga puede dañar la impresora.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/",
+  "origen": "articulo"
+ },
+ {
+  "id": "motors-jammed",
+  "codigo": "",
+  "mensaje": "MOTORS JAMMED",
+  "titulo_es": "Motores atascados",
+  "descripcion": "Un motor no volvió a su posición en el tiempo esperado. En pantalla: «Remove obstructions from the Build Platform and Resin Tank, then try again. If the issue persists, contact Formlabs customer support.» También puede aparecer como MOTOR_MOVE_OUT_OF_BOUNDS.",
+  "causas": [
+   "Obstáculo en el recorrido de una pieza móvil."
+  ],
+  "componente": "Movimiento (motores, rieles)",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Inspeccione plataforma y LPU.",
+   "Revise los rieles al fondo de la cavidad y el final de carrera del lado izquierdo."
+  ],
+  "solucion": [
+   "Retire las obstrucciones.",
+   "Retire y vuelva a insertar la plataforma y el tanque.",
+   "Pulse Retry (Reintentar)."
+  ],
+  "detener": "Si hay golpes o ruidos, detenga y no fuerce los ejes.",
+  "soporte": "Si persiste, contacte con soporte de Formlabs.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-motors-jammed"
+ },
+ {
+  "id": "motor-move-out-of-bounds",
+  "codigo": "",
+  "mensaje": "MOTOR_MOVE_OUT_OF_BOUNDS",
+  "titulo_es": "Movimiento de motor fuera de límites",
+  "descripcion": "Variante del mensaje de motores atascados documentada en el mismo artículo.",
+  "causas": [
+   "Obstáculo en el recorrido de una pieza móvil."
+  ],
+  "componente": "Movimiento (motores, rieles)",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Igual que MOTORS JAMMED."
+  ],
+  "solucion": [
+   "Retire obstrucciones y reinserte plataforma y tanque."
+  ],
+  "detener": "Si hay golpes o ruidos, detenga.",
+  "soporte": "Si persiste, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "tank-tensioner-failed",
+  "codigo": "",
+  "mensaje": "Tank Tensioner Failed",
+  "titulo_es": "Fallo del tensor del tanque",
+  "descripcion": "La impresora no puede mover el sistema tensor del tanque. Puede aparecer también como Error 147, Error 148, PR_ERROR_TENSIONER_TANK_NOT_TENSIONED, PR_ERROR_TENSIONER_RELEASE_TANK_TIMEOUT o TENSIONER_ERROR.",
+  "causas": [
+   "Tanque dañado.",
+   "Problema del motor o del cable del tensor."
+  ],
+  "componente": "Tensor del tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Ocurre con otro tanque?"
+  ],
+  "solucion": [
+   "Pruebe con otro tanque.",
+   "Reinicie la impresora.",
+   "Actualice el firmware."
+  ],
+  "detener": "Si se repite con varios tanques, no siga imprimiendo.",
+  "soporte": "Formlabs indica contactar con soporte si se repite. Reasentar el cable del motor del tensor implica intervenir en el interior: servicio especializado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "pr-error-tensioner-tank-not-tensioned",
+  "codigo": "",
+  "mensaje": "PR_ERROR_TENSIONER_TANK_NOT_TENSIONED",
+  "titulo_es": "Error del tensor (variante)",
+  "descripcion": "Variante de los errores del tensor del tanque.",
+  "causas": [
+   "Ver «Tank Tensioner Failed»."
+  ],
+  "componente": "Tensor del tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Ocurre con otro tanque?"
+  ],
+  "solucion": [
+   "Pruebe otro tanque, reinicie y actualice el firmware."
+  ],
+  "detener": "Si se repite, no siga imprimiendo.",
+  "soporte": "Contacte con soporte si se repite.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "pr-error-tensioner-release-tank-timeout",
+  "codigo": "",
+  "mensaje": "PR_ERROR_TENSIONER_RELEASE_TANK_TIMEOUT",
+  "titulo_es": "Error del tensor (variante)",
+  "descripcion": "Variante de los errores del tensor del tanque.",
+  "causas": [
+   "Ver «Tank Tensioner Failed»."
+  ],
+  "componente": "Tensor del tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Ocurre con otro tanque?"
+  ],
+  "solucion": [
+   "Pruebe otro tanque, reinicie y actualice el firmware."
+  ],
+  "detener": "Si se repite, no siga imprimiendo.",
+  "soporte": "Contacte con soporte si se repite.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "tensioner-error",
+  "codigo": "",
+  "mensaje": "TENSIONER_ERROR",
+  "titulo_es": "Error del tensor (variante)",
+  "descripcion": "Variante de los errores del tensor del tanque.",
+  "causas": [
+   "Ver «Tank Tensioner Failed»."
+  ],
+  "componente": "Tensor del tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Ocurre con otro tanque?"
+  ],
+  "solucion": [
+   "Pruebe otro tanque, reinicie y actualice el firmware."
+  ],
+  "detener": "Si se repite, no siga imprimiendo.",
+  "soporte": "Contacte con soporte si se repite.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-137",
+  "codigo": "137",
+  "mensaje": "Error 137",
+  "titulo_es": "Error 137: el tensor no se mueve",
+  "descripcion": "La impresora ordena mover el tensor y no registra movimiento tras varios segundos.",
+  "causas": [
+   "Tensor mal instalado o desgastado.",
+   "Motor del tensor roto o desconectado.",
+   "Sensor del tensor desconectado.",
+   "Tanque dañado."
+  ],
+  "componente": "Tensor del tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Ocurre con otro tanque?"
+  ],
+  "solucion": [
+   "Imprima con otro tanque.",
+   "Actualice el firmware."
+  ],
+  "detener": "Si continúa, detenga la producción en el equipo.",
+  "soporte": "Contacte con soporte y envíe un vídeo del tensor durante el preimpresión o el arranque.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-147",
+  "codigo": "147",
+  "mensaje": "Error 147",
+  "titulo_es": "Error 147: el tensor no se mueve",
+  "descripcion": "Igual que el Error 137: el tensor no registra movimiento. También forma parte de los errores del tensor.",
+  "causas": [
+   "Tensor mal instalado o desgastado.",
+   "Motor o sensor del tensor desconectado o roto.",
+   "Tanque dañado."
+  ],
+  "componente": "Tensor del tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Ocurre con otro tanque?"
+  ],
+  "solucion": [
+   "Imprima con otro tanque.",
+   "Reinicie y actualice el firmware."
+  ],
+  "detener": "Si continúa, detenga la producción en el equipo.",
+  "soporte": "Contacte con soporte con un vídeo del tensor.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-148",
+  "codigo": "148",
+  "mensaje": "Error 148",
+  "titulo_es": "Error 148: el tensor no libera el tanque",
+  "descripcion": "La impresora intenta liberar la tensión de la película y el sensor del tensor no lo confirma.",
+  "causas": [
+   "Tensor mal instalado o desgastado.",
+   "Motor o sensor del tensor desconectado o roto.",
+   "Tanque dañado."
+  ],
+  "componente": "Tensor del tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Ocurre con otro tanque?"
+  ],
+  "solucion": [
+   "Imprima con otro tanque.",
+   "Reinicie y actualice el firmware."
+  ],
+  "detener": "Si continúa, detenga la producción en el equipo.",
+  "soporte": "Contacte con soporte con un vídeo del tensor.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-186",
+  "codigo": "186",
+  "mensaje": "Error 186",
+  "titulo_es": "Error 186: no se elimina la holgura de la película",
+  "descripcion": "El tensor no consigue eliminar la holgura de la película antes de tensarla. También aparece como PR_ERROR_TENSIONER_FAIL_TO_SLACKOUT.",
+  "causas": [
+   "Película del tanque estirada al máximo.",
+   "Mal funcionamiento del tensor."
+  ],
+  "componente": "Tensor / tanque",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Funciona con otro tanque?"
+  ],
+  "solucion": [
+   "Actualice el firmware.",
+   "Pruebe con otro tanque; si funciona, deseche el tanque original."
+  ],
+  "detener": "No reutilice un tanque con la película estirada al máximo.",
+  "soporte": "Suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "mixer-check-failure",
+  "codigo": "",
+  "mensaje": "Mixer Check Failure",
+  "titulo_es": "Fallo de comprobación del mezclador",
+  "descripcion": "Al inicio de cada impresión la LPU arrastra el mezclador por la película para mezclar y detectar resina curada. El mensaje aparece si el mezclador se atasca, la impresora pierde su posición o se mueve de forma extraña.",
+  "causas": [
+   "Resina curada en el tanque o en la plataforma.",
+   "Mezclador mal colocado o dañado.",
+   "Tanque nuevo con la película seca."
+  ],
+  "componente": "Mezclador",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Inspeccione la plataforma.",
+   "Inspeccione la película con la herramienta del tanque."
+  ],
+  "solucion": [
+   "Actualice el firmware.",
+   "Pruebe otro mezclador u otro tanque.",
+   "En un tanque nuevo, vierta un poco de resina para cubrir la película.",
+   "Retire la resina curada con la herramienta del tanque, nunca con herramientas metálicas.",
+   "Ejecute Settings > Maintenance > Calibration > Calibrate Tank Mixer Sensor y siga la pantalla.",
+   "Reinicie la impresión."
+  ],
+  "detener": "Detenga si el mezclador no se mueve correctamente tras la calibración.",
+  "soporte": "Si persiste, la guía oficial pide inspeccionar el acoplador del mezclador: hágalo solo con indicación del soporte de Formlabs.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-169",
+  "codigo": "169",
+  "mensaje": "Error 169",
+  "titulo_es": "Error 169: acoplador del mezclador",
+  "descripcion": "El acoplador del mezclador no pudo levantarse, o el sensor que detecta su movimiento está dañado.",
+  "causas": [
+   "Acoplador obstruido.",
+   "Sensor o motor del acoplador dañado."
+  ],
+  "componente": "Mezclador (acoplador)",
+  "gravedad": "critico",
+  "comprobaciones": [
+   "Siga primero los pasos de Mixer Check Failure."
+  ],
+  "solucion": [
+   "Actualice el firmware y repita las comprobaciones del mezclador."
+  ],
+  "detener": "Detenga la impresión si persiste.",
+  "soporte": "Puede requerir sustituir el motor del acoplador del mezclador: contacte con soporte (servicio especializado).",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "heater-error",
+  "codigo": "",
+  "mensaje": "HEATER ERROR",
+  "titulo_es": "Error del calentador",
+  "descripcion": "En pantalla: «Heater failed to raise resin temperature to 30 °C.» La impresora deja de calentar si no alcanza 30 °C tras 60 minutos.",
+  "causas": [
+   "Ambiente frío; puede requerir más de un ciclo de calentamiento.",
+   "Fallo del calentador."
+  ],
+  "componente": "Calentador",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Está la sala entre 18 y 28 °C?",
+   "¿La cubierta estaba cerrada?"
+  ],
+  "solucion": [
+   "Reinicie la impresión para volver a calentar."
+  ],
+  "detener": "Si se repite en ambiente normal, no siga intentándolo.",
+  "soporte": "Si se repite, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-heater-error"
+ },
+ {
+  "id": "resin-level-sensor-error",
+  "codigo": "",
+  "mensaje": "RESIN LEVEL SENSOR ERROR",
+  "titulo_es": "Error del sensor de nivel de resina",
+  "descripcion": "En pantalla: «The resin level sensor reported an error. Please contact Formlabs customer support.» La placa LevelSense, detrás del tanque, detecta la posición de un flotador metálico.",
+  "causas": [
+   "Problema del flotador.",
+   "Problema de la placa LevelSense.",
+   "Impresora desnivelada."
+  ],
+  "componente": "Sensor de nivel (LevelSense)",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Está nivelada la impresora?",
+   "¿Se mueve libremente el flotador?",
+   "¿Hay daños visibles en la placa LevelSense?"
+  ],
+  "solucion": [
+   "Nivele la impresora.",
+   "Retire el tanque, compruebe el flotador y reinsértelo a fondo.",
+   "Recalibre con Settings > Maintenance > Calibration > Resin Level Calibration.",
+   "Pruebe con otro tanque."
+  ],
+  "detener": "Si ve daños en la placa, no siga imprimiendo.",
+  "soporte": "Si ocurre con todos los tanques o hay daños, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-resin-sensor-error"
+ },
+ {
+  "id": "calibration-error",
+  "codigo": "",
+  "mensaje": "Calibration Error",
+  "titulo_es": "Error de calibración (LevelSense)",
+  "descripcion": "Aparece al ejecutar la calibración LevelSense si la impresora no alcanza la temperatura necesaria.",
+  "causas": [
+   "Ambiente frío o cercano a una salida de aire frío."
+  ],
+  "componente": "Sensor de nivel / temperatura",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Está la sala entre 18 y 28 °C y lejos de corrientes frías?"
+  ],
+  "solucion": [
+   "Corrija el ambiente y repita."
+  ],
+  "detener": "No es necesario detener otros trabajos.",
+  "soporte": "Suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "force-sensor-timeout",
+  "codigo": "",
+  "mensaje": "Force Sensor Timeout",
+  "titulo_es": "Tiempo de espera del sensor de fuerza",
+  "descripcion": "El sensor de fuerza del eje Z detecta cuándo cada capa se separa de la película. Si no responde bien, la impresora separa las capas más despacio. Desde el firmware 1.13.3 de la generación Form 3 se muestra este aviso; no detiene la impresión.",
+  "causas": [
+   "Sensor de fuerza o su cable sin respuesta correcta."
+  ],
+  "componente": "Sensor de fuerza (eje Z)",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Versión de firmware."
+  ],
+  "solucion": [
+   "Actualice el firmware."
+  ],
+  "detener": "No detiene la impresión.",
+  "soporte": "Si persiste, contacte con soporte; reasentar el cable del sensor es servicio especializado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "printer-tilted",
+  "codigo": "",
+  "mensaje": "PRINTER TILTED",
+  "titulo_es": "Impresora inclinada",
+  "descripcion": "En pantalla: «To ensure proper operation, please adjust printer feet.» con los botones Abort y Adjust.",
+  "causas": [
+   "Impresora desnivelada."
+  ],
+  "componente": "Nivelación",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿La superficie es estable y nivelada?"
+  ],
+  "solucion": [
+   "Pulse Adjust (Ajustar) y siga las indicaciones para nivelar con las patas.",
+   "Formlabs indica que el estado de nivelación se consulta en Settings > Printer Leveling."
+  ],
+  "detener": "No hace falta detener.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "pantalla",
+  "img": "diag-msg-printer-tilted",
+  "nota": "La ruta de menú Settings > Printer Leveling procede del artículo y difiere de otras rutas oficiales: Pendiente de confirmar en la pantalla del equipo."
+ },
+ {
+  "id": "error-131",
+  "codigo": "131",
+  "mensaje": "Error 131",
+  "titulo_es": "Error 131: reprogramación de la placa LevelSense",
+  "descripcion": "Problema al reprogramar el firmware de la placa LevelSense durante una actualización.",
+  "causas": [
+   "Actualización de firmware incompleta."
+  ],
+  "componente": "Sensor de nivel (LevelSense)",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Versión de firmware."
+  ],
+  "solucion": [
+   "Actualice el firmware a la última versión."
+  ],
+  "detener": "Si se repite, no siga imprimiendo.",
+  "soporte": "Si se repite, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "cover-is-open",
+  "codigo": "",
+  "mensaje": "Cover is open",
+  "titulo_es": "Cubierta abierta",
+  "descripcion": "El sensor de interbloqueo detecta los imanes de la cubierta. Si la cubierta está abierta muestra este mensaje y desactiva el láser.",
+  "causas": [
+   "Cubierta abierta o mal asentada."
+  ],
+  "componente": "Cubierta / interbloqueo",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿Está la cubierta completamente cerrada?"
+  ],
+  "solucion": [
+   "Cierre la cubierta por completo."
+  ],
+  "detener": "Nunca intente anular el interbloqueo.",
+  "soporte": "Si aparece con la cubierta cerrada, contacte con soporte; la sustitución de la cubierta es servicio especializado.",
+  "url": "https://formlabs.com/support/Product-glossary-Form-3/",
+  "origen": "articulo"
+ },
+ {
+  "id": "build-platform-not-detected",
+  "codigo": "",
+  "mensaje": "Build platform not detected",
+  "titulo_es": "Plataforma no detectada",
+  "descripcion": "La impresora no detecta la plataforma instalada. Formlabs documenta el problema para la generación Form 3; el texto exacto en pantalla no está publicado.",
+  "causas": [
+   "Problema de firmware.",
+   "Pulsador de detección dañado.",
+   "Plataforma dañada donde toca el pulsador.",
+   "Final de carrera del eje Z."
+  ],
+  "componente": "Plataforma / sensor de detección",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Actualice el firmware.",
+   "Con la impresora en reposo, empuje a mano el pulsador de detección: si la impresora detecta la plataforma, el problema está en la plataforma."
+  ],
+  "solucion": [
+   "Revise el mango de la plataforma donde toca el pulsador y sustituya la plataforma si está dañada."
+  ],
+  "detener": "Si el pulsador o el sensor fallan, no imprima.",
+  "soporte": "Contacte con soporte. Formlabs documenta una opción para desactivar la detección; este manual no la enseña porque desactiva una protección: decida con el soporte.",
+  "url": "https://formlabs.com/support/Build-platform-not-detected-Form-3/",
+  "origen": "articulo",
+  "img": "diag-sensor-plataforma",
+  "nota": "Texto de pantalla: Pendiente de confirmar. El mensaje se toma del título del artículo oficial."
+ },
+ {
+  "id": "error-1",
+  "codigo": "1",
+  "mensaje": "Error 1",
+  "titulo_es": "Error 1: error general",
+  "descripcion": "Error general con varias causas posibles.",
+  "causas": [
+   "Varias; incluye tanques que superaron su vida útil."
+  ],
+  "componente": "General",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Firmware y PreForm actualizados?",
+   "¿El tanque superó su vida útil?"
+  ],
+  "solucion": [
+   "Apague y encienda la impresora.",
+   "Actualice PreForm y el firmware.",
+   "Restablezca la configuración de fábrica (solo tras subir los registros y con indicación del soporte).",
+   "Vuelva a subir el trabajo y reintente.",
+   "Pruebe otro tanque."
+  ],
+  "detener": "Si persiste, no siga reintentando.",
+  "soporte": "Suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-61",
+  "codigo": "61",
+  "mensaje": "Error 61",
+  "titulo_es": "Error 61: la impresora no puede leer el archivo",
+  "descripcion": "La impresora no puede leer el trabajo subido desde PreForm. Suele deberse a versiones incompatibles de PreForm y firmware o a un archivo dañado por una conexión inalámbrica deficiente.",
+  "causas": [
+   "Versiones incompatibles.",
+   "Archivo corrupto durante la subida."
+  ],
+  "componente": "Archivo / PreForm / firmware",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Versiones de PreForm y firmware."
+  ],
+  "solucion": [
+   "Actualice firmware y PreForm.",
+   "Gire o desplace el modelo y regenere soportes para crear un trabajo nuevo.",
+   "Envíe el trabajo por USB si es posible.",
+   "Suba los registros.",
+   "Con indicación del soporte: restablecimiento de fábrica y rutina de sustitución de la LPU sin retirarla (Settings > Maintenance > LPU Replacement), que solo corrige la calibración."
+  ],
+  "detener": "Si persiste tras regenerar el trabajo, no siga reintentando.",
+  "soporte": "Suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-67-68",
+  "codigo": "67, 68",
+  "mensaje": "Error 67 / Error 68",
+  "titulo_es": "Error 67 y 68: sin comunicación con la LPU",
+  "descripcion": "La impresora no puede comunicarse con la LPU.",
+  "causas": [
+   "Fallo de comunicación con la LPU."
+  ],
+  "componente": "LPU",
+  "gravedad": "critico",
+  "comprobaciones": [
+   "¿Se repite tras reiniciar?"
+  ],
+  "solucion": [
+   "Suba los registros.",
+   "Con indicación del soporte, restablezca la configuración de fábrica."
+  ],
+  "detener": "Detenga la producción en el equipo.",
+  "soporte": "Si continúa, contacte con soporte (servicio especializado).",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-200",
+  "codigo": "200",
+  "mensaje": "Error 200",
+  "titulo_es": "Error 200: fusible interno activado por la LPU",
+  "descripcion": "Un componente de la LPU activó el fusible eléctrico interno (también PR_ERROR_AUTOSCALE). Es poco frecuente y a veces se resuelve solo.",
+  "causas": [
+   "Componente de la LPU.",
+   "Cables de la LPU.",
+   "Placa base (si persiste tras cambiar la LPU)."
+  ],
+  "componente": "LPU / electrónica",
+  "gravedad": "critico",
+  "comprobaciones": [
+   "¿Se repite?"
+  ],
+  "solucion": [
+   "Actualice el firmware.",
+   "La guía oficial continúa con la revisión de cables de la LPU y su sustitución: en este laboratorio son tareas de servicio especializado."
+  ],
+  "detener": "Detenga la producción en el equipo.",
+  "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-246",
+  "codigo": "246",
+  "mensaje": "Error 246",
+  "titulo_es": "Error 246: comunicación impresora–LPU",
+  "descripcion": "Problema de comunicación entre la impresora y la LPU (también PR_ERROR_WHIPPET_ERROR_FUSE): orden incorrecta al galvanómetro, alimentación, calibración de la LPU o error de software.",
+  "causas": [
+   "Galvanómetro.",
+   "Alimentación.",
+   "Calibración de la LPU.",
+   "Software.",
+   "Cable plano de la LPU dañado."
+  ],
+  "componente": "LPU",
+  "gravedad": "critico",
+  "comprobaciones": [
+   "¿Se repite tras actualizar?"
+  ],
+  "solucion": [
+   "Suba los registros.",
+   "Actualice firmware y PreForm.",
+   "Con indicación del soporte: restablecimiento de fábrica, inspección visual del cable plano a la derecha de la carcasa de la LPU (llevándola al centro con Motor Moves y desconectando la alimentación) y rutina LPU Replacement sin retirar la LPU."
+  ],
+  "detener": "Detenga la producción en el equipo.",
+  "soporte": "Si persiste, puede requerir sustituir la LPU o el cable: servicio especializado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-293",
+  "codigo": "293",
+  "mensaje": "Error 293: Reset While Printing",
+  "titulo_es": "Error 293: reinicio durante la impresión",
+  "descripcion": "La impresora se reinició en mitad de un trabajo y no lo terminó normalmente. Suele deberse a un corte de energía o a un cable de alimentación suelto.",
+  "causas": [
+   "Corte de energía.",
+   "Cable de alimentación suelto."
+  ],
+  "componente": "Alimentación",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Hubo un corte de energía?",
+   "¿Está firme el cable?"
+  ],
+  "solucion": [
+   "Retire restos del tanque antes de repetir el trabajo.",
+   "Pruebe otra toma de corriente.",
+   "Si los cortes son frecuentes, Formlabs sugiere considerar un sistema de alimentación ininterrumpida (UPS)."
+  ],
+  "detener": "La impresora no reanuda el trabajo.",
+  "soporte": "Si persiste tras cambiar de toma, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "reset-while-printing",
+  "codigo": "",
+  "mensaje": "Reset While Printing",
+  "titulo_es": "Reinicio durante la impresión",
+  "descripcion": "Si la alimentación se interrumpe durante un trabajo, la impresora no lo reanuda al reiniciar y muestra este mensaje.",
+  "causas": [
+   "Interrupción de la alimentación."
+  ],
+  "componente": "Alimentación",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Hubo un corte?"
+  ],
+  "solucion": [
+   "Revise el tanque, retire restos y repita el trabajo."
+  ],
+  "detener": "La impresora no reanuda el trabajo.",
+  "soporte": "Si el reinicio fue inesperado, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-310-311",
+  "codigo": "310, 311",
+  "mensaje": "Error 310 / Error 311",
+  "titulo_es": "Error 310 y 311: calibración del eje Z",
+  "descripcion": "Problema durante la calibración del eje Z, que mide la inclinación de la plataforma respecto a la carcasa de la LPU.",
+  "causas": [
+   "Resina curada en la plataforma o bajo la superficie de impresión (Build Platform 2).",
+   "Ligera inclinación de la plataforma.",
+   "Ligera inclinación de la carcasa de la LPU o del portarrodillos."
+  ],
+  "componente": "Plataforma / eje Z",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Está limpia la plataforma, incluida la cara inferior de la superficie de impresión?"
+  ],
+  "solucion": [
+   "Limpie por completo la plataforma; en la Build Platform 2, retire la superficie de impresión, limpie ambas piezas y vuelva a asentarla bien.",
+   "Repita la calibración.",
+   "Pruebe otra plataforma."
+  ],
+  "detener": "No imprima hasta que la calibración termine bien.",
+  "soporte": "Si sigue fallando, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-345",
+  "codigo": "345",
+  "mensaje": "Error 345",
+  "titulo_es": "Error 345: la impresión no pudo empezar",
+  "descripcion": "La impresión no pudo iniciarse por un error inesperado.",
+  "causas": [
+   "Error inesperado."
+  ],
+  "componente": "General",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Repita el envío."
+  ],
+  "solucion": [
+   "Con indicación del soporte, restablezca la configuración de fábrica.",
+   "Vuelva a subir y reintente el trabajo."
+  ],
+  "detener": "Si persiste, no siga reintentando.",
+  "soporte": "Suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "failed-to-start-print",
+  "codigo": "",
+  "mensaje": "Failed to start print",
+  "titulo_es": "No se pudo iniciar la impresión",
+  "descripcion": "La impresora no puede determinar por qué la impresión no empezó. En algunos casos indica daño en la placa base.",
+  "causas": [
+   "Varias; posible daño de la placa base."
+  ],
+  "componente": "General",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "Conexión con el computador.",
+   "Vida útil del tanque."
+  ],
+  "solucion": [
+   "Apague y encienda la impresora.",
+   "Actualice PreForm y el firmware.",
+   "Borre el archivo FORM y el trabajo de la impresora, vuelva a prepararlo y súbalo.",
+   "Use otro método de conexión.",
+   "Pruebe otro tanque.",
+   "Con indicación del soporte, restablezca la configuración de fábrica."
+  ],
+  "detener": "Si se repite, no siga reintentando.",
+  "soporte": "Si se repite, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "unknown-error",
+  "codigo": "",
+  "mensaje": "An unknown error has occurred",
+  "titulo_es": "Error desconocido",
+  "descripcion": "Mensaje genérico ante distintos problemas.",
+  "causas": [
+   "Varias."
+  ],
+  "componente": "General",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Se repite?"
+  ],
+  "solucion": [
+   "Suba los registros de diagnóstico."
+  ],
+  "detener": "Si se repite, no siga reintentando.",
+  "soporte": "Si se repite, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "init-error",
+  "codigo": "",
+  "mensaje": "An unknown error was detected during printer initialization.",
+  "titulo_es": "Error en la inicialización",
+  "descripcion": "Aparece al arrancar, sobre todo tras sustituir la LPU, por problemas de firmware o del cable plano de la LPU. En pantalla, con el título ERROR y los botones Cancel y Accept.",
+  "causas": [
+   "Firmware.",
+   "Cable plano de la LPU dañado o mal asentado."
+  ],
+  "componente": "Firmware / LPU",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Se completó la última actualización de firmware?"
+  ],
+  "solucion": [
+   "Actualice el firmware.",
+   "La revisión del cable plano (con el tanque retirado es visible en la cavidad) y su reasentado son servicio especializado."
+  ],
+  "detener": "No imprima si el error persiste.",
+  "soporte": "Contacte con soporte de Formlabs.",
+  "url": "https://formlabs.com/support/Printer-does-not-boot-up-Form-3/",
+  "origen": "pantalla",
+  "img": "diag-msg-init-error"
+ },
+ {
+  "id": "invalid-network-key",
+  "codigo": "",
+  "mensaje": "Invalid network key",
+  "titulo_es": "Clave de red no válida",
+  "descripcion": "La contraseña de la red inalámbrica no se introdujo correctamente.",
+  "causas": [
+   "Contraseña incorrecta."
+  ],
+  "componente": "Wi-Fi",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Compruebe la contraseña."
+  ],
+  "solucion": [
+   "Vuelva a introducir la contraseña.",
+   "Consulte con el administrador de red que la red permite conectar la impresora."
+  ],
+  "detener": "No aplica.",
+  "soporte": "Consulte con TI.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "connection-failed",
+  "codigo": "",
+  "mensaje": "Connection failed",
+  "titulo_es": "Fallo de conexión",
+  "descripcion": "La impresora no pudo configurar la conexión inalámbrica.",
+  "causas": [
+   "Configuración de la red."
+  ],
+  "componente": "Wi-Fi",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿La red permite conectar la impresora?"
+  ],
+  "solucion": [
+   "Consulte con el administrador de red.",
+   "Use Ethernet o USB como alternativa."
+  ],
+  "detener": "No aplica.",
+  "soporte": "Consulte con TI; si la red es correcta, contacte con soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "articulo"
+ },
+ {
+  "id": "error-bad-state",
+  "codigo": "",
+  "mensaje": "ERROR_BAD_STATE",
+  "titulo_es": "Sin espacio para subir los registros",
+  "descripcion": "PreForm lo muestra al descargar registros si la impresora no tiene espacio suficiente.",
+  "causas": [
+   "Cola de trabajos llena."
+  ],
+  "componente": "Almacenamiento / PreForm",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Revise la cola de trabajos (Queue)."
+  ],
+  "solucion": [
+   "Borre trabajos de la cola.",
+   "Reinicie la impresora e inténtelo de nuevo."
+  ],
+  "detener": "No aplica.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Form-3-error-messages/",
+  "origen": "preform"
+ },
+ {
+  "id": "preform-application-error",
+  "codigo": "",
+  "mensaje": "PreForm.exe - Application Error",
+  "titulo_es": "PreForm no abre en Windows",
+  "descripcion": "Desde PreForm 3.29.0, en Windows hacen falta las bibliotecas de ejecución de Visual Studio 2015, 2017, 2019 y 2022; sin ellas PreForm no abre.",
+  "causas": [
+   "Bibliotecas de ejecución no instaladas."
+  ],
+  "componente": "PreForm (Windows)",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Versión de PreForm."
+  ],
+  "solucion": [
+   "Instale con TI la última versión x64 de las bibliotecas de Visual Studio 2015, 2017, 2019 y 2022."
+  ],
+  "detener": "No aplica.",
+  "soporte": "Si persiste, contacte con soporte.",
+  "url": "https://formlabs.com/support/PreForm-Software-Issues/",
+  "origen": "preform"
+ },
+ {
+  "id": "preform-dfu",
+  "codigo": "",
+  "mensaje": "Could not open DFU device",
+  "titulo_es": "No se pudo abrir el dispositivo DFU",
+  "descripcion": "PreForm no reconoce la impresora o esta se encuentra en modo DFU.",
+  "causas": [
+   "Impresora en modo DFU.",
+   "El computador no reconoce la impresora."
+  ],
+  "componente": "PreForm / firmware",
+  "gravedad": "aviso",
+  "comprobaciones": [
+   "¿Hay una impresión en curso?"
+  ],
+  "solucion": [
+   "Desconecte la impresora 30 segundos y vuelva a conectarla.",
+   "Guarde el trabajo como FORM, cierre y vuelva a abrir PreForm."
+  ],
+  "detener": "No aplica.",
+  "soporte": "Si continúa, contacte con soporte para recargar el firmware.",
+  "url": "https://formlabs.com/support/PreForm-Software-Issues/",
+  "origen": "preform"
+ },
+ {
+  "id": "preform-calibration-step-failed",
+  "codigo": "",
+  "mensaje": "Calibration step failed",
+  "titulo_es": "Fallo al subir el trabajo",
+  "descripcion": "Una subida de trabajo fallida con este mensaje suele indicar un problema de conectividad.",
+  "causas": [
+   "Conectividad.",
+   "Varias versiones de PreForm instaladas."
+  ],
+  "componente": "PreForm / conectividad",
+  "gravedad": "info",
+  "comprobaciones": [
+   "¿Usa Wi-Fi?"
+  ],
+  "solucion": [
+   "Desinstale y reinstale PreForm (todas las copias) y vuelva a intentarlo.",
+   "Si sube por Wi-Fi, pruebe por Ethernet o USB."
+  ],
+  "detener": "No aplica.",
+  "soporte": "Si persiste, contacte con soporte.",
+  "url": "https://formlabs.com/support/PreForm-Software-Issues/",
+  "origen": "preform"
+ },
+ {
+  "id": "preform-broken-models",
+  "codigo": "",
+  "mensaje": "BROKEN MODELS DETECTED",
+  "titulo_es": "Modelos dañados detectados",
+  "descripcion": "PreForm avisa de modelos con caras invertidas u otras irregularidades; también aparece al abrir un archivo con varias piezas que debería ser una sola.",
+  "causas": [
+   "Modelo con errores de malla.",
+   "Archivo con varios cuerpos."
+  ],
+  "componente": "PreForm / modelo",
+  "gravedad": "info",
+  "comprobaciones": [
+   "Revise el modelo en su programa de diseño."
+  ],
+  "solucion": [
+   "Guarde el modelo como un solo cuerpo si debe imprimirse en una pieza, o cada pieza por separado.",
+   "Acepte la reparación automática de PreForm y revise el resultado."
+  ],
+  "detener": "No aplica.",
+  "soporte": "No requiere soporte.",
+  "url": "https://formlabs.com/support/Preparing-valid-model-PreForm/",
+  "origen": "preform"
+ }
+]

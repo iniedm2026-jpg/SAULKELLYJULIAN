@@ -1,0 +1,248 @@
+<!--meta {"n": 30, "id": "diagnostico", "titulo": "Diagnóstico interactivo", "resumen": "Asistente de diagnóstico por árboles de decisión para la Form 3+: adhesión, tanque, cartucho, mezclador, plataforma, ventana óptica, LPU, movimiento, sensores, PreForm, conectividad, temperatura, lavado, curado y calidad. Cada resultado indica causa probable, gravedad, procedimiento y cuándo pedir soporte.", "nivel": "Operador", "icon": "pulse"} -->
+
+<section class="sec" id="s30-1">
+  <h2>30.1 Qué es el asistente de diagnóstico y qué no hace</h2>
+  <p>El asistente guía al operador con preguntas de respuesta cerrada hasta una causa probable y una acción concreta. Cada pregunta se responde mirando el equipo, la pieza o la pantalla. Al final, el asistente muestra la causa probable, la gravedad, la siguiente comprobación, el procedimiento del manual que debe seguir, las herramientas, las advertencias y cuándo contactar con el soporte.</p>
+  <p>Los árboles se construyeron a partir del manual de la Form 3+ y de los artículos oficiales de Formlabs para la generación Form 3, que aplican a toda la generación, incluida la Form 3+. Las pocas recomendaciones propias del laboratorio están identificadas en el texto del resultado.</p>
+  <div class="grid c2">
+    <div class="card"><h4>Lo que hace</h4><p>Ordena las comprobaciones de la más probable a la menos probable, empieza siempre por la seguridad, enlaza el procedimiento correcto del manual y le dice cuándo detenerse y pedir ayuda.</p></div>
+    <div class="card"><h4>Lo que no hace</h4><p>No se conecta a la impresora, no lee sus sensores ni sus registros y no cambia ningún ajuste. Toda la información la aporta usted al responder. No sustituye al soporte de Formlabs.</p></div>
+  </div>
+  <div class="callout notice" data-t="Sin conexión con la impresora">
+    <p>El asistente funciona dentro del manual, sin red y sin acceso a la Form 3+. Ninguna respuesta suya indica el estado real del equipo: compruebe siempre en la pantalla de la impresora y en la pieza.</p>
+  </div>
+</section>
+
+<section class="sec" id="s30-2">
+  <h2>30.2 Cómo usar el asistente</h2>
+  <div class="module-embed" data-mod="diagnostico"></div>
+  <div class="proc" id="proc-usar-diagnostico" data-t="Diagnosticar un problema con el asistente">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Llegar a una causa probable y a la acción autorizada para el nivel de quien interviene.</dd>
+      <dt>Cuándo</dt><dd>Ante un mensaje de pantalla, una pieza defectuosa o un comportamiento anormal del equipo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>El manual abierto junto a la impresora, linterna, guantes; las que indique cada resultado.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad si va a tocar resina, el tanque o la pieza.</dd>
+      <dt>Preparación</dt><dd>Si hay una impresión en curso, deténgala con <span class="ui">Pause</span> (Pausa) y cancele el trabajo; no abra la cubierta hasta que la pantalla indique que terminó.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Elija</strong> la categoría que mejor describe el síntoma (por ejemplo, «Adhesión» si la plataforma salió vacía, o «Cartucho» si la pantalla muestra «DISPENSE ERROR»).</p></li>
+      <li><p><strong>Seleccione</strong> el árbol cuyo título y síntomas coinciden con lo que observa.</p></li>
+      <li><p><strong>Responda</strong> la pregunta de seguridad con honestidad. Si responde «Sí», el asistente se detiene y le indica cómo dejar el equipo en condición segura.</p></li>
+      <li><p><strong>Compruebe</strong> cada pregunta en el equipo o en la pieza antes de responder; no responda de memoria.</p></li>
+      <li><p><strong>Lea</strong> el resultado completo: causa, gravedad, texto de la acción, advertencias y criterio de soporte.</p></li>
+      <li><p><strong>Siga</strong> el enlace al procedimiento y verifique su nivel de intervención antes de actuar.</p></li>
+      <li><p><strong>Registre</strong> el árbol usado, las respuestas y el resultado en el registro del laboratorio.</p></li>
+    </ol>
+    <div class="verify"><p>Después de aplicar la acción, repita la impresión o la comprobación que falló. Si el síntoma desaparece, cierre el registro; si no, vuelva al árbol con la nueva información o escale al soporte.</p></div>
+    <div class="stop"><p>Detenga el diagnóstico y pida asistencia si el resultado es de tipo «Detener» o «Escalar», si la acción indicada supera su nivel de intervención o si en cualquier momento aparece humo, olor a quemado o resina fuera del tanque.</p></div>
+    <p class="fuente">Procedimiento del laboratorio basado en el Manual de la Form 3+, apartados 5.2.5 y 7.4 <span class="tag acp">Recomendación del laboratorio</span>.</p>
+  </div>
+  <div class="callout tip" data-t="Si duda entre dos respuestas">
+    <p>Elija la respuesta que lleva a la comprobación más conservadora. Por ejemplo, si no está seguro de que el tanque esté libre de restos, responda que hay restos y revíselo con la herramienta del tanque.</p>
+  </div>
+</section>
+
+<section class="sec" id="s30-3">
+  <h2>30.3 La regla de seguridad: todo árbol empieza por ella</h2>
+  <p>La primera pregunta de cada árbol es siempre la misma: si hay humo, olor a quemado, chispas, cables dañados o resina o solvente derramados sobre la electrónica. Si la respuesta es «Sí», el asistente no sigue: muestra el resultado «Detener». En los árboles de lavado y curado la pregunta añade el riesgo de incendio por solvente cerca de fuentes de calor.</p>
+  <div class="proc" id="proc-detencion-segura" data-t="Detener la impresora de forma segura ante una condición insegura">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar la impresora y el área en condición segura sin agravar el daño.</dd>
+      <dt>Cuándo</dt><dd>Humo, olor a quemado, chispas, cables dañados, derrame de resina o solvente sobre la electrónica o dentro de la carcasa.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Cámara o teléfono, material absorbente desechable, bolsas para residuos peligrosos.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Conozca la ubicación del extintor, la salida de emergencia y el plan de emergencia del laboratorio.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Evalúe</strong> si puede acercarse sin riesgo. Ante humo o fuego, aplique el protocolo de emergencia de la instalación y no intente manipular el equipo.</p></li>
+      <li><p><strong>Pulse</strong> <span class="ui">Pause</span> (Pausa) y cancele el trabajo si la pantalla responde.</p></li>
+      <li><p><strong>Desconecte</strong> el cable de alimentación: según el manual, es la forma de apagar por completo la Form 3+.</p></li>
+      <li><p><strong>Mantenga</strong> la cubierta cerrada si hay un derrame dentro y no puede limpiarlo de inmediato.</p></li>
+      <li><p><strong>Fotografíe</strong> el estado del equipo y cualquier derrame antes de limpiar.</p></li>
+      <li><p><strong>Consulte</strong> la FDS de la resina o del solvente implicados.</p></li>
+      <li><p><strong>Informe</strong> al responsable del laboratorio y contacte con el soporte de Formlabs con las fotografías.</p></li>
+    </ol>
+    <div class="verify"><p>La impresora queda desconectada, el área señalizada y el incidente registrado con fotografías.</p></div>
+    <div class="stop"><p>No abra la carcasa, no manipule cables, fuentes de alimentación ni placas, y no vuelva a conectar la impresora hasta que el soporte lo autorice.</p></div>
+    <p class="fuente">Fuente: Manual de la Form 3+, apartados 5.2.5, 5.4.5 y 5.5; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3)</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout danger" data-t="Protecciones del equipo">
+    <p>Nunca desactive, puentee ni anule sensores, interbloqueos o protecciones láser para «seguir imprimiendo». La Form 3+ es un producto láser de clase 1 porque el interbloqueo apaga el láser al abrir la cubierta. Si un sensor impide imprimir, la decisión corresponde al soporte de Formlabs.</p>
+  </div>
+</section>
+
+<section class="sec" id="s30-4">
+  <h2>30.4 Árboles disponibles</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Árboles de decisión del asistente</caption>
+    <thead><tr><th>Categoría</th><th>Árbol</th><th>Síntomas de entrada</th><th>Nivel habitual</th></tr></thead>
+    <tbody>
+      <tr><td>Adhesión</td><td>La pieza no se adhiere a la plataforma</td><td>Plataforma vacía, lámina en el tanque</td><td>Operador</td></tr>
+      <tr><td>Tanque</td><td>Tanque no reconocido, dañado o con fugas</td><td>Missing Resin Tank, aviso de vida útil, fuga</td><td>Operador</td></tr>
+      <tr><td>Cartucho</td><td>El cartucho no se reconoce o no dispensa</td><td>DISPENSE ERROR, CARTRIDGE ERROR, CARTRIDGE LOW</td><td>Operador</td></tr>
+      <tr><td>Mezclador</td><td>Fallo del mezclador</td><td>Mixer Check Failure, Error 169</td><td>Operador / Servicio</td></tr>
+      <tr><td>Plataforma</td><td>Plataforma no detectada, suelta o con error de calibración</td><td>MOTORS JAMMED, Error 310 y 311</td><td>Operador / Servicio</td></tr>
+      <tr><td>Ventana óptica</td><td>Sospecha de contaminación de la ventana óptica</td><td>Silueta de la base, rashing, agujeros</td><td>Técnico capacitado</td></tr>
+      <tr><td>LPU</td><td>Sospecha de fallo de la LPU</td><td>Error 67, 68, 200 y 246</td><td>Servicio especializado</td></tr>
+      <tr><td>Movimiento</td><td>Atascos, ruidos o capas desplazadas</td><td>MOTORS JAMMED, errores del tensor</td><td>Técnico / Servicio</td></tr>
+      <tr><td>Sensores</td><td>Mensajes de sensores</td><td>RESIN TANK OVERFILLED, PRINTER TILTED</td><td>Operador</td></tr>
+      <tr><td>PreForm</td><td>Problemas con PreForm</td><td>Modelo dañado, Application Error</td><td>Operador</td></tr>
+      <tr><td>Conectividad</td><td>La impresora no aparece o pierde la conexión</td><td>No aparece en PreForm</td><td>Operador / TI</td></tr>
+      <tr><td>Temperatura</td><td>La resina no se calienta</td><td>HEATER ERROR</td><td>Operador</td></tr>
+      <tr><td>Lavado</td><td>Piezas que no quedan bien tras el lavado</td><td>Pegajosa, manchas, hinchada</td><td>Operador</td></tr>
+      <tr><td>Curado</td><td>Piezas blandas, pegajosas o deformadas tras el curado</td><td>Blanda, grietas, deformación</td><td>Operador</td></tr>
+      <tr><td>Calidad</td><td>Defecto de calidad en la pieza impresa</td><td>Cualquier defecto visible</td><td>Operador</td></tr>
+      <tr><td>Encendido</td><td>La impresora no enciende o no termina de iniciar</td><td>Pantalla negra, error de inicialización</td><td>Operador / Servicio</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Árboles construidos con el Manual de la Form 3+ (cap. 7) y <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultado 2026-12-03).</p>
+  <p>El árbol «Calidad» funciona como distribuidor: con unas pocas preguntas sobre el aspecto de la pieza le envía al defecto correspondiente de la biblioteca del <a href="#cap-28">capítulo 28</a> o a otro árbol más específico.</p>
+</section>
+
+<section class="sec" id="s30-5">
+  <h2>30.5 Ejemplo: el árbol de adhesión paso a paso</h2>
+  <p>El árbol de adhesión sigue el orden de comprobación que propone Formlabs para la falta de adherencia y el que pide el laboratorio: primero lo que se comprueba a simple vista y es más frecuente; al final, el ajuste de altura del eje Z, que solo debe tocarse cuando todo lo demás está descartado.</p>
+  <figure class="fig diagram" data-t="Ilustración: árbol de decisión de adhesión">
+    <svg viewBox="0 0 640 560" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" role="img" aria-label="Diagrama del árbol de decisión de adhesión">
+      <rect x="0" y="0" width="640" height="560" fill="#FFFFFF"/>
+      <g font-size="12">
+        <rect x="20" y="12" width="330" height="36" rx="6" fill="#C0392B"/>
+        <text x="185" y="35" fill="#FFFFFF" text-anchor="middle">0. ¿Humo, olor a quemado, derrame en electrónica?</text>
+        <rect x="430" y="12" width="190" height="36" rx="6" fill="#C0392B" opacity="0.15" stroke="#C0392B"/>
+        <text x="525" y="35" fill="#C0392B" text-anchor="middle">DETENER y desconectar</text>
+        <line x1="350" y1="30" x2="430" y2="30" stroke="#C0392B" stroke-width="2"/>
+        <text x="390" y="24" fill="#C0392B" text-anchor="middle" font-size="11">Sí</text>
+      </g>
+      <g font-size="12" fill="#0B4F8C">
+        <rect x="20" y="66" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="89" text-anchor="middle">1. ¿Plataforma bien instalada y bloqueada?</text>
+        <rect x="20" y="120" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="143" text-anchor="middle">2. ¿Residuos en la plataforma?</text>
+        <rect x="20" y="174" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="197" text-anchor="middle">3. ¿Resina curada en el tanque?</text>
+        <rect x="20" y="228" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="251" text-anchor="middle">4. ¿Tanque dañado o al final de su vida?</text>
+        <rect x="20" y="282" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="305" text-anchor="middle">5. ¿Material coincide en cartucho, tanque y trabajo?</text>
+        <rect x="20" y="336" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="359" text-anchor="middle">6. ¿Advertencias de PreForm?</text>
+        <rect x="20" y="390" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="413" text-anchor="middle">7. ¿Soportes y base adecuados?</text>
+        <rect x="20" y="444" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="467" text-anchor="middle">8. ¿Mensaje de error en pantalla?</text>
+        <rect x="20" y="498" width="330" height="36" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="185" y="521" text-anchor="middle">9. ¿Ventana óptica limpia?</text>
+      </g>
+      <g stroke="#48515C" stroke-width="2">
+        <line x1="185" y1="48" x2="185" y2="66"/><line x1="185" y1="102" x2="185" y2="120"/>
+        <line x1="185" y1="156" x2="185" y2="174"/><line x1="185" y1="210" x2="185" y2="228"/>
+        <line x1="185" y1="264" x2="185" y2="282"/><line x1="185" y1="318" x2="185" y2="336"/>
+        <line x1="185" y1="372" x2="185" y2="390"/><line x1="185" y1="426" x2="185" y2="444"/>
+        <line x1="185" y1="480" x2="185" y2="498"/>
+      </g>
+      <g font-size="11">
+        <line x1="350" y1="84" x2="430" y2="84" stroke="#F26B1D" stroke-width="2"/><text x="390" y="78" fill="#F26B1D" text-anchor="middle">No</text>
+        <rect x="430" y="70" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="89" fill="#48515C" text-anchor="middle">Instalar y bloquear (cap. 10)</text>
+        <line x1="350" y1="138" x2="430" y2="138" stroke="#F26B1D" stroke-width="2"/><text x="390" y="132" fill="#F26B1D" text-anchor="middle">Sí</text>
+        <rect x="430" y="124" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="143" fill="#48515C" text-anchor="middle">Limpiar plataforma</text>
+        <line x1="350" y1="192" x2="430" y2="192" stroke="#F26B1D" stroke-width="2"/><text x="390" y="186" fill="#F26B1D" text-anchor="middle">Sí</text>
+        <rect x="430" y="178" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="197" fill="#48515C" text-anchor="middle">Retirar restos y filtrar (cap. 29)</text>
+        <line x1="350" y1="246" x2="430" y2="246" stroke="#F26B1D" stroke-width="2"/><text x="390" y="240" fill="#F26B1D" text-anchor="middle">Sí</text>
+        <rect x="430" y="232" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="251" fill="#48515C" text-anchor="middle">Sustituir tanque (cap. 8)</text>
+        <line x1="350" y1="300" x2="430" y2="300" stroke="#F26B1D" stroke-width="2"/><text x="390" y="294" fill="#F26B1D" text-anchor="middle">No</text>
+        <rect x="430" y="286" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="305" fill="#48515C" text-anchor="middle">Corregir consumibles (cap. 11)</text>
+        <line x1="350" y1="354" x2="430" y2="354" stroke="#F26B1D" stroke-width="2"/><text x="390" y="348" fill="#F26B1D" text-anchor="middle">Sí</text>
+        <rect x="430" y="340" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="359" fill="#48515C" text-anchor="middle">Corregir el modelo (cap. 16)</text>
+        <line x1="350" y1="408" x2="430" y2="408" stroke="#F26B1D" stroke-width="2"/><text x="390" y="402" fill="#F26B1D" text-anchor="middle">No</text>
+        <rect x="430" y="394" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="413" fill="#48515C" text-anchor="middle">Base y soportes (cap. 16)</text>
+        <line x1="350" y1="462" x2="430" y2="462" stroke="#F26B1D" stroke-width="2"/><text x="390" y="456" fill="#F26B1D" text-anchor="middle">Sí</text>
+        <rect x="430" y="448" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="467" fill="#48515C" text-anchor="middle">Buscar mensaje (cap. 31)</text>
+        <line x1="350" y1="508" x2="430" y2="508" stroke="#F26B1D" stroke-width="2"/><text x="390" y="502" fill="#F26B1D" text-anchor="middle">No</text>
+        <rect x="430" y="494" width="190" height="28" rx="5" fill="#FFFFFF" stroke="#F26B1D"/><text x="525" y="513" fill="#48515C" text-anchor="middle">Limpiar ventana (cap. 25)</text>
+        <line x1="350" y1="526" x2="430" y2="540" stroke="#0B8F61" stroke-width="2"/><text x="372" y="546" fill="#0B8F61" text-anchor="middle">Sí</text>
+        <rect x="430" y="528" width="190" height="26" rx="5" fill="#0B8F61"/><text x="525" y="546" fill="#FFFFFF" text-anchor="middle">Calibrar Z y ajuste fino (cap. 24)</text>
+      </g>
+      <text x="20" y="556" font-size="10" fill="#48515C">Ilustración propia — Laboratorio de impresión 3D, ACP</text>
+    </svg>
+    <figcaption>Ilustración propia: secuencia de preguntas del árbol de adhesión. Cada salida lateral es un resultado con su procedimiento.</figcaption>
+  </figure>
+  <div class="table-wrap"><table class="t">
+    <caption>Por qué se hace cada pregunta</caption>
+    <thead><tr><th>Pregunta</th><th>Qué se comprueba</th><th>Fundamento</th></tr></thead>
+    <tbody>
+      <tr><td>¿Plataforma bien instalada?</td><td>Insertada a fondo, manija bloqueada, sin juego</td><td>Una plataforma suelta provoca delaminación y fallos de adherencia</td></tr>
+      <tr><td>¿Residuos en la plataforma?</td><td>Restos curados o resina seca</td><td>Impiden un contacto uniforme con la película</td></tr>
+      <tr><td>¿Resina curada en el tanque?</td><td>Lámina o fragmentos en el fondo</td><td>Bloquean el láser y causan el siguiente fallo</td></tr>
+      <tr><td>¿Tanque dañado?</td><td>Perforaciones, acoplamiento óptico, cinta VHB, vida útil</td><td>Formlabs pide desechar esos tanques</td></tr>
+      <tr><td>¿Material coincide?</td><td>Cartucho, tanque y trabajo de la misma resina y versión</td><td>El manual lo exige antes de iniciar</td></tr>
+      <tr><td>¿Advertencias de PreForm?</td><td>Zonas rojas, ventosas, modelos dañados</td><td>Errores de preparación</td></tr>
+      <tr><td>¿Soportes adecuados?</td><td>Base o cara plana amplia; primera capa suficiente</td><td>Causas oficiales de no adherencia</td></tr>
+      <tr><td>¿Mensaje de error?</td><td>Texto en pantalla durante la impresión</td><td>Un error pudo pausar o alterar el trabajo</td></tr>
+      <tr><td>¿Ventana óptica limpia?</td><td>Polvo, manchas o resina con luz rasante</td><td>La contaminación debilita el láser</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Non-Adherence/">Formlabs — Non-adherence</a>, <a href="https://formlabs.com/support/Delamination/">Delamination</a>, <a href="https://formlabs.com/support/LFS-resin-tank-damage-and-wear/">LFS resin tank damage and wear</a> (consultados 2026-12-03); Manual de la Form 3+, apartados 5.4.3 y 7.4.2.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-no-adherencia-plataforma-vacia"></figure>
+    <figure class="fig" data-img="diag-tanque-perforacion-inferior"></figure>
+    <figure class="fig" data-img="diag-ventana-optica-iluminada"></figure>
+  </div>
+</section>
+
+<section class="sec" id="s30-6">
+  <h2>30.6 Cómo leer un resultado</h2>
+  <p>Cada resultado tiene un tipo, una gravedad y varios campos. Lea todos antes de actuar.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Tipos de resultado</caption>
+    <thead><tr><th>Tipo</th><th>Significado</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Correcto</td><td>No se detectó un problema en esa rama</td><td>Vuelva a probar o use otro árbol</td></tr>
+      <tr><td>Acción</td><td>Hay una causa probable con una acción autorizada</td><td>Siga el procedimiento enlazado según su nivel</td></tr>
+      <tr><td>Detener</td><td>Condición insegura o con riesgo de daño</td><td>Aplique la detención segura y no continúe</td></tr>
+      <tr><td>Escalar</td><td>La solución corresponde al soporte o a servicio especializado</td><td>Reúna los datos y contacte con soporte</td></tr>
+    </tbody>
+  </table></div>
+  <dl class="kv">
+    <dt>Causa probable</dt><dd>La explicación más probable según las respuestas; no es una certeza.</dd>
+    <dt>Gravedad</dt><dd>Baja (no afecta al equipo), media (afecta al trabajo) o alta (riesgo para el equipo o la seguridad).</dd>
+    <dt>Siguiente comprobación</dt><dd>Qué verificar después de la acción.</dd>
+    <dt>Procedimiento</dt><dd>Enlace al capítulo o procedimiento del manual.</dd>
+    <dt>Herramientas y advertencias</dt><dd>Lo necesario para la acción y los riesgos a evitar.</dd>
+    <dt>Vídeos</dt><dd>Reservado para vídeos verificados de la biblioteca del <a href="#cap-39">capítulo 39</a>; en esta versión los árboles no enlazan vídeos.</dd>
+    <dt>Soporte</dt><dd>Cuándo y cómo contactar con Formlabs.</dd>
+  </dl>
+</section>
+
+<section class="sec" id="s30-7">
+  <h2>30.7 Niveles de intervención y escalamiento</h2>
+  <div class="grid c3">
+    <div class="card"><h4><span class="tag nivel-op">Operador</span></h4><p>Limpieza de chips con IPA, retirada de restos con la herramienta del tanque, colocación de consumibles, nivelación, mensajes de PreForm, lavado y curado.</p></div>
+    <div class="card"><h4><span class="tag nivel-tec">Técnico capacitado</span></h4><p>Limpieza de la ventana óptica, lubricación del husillo del eje X, ajuste fino del eje Z, calibraciones del menú de mantenimiento.</p></div>
+    <div class="card"><h4><span class="tag nivel-srv">Servicio especializado</span></h4><p>LPU, cableado interno, tensor, acoplador del mezclador, pantalla, fuente de alimentación, placas y cualquier apertura de la carcasa.</p></div>
+  </div>
+  <p>El manual de la Form 3+ establece que solo usuarios expertos con la asistencia de Formlabs o de un proveedor de servicios certificado deben abrir la impresora o examinar sus componentes internos. Algunos artículos de soporte describen reasentar cables o sustituir componentes; en este laboratorio esas tareas se tratan como servicio especializado y se hacen solo con autorización e instrucciones del soporte.</p>
+  <ul class="checklist" id="cl-datos-soporte" data-t="Datos para contactar con el soporte">
+    <li>Nombre de serie de la impresora (en el panel trasero).</li>
+    <li>Versión de firmware y de PreForm.</li>
+    <li>Texto exacto del mensaje de pantalla y fotografía.</li>
+    <li>Registros de diagnóstico subidos o archivo .FORMLOGS.</li>
+    <li>Resina, versión y estado del tanque.</li>
+    <li>Fotografías de la pieza, del tanque y, si aplica, de la impresión de prueba.</li>
+    <li>Árbol usado en el asistente y respuestas dadas.</li>
+    <li>Vídeo si el síntoma es un ruido o un movimiento.</li>
+  </ul>
+  <p class="fuente">Fuente: Manual de la Form 3+, apartado 7.5; <a href="https://formlabs.com/support/Delamination/">Formlabs — Delamination</a> (sección «Contacting Formlabs Support»); <a href="https://support.formlabs.com/s/contact-support">Formlabs — Contact support</a> (consultados 2026-12-03).</p>
+  <p>Para subir los registros siga el procedimiento del <a href="#proc-registros-diagnostico">capítulo 31</a>.</p>
+</section>
+
+<section class="sec" id="s30-8">
+  <h2>30.8 Limitaciones y datos pendientes</h2>
+  <ul>
+    <li>Los árboles cubren los síntomas documentados por Formlabs para la generación Form 3. Un síntoma que no encaje en ningún árbol debe documentarse (<a href="#proc-documentar-defecto">procedimiento del capítulo 28</a>) y consultarse con el soporte.</li>
+    <li>Las rutas de menú se citan tal como aparecen en los artículos oficiales. Algunos artículos hablan del icono de llave inglesa y otros del icono de engranaje para abrir <span class="ui">Settings</span> (Ajustes). <span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></li>
+    <li>Formlabs documenta una opción para desactivar la detección de la plataforma cuando el pulsador falla. El asistente no la incluye porque desactiva una protección; esa decisión se toma con el soporte.</li>
+    <li>El campo de vídeos queda vacío hasta que la biblioteca de vídeos verifique contenidos específicos para cada resultado.</li>
+  </ul>
+</section>

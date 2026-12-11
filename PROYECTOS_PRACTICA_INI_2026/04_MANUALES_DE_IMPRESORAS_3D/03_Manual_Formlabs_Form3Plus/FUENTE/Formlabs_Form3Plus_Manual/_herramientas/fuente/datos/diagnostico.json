@@ -1,0 +1,2980 @@
+{
+ "categorias": [
+  {
+   "id": "adhesion",
+   "t": "Adhesión",
+   "icon": "cube"
+  },
+  {
+   "id": "tanque",
+   "t": "Tanque de resina",
+   "icon": "tank"
+  },
+  {
+   "id": "cartucho",
+   "t": "Cartucho",
+   "icon": "cartridge"
+  },
+  {
+   "id": "mezclador",
+   "t": "Mezclador",
+   "icon": "mixer"
+  },
+  {
+   "id": "plataforma",
+   "t": "Plataforma",
+   "icon": "platform"
+  },
+  {
+   "id": "ventana",
+   "t": "Ventana óptica",
+   "icon": "target"
+  },
+  {
+   "id": "lpu",
+   "t": "LPU",
+   "icon": "pulse"
+  },
+  {
+   "id": "movimiento",
+   "t": "Movimiento",
+   "icon": "swap"
+  },
+  {
+   "id": "sensores",
+   "t": "Sensores",
+   "icon": "gauge"
+  },
+  {
+   "id": "preform",
+   "t": "PreForm",
+   "icon": "software"
+  },
+  {
+   "id": "conectividad",
+   "t": "Conectividad",
+   "icon": "wifi"
+  },
+  {
+   "id": "temperatura",
+   "t": "Temperatura",
+   "icon": "flame"
+  },
+  {
+   "id": "lavado",
+   "t": "Lavado",
+   "icon": "wash"
+  },
+  {
+   "id": "curado",
+   "t": "Curado",
+   "icon": "sun"
+  },
+  {
+   "id": "calidad",
+   "t": "Calidad de impresión",
+   "icon": "layers"
+  },
+  {
+   "id": "energia",
+   "t": "Encendido",
+   "icon": "power"
+  }
+ ],
+ "arboles": [
+  {
+   "id": "adhesion",
+   "titulo": "La pieza no se adhiere a la plataforma",
+   "categoria": "adhesion",
+   "sintomas": [
+    "Plataforma vacía al terminar",
+    "Lámina curada en el fondo del tanque",
+    "Base despegada en parte",
+    "Pieza caída al tanque"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿La Build Platform (plataforma) está bien instalada: insertada a fondo, con la manija bloqueada y sin juego al moverla suavemente?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "r_plat"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿Quedan residuos de resina curada o restos de otra impresión en la superficie de la plataforma?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_resid"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Hay resina curada (una lámina o fragmentos) en el fondo del tanque?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_debris"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿El tanque está dañado (perforación, resina entre las capas de la película, cinta VHB despegada, desgaste visible) o su indicador de vida útil está en rojo?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_tank"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿El material y la versión de la resina coinciden en el cartucho, el tanque y el trabajo preparado en PreForm?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n7"
+      },
+      {
+       "t": "No",
+       "go": "r_mat"
+      }
+     ]
+    },
+    "n7": {
+     "q": "¿PreForm mostró advertencias al preparar el trabajo (zonas sin soporte en rojo, ventosas, modelo dañado)?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_pf"
+      },
+      {
+       "t": "No",
+       "go": "n8"
+      }
+     ]
+    },
+    "n8": {
+     "q": "¿Los soportes son adecuados: el trabajo tiene base (raft) o una cara plana amplia sobre la plataforma, y la primera capa no es demasiado pequeña?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n9"
+      },
+      {
+       "t": "No",
+       "go": "r_sup"
+      }
+     ]
+    },
+    "n9": {
+     "q": "¿La pantalla mostró algún mensaje de error durante la impresión?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_err"
+      },
+      {
+       "t": "No",
+       "go": "n10"
+      }
+     ]
+    },
+    "n10": {
+     "q": "¿La ventana óptica de vidrio se ve limpia al inspeccionarla con luz rasante (sin polvo, manchas ni resina)?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_z"
+      },
+      {
+       "t": "No",
+       "go": "r_opt"
+      }
+     ]
+    },
+    "r_plat": {
+     "tipo": "accion",
+     "causa": "Plataforma mal instalada o suelta.",
+     "gravedad": "media",
+     "txt": "Retire la plataforma, compruebe que no hay resina en el alojamiento, insértela a fondo y baje la manija hasta bloquearla. Con la manija cerrada, muévala suavemente: no debe girar ni desplazarse.",
+     "siguiente": "Repita la impresión. Si la plataforma gira o se mueve con la manija cerrada, no imprima.",
+     "proc": "#cap-10",
+     "herr": "Toallas sin pelusa, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No fuerce la manija ni el alojamiento.",
+     "videos": [],
+     "soporte": "Si la plataforma gira o se mueve con la manija bloqueada, Formlabs indica contactar con soporte o con el distribuidor autorizado."
+    },
+    "r_resid": {
+     "tipo": "accion",
+     "causa": "Residuos en la plataforma que impiden un contacto uniforme.",
+     "gravedad": "media",
+     "txt": "Retire los restos curados con la espátula de la plataforma, limpie con IPA y deje secar antes de instalarla.",
+     "siguiente": "Inspeccione también el tanque: los restos de la plataforma suelen indicar un fallo anterior.",
+     "proc": "#cap-10",
+     "herr": "Espátula del Finish Kit, IPA, toallas sin pelusa, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Trabaje alejado de la impresora para no dejar caer restos en el tanque.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_debris": {
+     "tipo": "accion",
+     "causa": "Resina curada en el tanque de una impresión fallida: bloquea el láser y provoca nuevos fallos.",
+     "gravedad": "alta",
+     "txt": "Retire los restos con la herramienta del tanque o imprima la malla de limpieza (cleaning mesh). Filtre la resina con un filtro de 190 µm y vuelva a colocar el mezclador.",
+     "siguiente": "Antes de repetir, revise por qué falló el primer trabajo (soportes, orientación, ventana óptica).",
+     "proc": "#cap-29",
+     "herr": "Herramienta del tanque (tank tool), filtro de pintura de 190 µm, recipiente limpio, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Nunca use herramientas metálicas sobre la película. No devuelva la resina filtrada al cartucho.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-no-adherencia-fragmento-tanque"
+    },
+    "r_tank": {
+     "tipo": "accion",
+     "causa": "Tanque dañado o al final de su vida útil.",
+     "gravedad": "alta",
+     "txt": "Deje de usar el tanque. Formlabs indica desechar de inmediato los tanques con perforaciones, con acoplamiento óptico (resina entre las capas de la película) o con la cinta VHB despegada. Las marcas de pulido, en cambio, son normales.",
+     "siguiente": "Instale un tanque nuevo o en buen estado e imprima la pieza de prueba.",
+     "proc": "#cap-8",
+     "herr": "Linterna para inspección a contraluz, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Un tanque que fuga puede dañar la impresora. No imprima con un tanque perforado.",
+     "videos": [],
+     "soporte": "Si encuentra resina debajo del tanque o en la carcasa de la LPU, detenga el equipo y contacte con soporte.",
+     "img": "diag-tanque-acoplamiento-optico"
+    },
+    "r_mat": {
+     "tipo": "accion",
+     "causa": "Material no coincidente entre cartucho, tanque y trabajo.",
+     "gravedad": "media",
+     "txt": "El manual oficial pide confirmar que el tanque y el cartucho coinciden con el tipo y versión de resina del archivo. Use el tanque dedicado a esa resina o vuelva a preparar el trabajo en PreForm con el material correcto.",
+     "siguiente": "Repita la impresión con los consumibles correctos.",
+     "proc": "#cap-11",
+     "herr": "PreForm, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No mezcle resinas en un mismo tanque.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_pf": {
+     "tipo": "accion",
+     "causa": "Problemas de preparación del modelo.",
+     "gravedad": "media",
+     "txt": "Corrija en PreForm las zonas sin soporte, las ventosas y los modelos dañados antes de volver a imprimir.",
+     "siguiente": "Revise la orientación: Formlabs recomienda inclinar la pieza sobre la base.",
+     "proc": "#cap-16",
+     "herr": "PreForm",
+     "adv": "No ignore las advertencias de PreForm.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_sup": {
+     "tipo": "accion",
+     "causa": "Base o primera capa insuficiente para resistir las fuerzas de separación.",
+     "gravedad": "media",
+     "txt": "Genere soportes con base (raft) o imprima directo sobre la plataforma solo si la pieza tiene una cara plana amplia. Aumente el tamaño de los puntos de contacto si la pieza se separó de los soportes.",
+     "siguiente": "Repita la impresión con la nueva configuración.",
+     "proc": "#cap-16",
+     "herr": "PreForm",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-no-adherencia-plataforma-vacia"
+    },
+    "r_err": {
+     "tipo": "accion",
+     "causa": "Un error interrumpió o alteró la impresión.",
+     "gravedad": "media",
+     "txt": "Anote el texto exacto del mensaje y búsquelo en el capítulo 31 (Códigos de error y mensajes).",
+     "siguiente": "Atienda el mensaje antes de repetir el trabajo.",
+     "proc": "#cap-31",
+     "herr": "Pantalla de la impresora, registro del laboratorio",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_opt": {
+     "tipo": "accion",
+     "causa": "Ventana óptica contaminada que debilita el láser.",
+     "gravedad": "alta",
+     "txt": "Limpie la ventana óptica siguiendo exactamente el procedimiento oficial: mueva la LPU al centro con Motor Moves, desconecte la alimentación cuando se le indique, use primero la perilla de aire, luego un PEC*PAD seco y, solo si hace falta, IPA de 90 % o más.",
+     "siguiente": "Repita la impresión de prueba.",
+     "proc": "#cap-25",
+     "herr": "Perilla de aire, PEC*PAD, IPA ≥ 90 %, linterna, guantes sin talco",
+     "adv": "Siga la guía oficial al pie de la letra: un error puede dañar la impresora. Nunca toque la ventana con los dedos.",
+     "videos": [],
+     "soporte": "Si las manchas no salen o la contaminación está debajo de la ventana, contacte con soporte de Formlabs.",
+     "img": "diag-ventana-optica-iluminada"
+    },
+    "r_z": {
+     "tipo": "accion",
+     "causa": "Espacio excesivo entre la plataforma y la película del tanque.",
+     "gravedad": "media",
+     "txt": "Con tanque, plataforma, ventana y archivo descartados, calibre el eje Z y después ajuste la altura con Fine Tune Z-Axis (ajuste fino del eje Z) según el artículo oficial de Formlabs. Registre el valor aplicado.",
+     "siguiente": "Imprima la pieza de prueba después de cada ajuste.",
+     "proc": "#cap-24",
+     "herr": "Pieza de prueba, calibrador, registro de ajustes",
+     "adv": "Haga cambios pequeños y documentados; un ajuste excesivo provoca sobrecompresión.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "tanque",
+   "titulo": "Tanque no reconocido, dañado o con fugas",
+   "categoria": "tanque",
+   "sintomas": [
+    "Missing Resin Tank",
+    "Aviso de vida útil",
+    "Película rayada o perforada",
+    "Resina fuera del tanque"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿Hay resina fuera del tanque: goteo bajo el tanque, resina sobre la carcasa de la LPU o en el fondo de la cavidad?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_fuga"
+      },
+      {
+       "t": "No",
+       "go": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿La pantalla indica que falta el tanque (Missing Resin Tank) o no lo reconoce?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_chip"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿El estado de vida útil del tanque (Tank Details) aparece en amarillo o en rojo?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_vida"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "Al inspeccionar la película a contraluz, ¿ve perforaciones, cortes, resina entre las capas de la película o cinta VHB despegada?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_dano"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿Hay resina curada o residuos en el fondo del tanque?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_restos"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_fuga": {
+     "tipo": "stop",
+     "causa": "Fuga de resina del tanque.",
+     "gravedad": "alta",
+     "txt": "Cancele la impresión, desconecte la alimentación y retire los consumibles. Si no puede limpiar de inmediato, mantenga la cubierta cerrada. Fotografíe el derrame y límpielo siguiendo la guía oficial de derrames.",
+     "siguiente": "No imprima hasta que soporte revise el caso.",
+     "proc": "#cap-29",
+     "herr": "Toallas absorbentes, IPA, bolsas para residuos peligrosos, cámara, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Una fuga puede dañar la LPU. No abra la carcasa.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs con las fotografías del derrame."
+    },
+    "r_chip": {
+     "tipo": "accion",
+     "causa": "Chip de identificación del tanque sucio o mal asentado.",
+     "gravedad": "baja",
+     "txt": "Retire el tanque por completo, compruebe que el chip de identificación está en su sitio y limpio, límpielo con un hisopo y alcohol isopropílico si hace falta y vuelva a colocarlo.",
+     "siguiente": "Si el mensaje persiste, pruebe con otro tanque para separar el fallo del tanque del de la impresora.",
+     "proc": "#cap-8",
+     "herr": "Hisopos de algodón, IPA, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Deje secar el chip antes de reinsertar.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-chip-tanque"
+    },
+    "r_vida": {
+     "tipo": "accion",
+     "causa": "Tanque cerca o al final de su vida útil.",
+     "gravedad": "media",
+     "txt": "Amarillo: «Tank is nearing the end of its recommended lifetime and could begin leaking in the next few prints» (planifique el reemplazo). Rojo: «Tank has reached the end of its recommended lifetime and is likely to begin leaking, which will damage your printer», y Formlabs recomienda desecharlo de inmediato.",
+     "siguiente": "Prepare un tanque de reemplazo y registre el cambio.",
+     "proc": "#cap-8",
+     "herr": "Registro de tanques",
+     "adv": "No ignore el aviso rojo.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-msg-tank-lifetime"
+    },
+    "r_dano": {
+     "tipo": "accion",
+     "causa": "Película del tanque dañada.",
+     "gravedad": "alta",
+     "txt": "Deseche el tanque de inmediato según las normas de residuos. Las perforaciones, el acoplamiento óptico y la cinta VHB despegada son motivos oficiales de descarte.",
+     "siguiente": "Instale un tanque nuevo e inspeccione la ventana óptica por si llegó resina.",
+     "proc": "#cap-8",
+     "herr": "Linterna, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No intente reparar la película.",
+     "videos": [],
+     "soporte": "Si hay resina sobre la LPU, contacte con soporte.",
+     "img": "diag-tanque-perforacion-superior"
+    },
+    "r_restos": {
+     "tipo": "accion",
+     "causa": "Residuos curados en el tanque.",
+     "gravedad": "media",
+     "txt": "Retire los restos con la herramienta del tanque o con la malla de limpieza y filtre la resina.",
+     "siguiente": "Busque la causa del fallo que dejó los restos.",
+     "proc": "#cap-29",
+     "herr": "Herramienta del tanque, filtro de 190 µm, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Sin herramientas metálicas.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Tanque en buen estado.",
+     "gravedad": "baja",
+     "txt": "No se detectan daños. Las marcas de pulido o zonas brillantes uniformes son normales en tanques LFS y no afectan a la impresión.",
+     "siguiente": "Si hay defectos en una zona concreta, use la herramienta Layout de PreForm para imprimir en otra zona.",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-tanque-pulido"
+    }
+   }
+  },
+  {
+   "id": "cartucho",
+   "titulo": "El cartucho no se reconoce o no dispensa",
+   "categoria": "cartucho",
+   "sintomas": [
+    "DISPENSE ERROR",
+    "CARTRIDGE ERROR",
+    "CARTRIDGE LOW",
+    "Missing Cartridge",
+    "El tanque no se llena"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿Qué indica la pantalla?",
+     "op": [
+      {
+       "t": "Missing Cartridge o no reconoce el cartucho",
+       "go": "r_chip"
+      },
+      {
+       "t": "DISPENSE ERROR, o el tanque no se llena",
+       "go": "n3"
+      },
+      {
+       "t": "CARTRIDGE ERROR",
+       "go": "r_carterr"
+      },
+      {
+       "t": "CARTRIDGE INCOMPATIBLE",
+       "go": "r_incomp"
+      },
+      {
+       "t": "CARTRIDGE LOW o Cartridge Worn Out",
+       "go": "r_low"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿La tapa de ventilación del cartucho está abierta y la válvula de mordida asentada en su sitio?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n4"
+      },
+      {
+       "t": "No",
+       "go": "r_vent"
+      }
+     ]
+    },
+    "n4": {
+     "q": "Con el cartucho retirado y la tapa cerrada, ¿la válvula de mordida tiene resina seca o curada que la tapa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_valv"
+      },
+      {
+       "t": "No",
+       "go": "r_vacio"
+      }
+     ]
+    },
+    "r_chip": {
+     "tipo": "accion",
+     "causa": "Chip de identificación del cartucho sucio, ausente o mal leído.",
+     "gravedad": "baja",
+     "txt": "Retire el cartucho por completo, revise que el chip esté en su sitio y limpio, límpielo con un hisopo y alcohol isopropílico si hace falta y vuelva a colocarlo.",
+     "siguiente": "Si persiste, pruebe con otro cartucho.",
+     "proc": "#cap-7",
+     "herr": "Hisopos, IPA, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-chip-cartucho"
+    },
+    "r_carterr": {
+     "tipo": "escalar",
+     "causa": "Error al leer el cartucho; según el mensaje, ocurre sobre todo con cartuchos caducados fabricados antes de 2021.",
+     "gravedad": "media",
+     "txt": "Compruebe la fecha del cartucho. Pulse Retry (Reintentar) una vez; si se repite, retire el cartucho y use otro.",
+     "siguiente": "Registre el lote del cartucho afectado.",
+     "proc": "#cap-31",
+     "herr": "Etiqueta del cartucho",
+     "adv": "No use resina caducada en trabajos críticos.",
+     "videos": [],
+     "soporte": "Si el error aparece con cartuchos vigentes, contacte con soporte con el lote y una foto del mensaje.",
+     "img": "diag-msg-cartridge-error"
+    },
+    "r_incomp": {
+     "tipo": "accion",
+     "causa": "El cartucho no admite trabajos con ajustes personalizados del Print Settings Editor de PreForm.",
+     "gravedad": "baja",
+     "txt": "Vuelva a preparar el trabajo con los ajustes estándar del material o use un cartucho compatible con ajustes personalizados.",
+     "siguiente": "Repita el envío del trabajo.",
+     "proc": "#cap-16",
+     "herr": "PreForm",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-msg-cartridge-incompatible"
+    },
+    "r_low": {
+     "tipo": "accion",
+     "causa": "Resina insuficiente para el trabajo o cartucho al final de su vida (1 L por cartucho).",
+     "gravedad": "media",
+     "txt": "Sustituya el cartucho antes de continuar. Si decide continuar con poca resina, vigile la impresión para cambiar el cartucho a tiempo.",
+     "siguiente": "Planifique cartuchos con suficiente resina para trabajos largos.",
+     "proc": "#cap-7",
+     "herr": "Cartucho de repuesto del mismo material",
+     "adv": "Las pausas largas al dispensar pueden causar delaminación.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-msg-cartridge-low"
+    },
+    "r_vent": {
+     "tipo": "accion",
+     "causa": "Tapa de ventilación cerrada o válvula de mordida mal asentada.",
+     "gravedad": "baja",
+     "txt": "Abra la tapa de ventilación y asiente la válvula de mordida por completo. Después pulse Retry (Reintentar).",
+     "siguiente": "Observe que el tanque se llena.",
+     "proc": "#cap-7",
+     "herr": "Guantes de nitrilo y gafas de seguridad.",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-msg-dispense-error"
+    },
+    "r_valv": {
+     "tipo": "accion",
+     "causa": "Válvula de mordida obstruida.",
+     "gravedad": "media",
+     "txt": "Con la tapa de ventilación cerrada y el cartucho fuera, apriete la válvula varias veces para deshacer el bloqueo. Si no basta, introduzca con cuidado la punta de las pinzas del Finish Kit o de la Form Wash.",
+     "siguiente": "Vuelva a colocar el cartucho y compruebe que dispensa.",
+     "proc": "#cap-7",
+     "herr": "Pinzas del Finish Kit o de la Form Wash, toallas, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Trabaje sobre una superficie protegida; la resina puede salir de golpe.",
+     "videos": [],
+     "soporte": "Si la válvula sigue bloqueada, contacte con soporte y adjunte fotografías de la válvula, como pide el manual oficial."
+    },
+    "r_vacio": {
+     "tipo": "accion",
+     "causa": "Cartucho vacío.",
+     "gravedad": "baja",
+     "txt": "Sustituya el cartucho por otro del mismo material y versión.",
+     "siguiente": "Si un cartucho con resina no dispensa, contacte con soporte.",
+     "proc": "#cap-7",
+     "herr": "Cartucho de repuesto",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "mezclador",
+   "titulo": "Fallo del mezclador",
+   "categoria": "mezclador",
+   "sintomas": [
+    "Mixer Check Failure",
+    "Error 169",
+    "El mezclador se atasca o se mueve de forma extraña"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿La pantalla muestra «Error 169»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_169"
+      },
+      {
+       "t": "No",
+       "go": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿El mezclador está bien colocado: brazos hacia la izquierda, imanes hacia abajo y deslizado a la izquierda hasta oír un clic?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n4"
+      },
+      {
+       "t": "No",
+       "go": "r_asentar"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Hay resina curada o restos en el tanque o pegados al mezclador?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_limpiar"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿El tanque es nuevo y su película está todavía seca (sin resina)?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_nuevo"
+      },
+      {
+       "t": "No",
+       "go": "r_calib"
+      }
+     ]
+    },
+    "r_169": {
+     "tipo": "escalar",
+     "causa": "El acoplador del mezclador no puede levantarse o su sensor está dañado.",
+     "gravedad": "alta",
+     "txt": "Formlabs indica que puede ser necesario sustituir el motor del acoplador del mezclador. Suba los registros de diagnóstico.",
+     "siguiente": "No continúe imprimiendo hasta recibir instrucciones.",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Registros de diagnóstico",
+     "adv": "No intente desmontar el acoplador.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado. Sustitución de componentes: servicio especializado."
+    },
+    "r_asentar": {
+     "tipo": "accion",
+     "causa": "Mezclador mal colocado.",
+     "gravedad": "baja",
+     "txt": "Retire el mezclador y vuelva a colocarlo con los brazos hacia la izquierda y los imanes hacia abajo; deslícelo a la izquierda hasta que encaje.",
+     "siguiente": "Reinicie la impresión.",
+     "proc": "#cap-9",
+     "herr": "Guantes de nitrilo y gafas de seguridad.",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_limpiar": {
+     "tipo": "accion",
+     "causa": "Restos que bloquean el mezclador.",
+     "gravedad": "media",
+     "txt": "Retire el tanque, reinicie la impresora e inspeccione el tanque con la herramienta del tanque. Retire la resina curada sin herramientas metálicas y filtre la resina.",
+     "siguiente": "Vuelva a colocar el mezclador y reinicie la impresión.",
+     "proc": "#cap-29",
+     "herr": "Herramienta del tanque, filtro de 190 µm, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No raspe la película con objetos metálicos.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_nuevo": {
+     "tipo": "accion",
+     "causa": "Película del tanque nuevo sin lubricar.",
+     "gravedad": "baja",
+     "txt": "Formlabs indica recubrir la película de un tanque nuevo con un poco de resina antes de imprimir.",
+     "siguiente": "Reinicie la impresión.",
+     "proc": "#cap-8",
+     "herr": "Guantes de nitrilo y gafas de seguridad.",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_calib": {
+     "tipo": "accion",
+     "causa": "Sensor del mezclador descalibrado o fallo persistente (Mixer Check Failure).",
+     "gravedad": "media",
+     "txt": "Actualice el firmware. Pruebe con otro mezclador u otro tanque. Ejecute Settings > Maintenance > Calibration > Calibrate Tank Mixer Sensor (Ajustes > Mantenimiento > Calibración > Calibrar sensor del mezclador) y siga la pantalla: retire el mezclador cuando se pida (2/8), colóquelo con brazos a la izquierda e imanes abajo (4/8) y compruebe que se desplaza al centro sin desacoplarse (6/8).",
+     "siguiente": "Reinicie la impresión. Si falla de nuevo, inspeccione el acoplador del mezclador.",
+     "proc": "#cap-9",
+     "herr": "Mezclador o tanque de repuesto",
+     "adv": "Siga solo los pasos de pantalla.",
+     "videos": [],
+     "soporte": "Si la calibración no resuelve el fallo, suba los registros y contacte con soporte."
+    }
+   }
+  },
+  {
+   "id": "plataforma",
+   "titulo": "Plataforma no detectada, suelta o con error de calibración",
+   "categoria": "plataforma",
+   "sintomas": [
+    "Plataforma no detectada",
+    "MOTORS JAMMED",
+    "Error 310",
+    "Error 311",
+    "Plataforma con juego"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿Hay una pieza, resina curada u otro objeto que obstruya el movimiento de la plataforma o del tanque?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_obst"
+      },
+      {
+       "t": "No",
+       "go": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿La pantalla indica que no detecta la plataforma?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n4"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿La plataforma está insertada a fondo y con la manija bloqueada?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_detect"
+      },
+      {
+       "t": "No",
+       "go": "r_insert"
+      }
+     ]
+    },
+    "n5": {
+     "q": "Con la manija bloqueada, ¿la plataforma gira o se mueve al empujarla suavemente?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_suelta"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿La pantalla muestra «Error 310» o «Error 311»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_310"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_obst": {
+     "tipo": "accion",
+     "causa": "Obstrucción mecánica (mensaje MOTORS JAMMED).",
+     "gravedad": "media",
+     "txt": "Retire la obstrucción de la plataforma y del tanque y pulse Retry (Reintentar).",
+     "siguiente": "Si el mensaje se repite sin obstrucciones, siga el árbol «Movimiento».",
+     "proc": "#cap-31",
+     "herr": "Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No fuerce los ejes con la mano.",
+     "videos": [],
+     "soporte": "Si persiste, Formlabs indica contactar con soporte.",
+     "img": "diag-msg-motors-jammed"
+    },
+    "r_insert": {
+     "tipo": "accion",
+     "causa": "Plataforma mal insertada.",
+     "gravedad": "baja",
+     "txt": "Insértela a fondo y baje la manija hasta bloquearla.",
+     "siguiente": "Compruebe que la pantalla la reconoce.",
+     "proc": "#cap-10",
+     "herr": "Guantes de nitrilo y gafas de seguridad.",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_detect": {
+     "tipo": "escalar",
+     "causa": "La impresora no detecta la plataforma (generación Form 3).",
+     "gravedad": "media",
+     "txt": "Actualice el firmware. Limpie la plataforma y su alojamiento de restos de resina. Con la impresora en reposo, empuje a mano el pulsador de detección: si la impresora detecta la plataforma, el problema está en la plataforma (revise el mango donde toca el pulsador). Según Formlabs, las causas pueden ser el firmware, el pulsador, la propia plataforma o el final de carrera del eje Z.",
+     "siguiente": "Pruebe con otra plataforma si dispone de ella.",
+     "proc": "#cap-10",
+     "herr": "Toallas, IPA, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No desactive la detección de la plataforma ni ningún otro sensor; el manual de laboratorio deriva esa decisión al soporte.",
+     "videos": [],
+     "soporte": "Si persiste, contacte con soporte de Formlabs: la revisión del pulsador o del final de carrera corresponde a servicio especializado.",
+     "img": "diag-sensor-plataforma"
+    },
+    "r_suelta": {
+     "tipo": "escalar",
+     "causa": "Plataforma con juego en su alojamiento.",
+     "gravedad": "media",
+     "txt": "No imprima: una plataforma suelta puede causar delaminación.",
+     "siguiente": "Registre el síntoma con un vídeo corto.",
+     "proc": "#cap-10",
+     "herr": "",
+     "adv": "No modifique el alojamiento.",
+     "videos": [],
+     "soporte": "Formlabs indica contactar con soporte o con el distribuidor autorizado para resolverlo."
+    },
+    "r_310": {
+     "tipo": "accion",
+     "causa": "Calibración del eje Z: el recorrido izquierdo y derecho de la plataforma difiere 0.4 mm o más.",
+     "gravedad": "media",
+     "txt": "Limpie la superficie de impresión de la plataforma y su cara inferior, recalibre y pruebe con otra plataforma.",
+     "siguiente": "Si el error se repite con otra plataforma, suba los registros.",
+     "proc": "#cap-24",
+     "herr": "IPA, toallas, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Plataforma correcta.",
+     "gravedad": "baja",
+     "txt": "No se detectan problemas en la plataforma.",
+     "siguiente": "Si hay defectos de adhesión, use el árbol «Adhesión».",
+     "proc": "#cap-30",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "ventana-optica",
+   "titulo": "Sospecha de contaminación de la ventana óptica",
+   "categoria": "ventana",
+   "sintomas": [
+    "Silueta de la base",
+    "Rashing",
+    "Ragging",
+    "Agujeros o líneas",
+    "Defectos en la misma zona"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿Las piezas muestran silueta de la base, rashing, ragging, agujeros o líneas?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "r_otro"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿Ya descartó residuos, opacidad y daños en el tanque?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n4"
+      },
+      {
+       "t": "No",
+       "go": "r_tanque"
+      }
+     ]
+    },
+    "n4": {
+     "q": "Tras llevar la LPU al centro con Motor Moves y desconectar la alimentación cuando la pantalla lo pide, ¿ve polvo, manchas o resina en la ventana con luz rasante?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n5"
+      },
+      {
+       "t": "No",
+       "go": "r_limpia"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿Es solo polvo suelto?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_polvo"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿Las manchas desaparecen con un PEC*PAD seco y, si hace falta, humedecido con IPA de 90 % o más?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_ok"
+      },
+      {
+       "t": "No",
+       "go": "r_soporte"
+      }
+     ]
+    },
+    "r_otro": {
+     "tipo": "accion",
+     "causa": "Los síntomas no apuntan a la ventana óptica.",
+     "gravedad": "baja",
+     "txt": "Use el árbol «Calidad de impresión» o la biblioteca de defectos para identificar el defecto.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_tanque": {
+     "tipo": "accion",
+     "causa": "Revise primero el tanque.",
+     "gravedad": "media",
+     "txt": "El tanque es la causa más frecuente y la más fácil de comprobar. Use el árbol «Tanque» antes de tocar la ventana óptica.",
+     "siguiente": "",
+     "proc": "#cap-8",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_limpia": {
+     "tipo": "escalar",
+     "causa": "Ventana limpia con defectos ópticos persistentes.",
+     "gravedad": "alta",
+     "txt": "Si la ventana superior está limpia y el tanque está en buen estado, la contaminación puede estar debajo de la ventana o en componentes internos.",
+     "siguiente": "Prepare la pieza de prueba y los registros.",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "",
+     "adv": "No abra la LPU.",
+     "videos": [],
+     "soporte": "Contacte con soporte: la limpieza bajo la ventana y la revisión de la LPU corresponden a servicio especializado."
+    },
+    "r_polvo": {
+     "tipo": "accion",
+     "causa": "Polvo en la ventana óptica.",
+     "gravedad": "baja",
+     "txt": "Retire el polvo con la perilla de aire. No toque el vidrio.",
+     "siguiente": "Vuelva a inspeccionar con luz rasante.",
+     "proc": "#cap-25",
+     "herr": "Perilla de aire, linterna",
+     "adv": "No use aire comprimido de lata ni paños comunes.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-ventana-optica-iluminada"
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Ventana limpia.",
+     "gravedad": "baja",
+     "txt": "La ventana quedó limpia. Vuelva a colocar consumibles e imprima la pieza de prueba.",
+     "siguiente": "Compare con la impresión anterior.",
+     "proc": "#proc-impresion-prueba",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_soporte": {
+     "tipo": "escalar",
+     "causa": "Manchas persistentes en la ventana óptica.",
+     "gravedad": "alta",
+     "txt": "Formlabs indica que si las marcas son difíciles de quitar se contacte con soporte o con el distribuidor autorizado.",
+     "siguiente": "No repita limpiezas agresivas.",
+     "proc": "#cap-25",
+     "herr": "",
+     "adv": "No raye el vidrio ni use otros solventes.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado."
+    }
+   }
+  },
+  {
+   "id": "lpu",
+   "titulo": "Sospecha de fallo de la LPU",
+   "categoria": "lpu",
+   "sintomas": [
+    "Error 67",
+    "Error 68",
+    "Error 200",
+    "Error 246",
+    "Defectos ópticos persistentes"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿La pantalla muestra «Error 67», «Error 68», «Error 200» o «Error 246»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿El error se repite después de reiniciar la impresora?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_escalar"
+      },
+      {
+       "t": "No",
+       "go": "r_vigilar"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿La carcasa de la LPU no se desplaza, se atasca o hace ruidos anormales?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_mov"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿Persisten defectos ópticos (silueta, agujeros, líneas) después de limpiar el tanque y la ventana óptica?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_optico"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_escalar": {
+     "tipo": "escalar",
+     "causa": "La impresora no se comunica con la LPU o un componente de la LPU activó el fusible interno.",
+     "gravedad": "alta",
+     "txt": "Suba los registros de diagnóstico y contacte con soporte. Las acciones oficiales incluyen restablecer valores de fábrica, actualizar firmware y revisar el cable plano de la LPU: hágalas solo con indicación del soporte.",
+     "siguiente": "Detenga la producción en esta impresora.",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Registros de diagnóstico",
+     "adv": "No abra la LPU ni manipule cables internos. El restablecimiento de fábrica borra trabajos, ajustes y registros.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs: la revisión de la LPU y de su cableado es servicio especializado."
+    },
+    "r_vigilar": {
+     "tipo": "accion",
+     "causa": "Error puntual de comunicación.",
+     "gravedad": "media",
+     "txt": "Registre el código, la fecha y el trabajo. Suba los registros de diagnóstico.",
+     "siguiente": "Si vuelve a aparecer, siga la rama de escalamiento.",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Registro del laboratorio",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_mov": {
+     "tipo": "accion",
+     "causa": "Posible problema de movimiento del eje X.",
+     "gravedad": "media",
+     "txt": "Use el árbol «Movimiento».",
+     "siguiente": "",
+     "proc": "#cap-30",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_optico": {
+     "tipo": "escalar",
+     "causa": "Posible degradación óptica interna.",
+     "gravedad": "alta",
+     "txt": "Prepare la pieza de prueba oficial, fotografías y registros.",
+     "siguiente": "",
+     "proc": "#proc-impresion-prueba",
+     "herr": "Pieza de prueba, cámara",
+     "adv": "No abra la LPU.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs."
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Sin indicios de fallo de la LPU.",
+     "gravedad": "baja",
+     "txt": "No hay síntomas atribuibles a la LPU.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "movimiento",
+   "titulo": "Atascos, ruidos o capas desplazadas",
+   "categoria": "movimiento",
+   "sintomas": [
+    "MOTORS JAMMED",
+    "Capas desplazadas",
+    "Error del tensor",
+    "Ruidos"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿La pantalla muestra «MOTORS JAMMED» o «MOTOR_MOVE_OUT_OF_BOUNDS»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿Hay obstrucciones en la plataforma, el tanque o el recorrido (piezas, resina curada, objetos)?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_obst"
+      },
+      {
+       "t": "No",
+       "go": "r_jam"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Las piezas muestran capas desplazadas a izquierda o derecha?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_x"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿Aparece un error del tensor (Error 137, 147, 148, 186 o «Tank Tensioner Failed»)?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_tensor"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿Escucha golpes, chirridos o ruidos nuevos durante el movimiento?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_ruido"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_obst": {
+     "tipo": "accion",
+     "causa": "Obstrucción mecánica.",
+     "gravedad": "media",
+     "txt": "Retire la obstrucción y pulse Retry (Reintentar).",
+     "siguiente": "",
+     "proc": "#cap-31",
+     "herr": "Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No fuerce los ejes.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-msg-motors-jammed"
+    },
+    "r_jam": {
+     "tipo": "escalar",
+     "causa": "Motores atascados sin obstrucción visible.",
+     "gravedad": "media",
+     "txt": "Formlabs indica revisar los rieles y el final de carrera del lado izquierdo. Haga solo una inspección visual con la impresora desconectada.",
+     "siguiente": "Grabe un vídeo del movimiento y suba los registros.",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Linterna",
+     "adv": "No desmonte componentes.",
+     "videos": [],
+     "soporte": "Si el mensaje persiste, contacte con soporte de Formlabs."
+    },
+    "r_x": {
+     "tipo": "accion",
+     "causa": "Desplazamiento de capas en el eje X (tuerca antirretroceso degradada o husillo contaminado).",
+     "gravedad": "alta",
+     "txt": "Limpie y lubrique el husillo del eje X siguiendo el artículo oficial y el kit de Formlabs. Si persiste, repita la limpieza.",
+     "siguiente": "Imprima una pieza alta de prueba.",
+     "proc": "#cap-25",
+     "herr": "Kit de limpieza y lubricación del eje X de Formlabs, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Tarea de técnico capacitado.",
+     "videos": [],
+     "soporte": "Si el desplazamiento continúa, contacte con soporte: puede requerir sustituir el conjunto del motor del eje X (servicio especializado).",
+     "img": "diag-desplazamiento-capas-x"
+    },
+    "r_tensor": {
+     "tipo": "accion",
+     "causa": "Fallo del tensor del tanque (el tensor no se mueve, no se libera o la película llegó a su máximo estiramiento).",
+     "gravedad": "media",
+     "txt": "Pruebe con otro tanque, reinicie la impresora y actualice el firmware.",
+     "siguiente": "Si ocurre con varios tanques, grabe un vídeo del tensor y suba los registros.",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Tanque de repuesto",
+     "adv": "No manipule el motor ni el cableado del tensor.",
+     "videos": [],
+     "soporte": "Si el error se repite, contacte con soporte; la revisión del motor o del sensor es servicio especializado."
+    },
+    "r_ruido": {
+     "tipo": "escalar",
+     "causa": "Ruido mecánico anormal.",
+     "gravedad": "media",
+     "txt": "Detenga la impresión, grabe un vídeo con el sonido y anote cuándo ocurre.",
+     "siguiente": "",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Teléfono para vídeo",
+     "adv": "No siga imprimiendo con golpes fuertes.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs con el vídeo."
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Movimiento normal.",
+     "gravedad": "baja",
+     "txt": "No hay síntomas de fallo mecánico.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "sensores",
+   "titulo": "Mensajes de sensores (nivel, inclinación, cubierta, fuerza)",
+   "categoria": "sensores",
+   "sintomas": [
+    "RESIN TANK OVERFILLED",
+    "RESIN LEVEL SENSOR ERROR",
+    "PRINTER TILTED",
+    "Cover is open",
+    "Force Sensor Timeout"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿Qué mensaje aparece?",
+     "op": [
+      {
+       "t": "RESIN TANK OVERFILLED",
+       "go": "n3"
+      },
+      {
+       "t": "RESIN LEVEL SENSOR ERROR",
+       "go": "r_nivel"
+      },
+      {
+       "t": "PRINTER TILTED",
+       "go": "r_incl"
+      },
+      {
+       "t": "Cover is open",
+       "go": "n4"
+      },
+      {
+       "t": "Force Sensor Timeout",
+       "go": "r_fuerza"
+      },
+      {
+       "t": "Calibration Error",
+       "go": "r_calib"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿El nivel de resina del tanque está realmente por encima de lo normal?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_lleno"
+      },
+      {
+       "t": "No",
+       "go": "r_falso"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿La cubierta está completamente cerrada?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_cubierta"
+      },
+      {
+       "t": "No",
+       "go": "r_cerrar"
+      }
+     ]
+    },
+    "r_lleno": {
+     "tipo": "accion",
+     "causa": "Tanque sobrellenado.",
+     "gravedad": "media",
+     "txt": "Retire resina del tanque con una jeringa o un vaso limpio hasta el nivel correcto y pulse Retry (Reintentar).",
+     "siguiente": "Filtre la resina retirada antes de reutilizarla en el mismo tanque.",
+     "proc": "#cap-31",
+     "herr": "Jeringa, vaso limpio, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No devuelva la resina al cartucho.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-msg-overfill"
+    },
+    "r_falso": {
+     "tipo": "accion",
+     "causa": "Lectura falsa del nivel de resina.",
+     "gravedad": "media",
+     "txt": "Compruebe visualmente que el flotador se mueve libremente y que la placa LevelSense está limpia; nivele la impresora y vuelva a asentar el tanque.",
+     "siguiente": "Si persiste, ejecute la calibración de nivel de resina desde el menú de calibración.",
+     "proc": "#cap-31",
+     "herr": "Guantes de nitrilo y gafas de seguridad.",
+     "adv": "No retire ni modifique el flotador ni la placa.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_nivel": {
+     "tipo": "accion",
+     "causa": "Error del sensor de nivel de resina.",
+     "gravedad": "media",
+     "txt": "Nivele la impresora, revise el flotador, vuelva a asentar el tanque, inspeccione la placa LevelSense y recalibre con Settings > Maintenance > Calibration > Resin Level Calibration (Ajustes > Mantenimiento > Calibración > Calibración del nivel de resina). Pruebe con otro tanque.",
+     "siguiente": "Si el error continúa, suba los registros.",
+     "proc": "#cap-31",
+     "herr": "Tanque de repuesto",
+     "adv": "",
+     "videos": [],
+     "soporte": "El propio mensaje indica contactar con soporte de Formlabs si el error persiste.",
+     "img": "diag-msg-resin-sensor-error"
+    },
+    "r_incl": {
+     "tipo": "accion",
+     "causa": "Impresora inclinada.",
+     "gravedad": "baja",
+     "txt": "Pulse Adjust (Ajustar) y nivele la impresora girando las patas según las indicaciones de la pantalla.",
+     "siguiente": "Repita la nivelación después de mover el equipo.",
+     "proc": "#cap-5",
+     "herr": "Superficie estable",
+     "adv": "No calce la impresora con objetos.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-msg-printer-tilted"
+    },
+    "r_cerrar": {
+     "tipo": "accion",
+     "causa": "Cubierta abierta.",
+     "gravedad": "baja",
+     "txt": "Cierre la cubierta por completo. El interbloqueo apaga el láser cuando la cubierta se abre.",
+     "siguiente": "",
+     "proc": "#cap-4",
+     "herr": "",
+     "adv": "Nunca intente anular el interbloqueo de la cubierta.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_cubierta": {
+     "tipo": "escalar",
+     "causa": "La impresora no detecta la cubierta cerrada.",
+     "gravedad": "media",
+     "txt": "Compruebe que la cubierta asienta bien y que no hay objetos que lo impidan.",
+     "siguiente": "",
+     "proc": "#cap-4",
+     "herr": "",
+     "adv": "No anule ni puentee el interbloqueo: es una protección láser.",
+     "videos": [],
+     "soporte": "Contacte con soporte; la sustitución de la cubierta o del interbloqueo es servicio especializado."
+    },
+    "r_fuerza": {
+     "tipo": "accion",
+     "causa": "Tiempo de espera del sensor de fuerza.",
+     "gravedad": "baja",
+     "txt": "Según Formlabs, este aviso (firmware 1.13.3 o posterior) no detiene la impresión. Actualice el firmware.",
+     "siguiente": "Si se repite, suba los registros.",
+     "proc": "#cap-32",
+     "herr": "",
+     "adv": "No manipule el cable del sensor.",
+     "videos": [],
+     "soporte": "Si persiste, contacte con soporte; reasentar el cable es servicio especializado."
+    },
+    "r_calib": {
+     "tipo": "accion",
+     "causa": "La calibración LevelSense no alcanzó la temperatura.",
+     "gravedad": "media",
+     "txt": "Compruebe que la sala está entre 18 y 28 °C, la temperatura de funcionamiento de la impresora, y repita.",
+     "siguiente": "Suba los registros si persiste.",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Termómetro ambiental",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "preform",
+   "titulo": "Problemas con PreForm",
+   "categoria": "preform",
+   "sintomas": [
+    "Modelo dañado",
+    "No aparece la impresora",
+    "Application Error",
+    "PreForm se cierra",
+    "Could not open DFU device"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿PreForm avisa de modelos dañados o no puede importar el archivo?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_modelo"
+      },
+      {
+       "t": "No",
+       "go": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿La impresora no aparece en PreForm o falta el botón naranja Print (Imprimir)?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_conex"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿PreForm no abre en Windows y muestra «PreForm.exe - Application Error»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_app"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿PreForm se cierra solo, no genera soportes o se ve mal?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_grafica"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿Al enviar el trabajo aparece «Could not open DFU device»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_dfu"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_modelo": {
+     "tipo": "accion",
+     "causa": "Modelo con caras invertidas u otras irregularidades.",
+     "gravedad": "baja",
+     "txt": "Acepte la reparación automática que ofrece PreForm o repare el modelo en su programa de diseño y vuelva a exportarlo.",
+     "siguiente": "Revise el modelo reparado antes de imprimir.",
+     "proc": "#cap-16",
+     "herr": "PreForm, programa de diseño",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_conex": {
+     "tipo": "accion",
+     "causa": "Conexión entre PreForm y la impresora.",
+     "gravedad": "baja",
+     "txt": "Cierre otras instancias de PreForm, guarde los archivos, reinicie PreForm y vuelva a conectar la impresora. Si no se resuelve, use el árbol «Conectividad».",
+     "siguiente": "",
+     "proc": "#cap-32",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_app": {
+     "tipo": "accion",
+     "causa": "Falta la biblioteca de ejecución que PreForm 3.29.0 o posterior necesita en Windows.",
+     "gravedad": "baja",
+     "txt": "Formlabs indica instalar la última versión de Visual Studio 2015, 2017, 2019 y 2022 (bibliotecas de ejecución) para arquitectura x64.",
+     "siguiente": "Pida a TI la instalación si su equipo está administrado.",
+     "proc": "#cap-15",
+     "herr": "Permisos de instalación (TI)",
+     "adv": "Instale software solo con autorización institucional.",
+     "videos": [],
+     "soporte": "Si persiste, contacte con soporte de Formlabs."
+    },
+    "r_grafica": {
+     "tipo": "accion",
+     "causa": "Controladores gráficos desactualizados o archivo demasiado grande.",
+     "gravedad": "baja",
+     "txt": "Formlabs señala como causas más comunes los controladores de la tarjeta gráfica desactualizados y los archivos STL/OBJ/3MF grandes (100 MB o más). Actualice los controladores con TI y reduzca el tamaño del archivo.",
+     "siguiente": "Pruebe de nuevo.",
+     "proc": "#cap-15",
+     "herr": "TI",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_dfu": {
+     "tipo": "accion",
+     "causa": "El equipo no reconoce la impresora o está en modo DFU.",
+     "gravedad": "media",
+     "txt": "Compruebe que no hay impresión en curso, desconecte la impresora 30 segundos, vuelva a conectarla, guarde el trabajo como archivo FORM, cierre PreForm y ábralo de nuevo.",
+     "siguiente": "",
+     "proc": "#cap-32",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el mensaje continúa, contacte con soporte para que le indiquen cómo recargar el firmware."
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "PreForm funciona.",
+     "gravedad": "baja",
+     "txt": "No se detecta un problema de software.",
+     "siguiente": "Revise la preparación del modelo si hay defectos.",
+     "proc": "#cap-16",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "conectividad",
+   "titulo": "La impresora no aparece en PreForm o pierde la conexión",
+   "categoria": "conectividad",
+   "sintomas": [
+    "No aparece en PreForm",
+    "Invalid network key",
+    "Connection failed",
+    "Conexión intermitente"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿La impresora y el computador están en la misma red local, o conectados por USB?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "r_red"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿PreForm y el firmware de la impresora están actualizados?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n4"
+      },
+      {
+       "t": "No",
+       "go": "r_act"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Aparece la impresora al activar «Show All» o al añadir su dirección IP manualmente?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_ip"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿Funciona con un cable USB o Ethernet directo?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_ti"
+      },
+      {
+       "t": "No",
+       "go": "r_sop"
+      }
+     ]
+    },
+    "r_red": {
+     "tipo": "accion",
+     "causa": "Equipos en redes distintas.",
+     "gravedad": "baja",
+     "txt": "Conecte la impresora y el computador a la misma red o use USB. Consulte la dirección IP en Settings > Connectivity (Ajustes > Conectividad).",
+     "siguiente": "",
+     "proc": "#cap-32",
+     "herr": "Cable USB o Ethernet",
+     "adv": "Respete las políticas de red de la institución.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_act": {
+     "tipo": "accion",
+     "causa": "Versiones desactualizadas.",
+     "gravedad": "baja",
+     "txt": "Actualice PreForm y el firmware y reinicie la impresora.",
+     "siguiente": "",
+     "proc": "#cap-32",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_ip": {
+     "tipo": "accion",
+     "causa": "Descubrimiento automático bloqueado en la red.",
+     "gravedad": "baja",
+     "txt": "Use la IP manual. Coordine con TI una IP fija para la impresora.",
+     "siguiente": "",
+     "proc": "#cap-32",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_ti": {
+     "tipo": "escalar",
+     "causa": "Restricción de red (cortafuegos, VPN o segmentación).",
+     "gravedad": "baja",
+     "txt": "Consulte con TI: cortafuegos, VPN y reglas de red pueden bloquear la comunicación con la impresora.",
+     "siguiente": "",
+     "proc": "#cap-32",
+     "herr": "TI institucional",
+     "adv": "No conecte servicios externos sin autorización institucional.",
+     "videos": [],
+     "soporte": "Si TI no detecta bloqueos, contacte con soporte de Formlabs."
+    },
+    "r_sop": {
+     "tipo": "escalar",
+     "causa": "Fallo de comunicación sin causa de red identificada.",
+     "gravedad": "media",
+     "txt": "Limpie con un hisopo e IPA los puertos USB o Ethernet si están sucios, pruebe otro cable y suba los registros.",
+     "siguiente": "",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "Hisopos, IPA, cable de repuesto",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "temperatura",
+   "titulo": "La resina no se calienta o aparece HEATER ERROR",
+   "categoria": "temperatura",
+   "sintomas": [
+    "HEATER ERROR",
+    "Calentamiento lento",
+    "Calibration Error"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿La pantalla muestra «HEATER ERROR»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿La temperatura de la sala está entre 18 y 28 °C?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_heater"
+      },
+      {
+       "t": "No",
+       "go": "r_sala"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿La impresión tarda en empezar mientras la pantalla indica que prepara o calienta la resina?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_normal"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_heater": {
+     "tipo": "accion",
+     "causa": "El calentador no elevó la resina a 30 °C.",
+     "gravedad": "media",
+     "txt": "Formlabs indica que el calentador se detiene si no alcanza 30 °C tras 60 min. Reinicie la impresión con la cubierta cerrada.",
+     "siguiente": "Si el error se repite, suba los registros.",
+     "proc": "#cap-31",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si se repite, contacte con soporte; la revisión del calentador es servicio especializado.",
+     "img": "diag-msg-heater-error"
+    },
+    "r_sala": {
+     "tipo": "accion",
+     "causa": "Temperatura ambiente fuera del rango de funcionamiento.",
+     "gravedad": "media",
+     "txt": "La temperatura de funcionamiento de las impresoras de Formlabs es 18–28 °C. Corrija la climatización y repita.",
+     "siguiente": "",
+     "proc": "#cap-5",
+     "herr": "Termómetro ambiental",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_normal": {
+     "tipo": "ok",
+     "causa": "Precalentamiento normal.",
+     "gravedad": "baja",
+     "txt": "El precalentamiento puede tardar hasta 15 min. La plataforma baja al alcanzar unos 30 °C y la impresora mantiene unos 35 °C. Mantenga la cubierta cerrada.",
+     "siguiente": "Evite Start Now (Empezar ahora) a baja temperatura: puede causar problemas de adherencia.",
+     "proc": "#cap-19",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Sin problema de temperatura.",
+     "gravedad": "baja",
+     "txt": "No se observan síntomas de temperatura.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "lavado",
+   "titulo": "Piezas que no quedan bien después del lavado",
+   "categoria": "lavado",
+   "sintomas": [
+    "Pegajosa",
+    "Manchas blancas",
+    "Hinchada o blanda",
+    "Resina en canales"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o un derrame de solvente o resina sobre el equipo o cerca de una fuente de calor o llama?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura en el área de posprocesado (riesgo eléctrico o de incendio por solvente).",
+     "gravedad": "alta",
+     "txt": "No continúe. Si puede hacerlo sin riesgo, desconecte la Form Wash o la Form Cure de la toma eléctrica. El alcohol isopropílico (IPA) es inflamable: aleje fuentes de calor, chispas o llamas y ventile. Limpie un derrame de IPA de inmediato y solo con material desechable, que se gestiona como residuo peligroso. Ante humo o fuego, siga el protocolo de emergencia de la instalación.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, material absorbente desechable, FDS del solvente y de la resina.",
+     "adv": "No vierta resina ni solvente al desagüe. No use el equipo hasta que se revise.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs si el equipo de posprocesado muestra daños, olor a quemado o fallos eléctricos."
+    },
+    "n2": {
+     "q": "¿La pieza sigue pegajosa después de secar?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿El solvente supera el límite de resina indicado por el hidrómetro, o se lavó en un solo baño?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_solv"
+      },
+      {
+       "t": "No",
+       "go": "r_tiempo"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Tiene manchas blancas o aspecto turbio?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_blanco"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿Está blanda, hinchada o deformada tras el lavado?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_exceso"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿Queda resina en canales, agujeros o huecos?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_atrapada"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_solv": {
+     "tipo": "accion",
+     "causa": "Solvente saturado de resina.",
+     "gravedad": "media",
+     "txt": "Vuelva a lavar en solvente limpio de inmediato. Use lavado en dos etapas y sustituya el solvente según su densidad.",
+     "siguiente": "Registre el cambio de solvente.",
+     "proc": "#cap-21",
+     "herr": "Hidrómetro, solvente limpio, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "Gestione el solvente usado como residuo peligroso; no lo vierta al desagüe.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "lab-diag-pieza-pegajosa"
+    },
+    "r_tiempo": {
+     "tipo": "accion",
+     "causa": "Tiempo de lavado insuficiente para el material.",
+     "gravedad": "baja",
+     "txt": "Aplique el tiempo de lavado del material y del modelo de Form Wash.",
+     "siguiente": "",
+     "proc": "#cap-21",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_blanco": {
+     "tipo": "accion",
+     "causa": "Residuos depositados o pieza aún húmeda.",
+     "gravedad": "baja",
+     "txt": "Deje secar por completo y vuelva a evaluar; Clear Resin y Tough 2000 pueden verse turbias tras un enjuague con agua y recuperan su aspecto al secar.",
+     "siguiente": "Use recipientes separados por resina.",
+     "proc": "#cap-21",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "lab-diag-manchas-blancas"
+    },
+    "r_exceso": {
+     "tipo": "accion",
+     "causa": "Exposición excesiva al solvente.",
+     "gravedad": "media",
+     "txt": "Respete el tiempo máximo del material (por ejemplo, 20 min en total para Durable Resin y 6 min para High Temp Resin según Formlabs).",
+     "siguiente": "Deseche la pieza si es crítica.",
+     "proc": "#cap-21",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "lab-diag-lavado-excesivo"
+    },
+    "r_atrapada": {
+     "tipo": "accion",
+     "causa": "Resina atrapada en detalles negativos.",
+     "gravedad": "baja",
+     "txt": "Enjuague con jeringa de solvente y aire limpio; seque por completo antes de curar.",
+     "siguiente": "",
+     "proc": "#cap-21",
+     "herr": "Jeringa, aire comprimido limpio, Guantes de nitrilo y gafas de seguridad.",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Lavado correcto.",
+     "gravedad": "baja",
+     "txt": "La pieza está limpia. Déjela secar antes del curado.",
+     "siguiente": "",
+     "proc": "#cap-22",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "curado",
+   "titulo": "Piezas blandas, pegajosas o deformadas tras el curado",
+   "categoria": "curado",
+   "sintomas": [
+    "Pegajosa tras curar",
+    "Blanda",
+    "Deformada",
+    "Grietas"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o un derrame de solvente o resina sobre el equipo o cerca de una fuente de calor o llama?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura en el área de posprocesado (riesgo eléctrico o de incendio por solvente).",
+     "gravedad": "alta",
+     "txt": "No continúe. Si puede hacerlo sin riesgo, desconecte la Form Wash o la Form Cure de la toma eléctrica. El alcohol isopropílico (IPA) es inflamable: aleje fuentes de calor, chispas o llamas y ventile. Limpie un derrame de IPA de inmediato y solo con material desechable, que se gestiona como residuo peligroso. Ante humo o fuego, siga el protocolo de emergencia de la instalación.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, material absorbente desechable, FDS del solvente y de la resina.",
+     "adv": "No vierta resina ni solvente al desagüe. No use el equipo hasta que se revise.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs si el equipo de posprocesado muestra daños, olor a quemado o fallos eléctricos."
+    },
+    "n2": {
+     "q": "¿La pieza estaba completamente seca antes del curado?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "r_secar"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿Usó el tiempo y la temperatura del material y del modelo de Form Cure?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n4"
+      },
+      {
+       "t": "No",
+       "go": "r_param"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Todos los LED se encendieron y la unidad alcanzó la temperatura?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n5"
+      },
+      {
+       "t": "No",
+       "go": "r_unidad"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿La pieza se deformó o se cayó durante el curado?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_def"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿Aparecieron grietas?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_grieta"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_secar": {
+     "tipo": "accion",
+     "causa": "Solvente en la pieza durante el curado.",
+     "gravedad": "media",
+     "txt": "Formlabs advierte que curar piezas con solvente puede curar el solvente dentro, impedir que ganen resistencia y afectar sus propiedades. Seque por completo y repita.",
+     "siguiente": "",
+     "proc": "#cap-22",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_param": {
+     "tipo": "accion",
+     "causa": "Parámetros de curado incorrectos.",
+     "gravedad": "media",
+     "txt": "Repita con los parámetros del material; el sobrecurado es aceptable salvo indicación contraria.",
+     "siguiente": "",
+     "proc": "#cap-22",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "lab-diag-curado-insuficiente"
+    },
+    "r_unidad": {
+     "tipo": "escalar",
+     "causa": "Form Cure con un banco de LED apagado o sin alcanzar temperatura.",
+     "gravedad": "media",
+     "txt": "No use la unidad para trabajos críticos.",
+     "siguiente": "",
+     "proc": "#cap-22",
+     "herr": "",
+     "adv": "No abra la unidad.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs."
+    },
+    "r_def": {
+     "tipo": "accion",
+     "causa": "Deformación en el poscurado.",
+     "gravedad": "media",
+     "txt": "Cure las piezas sobre sus soportes y apoye las piezas pesadas.",
+     "siguiente": "",
+     "proc": "#cap-22",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-ilus-deformacion-curado"
+    },
+    "r_grieta": {
+     "tipo": "accion",
+     "causa": "Grietas tras el curado.",
+     "gravedad": "media",
+     "txt": "Coloque la pieza en la Form Cure antes de que caliente: Formlabs indica que introducirla después del precalentamiento puede causar grietas. Revise el secado y el tiempo de lavado.",
+     "siguiente": "",
+     "proc": "#cap-22",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-ilus-grietas"
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Curado correcto.",
+     "gravedad": "baja",
+     "txt": "No se detectan problemas de curado.",
+     "siguiente": "",
+     "proc": "#cap-23",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "calidad",
+   "titulo": "Defecto de calidad en la pieza impresa",
+   "categoria": "calidad",
+   "sintomas": [
+    "Pieza incompleta",
+    "Capas separadas",
+    "Agujeros",
+    "Superficie rugosa",
+    "Base aplastada"
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿Hay pieza en la plataforma al terminar?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "r_adh"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿Solo se formó la base (silueta) y falta el resto?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_sil"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Las capas se separan dentro de la pieza?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_delam"
+      },
+      {
+       "t": "No",
+       "go": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿Hay un cráter que se ensancha hacia las últimas capas?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_vol"
+      },
+      {
+       "t": "No",
+       "go": "n6"
+      }
+     ]
+    },
+    "n6": {
+     "q": "¿Hay agujeros, ranuras o líneas que atraviesan la pieza?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_aguj"
+      },
+      {
+       "t": "No",
+       "go": "n7"
+      }
+     ]
+    },
+    "n7": {
+     "q": "¿Hay textura rugosa o láminas finas colgando de los bordes?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_rash"
+      },
+      {
+       "t": "No",
+       "go": "n8"
+      }
+     ]
+    },
+    "n8": {
+     "q": "¿La base está aplastada o es muy difícil de retirar?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_oc"
+      },
+      {
+       "t": "No",
+       "go": "n9"
+      }
+     ]
+    },
+    "n9": {
+     "q": "¿Las capas están desplazadas lateralmente?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_x"
+      },
+      {
+       "t": "No",
+       "go": "r_gal"
+      }
+     ]
+    },
+    "r_adh": {
+     "tipo": "accion",
+     "causa": "No adherencia.",
+     "gravedad": "alta",
+     "txt": "Use el árbol «Adhesión».",
+     "siguiente": "",
+     "proc": "#cap-30",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-no-adherencia-plataforma-vacia"
+    },
+    "r_sil": {
+     "tipo": "accion",
+     "causa": "Silueta de la base: suele deberse a contaminación óptica.",
+     "gravedad": "alta",
+     "txt": "Revise el tanque y la ventana óptica.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-silueta-base"
+    },
+    "r_delam": {
+     "tipo": "accion",
+     "causa": "Delaminación.",
+     "gravedad": "alta",
+     "txt": "Revise modelo, pausas, tanque, ventana óptica y estabilidad de la plataforma.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-delaminacion"
+    },
+    "r_vol": {
+     "tipo": "accion",
+     "causa": "Característica sin desarrollar (volume explosion).",
+     "gravedad": "alta",
+     "txt": "Retire restos del tanque, revise el modelo y la ventana óptica.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-caracteristica-sin-desarrollar"
+    },
+    "r_aguj": {
+     "tipo": "accion",
+     "causa": "Agujeros o cortes por obstrucción en la trayectoria óptica.",
+     "gravedad": "media",
+     "txt": "Revise la cara inferior del tanque y la ventana óptica.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-agujeros-cortes"
+    },
+    "r_rash": {
+     "tipo": "accion",
+     "causa": "Rashing o ragging.",
+     "gravedad": "media",
+     "txt": "Compruebe la caducidad de la resina, el tanque, la ventana óptica y la densidad de soportes.",
+     "siguiente": "",
+     "proc": "#cap-28",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-ragging"
+    },
+    "r_oc": {
+     "tipo": "accion",
+     "causa": "Sobrecompresión o pie de elefante.",
+     "gravedad": "media",
+     "txt": "Calibre el eje Z y haga el ajuste fino solo si hay sobrecompresión.",
+     "siguiente": "",
+     "proc": "#cap-24",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-sobrecompresion-1"
+    },
+    "r_x": {
+     "tipo": "accion",
+     "causa": "Desplazamiento de capas en el eje X.",
+     "gravedad": "alta",
+     "txt": "Use el árbol «Movimiento».",
+     "siguiente": "",
+     "proc": "#cap-30",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías.",
+     "img": "diag-desplazamiento-capas-x"
+    },
+    "r_gal": {
+     "tipo": "accion",
+     "causa": "Defecto no identificado por este árbol.",
+     "gravedad": "baja",
+     "txt": "Busque el defecto en la galería por categoría (impresión, lavado, curado o diseño). Si no lo encuentra, documente el defecto y haga la impresión de prueba oficial.",
+     "siguiente": "",
+     "proc": "#proc-documentar-defecto",
+     "herr": "Cámara, calibrador",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  },
+  {
+   "id": "energia",
+   "titulo": "La impresora no enciende o no termina de iniciar",
+   "categoria": "energia",
+   "sintomas": [
+    "Pantalla negra",
+    "Barra de carga detenida",
+    "An unknown error was detected during printer initialization."
+   ],
+   "inicio": "n1",
+   "nodos": {
+    "n1": {
+     "q": "Antes de empezar: ¿observa humo, olor a quemado, chispas, cables dañados, o resina o solvente derramados sobre la electrónica o dentro de la carcasa?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "stop"
+      },
+      {
+       "t": "No",
+       "go": "n2"
+      }
+     ]
+    },
+    "stop": {
+     "tipo": "stop",
+     "causa": "Condición insegura: posible fallo eléctrico, sobrecalentamiento o derrame sobre la electrónica.",
+     "gravedad": "alta",
+     "txt": "No continúe con el diagnóstico. Si puede hacerlo sin riesgo, pulse Pause (Pausa) y cancele el trabajo; después desconecte el cable de alimentación, que es la forma de apagar por completo la Form 3+. Aleje a las personas y aplique el plan de emergencia del laboratorio. Ante humo o fuego, siga el protocolo de emergencia de la instalación. Si hay resina derramada, consulte la FDS, fotografíe el derrame y no vuelva a encender el equipo.",
+     "siguiente": "Informe al responsable del laboratorio y registre el incidente con fecha, hora y fotografías.",
+     "proc": "#proc-detencion-segura",
+     "herr": "Guantes de nitrilo, gafas de seguridad, FDS de la resina, cámara o teléfono para fotografías.",
+     "adv": "No abra la carcasa ni manipule cables, fuentes de alimentación o placas. No vuelva a conectar la impresora hasta que el soporte lo autorice.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado lo antes posible. Formlabs pide documentar con fotografías los derrames y contactar cuanto antes."
+    },
+    "n2": {
+     "q": "¿Oye los ventiladores y se ilumina el logotipo de Formlabs del frente al conectar la impresora?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n3"
+      },
+      {
+       "t": "No",
+       "go": "n4"
+      }
+     ]
+    },
+    "n3": {
+     "q": "¿La pantalla se enciende y aparece la barra de carga?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "n5"
+      },
+      {
+       "t": "No",
+       "go": "r_pantalla"
+      }
+     ]
+    },
+    "n4": {
+     "q": "¿Funciona en otra toma de corriente o con otro cable de alimentación en buen estado?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_toma"
+      },
+      {
+       "t": "No",
+       "go": "r_energia"
+      }
+     ]
+    },
+    "n5": {
+     "q": "¿La barra de carga se detiene o aparece «An unknown error was detected during printer initialization.»?",
+     "op": [
+      {
+       "t": "Sí",
+       "go": "r_init"
+      },
+      {
+       "t": "No",
+       "go": "r_ok"
+      }
+     ]
+    },
+    "r_toma": {
+     "tipo": "accion",
+     "causa": "Toma o cable defectuoso.",
+     "gravedad": "baja",
+     "txt": "Use la toma o el cable que funciona e informe a mantenimiento de instalaciones.",
+     "siguiente": "",
+     "proc": "#cap-5",
+     "herr": "Cable de repuesto",
+     "adv": "Use solo el cable suministrado o un repuesto oficial.",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    },
+    "r_energia": {
+     "tipo": "escalar",
+     "causa": "La impresora no recibe o no distribuye energía.",
+     "gravedad": "alta",
+     "txt": "Formlabs indica contactar con soporte si el cable no está dañado y la impresora no funciona en ninguna toma.",
+     "siguiente": "",
+     "proc": "#proc-registros-diagnostico",
+     "herr": "",
+     "adv": "No abra la carcasa: la fuente de alimentación y las placas son servicio especializado.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs o con el distribuidor autorizado."
+    },
+    "r_pantalla": {
+     "tipo": "escalar",
+     "causa": "Pantalla dañada o desconectada (si la LPU se mueve al centro al arrancar) u otro fallo interno.",
+     "gravedad": "media",
+     "txt": "Observe si la LPU se desplaza al centro durante el arranque y comuníquelo al soporte.",
+     "siguiente": "",
+     "proc": "#cap-31",
+     "herr": "",
+     "adv": "No reasiente cables internos sin indicación del soporte.",
+     "videos": [],
+     "soporte": "Contacte con soporte de Formlabs: el cable o el conjunto de pantalla es servicio especializado."
+    },
+    "r_init": {
+     "tipo": "escalar",
+     "causa": "Error de inicialización (firmware o cable plano de la LPU).",
+     "gravedad": "media",
+     "txt": "Actualice el firmware si la impresora lo permite. Con indicación del soporte, se puede hacer un restablecimiento de fábrica con el botón trasero.",
+     "siguiente": "",
+     "proc": "#proc-restablecer-fabrica",
+     "herr": "",
+     "adv": "El restablecimiento borra trabajos, ajustes y registros: suba antes los registros si es posible.",
+     "videos": [],
+     "soporte": "Contacte con soporte; la revisión del cable plano de la LPU es servicio especializado.",
+     "img": "diag-msg-init-error"
+    },
+    "r_ok": {
+     "tipo": "ok",
+     "causa": "Arranque normal.",
+     "gravedad": "baja",
+     "txt": "La impresora inicia con normalidad.",
+     "siguiente": "",
+     "proc": "#cap-6",
+     "herr": "",
+     "adv": "",
+     "videos": [],
+     "soporte": "Si el problema persiste después de estas comprobaciones, suba los registros de diagnóstico y contacte con soporte de Formlabs o con el distribuidor autorizado indicando el número de serie, la versión de firmware, la resina y fotografías."
+    }
+   }
+  }
+ ]
+}

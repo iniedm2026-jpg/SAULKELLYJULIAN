@@ -1,0 +1,642 @@
+<!--meta {"n": 27, "id": "mantenimiento-correctivo", "titulo": "Mantenimiento correctivo", "resumen": "Qué hacer ante averías de resina, cartucho, tanque, mecánica, óptica, electricidad y software de la Form 3+, y de la Form Wash y la Form Cure: síntoma, causas, comprobaciones, procedimiento autorizado, prueba final y cuándo pedir soporte.", "nivel": "Técnico capacitado", "icon": "tool"} -->
+
+<section class="sec" id="s27-1">
+  <h2>27.1 Cómo usar este capítulo</h2>
+  <p>Cada problema se presenta con la misma estructura: síntoma, causas probables, comprobaciones, herramientas, procedimiento autorizado, advertencias, prueba final, prevención, cuándo pedir soporte y nivel de intervención. Los mensajes de error con su texto exacto se desarrollan en el <a href="#cap-31">capítulo 31</a>; los defectos de las piezas impresas en el <a href="#cap-28">capítulo 28</a>; la limpieza tras un fallo de impresión en el <a href="#cap-29">capítulo 29</a>.</p>
+  <h3>Primero, la seguridad</h3>
+  <ul class="checklist" id="cl-seguridad-correctivo" data-t="Comprobaciones de seguridad antes de diagnosticar">
+    <li>No hay humo, olor a quemado ni chispas. Si los hay: desconecte el cable si puede hacerlo con seguridad, aléjese y avise al responsable.</li>
+    <li>No hay resina derramada dentro de la impresora ni sobre la electrónica. Si la hay: no conecte la impresora, fotografíe y siga <a href="#s27-3">27.3</a>.</li>
+    <li>El cable de alimentación y el enchufe no tienen daños visibles.</li>
+    <li>La cubierta cierra y no tiene grietas que dejen pasar luz.</li>
+    <li>Usa guantes de nitrilo y gafas si va a tocar resina o solventes.</li>
+  </ul>
+  <h3>Orden de diagnóstico</h3>
+  <ol>
+    <li>Anote el mensaje exacto de la pantalla (en inglés), la hora y lo que estaba haciendo la impresora. Tome una fotografía.</li>
+    <li>Busque el mensaje en el <a href="#cap-31">capítulo 31</a> o use el diagnóstico interactivo del <a href="#cap-30">capítulo 30</a>.</li>
+    <li>Aplique primero las comprobaciones de nivel <span class="tag nivel-op">Operador</span>; después las de <span class="tag nivel-tec">Técnico capacitado</span>.</li>
+    <li>Si el problema persiste, suba los registros de diagnóstico y contacte con el soporte. No intente reparaciones internas.</li>
+  </ol>
+  <div class="module-embed" data-mod="diagnostico"></div>
+
+  <div class="proc" id="proc-subir-registros-diagnostico" data-t="Subir o descargar los registros de diagnóstico">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Enviar a Formlabs la información interna de la impresora para acelerar el diagnóstico.</dd>
+      <dt>Cuándo</dt><dd>Antes de contactar con el soporte y siempre antes de un restablecimiento de fábrica.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Impresora conectada a internet, o computadora con PreForm conectada a la impresora.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora encendida. Confirme con el responsable de informática que la conexión cumple las políticas de la institución (ver <a href="#cap-32">capítulo 32</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Toque el icono de ajustes</strong> en la esquina inferior izquierda de la pantalla de inicio (Formlabs lo describe como llave o engranaje según el artículo).</p></li>
+      <li><p><strong>Toque</strong> <span class="ui">System</span> (Sistema) y luego <span class="ui">Upload Diagnostic Info</span> (Subir información de diagnóstico).</p></li>
+      <li><p><strong>Toque</strong> <span class="ui">Next</span> para iniciar la subida y espere el mensaje de confirmación.</p></li>
+      <li><p><strong>Sin internet:</strong> abra PreForm, haga clic en <span class="ui">Edit Job Setup</span> (Editar configuración del trabajo), seleccione el nombre de serie de la impresora, haga clic en <span class="ui">Download Logs</span> (Descargar registros), elija la carpeta y confirme. Se guarda un archivo cifrado <code>.formlogs</code> para adjuntar al caso.</p></li>
+      <li><p><strong>Si falla por falta de espacio</strong> (o PreForm muestra <code>ERROR_BAD_STATE</code>), borre trabajos de la cola de impresión, reinicie la impresora y repita.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla confirma que la subida terminó, o el archivo <code>.formlogs</code> está guardado en la computadora.</p></div>
+    <div class="stop"><p>Si la impresora no enciende o no se comunica, no es posible obtener los registros: indíquelo al soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Diagnostic logs)</a>; <a href="https://formlabs.com/support/Downloading-and-sending-diagnostic-logs/">Formlabs — Downloading and sending diagnostic logs</a>; vídeo <a href="https://www.youtube.com/watch?v=cInYTX0WqLk">Formlabs Support — Downloading and Sending Diagnostic Logs</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-restablecimiento-fabrica" data-t="Restablecer la impresora a los valores de fábrica">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Corregir comportamientos anómalos (errores desconocidos, actualizaciones incompletas, pantalla que no responde, problemas para conectar con PreForm).</dd>
+      <dt>Cuándo</dt><dd>Solo cuando lo indique este capítulo, el capítulo 31 o el soporte de Formlabs.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Clip u otra herramienta pequeña no conductora para pulsar el botón.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Suba antes los registros de diagnóstico. Anote la configuración de red y cualquier ajuste personalizado.</dd>
+    </dl>
+    <div class="callout warning"><p>El restablecimiento borra todos los trabajos de la cola, los ajustes personalizados, las conexiones de red y los registros de diagnóstico. El manual de la Form 3+ (§7.2) pide contactar con el soporte antes de restablecer.</p></div>
+    <ol class="steps">
+      <li><p><strong>Desconecte</strong> el cable de alimentación.</p></li>
+      <li><p><strong>Vuelva a conectar</strong> el cable.</p></li>
+      <li><p><strong>Mantenga pulsado</strong> el botón de restablecimiento, situado bajo el puerto USB en la parte posterior, cuando aparezca el logotipo de Formlabs y la barra de progreso empiece a llenarse.</p><figure class="fig" data-img="mant-boton-reset"></figure></li>
+      <li><p><strong>Suelte el botón</strong> cuando la pantalla muestre <span class="ui">Resetting to factory defaults</span> (Restableciendo valores de fábrica).</p></li>
+      <li><p><strong>Espere</strong> el mensaje <span class="ui">Factory reset complete</span> (Restablecimiento completado) y la inicialización.</p></li>
+      <li><p><strong>Toque</strong> <span class="ui">Queue</span> (Cola) y confirme que está vacía.</p></li>
+    </ol>
+    <div class="verify"><p>La cola está vacía y la impresora inicia sin el comportamiento anómalo. Vuelva a configurar la red.</p></div>
+    <div class="stop"><p>Si el restablecimiento no resuelve el problema, no lo repita: contacte con el soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Factory reset instructions)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §7.2</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s27-2">
+  <h2>27.2 Problemas de resina y cartucho</h2>
+
+  <h3>Cartucho no reconocido</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Missing Cartridge</span> (falta el cartucho) con el cartucho insertado; <span class="ui">Cartridge Error</span> antes del preimpreso; <span class="ui">Cartridge Incompatible</span>.</dd>
+    <dt>Causas</dt><dd>Chip sucio o ausente; cartucho no insertado a fondo; cartucho caducado (Cartridge Error); cartucho fabricado antes de 2021 usado con ajustes de impresión personalizados (Cartridge Incompatible); contactos del piso del cartucho contaminados.</dd>
+    <dt>Comprobaciones</dt><dd>Chip presente y limpio; parte superior del cartucho a ras de la parte posterior de la impresora; fechas en la etiqueta inferior.</dd>
+    <dt>Herramientas</dt><dd>Bastoncillos, IPA.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Retire y reinserte el cartucho. <a href="#proc-limpiar-chip-cartucho">Limpie el chip</a>. Si la resina caducó, deseche el cartucho y use uno nuevo.</dd>
+    <dt>Advertencias</dt><dd>No intente limpiar los contactos del piso del cartucho: requieren retirar la carcasa posterior.</dd>
+    <dt>Prueba final</dt><dd>La pantalla muestra el tipo de resina del cartucho.</dd>
+    <dt>Prevención</dt><dd>Limpieza mensual del chip; no tocar el chip con guantes con resina.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la resina no está caducada y el error persiste con el chip limpio, o con varios cartuchos.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; contactos del piso: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+  <figure class="fig" data-img="mant-contactos-cartucho"></figure>
+
+  <h3>El cartucho no dispensa</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Cartridge Dispense Error</span> (Error de dispensado), o la impresora no termina de llenar el tanque sin mostrar error.</dd>
+    <dt>Causas</dt><dd>Cartucho vacío (cada cartucho dispensa de forma fiable 1 L); tapa de ventilación cerrada u obstruida; válvula de mordida sellada por resina curada; firmware desactualizado; fallo del sensor de nivel.</dd>
+    <dt>Comprobaciones</dt><dd>Peso o nivel del cartucho; tapa de ventilación abierta y sin obstrucción por dentro; la válvula se abre al apretarla.</dd>
+    <dt>Herramientas</dt><dd>Espátula de plástico de esquinas redondeadas o pinzas del Finish Kit; balanza (opcional).</dd>
+    <dt>Procedimiento autorizado</dt><dd>Actualice el firmware. Abra la tapa de ventilación y, si es necesario, aflójela. Abra la válvula sellada (<a href="#proc-limpiar-chip-cartucho">procedimiento</a>). Si la impresión no continúa, Formlabs permite verter manualmente una pequeña cantidad de resina del cartucho al tanque: retire el cartucho, desenrosque la tapa de ventilación, vierta poca resina, vuelva a colocar la tapa y reinserte el cartucho.</dd>
+    <dt>Advertencias</dt><dd>Vierta solo una pequeña cantidad para no sobrellenar el tanque. No retire la válvula de goma.</dd>
+    <dt>Prueba final</dt><dd>El tanque se llena y la impresión comienza.</dd>
+    <dt>Prevención</dt><dd>Revisar la válvula en cada cambio de cartucho; retirar el cartucho después de imprimir y guardarlo con la tapa de la válvula.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el cartucho tiene resina, la válvula se abre y el error persiste; siga además los pasos de <span class="ui">Resin Level Sensor Error</span> (<a href="#proc-recalibrar-sensor-nivel">procedimiento</a>).</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+  <figure class="fig" data-img="mant-error-dispensado"></figure>
+
+  <h3>Resina insuficiente o estimación incorrecta</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Cartridge Low</span> (Cartucho bajo) antes de imprimir; <span class="ui">Cartridge worn out</span> (Cartucho agotado); la estimación de llenado no coincide con lo que hay.</dd>
+    <dt>Causas</dt><dd>La resina estimada no alcanza para el trabajo; el cartucho ya dispensó 1 L; error de seguimiento del llenado.</dd>
+    <dt>Comprobaciones</dt><dd>Pese el cartucho: vacío pesa unos 290 g; la resina tiene una densidad aproximada de 1.1 g/mL; lleno pesa unos 1390 g.</dd>
+    <dt>Herramientas</dt><dd>Balanza.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Sustituya el cartucho antes de empezar, o toque <span class="ui">Ignore</span> y vigile la impresión para cambiar el cartucho en cuanto se agote. Si la impresora se queda sin resina, se pausa hasta que se inserte otro cartucho.</dd>
+    <dt>Advertencias</dt><dd>Una pausa larga puede dejar una línea horizontal en las piezas.</dd>
+    <dt>Prueba final</dt><dd>La impresión termina sin pausas por falta de resina.</dd>
+    <dt>Prevención</dt><dd>Revisar la resina disponible frente al volumen estimado en PreForm antes de lanzar trabajos largos.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la estimación es incorrecta de forma repetida.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Resina contaminada o con residuos</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Partículas, grumos o fragmentos visibles en el tanque; fallos repetidos; capas curadas en el fondo.</dd>
+    <dt>Causas</dt><dd>Restos de una impresión fallida; mezcla de resinas; resina devuelta al cartucho; polvo o luz ambiental.</dd>
+    <dt>Comprobaciones</dt><dd>Inspección con la herramienta del tanque; origen de la resina; coincidencia de tipo entre tanque y cartucho.</dd>
+    <dt>Herramientas</dt><dd>Herramienta del tanque, filtro de 190 µm, soporte de anillo, recipiente opaco.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-filtrar-resina">Filtre la resina</a> y limpie el tanque según el <a href="#cap-29">capítulo 29</a>. Si hubo mezcla de resinas, no la use para piezas finales; consulte el <a href="#cap-11">capítulo 11</a>.</dd>
+    <dt>Advertencias</dt><dd>No devuelva resina del tanque al cartucho. Deseche según la FDS.</dd>
+    <dt>Prueba final</dt><dd>La resina no tiene partículas y la herramienta no detecta restos.</dd>
+    <dt>Prevención</dt><dd>Un tanque por resina; tanques tapados; inspección después de cada impresión.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la contaminación reaparece sin causa aparente.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Resina caducada</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Cartridge Error</span>; resina con más de 24 meses; comportamiento de impresión anómalo.</dd>
+    <dt>Causas</dt><dd>Cartucho fuera de su fecha de caducidad.</dd>
+    <dt>Comprobaciones</dt><dd>Fechas de fabricación y caducidad en la etiqueta inferior del cartucho (calendario oficial: comprobar si la resina tiene más de 24 meses, 0.1 h).</dd>
+    <dt>Herramientas</dt><dd>Ninguna.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Deseche el cartucho caducado según la FDS y la normativa, y use uno nuevo.</dd>
+    <dt>Advertencias</dt><dd>No mezcle resina caducada con resina nueva.</dd>
+    <dt>Prueba final</dt><dd>La impresora acepta el cartucho nuevo.</dd>
+    <dt>Prevención</dt><dd>Rotación de inventario (primero en entrar, primero en salir); ver <a href="#cap-35">capítulo 35</a>.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si aparece Cartridge Error con un cartucho no caducado.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Fugas del cartucho</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Resina en la válvula, en la falda del cartucho o en el piso del cartucho dentro de la impresora.</dd>
+    <dt>Causas</dt><dd>Válvula dañada o con resina; cartucho agrietado; cartucho guardado sin la tapa protectora de la válvula o en posición no vertical.</dd>
+    <dt>Comprobaciones</dt><dd>Antes de insertar, revise si gotea (calendario oficial, 0.1 h).</dd>
+    <dt>Herramientas</dt><dd>Papel absorbente, bastoncillos, linterna.</dd>
+    <dt>Procedimiento autorizado</dt><dd>No inserte un cartucho que gotea. Limpie la resina visible en la falda con papel. Si cayó resina en el piso del cartucho dentro de la impresora, fotografíe y contacte con el soporte: la limpieza oficial del piso exige retirar la carcasa posterior.</dd>
+    <dt>Advertencias</dt><dd>La resina en el piso puede llegar a los contactos del cartucho y a la electrónica.</dd>
+    <dt>Prueba final</dt><dd>El cartucho nuevo no gotea y la impresora lo reconoce.</dd>
+    <dt>Prevención</dt><dd>Guardar vertical, con tapa de ventilación cerrada y tapa de válvula.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Siempre que haya resina dentro del piso del cartucho.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; piso del cartucho: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+
+  <h3>Resina incorrecta</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Resin Tank and Cartridge Warning</span>, <span class="ui">Resin Tank Warning</span> o <span class="ui">Cartridge Warning</span>.</dd>
+    <dt>Causas</dt><dd>El tipo de resina del tanque, del cartucho o del trabajo no coinciden.</dd>
+    <dt>Comprobaciones</dt><dd>Resina indicada en PreForm, en la etiqueta del tanque y en el cartucho.</dd>
+    <dt>Herramientas</dt><dd>Ninguna.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Inserte el tanque o el cartucho que coincide con el trabajo. Solo si el tanque está sin usar y limpio pero programado con otra resina, Formlabs permite tocar <span class="ui">Ignore</span> para reprogramarlo.</dd>
+    <dt>Advertencias</dt><dd>No ignore el aviso con un tanque usado con otra resina: contaminaría la resina.</dd>
+    <dt>Prueba final</dt><dd>La impresora inicia sin avisos de coincidencia.</dd>
+    <dt>Prevención</dt><dd>Etiquetar tanques; ver <a href="#cap-11">capítulo 11</a>.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el aviso aparece con tanque, cartucho y trabajo coincidentes.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Pigmentación irregular</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Color desigual en las piezas; pigmento asentado en el fondo del tanque.</dd>
+    <dt>Causas</dt><dd>Cartucho sin agitar; resina reposada en el tanque.</dd>
+    <dt>Comprobaciones</dt><dd>Cuándo se agitó el cartucho por última vez; sedimento al pasar la herramienta del tanque.</dd>
+    <dt>Herramientas</dt><dd>Herramienta del tanque.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Agite el cartucho antes de cada impresión (y cada 2 semanas aproximadamente si está almacenado). En el tanque, deslice suavemente la herramienta del tanque para resuspender el pigmento asentado.</dd>
+    <dt>Advertencias</dt><dd>No raspe con fuerza la película.</dd>
+    <dt>Prueba final</dt><dd>Color uniforme en la siguiente impresión.</dd>
+    <dt>Prevención</dt><dd>Registro de agitado en el calendario (<a href="#cap-26">capítulo 26</a>).</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el problema continúa con resina bien mezclada.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a>; <a href="https://formlabs.com/support/Cartridge-fullness-tracking-is-incorrect-Form-3-generation/">Formlabs — Cartridge fullness tracking is incorrect (Form 3 generation)</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/Cleaning-the-Form-3-Form-3B-cartridge-floor/">Formlabs — Cleaning the Form 3/Form 3B cartridge floor</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §4.3.5, §6.5.2 y §7.4</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s27-3">
+  <h2>27.3 Problemas del tanque</h2>
+
+  <h3>Tanque no reconocido</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Missing Resin Tank</span> con el tanque instalado.</dd>
+    <dt>Causas</dt><dd>Tanque no asentado a fondo (los tanques nuevos requieren más fuerza); chip sucio o ausente; contactos del soporte del tanque contaminados o doblados.</dd>
+    <dt>Comprobaciones</dt><dd>Tanque a ras de la parte posterior y enganchado en los rieles; chip limpio; contactos limpios y rectos; probar otro tanque.</dd>
+    <dt>Herramientas</dt><dd>Bastoncillos, IPA, linterna.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Retire y reinserte el tanque empujándolo con firmeza. <a href="#proc-limpiar-contactos-tanque">Limpie los contactos y el chip</a>.</dd>
+    <dt>Advertencias</dt><dd>No doble ni enderece los contactos.</dd>
+    <dt>Prueba final</dt><dd>La pantalla confirma el tanque y su resina.</dd>
+    <dt>Prevención</dt><dd>Limpieza mensual de contactos; evitar resina en el soporte del tanque.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el error persiste con varios tanques o hay contactos dañados.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Película deteriorada o perforada</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Cortes, surcos o perforaciones; mancha transparente por resina atrapada entre las capas; cinta VHB que se despega del marco o de la película; resina bajo el tanque.</dd>
+    <dt>Causas</dt><dd>Herramientas afiladas o metálicas; raspado con fuerza; fallos de impresión; degradación de la cinta VHB por resinas químicamente agresivas o por superar la vida máxima.</dd>
+    <dt>Comprobaciones</dt><dd>Inspección del interior y de la película inferior; resina en el portarrodillos o la ventana óptica.</dd>
+    <dt>Herramientas</dt><dd>Linterna, herramienta del tanque, papel absorbente.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Retire el tanque de servicio de inmediato y deséchelo según la FDS (<a href="https://formlabs.com/support/Disposing-of-resin-tanks/">Disposing of resin tanks</a>). Si hubo resina bajo el tanque, <a href="#proc-inspeccion-externa-lpu">inspeccione el bastidor de la LPU</a> y limpie según la guía de derrames.</dd>
+    <dt>Advertencias</dt><dd>No intente imprimir esquivando el daño. La resina solo llega a la impresora si fallan las dos capas, pero un tanque dañado puede derramar en cualquier momento.</dd>
+    <dt>Prueba final</dt><dd>Tanque nuevo instalado; ventana óptica y portarrodillos sin resina.</dd>
+    <dt>Prevención</dt><dd>Usar solo la herramienta del tanque; respetar la vida máxima por resina.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la resina llegó a la cavidad, al interior de la LPU o a la electrónica.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span> (retirar tanque); <span class="tag nivel-tec">Técnico capacitado</span> (inspección LPU); derrame extenso: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+
+  <h3>Resina adherida y residuos curados</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Capas o trozos curados pegados a la película; fragmentos flotando; <span class="ui">Mixer Check Failure</span> al inicio.</dd>
+    <dt>Causas</dt><dd>Impresión fallida; piezas desprendidas; resina expuesta a la luz.</dd>
+    <dt>Comprobaciones</dt><dd>Inspección con la herramienta del tanque.</dd>
+    <dt>Herramientas</dt><dd>Herramienta del tanque, malla de limpieza, filtro de 190 µm.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Siga el <a href="#cap-29">capítulo 29</a>: retirada manual, malla de limpieza y filtrado.</dd>
+    <dt>Advertencias</dt><dd>Nunca use herramientas metálicas ni limpie el interior de la película con IPA.</dd>
+    <dt>Prueba final</dt><dd>El fondo se siente liso con la herramienta.</dd>
+    <dt>Prevención</dt><dd>Inspección después de cada impresión.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la película quedó dañada.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Opacidad de la película</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>La película se ve más clara, más turbia o con marcas.</dd>
+    <dt>Causas</dt><dd><strong>Pulido normal</strong>: el roce entre las dos capas hace la película más transparente que la de un tanque nuevo; no daña ni afecta la calidad. <strong>Contaminación</strong>: huellas o resina en la cara inferior. <strong>Resina entre capas</strong>: mancha transparente localizada.</dd>
+    <dt>Comprobaciones</dt><dd>Limpie la cara inferior y vuelva a observar; busque manchas con bordes definidos.</dd>
+    <dt>Herramientas</dt><dd>PEC*PAD, IPA.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-limpiar-pelicula-inferior">Limpie la película inferior</a>. Si hay resina entre capas, retire el tanque de servicio.</dd>
+    <dt>Advertencias</dt><dd>No limpie el interior de la película con solventes.</dd>
+    <dt>Prueba final</dt><dd>Película inferior limpia y sin manchas localizadas.</dd>
+    <dt>Prevención</dt><dd>Sujetar el tanque por las asas; no tocar la película.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si duda entre pulido y daño.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Rayaduras</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Rayas visibles en la película; defectos en la zona rayada.</dd>
+    <dt>Causas</dt><dd>Raspado, restos atrapados, desgaste.</dd>
+    <dt>Comprobaciones</dt><dd>Ubicación de las rayas frente a la posición de las piezas.</dd>
+    <dt>Herramientas</dt><dd>PreForm.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Con desgaste moderado, use <span class="ui">Layout</span> en PreForm para alejar las piezas de la zona rayada. Si afecta la calidad, sustituya el tanque.</dd>
+    <dt>Advertencias</dt><dd>Una raya profunda puede ser un surco: trátelo como película perforada.</dd>
+    <dt>Prueba final</dt><dd>Piezas sin defectos en la nueva posición.</dd>
+    <dt>Prevención</dt><dd>Herramienta del tanque y filtrado tras cada fallo.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si aparecen rayas sin causa aparente (posible contaminación de rodillos).</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+
+  <h3>Mezclador mal colocado o «Mixer Check Failure»</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Mezclador fuera de su alojamiento; <span class="ui">Mixer Check Failure</span>; Error 169.</dd>
+    <dt>Causas</dt><dd>Resina curada en la película o en la plataforma; mezclador mal orientado; la impresora pierde la posición del mezclador; acoplador que no se levanta o sensor del acoplador dañado (Error 169).</dd>
+    <dt>Comprobaciones</dt><dd>Película y plataforma con la herramienta del tanque; orientación (brazos a la izquierda, imanes abajo); otro mezclador u otro tanque.</dd>
+    <dt>Herramientas</dt><dd>Herramienta del tanque.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-reasentar-mezclador">Reasiente el mezclador</a>; actualice el firmware; ejecute la calibración del sensor del mezclador (<a href="#s25-5">25.5</a>).</dd>
+    <dt>Advertencias</dt><dd>El desacople es una protección de la película: no fuerce el mezclador.</dd>
+    <dt>Prueba final</dt><dd>La comprobación del mezclador termina sin mensajes.</dd>
+    <dt>Prevención</dt><dd>Inspección del tanque antes de cada impresión.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Error 169 persistente (posible sustitución del motor del acoplador).</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; calibración: <span class="tag nivel-tec">Técnico capacitado</span>.</dd>
+  </dl>
+
+  <h3>Fugas del tanque y sobrellenado</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Resina fuera del tanque; <span class="ui">Resin tank overfilled</span> (tanque sobrellenado).</dd>
+    <dt>Causas</dt><dd>Película perforada o cinta VHB despegada; tanque inclinado más de 5–10° al transportarlo; sobrellenado manual; flotador bloqueado o LevelSense dañado (aviso falso de sobrellenado).</dd>
+    <dt>Comprobaciones</dt><dd>Integridad de la película y de la cinta; flotador libre; placa LevelSense sin daños.</dd>
+    <dt>Herramientas</dt><dd>Jeringa o vaso desechable, recipiente opaco, papel absorbente, agua jabonosa.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Sobrellenado: retire resina con una jeringa o un vaso pequeño y guárdela en un recipiente separado. Derrame: cancele la impresión, retire plataforma, cartucho y tanque, fotografíe y limpie según la guía oficial de derrames (<a href="#s25-9">25.9</a>, <a href="#s25-10">25.10</a>).</dd>
+    <dt>Advertencias</dt><dd>Si no puede limpiar de inmediato, mantenga la cubierta cerrada. Deje secar todo antes de reconectar.</dd>
+    <dt>Prueba final</dt><dd>Sin resina fuera del tanque; nivel correcto; sin avisos.</dd>
+    <dt>Prevención</dt><dd>Transportar el tanque nivelado y tapado; respetar la vida del tanque.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Derrame en la cavidad, la torre Z, la LPU o la electrónica: la limpieza de un derrame extenso implica retirar componentes (<a href="https://formlabs.com/support/Cleaning-after-an-extensive-resin-spill-Form-3-Form-3B/">Cleaning after an extensive resin spill</a>).</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; derrame extenso: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+
+  <h3>Errores del tensor</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Error 137, 147, 148 o 186; <span class="ui">Tank Tensioner Failed</span>; <code>PR_ERROR_TENSIONER_FAIL_TO_SLACKOUT</code>.</dd>
+    <dt>Causas</dt><dd>Tanque dañado o con la película estirada al máximo (186); tensor mal instalado o desgastado; motor o sensor del tensor desconectado o averiado.</dd>
+    <dt>Comprobaciones</dt><dd>Probar con otro tanque; versión de firmware.</dd>
+    <dt>Herramientas</dt><dd>Otro tanque; cámara para grabar el tensor durante el preimpreso.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Pruebe otro tanque, reinicie y actualice el firmware. Si funciona con otro tanque, deseche el original.</dd>
+    <dt>Advertencias</dt><dd>No intervenga el tensor ni sus cables.</dd>
+    <dt>Prueba final</dt><dd>La impresión inicia sin error del tensor.</dd>
+    <dt>Prevención</dt><dd>Respetar la vida máxima del tanque.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el error se repite con varios tanques; envíe un vídeo del tensor durante el preimpreso y los registros.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; tensor: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/LFS-resin-tank-damage-and-wear/">Formlabs — LFS resin tank damage and wear</a>; <a href="https://formlabs.com/support/Inspecting-and-cleaning-resin-tanks-Form-3/">Formlabs — Inspecting and cleaning resin tanks (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s27-4">
+  <h2>27.4 Problemas mecánicos</h2>
+
+  <h3>Plataforma no reconocida o mal colocada</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>La impresora no detecta la plataforma insertada correctamente.</dd>
+    <dt>Causas</dt><dd>Error de firmware; émbolo de detección roto; plataforma defectuosa (asa dañada donde toca el émbolo); fin de carrera del eje Z averiado; palanca de bloqueo sin cerrar.</dd>
+    <dt>Comprobaciones</dt><dd>Plataforma deslizada a fondo en el carro y palanca bajada; firmware actualizado; con la impresora inactiva, empuje a mano el émbolo de detección: si la impresora detecta una plataforma, el problema es la plataforma.</dd>
+    <dt>Herramientas</dt><dd>Ninguna.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Actualice o reinstale el firmware. Si el problema es la plataforma, revise el asa y sustituya la plataforma si está dañada.</dd>
+    <dt>Advertencias</dt><dd>Formlabs documenta una opción para desactivar la detección de la plataforma cuando el sensor está roto. En el laboratorio <strong>no se desactiva</strong>: se deriva a <span class="tag nivel-srv">Servicio especializado</span>. No ajuste los tornillos del bloqueo sin consultar al soporte.</dd>
+    <dt>Prueba final</dt><dd>La pantalla reconoce la plataforma al insertarla.</dd>
+    <dt>Prevención</dt><dd>Mantener sin resina el asa y el carro; no forzar la palanca.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si al empujar el émbolo la impresora no detecta nada (émbolo o sensor roto).</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span> (comprobaciones); <span class="tag nivel-srv">Servicio especializado</span> (sensor).</dd>
+  </dl>
+  <figure class="fig" data-img="mant-sensor-plataforma"></figure>
+
+  <h3>El carro de la plataforma o la LPU no se mueven («Motors Jammed»)</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Motors Jammed</span> (Motores atascados) o <code>MOTOR_MOVE_OUT_OF_BOUNDS</code>; brazo de la plataforma o bastidor de la LPU inmóviles; eje Z bloqueado.</dd>
+    <dt>Causas</dt><dd>Un objeto en el recorrido de una pieza móvil; resina u objetos en los rieles posteriores o en el fin de carrera izquierdo; plataforma o tanque mal colocados; husillo contaminado.</dd>
+    <dt>Comprobaciones</dt><dd>Abra la cubierta e inspeccione la plataforma y la LPU; mire dentro de la cavidad y a lo largo de los rieles de la parte posterior, en especial el fin de carrera del lado izquierdo.</dd>
+    <dt>Herramientas</dt><dd>Linterna, papel absorbente.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Desconecte, retire las obstrucciones visibles y reinserte la plataforma y el tanque. Si hay restos en los husillos, <a href="#proc-inspeccionar-husillos">inspecciónelos</a>.</dd>
+    <dt>Advertencias</dt><dd>Peligro de aplastamiento: no meta las manos con la impresora conectada. No mueva a mano el bastidor de la LPU ni el carro con la impresora encendida.</dd>
+    <dt>Prueba final</dt><dd>La impresora inicializa y mueve los ejes sin error.</dd>
+    <dt>Prevención</dt><dd>No dejar objetos dentro de la cavidad; limpiar derrames a tiempo.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el error persiste sin obstrucciones visibles o hay resina en el motor Z o sus rodamientos.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; husillos: <span class="tag nivel-tec">Técnico capacitado</span>.</dd>
+  </dl>
+  <figure class="fig" data-img="mant-error-motores"></figure>
+
+  <h3>Ruidos</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Chasquidos, chirridos o golpes durante la impresión o al recoger el mezclador.</dd>
+    <dt>Causas</dt><dd>Grasa contaminada por el residuo negro de la tuerca antijuego del husillo X; falta de lubricante; chasquidos del bastidor de la LPU al recoger el mezclador (Formlabs indica actualizar el firmware); objetos en el recorrido.</dd>
+    <dt>Comprobaciones</dt><dd>Grabe el ruido y anote en qué fase ocurre; <a href="#proc-inspeccionar-husillos">gire a mano los husillos</a>; versión de firmware.</dd>
+    <dt>Herramientas</dt><dd>Kit de limpieza del husillo X, grasa de litio, papel absorbente.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Actualice el firmware. <a href="#proc-limpiar-lubricar-husillo-x">Limpie y lubrique el husillo X</a> si hay residuo negro o falta grasa.</dd>
+    <dt>Advertencias</dt><dd>No use lubricantes de impresoras FDM ni sprays.</dd>
+    <dt>Prueba final</dt><dd>La LPU se mueve sin ruidos durante la inicialización y la impresión.</dd>
+    <dt>Prevención</dt><dd>Inspección trimestral de husillos.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Ruidos que continúan después de limpiar y lubricar, o ruidos de golpes metálicos.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>Movimiento irregular y capas desplazadas en X</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Las capas se desplazan a la izquierda o a la derecha a mitad de la impresión; mala alineación entre capas; parte del modelo sobresale del borde de la plataforma. Afecta por igual a todos los modelos del trabajo.</dd>
+    <dt>Causas</dt><dd>Tuerca antijuego (ABL) desgastada; contaminación del husillo X; problema de calibración de la LPU.</dd>
+    <dt>Comprobaciones</dt><dd>Confirme que el desplazamiento es solo en X (izquierda-derecha). Desplazamientos en Y o errores dimensionales en Z tienen otras causas (<a href="#cap-28">capítulo 28</a>).</dd>
+    <dt>Herramientas</dt><dd>Kit de limpieza del husillo X, grasa de litio.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-limpiar-lubricar-husillo-x">Limpie y lubrique el husillo X</a>; si persiste, repita el procedimiento.</dd>
+    <dt>Advertencias</dt><dd>La sustitución del conjunto del motor X no se hace en el laboratorio.</dd>
+    <dt>Prueba final</dt><dd>Impresión de prueba sin desplazamientos.</dd>
+    <dt>Prevención</dt><dd>Inspección trimestral del husillo X.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el husillo no queda limpio o el desplazamiento persiste tras varias limpiezas (posible sustitución del conjunto del motor X).</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span>; motor X: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+  <figure class="fig" data-img="mant-desplazamiento-capas-x"></figure>
+
+  <h3>Mezclador bloqueado (Error 169)</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Error 169; el mezclador no se acopla aunque el tanque esté limpio.</dd>
+    <dt>Causas</dt><dd>El acoplador del mezclador no pudo levantarse; sensor del acoplador dañado.</dd>
+    <dt>Comprobaciones</dt><dd>Firmware; otro mezclador u otro tanque; calibración del sensor del mezclador.</dd>
+    <dt>Herramientas</dt><dd>Guía oficial de inspección del acoplador (<a href="https://drive.google.com/file/d/1dm5eqMel2dDrQMdFg4cpyZ_BmpTiFsYa/view">versión en español</a>).</dd>
+    <dt>Procedimiento autorizado</dt><dd>Siga los pasos de <a href="#s25-5">25.5</a>. Inspeccione el acoplador solo con la guía oficial.</dd>
+    <dt>Advertencias</dt><dd>No desmonte el bastidor de la LPU.</dd>
+    <dt>Prueba final</dt><dd>La calibración del sensor del mezclador termina sin desacoples.</dd>
+    <dt>Prevención</dt><dd>Mantener el tanque y la plataforma sin resina curada.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el Error 169 persiste (posible sustitución del motor del acoplador).</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span>; motor del acoplador: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+
+  <h3>Error de calibración del eje Z (Error 310 o 311)</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Error 310 o 311 durante la calibración del eje Z.</dd>
+    <dt>Causas</dt><dd>Resina curada en la plataforma o bajo la superficie de impresión de la Build Platform 2; ligera inclinación de la plataforma, del bastidor de la LPU o del portarrodillos.</dd>
+    <dt>Comprobaciones</dt><dd>Plataforma completamente limpia; en la Build Platform 2, superficie desmontada y limpia por debajo, bien asentada.</dd>
+    <dt>Herramientas</dt><dd>Rasqueta, IPA, Form Wash.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-limpiar-plataforma">Limpie la plataforma</a>, repita la calibración (ver <a href="#cap-24">capítulo 24</a>) y pruebe otra plataforma si la hay.</dd>
+    <dt>Advertencias</dt><dd>No ajuste la plataforma ni el portarrodillos.</dd>
+    <dt>Prueba final</dt><dd>La calibración termina sin error.</dd>
+    <dt>Prevención</dt><dd>Limpieza completa de la Build Platform 2 al cambiar de resina.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la calibración sigue fallando.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>Impresora inclinada</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>La pantalla pide nivelar la impresora; <span class="ui">Resin Level Sensor Error</span> recurrente.</dd>
+    <dt>Causas</dt><dd>Superficie irregular; impresora movida; patas niveladoras desajustadas.</dd>
+    <dt>Comprobaciones</dt><dd><span class="ui">Settings › Printer Leveling</span> (Ajustes › Nivelación).</dd>
+    <dt>Herramientas</dt><dd>Herramienta de nivelación de la impresora.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Siga las indicaciones de la pantalla y ajuste las patas con la herramienta de nivelación.</dd>
+    <dt>Advertencias</dt><dd>Retire el tanque antes de mover la impresora.</dd>
+    <dt>Prueba final</dt><dd>La pantalla indica que la impresora está nivelada.</dd>
+    <dt>Prevención</dt><dd>Mesa firme y nivelada; comprobar tras cualquier movimiento.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si no se logra nivelar.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span></dd>
+  </dl>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Build-platform-not-detected-Form-3/">Formlabs — Build platform not detected (Form 3 generation)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/X-axis-layer-shifting-Form-3-generation/">Formlabs — X-axis layer shifting (Form 3 generation)</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/Leveling-Formlabs-SLA-printers/">Formlabs — Leveling Formlabs SLA printers</a>; vídeo <a href="https://www.youtube.com/watch?v=VC2BHcu78PI">Formlabs Support — Signs Your X-Axis Needs Maintenance</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s27-5">
+  <h2>27.5 Problemas ópticos</h2>
+
+  <h3>Defectos localizados</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Agujeros, cortes, zonas sin curar o marcas que aparecen siempre en la misma posición de la plataforma.</dd>
+    <dt>Causas</dt><dd>Contaminación de la ventana óptica; huellas o resina en la película inferior del tanque; película dañada; resina curada en el tanque; contaminación bajo la ventana o en la LPU.</dd>
+    <dt>Comprobaciones</dt><dd>En este orden: película inferior, interior del tanque, ventana óptica, otro tanque.</dd>
+    <dt>Herramientas</dt><dd>PEC*PAD, IPA ≥ 90 %, linterna, pera de aire, herramienta del tanque.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-limpiar-pelicula-inferior">Limpie la película inferior</a>, <a href="#proc-inspeccionar-tanque">inspeccione el tanque</a> e <a href="#proc-inspeccionar-ventana-optica">inspeccione la ventana óptica</a>.</dd>
+    <dt>Advertencias</dt><dd>No intente limpiar bajo la ventana ni dentro de la LPU.</dd>
+    <dt>Prueba final</dt><dd>Impresión de prueba con piezas en la zona afectada sin defectos.</dd>
+    <dt>Prevención</dt><dd>Inspección mensual de la ventana; sujetar el tanque por las asas.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el defecto persiste con la ventana limpia y otro tanque; envíe fotos iluminadas de la ventana.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>Polvo o manchas en la ventana óptica</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Partículas o manchas visibles con luz rasante; falta de adherencia; defectos difusos.</dd>
+    <dt>Causas</dt><dd>Polvo ambiental; huellas; goteo de resina; uso de aire comprimido en lata (residuo de propelente).</dd>
+    <dt>Comprobaciones</dt><dd>Luz rasante desde los bordes izquierdo, frontal y derecho.</dd>
+    <dt>Herramientas</dt><dd>Pera de aire, PEC*PAD, IPA ≥ 90 % no reciclado.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-limpiar-ventana-optica-seco">Limpieza en seco</a>; si no basta, <a href="#proc-limpiar-ventana-optica-humedo">limpieza con IPA</a>.</dd>
+    <dt>Advertencias</dt><dd>Solo IPA: otros productos degradan el recubrimiento antirreflectante. No toque los rodillos.</dd>
+    <dt>Prueba final</dt><dd>Ventana limpia con luz rasante; impresión de prueba correcta.</dd>
+    <dt>Prevención</dt><dd>Cubierta cerrada; sala con poco polvo; limpieza mensual.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Vetas que no desaparecen, rayas o contaminación por debajo.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="mant-ventana-iluminacion"></figure>
+    <figure class="fig" data-img="mant-ventana-limpieza-ipa"></figure>
+  </div>
+
+  <h3>Problemas de exposición</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Piezas que no se adhieren, características sin desarrollar, superficies con «rashing» (marcas en forma de sarpullido) o sobrecurado.</dd>
+    <dt>Causas</dt><dd>Superficies ópticas sucias; resina fría (inicio con <span class="ui">Start Now</span>); tanque desgastado; ajustes de PreForm; resina inadecuada para el ajuste.</dd>
+    <dt>Comprobaciones</dt><dd>Ventana y película limpias; temperatura de la resina; estado del tanque; ajustes del trabajo.</dd>
+    <dt>Herramientas</dt><dd>Las de limpieza óptica; PreForm.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Limpie las superficies ópticas y deje que la impresora alcance la temperatura automática. Para la causa por defecto, use la biblioteca del <a href="#cap-28">capítulo 28</a>.</dd>
+    <dt>Advertencias</dt><dd>La potencia y la calibración del láser no son ajustables por el usuario.</dd>
+    <dt>Prueba final</dt><dd>Impresión de prueba de Formlabs correcta.</dd>
+    <dt>Prevención</dt><dd>Programa mensual de la ventana óptica; no forzar el inicio en frío.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si los defectos persisten con superficies limpias, tanque nuevo y ajustes por defecto.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span> / <span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>Posibles errores de la LPU</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Error 61 (archivo no legible), 67 o 68 (sin comunicación con la LPU), 200 (fusible interno disparado por un componente de la LPU), 246 (comunicación con la LPU); mensaje de error de inicialización tras sustituir la LPU.</dd>
+    <dt>Causas</dt><dd>Versiones incompatibles de PreForm y firmware o archivo dañado (61); problemas de calibración de la LPU; cable plano dañado; fallo de alimentación o de la LPU.</dd>
+    <dt>Comprobaciones</dt><dd>Versiones de PreForm y firmware; con la LPU en el centro (<span class="ui">Motor Moves</span>) y la impresora desconectada, inspección visual del cable plano visible en el lado derecho del bastidor.</dd>
+    <dt>Herramientas</dt><dd>Linterna, cámara.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-subir-registros-diagnostico">Suba los registros</a>; actualice firmware y PreForm; para el 61, regenere el archivo (gire o desplace el modelo y vuelva a generar soportes) y envíelo por USB si es posible; <a href="#proc-restablecimiento-fabrica">restablecimiento de fábrica</a> si lo indica el capítulo 31. La rutina <span class="ui">LPU Replacement</span> sin sustituir la LPU solo se ejecuta si el soporte la indica.</dd>
+    <dt>Advertencias</dt><dd>No abra la LPU ni reasiente sus cables: la guía oficial para el Error 200 exige liberar la LPU de su alojamiento, lo que en el laboratorio es Servicio especializado.</dd>
+    <dt>Prueba final</dt><dd>La impresora inicializa y completa una impresión de prueba sin errores.</dd>
+    <dt>Prevención</dt><dd>Mantener PreForm y firmware actualizados; proteger el bastidor de derrames.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Siempre que el error se repita o el cable esté dañado. Formlabs vende la LPU de repuesto y el cable plano.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span> (diagnóstico); <span class="tag nivel-srv">Servicio especializado</span> (LPU y cable).</dd>
+  </dl>
+  <figure class="fig" data-img="mant-cable-plano-lpu"></figure>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Diagnosing-a-print-failure/">Formlabs — Diagnosing a print failure</a>; <a href="https://formlabs.com/support/Non-Adherence/">Formlabs — Non-adherence</a>; <a href="https://formlabs.com/support/Rashing/">Formlabs — Rashing</a>; <a href="https://formlabs.com/support/Maintaining-Resin-Temperature/">Formlabs — Maintaining resin temperature</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s27-6">
+  <h2>27.6 Problemas eléctricos y de software</h2>
+
+  <h3>La impresora no enciende</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Pantalla completamente oscura; no se oyen ventiladores; el logotipo de la carcasa frontal no se ilumina.</dd>
+    <dt>Causas</dt><dd>Toma o cable de alimentación defectuosos; fuente de alimentación, placa base o módulo SOM averiados; pantalla desconectada o dañada.</dd>
+    <dt>Comprobaciones</dt><dd>Pruebe otra toma y, si hay, otro cable oficial. Escuche los ventiladores y mire si se ilumina el logotipo inferior izquierdo de la carcasa frontal. Si suenan los ventiladores pero la pantalla no enciende, observe si la LPU se desplaza al centro de la cavidad.</dd>
+    <dt>Herramientas</dt><dd>Otra toma; cable de repuesto oficial.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Solo las comprobaciones anteriores y la <a href="#proc-inspeccion-electrica-visual">inspección eléctrica visual</a>.</dd>
+    <dt>Advertencias</dt><dd>No abra la impresora ni revise la fuente o las placas. Reasentar o sustituir el cable de la pantalla exige retirar carcasas.</dd>
+    <dt>Prueba final</dt><dd>La impresora arranca y muestra la pantalla de inicio.</dd>
+    <dt>Prevención</dt><dd>SAI y cables protegidos (<a href="#s25-15">25.15</a>).</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si no funciona con ninguna toma; si la LPU se mueve pero la pantalla no enciende (pantalla o su cable); si la LPU no se mueve.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span> (comprobaciones); <span class="tag nivel-srv">Servicio especializado</span> (reparación).</dd>
+  </dl>
+
+  <h3>Se queda en el logotipo o en la inicialización</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>La barra de carga del logotipo no avanza; mensaje <span class="ui">Initializing Printer</span> indefinido; <span class="ui">An unknown error was detected during printer initialization</span>.</dd>
+    <dt>Causas</dt><dd>Firmware o datos de calibración dañados; problema con el cable plano de la LPU (sobre todo tras sustituir la LPU); una operación de arranque que tarda más de lo previsto.</dd>
+    <dt>Comprobaciones</dt><dd>Con el tanque retirado, inspección visual del cable plano de la LPU.</dd>
+    <dt>Herramientas</dt><dd>Linterna; clip para el botón de restablecimiento.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Actualice el firmware si la impresora llega a conectarse; si la barra no se llena, <a href="#proc-restablecimiento-fabrica">restablezca los valores de fábrica</a>.</dd>
+    <dt>Advertencias</dt><dd>Reasentar o sustituir el cable de la LPU es Servicio especializado.</dd>
+    <dt>Prueba final</dt><dd>La impresora completa la inicialización.</dd>
+    <dt>Prevención</dt><dd>No desconectar durante las actualizaciones.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el restablecimiento no resuelve el problema o el cable parece dañado.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>La pantalla no responde o se ve mal</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Pantalla táctil que no responde; parpadeo o imagen corrida en horizontal; pantalla atenuada; imágenes superpuestas; esquinas más oscuras o claras; líneas verticales.</dd>
+    <dt>Causas</dt><dd>Fallo transitorio; pantalla o cable de pantalla dañados; con líneas verticales y sin respuesta, posible daño del módulo SOM.</dd>
+    <dt>Comprobaciones</dt><dd>Reinicie (desconectar y conectar) y confirme que los motores se mueven al inicializar.</dd>
+    <dt>Herramientas</dt><dd>Cámara para grabar un vídeo de la pantalla.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Reinicio. Para controlar la impresora mientras tanto, use PreForm o Dashboard (<a href="#cap-32">capítulo 32</a>).</dd>
+    <dt>Advertencias</dt><dd>El cable de la pantalla pasa bajo la carcasa lateral derecha: no lo intervenga.</dd>
+    <dt>Prueba final</dt><dd>La pantalla responde con normalidad.</dd>
+    <dt>Prevención</dt><dd>Limpieza de la pantalla solo con microfibra y limpiacristales en el paño.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si persiste tras el reinicio; adjunte un vídeo del comportamiento.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; reparación: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+
+  <h3>Conexión perdida</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>PreForm no encuentra la impresora; errores de Wi-Fi (<span class="ui">Invalid network key</span>, <span class="ui">Connection failed</span>).</dd>
+    <dt>Causas</dt><dd>Contraseña incorrecta; red que no permite el equipo; cable dañado; ajustes perdidos tras un restablecimiento.</dd>
+    <dt>Comprobaciones</dt><dd>Cable USB o Ethernet; configuración de red con el administrador de red de la institución.</dd>
+    <dt>Herramientas</dt><dd>Cable USB o Ethernet.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Ver el <a href="#cap-32">capítulo 32</a>. Use USB para enviar trabajos mientras se resuelve.</dd>
+    <dt>Advertencias</dt><dd>Respete las políticas de seguridad informática de la institución.</dd>
+    <dt>Prueba final</dt><dd>PreForm detecta la impresora y envía un trabajo.</dd>
+    <dt>Prevención</dt><dd>Documentar la configuración de red.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la impresora no conecta por ninguna vía.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>Problemas de firmware</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd>Actualización incompleta; pantalla congelada durante o después de actualizar; Error 131 (reprogramación de la placa LevelSense).</dd>
+    <dt>Causas</dt><dd>Interrupción de la alimentación o de la conexión durante la actualización; incompatibilidad de versiones.</dd>
+    <dt>Comprobaciones</dt><dd>Versión instalada frente a la última publicada (<a href="https://formlabs.com/support/Firmware-Release-Notes/">notas de la versión del firmware</a>).</dd>
+    <dt>Herramientas</dt><dd>PreForm actualizado; cable USB.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Si la pantalla se congela, apague y encienda (desconectar y conectar). Vuelva a actualizar desde <span class="ui">Settings › System › Firmware Update</span> o desde PreForm. El Error 131 suele resolverse con la última versión.</dd>
+    <dt>Advertencias</dt><dd>No desconecte durante la actualización.</dd>
+    <dt>Prueba final</dt><dd>La pantalla muestra la versión nueva y la impresora inicializa.</dd>
+    <dt>Prevención</dt><dd>Actualizar con SAI y conexión estable.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si la actualización falla repetidamente.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>Impresión interrumpida</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Reset While Printing</span> (Error 293); <span class="ui">Failed to start print</span>; Error 1; Error 345.</dd>
+    <dt>Causas</dt><dd>Corte de energía o cable suelto (293); causas indeterminadas, a veces daño en la placa base (Failed to start print); error general (1); error inesperado al iniciar (345).</dd>
+    <dt>Comprobaciones</dt><dd>Cable de alimentación y toma; historial de cortes; conexión con la computadora; tanque fuera de su vida máxima.</dd>
+    <dt>Herramientas</dt><dd>Otra toma; SAI.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Reinicie; actualice PreForm y firmware; borre el archivo FORM y el trabajo de la impresora, vuelva a generarlo y súbalo por otra vía; pruebe otro tanque; restablecimiento de fábrica si persiste. La impresión interrumpida no se reanuda: limpie el tanque antes de reintentar (<a href="#cap-29">capítulo 29</a>).</dd>
+    <dt>Advertencias</dt><dd>No inicie otra impresión sin comprobar que el tanque está libre de restos.</dd>
+    <dt>Prueba final</dt><dd>La impresión inicia y termina sin errores.</dd>
+    <dt>Prevención</dt><dd>SAI dimensionado para 200 W de pico.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Reinicios inesperados sin corte de energía; errores repetidos.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+  </dl>
+
+  <h3>Temperatura</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Heater Error</span> (no alcanza 30 °C en 60 minutos); <span class="ui">Calibration Error</span> durante la calibración del nivel; precalentamiento muy largo.</dd>
+    <dt>Causas</dt><dd>Sala fría o corriente de aire frío; rejilla posterior obstruida; cubierta abierta; avería del calentador o del ventilador.</dd>
+    <dt>Comprobaciones</dt><dd>Sala entre 18 y 28 °C; rejilla libre; cubierta cerrada.</dd>
+    <dt>Herramientas</dt><dd>Termómetro ambiental.</dd>
+    <dt>Procedimiento autorizado</dt><dd><a href="#proc-verificar-calentamiento">Verifique el calentamiento</a> y reintente la impresión.</dd>
+    <dt>Advertencias</dt><dd>No retire carcasas para revisar el calentador.</dd>
+    <dt>Prueba final</dt><dd>Inicio automático en el tiempo normal de precalentamiento.</dd>
+    <dt>Prevención</dt><dd>Control de la temperatura de la sala.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el error persiste en un entorno dentro de rango; suba los registros.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-op">Operador</span>; calentador: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+
+  <h3>Reconocimiento y comunicación de subsistemas</h3>
+  <dl class="kv">
+    <dt>Síntoma</dt><dd><span class="ui">Force Sensor Timeout</span> (no detiene la impresión; la impresora despega más despacio); <span class="ui">An unknown error has occurred</span> repetido.</dd>
+    <dt>Causas</dt><dd>Sensor de fuerza del eje Z que no responde; problemas de firmware.</dd>
+    <dt>Comprobaciones</dt><dd>Versión de firmware; frecuencia del mensaje.</dd>
+    <dt>Herramientas</dt><dd>PreForm actualizado.</dd>
+    <dt>Procedimiento autorizado</dt><dd>Actualice el firmware; suba los registros.</dd>
+    <dt>Advertencias</dt><dd>Formlabs publica una guía para reasentar el cable del sensor de fuerza: en el laboratorio es Servicio especializado.</dd>
+    <dt>Prueba final</dt><dd>El mensaje no reaparece.</dd>
+    <dt>Prevención</dt><dd>Firmware al día.</dd>
+    <dt>Cuándo pedir soporte</dt><dd>Si el mensaje persiste tras actualizar.</dd>
+    <dt>Nivel</dt><dd><span class="tag nivel-tec">Técnico capacitado</span>; cable: <span class="tag nivel-srv">Servicio especializado</span>.</dd>
+  </dl>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Printer-does-not-boot-up-Form-3/">Formlabs — Printer does not turn on (Form 3 generation)</a>; <a href="https://formlabs.com/support/Display-and-touchscreen-issues-Form-3/">Formlabs — Display and touchscreen issues (Form 3 generation)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA)</a>; <a href="https://formlabs.com/support/Choosing-an-Uninterruptible-Power-Supply-UPS-for-your-Formlabs-printer/">Formlabs — Choosing a UPS</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s27-7">
+  <h2>27.7 Form Wash y Form Cure</h2>
+  <p>Pasos generales de Formlabs para ambos equipos: actualizar el firmware; apagar con el interruptor posterior (o desenchufar) y esperar al menos 30 segundos antes de volver a encender (el manual de la Form Wash 2.ª gen. indica al menos 10 segundos para un reinicio completo); reinstalar el firmware si persiste. Para abrir un caso, envíe fotos del código de error y vídeos del equipo, indique el contexto, la frecuencia y los pasos ya intentados.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Problemas frecuentes de la Form Wash y la Form Cure</caption>
+    <thead><tr><th>Equipo</th><th>Síntoma</th><th>Procedimiento autorizado</th><th>Escalar si…</th></tr></thead>
+    <tbody>
+      <tr><td>Form Wash</td><td><span class="ui">Motor(s) Jammed</span>: el ascensor no baja</td><td>Desenchufe, levante el ascensor a mano hasta arriba, enchufe, retire la cubeta, presione los bordes de la tapa interna hasta que quede a ras (bajo las pestañas de la bisagra) y reinserte la cubeta.</td><td>Sigue atascado sin obstrucciones visibles.</td></tr>
+      <tr><td>Form Wash</td><td>Ruidos del rotor</td><td>Deslice suavemente la cubeta hacia adelante respecto a la base para alinearla.</td><td>Persiste: posible sustitución del rotor (repuesto oficial).</td></tr>
+      <tr><td>Form Wash</td><td>La tapa externa no cierra</td><td>Revise la bisagra y la junta de la tapa externa.</td><td>Bisagra rota.</td></tr>
+      <tr><td>Form Wash</td><td>Piezas pegajosas tras el lavado</td><td><a href="#proc-medir-solvente-form-wash">Mida el solvente</a> y sustitúyalo si está saturado.</td><td>Persiste con solvente nuevo (revisar tiempos en el <a href="#cap-21">capítulo 21</a>).</td></tr>
+      <tr><td>Form Wash</td><td>Piezas dañadas en el lavado</td><td>Use la cesta para piezas delicadas; en 2.ª gen., velocidad baja (<span class="ui">Speed Low</span>).</td><td>—</td></tr>
+      <tr><td>Form Cure</td><td>Errores 1, 2, 3, 100, 101, 102, 200, 201 (2.ª gen.)</td><td>Pasos generales (firmware y reinicio).</td><td>Persisten.</td></tr>
+      <tr><td>Form Cure</td><td>Error 202 o 203: sobretemperatura (2.ª gen.)</td><td>203: desenchufe y deje enfriar por completo. 202: compruebe que el ventilador funciona y que las entradas de aire no tienen polvo.</td><td>Persisten; el reasentado de cables de los módulos LED es Servicio especializado.</td></tr>
+      <tr><td>Form Cure</td><td>La pantalla no enciende (1.ª gen.)</td><td>Compruebe el LED verde de la fuente externa y pruebe otra toma; use solo la fuente oficial.</td><td>La fuente no enciende en ninguna toma, o el equipo no responde.</td></tr>
+      <tr><td>Form Cure</td><td>Curado desigual</td><td><a href="#proc-limpiar-form-cure">Limpie superficies y difusores</a>; compruebe que la plataforma gira.</td><td>Un LED no enciende o la plataforma no gira.</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig" data-img="mant-form-wash-tapa-interna"></figure>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/troubleshooting-the-form-wash-v1/">Formlabs — Troubleshooting the Form Wash (1st generation)</a>; <a href="https://formlabs.com/support/Troubleshooting-the-Form-Wash-2nd-Generation/">Formlabs — Troubleshooting the Form Wash (2nd Generation)</a>; <a href="https://formlabs.com/support/Troubleshooting-the-Form-Cure-2nd-Generation/">Formlabs — Troubleshooting the Form Cure (2nd Generation)</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Formlabs — Manual de la Form Wash 2.ª generación (ES), §7</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Formlabs — Manual de la Form Cure (ES), §7</a> (consultado 2026-12-03).</p>
+  <div class="callout warning"><p>No abra la Form Wash ni la Form Cure. No revise placas, fuentes ni módulos LED. En la Form Cure de 2.ª generación, desconecte y espere al menos cinco minutos antes de cualquier manipulación por riesgo eléctrico.</p></div>
+</section>
+
+<section class="sec" id="s27-8">
+  <h2>27.8 Matriz de escalamiento</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Quién actúa en cada tipo de problema</caption>
+    <thead><tr><th>Situación</th><th>Operador</th><th>Técnico capacitado</th><th>Servicio especializado</th></tr></thead>
+    <tbody>
+      <tr><td>Consumibles (cartucho, tanque, plataforma, mezclador)</td><td>Limpieza, reinserción, sustitución</td><td>Calibraciones del menú</td><td>Sensores del piso del cartucho, tensor, motor del acoplador</td></tr>
+      <tr><td>Superficies ópticas</td><td>Película inferior del tanque</td><td>Ventana óptica, inspección del portarrodillos y del cable</td><td>Portarrodillos, LPU, cable plano</td></tr>
+      <tr><td>Mecánica</td><td>Obstrucciones visibles, nivelación</td><td>Husillos X y Z, bandeja de goteo</td><td>Motor X, motor Z, torre Z, ajustes del bloqueo</td></tr>
+      <tr><td>Electricidad y software</td><td>Toma, cable, reinicio</td><td>Firmware, registros, restablecimiento</td><td>Fuente, placas, pantalla, SOM, cableado interno</td></tr>
+      <tr><td>Derrames</td><td>Exterior, cubierta, rieles</td><td>Bandeja de goteo, husillo Z, bastidor de la LPU</td><td>Derrame extenso (cavidad, pantalla, LPU, electrónica)</td></tr>
+      <tr><td>Form Wash / Form Cure</td><td>Limpieza, solvente, reinicio</td><td>Firmware</td><td>Rotor, módulos LED, fuentes, placas</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="checklist" id="cl-datos-soporte" data-t="Datos para abrir un caso con el soporte">
+    <li>Registros de diagnóstico subidos o archivo <code>.formlogs</code> descargado.</li>
+    <li>Nombre de serie de la impresora (formato AdjetivoAnimal, en el panel posterior o tocando el icono de la impresora en la pantalla de inicio).</li>
+    <li>Mensaje exacto de la pantalla y fotografía.</li>
+    <li>Pasos de solución ya intentados.</li>
+    <li>Resina, versión y número de lote (en la falda del cartucho).</li>
+    <li>Altura de capa y archivo FORM del trabajo.</li>
+    <li>Fotos o vídeos del síntoma (por ejemplo, ventana iluminada, tensor durante el preimpreso, cavidad con la LPU en el centro).</li>
+  </ul>
+  <p>Contacto oficial: <a href="https://support.formlabs.com/s/contact-support">Formlabs Support</a> o un <a href="https://formlabs.com/company/partners/">distribuidor autorizado</a>. Registre cada caso en el <a href="#cap-38">capítulo 38</a>.</p>
+  <div class="module-embed" data-mod="registro-mantenimiento"></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/X-axis-layer-shifting-Form-3-generation/">Formlabs — X-axis layer shifting (Form 3 generation)</a>; <a href="https://formlabs.com/support/How-do-I-find-the-serial-name-of-my-product/">Formlabs — How do I find the serial name of my product?</a> (consultado 2026-12-03). La matriz de niveles es <span class="tag acp">Recomendación del laboratorio</span>.</p>
+</section>

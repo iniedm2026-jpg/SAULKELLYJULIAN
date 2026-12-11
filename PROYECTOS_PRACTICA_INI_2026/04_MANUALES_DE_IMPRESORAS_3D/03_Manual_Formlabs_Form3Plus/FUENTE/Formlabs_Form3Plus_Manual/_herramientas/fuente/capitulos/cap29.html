@@ -1,0 +1,254 @@
+<!--meta {"n": 29, "id": "recuperacion-impresion-fallida", "titulo": "Recuperación después de una impresión fallida", "resumen": "Secuencia segura para detener, registrar, limpiar el tanque, filtrar la resina, inspeccionar la película, el mezclador y la plataforma, identificar la causa probable y volver a imprimir con una prueba controlada.", "nivel": "Operador", "icon": "clipboard"} -->
+
+<section class="sec" id="s29-1">
+  <h2>29.1 Por qué no reimprimir sin limpiar</h2>
+  <p>Una impresión fallida suele dejar fragmentos de resina parcialmente curada flotando en el tanque o capas curadas pegadas a la película del fondo. Si se lanza otra impresión sin retirarlos:</p>
+  <ul>
+    <li>Los restos bloquean el láser y se interponen entre la plataforma y la película: la siguiente impresión también falla.</li>
+    <li>El fragmento puede quedar prensado entre la plataforma y la película y cortar, perforar o deformar la película. Una película perforada en sus dos capas puede derramar resina dentro de la impresora.</li>
+    <li>El mezclador detecta parte de los restos al inicio (se desacopla y pausa la impresión), pero no sustituye la inspección: es una protección, no un método de limpieza.</li>
+  </ul>
+  <div class="callout oficial" data-t="Indicación de Formlabs">
+    <p>Si ve o siente resina curada en el tanque, es imprescindible retirarla limpiando el tanque, o la siguiente impresión fallará. Inspeccione el tanque después de cada impresión y retire los restos después de un fallo.</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Formlabs — Cleaning after a failed print (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/LFS-resin-tank-damage-and-wear/">Formlabs — LFS resin tank damage and wear</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §7.3</a> (consultado 2026-12-03).</p>
+  <figure class="fig diagram" data-t="Ilustración: secuencia de recuperación tras un fallo">
+    <svg viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Secuencia de recuperación">
+      <rect x="0" y="0" width="720" height="150" fill="#FFFFFF"/>
+      <g font-family="Segoe UI, Arial" font-size="13" text-anchor="middle">
+        <rect x="10" y="40" width="100" height="60" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+        <text x="60" y="66" fill="#0B4F8C">1. Detener</text><text x="60" y="84" fill="#0B4F8C">y registrar</text>
+        <rect x="128" y="40" width="100" height="60" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+        <text x="178" y="66" fill="#0B4F8C">2. Retirar</text><text x="178" y="84" fill="#0B4F8C">plataforma</text>
+        <rect x="246" y="40" width="100" height="60" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+        <text x="296" y="66" fill="#0B4F8C">3. Limpiar</text><text x="296" y="84" fill="#0B4F8C">el tanque</text>
+        <rect x="364" y="40" width="100" height="60" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+        <text x="414" y="66" fill="#0B4F8C">4. Filtrar</text><text x="414" y="84" fill="#0B4F8C">la resina</text>
+        <rect x="482" y="40" width="100" height="60" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+        <text x="532" y="66" fill="#0B4F8C">5. Inspeccionar</text><text x="532" y="84" fill="#0B4F8C">y buscar causa</text>
+        <rect x="600" y="40" width="110" height="60" rx="8" fill="#F26B1D" stroke="#F26B1D" stroke-width="2"/>
+        <text x="655" y="66" fill="#FFFFFF">6. Prueba</text><text x="655" y="84" fill="#FFFFFF">y registro</text>
+        <g stroke="#48515C" stroke-width="2" fill="#48515C">
+          <line x1="110" y1="70" x2="124" y2="70"/><polygon points="124,65 128,70 124,75"/>
+          <line x1="228" y1="70" x2="242" y2="70"/><polygon points="242,65 246,70 242,75"/>
+          <line x1="346" y1="70" x2="360" y2="70"/><polygon points="360,65 364,70 360,75"/>
+          <line x1="464" y1="70" x2="478" y2="70"/><polygon points="478,65 482,70 478,75"/>
+          <line x1="582" y1="70" x2="596" y2="70"/><polygon points="596,65 600,70 596,75"/>
+        </g>
+        <text x="360" y="130" fill="#48515C" font-size="12">No se inicia otra impresión hasta completar los pasos 1 a 5.</text>
+      </g>
+    </svg>
+    <figcaption>Ilustración propia: orden de la recuperación después de una impresión fallida.</figcaption>
+  </figure>
+</section>
+
+<section class="sec" id="s29-2">
+  <h2>29.2 Detener la impresión de forma segura</h2>
+  <div class="proc" id="proc-detener-impresion-fallida" data-t="Detener una impresión que está fallando">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Interrumpir una impresión que ha fallado sin exponerse a piezas móviles y sin agravar el daño.</dd>
+      <dt>Cuándo</dt><dd>Al observar que la plataforma sube sin piezas, piezas desprendidas, ruidos anómalos, un mensaje de error o resina fuera del tanque.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Teléfono o cámara para fotografiar la pantalla.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas para las etapas siguientes.</dd>
+      <dt>Preparación</dt><dd>Ninguna.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Toque</strong> <span class="ui">Pause</span> (Pausa) en la pantalla.</p></li>
+      <li><p><strong>Cancele</strong> el trabajo cuando la pantalla lo permita.</p></li>
+      <li><p><strong>Espere</strong> a que la pantalla indique que la impresión terminó y que la plataforma está arriba. No abra la cubierta antes: hay piezas móviles.</p></li>
+      <li><p><strong>Mantenga la cubierta cerrada</strong> si hay un derrame y no puede limpiar de inmediato.</p></li>
+    </ol>
+    <div class="verify"><p>La impresora está inactiva, sin movimiento, y la pantalla ya no muestra el trabajo en curso.</p></div>
+    <div class="stop"><p>Si hay humo, olor a quemado o resina sobre la electrónica, desconecte el cable si es seguro y siga el <a href="#cap-27">capítulo 27</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §5.2.5</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s29-3">
+  <h2>29.3 Registrar el error</h2>
+  <p>Antes de limpiar, documente el fallo: la limpieza borra evidencias útiles para encontrar la causa.</p>
+  <ul class="checklist" id="cl-registro-fallo" data-t="Qué registrar tras un fallo">
+    <li>Mensaje de la pantalla (texto exacto en inglés), fecha y hora.</li>
+    <li>Fotografía de la plataforma tal como salió (lo que se adhirió y lo que falta).</li>
+    <li>Fotografía del tanque antes de limpiarlo.</li>
+    <li>Resina, versión y lote; tanque usado (identificación y vida restante en <span class="ui">Tank Details</span>).</li>
+    <li>Nombre del archivo FORM, altura de capa, orientación y soportes.</li>
+    <li>Capa o altura aproximada en que ocurrió el fallo.</li>
+    <li>Condiciones: temperatura de la sala, pausas o cortes de energía, uso de <span class="ui">Start Now</span>.</li>
+  </ul>
+  <p>Anote todo en el <a href="#cap-38">registro de mantenimiento</a>. Si el fallo se repite o hay un mensaje de error, <a href="#proc-subir-registros-diagnostico">suba los registros de diagnóstico</a>.</p>
+</section>
+
+<section class="sec" id="s29-4">
+  <h2>29.4 Retirar la plataforma y localizar las partes faltantes</h2>
+  <div class="proc" id="proc-retirar-plataforma-fallo" data-t="Retirar la plataforma y comparar con el modelo">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Sacar la plataforma sin gotear resina en la impresora y saber qué partes del trabajo quedaron en el tanque.</dd>
+      <dt>Cuándo</dt><dd>Después de detener la impresión.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente, bandeja, PreForm con el trabajo abierto.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresora inactiva; superficie de trabajo protegida.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Retire la plataforma</strong> primero, para no gotear resina en la cavidad.</p></li>
+      <li><p><strong>Apóyela</strong> en la bandeja con la superficie hacia arriba, lejos de la luz.</p></li>
+      <li><p><strong>Compare</strong> lo que hay en la plataforma con la disposición del trabajo en PreForm: cuente piezas, balsas y soportes.</p></li>
+      <li><p><strong>Anote</strong> qué piezas o fragmentos faltan: esos restos están en el tanque.</p></li>
+      <li><p><strong>Retire el cartucho</strong> y cierre su tapa de ventilación.</p></li>
+    </ol>
+    <div class="verify"><p>Sabe cuántas piezas o fragmentos faltan y dónde estaban en la plataforma.</p></div>
+    <div class="stop"><p>Si la plataforma no sale o el bloqueo está dañado, no fuerce: vea el <a href="#cap-27">capítulo 27</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Formlabs — Cleaning after a failed print (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Diagnosing-a-print-failure/">Formlabs — Diagnosing a print failure</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s29-5">
+  <h2>29.5 Inspeccionar y limpiar el tanque</h2>
+  <p>Formlabs ofrece dos métodos: la retirada manual con la herramienta del tanque y la malla de limpieza impresa. La herramienta del tanque es una espátula de plástico de dos piezas con bordes redondeados que también funciona como pinza; es la única herramienta autorizada dentro del tanque.</p>
+  <div class="callout notice"><p>No use la herramienta de retirada de piezas, la rasqueta, alicates de corte ni ninguna herramienta metálica para inspeccionar el tanque o retirar resina curada: pueden dañar la película y provocar fallos o derrames.</p></div>
+  <div class="fig-row">
+    <figure class="fig" data-img="mant-herramienta-tanque"></figure>
+    <figure class="fig" data-img="mant-herramienta-tanque-separada"></figure>
+  </div>
+
+  <div class="proc" id="proc-limpiar-tanque-tras-fallo" data-t="Retirar restos del tanque con la herramienta del tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar la resina curada pegada a la película y los fragmentos flotantes sin dañar la película.</dd>
+      <dt>Cuándo</dt><dd>Después de cualquier fallo y siempre que la inspección detecte restos.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta del tanque, varios papeles absorbentes, IPA limpio para limpiar la herramienta.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Plataforma y cartucho retirados. Retire el tanque y colóquelo en su estuche (o su caja de envío) sobre una superficie limpia y plana: da mejor visibilidad y espacio que dejarlo en la impresora.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Separe</strong> las dos mitades de la herramienta del tanque.</p></li>
+      <li><p><strong>Apoye el borde largo</strong> de la mitad inferior contra la película y páselo por toda la superficie, buscando obstáculos que indiquen resina curada.</p></li>
+      <li><p><strong>Deslice el borde</strong> bajo el borde de la resina curada, lateralmente, con el lado largo de la herramienta.</p><figure class="fig" data-img="mant-raspado-resina"></figure></li>
+      <li><p><strong>Haga palanca</strong> con presión moderada; cambie de ángulo o gire la herramienta hasta que la resina se separe de la película.</p></li>
+      <li><p><strong>Levante</strong> la resina sobre la hoja de la herramienta y deposítela sobre papel absorbente.</p></li>
+      <li><p><strong>Use la herramienta como pinza</strong> si la pieza no se sostiene: una las dos mitades, raspe con el borde de la mitad inferior y presione la mitad superior sobre la resina para sacarla. Úsela igual para los fragmentos flotantes.</p><figure class="fig" data-img="mant-pinza-resina"></figure></li>
+      <li><p><strong>Repase</strong> toda la película hasta que la herramienta no encuentre obstáculos.</p></li>
+      <li><p><strong>Limpie la herramienta</strong> con papel e IPA y déjela secar al aire, o lávela 5 minutos en la Form Wash (más tiempo si el solvente está usado).</p></li>
+      <li><p><strong>Deseche</strong> la resina curada y el papel según la FDS y la normativa local.</p></li>
+    </ol>
+    <div class="verify"><p>Al pasar la herramienta por toda la película no se nota ningún obstáculo y no hay fragmentos visibles en la resina.</p></div>
+    <div class="stop"><p>Si la película muestra cortes, surcos, perforaciones o resina entre capas, retire el tanque de servicio (<a href="#s27-3">27.3</a>). Si la resina curada no se desprende con presión moderada, use la malla de limpieza en lugar de aumentar la fuerza.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Formlabs — Cleaning after a failed print (Form 3/Form 3B)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §7.3</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-imprimir-malla-limpieza" data-t="Imprimir y retirar la malla de limpieza">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Unir en una sola pieza los fragmentos pequeños o de forma irregular para sacarlos del tanque de una vez.</dd>
+      <dt>Cuándo</dt><dd>Cuando la herramienta del tanque no logra retirar restos pequeños o difíciles de sujetar.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta del tanque, estuche del tanque, papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Firmware 1.5.15 o posterior. Resina incluida en la lista oficial: Grey Resin sí figura; Flame Retardant Resin <strong>no</strong> figura en la lista publicada. Impresora inactiva, sin trabajos activos.</dd>
+      <dt>Tiempo</dt><dd>Aproximadamente 15–20 minutos de impresión.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Inserte</strong> en la impresora el tanque que sufrió el fallo.</p></li>
+      <li><p><strong>Toque</strong> <span class="ui">Settings › Maintenance › Cleaning Mesh</span> (Ajustes › Mantenimiento › Malla de limpieza); aparece <span class="ui">Print Cleaning Mesh</span>.</p></li>
+      <li><p><strong>Toque</strong> <span class="ui">Clean</span> (Limpiar). La malla se imprime directamente sobre la película; la plataforma no baja al tanque.</p></li>
+      <li><p><strong>Espere</strong> a que termine y aparezca <span class="ui">How did your print come out?</span>.</p></li>
+      <li><p><strong>Retire</strong> el cartucho, la plataforma y el tanque; coloque el tanque en su estuche sobre una superficie limpia y plana.</p></li>
+      <li><p><strong>Coloque la herramienta</strong> en el lado derecho del tanque, opuesto al mezclador, cerca del centro (la malla solo ocupa el área de la plataforma).</p></li>
+      <li><p><strong>Deslice todo el borde inferior</strong> de la herramienta por el fondo, presionando la película, hasta pasar bajo la mitad de la malla.</p></li>
+      <li><p><strong>Levante el mango</strong> para despegar la malla completa de la película.</p><figure class="fig" data-img="mant-malla-limpieza"></figure></li>
+      <li><p><strong>Escurra</strong> la resina sin curar de la malla hacia el tanque, si desea aprovecharla.</p></li>
+      <li><p><strong>Deseche</strong> la malla como residuo de resina según la FDS y la normativa local.</p></li>
+    </ol>
+    <div class="verify"><p>La malla salió entera con los fragmentos atrapados y la herramienta no detecta restos en el fondo.</p></div>
+    <div class="stop"><p>No use la malla con una resina que no figure en la lista oficial (por ejemplo, Flame Retardant Resin): retire los restos a mano y filtre. Formlabs sugiere curar al sol una malla con resina sin curar; en el laboratorio, siga la FDS y la normativa de residuos en lugar de asumir que la exposición al sol basta.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-a-failed-print-with-the-cleaning-mesh/">Formlabs — Cleaning a failed print with the cleaning mesh (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s29-6">
+  <h2>29.6 Filtrar la resina</h2>
+  <p>Después de retirar el fallo principal, inspeccione la resina y el tanque en busca de fragmentos pequeños. Formlabs indica filtrar la resina cuando una impresión falló total o parcialmente, cuando hay capas o trozos curados pegados al fondo, cuando se ven partículas o al sustituir el tanque. El filtrado está permitido y documentado por Formlabs.</p>
+  <p>Siga el procedimiento <a href="#proc-filtrar-resina">Filtrar la resina del tanque</a> (capítulo 25): filtro de pintura de malla fina de 190 µm en un soporte de anillo, recipiente opaco, mezclador retirado, arrastre suave hacia la canaleta y devolución de la resina filtrada al tanque.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="mant-filtrado-suministros"></figure>
+    <figure class="fig" data-img="mant-filtrado-raspado"></figure>
+  </div>
+  <div class="callout notice"><p>No devuelva la resina al cartucho. Con los tanques de la generación Form 3, extreme el cuidado para no rayar, perforar ni deformar la película al arrastrar la resina.</p></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-Filtration/">Formlabs — Resin filtration</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Formlabs — Cleaning after a failed print (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s29-7">
+  <h2>29.7 Inspeccionar la película, el mezclador y la plataforma</h2>
+  <div class="grid c3">
+    <div class="card"><h4>Película</h4><p>Interior: sin cortes, surcos, perforaciones ni resina entre capas. Exterior: sin resina ni huellas; si hubo resina bajo la película, revise la ventana óptica y el portarrodillos (<a href="#s25-7">25.7</a>).</p></div>
+    <div class="card"><h4>Mezclador</h4><p>Encajado en su alojamiento con los brazos a la izquierda; rasquetas sin resina curada; flotador libre (<a href="#proc-reasentar-mezclador">procedimiento</a>).</p></div>
+    <div class="card"><h4>Plataforma</h4><p>Sin resina curada; superficie plana; en la Build Platform 2, sin resina entre la superficie y el cuerpo (<a href="#proc-limpiar-plataforma">procedimiento</a>).</p></div>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="mant-mezclador-desacoplado"></figure>
+    <figure class="fig" data-img="mant-mezclador-asentado"></figure>
+  </div>
+  <p>Complete la inspección con los procedimientos <a href="#proc-inspeccionar-tanque">Inspeccionar el tanque</a> y <a href="#proc-limpiar-pelicula-inferior">Limpiar la película inferior</a>. Si la impresora mostró <span class="ui">Mixer Check Failure</span>, consulte <a href="#s25-5">25.5</a>.</p>
+</section>
+
+<section class="sec" id="s29-8">
+  <h2>29.8 Buscar la causa probable</h2>
+  <p>Revise el archivo, la orientación, los soportes, el material y el tanque antes de repetir el trabajo. La tabla resume las causas que Formlabs asocia a los fallos más comunes; los defectos completos están en el <a href="#cap-28">capítulo 28</a>.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Fallo observado y causas probables</caption>
+    <thead><tr><th>Lo que observa</th><th>Causas probables</th><th>Qué revisar</th></tr></thead>
+    <tbody>
+      <tr><td>Plataforma vacía o piezas desprendidas (falta de adherencia)</td><td>Impresión sin balsa ni soportes; primera capa demasiado pequeña; restos o daños en el tanque; superficies ópticas contaminadas; inicio en frío con Start Now.</td><td>Balsa y soportes en PreForm; tanque; ventana óptica; temperatura (<a href="#s25-12">25.12</a>).</td></tr>
+      <tr><td>Solo la silueta de la balsa o de las primeras capas</td><td>Restos en el tanque, problemas de soporte o de superficies ópticas.</td><td>Tanque, soportes, ventana óptica.</td></tr>
+      <tr><td>Capas separadas (delaminación)</td><td>Restos curados flotando; orientación o soportes; pausa larga; tanque viejo; plataforma mal sujeta; superficies ópticas contaminadas.</td><td>PreForm, pausas, tanque, ventana, bloqueo de la plataforma.</td></tr>
+      <tr><td>Agujeros o cortes en la misma zona</td><td>Contaminación del recorrido óptico o daño de la película.</td><td>Película inferior, ventana óptica, otro tanque.</td></tr>
+      <tr><td>Capas desplazadas a izquierda o derecha</td><td>Husillo X contaminado o tuerca antijuego desgastada.</td><td><a href="#proc-limpiar-lubricar-husillo-x">Husillo X</a>.</td></tr>
+      <tr><td>Línea horizontal en todas las piezas</td><td>Pausa larga (por ejemplo, cartucho agotado).</td><td>Resina disponible antes de imprimir.</td></tr>
+      <tr><td>Fallo con mensaje de error</td><td>Según el mensaje.</td><td><a href="#cap-31">Capítulo 31</a>.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §7.4.2</a>; <a href="https://formlabs.com/support/Diagnosing-a-print-failure/">Formlabs — Diagnosing a print failure</a>; <a href="https://formlabs.com/support/Non-Adherence/">Formlabs — Non-adherence</a>; <a href="https://formlabs.com/support/Delamination/">Formlabs — Delamination</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Cartridge low)</a> (consultado 2026-12-03).</p>
+  <div class="module-embed" data-mod="diagnostico"></div>
+</section>
+
+<section class="sec" id="s29-9">
+  <h2>29.9 Impresión de prueba y registro</h2>
+  <p>Para aislar el problema, el manual de la Form 3+ recomienda realizar una impresión de prueba de Formlabs con un archivo disponible en su sitio de soporte, y adjuntar fotografías claras y enfocadas si se consulta al soporte.</p>
+  <div class="callout verificar" data-t="Archivo de la impresión de prueba">
+    <p>El manual menciona el archivo de prueba, pero no se identificó en esta revisión la URL exacta del archivo para la Form 3+. <span class="tag verificar">Pendiente de confirmar</span> con el soporte o en <a href="https://formlabs.com/support/Diagnosing-a-print-failure/">Diagnosing a print failure</a>. Mientras tanto, use una pieza conocida del laboratorio que se haya impreso bien antes (<span class="tag acp">Recomendación del laboratorio</span>).</p>
+  </div>
+  <ol>
+    <li>Use el tanque limpio (o uno nuevo si el anterior quedó dañado) y resina filtrada.</li>
+    <li>Corrija en PreForm la causa probable (orientación, soportes, balsa) y vuelva a generar el trabajo.</li>
+    <li>Vigile la primera parte de la impresión: balsa y primeras capas.</li>
+    <li>Al terminar, inspeccione de nuevo el tanque.</li>
+    <li>Registre el resultado (correcto o no), la causa identificada y las acciones realizadas.</li>
+  </ol>
+  <p>Si el fallo se repite con el tanque limpio, la ventana óptica limpia y un archivo correcto, suba los registros y contacte con el soporte (<a href="#s27-8">27.8</a>).</p>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §7.4.2</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s29-10">
+  <h2>29.10 Listas de verificación de recuperación</h2>
+  <ul class="checklist" id="cl-recuperacion-inmediata" data-t="Recuperación inmediata tras un fallo">
+    <li>Impresión pausada y cancelada; impresora inactiva antes de abrir la cubierta.</li>
+    <li>Mensaje de pantalla, fecha y hora anotados; fotografías de plataforma y tanque.</li>
+    <li>Plataforma retirada primero; cartucho retirado con la tapa de ventilación cerrada.</li>
+    <li>Partes faltantes identificadas comparando con PreForm.</li>
+    <li>Tanque en su estuche sobre una superficie limpia y plana.</li>
+    <li>Restos retirados solo con la herramienta del tanque (o con la malla de limpieza si la resina lo permite).</li>
+    <li>Resina filtrada con filtro de 190 µm; resina no devuelta al cartucho.</li>
+    <li>Herramienta del tanque limpia; residuos dispuestos según la FDS.</li>
+  </ul>
+  <ul class="checklist" id="cl-antes-de-reimprimir" data-t="Antes de volver a imprimir">
+    <li>La herramienta del tanque no detecta obstáculos en toda la película.</li>
+    <li>Película sin cortes, perforaciones ni resina entre capas; película inferior limpia.</li>
+    <li>Mezclador encajado con los brazos a la izquierda; flotador libre.</li>
+    <li>Plataforma limpia y plana; superficie de la Build Platform 2 bien asentada.</li>
+    <li>Ventana óptica revisada si hubo resina bajo el tanque o defectos localizados.</li>
+    <li>Causa probable identificada y corregida en PreForm o en el equipo.</li>
+    <li>Resina y tanque coincidentes con el trabajo; cartucho agitado y con resina suficiente.</li>
+    <li>Fallo y acciones anotados en el registro de mantenimiento.</li>
+  </ul>
+</section>

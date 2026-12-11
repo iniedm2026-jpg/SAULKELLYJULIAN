@@ -1,0 +1,164 @@
+<!--meta {"n": 26, "id": "calendario-mantenimiento", "titulo": "Calendario de mantenimiento", "resumen": "Programa de mantenimiento de la Form 3+, la Form Wash y la Form Cure por frecuencia real según Formlabs, con las actividades complementarias del laboratorio claramente marcadas y un calendario interactivo para registrar y planificar.", "nivel": "Todos", "icon": "calendar"} -->
+
+<section class="sec" id="s26-1">
+  <h2>26.1 Fuentes del calendario y cómo leerlo</h2>
+  <p>Este calendario no inventa frecuencias. Cada actividad procede de una fuente oficial de Formlabs o está marcada como actividad complementaria del laboratorio. Las fuentes oficiales son tres para la impresora y dos para los equipos de posprocesado:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Fuentes oficiales del programa de mantenimiento</caption>
+    <thead><tr><th>Fuente</th><th>Alcance</th><th>Cómo organiza las tareas</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES, REV 01), capítulo 6</a></td><td>Form 3+</td><td>Antes de cada impresión, mensual, cada 3 meses y plan por evento (firmware, tanque, cartucho, filtrado).</td></tr>
+      <tr><td><a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Schedule of maintenance (Form 3 generation)</a></td><td>Form 3, Form 3+, Form 3B y Form 3B+</td><td>Diaria (cada impresión), mensual e incidental, con tiempo estimado por tarea.</td></tr>
+      <tr><td><a href="https://s3.amazonaws.com/servicecloudassets.formlabs.com/media/Form%203/Maintaining%20The%20Form%203/Schedule%20of%20maintenance/Schedule%20of%20maintenance%20%28Form%203_Form%203B%29.pdf">Schedule of maintenance (PDF descargable)</a></td><td>Form 3, Form 3+, Form 3B y Form 3B+</td><td>Columnas D (diaria), M (mensual), Q (trimestral) e I (incidental). Encabezado: «Maintenance ONLY if problems are noted».</td></tr>
+      <tr><td>Manuales de la <a href="https://media.formlabs.com/m/69c2fa9a102eca23/original/-ES-Form-Wash-Manual.pdf">Form Wash</a> y la <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Form Wash 2.ª gen.</a></td><td>Form Wash</td><td>Antes de cada ciclo, mensual, cada 3 meses y por condición del solvente.</td></tr>
+      <tr><td>Manuales de la <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Form Cure</a> y la <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Form Cure 2.ª gen.</a></td><td>Form Cure</td><td>Antes de cada uso, mensual o cada 1–3 meses de uso, cada 3 meses.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes consultadas el 2026-12-03.</p>
+
+  <h3>Diferencias entre las fuentes</h3>
+  <p>El manual y el calendario web no coinciden en todo. Este manual cita ambas y aplica la más exigente cuando la diferencia afecta a la calidad o la seguridad:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Discrepancias entre el manual de la Form 3+ y el calendario web/PDF</caption>
+    <thead><tr><th>Tarea</th><th>Manual de la Form 3+</th><th>Calendario web / PDF</th><th>Criterio del laboratorio</th></tr></thead>
+    <tbody>
+      <tr><td>Ventana óptica</td><td>No figura en las tablas (solo limpieza de superficies ópticas con PEC*PAD, §3.3)</td><td>Mensual (0.2 h)</td><td>Mensual</td></tr>
+      <tr><td>Husillo X</td><td>Inspección cada 3 meses; lubricar si falta grasa o hay ruidos</td><td>Web: incidental ante síntomas. PDF: trimestral «solo si hay problemas»</td><td>Inspección trimestral; limpieza y lubricación por condición</td></tr>
+      <tr><td>Husillo Z</td><td>Inspección cada 3 meses; grasa de litio si falta</td><td>No figura</td><td>Inspección trimestral; lubricante pendiente de confirmar</td></tr>
+      <tr><td>Plataforma</td><td>No figura como tarea propia</td><td>Cada impresión (0.1 h)</td><td>Después de cada impresión</td></tr>
+      <tr><td>Contactos y chips</td><td>Mensual</td><td>Incidental ante «Missing Tank/Cartridge»</td><td>Mensual y por evento</td></tr>
+      <tr><td>Bandeja de goteo, cubierta, pantalla, carcasas</td><td>Cada 3 meses</td><td>No figuran</td><td>Cada 3 meses</td></tr>
+      <tr><td>Firmware y PreForm</td><td>Cuando PreForm avise</td><td>Comprobación mensual (0.1 h cada uno)</td><td>Comprobación mensual; actualizar según aviso</td></tr>
+      <tr><td>Piso del cartucho</td><td>No figura</td><td>Incidental (0.5 h), requiere retirar la carcasa posterior</td><td>Servicio especializado</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a> (consultado 2026-12-03).</p>
+
+  <h3>Tipos de actividad</h3>
+  <dl class="kv">
+    <dt>Programada</dt><dd>Se repite en un intervalo fijo (mensual, cada 3 meses…). El calendario calcula la próxima fecha.</dd>
+    <dt>Evento</dt><dd>Se hace cada vez que ocurre algo: antes o después de cada impresión, al cambiar de cartucho, tras un fallo o un derrame.</dd>
+    <dt>Condición</dt><dd>Se hace cuando una medición o un síntoma lo indica: hidrómetro, vida del tanque, ruidos, mensajes de error.</dd>
+  </dl>
+  <p>Las actividades marcadas <span class="tag oficial">Oficial</span> proceden de Formlabs. Las marcadas <span class="tag acp">Recomendación del laboratorio</span> son complementarias y no sustituyen a las oficiales.</p>
+</section>
+
+<section class="sec" id="s26-2">
+  <h2>26.2 Programa por frecuencia</h2>
+  <p>La tabla siguiente se genera desde los datos del calendario e incluye, para cada actividad, el equipo, el componente, la frecuencia, las herramientas, el responsable, el tiempo (solo cuando Formlabs lo publica), el procedimiento y la fuente.</p>
+  <div class="module-embed" data-mod="tabla-mantenimiento"></div>
+  <h3>Resumen por frecuencia</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Resumen del programa de mantenimiento</caption>
+    <thead><tr><th>Frecuencia</th><th>Actividades principales</th><th>Procedimientos</th></tr></thead>
+    <tbody>
+      <tr><td>Antes de cada impresión</td><td>Entorno de 18–28 °C; válvula de mordida; interior del tanque; plataforma limpia; agitar el cartucho; resina y tanque coincidentes; tapa de ventilación abierta.</td><td><a href="#proc-inspeccionar-tanque">Inspeccionar el tanque</a>, <a href="#proc-limpiar-chip-cartucho">cartucho</a></td></tr>
+      <tr><td>Después de cada impresión</td><td>Limpiar la plataforma; inspeccionar el tanque; retirar y guardar el cartucho; guardar el tanque tapado; limpiar la herramienta del tanque.</td><td><a href="#proc-limpiar-plataforma">Plataforma</a>, <a href="#cap-29">capítulo 29</a></td></tr>
+      <tr><td>Cada 2 semanas aprox.</td><td>Agitar los cartuchos almacenados (manual §4.3.5).</td><td><a href="#s25-6">25.6</a></td></tr>
+      <tr><td>Mensual</td><td>Chips y contactos del tanque y del cartucho; exterior del tanque; ventana óptica; versiones de PreForm y firmware; hidrómetro de la Form Wash; superficies y difusores de la Form Cure (1.ª gen.).</td><td><a href="#proc-limpiar-contactos-tanque">Contactos</a>, <a href="#proc-limpiar-pelicula-inferior">película inferior</a>, <a href="#proc-inspeccionar-ventana-optica">ventana óptica</a>, <a href="#proc-medir-solvente-form-wash">hidrómetro</a></td></tr>
+      <tr><td>Cada 3 meses</td><td>Cubierta, pantalla, carcasas, bandeja de goteo, husillos X y Z; cubeta de la Form Wash (al cambiar solvente); cubierta y pantalla de la Form Cure (1.ª gen.).</td><td><a href="#proc-limpiar-cubierta">Cubierta</a>, <a href="#proc-limpieza-exterior">exterior</a>, <a href="#proc-inspeccionar-bandeja-goteo">bandeja</a>, <a href="#proc-inspeccionar-husillos">husillos</a></td></tr>
+      <tr><td>Cada 1–3 meses de uso</td><td>Form Cure 2.ª gen.: superficies internas, difusores, puerta y pantalla táctil.</td><td><a href="#proc-limpiar-form-cure">Form Cure</a></td></tr>
+      <tr><td>Semestral y anual</td><td>Formlabs no publica tareas semestrales ni anuales para la Form 3+. Solo revisiones administrativas del laboratorio (ver <a href="#s26-3">26.3</a>).</td><td>—</td></tr>
+      <tr><td>Por uso o evento</td><td>Fallo de impresión, derrame, mensajes de error, cambio de cartucho, firmware, filtrado, mezclador, LPU con chasquidos, capas desplazadas en X.</td><td><a href="#cap-27">Capítulo 27</a>, <a href="#cap-29">capítulo 29</a></td></tr>
+      <tr><td>Por vida del tanque</td><td>Avisos al 25 % y 0 % de vida; daño físico esperable a 600–800 h; vida máxima por grupo de resina.</td><td><a href="#s25-4">25.4</a>, <a href="#cap-8">capítulo 8</a></td></tr>
+      <tr><td>Por condición del solvente</td><td>Sustituir cuando la junta tórica del hidrómetro supera las aletas largas; rellenar por evaporación; desechar según la FDS.</td><td><a href="#proc-sustituir-solvente-form-wash">Sustituir solvente</a></td></tr>
+      <tr><td>Por desgaste</td><td>Tanque, plataforma (asa agrietada), portarrodillos (rodillos que no giran), cubierta agrietada, LPU (según Formlabs), husillo X con residuo negro.</td><td><a href="#cap-27">Capítulo 27</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §4.3.5 y §6</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; manuales de la Form Wash y la Form Cure (consultado 2026-12-03).</p>
+  <div class="callout oficial" data-t="Calendario de Formlabs">
+    <p>El PDF del calendario de Formlabs indica que el mantenimiento incidental y el trimestral del husillo X se hacen solo cuando se observan problemas. Por eso la limpieza del husillo X, del piso del cartucho, del portarrodillos y las calibraciones no tienen fecha fija en este programa: se activan por síntoma.</p>
+  </div>
+  <h3>Información que pide el soporte</h3>
+  <p>El calendario oficial recuerda que, al contactar con el soporte, conviene tener a mano: registros de diagnóstico, nombre de serie de la impresora (formato AdjetivoAnimal, en el panel posterior), pasos ya intentados, tipo de resina y número de lote (en la falda del cartucho), altura de capa, archivos FORM e intentos anteriores. Anótelos en el registro de mantenimiento.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/How-do-I-find-the-serial-name-of-my-product/">Formlabs — How do I find the serial name of my product?</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s26-3">
+  <h2>26.3 Actividades semestrales y anuales del laboratorio</h2>
+  <p>Formlabs no publica tareas semestrales ni anuales para la Form 3+, la Form Wash ni la Form Cure. Para no asignar frecuencias técnicas arbitrarias, el laboratorio solo programa en estos intervalos <strong>revisiones administrativas</strong> que ayudan a que el programa oficial se cumpla. Todas son <span class="tag acp">Recomendación del laboratorio</span>.</p>
+  <div class="grid c2">
+    <div class="card"><h4>Semestral</h4><ul>
+      <li>Revisar el registro: tareas vencidas, repetidas o sin firma.</li>
+      <li>Revisar la vida restante de todos los tanques y el inventario de consumibles de limpieza (PEC*PAD, IPA, filtros, guantes).</li>
+    </ul></div>
+    <div class="card"><h4>Anual</h4><ul>
+      <li>Revisar este programa con las fuentes oficiales vigentes (manual, calendario web, notas de firmware) y actualizarlo si Formlabs cambió algo.</li>
+      <li>Verificar la formación de operadores y técnicos y las autorizaciones de nivel.</li>
+    </ul></div>
+  </div>
+  <p>Si la Form 3+ necesita reparaciones, el laboratorio debe coordinarlas con el soporte de Formlabs o el distribuidor autorizado. Formlabs indica que ofrece soporte para la generación Form 3 hasta al menos enero de 2028 y repuestos sustituibles por el usuario hasta al menos enero de 2027; inclúyalo en la revisión anual (<a href="https://formlabs.com/support/Ongoing-support-for-the-Form-3-and-Form-3B/">Ongoing support for the Form 3 and Form 3B</a>, consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s26-4">
+  <h2>26.4 Calendario interactivo</h2>
+  <p>En la versión HTML, el calendario interactivo permite registrar cada mantenimiento y ver qué tareas están pendientes, vencidas o próximas. En el PDF se imprime como una tabla estática con columnas para anotar a mano.</p>
+  <div class="module-embed" data-mod="calendario-mantenimiento"></div>
+  <h3>Qué registra</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Campos del calendario de mantenimiento</caption>
+    <thead><tr><th>Campo</th><th>Contenido</th></tr></thead>
+    <tbody>
+      <tr><td>Actividad, equipo y componente</td><td>Tomados del programa (26.2).</td></tr>
+      <tr><td>Frecuencia, herramientas, responsable y tiempo</td><td>Tomados del programa; el tiempo solo cuando Formlabs lo publica.</td></tr>
+      <tr><td>Procedimiento</td><td>Enlace al procedimiento del capítulo 25, 27 o 29.</td></tr>
+      <tr><td>Última revisión</td><td>Fecha y persona que realizó la tarea.</td></tr>
+      <tr><td>Próxima</td><td>Calculada para las actividades programadas; vacía para las de evento o condición.</td></tr>
+      <tr><td>Estado</td><td>Al día, próxima (vence pronto), vencida, no aplica.</td></tr>
+      <tr><td>Observaciones</td><td>Hallazgos, lecturas, mensajes de error, fotografías tomadas.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Contadores de uso</h3>
+  <ul>
+    <li><strong>Horas de impresión</strong> de la Form 3+ (duración de cada trabajo según PreForm o el historial de impresiones).</li>
+    <li><strong>Tanque:</strong> número o identificación, resina, fecha de instalación, porcentaje de vida mostrado en <span class="ui">Tank Details</span>.</li>
+    <li><strong>Cartucho:</strong> resina, lote, fecha de apertura, fecha de caducidad, fecha de retirada.</li>
+    <li><strong>Solvente de la Form Wash:</strong> tipo, fecha de llenado, lecturas del hidrómetro, fecha de sustitución.</li>
+    <li><strong>Ventana óptica:</strong> fecha de inspección, hallazgos y tipo de limpieza (seca o con IPA).</li>
+    <li><strong>Mezclador:</strong> mensajes <span class="ui">Mixer Check Failure</span>, recalibraciones, sustituciones.</li>
+    <li><strong>Form Wash y Form Cure:</strong> ciclos y horas de LED (Form Cure), firmware y limpiezas.</li>
+  </ul>
+  <h3>Cómo se guardan los datos</h3>
+  <ul>
+    <li>Los datos se guardan <strong>localmente en el navegador</strong> del equipo donde se abre el manual; no se envían a ningún servidor.</li>
+    <li>Use <strong>Exportar</strong> para descargar un archivo de respaldo (JSON o CSV) y <strong>Importar</strong> para recuperarlo en otro equipo.</li>
+    <li>Exporte una copia al menos después de cada sesión de mantenimiento y archívela según las normas de la División (<span class="tag acp">Recomendación del laboratorio</span>).</li>
+    <li>Borrar los datos del navegador borra el calendario: mantenga siempre una copia exportada.</li>
+  </ul>
+</section>
+
+<section class="sec" id="s26-5">
+  <h2>26.5 Responsabilidades y registro</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Responsabilidades en el programa de mantenimiento</caption>
+    <thead><tr><th>Función</th><th>Responsabilidades</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag nivel-op">Operador</span></td><td>Tareas antes y después de cada impresión; limpieza exterior, cubierta, tanque, cartucho, contactos; Form Wash y Form Cure; registrar cada tarea y cualquier anomalía.</td></tr>
+      <tr><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Ventana óptica, husillos, bandeja de goteo, portarrodillos (inspección), calibraciones, firmware, registros de diagnóstico; revisar el registro mensual.</td></tr>
+      <tr><td>Responsable del laboratorio</td><td>Aprobar el programa, autorizar niveles, gestionar el contacto con Formlabs o el distribuidor, revisar el registro semestral y anual.</td></tr>
+      <tr><td><span class="tag nivel-srv">Servicio especializado</span></td><td>Reparaciones, sustitución de LPU, portarrodillos, placas, cubierta, fuente; derrames extensos.</td></tr>
+    </tbody>
+  </table></div>
+  <p>La asignación de funciones es <span class="tag acp">Recomendación del laboratorio</span>. El manual de la Form Cure de 2.ª generación pide expresamente crear un registro de las tareas de mantenimiento intermitente; el laboratorio extiende ese criterio a todos los equipos.</p>
+  <div class="module-embed" data-mod="registro-mantenimiento"></div>
+  <p>Los formatos imprimibles y el historial completo están en el <a href="#cap-38">capítulo 38</a>. El kit de herramientas y consumibles necesarios está en el <a href="#cap-34">capítulo 34</a>.</p>
+  <ul class="checklist" id="cl-mantenimiento-mensual" data-t="Mantenimiento mensual de la Form 3+">
+    <li>Chip y contactos del cartucho revisados y limpios.</li>
+    <li>Contactos de detección del tanque limpios y sin doblar.</li>
+    <li>Película inferior y marco de todos los tanques en uso limpios.</li>
+    <li>Ventana óptica inspeccionada con luz rasante y limpia.</li>
+    <li>Versiones de PreForm y firmware comprobadas.</li>
+    <li>Concentración del solvente de la Form Wash medida y registrada.</li>
+    <li>Superficies internas y difusores de la Form Cure revisados (según generación).</li>
+    <li>Registro de mantenimiento actualizado y copia exportada.</li>
+  </ul>
+  <ul class="checklist" id="cl-mantenimiento-trimestral" data-t="Mantenimiento trimestral de la Form 3+">
+    <li>Cubierta inspeccionada (sin grietas que dejen pasar luz) y limpia.</li>
+    <li>Pantalla y carcasas limpias.</li>
+    <li>Bandeja de goteo inspeccionada y limpia.</li>
+    <li>Husillos X y Z girados a mano, sin ruidos ni restos y con la rosca cubierta de lubricante.</li>
+    <li>Cubeta de la Form Wash limpia al sustituir el solvente.</li>
+    <li>Cubierta y pantalla de la Form Cure limpias (1.ª gen.).</li>
+    <li>Inspección eléctrica visual realizada.</li>
+  </ul>
+</section>

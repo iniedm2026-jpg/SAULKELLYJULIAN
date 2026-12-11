@@ -1,0 +1,1032 @@
+<!--meta {"n": 25, "id": "mantenimiento-preventivo", "titulo": "Mantenimiento preventivo", "resumen": "Procedimientos de limpieza, inspección y lubricación de la Form 3+, la Form Wash y la Form Cure, con frecuencias oficiales de Formlabs, niveles de intervención y criterios para detenerse y pedir soporte.", "nivel": "Técnico capacitado", "icon": "wrench"} -->
+
+<section class="sec" id="s25-1">
+  <h2>25.1 Limpieza exterior</h2>
+  <p>El mantenimiento preventivo mantiene la impresora dentro de las condiciones en que Formlabs garantiza la calidad de impresión: superficies ópticas limpias, tanque sin residuos, sensores sin contaminación y mecanismos que se mueven sin esfuerzo. Este capítulo reúne los procedimientos del manual oficial de la Form 3+ (capítulo 6) y de los artículos de soporte de la generación Form 3 (Form 3, Form 3+, Form 3B y Form 3B+). Cuando un artículo indica «Form 3/Form 3B» o «Form 3 generation», el procedimiento aplica a toda la generación Form 3, incluida la Form 3+.</p>
+  <p>Las frecuencias de cada tarea se resumen en el <a href="#cap-26">capítulo 26</a>. Las averías y los mensajes de error se tratan en el <a href="#cap-27">capítulo 27</a> y en el <a href="#cap-31">capítulo 31</a>.</p>
+
+  <h3>Antes de cualquier tarea de mantenimiento</h3>
+  <div class="callout oficial" data-t="Indicación de Formlabs (manual de la Form 3+, capítulo 6)">
+    <p>El mantenimiento de la Form 3+ solo deben llevarlo a cabo personas cualificadas y formadas. No abra la Form 3+ ni examine sus componentes internos sin la asistencia de Formlabs o de un proveedor de servicios certificado. Un desmontaje o una reparación no autorizados pueden dañar la impresora y anular la garantía. Use equipo de protección individual y las herramientas solo como se indica. Desconecte el cable de alimentación antes de cualquier tarea de mantenimiento: las piezas móviles y los tornillos guía pueden causar aplastamiento o enredo.</p>
+  </div>
+  <div class="callout danger" data-t="Láser y bloqueos de seguridad">
+    <p>La Form 3+ es un producto láser de clase 1 porque la cubierta y su sistema de bloqueo impiden la exposición al haz (láser violeta de 405 nm, potencia máxima de 250 mW). Si ese sistema se altera o falla, existe riesgo de exposición a radiación láser de clase 3B. Nunca anule los imanes ni el sensor de cubierta, nunca abra la LPU (Light Processing Unit, unidad de procesamiento de luz) y nunca retire carcasas: esas tareas corresponden a <span class="tag nivel-srv">Servicio especializado</span>.</p>
+  </div>
+  <p>En este manual cada procedimiento indica quién puede realizarlo:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Niveles de intervención usados en el mantenimiento</caption>
+    <thead><tr><th>Nivel</th><th>Quién</th><th>Ejemplos de tareas</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag nivel-op">Operador</span></td><td>Usuario formado en el uso diario de la impresora y en el manejo seguro de resinas.</td><td>Limpieza exterior y de la cubierta, plataforma, tanque, mezclador, cartucho, chips y contactos, filtrado de resina, recuperación tras un fallo, Form Wash y Form Cure.</td></tr>
+      <tr><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Personal del laboratorio con formación específica en este equipo y autorizado por el responsable.</td><td>Ventana óptica, husillos X y Z, bandeja de goteo, inspección externa del portarrodillos y de la LPU, calibraciones del menú, firmware, registros de diagnóstico, restablecimiento de fábrica.</td></tr>
+      <tr><td><span class="tag nivel-srv">Servicio especializado</span></td><td>Soporte de Formlabs o distribuidor autorizado (o personal que actúe con su autorización expresa).</td><td>Retirar carcasas, desmontar el portarrodillos o la LPU, placas (LevelSense, pantalla, placa base), fuente de alimentación, tensor, calentador, piso del cartucho, derrames extensos.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §3.1, §6 y §7.5</a> (consultado 2026-12-03). La clasificación por niveles es <span class="tag acp">Recomendación del laboratorio</span>.</p>
+
+  <div class="proc" id="proc-preparar-impresora-mantenimiento" data-t="Preparar la impresora para el mantenimiento">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar la impresora sin consumibles, sin energía y sin riesgo de goteo antes de limpiar o inspeccionar.</dd>
+      <dt>Cuándo</dt><dd>Antes de cualquier procedimiento de este capítulo que no requiera la impresora encendida.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Estuche del tanque (o su caja de envío, que también sirve de estuche), tapa protectora de la válvula del cartucho, papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo; gafas de seguridad si hay resina líquida.</dd>
+      <dt>Preparación</dt><dd>Compruebe en la pantalla que no hay ningún trabajo en curso (estado inactivo). Prepare una superficie limpia y plana para apoyar el tanque.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Confirme</strong> que la impresora está inactiva y que no hay una impresión en curso ni en pausa.</p></li>
+      <li><p><strong>Retire la plataforma de impresión</strong> y apóyela con la superficie de impresión hacia arriba sobre papel absorbente, lejos de la luz.</p></li>
+      <li><p><strong>Cierre la tapa de ventilación del cartucho</strong>, retire el cartucho y guárdelo en posición vertical con la tapa protectora de la válvula colocada.</p></li>
+      <li><p><strong>Retire el tanque</strong> sujetándolo nivelado con las dos manos y colóquelo en su estuche con la tapa puesta. Si se inclina más de 5–10°, la resina puede derramarse.</p></li>
+      <li><p><strong>Cierre la cubierta</strong> y desconecte el cable de alimentación. En la Form 3+, apagar el equipo significa desconectar el cable.</p></li>
+    </ol>
+    <div class="verify"><p>La impresora está desconectada, sin plataforma, cartucho ni tanque, y los consumibles están protegidos de la luz.</p></div>
+    <div class="stop"><p>Si observa resina derramada dentro de la impresora, humo, olor a quemado o cables dañados, no conecte la impresora: tome fotografías y siga el <a href="#cap-27">capítulo 27</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §5.4.5, §6 y §6.5.4</a>; <a href="https://formlabs.com/support/Inspecting-and-cleaning-resin-tanks-Form-3/">Formlabs — Inspecting and cleaning resin tanks (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <h3>Productos compatibles con cada superficie</h3>
+  <p>Formlabs publica una tabla de productos de limpieza por superficie. Úsela como referencia principal: un producto correcto en una superficie puede dañar otra.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Productos de limpieza autorizados por superficie (✔ = apto · ✕ = no usar)</caption>
+    <thead><tr><th>Superficie</th><th>IPA</th><th>Novus 1</th><th>Agua y jabón</th><th>PEC*PAD / toallitas para lentes</th><th>Papel absorbente</th></tr></thead>
+    <tbody>
+      <tr><td>Cubierta naranja y carcasas</td><td>✕</td><td>✔</td><td>✔</td><td>✕</td><td>✔</td></tr>
+      <tr><td>Interior del tanque (película)</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✕ (solo herramienta del tanque)</td></tr>
+      <tr><td>Superficies ópticas (ventana óptica)</td><td>✔</td><td>✕</td><td>✕</td><td>✔</td><td>✕</td></tr>
+      <tr><td>Exterior del tanque (película inferior)</td><td>✔</td><td>✕</td><td>✕</td><td>✔</td><td>✕</td></tr>
+      <tr><td>Marco del tanque</td><td>✕</td><td>✕</td><td>✕</td><td>✕</td><td>✔</td></tr>
+      <tr><td>Componentes del Finish Kit</td><td>✔</td><td>✕</td><td>✕</td><td>✕</td><td>✔</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/What-should-I-use-to-clean-my-Formlabs-SLA-printer/">Formlabs — What should I use to clean my Formlabs SLA printer?</a> (consultado 2026-12-03).</p>
+  <p>Notas sobre la tabla:</p>
+  <ul>
+    <li><strong>IPA</strong> es alcohol isopropílico. Para superficies ópticas use IPA de 90 % o más, limpio y no reciclado (el manual de la Form 3+ exige IPA ≥ 90 %).</li>
+    <li><strong>Novus 1</strong> es un limpiador y abrillantador para plásticos. El manual de la Form 3+ indica, para la cubierta, la pantalla y las carcasas, un paño de microfibra no abrasivo con agua jabonosa o un limpiador de uso general tipo limpiacristales. La tabla web no evalúa el limpiacristales.</li>
+    <li><strong>PEC*PAD</strong> es una toallita sin pelusa para limpieza óptica.</li>
+    <li>El interior del tanque no se limpia con ningún líquido ni papel: solo con la herramienta del tanque (ver <a href="#s25-4">25.4</a>).</li>
+  </ul>
+  <div class="callout notice" data-t="No use alcohol sobre los plásticos exteriores">
+    <p>Formlabs marca el IPA como no apto para la cubierta naranja y las carcasas. No aplique alcohol de forma indiscriminada sobre plásticos: puede opacarlos o agrietarlos. Use agua jabonosa, limpiacristales en el paño o Novus 1.</p>
+  </div>
+  <figure class="fig" data-img="mant-suministros-limpieza"></figure>
+
+  <h3>Superficies exteriores de la Form 3+</h3>
+  <div class="grid c3">
+    <div class="card"><h4>Carcasas</h4><p>Cinco carcasas protegen el interior: posterior (plástico), dos laterales (metal), superior (plástico, rodea el tanque bajo la cubierta) y frontal (plástico, con la pantalla).</p></div>
+    <div class="card"><h4>Pantalla táctil</h4><p>Pantalla LCD capacitiva en la carcasa frontal. Se limpia con microfibra y limpiacristales aplicado al paño.</p></div>
+    <div class="card"><h4>Panel posterior</h4><p>Conector de alimentación, puertos USB y Ethernet, botón de restablecimiento y entrada de aire del sistema de calentamiento.</p></div>
+  </div>
+  <figure class="fig" data-img="mant-carcasas"></figure>
+
+  <div class="proc" id="proc-limpieza-exterior" data-t="Limpiar el exterior de la impresora">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar polvo, huellas y restos de resina de las carcasas, la pantalla, los puertos posteriores, la ventilación y la base sin dañar plásticos ni electrónica.</dd>
+      <dt>Cuándo</dt><dd>Inspección y limpieza de pantalla y carcasas cada 3 meses (manual §6.1.3) y siempre que haya salpicaduras de resina.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Paño de microfibra no abrasivo, agua con jabón suave, limpiacristales de uso general, papel absorbente de baja pelusa, bastoncillos de algodón, IPA (solo para los puertos), espátula de plástico.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo; gafas de seguridad si hay resina.</dd>
+      <dt>Preparación</dt><dd><a href="#proc-preparar-impresora-mantenimiento">Prepare la impresora</a> (sin consumibles y desconectada).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Retire el polvo</strong> de las carcasas con el paño de microfibra seco, de arriba hacia abajo.</p></li>
+      <li><p><strong>Humedezca el paño</strong> con agua jabonosa o limpiacristales. No rocíe el producto directamente sobre la impresora.</p></li>
+      <li><p><strong>Limpie las carcasas</strong> posterior, frontal, laterales y superior. Busque restos de resina u otros daños (manual §6.4.4).</p></li>
+      <li><p><strong>Absorba la resina líquida</strong> de las carcasas con toques de papel, sin extenderla. Si quedó resina seca, despréndala con la espátula de plástico y termine con agua jabonosa.</p><figure class="fig" data-img="mant-exterior-impresora"></figure></li>
+      <li><p><strong>Limpie la pantalla</strong> con microfibra humedecida con limpiacristales (manual §6.4.2). No presione con fuerza ni deje que el líquido escurra hacia el marco.</p></li>
+      <li><p><strong>Revise los puertos posteriores.</strong> Solo si hay resina en ellos, límpielos con un bastoncillo con una cantidad pequeña de IPA y deje secar por completo.</p><figure class="fig" data-img="mant-puertos-traseros"></figure></li>
+      <li><p><strong>Retire el polvo de la entrada de aire posterior</strong> con un paño seco y compruebe que nada la obstruye. Por ella entra el aire que calienta la resina.</p></li>
+      <li><p><strong>Limpie la superficie de apoyo</strong> y compruebe que no hay resina bajo la impresora ni alrededor de las patas niveladoras.</p></li>
+      <li><p><strong>Espere</strong> a que todas las superficies estén secas antes de reconectar el cable de alimentación.</p></li>
+    </ol>
+    <div class="verify"><p>Las carcasas y la pantalla no tienen resina ni marcas, los puertos están secos, la entrada de aire está libre y la pantalla responde al tacto después de encender. Si movió la impresora, confirme la nivelación en <span class="ui">Settings › Printer Leveling</span> (Ajustes › Nivelación de la impresora).</p></div>
+    <div class="stop"><p>Detenga el trabajo si hay resina dentro de los puertos, bajo la pantalla, dentro de las carcasas o sobre cualquier componente electrónico. No conecte la impresora; tome fotografías y contacte con el soporte de Formlabs o el distribuidor (manual §5.5). La limpieza que exige retirar carcasas o la pantalla corresponde a <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §3.3, §6.4.2 y §6.4.4</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Maintaining-Resin-Temperature/">Formlabs — Maintaining resin temperature</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout verificar" data-t="Producto para la entrada de aire posterior">
+    <p>Formlabs no publica un producto ni una frecuencia para limpiar la entrada de aire posterior. El paño seco es <span class="tag acp">Recomendación del laboratorio</span>. <span class="tag verificar">Pendiente de confirmar</span> con el soporte de Formlabs si se admite otro método (por ejemplo, aspiración suave).</p>
+  </div>
+</section>
+
+<section class="sec" id="s25-2">
+  <h2>25.2 Limpieza de la cubierta</h2>
+  <p>La cubierta naranja es de un material tintado que bloquea la luz del láser y protege la resina de la luz ambiental. Sus imanes de bloqueo permiten que la impresora detecte cuándo está cerrada: con la cubierta abierta aparece el mensaje <span class="ui">Cover is open</span> (La cubierta está abierta) y el láser queda desactivado. Una cubierta sucia dificulta vigilar la impresión; una cubierta agrietada deja pasar luz y compromete la seguridad.</p>
+  <figure class="fig" data-img="mant-imanes-interbloqueo"></figure>
+  <div class="table-wrap"><table class="t">
+    <caption>Contaminación de la cubierta y cómo tratarla</caption>
+    <thead><tr><th>Situación</th><th>Tratamiento</th><th>Nivel</th></tr></thead>
+    <tbody>
+      <tr><td>Polvo</td><td>Microfibra seca, sin presionar.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Huellas y marcas</td><td>Microfibra con agua jabonosa o limpiacristales (manual); Novus 1 es apto según la tabla web.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Salpicaduras de resina</td><td>Absorber con papel, limpiar por dentro y por fuera con agua jabonosa (guía de derrames).</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Rayas superficiales</td><td>No pulir con abrasivos. Registrar y vigilar.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Grieta que deja pasar luz</td><td>Sustituir la cubierta (manual §6.4.1 y §7.5).</td><td><span class="tag nivel-srv">Servicio especializado</span></td></tr>
+      <tr><td>Cubierta que no cierra o mensaje de cubierta abierta con la cubierta cerrada</td><td>No imprimir. Ver <a href="#s25-11">25.11</a> y <a href="#cap-27">capítulo 27</a>.</td><td><span class="tag nivel-srv">Servicio especializado</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.4.1 y glosario</a>; <a href="https://formlabs.com/support/What-should-I-use-to-clean-my-Formlabs-SLA-printer/">Formlabs — What should I use to clean my Formlabs SLA printer?</a> (consultado 2026-12-03).</p>
+
+  <div class="proc" id="proc-limpiar-cubierta" data-t="Limpiar e inspeccionar la cubierta">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Mantener la cubierta transparente, sin resina y sin grietas que dejen pasar luz.</dd>
+      <dt>Cuándo</dt><dd>Cada 3 meses (manual §6.1.3) y después de cualquier salpicadura.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Paño de microfibra no abrasivo, agua con jabón suave o limpiacristales de uso general; opcionalmente Novus 1; papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo si hay resina.</dd>
+      <dt>Preparación</dt><dd>Impresora inactiva. Si hay resina en el interior de la cubierta, <a href="#proc-preparar-impresora-mantenimiento">prepare la impresora</a> y desconéctela.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Inspeccione</strong> la cubierta a contraluz, por dentro y por fuera, en busca de resina, grietas o deformaciones.</p></li>
+      <li><p><strong>Retire el polvo</strong> con la microfibra seca.</p></li>
+      <li><p><strong>Absorba</strong> la resina líquida con papel, sin frotar.</p></li>
+      <li><p><strong>Limpie</strong> con la microfibra humedecida en agua jabonosa o limpiacristales, primero el exterior y luego el interior.</p></li>
+      <li><p><strong>Seque</strong> con otra microfibra limpia.</p></li>
+      <li><p><strong>Limpie los imanes de bloqueo</strong> solo si tienen resina, con un paño humedecido en agua jabonosa. No los retire ni los cubra.</p></li>
+      <li><p><strong>Cierre la cubierta</strong> y compruebe que asienta de forma uniforme.</p></li>
+    </ol>
+    <div class="verify"><p>La cubierta está limpia, sin grietas, y la pantalla deja de mostrar <span class="ui">Cover is open</span> al cerrarla.</p></div>
+    <div class="stop"><p>No imprima si la cubierta tiene una grieta que deja pasar luz o si la impresora no detecta el cierre. Contacte con el soporte de Formlabs; no anule ni sustituya los imanes.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.4.1</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout caution" data-t="Sustitución de la cubierta">
+    <p>Formlabs publica una guía de sustitución de la cubierta (<a href="https://formlabs.com/support/Replacing-the-Form-3-cover/">Replacing the Form 3 cover</a>). El manual de la Form 3+ (§7.5) pide contactar con Formlabs o un proveedor certificado para recibir instrucciones y autorización antes de cualquier reparación. En el laboratorio se trata como <span class="tag nivel-srv">Servicio especializado</span>.</p>
+  </div>
+</section>
+
+<section class="sec" id="s25-3">
+  <h2>25.3 Plataforma</h2>
+  <p>La plataforma de impresión es la base de aluminio donde se adhieren las piezas. La descripción completa, la instalación y la retirada de piezas están en el <a href="#cap-10">capítulo 10</a> y en el <a href="#cap-20">capítulo 20</a>. Aquí se trata su mantenimiento: limpieza entre impresiones, inspección del mecanismo de bloqueo y criterios de sustitución.</p>
+  <div class="callout warning" data-t="Resina en la plataforma">
+    <p>La resina puede causar irritación o reacción alérgica en la piel. Use guantes al manipular la plataforma con resina líquida. Si la resina toca la piel, lávela con abundante agua y jabón; no use alcohol ni desinfectante de manos.</p>
+  </div>
+  <div class="proc" id="proc-limpiar-plataforma" data-t="Limpiar la plataforma de impresión">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar la superficie de impresión limpia y plana para que la siguiente pieza se adhiera de forma uniforme y no haya contaminación entre resinas.</dd>
+      <dt>Cuándo</dt><dd>Después de cada impresión (calendario oficial: «Daily / each print»). Limpieza completa con desmontaje al cambiar de resina (Build Platform 2).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Rasqueta (scraper) del Finish Kit, papel absorbente o paño seco, IPA (o TPM), Form Wash si se desmonta la Build Platform 2.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Retire las piezas (ver <a href="#cap-20">capítulo 20</a>). Trabaje sobre papel absorbente, lejos de la luz solar.</dd>
+      <dt>Tiempo</dt><dd>Aproximadamente 0.1 h por impresión (calendario oficial).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Retire la resina curada</strong> de la superficie de impresión con la rasqueta, manteniendo la hoja plana.</p></li>
+      <li><p><strong>Limpie la resina líquida</strong> con papel absorbente o un paño seco (misma resina en la siguiente impresión).</p></li>
+      <li><p><strong>Limpie con IPA</strong> y papel si quedan restos, o si la siguiente impresión usará otra resina.</p></li>
+      <li><p><strong>Desmonte la superficie de impresión</strong> (solo Build Platform 2) si cambiará de resina: levántela por la paleta de liberación, lave la superficie en la cesta de la Form Wash y el cuerpo en su soporte durante 5 minutos con IPA o TPM, y deje secar por completo.</p></li>
+      <li><p><strong>Reinstale la superficie</strong> (Build Platform 2) alineando las varillas con sus canales magnéticos y apretando las paletas hasta que asiente.</p></li>
+      <li><p><strong>Inspeccione</strong> la plataforma: superficie plana, sin resina entre la superficie y el cuerpo, asa sin grietas.</p></li>
+      <li><p><strong>Guarde</strong> la plataforma en la impresora con la cubierta cerrada o lejos de la luz si aún tiene resina sin curar.</p></li>
+    </ol>
+    <div class="verify"><p>No hay resina curada ni líquida; la superficie apoya plana; en la Build Platform 2 las varillas están asentadas en sus canales.</p></div>
+    <div class="stop"><p>Sustituya la plataforma si el asa está agrietada. Pida asistencia si la superficie está deformada o si aparecen errores de calibración del eje Z (Error 310 o 311, ver <a href="#cap-27">capítulo 27</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/Cleaning-and-maintaining-the-Build-Platform-2/">Formlabs — Cleaning and maintaining the Build Platform 2</a>; <a href="https://formlabs.com/support/Replacing-your-build-platform/">Formlabs — Replacing your build platform</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout caution" data-t="Riesgos de la Build Platform 2">
+    <p>Peligro de pellizco en la unión entre la superficie de impresión y el cuerpo, sobre todo al reinstalarla. El borde de la superficie de impresión puede estar afilado: límpiela con cuidado.</p>
+  </div>
+  <h3>Desgaste y sustitución</h3>
+  <ul>
+    <li><strong>Rayas:</strong> las rayas por el uso de la rasqueta son normales en la plataforma estándar de aluminio. Formlabs permite lijar la plataforma estándar con lija de grano 120 a 80 para mejorar la adherencia; esta indicación es solo para la plataforma estándar de aluminio, no para la Build Platform 2.</li>
+    <li><strong>Limpieza:</strong> limpie la plataforma solo con IPA o TPM.</li>
+    <li><strong>Asa agrietada:</strong> sustituya la plataforma.</li>
+    <li><strong>Mecanismo de bloqueo:</strong> los tres tornillos de ajuste del bloqueo de la plataforma no se tocan sin consultar antes al soporte de Formlabs; un ajuste incorrecto puede dañar la máquina.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Replacing-your-build-platform/">Formlabs — Replacing your build platform</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s25-4">
+  <h2>25.4 Tanque</h2>
+  <p>El tanque de resina tiene un fondo de película flexible de doble capa por el que pasa el láser. La calidad de las piezas depende de que esa película esté limpia, transparente y sin daños. El capítulo dedicado al tanque es el <a href="#cap-8">capítulo 8</a>; aquí se describen la inspección y la limpieza periódicas.</p>
+  <div class="callout notice" data-t="Reglas para no dañar la película">
+    <p>No use herramientas metálicas ni afiladas dentro del tanque: use solo la herramienta del tanque, de plástico y con bordes redondeados. No limpie la cara interior de la película con IPA ni con ningún otro solvente. No permita que entre resina entre las dos capas de la película: un tanque con resina atrapada entre capas queda inutilizable.</p>
+  </div>
+  <div class="proc" id="proc-inspeccionar-tanque" data-t="Inspeccionar el tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Detectar resina curada, restos, perforaciones o desgaste antes de que causen un fallo o un derrame.</dd>
+      <dt>Cuándo</dt><dd>Interior: antes de cada impresión (manual §6.1.1) y después de cada impresión o fallo (soporte). Exterior: mensual (manual §6.1.2) y antes de imprimir si se manipuló el tanque.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta del tanque, linterna, papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Tanque sobre una superficie limpia y nivelada (o en su estuche). Luz ambiental atenuada, sin sol directo.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Coloque</strong> el tanque nivelado sobre la superficie de trabajo.</p></li>
+      <li><p><strong>Pase la herramienta del tanque</strong> suavemente por el fondo para sentir resina curada o fragmentos.</p></li>
+      <li><p><strong>Busque</strong> resina curada en la película, restos o piezas fallidas en la resina, perforaciones, cortes o surcos en la película y resina atrapada entre capas.</p></li>
+      <li><p><strong>Compruebe</strong> que el mezclador y el flotador están bien instalados en el tanque.</p></li>
+      <li><p><strong>Revise la película inferior</strong> desde abajo, con la linterna, en busca de huellas, polvo, contaminación y rayas.</p><figure class="fig" data-img="mant-pelicula-inferior"></figure></li>
+      <li><p><strong>Revise el chip de identificación</strong> en la parte inferior del marco: debe estar presente y sin resina.</p><figure class="fig" data-img="mant-chip-tanque"></figure></li>
+      <li><p><strong>Decida</strong> según lo encontrado: limpiar tras un fallo (<a href="#cap-29">capítulo 29</a>), filtrar la resina (<a href="#proc-filtrar-resina">procedimiento</a>), limpiar la película inferior (<a href="#proc-limpiar-pelicula-inferior">procedimiento</a>) o sustituir el tanque.</p></li>
+    </ol>
+    <div class="verify"><p>El fondo se siente liso con la herramienta, la resina no tiene partículas visibles, la película inferior está limpia y el chip está limpio y seco.</p></div>
+    <div class="stop"><p>No use el tanque si la película está perforada, cortada o tiene resina entre capas: retírelo de servicio y siga el <a href="#cap-27">capítulo 27</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Inspecting-and-cleaning-resin-tanks-Form-3/">Formlabs — Inspecting and cleaning resin tanks (Form 3/Form 3B)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.5.2</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-limpiar-pelicula-inferior" data-t="Limpiar la película inferior y el marco del tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Eliminar huellas, polvo o resina de la cara exterior de la película y del marco, que difunden el láser y pueden dañar el portarrodillos.</dd>
+      <dt>Cuándo</dt><dd>Mensual (manual §6.1.2, exterior del tanque) y siempre que la inspección muestre contaminación.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>PEC*PAD, IPA limpio, papel absorbente, recipiente opaco para la resina.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Superficie limpia y plana. Para limpiar la cara inferior el tanque debe estar vacío.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Vacíe</strong> la resina del tanque por la canaleta en un recipiente opaco, si va a limpiar la cara inferior de la película.</p></li>
+      <li><p><strong>Coloque</strong> el tanque vacío boca abajo sobre la superficie limpia.</p></li>
+      <li><p><strong>Aplique</strong> una pequeña cantidad de IPA limpio a un PEC*PAD.</p></li>
+      <li><p><strong>Limpie</strong> la cara exterior de la película para retirar la contaminación o la resina.</p></li>
+      <li><p><strong>Limpie el marco</strong> exterior con papel absorbente; mantenga los laterales sin resina.</p></li>
+      <li><p><strong>Deje secar</strong> por completo antes de devolver la resina o instalar el tanque.</p></li>
+    </ol>
+    <div class="verify"><p>A contraluz, la película inferior no muestra huellas ni manchas y el marco está seco.</p></div>
+    <div class="stop"><p>Si encuentra resina por debajo de la película, revise también el portarrodillos y la ventana óptica antes de imprimir (<a href="#s25-7">25.7</a> y <a href="#s25-10">25.10</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Inspecting-and-cleaning-resin-tanks-Form-3/">Formlabs — Inspecting and cleaning resin tanks (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-filtrar-resina" data-t="Filtrar la resina del tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar partículas y fragmentos de resina parcialmente curada que provocan fallos.</dd>
+      <dt>Cuándo</dt><dd>Cuando falla una impresión (total o parcial), hay capas o trozos curados pegados al fondo, se ven partículas en el tanque o se sustituye el tanque.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Filtro de pintura o de aceite de malla fina (190 µm), espátula de plástico con esquinas redondeadas, recipiente de plástico opaco, soporte de anillo.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Mesa protegida con papel, lejos de la luz solar; filtro suspendido en el soporte de anillo sobre el recipiente.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Suspenda el filtro</strong> sobre el recipiente opaco con el soporte de anillo para reducir el riesgo de derrame.</p><figure class="fig" data-img="mant-filtrado-suministros"></figure></li>
+      <li><p><strong>Retire el tanque</strong> de la impresora con guantes.</p></li>
+      <li><p><strong>Retire el mezclador</strong> del tanque y déjelo sobre una superficie protegida.</p></li>
+      <li><p><strong>Sujete el tanque por el borde</strong>, sin tocar la película.</p></li>
+      <li><p><strong>Incline el tanque</strong> con la canaleta alineada sobre el filtro y vierta la resina.</p></li>
+      <li><p><strong>Arrastre suavemente</strong> la resina hacia la canaleta con la espátula, con extremo cuidado de no rayar, perforar ni deformar la película.</p><figure class="fig" data-img="mant-filtrado-raspado"></figure></li>
+      <li><p><strong>Devuelva la resina</strong> filtrada al tanque cuando toda haya pasado por el filtro.</p></li>
+      <li><p><strong>Deseche</strong> el filtro y los restos según la sección 13 de la FDS de la resina y la normativa aplicable.</p></li>
+    </ol>
+    <div class="callout notice"><p>No devuelva la resina del tanque al cartucho: puede contaminar la resina del cartucho.</p></div>
+    <div class="verify"><p>La resina no muestra partículas y la herramienta del tanque no detecta restos en el fondo.</p></div>
+    <div class="stop"><p>Si la película quedó rayada o deformada durante el filtrado, no imprima con ese tanque hasta evaluarlo (<a href="#cap-27">capítulo 27</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-Filtration/">Formlabs — Resin filtration</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.5.3</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <h3>Vida útil y almacenamiento</h3>
+  <ul>
+    <li>La impresora calcula la vida restante de cada tanque y avisa al 25 % (amarillo) y al 0 % (rojo). Consulte el estado en la pantalla, sección del tanque, <span class="ui">Tank Details</span> (Detalles del tanque). Los valores por resina se tratan en el <a href="#cap-8">capítulo 8</a>.</li>
+    <li>Formlabs indica que el daño físico de la película es esperable hacia las 600–800 horas de impresión, y que algunas resinas fijan una vida máxima más corta.</li>
+    <li>Un pulido de la película (aspecto más transparente que un tanque nuevo) por el roce entre las dos capas es normal y no afecta la calidad.</li>
+    <li>Si hay desgaste moderado o rayas, use <span class="ui">Layout</span> (Disposición) en PreForm para alejar los modelos de la zona dañada. Si el desgaste afecta la calidad, sustituya el tanque.</li>
+    <li>Guarde el tanque con la tapa puesta en su estuche, lejos de la luz.</li>
+  </ul>
+  <figure class="fig" data-img="mant-vida-tanque-pantalla"></figure>
+  <div class="module-embed" data-mod="tabla-vida-tanques"></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/LFS-resin-tank-damage-and-wear/">Formlabs — LFS resin tank damage and wear</a>; <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Formlabs — Storing resin tanks (Form 3)</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s25-5">
+  <h2>25.5 Mezclador</h2>
+  <p>Cada tanque incluye un mezclador que se acopla magnéticamente al bastidor de la LPU. Tiene una rasqueta superior que limpia la plataforma y una inferior que barre la película. Al inicio de cada impresión el bastidor de la LPU arrastra el mezclador varias veces sobre la película: mezcla la resina y comprueba que no hay resina curada en la película ni en la plataforma. Si encuentra un obstáculo, sus imanes se desacoplan y la impresora pausa la impresión. Es el comportamiento previsto para proteger la película. En reposo, el mezclador queda en su alojamiento del lado izquierdo del tanque, donde también está fijo el flotador. El funcionamiento detallado está en el <a href="#cap-9">capítulo 9</a>.</p>
+  <div class="callout notice" data-t="La Form 3+ no tiene limpiaparabrisas (wiper)">
+    <p>El limpiaparabrisas o <em>wiper</em> es un componente de la Form 2. En la Form 3+ su función la cumple el mezclador. No aplique a la Form 3+ instrucciones de mantenimiento del wiper.</p>
+  </div>
+  <div class="proc" id="proc-reasentar-mezclador" data-t="Inspeccionar y reasentar el mezclador">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Devolver el mezclador a su posición de reposo y comprobar que se mueve sin obstáculos.</dd>
+      <dt>Cuándo</dt><dd>Al inspeccionar el tanque antes de imprimir, cuando el mezclador queda fuera de su alojamiento y tras un mensaje <span class="ui">Mixer Check Failure</span> (Fallo en la comprobación del mezclador).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta del tanque, papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresora inactiva o en pausa por el mensaje del mezclador.</dd>
+      <dt>Tiempo</dt><dd>Aproximadamente 0.3 h ante un Mixer Check Failure (calendario oficial).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra la cubierta</strong> de la impresora.</p></li>
+      <li><p><strong>Empuje el mezclador</strong> de vuelta a su posición de reposo, a la izquierda del tanque.</p><figure class="fig" data-img="mant-mezclador-desacoplado"></figure></li>
+      <li><p><strong>Oriente el mezclador</strong> con los brazos hacia la izquierda (imanes hacia abajo).</p></li>
+      <li><p><strong>Deslícelo a la izquierda</strong> hasta que los brazos encajen con un clic.</p><figure class="fig" data-img="mant-mezclador-asentado"></figure></li>
+      <li><p><strong>Inspeccione la película</strong> con la herramienta del tanque: la causa habitual del desacople es resina curada.</p></li>
+      <li><p><strong>Retire la plataforma</strong> e inspecciónela en busca de resina curada u otros restos.</p></li>
+    </ol>
+    <div class="verify"><p>El mezclador queda encajado en su alojamiento y, al reanudar o iniciar la impresión, la comprobación del mezclador termina sin mensajes.</p></div>
+    <div class="stop"><p>Si el mensaje se repite con el tanque limpio, siga el procedimiento de calibración del sensor del mezclador (abajo) y el <a href="#cap-27">capítulo 27</a>. Si aparece Error 169, puede ser necesario sustituir el motor del acoplador: contacte con el soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Formlabs — Cleaning after a failed print (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Calibración del sensor del mezclador</h3>
+  <p><span class="tag nivel-tec">Técnico capacitado</span> Si el mensaje <span class="ui">Mixer Check Failure</span> persiste tras limpiar el tanque y la plataforma, Formlabs indica: actualizar el firmware, probar otro mezclador o tanque, reiniciar y ejecutar <span class="ui">Settings › Maintenance › Calibration › Calibrate Tank Mixer Sensor</span> (Ajustes › Mantenimiento › Calibración › Calibrar sensor del mezclador). El asistente tiene 8 pantallas: en la 2 se retira el mezclador del tanque; en la 4 se coloca de nuevo con los brazos hacia la izquierda y los imanes hacia abajo, deslizándolo hasta el clic; en la 6 se comprueba que el mezclador llegó al centro del tanque sin desacoplarse. Si el tanque es nuevo y sin usar, Formlabs indica verter antes un poco de resina del cartucho para cubrir la película.</p>
+  <p>La inspección del acoplador del mezclador (guía <a href="https://drive.google.com/file/d/1dm5eqMel2dDrQMdFg4cpyZ_BmpTiFsYa/view">Inspecting the Form 3 mixer coupler, versión en español</a>) es una tarea que Formlabs indica cuando el error persiste. En el laboratorio se realiza solo con la guía oficial y por <span class="tag nivel-tec">Técnico capacitado</span>, o se deriva al soporte.</p>
+  <div class="callout verificar" data-t="Limpieza del mezclador">
+    <p>Formlabs no publica un procedimiento específico para limpiar el mezclador por separado. Durante el filtrado se retira y se deja sobre una superficie protegida. <span class="tag verificar">Pendiente de confirmar</span> con el soporte qué productos admite el mezclador; hasta entonces, el laboratorio retira la resina con papel absorbente y no lo sumerge en solventes (<span class="tag acp">Recomendación del laboratorio</span>).</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Mixer check failure, Error 169)</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Resin-Filtration/">Formlabs — Resin filtration</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s25-6">
+  <h2>25.6 Cartucho</h2>
+  <p>El cartucho contiene 1 L de resina y la dispensa al tanque a través de la válvula de mordida, una junta flexible en su parte inferior que se abre cuando el brazo dispensador la presiona. Un chip de identificación (EEPROM) en la falda del cartucho comunica el tipo de resina mediante dos contactos de resorte del piso del cartucho. El uso del cartucho se trata en el <a href="#cap-7">capítulo 7</a>.</p>
+  <figure class="fig" data-img="mant-chip-cartucho"></figure>
+  <div class="table-wrap"><table class="t">
+    <caption>Tareas de mantenimiento del cartucho</caption>
+    <thead><tr><th>Tarea</th><th>Frecuencia</th><th>Fuente</th></tr></thead>
+    <tbody>
+      <tr><td>Inspeccionar la válvula de mordida (daños, resina curada)</td><td>Antes de cada impresión y en cada cambio de cartucho</td><td>Manual §6.1.1 y §6.2.1</td></tr>
+      <tr><td>Agitar el cartucho</td><td>Antes de cada impresión y cada 2 semanas aproximadamente si está almacenado</td><td>Manual §4.3.5</td></tr>
+      <tr><td>Limpiar el chip y comprobar el lector</td><td>Mensual</td><td>Manual §6.1.2 y §6.3</td></tr>
+      <tr><td>Comprobar fugas antes de insertar</td><td>Antes de insertar (incidental, 0.1 h)</td><td>Calendario web</td></tr>
+      <tr><td>Revisar la fecha de la resina</td><td>Si la resina tiene más de 24 meses (incidental, 0.1 h)</td><td>Calendario web</td></tr>
+      <tr><td>Sustituir el cartucho</td><td>Al quedar vacío tras dispensar 1 L</td><td>Manual §6.5</td></tr>
+    </tbody>
+  </table></div>
+  <div class="proc" id="proc-limpiar-chip-cartucho" data-t="Limpiar el chip del cartucho y revisar la válvula">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Garantizar que la impresora reconoce el cartucho y que la válvula dispensa sin fugas.</dd>
+      <dt>Cuándo</dt><dd>Chip: mensual. Válvula: antes de cada impresión y en cada cambio de cartucho.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Bastoncillos de algodón, IPA limpio, papel absorbente, espátula de plástico de esquinas redondeadas o pinzas del Finish Kit o de la Form Wash.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Cierre la tapa de ventilación y retire el cartucho. Colóquelo sobre papel absorbente.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Inspeccione la válvula de mordida</strong> en busca de grietas, deformaciones o resina curada.</p></li>
+      <li><p><strong>Aplique</strong> una pequeña cantidad de IPA en la punta de un bastoncillo.</p></li>
+      <li><p><strong>Frote</strong> las placas plateadas del chip de identificación hasta disolver la resina o la contaminación. Evite que el IPA llegue a otras partes del cartucho.</p></li>
+      <li><p><strong>Espere</strong> a que el IPA se seque por completo.</p></li>
+      <li><p><strong>Abra la válvula</strong> si quedó sellada por resina: presiónela con la esquina redondeada de una espátula de plástico (soporte) o con la punta de las pinzas del Finish Kit o de la Form Wash (manual). No retire la válvula de goma.</p></li>
+      <li><p><strong>Agite</strong> el cartucho antes de insertarlo y abra la tapa de ventilación antes de imprimir.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla reconoce el cartucho al insertarlo, no hay goteo por la válvula y la impresora dispensa resina al llenar el tanque.</p></div>
+    <div class="stop"><p>No inserte un cartucho que gotea, que está agrietado o con la válvula dañada; ver <a href="#cap-27">capítulo 27</a>. Los contactos del piso del cartucho no son accesibles sin retirar la carcasa posterior: su limpieza o sustitución corresponde a <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §4.3.5, §6.2.1 y §6.3</a>; <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Almacenamiento y control de llenado</h3>
+  <ul>
+    <li>Retire el cartucho después de imprimir; no lo guarde en la impresora. Guárdelo vertical, con la tapa de ventilación cerrada y la tapa protectora de la válvula, en un lugar ventilado y lejos del sol. Revise con regularidad la zona de almacenamiento.</li>
+    <li>La impresora estima la resina restante. Si la estimación no es correcta, Formlabs indica pesar el cartucho: vacío pesa unos 290 g y la resina tiene una densidad aproximada de 1.1 g/mL, por lo que un cartucho lleno pesa unos 1390 g.</li>
+    <li>Las fechas de fabricación y caducidad están en la etiqueta de la parte inferior del cartucho.</li>
+  </ul>
+  <figure class="fig" data-img="mant-contactos-cartucho"></figure>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a>; <a href="https://formlabs.com/support/Cartridge-fullness-tracking-is-incorrect-Form-3-generation/">Formlabs — Cartridge fullness tracking is incorrect (Form 3 generation)</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s25-7">
+  <h2>25.7 Ventana óptica</h2>
+  <p>La ventana óptica es una placa de vidrio con recubrimiento antirreflectante montada en el portarrodillos, encima del bastidor de la LPU. El láser la atraviesa en cada capa. Su función es proteger los espejos sensibles del interior de la LPU del polvo y la contaminación. Polvo, huellas o resina sobre la ventana dispersan el haz y producen fallos o defectos localizados en la misma zona de todas las piezas.</p>
+  <div class="callout warning" data-t="Ventana óptica no es el interior de la LPU">
+    <p>Solo se limpia la cara superior y visible de la ventana. El interior de la LPU (espejos, galvanómetros, diodo láser) no se inspecciona ni se limpia. Si la contaminación está en la cara inferior de la ventana o dentro de la LPU, no intente alcanzarla: contacte con el soporte de Formlabs. Nunca abra la unidad láser.</p>
+  </div>
+  <figure class="fig" data-img="mant-ventana-optica"></figure>
+  <h3>Frecuencia según las fuentes oficiales</h3>
+  <ul>
+    <li><strong>Manual de la Form 3+:</strong> la ventana óptica no figura en las tablas de inspección del capítulo 6; el manual (§3.3) indica limpiar las superficies ópticas con PEC*PAD.</li>
+    <li><strong>Calendario web y PDF de Formlabs:</strong> inspección y limpieza <strong>mensual</strong> (0.2 h) y siempre que aparezcan defectos de impresión.</li>
+  </ul>
+  <p>El laboratorio adopta la frecuencia mensual del calendario oficial más reciente.</p>
+  <h3>Ruta de menú para mover la LPU</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Rutas publicadas por Formlabs para llevar la LPU a la posición de mantenimiento</caption>
+    <thead><tr><th>Fuente</th><th>Ruta indicada</th><th>Observación</th></tr></thead>
+    <tbody>
+      <tr><td>Artículo «Cleaning the glass optical window» y guía de derrames</td><td><span class="ui">Settings › Maintenance › Motor Moves</span>, mantener <span class="ui">Left (&lt;)</span></td><td>Lleva el bastidor de la LPU al centro de la cavidad.</td></tr>
+      <tr><td>Artículo «Using the motor movement menu (SLA)»</td><td><span class="ui">Settings › Maintenance › Motor Moves</span></td><td>Exige retirar los consumibles y cerrar la cubierta; incluye botón <span class="ui">Stop</span>.</td></tr>
+      <tr><td>PDF «Schedule of maintenance»</td><td><span class="ui">Settings › Maintenance › LPU Replacement</span></td><td>La guía de sustitución de la LPU advierte que usar esta rutina sin sustituir la LPU puede provocar errores; úsela solo si lo indica Formlabs (por ejemplo, Error 61).</td></tr>
+    </tbody>
+  </table></div>
+  <p>Algunas páginas describen el acceso a <span class="ui">Settings</span> (Ajustes) con un icono de llave y otras con un icono de engranaje. <span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span>: ruta e icono con el firmware instalado en la Form 3+ del laboratorio (fotografía <code>lab-mant-pantalla-maintenance</code>).</p>
+  <figure class="fig" data-img="mant-menu-motor-moves"></figure>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Using-the-motor-movement-menu-SLA/">Formlabs — Using the motor movement menu (SLA)</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Form 3 Light Processing Unit</a> (consultado 2026-12-03).</p>
+
+  <div class="proc" id="proc-mover-lpu-mantenimiento" data-t="Llevar la LPU a la posición de mantenimiento">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Sacar el bastidor de la LPU de su alojamiento (a la derecha) hasta el centro de la cavidad para ver la ventana óptica y el portarrodillos.</dd>
+      <dt>Cuándo</dt><dd>Antes de inspeccionar o limpiar la ventana óptica, el portarrodillos o la zona de la LPU.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Ninguna.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios.</dd>
+      <dt>Preparación</dt><dd>Impresora encendida e inactiva; plataforma, cartucho (tapa de ventilación cerrada) y tanque retirados; cubierta cerrada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Toque</strong> el icono de <span class="ui">Settings</span> (Ajustes) en la pantalla de inicio.</p></li>
+      <li><p><strong>Toque</strong> <span class="ui">Maintenance</span> (Mantenimiento) y luego <span class="ui">Motor Moves</span> (Movimientos de motor).</p></li>
+      <li><p><strong>Mantenga pulsado</strong> <span class="ui">Left (&lt;)</span> hasta que el bastidor de la LPU llegue al centro de la cavidad. Use <span class="ui">Stop</span> para detener cualquier movimiento.</p></li>
+      <li><p><strong>Desconecte</strong> el cable de alimentación antes de abrir la cubierta y tocar cualquier componente.</p><figure class="fig" data-img="mant-ventana-posicion-mantenimiento"></figure></li>
+    </ol>
+    <div class="verify"><p>El bastidor de la LPU está en el centro de la cavidad, la ventana óptica es visible y la impresora está desconectada.</p></div>
+    <div class="stop"><p>Si la LPU no se mueve, emite ruidos o la pantalla muestra un error, no fuerce el bastidor a mano con la impresora conectada; anote el mensaje y vea el <a href="#cap-27">capítulo 27</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-the-motor-movement-menu-SLA/">Formlabs — Using the motor movement menu (SLA)</a>; <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <figure class="fig diagram" data-t="Ilustración: inspección de la ventana óptica con luz rasante">
+    <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Luz rasante sobre la ventana óptica">
+      <rect x="0" y="0" width="640" height="240" fill="#FFFFFF"/>
+      <rect x="140" y="150" width="360" height="40" rx="6" fill="#E0E4E9" stroke="#48515C" stroke-width="2"/>
+      <text x="320" y="176" text-anchor="middle" font-family="Segoe UI, Arial" font-size="14" fill="#48515C">Bastidor de la LPU (no abrir)</text>
+      <rect x="230" y="138" width="180" height="12" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="320" y="128" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#0B4F8C">Ventana óptica (cara superior)</text>
+      <circle cx="290" cy="140" r="4" fill="#B26A00"/>
+      <circle cx="350" cy="141" r="3" fill="#B26A00"/>
+      <rect x="40" y="96" width="44" height="22" rx="4" fill="#0B4F8C"/>
+      <polygon points="84,100 84,114 100,107" fill="#0B4F8C"/>
+      <line x1="100" y1="107" x2="290" y2="138" stroke="#F26B1D" stroke-width="3"/>
+      <line x1="100" y1="107" x2="350" y2="139" stroke="#F26B1D" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="40" y="86" font-family="Segoe UI, Arial" font-size="13" fill="#48515C">Linterna a ángulo muy bajo</text>
+      <line x1="290" y1="136" x2="330" y2="70" stroke="#B26A00" stroke-width="2" stroke-dasharray="3 3"/>
+      <circle cx="560" cy="60" r="16" fill="none" stroke="#48515C" stroke-width="2"/>
+      <circle cx="560" cy="60" r="5" fill="#48515C"/>
+      <line x1="350" y1="138" x2="545" y2="66" stroke="#B26A00" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="560" y="98" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#48515C">Observador</text>
+      <text x="450" y="226" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#B26A00">Las partículas brillan al dispersar la luz rasante</text>
+    </svg>
+    <figcaption>Ilustración propia: la luz rasante, desde los bordes izquierdo, frontal y derecho, hace visibles el polvo y las manchas sobre la ventana.</figcaption>
+  </figure>
+
+  <div class="proc" id="proc-inspeccionar-ventana-optica" data-t="Inspeccionar la ventana óptica">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Detectar polvo, huellas, manchas o resina sobre la ventana antes de que causen defectos.</dd>
+      <dt>Cuándo</dt><dd>Mensual (calendario oficial) y ante defectos localizados, falta de adherencia o tras un derrame.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Linterna, luz LED o la luz de un teléfono.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios.</dd>
+      <dt>Preparación</dt><dd><a href="#proc-mover-lpu-mantenimiento">LPU en posición de mantenimiento</a> e impresora desconectada. Atenúe las luces de la sala.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra la cubierta</strong> sin tocar los rodillos ni la ventana.</p></li>
+      <li><p><strong>Ilumine la ventana</strong> con la linterna al ángulo más bajo posible.</p><figure class="fig" data-img="mant-ventana-iluminacion"></figure></li>
+      <li><p><strong>Recorra la superficie</strong> iluminando sucesivamente desde el borde izquierdo, el frontal y el derecho.</p></li>
+      <li><p><strong>Clasifique</strong> lo que ve: polvo suelto, huellas o manchas de aceite, gotas o películas de resina, rayas.</p></li>
+      <li><p><strong>Determine</strong> si la contaminación está en la cara superior (accesible) o en la inferior / interior de la LPU (no accesible).</p></li>
+    </ol>
+    <div class="verify"><p>Con luz rasante desde los tres lados no se observan partículas, manchas ni resina en la cara superior.</p></div>
+    <div class="stop"><p>Si la contaminación está bajo la ventana o dentro de la LPU, o si ve resina a través de la ventana, detenga el trabajo y contacte con el soporte de Formlabs. Si hay rayas, envíe al soporte fotografías iluminadas.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-limpiar-ventana-optica-seco" data-t="Limpiar la ventana óptica en seco (polvo)">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar el polvo suelto de la ventana sin rayar el recubrimiento antirreflectante.</dd>
+      <dt>Cuándo</dt><dd>Cuando la inspección muestra polvo o partículas sueltas.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Pera de aire de goma (sopladora manual), PEC*PAD nuevos, linterna.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios.</dd>
+      <dt>Preparación</dt><dd>LPU en posición de mantenimiento, impresora desconectada, sala con poco polvo.</dd>
+      <dt>Tiempo</dt><dd>Unos 10 minutos (artículo de soporte); 0.2 h en el calendario oficial.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Sople</strong> la superficie con la pera de aire para retirar las partículas sueltas. No use aire comprimido en lata: el propelente puede dejar residuos.</p></li>
+      <li><p><strong>Sujete un PEC*PAD nuevo</strong> y seco por los bordes.</p></li>
+      <li><p><strong>Pase el PEC*PAD</strong> sobre la ventana en una sola pasada lenta y recta, tirando hacia usted.</p><figure class="fig" data-img="mant-ventana-limpieza-seca"></figure></li>
+      <li><p><strong>Doble el PEC*PAD</strong> para usar una cara limpia en cada pasada.</p></li>
+      <li><p><strong>Inspeccione</strong> de nuevo con luz rasante.</p></li>
+    </ol>
+    <div class="verify"><p>No quedan partículas visibles con luz rasante. Si quedan manchas, huellas o resina, pase a la limpieza con IPA.</p></div>
+    <div class="stop"><p>No frote en círculos ni presione con fuerza. Si aparecen rayas, deténgase y consulte al soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a>; vídeo oficial <a href="https://www.youtube.com/watch?v=IMJGnfBAg4s">Formlabs Support — How to Clean the Optical Window (Form 3)</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-limpiar-ventana-optica-humedo" data-t="Limpiar la ventana óptica con IPA (manchas o resina)">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Eliminar aceite, huellas, manchas o resina de la ventana sin dañar el recubrimiento antirreflectante.</dd>
+      <dt>Cuándo</dt><dd>Solo cuando la limpieza en seco no basta: aceite, manchas, huellas o resina.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>PEC*PAD nuevos, IPA de 90 % o más, limpio y no reciclado; microfibra limpia (si hay gotas de resina); linterna.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios; gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>LPU en posición de mantenimiento e impresora desconectada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Absorba las gotas de resina</strong>, si las hay, con una microfibra limpia humedecida con IPA antes de usar el PEC*PAD.</p></li>
+      <li><p><strong>Humedezca</strong> un PEC*PAD nuevo con una pequeña cantidad de IPA. No use otro producto: otros limpiadores degradan el recubrimiento antirreflectante.</p><figure class="fig" data-img="mant-ventana-limpieza-ipa"></figure></li>
+      <li><p><strong>Pase el PEC*PAD</strong> en una pasada lenta y recta, tirando hacia usted.</p></li>
+      <li><p><strong>Doble el PEC*PAD</strong> y repita con una cara limpia hasta eliminar la mancha.</p></li>
+      <li><p><strong>Pase un PEC*PAD seco</strong> para retirar el residuo de IPA.</p></li>
+      <li><p><strong>Inspeccione</strong> con luz rasante desde los tres bordes.</p></li>
+      <li><p><strong>Cierre la cubierta</strong> y conecte el cable de alimentación: la LPU vuelve a su posición y se calibra.</p></li>
+    </ol>
+    <div class="verify"><p>La ventana está libre de manchas y vetas; la impresora inicia sin errores y la LPU regresa a su alojamiento.</p></div>
+    <div class="stop"><p>Si quedan vetas que no desaparecen, la ventana está rayada o hay contaminación por debajo, contacte con el soporte de Formlabs con fotografías iluminadas. La sustitución del portarrodillos (que incluye la ventana) es <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §3.3</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout tip" data-t="No toque los rodillos">
+    <p>Los rodillos que rodean la ventana transfieren cualquier contaminación al fondo del tanque. No los toque con las manos desnudas ni los limpie durante este procedimiento; vea <a href="#s25-10">25.10</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="s25-8">
+  <h2>25.8 LPU</h2>
+  <p>La LPU (Light Processing Unit, unidad de procesamiento de luz) es el conjunto intercambiable que contiene el láser y los espejos que dirigen el haz. Va fijada en el lado derecho del bastidor de la LPU, una carcasa de aluminio que se desplaza a izquierda y derecha sobre el husillo del eje X. El bastidor también transporta el portarrodillos (con la ventana óptica) y controla el mezclador. Un cable plano flexible conecta la LPU con la placa base.</p>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Fuente de luz</span><span class="v">Diodo láser violeta de 405 nm</span></div>
+    <div class="spec"><span class="k">Potencia máxima</span><span class="v">250 mW</span></div>
+    <div class="spec"><span class="k">Clase del producto</span><span class="v">Láser clase 1 (con cubierta y bloqueo)</span></div>
+    <div class="spec"><span class="k">Alojamiento en reposo</span><span class="v">Lado derecho de la cavidad («garaje»)</span></div>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="mant-lpu-carcasa"></figure>
+    <figure class="fig" data-img="mant-lpu-posicion-mantenimiento"></figure>
+  </div>
+  <h3>Cómo funciona</h3>
+  <p>En cada capa, el bastidor de la LPU recorre la cavidad en el eje X mientras los espejos dirigen el haz en el eje Y a través de la ventana óptica y de la película del tanque. Los rodillos del portarrodillos tensan y despegan la película a medida que pasa el bastidor (impresión LFS, Low Force Stereolithography). El principio se explica en el <a href="#cap-1">capítulo 1</a>.</p>
+  <h3>Síntomas que pueden relacionarse con la LPU</h3>
+  <ul>
+    <li>Defectos repetidos en la misma posición de todas las piezas, que no desaparecen al limpiar la ventana y cambiar de tanque.</li>
+    <li>Chasquidos del bastidor de la LPU al recoger el mezclador (el calendario oficial indica actualizar el firmware).</li>
+    <li>Bastidor que se atasca, hace ruido o capas desplazadas en X (ver husillo X en <a href="#s25-9">25.9</a>).</li>
+    <li>Errores de comunicación con la LPU (Error 67, 68, 200 o 246) o Error 61 (ver <a href="#cap-31">capítulo 31</a>).</li>
+  </ul>
+  <h3>Inspecciones permitidas</h3>
+  <div class="proc" id="proc-inspeccion-externa-lpu" data-t="Inspección externa del bastidor de la LPU">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Comprobar sin desmontar nada que el bastidor de la LPU, el portarrodillos y el cable plano visible no tienen resina ni daños.</dd>
+      <dt>Cuándo</dt><dd>Durante la limpieza mensual de la ventana óptica, tras un derrame y ante errores de LPU por indicación del soporte.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Linterna, papel absorbente, IPA (solo sobre resina en el exterior del bastidor), cámara o teléfono.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios.</dd>
+      <dt>Preparación</dt><dd><a href="#proc-mover-lpu-mantenimiento">LPU en posición de mantenimiento</a> e impresora desconectada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Inspeccione el portarrodillos</strong> (el componente negro sobre el bastidor), la ventana y los rodillos en busca de resina.</p><figure class="fig" data-img="mant-portarrodillos"></figure></li>
+      <li><p><strong>Inspeccione el cable plano</strong> visible en el lado derecho del bastidor: busque cortes, pliegues o marcas.</p><figure class="fig" data-img="mant-cable-plano-lpu"></figure></li>
+      <li><p><strong>Retire la resina</strong> del exterior del bastidor con papel absorbente, humedecido con IPA si es necesario.</p></li>
+      <li><p><strong>Mire a través de la ventana</strong> con la linterna para descartar resina en el interior de la LPU.</p></li>
+      <li><p><strong>Fotografíe</strong> cualquier anomalía.</p></li>
+    </ol>
+    <div class="verify"><p>No hay resina en el bastidor, el portarrodillos ni la ventana; el cable no muestra daños.</p></div>
+    <div class="stop"><p>Si ve resina dentro de la LPU, el cable está dañado o persisten errores de LPU, contacte con el soporte: los componentes ópticos dañados por resina requieren sustitución.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Error 246)</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Defectos localizados</h3>
+  <p>Un defecto que aparece siempre en la misma zona de la plataforma suele deberse a contaminación del recorrido óptico (ventana, película inferior del tanque) o a daño en la película. Siga este orden: limpiar la película inferior del tanque, inspeccionar y limpiar la ventana, probar otro tanque y, si persiste, contactar con el soporte. La biblioteca de defectos está en el <a href="#cap-28">capítulo 28</a>.</p>
+  <h3>Mantenimiento especializado</h3>
+  <ul>
+    <li><strong>Sustitución de la LPU:</strong> cuando lo aconseje Formlabs o un proveedor certificado (manual §7.5). Formlabs vende un kit de sustitución de la LPU (<a href="https://formlabs.com/store/parts/form-3-light-processing-unit-replacement-kit/">Form 3 Light Processing Unit replacement kit</a>). <span class="tag nivel-srv">Servicio especializado</span>.</li>
+    <li><strong>Cable plano de la LPU:</strong> repuesto disponible (<a href="https://formlabs.com/store/parts/form-3-flex-cable/">Form 3 flex cable</a>); su sustitución exige liberar la LPU. <span class="tag nivel-srv">Servicio especializado</span>.</li>
+    <li><strong>Rutina «LPU Replacement» sin sustituir la LPU:</strong> Formlabs la indica solo para corregir calibración ante errores concretos (Error 61, 246). Úsela únicamente bajo indicación del soporte.</li>
+    <li><strong>Soporte y repuestos de la generación Form 3:</strong> Formlabs ofrece soporte hasta al menos enero de 2028 y repuestos sustituibles por el usuario hasta al menos enero de 2027. Consulte la <a href="https://formlabs.com/support/list-of-unavailable-replacement-parts/">lista de repuestos no disponibles</a>.</li>
+  </ul>
+  <div class="callout danger"><p>No abra la LPU, no retire su carcasa ni limpie espejos u otras piezas ópticas internas. El haz del láser sin la protección de la cubierta puede causar lesiones oculares graves.</p></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Form 3 Light Processing Unit</a>; <a href="https://formlabs.com/support/Ongoing-support-for-the-Form-3-and-Form-3B/">Formlabs — Ongoing support for the Form 3 and Form 3B</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §2.2, §3.1.1 y §7.5</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s25-9">
+  <h2>25.9 Eje Z y husillo</h2>
+  <p>La torre Z, en la parte posterior de la impresora, sostiene muchos componentes: en su interior sube y baja el carro de la plataforma, y también aloja el cartucho, el calentador y el mecanismo dispensador. El <strong>husillo del eje Z</strong> (tornillo guía) mueve verticalmente el carro de la plataforma. Un <strong>sensor de fuerza</strong> en el eje Z detecta cuándo cada capa se ha despegado de la película. En la base de la torre hay un <strong>recolector de goteo</strong> (bandeja de goteo) que recoge la resina que cae. El <strong>husillo del eje X</strong>, horizontal, desplaza el bastidor de la LPU de izquierda a derecha.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="mant-husillo-z"></figure>
+    <figure class="fig" data-img="mant-husillo-x"></figure>
+  </div>
+  <h3>Qué contempla el fabricante sobre la lubricación</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Lubricación de los husillos según las fuentes de Formlabs</caption>
+    <thead><tr><th>Fuente</th><th>Husillo X</th><th>Husillo Z</th></tr></thead>
+    <tbody>
+      <tr><td>Manual de la Form 3+ §6.1.3 y §6.4.5</td><td>Inspeccionar cada 3 meses; lubricar con grasa de litio si falta lubricante o hay ruidos intermitentes.</td><td>Igual que el eje X: inspección cada 3 meses; grasa de litio solo si falta o hay ruidos.</td></tr>
+      <tr><td>Calendario web</td><td>Incidental (0.5 h): ante chasquidos, LPU que se atasca o capas desplazadas en X; limpiar y lubricar con grasa de litio blanca.</td><td>No figura.</td></tr>
+      <tr><td>PDF del calendario</td><td>«Quarterly», con la nota general «Maintenance ONLY if problems are noted».</td><td>No figura.</td></tr>
+      <tr><td>Guía de derrames</td><td>—</td><td>Si se limpió el husillo con IPA, lubricarlo con «Superlube with Syncolon» antes de volver a imprimir.</td></tr>
+    </tbody>
+  </table></div>
+  <p>En resumen: <strong>Formlabs no establece una lubricación rutinaria a ciegas</strong>. Establece una inspección trimestral (manual) y lubricación solo cuando falta grasa, hay ruidos o síntomas, o después de limpiar el husillo. No aplique aceites, grasas ni sprays de impresoras FDM u otros equipos.</p>
+  <div class="callout verificar" data-t="Lubricante del husillo Z">
+    <p>El manual indica grasa de litio para X y Z; la guía de derrames indica «Superlube with Syncolon» para el husillo Z después de limpiarlo con IPA. <span class="tag verificar">Pendiente de confirmar</span> con el soporte de Formlabs qué producto usar en el husillo Z de la Form 3+ del laboratorio. Hasta confirmarlo, no lubrique el husillo Z salvo indicación del soporte.</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.4.5</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://s3.amazonaws.com/servicecloudassets.formlabs.com/media/Form%203/Maintaining%20The%20Form%203/Schedule%20of%20maintenance/Schedule%20of%20maintenance%20%28Form%203_Form%203B%29.pdf">Formlabs — Schedule of maintenance (PDF)</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+
+  <div class="proc" id="proc-inspeccionar-husillos" data-t="Inspeccionar los husillos X y Z">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Detectar ruidos, atascos, restos o falta de lubricante en los husillos antes de que causen fallos.</dd>
+      <dt>Cuándo</dt><dd>Cada 3 meses (manual §6.1.3) y ante ruidos intermitentes, atascos o capas desplazadas.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Linterna, papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios.</dd>
+      <dt>Preparación</dt><dd><a href="#proc-preparar-impresora-mantenimiento">Impresora preparada</a> y desconectada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Gire a mano el husillo del eje X</strong> despacio, con guantes limpios.</p></li>
+      <li><p><strong>Observe, escuche y sienta</strong> el movimiento del bastidor de la LPU a izquierda y derecha: busque zonas con ruido, atascos o movimiento irregular.</p></li>
+      <li><p><strong>Revise</strong> que no haya restos u objetos que obstruyan el husillo o el recorrido.</p></li>
+      <li><p><strong>Compruebe</strong> que toda la rosca está cubierta de lubricante y que la grasa no tiene residuo negro.</p></li>
+      <li><p><strong>Gire a mano el husillo del eje Z</strong> y observe el carro de la plataforma subiendo y bajando, con los mismos criterios.</p></li>
+      <li><p><strong>Revise</strong> con la linterna la rosca del husillo Z: restos, resina o falta de lubricante.</p><figure class="fig" data-img="mant-torre-z"></figure></li>
+      <li><p><strong>Registre</strong> el resultado en el registro de mantenimiento.</p></li>
+    </ol>
+    <div class="verify"><p>Ambos ejes se mueven de forma uniforme, sin ruidos ni puntos duros, sin restos y con la rosca cubierta de lubricante.</p></div>
+    <div class="stop"><p>Si encuentra resina en el motor o los rodamientos del eje Z, holgura evidente del carro, piezas sueltas o un husillo dañado, no lubrique: fotografíe y contacte con el soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.4.5</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-limpiar-lubricar-husillo-x" data-t="Limpiar y lubricar el husillo del eje X">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar la grasa contaminada por el residuo negro de la tuerca antijuego (anti-backlash) y aplicar grasa nueva.</dd>
+      <dt>Cuándo</dt><dd>Cuando la inspección trimestral muestra falta de grasa o residuo negro, o ante chasquidos, LPU que se atasca o capas desplazadas en X.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta de limpieza de rosca del husillo y aplicador de grasa de Formlabs; grasa de litio Rheolube 362HB o similar; papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo (la grasa de litio puede irritar la piel).</dd>
+      <dt>Preparación</dt><dd><a href="#proc-preparar-impresora-mantenimiento">Impresora preparada</a> y desconectada; zona ventilada y sin polvo.</dd>
+      <dt>Tiempo</dt><dd>5–10 minutos (guía oficial); 0.5 h en el calendario oficial.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Limpie</strong> el husillo del eje X con papel absorbente seco.</p></li>
+      <li><p><strong>Coloque una mitad de la herramienta</strong> sobre la rosca, en el extremo izquierdo del husillo, y encaje la otra mitad hasta cerrarla. La flecha debe apuntar a la derecha y la herramienta debe girar libremente.</p><figure class="fig" data-img="mant-husillo-x-herramienta"></figure></li>
+      <li><p><strong>Gire la parte superior de la herramienta</strong> hacia el frente de la impresora: la herramienta avanza hacia la derecha. Continúe hasta que llegue al bastidor de la LPU.</p></li>
+      <li><p><strong>Abra y retire</strong> la herramienta de la cavidad.</p></li>
+      <li><p><strong>Limpie de nuevo</strong> el husillo con papel seco.</p></li>
+      <li><p><strong>Cargue el aplicador</strong> con una pequeña cantidad de grasa de litio (en algunas regiones viene con grasa).</p></li>
+      <li><p><strong>Extienda la grasa</strong> a lo largo del husillo con el aplicador.</p><figure class="fig" data-img="mant-husillo-x-grasa"></figure></li>
+      <li><p><strong>Cierre la cubierta y conecte</strong> el cable: al iniciar, el bastidor de la LPU recorre el husillo y reparte la grasa.</p></li>
+    </ol>
+    <div class="verify"><p>El bastidor de la LPU se mueve con suavidad durante la inicialización, sin ruidos ni atascos.</p></div>
+    <div class="stop"><p>Si los ruidos o el desplazamiento de capas continúan después de repetir la limpieza, puede ser necesario sustituir el conjunto del motor X: contacte con el soporte (<span class="tag nivel-srv">Servicio especializado</span>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-and-lubricating-the-X-axis-lead-screw-Form-3-generation/">Formlabs — Cleaning and lubricating the X-axis lead screw (Form 3 generation)</a>; guía en español <a href="https://drive.google.com/file/d/12w75aBfXEMzpIjKIrfrZPSS3oyCKcrrq/view">Limpieza y lubricación del husillo del eje X (PDF)</a>; vídeo <a href="https://www.youtube.com/watch?v=AcTForawhAQ">Formlabs Support — How to Clean &amp; Lubricate the X-Axis Lead Screw (Form 3)</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout verificar" data-t="Kit de limpieza del eje X">
+    <p>Formlabs indica pedir el kit de limpieza al soporte si la impresora está en garantía, o imprimir la herramienta y el aplicador a partir de sus archivos. La página de tienda del kit no respondió el 2026-12-03. <span class="tag verificar">Pendiente de confirmar</span> la disponibilidad con el soporte o el distribuidor.</p>
+  </div>
+  <figure class="fig" data-img="mant-desplazamiento-capas-x"></figure>
+
+  <div class="proc" id="proc-limpiar-husillo-z" data-t="Limpiar resina del husillo Z">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar resina del husillo Z cuando el motor y los rodamientos están limpios.</dd>
+      <dt>Cuándo</dt><dd>Tras un derrame o al encontrar resina en el husillo durante la inspección.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Linterna, papel absorbente o bastoncillos, pequeña cantidad de IPA; lubricante indicado por el soporte.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd><a href="#proc-preparar-impresora-mantenimiento">Impresora preparada</a> y desconectada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Ilumine</strong> el husillo hacia abajo e inspeccione el motor Z en la base de la torre.</p></li>
+      <li><p><strong>Confirme</strong> que la resina no llegó a los rodamientos ni al motor.</p></li>
+      <li><p><strong>Retire la resina</strong> del husillo con papel o bastoncillo y una pequeña cantidad de IPA.</p></li>
+      <li><p><strong>Lubrique</strong> el husillo antes de volver a imprimir con el producto confirmado por el soporte (ver aviso anterior).</p></li>
+    </ol>
+    <div class="verify"><p>El husillo está limpio y lubricado, y el carro de la plataforma sube y baja sin ruidos al iniciar.</p></div>
+    <div class="stop"><p>Si hay resina en los rodamientos o en el motor Z, fotografíe y contacte con el soporte. No desmonte la torre Z.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-inspeccionar-bandeja-goteo" data-t="Inspeccionar y limpiar la bandeja de goteo">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar la resina acumulada bajo la canaleta del tanque y el mecanismo dispensador antes de que llegue a otros componentes.</dd>
+      <dt>Cuándo</dt><dd>Cada 3 meses (manual §6.1.3) y después de cualquier goteo o derrame.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Linterna, papel absorbente, IPA; jeringa desechable si hay resina acumulada; agua jabonosa.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Desconecte el cable de alimentación. Retire la plataforma, el tanque y el cartucho.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Ilumine</strong> la zona bajo la canaleta del tanque y bajo el mecanismo dispensador del cartucho, en la base de la torre.</p></li>
+      <li><p><strong>Extraiga</strong> la resina acumulada con una jeringa y deposítela en un recipiente para residuos de resina.</p></li>
+      <li><p><strong>Absorba</strong> el resto con papel.</p></li>
+      <li><p><strong>Limpie</strong> los restos con IPA y papel (manual) o con agua jabonosa (guía de derrames).</p></li>
+      <li><p><strong>Deje secar</strong> por completo antes de reconectar.</p></li>
+    </ol>
+    <div class="verify"><p>La bandeja no tiene resina líquida ni curada y está seca.</p></div>
+    <div class="stop"><p>Si la resina rebasó la bandeja hacia el interior de la torre o la cavidad, detenga el trabajo, fotografíe y contacte con el soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.4.3</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Holguras y desgaste</h3>
+  <p>Formlabs no publica tolerancias de holgura para los ejes. Si nota juego en el carro de la plataforma o en el bastidor de la LPU, o aparecen errores de calibración del eje Z (Error 310 o 311) o <span class="ui">Motors Jammed</span> (Motores atascados), no ajuste tornillos ni piezas: siga el <a href="#cap-27">capítulo 27</a> y consulte al soporte.</p>
+</section>
+
+<section class="sec" id="s25-10">
+  <h2>25.10 Rodillos y mecanismos</h2>
+  <p>Los mecanismos accesibles bajo la cubierta son el portarrodillos con sus rodillos, los rieles del soporte del tanque, el tensor de la película, el acoplador del mezclador y el bloqueo de la plataforma. La Form 3+ no tiene limpiaparabrisas (wiper).</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Mecanismos bajo la cubierta y su mantenimiento</caption>
+    <thead><tr><th>Mecanismo</th><th>Función</th><th>Mantenimiento permitido</th><th>Nivel</th></tr></thead>
+    <tbody>
+      <tr><td>Portarrodillos y rodillos</td><td>Varillas metálicas segmentadas que sirven de superficie de deslizamiento del bastidor bajo la película y rodean la ventana óptica.</td><td>Inspección visual; limpieza de resina con IPA en el exterior. Sustitución si los rodillos no giran libremente.</td><td><span class="tag nivel-tec">Técnico capacitado</span> / <span class="tag nivel-srv">Servicio especializado</span></td></tr>
+      <tr><td>Rieles del soporte del tanque</td><td>Ranuras laterales que sujetan las paredes del tanque y tensan la película.</td><td>Absorber resina y limpiar con agua jabonosa.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Tensor de la película</td><td>Motor que tira de las paredes del tanque para tensar la película; se mueve para dejar entrar o salir la LPU de su alojamiento.</td><td>Ninguno; ante errores del tensor, probar otro tanque y actualizar firmware.</td><td><span class="tag nivel-srv">Servicio especializado</span></td></tr>
+      <tr><td>Acoplador del mezclador</td><td>Acopla magnéticamente el mezclador al bastidor de la LPU.</td><td>Inspección solo con la guía oficial ante errores repetidos.</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Bloqueo de la plataforma</td><td>Palanca y resorte que fijan la plataforma al carro.</td><td>Mantener sin resina. No tocar los tornillos de ajuste sin consultar al soporte.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §7.5</a> (consultado 2026-12-03).</p>
+
+  <div class="proc" id="proc-inspeccionar-portarrodillos" data-t="Inspeccionar el portarrodillos">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Comprobar que los rodillos están limpios y giran, para proteger la película del tanque y la calidad de impresión.</dd>
+      <dt>Cuándo</dt><dd>Durante la limpieza mensual de la ventana óptica y después de un derrame (calendario: incidental, 0.3–0.5 h).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Linterna, papel absorbente, IPA de 90 % o más, PEC*PAD.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios (no toque los rodillos con las manos desnudas).</dd>
+      <dt>Preparación</dt><dd><a href="#proc-mover-lpu-mantenimiento">LPU en posición de mantenimiento</a> e impresora desconectada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Ilumine</strong> el portarrodillos y busque resina en los rodillos, la ventana y el cuerpo negro.</p></li>
+      <li><p><strong>Retire la resina</strong> del cuerpo del portarrodillos y del bastidor con papel humedecido en IPA.</p></li>
+      <li><p><strong>Limpie la ventana</strong> si se contaminó (<a href="#proc-limpiar-ventana-optica-humedo">procedimiento</a>).</p></li>
+      <li><p><strong>Observe</strong> si los rodillos están contaminados o bloqueados; no los fuerce.</p></li>
+    </ol>
+    <div class="verify"><p>No hay resina en el portarrodillos ni en la ventana; los rodillos no muestran resina curada.</p></div>
+    <div class="stop"><p>Si los rodillos están contaminados con resina y no giran sin dificultad, el manual indica sustituir el portarrodillos. La guía oficial exige retirar 16 tornillos y la junta de la LPU: en el laboratorio es <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-roller-holder-optical-window-assembly/">Formlabs — Replacing the Form 3 roller holder (optical window assembly)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §7.5</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-limpiar-rieles-soporte-tanque" data-t="Limpiar los rieles del soporte del tanque y la carcasa superior">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar resina de los rieles y de la carcasa superior para que el tanque asiente y se tense correctamente.</dd>
+      <dt>Cuándo</dt><dd>Después de cualquier salpicadura o derrame y cuando el tanque no asienta bien.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente, agua con jabón suave.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd><a href="#proc-preparar-impresora-mantenimiento">Impresora preparada</a> y desconectada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Absorba</strong> la resina líquida con toques de papel, sin extenderla.</p></li>
+      <li><p><strong>Limpie</strong> los rieles y la carcasa superior con papel humedecido en agua jabonosa.</p></li>
+      <li><p><strong>Seque</strong> con papel limpio y deje secar por completo.</p></li>
+    </ol>
+    <div class="verify"><p>Los rieles están secos y sin resina; al reinstalar el tanque, queda a ras de la parte posterior y la pantalla lo reconoce.</p></div>
+    <div class="stop"><p>Si la resina entró en la cavidad de la impresora, contacte con el soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s25-11">
+  <h2>25.11 Sensores</h2>
+  <p>La tabla recoge los sensores que Formlabs documenta para la generación Form 3. No se incluyen pines, conexiones ni diagramas eléctricos. Los mensajes de error se desarrollan en el <a href="#cap-31">capítulo 31</a>.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Sensores documentados de la Form 3+</caption>
+    <thead><tr><th>Sensor</th><th>Función y ubicación</th><th>Síntomas de fallo</th><th>Comprobación o limpieza permitida</th></tr></thead>
+    <tbody>
+      <tr><td>LevelSense y flotador</td><td>Dos bobinas inductivas, detrás del tanque, detectan la altura del contrapeso de aluminio del flotador (nivel de resina).</td><td><span class="ui">Resin Level Sensor Error</span>, aviso de tanque sobrellenado, llenado que no termina.</td><td>Nivelar la impresora; comprobar que el flotador se mueve libre; limpiar resina de la zona con papel e IPA; recalibrar.</td></tr>
+      <tr><td>Contactos del tanque</td><td>Contactos de resorte en la pared posterior del soporte del tanque; leen el chip del tanque.</td><td><span class="ui">Missing Resin Tank</span> (falta el tanque).</td><td>Limpiar con bastoncillo e IPA (mensual) sin doblarlos.</td></tr>
+      <tr><td>Contactos del cartucho</td><td>Dos contactos de resorte en el piso del cartucho; leen el chip del cartucho.</td><td><span class="ui">Missing Cartridge</span> (falta el cartucho).</td><td>Limpiar el chip del cartucho. Los contactos solo con la carcasa posterior retirada: Servicio especializado.</td></tr>
+      <tr><td>Placa de fin de carrera de la torre Z</td><td>Una placa con dos sensores ópticos: carro arriba y plataforma instalada.</td><td>Plataforma no detectada; <span class="ui">Motors Jammed</span>.</td><td>Ver procedimiento de plataforma no detectada (<a href="#cap-27">capítulo 27</a>).</td></tr>
+      <tr><td>Sensor de fuerza del eje Z</td><td>Detecta cuándo cada capa se despega de la película.</td><td><span class="ui">Force Sensor Timeout</span>; la impresora despega más despacio.</td><td>Actualizar firmware; si persiste, soporte.</td></tr>
+      <tr><td>Sensor de la cubierta</td><td>Detecta los imanes de la cubierta; desactiva el láser con la cubierta abierta.</td><td><span class="ui">Cover is open</span> con la cubierta cerrada.</td><td>Limpiar la cubierta y comprobar el cierre. Nunca anular.</td></tr>
+      <tr><td>Sensor térmico del calentador</td><td>Mide la temperatura del aire en la toma del conducto del calentador.</td><td><span class="ui">Heater Error</span>, calentamiento lento.</td><td>Ver <a href="#s25-12">25.12</a>.</td></tr>
+      <tr><td>Sensor del tensor</td><td>Confirma el movimiento y la liberación del tensor de la película.</td><td>Errores 137, 147, 148, 186 o <span class="ui">Tank Tensioner Failed</span>.</td><td>Probar otro tanque; actualizar firmware; soporte.</td></tr>
+      <tr><td>Sensor del acoplador del mezclador</td><td>Detecta el movimiento del acoplador del mezclador.</td><td><span class="ui">Mixer Check Failure</span>, Error 169.</td><td>Ver <a href="#s25-5">25.5</a>.</td></tr>
+      <tr><td>Fin de carrera del eje X y sensores de motor</td><td>Controlan que los motores vuelvan a su posición; interruptor a la izquierda del riel posterior.</td><td><span class="ui">Motors Jammed</span>, <code>MOTOR_MOVE_OUT_OF_BOUNDS</code>.</td><td>Retirar obstáculos del recorrido y del fin de carrera izquierdo.</td></tr>
+      <tr><td>Detección de inclinación</td><td>La impresora indica cuándo debe nivelarse.</td><td>Aviso de impresora inclinada.</td><td><span class="ui">Settings › Printer Leveling</span>; patas niveladoras.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Formlabs no publica el tipo de sensor que usa la detección de inclinación: <span class="tag verificar">Pendiente de confirmar</span>.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Build-platform-not-detected-Form-3/">Formlabs — Build platform not detected (Form 3 generation)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), glosario</a> (consultado 2026-12-03).</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="mant-flotador"></figure>
+    <figure class="fig" data-img="mant-levelsense"></figure>
+    <figure class="fig" data-img="mant-sensor-plataforma"></figure>
+  </div>
+
+  <div class="proc" id="proc-limpiar-contactos-tanque" data-t="Limpiar los contactos de detección del tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar resina o contaminación de los contactos de resorte que leen el chip del tanque.</dd>
+      <dt>Cuándo</dt><dd>Mensual (manual §6.1.2) y ante el mensaje <span class="ui">Missing Resin Tank</span>.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Bastoncillos de algodón, IPA limpio, linterna.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo.</dd>
+      <dt>Preparación</dt><dd>Retire el tanque y desconecte la impresora.</dd>
+      <dt>Tiempo</dt><dd>Aproximadamente 0.1 h (calendario oficial, «Missing Tank»).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Localice</strong> los contactos en la pared posterior del soporte del tanque, a la izquierda.</p><figure class="fig" data-img="mant-contactos-tanque"></figure></li>
+      <li><p><strong>Aplique</strong> una pequeña cantidad de IPA en la punta de un bastoncillo.</p></li>
+      <li><p><strong>Frote</strong> los contactos y la zona circundante a lo largo de su eje largo, sin doblarlos.</p></li>
+      <li><p><strong>Limpie</strong> también las placas plateadas del chip del tanque (parte inferior del marco).</p></li>
+      <li><p><strong>Espere</strong> a que el IPA se evapore por completo.</p></li>
+      <li><p><strong>Reinstale</strong> el tanque empujándolo con firmeza hasta que quede a ras de la parte posterior. Los tanques nuevos requieren más fuerza.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla confirma que el tanque está correctamente asentado y muestra su tipo de resina.</p></div>
+    <div class="stop"><p>Si un contacto está doblado, roto o falta, o el error persiste con otro tanque, contacte con el soporte. No enderece ni sustituya contactos.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §6.3</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-recalibrar-sensor-nivel" data-t="Comprobar y recalibrar el sensor de nivel (LevelSense)">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Restablecer la lectura correcta del nivel de resina cuando aparece <span class="ui">Resin Level Sensor Error</span>.</dd>
+      <dt>Cuándo</dt><dd>Ante el error de sensor de nivel, avisos de sobrellenado incorrectos o llenados que no terminan.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta de nivelación de la impresora, linterna, papel absorbente, IPA.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo.</dd>
+      <dt>Preparación</dt><dd>Impresora encendida e inactiva. Entorno entre 18 y 28 °C (la calibración falla si no alcanza la temperatura requerida).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Compruebe la nivelación</strong> en <span class="ui">Settings › Printer Leveling</span> y corríjala con las patas si es necesario.</p></li>
+      <li><p><strong>Retire el tanque</strong> y compruebe que el flotador se mueve libremente.</p></li>
+      <li><p><strong>Reinstale el tanque</strong> empujándolo hasta el fondo y espere la confirmación en pantalla.</p></li>
+      <li><p><strong>Inspeccione</strong> la placa LevelSense (detrás del tanque) con el tanque retirado; si tiene resina, límpiela con papel humedecido en IPA con la impresora desconectada.</p></li>
+      <li><p><strong>Abra</strong> <span class="ui">Settings › Maintenance › Calibration › Resin Level Calibration</span> (Ajustes › Mantenimiento › Calibración › Calibración del nivel de resina).</p></li>
+      <li><p><strong>Siga la pantalla:</strong> toque <span class="ui">Next</span>, retire el tanque, toque <span class="ui">Next</span>, cierre la cubierta y toque <span class="ui">Calibrate</span>; al terminar, toque <span class="ui">Done</span>.</p></li>
+    </ol>
+    <div class="verify"><p>El error no reaparece al reinstalar el tanque y el llenado se completa con normalidad.</p></div>
+    <div class="stop"><p>Si la placa LevelSense presenta daños o el error se repite con todos los tanques, contacte con el soporte. La sustitución de la placa LevelSense es <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Resin level sensor error, Calibration error)</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Formlabs — Cleaning after a resin spill (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+  </div>
+  <figure class="fig" data-img="mant-error-sensor-nivel"></figure>
+  <div class="callout danger" data-t="Sensores de seguridad">
+    <p>No desactive ni puentee la detección de la cubierta, de la plataforma ni de ningún otro sensor, aunque alguna fuente lo mencione como recurso temporal. Un sensor que falla se deriva a <span class="tag nivel-srv">Servicio especializado</span>.</p>
+  </div>
+</section>
+
+<section class="sec" id="s25-12">
+  <h2>25.12 Calentamiento</h2>
+  <p>La Form 3+ calienta la resina con aire. Toma aire por una rejilla en la parte posterior, lo calienta en el calentador de la torre Z y un ventilador calefactor lo impulsa sobre el tanque. Un sensor térmico en el conducto del calentador mide la temperatura del aire. No hay placa calefactora bajo el tanque (eso corresponde a otras generaciones).</p>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Temperatura objetivo durante la impresión</span><span class="v">Aproximadamente 35 °C</span></div>
+    <div class="spec"><span class="k">Inicio automático</span><span class="v">Aproximadamente 30 °C</span></div>
+    <div class="spec"><span class="k">Precalentamiento</span><span class="v">Hasta 15 minutos</span></div>
+    <div class="spec"><span class="k">Mantenimiento tras imprimir</span><span class="v">30 minutos a temperatura objetivo</span></div>
+    <div class="spec"><span class="k">Error de calentamiento</span><span class="v">Si no alcanza 30 °C en 60 minutos</span></div>
+    <div class="spec"><span class="k">Entorno de funcionamiento</span><span class="v">18–28 °C</span></div>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Maintaining-Resin-Temperature/">Formlabs — Maintaining resin temperature</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Heater error)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §5.1 y §5.2.4</a> (consultado 2026-12-03).</p>
+  <div class="callout notice" data-t="Start Now">
+    <p>El botón <span class="ui">Start Now</span> (Iniciar ahora) permite empezar a la temperatura mínima (aproximadamente 20–30 °C), pero Formlabs advierte que puede causar problemas de adherencia. Mantenga la cubierta cerrada durante el precalentamiento: si se abre, el precalentamiento no continúa.</p>
+  </div>
+  <figure class="fig" data-img="mant-calentador"><figcaption>Calentador de la generación Form 3 con la carcasa retirada (imagen de referencia del glosario oficial). No retire carcasas para verlo.</figcaption></figure>
+  <div class="proc" id="proc-verificar-calentamiento" data-t="Verificar el sistema de calentamiento">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Comprobar que la resina alcanza la temperatura de impresión en el tiempo esperado y que nada obstruye el flujo de aire.</dd>
+      <dt>Cuándo</dt><dd>Ante precalentamientos largos, <span class="ui">Heater Error</span> (Error del calentador), falta de adherencia o en la inspección trimestral del exterior.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span> (comprobaciones) / <span class="tag nivel-srv">Servicio especializado</span> (calentador y ventiladores)</dd>
+      <dt>Herramientas</dt><dd>Termómetro ambiental, paño seco.</dd>
+      <dt>EPP</dt><dd>Ninguno específico; guantes si manipula el tanque.</dd>
+      <dt>Preparación</dt><dd>Impresora encendida con tanque, cartucho y plataforma instalados.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Mida la temperatura de la sala</strong>: debe estar entre 18 y 28 °C, lejos de corrientes frías o del aire acondicionado dirigido al equipo.</p></li>
+      <li><p><strong>Revise la rejilla posterior</strong>: libre de polvo y con espacio para que entre aire.</p></li>
+      <li><p><strong>Consulte la temperatura</strong> de la resina en la pantalla de inicio (<span class="ui">Home</span>).</p></li>
+      <li><p><strong>Mantenga la cubierta cerrada</strong> durante el precalentamiento.</p></li>
+      <li><p><strong>Reintente la impresión</strong> si aparece <span class="ui">Heater Error</span>: en entornos fríos puede necesitarse más de un ciclo de calentamiento.</p><figure class="fig" data-img="mant-error-calentador"></figure></li>
+      <li><p><strong>Pruebe otro tanque</strong>, sobre todo si el anterior había superado su vida máxima.</p></li>
+    </ol>
+    <div class="verify"><p>La impresora alcanza la temperatura de inicio automático dentro de los 15 minutos de precalentamiento indicados y la impresión comienza sin errores.</p></div>
+    <div class="stop"><p>Si el error persiste en un entorno dentro de rango, si no se oye el ventilador o si hay olor a quemado, desconecte la impresora, <a href="#proc-subir-registros-diagnostico">suba los registros de diagnóstico</a> y contacte con el soporte. No retire carcasas para revisar el calentador.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Maintaining-Resin-Temperature/">Formlabs — Maintaining resin temperature</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s25-13">
+  <h2>25.13 Form Wash</h2>
+  <p>La Form Wash lava las piezas en solvente (IPA o TPM, éter monometílico de tripropilenglicol) agitándolo con un rotor. Su uso y los tiempos de lavado por material están en el <a href="#cap-21">capítulo 21</a>. Formlabs ha publicado dos generaciones con manuales distintos; ambos se resumen aquí.</p>
+  <div class="callout verificar" data-t="Generación de la Form Wash del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> qué generación de Form Wash tiene el laboratorio (etiqueta posterior o tipo de interfaz). Fotografía pendiente <code>lab-mant-form-wash</code>. Aplique la columna que corresponda.</p>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Plan de mantenimiento de la Form Wash según su manual</caption>
+    <thead><tr><th>Tarea</th><th>Frecuencia</th><th>Form Wash (1.ª gen.)</th><th>Form Wash (2.ª gen.)</th></tr></thead>
+    <tbody>
+      <tr><td>Entorno, volumen de solvente y piezas a lavar</td><td>Antes de cada ciclo</td><td>Nivel entre las marcas mínima (7.8 L) y máxima (8.6 L)</td><td>El solvente debe alcanzar la superficie de impresión de la plataforma</td></tr>
+      <tr><td>Medir la concentración de resina con hidrómetro calibrado</td><td>Mensual</td><td>Hidrómetro incluido (para IPA)</td><td>Hidrómetro incluido (para IPA)</td></tr>
+      <tr><td>Limpiar la cubeta de lavado</td><td>Cada 3 meses, al sustituir el solvente</td><td>Enjuagar con solvente limpio y secar con papel</td><td>Enjuagar con solvente limpio y secar con papel</td></tr>
+      <tr><td>Sustituir el solvente</td><td>Cuando lo indique el hidrómetro</td><td>Recipiente de 8.6 L y bomba de sifón incluida</td><td>Recipiente de hasta 20 L; Formlabs Solvent Pump recomendada</td></tr>
+      <tr><td>Eliminar el solvente usado</td><td>Después de sustituirlo</td><td colspan="2">Según la FDS del solvente y la normativa local; nunca por el desagüe</td></tr>
+      <tr><td>Actualizar el firmware</td><td>Cuando Formlabs lo indique</td><td colspan="2">Por USB con la herramienta Form Wash/Cure Updater de PreForm (unos 20 s)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/69c2fa9a102eca23/original/-ES-Form-Wash-Manual.pdf">Formlabs — Manual de la Form Wash (ES)</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Formlabs — Manual de la Form Wash 2.ª generación (ES)</a>; <a href="https://formlabs.com/support/Cleaning-and-maintaining-the-Form-Wash/">Formlabs — Cleaning and maintaining the Form Wash</a> (consultado 2026-12-03).</p>
+  <div class="callout danger" data-t="Solventes inflamables">
+    <p>El IPA es inflamable. Trabaje con ventilación, lejos de llamas, chispas y fuentes de calor; mantenga la tapa cerrada. Desconecte la Form Wash antes de cualquier mantenimiento y no la abra ni examine sus componentes internos sin la asistencia de Formlabs o un distribuidor autorizado.</p>
+  </div>
+
+  <div class="proc" id="proc-medir-solvente-form-wash" data-t="Medir la concentración de resina en el solvente">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Saber si el solvente todavía limpia bien o debe sustituirse.</dd>
+      <dt>Cuándo</dt><dd>Mensual (manual) y cuando las piezas salen pegajosas.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Hidrómetro incluido con la Form Wash, calibrado en IPA nuevo. Para TPM, un hidrómetro que mida densidad relativa 0.9–1.2.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Cesta bajada y tapa cerrada; espere a que el solvente esté en reposo.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra la tapa externa.</strong></p></li>
+      <li><p><strong>Deje flotar</strong> el hidrómetro calibrado en la cubeta.</p><figure class="fig" data-img="mant-form-wash-v2-hidrometro"></figure></li>
+      <li><p><strong>Observe la junta tórica</strong> respecto a las aletas del flotador: en IPA nuevo queda alineada con las aletas cortas; al aumentar la resina disuelta, sube.</p></li>
+      <li><p><strong>Decida:</strong> si la junta tórica sube por encima de las aletas largas, sustituya el solvente para obtener un acabado liso y seco.</p></li>
+      <li><p><strong>Registre</strong> la lectura en el registro de solventes.</p></li>
+      <li><p><strong>Guarde</strong> el hidrómetro y baje la cesta y cierre la tapa para reducir la evaporación.</p></li>
+    </ol>
+    <div class="verify"><p>La lectura quedó registrada y el solvente está por debajo del límite o se programó su sustitución.</p></div>
+    <div class="stop"><p>Con TPM, Formlabs indica que una densidad relativa superior a 1.0 ya no es eficaz para un lavado final. Con Resin Washing Solution, el valor nuevo es 0.94 y por encima de 0.975 deja de ser eficaz. No use el hidrómetro de IPA para otros solventes.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Formlabs — Manual de la Form Wash 2.ª generación (ES), §5.4.2 y §6.3.1</a>; <a href="https://formlabs.com/support/Measuring-IPAs-Resin-Concentration/">Formlabs — Measuring IPA's resin concentration</a>; <a href="https://formlabs.com/support/Tripropylene-glycol-monomethyl-ether-TPM/">Formlabs — Tripropylene glycol monomethyl ether (TPM)</a>; <a href="https://formlabs.com/support/Cleaning-and-maintaining-the-Form-Wash/">Formlabs — Cleaning and maintaining the Form Wash</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-sustituir-solvente-form-wash" data-t="Sustituir el solvente y limpiar la cubeta">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Reemplazar el solvente saturado y retirar los depósitos de resina de la cubeta.</dd>
+      <dt>Cuándo</dt><dd>Cuando lo indique el hidrómetro; la limpieza de la cubeta se hace en ese momento (manual: cada 3 meses).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Recipiente resistente a químicos para solvente usado (8.6 L en 1.ª gen.; hasta 20 L en 2.ª gen.), solvente nuevo en la misma cantidad, bomba de sifón (1.ª gen.) o Formlabs Solvent Pump (2.ª gen., recomendada), papel absorbente, embudo.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad; ventilación adecuada.</dd>
+      <dt>Preparación</dt><dd>Tapa externa abierta, ascensor levantado y cesta retirada. Desconecte la Form Wash.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Retire la cubeta</strong> levantándola hacia adelante y hacia arriba; colóquela sobre una superficie limpia y estable.</p></li>
+      <li><p><strong>Retire la tapa interna</strong> levantándola.</p><figure class="fig" data-img="mant-form-wash-tapa-interna"></figure></li>
+      <li><p><strong>Transfiera el solvente usado</strong> al recipiente vertiendo o con la bomba de sifón, sin salpicar.</p></li>
+      <li><p><strong>Enjuague la cubeta</strong> con solvente limpio y séquela con papel absorbente.</p></li>
+      <li><p><strong>Llene la cubeta</strong> con solvente nuevo hasta el nivel indicado para su generación.</p></li>
+      <li><p><strong>Coloque la tapa interna</strong> alineando su borde frontal con el borde de la cubeta y bajándola recta.</p></li>
+      <li><p><strong>Reinstale la cubeta</strong> y conecte la Form Wash.</p></li>
+      <li><p><strong>Etiquete y almacene</strong> el solvente usado para su gestión como residuo según la FDS.</p></li>
+    </ol>
+    <div class="verify"><p>El hidrómetro en el solvente nuevo marca a la altura de las aletas cortas y la Form Wash completa un ciclo sin errores.</p></div>
+    <div class="stop"><p>No vierta solvente usado ni resina líquida al desagüe. No asuma que todo residuo queda inerte tras exponerlo al sol: siga la sección 13 de la FDS y la normativa local. Use cubetas separadas para resinas biocompatibles, Castable Wax, Castable, Rigid y Ceramic.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Formlabs — Manual de la Form Wash 2.ª generación (ES), §6.4.1, §6.5.2 y §6.5.3</a>; <a href="https://media.formlabs.com/m/69c2fa9a102eca23/original/-ES-Form-Wash-Manual.pdf">Formlabs — Manual de la Form Wash (ES)</a>; vídeo <a href="https://www.youtube.com/watch?v=9I209AK-rrI">Formlabs Support — Cleaning and Maintaining the Form Wash (Form Wash V2)</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <div class="proc" id="proc-limpiar-form-wash-exterior" data-t="Limpiar el exterior y la pantalla de la Form Wash">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar resina, solvente y polvo de la tapa externa, las carcasas y la pantalla.</dd>
+      <dt>Cuándo</dt><dd>Según necesidad y en la revisión trimestral del laboratorio.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Paño de microfibra no abrasivo, agua jabonosa o limpiacristales, IPA (resina en superficies), papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo.</dd>
+      <dt>Preparación</dt><dd>Form Wash desconectada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Limpie la tapa externa y la pantalla</strong> con microfibra y agua jabonosa o limpiacristales.</p></li>
+      <li><p><strong>Retire la resina</strong> de otras superficies con IPA y un trapo no abrasivo (otros materiales pueden rayar la unidad).</p></li>
+      <li><p><strong>Compruebe</strong> que la bisagra de la tapa externa cierra por completo y que la tapa interna está bien asentada en su placa de bisagra.</p></li>
+    </ol>
+    <div class="verify"><p>Superficies limpias, tapa que cierra por completo y pantalla legible.</p></div>
+    <div class="stop"><p>Si entra resina o solvente bajo la pantalla, o la Form Wash hace ruidos inusuales (posible rotor obstruido), tome fotografías y contacte con el soporte; ver <a href="#s27-7">27.7</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-and-maintaining-the-Form-Wash/">Formlabs — Cleaning and maintaining the Form Wash</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Formlabs — Manual de la Form Wash 2.ª generación (ES), §6</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s25-14">
+  <h2>25.14 Form Cure</h2>
+  <p>La Form Cure poscura las piezas con luz de 405 nm y calor mientras una plataforma giratoria las expone de forma uniforme. Sus superficies internas reflectantes y los difusores de luz deben mantenerse limpios para que el curado sea homogéneo. El uso y los parámetros por material están en el <a href="#cap-22">capítulo 22</a>.</p>
+  <div class="callout verificar" data-t="Generación de la Form Cure del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> la generación de la Form Cure del laboratorio (fotografía pendiente <code>lab-mant-form-cure</code>).</p>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Plan de mantenimiento de la Form Cure según su manual</caption>
+    <thead><tr><th>Tarea</th><th>Form Cure (1.ª gen.)</th><th>Form Cure (2.ª gen.)</th></tr></thead>
+    <tbody>
+      <tr><td>Entorno, plataforma giratoria y piezas secas</td><td>Antes de cada ciclo</td><td>Antes de cada uso</td></tr>
+      <tr><td>Superficies internas reflectantes</td><td>Mensual</td><td>Cada 1–3 meses de uso</td></tr>
+      <tr><td>Difusores de luz</td><td>Mensual</td><td>Cada 1–3 meses de uso</td></tr>
+      <tr><td>Cubierta / puerta</td><td>Cada 3 meses (cubierta)</td><td>Cada 1–3 meses de uso (puerta)</td></tr>
+      <tr><td>Pantalla y mando</td><td>Cada 3 meses (pantalla; comprobar que el mando gira)</td><td>Cada 1–3 meses de uso (pantalla táctil)</td></tr>
+      <tr><td>Firmware</td><td>Cuando Formlabs lo indique</td><td>Cuando Formlabs lo indique</td></tr>
+      <tr><td>Registro</td><td>—</td><td>Llevar un registro de cuándo se hizo cada tarea intermitente</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Formlabs — Manual de la Form Cure (ES), §6</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Formlabs — Manual de la Form Cure 2.ª generación (ES), §6</a>; <a href="https://formlabs.com/support/Cleaning-and-Maintaining-Form-Cure/">Formlabs — Cleaning and maintaining the Form Cure</a> (consultado 2026-12-03).</p>
+  <div class="callout danger" data-t="Peligro eléctrico (Form Cure 2.ª generación)">
+    <p>El manual de la Form Cure de 2.ª generación advierte que manipular o desmontar el equipo antes de desconectar el cable y esperar al menos cinco minutos puede exponer a una descarga eléctrica potencialmente mortal. No retire paneles: es <span class="tag nivel-srv">Servicio especializado</span>.</p>
+  </div>
+  <div class="proc" id="proc-limpiar-form-cure" data-t="Limpiar la plataforma giratoria, las superficies internas y los difusores de la Form Cure">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Mantener la reflectancia interna y la difusión de la luz para un poscurado uniforme, y la plataforma girando sin obstáculos.</dd>
+      <dt>Cuándo</dt><dd>Plataforma: antes de cada ciclo. Superficies y difusores: mensual (1.ª gen.) o cada 1–3 meses de uso (2.ª gen.). Cubierta y pantalla: cada 3 meses (1.ª gen.).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>IPA de 90 % o más, papel absorbente de baja pelusa, paño de microfibra no abrasivo, limpiacristales o agua jabonosa.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo.</dd>
+      <dt>Preparación</dt><dd>Form Cure desconectada y fría.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Levante la plataforma giratoria</strong> y retire las partículas de resina curada de encima y de debajo.</p></li>
+      <li><p><strong>Limpie la plataforma y la base</strong> con IPA cuando sea necesario.</p></li>
+      <li><p><strong>Inspeccione las superficies internas</strong> reflectantes en busca de resina, grietas u otros daños.</p></li>
+      <li><p><strong>Limpie los depósitos</strong> de resina curada o de solvente (por ejemplo, TPM evaporado) con IPA.</p></li>
+      <li><p><strong>Inspeccione y limpie los difusores</strong> de luz (paneles esmerilados) con IPA si están cubiertos.</p></li>
+      <li><p><strong>Limpie la cubierta o puerta y la pantalla</strong> con microfibra y agua jabonosa o limpiacristales; compruebe que el mando o la pantalla táctil responden.</p></li>
+      <li><p><strong>Espere</strong> a que el IPA se evapore por completo antes de iniciar un ciclo.</p></li>
+    </ol>
+    <div class="verify"><p>Superficies brillantes sin depósitos, difusores limpios, plataforma que gira libremente y pantalla operativa.</p></div>
+    <div class="stop"><p>Si las superficies reflectantes o los difusores están agrietados, si un LED no enciende o la plataforma no gira, contacte con el soporte. No cure piezas mojadas con solvente ni con resina sin curar sobre la plataforma.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Formlabs — Manual de la Form Cure (ES), §6.2–§6.4</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Formlabs — Manual de la Form Cure 2.ª generación (ES), §6.1–§6.4</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Horas de uso</h3>
+  <p>En la Form Cure de 2.ª generación, gire y pulse el mando hasta <span class="ui">Settings › System › Statistics</span> (Ajustes › Sistema › Estadísticas): la pantalla muestra los ciclos totales, los ciclos de calor y las horas de uso de los LED. En la 1.ª generación, el tiempo total de LED se consulta manteniendo pulsado el mando (función añadida con el firmware publicado junto con PreForm 3.6.0). Regístrelas en el <a href="#cap-26">calendario de mantenimiento</a>.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-and-Maintaining-Form-Cure/">Formlabs — Cleaning and maintaining the Form Cure</a>; <a href="https://formlabs.com/support/Using-the-Form-Cure-2nd-Generation/">Formlabs — Using the Form Cure (2nd Generation)</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s25-15">
+  <h2>25.15 Mantenimiento eléctrico</h2>
+  <p>La Form 3+ se alimenta a 100–240 V~, 50/60 Hz, 2.5 A, con un consumo de 220 W; una fuente interna convierte la tensión de red a +24 V CC. El mantenimiento eléctrico del laboratorio se limita a la <strong>inspección visual</strong> de los componentes accesibles desde el exterior. Cualquier intervención en la fuente de alimentación, placas, cables internos o conectores internos es <span class="tag nivel-srv">Servicio especializado</span>.</p>
+  <div class="callout danger"><p>No abra la impresora, la Form Wash ni la Form Cure para revisar la parte eléctrica. No use IPA cerca de equipos conectados: el alcohol isopropílico es inflamable. Si hay humo, olor a quemado o un cable dañado, desconecte el equipo de la toma (si puede hacerlo con seguridad) y no lo vuelva a conectar.</p></div>
+  <div class="proc" id="proc-inspeccion-electrica-visual" data-t="Inspección eléctrica visual">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Detectar daños visibles en cables, enchufes, tomas y puertos antes de que provoquen fallos o riesgos.</dd>
+      <dt>Cuándo</dt><dd>Formlabs no publica una frecuencia. El laboratorio la realiza cada 3 meses junto con la limpieza exterior y siempre que se mueva el equipo (<span class="tag acp">Recomendación del laboratorio</span>).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span> (inspección) · <span class="tag nivel-srv">Servicio especializado</span> (reparación)</dd>
+      <dt>Herramientas</dt><dd>Linterna; registro de mantenimiento.</dd>
+      <dt>EPP</dt><dd>Ninguno específico.</dd>
+      <dt>Preparación</dt><dd>Impresora inactiva y desconectada de la toma.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Inspeccione el cable de alimentación</strong> en toda su longitud: sin cortes, aplastamientos, quemaduras ni conductores visibles.</p></li>
+      <li><p><strong>Revise el enchufe y el conector</strong> posterior: firmes, sin holgura, sin decoloración ni resina.</p></li>
+      <li><p><strong>Revise la toma de corriente</strong> y, si existe, el SAI (UPS): sin calentamiento ni daños visibles.</p></li>
+      <li><p><strong>Revise los cables USB y Ethernet</strong> y sus puertos: sin resina, sin pines doblados visibles, bien asentados.</p></li>
+      <li><p><strong>Compruebe</strong> que los cables no pasan por zonas con resina, solventes o calor, ni quedan tensos.</p></li>
+      <li><p><strong>Registre</strong> el resultado.</p></li>
+    </ol>
+    <div class="verify"><p>Cables, enchufes y puertos sin daños; tras conectar, la impresora inicia con normalidad (pantalla, ventiladores y movimiento de la LPU).</p></div>
+    <div class="stop"><p>Ante cualquier daño visible, retire el equipo de servicio y contacte con el soporte de Formlabs o el distribuidor. Use solo el cable suministrado por Formlabs o un repuesto oficial.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), §2.2, §3 y glosario</a>; <a href="https://formlabs.com/support/Printer-does-not-boot-up-Form-3/">Formlabs — Printer does not turn on (Form 3 generation)</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Calidad de la alimentación y SAI</h3>
+  <p>Una interrupción de energía durante la impresión no se puede reanudar: la impresora muestra <span class="ui">Reset While Printing</span> (Error 293) al reiniciar. Formlabs recomienda un sistema de alimentación ininterrumpida (SAI o UPS). Para la generación Form 3 estima un consumo normal de 100 W y un pico de 200 W, y no exige salida de onda senoidal pura. Dimensione el SAI con el consumo pico.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Choosing-an-Uninterruptible-Power-Supply-UPS-for-your-Formlabs-printer/">Formlabs — Choosing an uninterruptible power supply (UPS) for your Formlabs printer</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Error 293)</a> (consultado 2026-12-03).</p>
+  <h3>Firmware y software</h3>
+  <p>Formlabs indica actualizar el firmware cuando PreForm avisa de una nueva versión (manual §6.5) y, en el calendario web, comprobar mensualmente las versiones de PreForm y del firmware. En la pantalla: <span class="ui">Settings › System › Firmware Update</span>. Desde PreForm, la ruta varía según la versión (ver <a href="#cap-32">capítulo 32</a>). No desconecte la impresora durante la actualización.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA)</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a> (consultado 2026-12-03).</p>
+</section>

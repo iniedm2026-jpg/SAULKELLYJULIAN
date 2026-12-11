@@ -1,0 +1,454 @@
+<!--meta {"n": 13, "id": "grey-resin", "titulo": "Guía especial de Grey Resin", "resumen": "Todo lo necesario para imprimir con Grey Resin, la resina de uso general del laboratorio: cómo identificar la versión del cartucho, configuración en PreForm, lavado, secado y poscurado por equipo, acabado, almacenamiento, problemas frecuentes, comparación con Grey Pro y ficha rápida imprimible.", "nivel": "Operador", "icon": "flask"} -->
+<section class="sec" id="s13-1">
+  <h2>13.1 Grey Resin en el laboratorio</h2>
+  <p><strong>Grey Resin</strong> (resina gris) es una resina estándar de uso general de Formlabs. Formlabs la describe como un material para prototipado y diseño de uso general y para modelos con detalles complejos: deja una superficie <strong>mate</strong>, de aspecto <strong>opaco</strong> y detalles precisos, y su tono neutro es una buena base para piezas que después se pintan o reciben otros acabados. Por eso es la resina que el laboratorio usa para la mayoría de los prototipos de forma y ajuste.</p>
+  <p>Este capítulo reúne, para Grey Resin y para la Form 3+, todo lo que el operador necesita: qué versión puede usar, cómo comprobarla en el cartucho, cómo preparar el trabajo, cómo lavar, secar y poscurar según el equipo disponible y cómo resolver los problemas más comunes. Las tareas generales (instalar el cartucho, el tanque o la plataforma, usar PreForm, la Form Wash y la Form Cure) se desarrollan en sus propios capítulos y aquí solo se enlazan.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="mat-grey-v41-muestra"></figure>
+    <figure class="fig" data-img="mat-grey-v41-piezas"></figure>
+  </div>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Familia</span><span class="v">Uso general (resina estándar)</span></div>
+    <div class="spec"><span class="k">Versiones para la Form 3+</span><span class="v">V4 (FLGPGR04) y V4.1 (FLGPGR41)</span></div>
+    <div class="spec"><span class="k">Alturas de capa</span><span class="v">V4: 25, 50, 100 y 160 µm · V4.1: 25, 50 y 100 µm</span></div>
+    <div class="spec"><span class="k">Tanque</span><span class="v">Form 3 Resin Tank V1, V2 o V2.1</span></div>
+    <div class="spec"><span class="k">Lavado</span><span class="v">10 min en IPA (Form Wash)</span></div>
+    <div class="spec"><span class="k">Poscurado</span><span class="v">Form Cure 1.ª gen.: 30 o 60 min a 60 °C · 2.ª gen.: 10 min a 60 °C</span></div>
+    <div class="spec"><span class="k">Vida útil</span><span class="v">24 meses</span></div>
+    <div class="spec"><span class="k">Precio de lista</span><span class="v">169 USD por cartucho de 1 L (V4.1, 2026-12-03)</span></div>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/6a3a9087233e74f5/original/-ES-Grey-Resin-V4-1-TDS.pdf">Formlabs — Grey Resin V4.1, ficha técnica (TDS)</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right resin</a>; <a href="https://formlabs.com/products/grey-resin-v4-1/">Formlabs — Grey Resin V4.1 (tienda)</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s13-2">
+  <h2>13.2 Versiones de Grey Resin y cuál sirve para la Form 3+</h2>
+  <p>Formlabs reformula sus resinas cada cierto tiempo y cada formulación tiene un código propio. El código y la versión están impresos en la etiqueta del cartucho y la impresora los lee del chip de identificación. Para Grey Resin, el historial oficial de versiones registra lo siguiente:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Versiones de Grey Resin según el historial oficial de Formlabs</caption>
+    <thead><tr><th>Versión</th><th>Código</th><th>Disponibilidad</th><th>Motivo del cambio</th><th>¿Se mezcla con versiones anteriores?</th><th>¿Sirve en la Form 3+?</th></tr></thead>
+    <tbody>
+      <tr><td>V1</td><td>FLGPGR01</td><td>Lanzada en agosto de 2013, descontinuada</td><td>—</td><td>—</td><td>No (descontinuada)</td></tr>
+      <tr><td>V2</td><td>FLGPGR02</td><td>Lanzada en noviembre de 2014, descontinuada</td><td>Suministro, mejoras, cambio de color</td><td>No</td><td>No (descontinuada)</td></tr>
+      <tr><td>V3</td><td>FLGPGR03</td><td>Sin disponibilidad indicada</td><td>Acabado mate, mejor precisión</td><td>Con V2</td><td>No figura para la Form 3+</td></tr>
+      <tr><td><strong>V4</strong></td><td>FLGPGR04</td><td>Disponible (noviembre de 2017)</td><td>Suministro</td><td>Con V3</td><td><strong>Sí</strong></td></tr>
+      <tr><td><strong>V4.1</strong></td><td>FLGPGR41</td><td>Disponible (marzo de 2025)</td><td>Mayor tenacidad</td><td><strong>No</strong></td><td><strong>Sí</strong></td></tr>
+      <tr><td>V5</td><td>FLGPGR05</td><td>Disponible (abril de 2024)</td><td>Generación Form 4</td><td>No</td><td><strong>No</strong> (solo Form 4)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-version-history/">Formlabs — Resin version history</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right resin</a> (consultado 2026-12-03).</p>
+  <p>En la práctica, el laboratorio solo puede encontrar dos versiones útiles: <strong>V4</strong> (que el TDS de la V4.1 llama «Legacy», es decir, heredada) y <strong>V4.1</strong>, que es la que vende actualmente la tienda para la serie Form 3. Formlabs indica que la V4.1 produce piezas más resistentes que la V4.</p>
+  <div class="callout warning" data-t="Grey Resin V5 no es para la Form 3+">
+    <p>La página de producto de Grey Resin V5 la declara compatible con la generación Form 4, y la de Grey Resin V4.1 dice que esta «es compatible con las impresoras de la serie Form 3; use Grey Resin V5 para la serie Form 4». Al comprar, verifique que el pedido diga <strong>Grey Resin V4.1</strong> y la presentación <strong>«1 L – Form 3»</strong>. Las presentaciones «Form 4» no figuran como compatibles con la Form 3+.</p>
+  </div>
+  <div class="callout notice" data-t="V4.1 no se mezcla con la V4">
+    <p>Según el historial de versiones, Grey Resin V4.1 <strong>no se puede mezclar</strong> con versiones anteriores. No vierta resina V4.1 en un tanque que contenga V4 ni al revés. Si el laboratorio pasa de V4 a V4.1, haga el cambio como un cambio de resina: use un tanque dedicado o limpio y seleccione la versión correcta en PreForm (<a href="#cap-11">capítulo 11</a>).</p>
+  </div>
+  <p>El manual de la Form 3+ exige, además, que el tipo y la versión de la resina del tanque y del cartucho coincidan con los del archivo de impresión. Si no coinciden, la impresora lo advierte antes de imprimir.</p>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3 (español), apartado 5.4.3</a> (consultado 2026-12-03).</p>
+
+  <h3>Cómo identificar la versión en la etiqueta del cartucho</h3>
+  <p>La etiqueta de la parte inferior (falda) del cartucho indica el material y su versión, el número de lote y la fecha de vencimiento. En los cartuchos más antiguos el lote tiene el formato <code>AAAAMMDD</code>; algunos cartuchos llevan una etiqueta alternativa con el tipo y el lote a la izquierda y la vida útil prevista a la derecha, en formato <code>AAAA-MM</code>. La imagen oficial siguiente es un <strong>ejemplo</strong> de Formlabs (un cartucho «Grey v4» de 2021), no el cartucho del laboratorio.</p>
+  <figure class="fig" data-img="res-cartucho-lote-aaaammdd"></figure>
+  <div class="callout verificar" data-t="Versión de Grey Resin del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> Este manual <strong>no asume</strong> qué versión de Grey Resin usa el laboratorio. Hace falta la fotografía de la etiqueta del cartucho real (abajo). Hasta tenerla, compruebe la versión en cada cartucho con el procedimiento <a href="#proc-grey-identificar-version">Identificar la versión de Grey Resin</a> y seleccione en PreForm exactamente la que indique la etiqueta.</p>
+  </div>
+  <figure class="fig" data-img="lab-cartucho-grey"></figure>
+
+  <div class="proc" id="proc-grey-identificar-version" data-t="Identificar la versión de Grey Resin de un cartucho">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Saber si el cartucho es Grey Resin V4 o V4.1, y si está vigente, antes de instalarlo o de preparar un trabajo.</dd>
+      <dt>Cuándo</dt><dd>Al recibir un cartucho nuevo, antes de instalarlo y cuando haya dudas sobre el material del tanque.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente; registro de inventario (<a href="#cap-35">capítulo 35</a>).</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad si el cartucho ya se usó.</dd>
+      <dt>Preparación</dt><dd>Cartucho en posición vertical, con la cubierta naranja de la válvula colocada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Incline el cartucho con cuidado</strong> solo lo necesario para leer la etiqueta de la falda inferior, sin tocar la válvula de mordida (<em>bite valve</em>).</p><figure class="fig" data-img="res-cartucho-cubierta-valvula"></figure></li>
+      <li><p><strong>Lea el material y la versión.</strong> Debe decir Grey y la versión (por ejemplo, «Grey v4» o «Grey V4.1»). Si aparece un código, FLGPGR04 corresponde a V4 y FLGPGR41 a V4.1.</p></li>
+      <li><p><strong>Anote el lote y el vencimiento.</strong> En la etiqueta de formato antiguo, el lote empieza por <code>L-</code> y el vencimiento por <code>E-</code>, ambos como <code>AAAAMMDD</code>; en la etiqueta alternativa, el vencimiento aparece a la derecha como <code>AAAA-MM</code>.</p></li>
+      <li><p><strong>Compare con la vida útil.</strong> Grey Resin tiene una vida útil recomendada de 24 meses. Si el lote empieza por 2020 o un año anterior, Formlabs indica que la resina muy probablemente superó su vida útil y puede no imprimir bien.</p></li>
+      <li><p><strong>Registre el cartucho</strong> en el control de cartuchos (<a href="#cap-35">capítulo 35</a>) con material, versión, lote y vencimiento.</p></li>
+      <li><p><strong>Devuelva el cartucho a la posición vertical</strong> y guárdelo o instálelo según el <a href="#cap-7">capítulo 7</a>.</p></li>
+    </ol>
+    <div class="verify"><p>La versión anotada coincide con la que se selecciona en PreForm y con la del tanque asignado a Grey Resin.</p></div>
+    <div class="stop"><p>No use el cartucho y consulte al responsable del laboratorio si la etiqueta no se puede leer, si dice V5 o «Form 4», o si la resina tiene una viscosidad anormalmente alta o grumos.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Resin-version-history/">Formlabs — Resin version history</a> (consultado 2026-12-03).</p>
+  </div>
+  <p>La impresora también muestra el material del cartucho y del tanque instalados. <span class="tag verificar">Pendiente de confirmar</span> La ruta exacta en la pantalla táctil para ver la versión del cartucho se confirmará con una captura de la Form 3+ del laboratorio.</p>
+  <figure class="fig" data-img="lab-pantalla-cartucho-grey"></figure>
+</section>
+
+<section class="sec" id="s13-3">
+  <h2>13.3 Características y propiedades</h2>
+  <p>Grey Resin es rígida y precisa, pero no es un material de ingeniería: su resistencia al impacto y su temperatura de flexión bajo carga (HDT) son bajas. Las propiedades publicadas cambian con la versión, el poscurado y las condiciones de ensayo, por lo que cada valor se da con su condición.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Grey Resin V4.1: propiedades sin poscurar y poscuradas</caption>
+    <thead><tr><th>Propiedad</th><th>Método</th><th>Sin poscurar</th><th>Poscurada 30 min a 60 °C</th></tr></thead>
+    <tbody>
+      <tr><td>Resistencia a la tracción</td><td>ASTM D638-14</td><td>30 MPa</td><td>47 MPa</td></tr>
+      <tr><td>Módulo de tracción</td><td>ASTM D638-14</td><td>1275 MPa</td><td>2201 MPa</td></tr>
+      <tr><td>Alargamiento a la rotura</td><td>ASTM D638-14</td><td>31 %</td><td>10 %</td></tr>
+      <tr><td>Resistencia a la flexión</td><td>ASTM D790-15</td><td>44 MPa</td><td>90 MPa</td></tr>
+      <tr><td>Módulo de flexión</td><td>ASTM D790-15</td><td>1294 MPa</td><td>2352 MPa</td></tr>
+      <tr><td>Resiliencia Izod con entalla</td><td>ASTM D256-10</td><td>29 J/m</td><td>27 J/m</td></tr>
+      <tr><td>HDT a 1.8 MPa</td><td>ASTM D648-16</td><td>43 °C</td><td>50 °C</td></tr>
+      <tr><td>HDT a 0.45 MPa</td><td>ASTM D648-16</td><td>51 °C</td><td>61 °C</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/6a3a9087233e74f5/original/-ES-Grey-Resin-V4-1-TDS.pdf">Formlabs — Grey Resin V4.1, TDS, Rev. 01 (21/03/2025)</a>. Condiciones: piezas impresas en Form 3 a 100 µm, lavadas 10 min en IPA ≥ 99 % en una Form Wash (2.ª gen.) y poscuradas 30 min a 60 °C en una Form Cure (consultado 2026-12-03).</p>
+  <p>Para Grey Resin V4, la ficha técnica de las resinas estándar da, para piezas poscuradas 60 min a 60 °C, una resistencia a la tracción de 65 MPa, un módulo de 2.8 GPa, un alargamiento de 6 %, una resiliencia Izod de 25 J/m y una HDT de 73 °C a 0.45 MPa. Esos datos se midieron en una Form 2 con otro ciclo de poscurado, por lo que <strong>no se comparan directamente</strong> con la tabla de la V4.1.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs-media.formlabs.com/datasheets/1801089-TDS-ES-0P.pdf">Formlabs — Standard Resins, ficha técnica (español)</a> (consultado 2026-12-03).</p>
+  <div class="callout tip" data-t="Qué significan estos números para el laboratorio">
+    <p>Una HDT de 50 °C a 1.8 MPa (V4.1) indica que una pieza de Grey Resin cargada empieza a deformarse a temperaturas que se alcanzan dentro de un vehículo al sol o cerca de motores y fuentes de calor. Un alargamiento de 10 % y un Izod de 27 J/m indican que la pieza se rompe sin deformarse mucho. Si la pieza va a trabajar con carga, calor o impactos, revise otro material en el <a href="#cap-12">capítulo 12</a>.</p>
+  </div>
+  <p>La ficha técnica de la V4.1 incluye además la absorción de diversos solventes y líquidos en 24 h (por ejemplo, 0.1 % en TPM, 3.1 % en acetona y 0.0 % en aceite mineral), útil cuando la pieza va a estar en contacto con productos químicos. Consulte la tabla completa en el TDS.</p>
+</section>
+
+<section class="sec" id="s13-4">
+  <h2>13.4 Aplicaciones y limitaciones</h2>
+  <div class="grid c2">
+    <div class="card"><h4>Usos recomendados por Formlabs</h4>
+      <ul>
+        <li>Prototipos de forma y ajuste.</li>
+        <li>Modelos listos para presentación, con detalles precisos y complejos.</li>
+        <li>Modelos dentales generales.</li>
+        <li>Sujeciones con guía (<em>jigs</em>) y fijaciones.</li>
+        <li>Piezas que se pintarán o recibirán otro acabado (tono neutro como base).</li>
+      </ul>
+    </div>
+    <div class="card"><h4>Cuándo no usar Grey Resin</h4>
+      <ul>
+        <li>Piezas sometidas a impactos, flexión repetida, bisagras o ajustes a presión que se montan y desmontan.</li>
+        <li>Piezas expuestas a calor o cerca de fuentes de ignición (para eso existe Flame Retardant Resin, <a href="#cap-14">capítulo 14</a>).</li>
+        <li>Contacto con alimentos o aplicaciones médicas: la ficha técnica de Grey Resin no declara ninguna certificación de biocompatibilidad ni de contacto con alimentos.</li>
+        <li>Piezas que deben mantener su forma bajo carga durante mucho tiempo (considere Grey Pro, <a href="#s13-12">sección 13.12</a>).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/6a3a9087233e74f5/original/-ES-Grey-Resin-V4-1-TDS.pdf">Formlabs — Grey Resin V4.1, TDS</a>; <a href="https://formlabs.com/products/grey-resin-v4-1/">Formlabs — Grey Resin V4.1</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s13-5">
+  <h2>13.5 Seguridad específica de Grey Resin</h2>
+  <p>La ficha de datos de seguridad (FDS o SDS) de Grey Resin V4.1 en español clasifica la resina líquida con la palabra de advertencia <strong>«Advertencia»</strong> y estas indicaciones de peligro:</p>
+  <ul>
+    <li><strong>H315</strong> Causa irritación de la piel.</li>
+    <li><strong>H317</strong> Puede provocar reacción alérgica en la piel.</li>
+    <li><strong>H319</strong> Provoca irritación ocular grave.</li>
+    <li><strong>H411</strong> Tóxico para la vida acuática con efectos duraderos.</li>
+  </ul>
+  <p>Entre los consejos de prudencia figuran usar guantes, ropa y protección ocular (P280), evitar respirar vapores o nieblas (P261), evitar la liberación al medio ambiente (P273) y lavar con abundante agua y jabón si hay contacto con la piel (P302+P352). Las normas generales de manipulación, EPP y residuos están en el <a href="#cap-4">capítulo 4</a>.</p>
+  <div class="callout warning" data-t="Resina y solvente fuera del desagüe">
+    <p>Nunca vierta resina líquida, IPA o TPM con resina disuelta al desagüe. Elimine la resina líquida, disuelta o parcialmente curada, y todo lo contaminado con ella, según la normativa ambiental aplicable y la SDS.</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/96a295580169c55/original/-ES-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">Formlabs — Grey Resin V4.1, ficha de datos de seguridad (español, revisión 2025-03-04)</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Formlabs — Form Wash time settings</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s13-6">
+  <h2>13.6 Preparación del cartucho, el tanque y la plataforma</h2>
+  <h3>Cartucho</h3>
+  <p>El manual de la Form 3+ indica agitar el cartucho antes de cada impresión y, si está almacenado, cada dos semanas. Formlabs indica además que, antes de iniciar una impresión, se agite el cartucho y se remueva la resina del tanque. Mantenga colocada la cubierta naranja de la válvula mientras el cartucho esté fuera de la impresora, no retire nunca la válvula de mordida y abra la tapa de ventilación después de instalarlo (<a href="#cap-7">capítulo 7</a>).</p>
+  <h3>Tanque</h3>
+  <p>Grey Resin es compatible con todas las versiones del tanque de la Form 3 (V1, V2 y V2.1) y no pertenece a las resinas que limitan la vida del tanque: no tiene un máximo de días de exposición. Formlabs estima una vida de 600–800 h de impresión y pide reemplazar el tanque cuando presente daños físicos. La tienda ofrece actualmente el Form 3 Resin Tank V2.1 como tanque compatible.</p>
+  <div class="module-embed" data-mod="tabla-vida-tanques" data-material="grey"></div>
+  <div class="callout acp" data-t="Tanque dedicado y etiquetado">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Use un tanque dedicado a Grey Resin, rotulado con «Grey», la versión (V4 o V4.1) y la fecha de primer llenado. Formlabs recomienda un tanque por resina para evitar contaminación (<a href="#cap-11">capítulo 11</a>).</p>
+  </div>
+  <h3>Plataforma</h3>
+  <p>Grey Resin V4.1 es compatible con la Form 3 Build Platform, la Build Platform 2 y la Form 3 Stainless Steel Build Platform. Para imprimir piezas directamente sobre la plataforma, la Build Platform 2 facilita la retirada (<a href="#cap-10">capítulo 10</a>).</p>
+  <ul class="checklist" id="cl-grey-antes-imprimir" data-t="Antes de imprimir con Grey Resin">
+    <li>Cartucho de Grey Resin V4 o V4.1 identificado, vigente y registrado.</li>
+    <li>Cartucho agitado; cubierta de la válvula retirada solo al instalarlo; tapa de ventilación abierta.</li>
+    <li>Tanque dedicado a Grey Resin, de la misma versión, sin daños en la película ni restos curados.</li>
+    <li>Resina del tanque removida antes de imprimir.</li>
+    <li>Mezclador colocado y orientado correctamente.</li>
+    <li>Plataforma limpia, seca y bloqueada.</li>
+    <li>Material, versión y altura de capa en PreForm coinciden con el cartucho y el tanque.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3, apartados 4.3.5 y 6.5</a>; <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/products/grey-resin-v4-1/">Formlabs — Grey Resin V4.1</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s13-7">
+  <h2>13.7 Configuración en PreForm</h2>
+  <h3>Material, versión y altura de capa</h3>
+  <p>PreForm, el programa de preparación de Formlabs (<a href="#cap-16">capítulo 16</a>), genera los soportes y los parámetros de impresión según el material y la altura de capa elegidos. Por eso es imprescindible seleccionar el material y la versión exactos del cartucho.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Alturas de capa disponibles para Grey Resin en la Form 3+</caption>
+    <thead><tr><th>Versión</th><th>25 µm</th><th>50 µm</th><th>100 µm</th><th>160 µm</th></tr></thead>
+    <tbody>
+      <tr><td>Grey Resin V4</td><td>Sí</td><td>Sí</td><td>Sí</td><td>Sí</td></tr>
+      <tr><td>Grey Resin V4.1</td><td>Sí</td><td>Sí</td><td>Sí</td><td>No</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right resin</a> (consultado 2026-12-03).</p>
+  <p>Las capas más gruesas imprimen más rápido y las más finas capturan más detalle. Formlabs indica que una impresión a 25 µm tarda aproximadamente cuatro veces más que a 100 µm. Para la mayoría de los prototipos del laboratorio, 100 µm es un buen punto de partida; reserve 25 o 50 µm para piezas pequeñas con detalle fino o superficies visibles curvas. PreForm también ofrece un ajuste de capa adaptativa (<span class="ui">Adaptive</span>), que puede no estar disponible para todos los materiales o impresoras.</p>
+
+  <div class="proc" id="proc-grey-preparar-trabajo" data-t="Preparar un trabajo de Grey Resin en PreForm">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar el trabajo con el material, la versión y la altura de capa correctos, bien orientado y con soportes.</dd>
+      <dt>Cuándo</dt><dd>Antes de cada impresión.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Computadora con PreForm actualizado; modelo 3D (STL u OBJ); versión del cartucho anotada.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora Form 3+ seleccionada en PreForm.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra el modelo</strong> en PreForm.</p></li>
+      <li><p><strong>Haga clic en el botón <span class="ui">&lt;</span>.</strong> Se abre el cuadro <span class="ui">Job Info</span> (Información del trabajo).</p></li>
+      <li><p><strong>Haga clic en el nombre de la impresora.</strong> Se abre la ventana <span class="ui">Job Setup</span> (Configuración del trabajo).</p></li>
+      <li><p><strong>Elija el material y la versión</strong> en <span class="ui">Choose Material</span> (Elegir material): pase el cursor sobre Grey Resin para ver las versiones y haga clic en la que indique la etiqueta del cartucho (V4 o V4.1).</p></li>
+      <li><p><strong>Elija la altura de capa</strong> en <span class="ui">Choose Layer Thickness</span> (Elegir altura de capa).</p></li>
+      <li><p><strong>Haga clic en <span class="ui">Apply</span></strong> (Aplicar).</p></li>
+      <li><p><strong>Oriente la pieza</strong> con los criterios del apartado siguiente.</p></li>
+      <li><p><strong>Genere los soportes</strong> y revise la vista por capas y las advertencias de imprimibilidad (<a href="#cap-16">capítulo 16</a>).</p></li>
+      <li><p><strong>Envíe el trabajo</strong> a la impresora.</p></li>
+    </ol>
+    <div class="verify"><p>En la impresora, el trabajo aparece con «Grey Resin» y la misma versión que el cartucho y el tanque instalados; no hay aviso de material incompatible.</p></div>
+    <div class="stop"><p>No fuerce la impresión si la impresora indica que el material o la versión del trabajo no coinciden con el cartucho o el tanque: corrija el trabajo en PreForm o cambie el material (<a href="#cap-11">capítulo 11</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <h3>Orientación y soportes</h3>
+  <p>Formlabs da estos criterios de orientación para sus impresoras, válidos para Grey Resin:</p>
+  <ul>
+    <li><strong>Regiones grandes cerca de la plataforma.</strong> En piezas largas, oriente la parte más pesada hacia la plataforma: así se fijan más puntos de soporte al principio y baja el riesgo de que la pieza se desprenda.</li>
+    <li><strong>Reduzca el área de cada capa</strong> y el cambio de área entre capas; oriente las piezas en vertical a lo largo de su dimensión mayor para limitar el curvado.</li>
+    <li><strong>Evite el efecto ventosa.</strong> Una cavidad orientada hacia arriba en PreForm atrapa aire entre la pieza y el tanque, genera succión y puede despegar la pieza.</li>
+    <li><strong>Prefiera que los elementos se ramifiquen</strong> desde una base común en lugar de unirse durante la impresión.</li>
+    <li><strong>Proteja las superficies importantes.</strong> Oriente las superficies estéticas o de ajuste lejos de los puntos de soporte; las superficies paralelas a la plataforma pueden mostrar la textura de separación de la LPU, que se evita inclinando ligeramente la pieza.</li>
+    <li><strong>Lado del mezclador.</strong> En impresoras LFS como la Form 3+, acercar las piezas al lado del mezclador reduce el recorrido de la LPU en el eje X.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Model-Orientation/">Formlabs — Model orientation</a> (consultado 2026-12-03).</p>
+  <p>Grey Resin admite impresión directa sobre la plataforma. En ese caso, la Build Platform 2 permite retirar las piezas flexionando la superficie; Formlabs recomienda orientar las piezas paralelas al frente de la plataforma y superponer las bases (<em>rafts</em>) de las piezas de 3 cm o menos (<a href="#cap-10">capítulo 10</a>).</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Printing-with-the-Build-Platform-2/">Formlabs — Printing with the Build Platform 2</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s13-8">
+  <h2>13.8 Lavado</h2>
+  <p>Al terminar la impresión, la pieza está cubierta de resina líquida. El lavado la retira antes del poscurado. Para Grey Resin V4 y V4.1, Formlabs indica <strong>10 minutos en alcohol isopropílico (IPA)</strong> en la Form Wash. La tabla oficial de tiempos es la misma para la Form Wash de 1.ª y de 2.ª generación (el manual de la 2.ª generación remite a ella). El manual de la Form 3+ pide IPA de al menos 90 %.</p>
+  <div class="module-embed" data-mod="tabla-lavado" data-material="grey"></div>
+  <div class="table-wrap"><table class="t">
+    <caption>Solventes de lavado para Grey Resin</caption>
+    <thead><tr><th>Solvente</th><th>Equipo</th><th>Tiempo</th><th>Indicaciones oficiales</th></tr></thead>
+    <tbody>
+      <tr><td>IPA (alcohol isopropílico)</td><td>Form Wash 1.ª o 2.ª gen.</td><td>10 min</td><td>Opción de referencia. Con una sola cubeta, los residuos de otras piezas se depositan; las resinas oscuras pueden teñir las claras.</td></tr>
+      <tr><td>TPM (éter monometílico de tripropilenglicol)</td><td>Form Wash 1.ª o 2.ª gen.</td><td>10 min como base; alargue si es necesario</td><td>Escurra y enjuague en agua (o IPA limpio). A 50 o 100 µm las resinas estándar quedan con tacto ceroso hasta el poscurado. El hidrómetro incluido no mide TPM.</td></tr>
+      <tr><td>Formlabs Resin Washing Solution</td><td>Solo Form Wash 2.ª gen. (o Form Wash L)</td><td>10 min como base</td><td>Sumerja 30–60 s en agua antes de 8 h. Seque por completo antes del poscurado.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Formlabs — Form Wash/Form Wash L time settings</a>; <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Formlabs — Washing prints with TPM</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Formlabs — Resin Washing Solution</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3, apartado 3.3</a> (consultado 2026-12-03).</p>
+
+  <div class="proc" id="proc-grey-lavar" data-t="Lavar piezas de Grey Resin en la Form Wash con IPA">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar la resina líquida de las piezas de Grey Resin sin dañarlas.</dd>
+      <dt>Cuándo</dt><dd>Inmediatamente después de retirar la plataforma de la impresora.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Form Wash con IPA; frasco lavador con IPA limpio (opcional); papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad y bata o ropa de protección.</dd>
+      <dt>Preparación</dt><dd>Nivel y estado del solvente comprobados (<a href="#cap-21">capítulo 21</a>); sin llamas ni fuentes de ignición cerca: el IPA es inflamable.</dd>
+      <dt>Tiempo</dt><dd>10 min de lavado.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Coloque la plataforma</strong> (o las piezas, si ya las retiró) en la cesta o el soporte de la Form Wash.</p></li>
+      <li><p><strong>Programe 10 minutos</strong> de lavado.</p></li>
+      <li><p><strong>Inicie el ciclo</strong> y espere a que la Form Wash saque las piezas del solvente.</p></li>
+      <li><p><strong>Revise las piezas.</strong> Si siguen pegajosas, láveles de inmediato otra vez con solvente limpio, por ejemplo con el frasco lavador.</p></li>
+      <li><p><strong>Deje escurrir</strong> el solvente sobre la cubeta antes de pasar al secado.</p></li>
+    </ol>
+    <div class="verify"><p>La superficie no está pegajosa ni brillante por resina líquida, y las cavidades no retienen resina.</p></div>
+    <div class="stop"><p>Detenga el uso de la Form Wash si la cubeta muestra grietas o fisuras, o si el solvente está muy cargado de resina; siga el <a href="#cap-21">capítulo 21</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Formlabs — Form Wash time settings</a>; <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Washing prints</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout tip" data-t="Más tiempo cuando la pieza lo pide">
+    <p>Formlabs indica aumentar el tiempo en piezas huecas o grandes, cuando se lava a mano (Finish Kit) o con solvente saturado. No exceda el tiempo sin motivo: el lavado prolongado no mejora una pieza limpia.</p>
+  </div>
+</section>
+
+<section class="sec" id="s13-9">
+  <h2>13.9 Secado y poscurado</h2>
+  <h3>Secado</h3>
+  <p>Después del lavado en IPA, el manual de la Form 3+ indica dejar secar las piezas <strong>al menos 30 minutos</strong> para que el alcohol se evapore antes del poscurado. La Form Cure no ventila: el solvente que quede en la pieza se evapora y se condensa en el calentador, el ventilador y las superficies interiores. Con Resin Washing Solution, el secado es más largo (4–6 h al aire, 30–120 min con ventilador o 30–60 s con aire comprimido) y poscurar piezas húmedas daña la Form Cure.</p>
+  <h3>Poscurado</h3>
+  <p>El poscurado completa la polimerización con luz y calor y lleva a la pieza a sus propiedades finales. Los ajustes oficiales para Grey Resin dependen de la generación de la Form Cure:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Poscurado de Grey Resin V4 y V4.1</caption>
+    <thead><tr><th>Equipo</th><th>Ajuste</th><th>Temperatura</th><th>Tiempo</th><th>Cuándo usarlo</th></tr></thead>
+    <tbody>
+      <tr><td>Form Cure (1.ª gen.)</td><td>Recomendado</td><td>60 °C</td><td>30 min</td><td>Propiedades cercanas al óptimo en menos tiempo (prototipos, maquetas).</td></tr>
+      <tr><td>Form Cure (1.ª gen.)</td><td>Curado completo</td><td>60 °C</td><td>60 min</td><td>Propiedades óptimas: piezas funcionales.</td></tr>
+      <tr><td>Form Cure (2.ª gen.)</td><td>Predeterminado</td><td>60 °C</td><td>10 min</td><td>Ajuste oficial para Grey V4 y V4.1.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="module-embed" data-mod="tabla-curado" data-material="grey"></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Formlabs — Form Cure time and temperature settings</a>; <a href="https://formlabs.com/support/Form-Cure-2nd-Generation-time-and-temperature-settings/">Formlabs — Form Cure (2nd Generation) time and temperature settings</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3, apartado 5.3</a> (consultado 2026-12-03).</p>
+  <p>Formlabs indica que el sobrecurado es aceptable salvo que se diga lo contrario y que conviene alargar el tiempo en piezas gruesas. Nunca use los tiempos de una generación de Form Cure en la otra: Formlabs publica ajustes distintos para cada una.</p>
+
+  <div class="proc" id="proc-grey-poscurar" data-t="Secar y poscurar piezas de Grey Resin">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Llevar las piezas lavadas a sus propiedades finales sin dañar la Form Cure.</dd>
+      <dt>Cuándo</dt><dd>Después del lavado.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Form Cure; aire comprimido (opcional); papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo hasta terminar el poscurado.</dd>
+      <dt>Preparación</dt><dd>Identifique la generación de la Form Cure del laboratorio (<a href="#cap-22">capítulo 22</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Deje secar las piezas</strong> al menos 30 minutos después del lavado en IPA, o hasta que estén completamente secas si usó TPM o Resin Washing Solution.</p></li>
+      <li><p><strong>Compruebe que no quede solvente</strong> en cavidades y orificios.</p></li>
+      <li><p><strong>Coloque las piezas</strong> en la plataforma giratoria de la Form Cure.</p></li>
+      <li><p><strong>Seleccione el ajuste</strong> de la tabla anterior según la generación del equipo: 1.ª gen., 30 min a 60 °C (recomendado) o 60 min a 60 °C (curado completo); 2.ª gen., 10 min a 60 °C.</p></li>
+      <li><p><strong>Inicie el ciclo</strong> y no abra la puerta hasta que termine.</p></li>
+      <li><p><strong>Deje enfriar</strong> las piezas antes de retirar soportes o lijar. <span class="tag acp">Recomendación del laboratorio</span></p></li>
+    </ol>
+    <div class="verify"><p>La pieza tiene un tono gris uniforme, sin zonas pegajosas, y no quedan marcas de solvente dentro de la Form Cure.</p></div>
+    <div class="stop"><p>No poscure piezas húmedas. Si observa empañamiento de las superficies reflectantes de la Form Cure o burbujas en la película de la puerta, deje de usarla y consulte el <a href="#cap-22">capítulo 22</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Formlabs — Form Cure time and temperature settings</a>; <a href="https://formlabs.com/support/Form-Cure-2nd-Generation-time-and-temperature-settings/">Formlabs — Form Cure (2nd Gen.) settings</a>; <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Formlabs — Washing prints with TPM</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="module-embed" data-mod="asistente-posprocesado" data-material="grey"></div>
+</section>
+
+<section class="sec" id="s13-10">
+  <h2>13.10 Retirada de soportes y acabado</h2>
+  <p>La retirada de soportes y las técnicas de acabado (lijado, imprimación y pintura) se describen en el <a href="#cap-23">capítulo 23</a>. Para Grey Resin conviene tener en cuenta lo siguiente:</p>
+  <ul>
+    <li>El tono gris neutro y el acabado mate de Grey Resin son una buena base para pintar (Formlabs).</li>
+    <li><span class="tag acp">Recomendación del laboratorio</span> Retire los soportes con alicates de corte al ras después del poscurado y de que la pieza se haya enfriado, cortando cerca de la superficie y sin arrancar: Grey Resin es rígida y puede astillarse.</li>
+    <li><span class="tag acp">Recomendación del laboratorio</span> Lije las marcas de soporte en húmedo, de grano grueso a fino, y use mascarilla si lija en seco. El polvo de lijado de piezas poscuradas se recoge con paño húmedo, no con aire comprimido.</li>
+    <li>El kit Finishing Tools de Formlabs incluye, entre otros, una lijadora tipo lápiz, una herramienta rotativa con puntas y discos de pulido, alicates de corte al ras, un cúter de precisión, un paño de microfibra y un pulverizador que puede llenarse con IPA, agua o aceite mineral para retirar el polvo de lijado y pulir.</li>
+  </ul>
+  <figure class="fig" data-img="lab-piezas-grey"></figure>
+  <ul class="checklist" id="cl-grey-pieza-terminada" data-t="Pieza de Grey Resin terminada">
+    <li>Lavada el tiempo indicado y sin zonas pegajosas.</li>
+    <li>Seca antes del poscurado (al menos 30 min tras IPA).</li>
+    <li>Poscurada con el ajuste de su generación de Form Cure.</li>
+    <li>Soportes retirados y marcas lijadas.</li>
+    <li>Medidas críticas verificadas con calibrador.</li>
+    <li>Residuos de resina, solvente y soportes eliminados según el <a href="#cap-4">capítulo 4</a>.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/products/grey-resin-v4-1/">Formlabs — Grey Resin V4.1</a>; <a href="https://formlabs.com/support/finishing-tools/">Formlabs — Finishing tools</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s13-11">
+  <h2>13.11 Almacenamiento, problemas frecuentes y desperdicio</h2>
+  <h3>Almacenamiento y vida útil</h3>
+  <ul>
+    <li>Guarde la resina entre <strong>10 y 25 °C</strong>, lejos de la luz solar directa; las temperaturas altas acortan la vida útil.</li>
+    <li>Guarde el cartucho en vertical y con la cubierta naranja de la válvula colocada.</li>
+    <li>No devuelva resina del tanque al cartucho. Para almacenarla a largo plazo, use un envase opaco de boca ancha de HDPE o polipropileno.</li>
+    <li>Vida útil recomendada de Grey Resin: <strong>24 meses</strong>. Formlabs envía los cartuchos con al menos 25 % de su vida útil restante.</li>
+    <li>Si la resina presenta una viscosidad anormalmente alta o grumos, probablemente superó su vida útil.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3, apartado 6.5</a> (consultado 2026-12-03).</p>
+
+  <h3>Problemas frecuentes con Grey Resin</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Síntomas, causas probables y acciones</caption>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th><th>Origen</th></tr></thead>
+    <tbody>
+      <tr><td>Pieza pegajosa después del lavado</td><td>Solvente saturado de resina o tiempo insuficiente</td><td>Lave de nuevo de inmediato con solvente limpio; revise el solvente (<a href="#cap-21">cap. 21</a>)</td><td><span class="tag oficial">Oficial</span></td></tr>
+      <tr><td>Tacto ceroso tras lavar en TPM</td><td>Comportamiento normal de las resinas estándar a 50 o 100 µm</td><td>Desaparece con el poscurado</td><td><span class="tag oficial">Oficial</span></td></tr>
+      <tr><td>Pieza desprendida de los soportes</td><td>Orientación con la parte pesada lejos de la plataforma; efecto ventosa</td><td>Reoriente; resuelva las ventosas en PreForm</td><td><span class="tag oficial">Oficial</span></td></tr>
+      <tr><td>Curvado o deformación</td><td>Área de capa grande o cambio brusco de área</td><td>Oriente más vertical; aumente la densidad de soportes con puntos espaciados uniformemente</td><td><span class="tag oficial">Oficial</span></td></tr>
+      <tr><td>Textura en superficies paralelas a la plataforma</td><td>Textura de separación de la LPU</td><td>Incline ligeramente la pieza</td><td><span class="tag oficial">Oficial</span></td></tr>
+      <tr><td>Impresión irregular con un cartucho viejo</td><td>Resina vencida (viscosa o con grumos)</td><td>Revise lote y vencimiento; no use resina vencida</td><td><span class="tag oficial">Oficial</span></td></tr>
+      <tr><td>Rotura en ajustes a presión o al caer</td><td>Material poco tenaz para esa función</td><td>Use un material más tenaz (<a href="#cap-12">cap. 12</a>)</td><td><span class="tag acp">Recomendación del laboratorio</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Washing prints</a>; <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Formlabs — Washing prints with TPM</a>; <a href="https://formlabs.com/support/Model-Orientation/">Formlabs — Model orientation</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a> (consultado 2026-12-03). Diagnóstico completo de defectos: <a href="#cap-28">capítulo 28</a>.</p>
+
+  <h3>Mejorar la calidad y reducir el desperdicio</h3>
+  <ul>
+    <li><strong>Elija la capa por la función.</strong> 100 µm para prototipos de forma; 25 o 50 µm solo cuando el detalle lo exige (25 µm tarda unas cuatro veces más).</li>
+    <li><strong>Revise el volumen de resina en PreForm</strong> antes de imprimir y compruebe que el cartucho tenga suficiente (<a href="#cap-18">capítulo 18</a>).</li>
+    <li><span class="tag acp">Recomendación del laboratorio</span> Agrupe varias piezas de Grey Resin en un mismo trabajo para aprovechar el tiempo de la plataforma y el ciclo de lavado.</li>
+    <li><span class="tag acp">Recomendación del laboratorio</span> Use el lavado por etapas (primera cubeta para el grueso de la resina, segunda limpia) para alargar la vida del solvente (<a href="#cap-21">capítulo 21</a>).</li>
+    <li>Use un mezclador por tanque. Si pasa un mezclador a un tanque de otro material, lávelo antes 5–10 min con solvente limpio (Formlabs).</li>
+  </ul>
+</section>
+
+<section class="sec" id="s13-12">
+  <h2>13.12 Grey Resin frente a Grey Pro Resin</h2>
+  <p>A pesar del nombre, <strong>Grey Pro Resin</strong> no es una versión de Grey Resin: es otro material, de la familia de uso general, más tenaz y con menor fluencia, con su propio tanque, lavado y poscurado. Conviene conocer la diferencia antes de pedir resina.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="mat-grey-pro-muestra"></figure>
+    <figure class="fig" data-img="mat-grey-pro-piezas-form3"></figure>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Comparación entre Grey Resin y Grey Pro Resin en la Form 3+</caption>
+    <thead><tr><th>Aspecto</th><th>Grey Resin (V4 / V4.1)</th><th>Grey Pro Resin (V1)</th></tr></thead>
+    <tbody>
+      <tr><td>Propósito</td><td>Prototipos de forma y ajuste, maquetas, detalle fino</td><td>Prototipos funcionales manipulados con frecuencia, moldes maestros, plantillas</td></tr>
+      <tr><td>Resistencia a la tracción (poscurada)</td><td>47 MPa (V4.1, 30 min a 60 °C)</td><td>61 MPa (120 min a 80 °C, datos Form 2)</td></tr>
+      <tr><td>Alargamiento a la rotura</td><td>10 % (V4.1)</td><td>13 %</td></tr>
+      <tr><td>HDT a 0.45 MPa</td><td>61 °C (V4.1)</td><td>78 °C</td></tr>
+      <tr><td>Alturas de capa</td><td>25, 50, 100 µm (V4.1)</td><td>50, 100 µm</td></tr>
+      <tr><td>Tanque y vida</td><td>Cualquier tanque Form 3; sin vida máxima</td><td>Tanque V2 o V2.1; máximo 75 días de exposición o 250 h</td></tr>
+      <tr><td>Lavado en IPA</td><td>10 min</td><td>15 min</td></tr>
+      <tr><td>Poscurado Form Cure 1.ª gen.</td><td>30 o 60 min a 60 °C</td><td>15 min a 80 °C</td></tr>
+      <tr><td>Poscurado Form Cure 2.ª gen.</td><td>10 min a 60 °C</td><td>8 min a 80 °C</td></tr>
+      <tr><td>Precio de lista (1 L, Form 3)</td><td>169 USD</td><td>219 USD</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/6a3a9087233e74f5/original/-ES-Grey-Resin-V4-1-TDS.pdf">Formlabs — Grey Resin V4.1, TDS</a>; <a href="https://media.formlabs.com/m/54b10d0608ff002a/original/-ES-Grey-Pro-TDS.pdf">Formlabs — Grey Pro Resin, TDS</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a>; <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Resin tank lifetime</a>; <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Form Wash time settings</a>; <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Form Cure settings</a>; <a href="https://formlabs.com/support/Form-Cure-2nd-Generation-time-and-temperature-settings/">Form Cure (2nd Gen.) settings</a>; <a href="https://formlabs.com/products/grey-pro-resin/">Grey Pro Resin (tienda)</a> (consultado 2026-12-03). Los TDS usan condiciones distintas: la comparación es orientativa.</p>
+  <div class="callout acp" data-t="Cuándo pedir Grey Pro">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Si un prototipo de Grey Resin se rompe en uso o se deforma con el tiempo, pero no necesita resistencia al fuego, Grey Pro es la alternativa más cercana en aspecto. Tenga en cuenta que exige un tanque propio (V2 o V2.1) con vida limitada, lo que encarece su uso ocasional.</p>
+  </div>
+</section>
+
+<section class="sec" id="s13-13">
+  <h2>13.13 Ficha rápida imprimible de Grey Resin</h2>
+  <p>Imprima esta ficha y colóquela junto a la impresora y los equipos de posprocesado. Los datos son oficiales salvo las marcas de recomendación del laboratorio.</p>
+  <div class="grid c2">
+    <div class="card"><h4>Identificación</h4>
+      <dl class="kv">
+        <dt>Material</dt><dd>Grey Resin</dd>
+        <dt>Versiones válidas</dt><dd>V4 (FLGPGR04) · V4.1 (FLGPGR41)</dd>
+        <dt>No usar</dt><dd>V5 (Form 4)</dd>
+        <dt>Mezcla de versiones</dt><dd>V4.1 no se mezcla con V4</dd>
+        <dt>Versión del laboratorio</dt><dd><span class="tag verificar">Pendiente de confirmar</span> (ver etiqueta)</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Impresión</h4>
+      <dl class="kv">
+        <dt>Capas V4</dt><dd>25 · 50 · 100 · 160 µm</dd>
+        <dt>Capas V4.1</dt><dd>25 · 50 · 100 µm</dd>
+        <dt>Tanque</dt><dd>Form 3 V1, V2 o V2.1, dedicado</dd>
+        <dt>Plataforma</dt><dd>Build Platform, Build Platform 2 o acero inoxidable</dd>
+        <dt>Antes de imprimir</dt><dd>Agitar cartucho y remover el tanque</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Lavado y secado</h4>
+      <dl class="kv">
+        <dt>Form Wash (1.ª y 2.ª gen.)</dt><dd>10 min en IPA</dd>
+        <dt>TPM</dt><dd>10 min como base + enjuague en agua</dd>
+        <dt>Resin Washing Solution</dt><dd>Solo Form Wash 2.ª gen.; enjuague en agua</dd>
+        <dt>Secado</dt><dd>Al menos 30 min tras IPA; totalmente seca</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Poscurado</h4>
+      <dl class="kv">
+        <dt>Form Cure 1.ª gen.</dt><dd>30 min a 60 °C (recomendado) · 60 min a 60 °C (completo)</dd>
+        <dt>Form Cure 2.ª gen.</dt><dd>10 min a 60 °C</dd>
+        <dt>Piezas húmedas</dt><dd>Nunca</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Seguridad (SDS V4.1)</h4>
+      <dl class="kv">
+        <dt>Palabra de advertencia</dt><dd>Advertencia</dd>
+        <dt>Peligros</dt><dd>H315 · H317 · H319 · H411</dd>
+        <dt>EPP</dt><dd>Guantes de nitrilo, gafas, bata</dd>
+        <dt>Residuos</dt><dd>Nunca al desagüe</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Almacenamiento y compra</h4>
+      <dl class="kv">
+        <dt>Temperatura</dt><dd>10–25 °C, sin sol directo</dd>
+        <dt>Vida útil</dt><dd>24 meses</dd>
+        <dt>Compra</dt><dd>Grey Resin V4.1, «1 L – Form 3», 169 USD (lista EE. UU., 2026-12-03)</dd>
+        <dt>Fichas</dt><dd><a href="https://media.formlabs.com/m/6a3a9087233e74f5/original/-ES-Grey-Resin-V4-1-TDS.pdf">TDS</a> · <a href="https://media.formlabs.com/m/96a295580169c55/original/-ES-Safety-Data-Sheet-Grey-V4-1-Resin.pdf">SDS</a></dd>
+      </dl>
+    </div>
+  </div>
+  <p class="fuente">Fuente: datos de las secciones 13.1 a 13.12 (consultado 2026-12-03).</p>
+</section>

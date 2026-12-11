@@ -1,0 +1,676 @@
+<!--meta {"n": 8, "id": "tanque", "titulo": "Tanque de resina", "resumen": "Función, versiones V1, V2 y V2.1, compatibilidad, instalación, retirada, inspección de la película, limpieza tras fallos, vida útil por material y criterios de sustitución del tanque de resina de la Form 3+.", "nivel": "Operador", "icon": "tank"} -->
+
+<section class="sec" id="s8-1">
+  <h2>8.1 Qué es el tanque de resina y cómo funciona</h2>
+  <p>El tanque de resina (<em>Resin Tank</em>) es el recipiente donde la Form 3+ mantiene la resina líquida durante la impresión. Es la pieza del sistema de resina que más influye en la calidad de impresión y la que más se desgasta: su fondo es una <strong>película flexible y transparente</strong> que deja pasar el láser y sobre la cual se forma cada capa de la pieza.</p>
+  <p>La Form 3+ usa la tecnología LFS (<em>Low Force Stereolithography</em>, estereolitografía de baja fuerza). La unidad de procesamiento de luz (LPU, <em>Light Processing Unit</em>) se desplaza bajo el tanque y el láser atraviesa la película para curar la resina sobre la plataforma de impresión. Como el fondo es flexible, cada capa recién curada se separa de él con poca fuerza. Por eso cualquier defecto de la película (resina curada, rayaduras profundas, perforaciones, huellas en la cara inferior) se traduce en fallos de impresión, y un daño que atraviese la película deja pasar resina al interior de la impresora. El principio de funcionamiento se explica en el <a href="#cap-1">capítulo 1</a>.</p>
+  <div class="callout oficial" data-t="Aplicabilidad"><p>Todo lo que se describe en este capítulo procede de documentación de Formlabs para la generación Form 3 (Form 3, Form 3+, Form 3B y Form 3B+). Aplica a toda la generación Form 3, incluida la Form 3+. Los tanques de la Form 4, la Form 3L y la Form 2 son distintos y no son compatibles.</p></div>
+
+  <h3>Funciones del tanque</h3>
+  <ul>
+    <li><strong>Contener la resina</strong> a la temperatura de trabajo: antes de imprimir, la Form 3+ calienta la cámara y la resina hasta unos 35 °C.</li>
+    <li><strong>Servir de superficie de formación</strong> de cada capa: la película flexible es la «ventana» por la que pasa el láser.</li>
+    <li><strong>Identificar la resina</strong>: un chip de identificación registra el material con el que se programó el tanque y su historial de uso.</li>
+    <li><strong>Medir el nivel</strong>: el flotador del compartimento del mezclador permite al sensor de nivel regular el llenado automático desde el cartucho.</li>
+    <li><strong>Mezclar la resina</strong>: el mezclador (<em>Mixer</em>) recorre el tanque entre capas para mantener la resina homogénea (ver <a href="#cap-9">capítulo 9</a>).</li>
+  </ul>
+
+  <h3>Partes del tanque</h3>
+  <div class="grid c3">
+    <div class="card"><h4>Marco y asas</h4><p>Cuerpo rígido translúcido con asas laterales. Las paredes laterales se apoyan en los raíles del soporte del tanque. Se sostiene siempre por las asas, con las dos manos.</p></div>
+    <div class="card"><h4>Película flexible</h4><p>Fondo de doble capa con una cámara de aire entre las capas, sujeto al marco con cinta adhesiva VHB. Es la parte crítica: solo la herramienta para el tanque puede tocar su cara interior.</p></div>
+    <div class="card"><h4>Canaleta (<em>spout</em>)</h4><p>Pico posterior que encaja en el orificio de la torre Z. Por ella se vierte la resina al filtrar o al vaciar el tanque.</p></div>
+    <div class="card"><h4>Chip de identificación</h4><p>Chip en la cara inferior del marco, en la parte posterior izquierda. Lo leen los contactos de resorte (<em>spring fingers</em>) del soporte del tanque.</p></div>
+    <div class="card"><h4>Compartimento del mezclador</h4><p>Lateral izquierdo del tanque. Aloja el flotador del sensor de nivel y la posición de reposo del mezclador.</p></div>
+    <div class="card"><h4>Estuche (<em>tank case</em>)</h4><p>Base y tapa que protegen el tanque de la luz y del polvo cuando no está en la impresora. En los tanques recientes, la caja de envío cumple esta función.</p></div>
+  </div>
+  <figure class="fig diagram" data-t="Ilustración: partes del tanque de resina vistas desde arriba">
+    <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="640" height="380" fill="#FFFFFF"/>
+      <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#0B4F8C">Tanque de resina de la generación Form 3 (esquema, vista superior, no a escala)</text>
+      <text x="320" y="52" text-anchor="middle" fill="#48515C">PARTE POSTERIOR (torre Z)</text>
+      <rect x="140" y="70" width="360" height="230" rx="10" fill="#E0E4E9" stroke="#48515C" stroke-width="3"/>
+      <rect x="215" y="92" width="265" height="186" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="347" y="190" text-anchor="middle" fill="#0B4F8C" font-weight="bold">Película flexible</text>
+      <text x="347" y="207" text-anchor="middle" fill="#0B4F8C">(doble capa)</text>
+      <rect x="152" y="92" width="52" height="186" fill="#FFFFFF" stroke="#48515C" stroke-width="2"/>
+      <circle cx="178" cy="185" r="12" fill="#B26A00"/>
+      <rect x="222" y="98" width="10" height="174" fill="#48515C"/>
+      <rect x="430" y="40" width="40" height="32" fill="#E0E4E9" stroke="#48515C" stroke-width="3"/>
+      <rect x="160" y="74" width="34" height="12" fill="#F26B1D"/>
+      <rect x="118" y="150" width="22" height="70" rx="4" fill="#48515C"/>
+      <rect x="500" y="150" width="22" height="70" rx="4" fill="#48515C"/>
+      <line x1="178" y1="185" x2="60" y2="250" stroke="#B26A00" stroke-width="1.5"/>
+      <text x="10" y="266" fill="#B26A00">Flotador</text>
+      <line x1="170" y1="110" x2="60" y2="110" stroke="#48515C" stroke-width="1.5"/>
+      <text x="10" y="104" fill="#48515C">Compartimento</text>
+      <text x="10" y="120" fill="#48515C">del mezclador</text>
+      <line x1="227" y1="285" x2="227" y2="330" stroke="#48515C" stroke-width="1.5"/>
+      <text x="160" y="346" fill="#48515C">Mezclador (en reposo)</text>
+      <line x1="450" y1="40" x2="560" y2="40" stroke="#48515C" stroke-width="1.5"/>
+      <text x="530" y="34" fill="#48515C">Canaleta</text>
+      <line x1="177" y1="74" x2="177" y2="40" stroke="#F26B1D" stroke-width="1.5"/>
+      <text x="40" y="36" fill="#F26B1D">Etiqueta V2 / V2.1 y chip</text>
+      <text x="40" y="52" fill="#F26B1D">(chip en la cara inferior)</text>
+      <line x1="522" y1="185" x2="560" y2="185" stroke="#48515C" stroke-width="1.5"/>
+      <text x="565" y="180" fill="#48515C">Asa</text>
+      <text x="565" y="196" fill="#48515C">lateral</text>
+      <text x="320" y="330" text-anchor="middle" fill="#48515C">PARTE DELANTERA (usuario)</text>
+      <text x="320" y="368" text-anchor="middle" font-size="12" fill="#48515C">El tanque V1 lleva su etiqueta «RT-F3-01» en la parte posterior derecha, junto a la canaleta.</text>
+    </svg>
+    <figcaption>Ilustración propia: disposición general de las partes del tanque según el glosario y el artículo de tipos de tanque de Formlabs. Compare con las fotografías oficiales.</figcaption>
+  </figure>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-glosario"></figure>
+    <figure class="fig" data-img="res-tanque-canaleta"></figure>
+    <figure class="fig" data-img="res-tanque-chip-glosario"></figure>
+  </div>
+
+  <h3>Datos del tanque</h3>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Peso del tanque</span><span class="v">0.8 kg</span></div>
+    <div class="spec"><span class="k">Embalaje de envío</span><span class="v">35 × 30 × 8 cm, 1.4 kg</span></div>
+    <div class="spec"><span class="k">Capacidad aproximada</span><span class="v">285 mL de resina</span></div>
+    <div class="spec"><span class="k">Temperatura de la resina al imprimir</span><span class="v">aprox. 35 °C</span></div>
+    <div class="spec"><span class="k">Versión vigente</span><span class="v">Form 3 Resin Tank V2.1 (RT-F3-02-01)</span></div>
+    <div class="spec"><span class="k">Precio publicado</span><span class="v">149 USD sin impuestos (tienda de EE. UU., consultado 2026-12-03)</span></div>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 2.2 y 5.2.4</a>; <a href="https://formlabs.com/support/Priming-and-inserting-a-resin-tank-for-the-first-time/">Formlabs — Priming and inserting a resin tank for the first time</a>; <a href="https://formlabs.com/products/form-3-resin-tank/">Formlabs — Form 3 Resin Tank (tienda)</a> (consultado 2026-12-03). El precio puede variar en Panamá; solicite cotización al distribuidor.</p>
+</section>
+
+<section class="sec" id="s8-2">
+  <h2>8.2 Versiones del tanque: V1, V2 y V2.1</h2>
+  <p>Formlabs ha fabricado tres versiones del tanque para la generación Form 3. Todas encajan en la Form 3+, pero <strong>no todas admiten las mismas resinas</strong>. La impresora lee la versión en el chip y se niega a llenar o a imprimir con una combinación incompatible.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Versiones del tanque de la generación Form 3</caption>
+    <thead><tr><th>Versión</th><th>SKU</th><th>Vigencia</th><th>Cómo se identifica</th><th>Restricciones principales</th></tr></thead>
+    <tbody>
+      <tr><td><strong>V2.1</strong></td><td>RT-F3-02-01</td><td>Predeterminada desde enero de 2021</td><td>Etiqueta «V2.1» en la parte posterior izquierda, encima del chip</td><td>Ninguna: imprime todas las resinas compatibles con la Form 3+. Única versión para Castable Wax 40, PU Rigid 650/1000, Alumina 4N e IBT.</td></tr>
+      <tr><td><strong>V2</strong></td><td>RT-F3-02</td><td>Predeterminada de enero de 2020 a enero de 2021</td><td>Etiqueta «V2» en la parte posterior izquierda, encima del chip</td><td>No admite Castable Wax 40. La tabla de vida tampoco la admite para PU Rigid 650/1000, Alumina 4N ni IBT.</td></tr>
+      <tr><td><strong>V1</strong></td><td>RT-F3-01</td><td>Primera versión</td><td>Etiqueta «RT-F3-01» en la parte posterior derecha, junto a la canaleta</td><td>No admite ESD, Castable Wax 40, IBT, Rigid 10K, Tough 2000, Elastic, Rigid 4000 ni Grey Pro. Formlabs indica V2/V2.1 para Flame Retardant Resin.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Understanding-the-different-types-of-resin-tanks-Form-3/">Formlabs — Understanding the different types of resin tanks (Form 3/Form 3+/Form 3B/Form 3B+)</a>; <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right resin</a> (consultado 2026-12-03).</p>
+  <p>La V2.1 introdujo un cambio en el proceso de fabricación que mejora las características químicas de la película de impresión. Externamente las tres versiones se parecen mucho; la diferencia práctica está en la etiqueta y en la compatibilidad.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-v21-etiqueta"></figure>
+    <figure class="fig" data-img="res-tanque-v2-etiqueta"></figure>
+  </div>
+
+  <h3>Comprobar la versión en la pantalla</h3>
+  <p>Además de la etiqueta, la pantalla táctil muestra la versión del tanque: aparece en el mensaje que se muestra al insertarlo y en la sección del tanque de la pantalla de estado (toque el icono de la impresora y luego la sección del tanque). Esta información requiere firmware 1.4.8 o posterior; la actualización del firmware se trata en el <a href="#cap-32">capítulo 32</a>.</p>
+  <div class="callout acp" data-t="Versión de tanque en el laboratorio"><p>Para los materiales del laboratorio (Grey Resin y Flame Retardant Resin) use tanques <strong>V2.1</strong>. Si aparece un tanque V2 en el inventario, puede usarse con Grey Resin o con Flame Retardant Resin; un tanque V1 solo con Grey Resin. Anote la versión de cada tanque en el registro de tanques (<a href="#s8-4">sección 8.4</a>) y en su etiqueta del laboratorio (<a href="#cap-11">capítulo 11</a>).</p></div>
+  <figure class="fig" data-img="lab-tanque-version-etiqueta"></figure>
+</section>
+
+<section class="sec" id="s8-3">
+  <h2>8.3 Compatibilidad con resinas</h2>
+  <p>Antes de asignar un tanque a un material, compruebe dos cosas: que la <strong>versión</strong> del tanque admite ese material y cuál es la <strong>vida máxima</strong> del tanque con él. Formlabs publica la información en dos documentos: la tabla de materiales de «Choosing the right resin» y la tabla de vida de «Resin tank lifetime and monitoring». En algunos materiales (Draft, Model, Flame Retardant) las dos tablas no coinciden exactamente.</p>
+  <div class="callout acp" data-t="Regla de decisión del laboratorio"><p>Cuando las dos tablas oficiales difieran, aplique siempre la indicación <strong>más restrictiva</strong>. Ejemplo: la tabla de vida no menciona Flame Retardant Resin, pero «Choosing the right resin» y «Using Flame Retardant Resin» indican tanques V2 o V2.1; por tanto, el laboratorio no usa tanques V1 con Flame Retardant Resin.</p></div>
+  <div class="table-wrap"><table class="t">
+    <caption>Materiales del laboratorio: tanque y vida del tanque</caption>
+    <thead><tr><th>Material</th><th>Tanques admitidos</th><th>Grupo en la tabla de vida</th><th>Vida máxima del tanque</th><th>Vida útil de la resina (almacén)</th></tr></thead>
+    <tbody>
+      <tr><td>Grey Resin (V4, V4.1)</td><td>V1, V2 y V2.1 («Form 3 Tank (all)»)</td><td>Todas las demás resinas</td><td>Sin máximo; estimación de 600–800 h de impresión</td><td>24 meses</td></tr>
+      <tr><td>Flame Retardant Resin</td><td>V2 y V2.1</td><td>Todas las demás resinas (no figura en los grupos agresivos)</td><td>Sin máximo; estimación de 600–800 h de impresión</td><td>18 meses</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right resin</a>; <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a> (consultado 2026-12-03).</p>
+  <p>La tabla completa por versión de tanque y grupo de resinas está en la <a href="#s8-11">sección 8.11</a> y en el módulo siguiente. Las fichas de cada resina están en los capítulos <a href="#cap-12">12</a> (catálogo), <a href="#cap-13">13</a> (Grey Resin) y <a href="#cap-14">14</a> (Flame Retardant Resin).</p>
+  <div class="module-embed" data-mod="tabla-vida-tanques"></div>
+  <div class="callout notice" data-t="Una resina por tanque"><p>Formlabs recomienda usar un tanque distinto para cada resina. Limpiar un tanque para cambiar de resina puede contaminar el material nuevo. Los tanques usados con resinas biocompatibles deben dedicarse a esa resina. El procedimiento completo de cambio de resina está en el <a href="#cap-11">capítulo 11</a>.</p></div>
+</section>
+
+<section class="sec" id="s8-4">
+  <h2>8.4 Identificación, programación y seguimiento de la vida</h2>
+  <h3>El chip de identificación</h3>
+  <p>El chip de identificación del tanque está en la cara inferior del marco. La impresora lo lee con los contactos de resorte situados en la pared posterior izquierda del soporte del tanque. En el chip queda registrado el material con el que se programó el tanque, los días que lleva expuesto a resina y las horas de impresión. Si el chip o los contactos se ensucian con resina, la impresora muestra <span class="ui">Missing Resin Tank</span> (Falta el tanque de resina) aunque el tanque esté colocado.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-contactos"></figure>
+    <figure class="fig" data-img="res-tanque-pelicula"></figure>
+  </div>
+  <h3>Programación automática del tanque nuevo</h3>
+  <p>Un tanque nuevo queda programado automáticamente con la resina del cartucho que esté insertado cuando empieza a llenarse. A partir de ese momento la impresora solo lo llenará con esa resina. Por eso, antes de insertar un tanque nuevo, confirme que el cartucho instalado es del material al que quiere dedicar el tanque.</p>
+  <figure class="fig" data-img="res-tanque-programacion-pantalla"></figure>
+
+  <h3>Seguimiento de la vida del tanque</h3>
+  <p>La impresora calcula el porcentaje de vida restante del tanque según la resina con que está programado. Lo indica con tres colores en la pantalla:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Indicador de vida del tanque en la pantalla táctil</caption>
+    <thead><tr><th>Color</th><th>Vida restante</th><th>Mensaje de la impresora</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Verde</td><td>100 % a 25 %</td><td>Sin advertencia</td><td>Uso normal con las inspecciones de la <a href="#s8-8">sección 8.8</a>.</td></tr>
+      <tr><td>Amarillo</td><td>25 %</td><td>«Tank is nearing the end of its recommended lifetime and could begin leaking in the next few prints.» (El tanque se acerca al final de su vida recomendada y podría empezar a tener fugas en las próximas impresiones.)</td><td>Pida o prepare un tanque de reemplazo; intensifique la inspección antes de cada impresión.</td></tr>
+      <tr><td>Rojo</td><td>0 %</td><td>«Tank has reached the end of its recommended lifetime and is likely to begin leaking, which will damage your printer. We recommend that you discard this tank immediately.» (El tanque llegó al final de su vida recomendada y probablemente empiece a tener fugas, que dañarán la impresora. Se recomienda desecharlo de inmediato.)</td><td>Retire el tanque de servicio y sustitúyalo (<a href="#proc-sustituir-tanque">procedimiento</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring (Form 3/Form 3B)</a> (consultado 2026-12-03).</p>
+
+  <div class="proc" id="proc-consultar-vida-tanque" data-t="Consultar la vida restante del tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Conocer los días con resina, las horas impresas y el porcentaje de vida restante del tanque instalado.</dd>
+      <dt>Cuándo</dt><dd>Antes de lanzar impresiones largas, al registrar el uso semanal del tanque y cuando aparezca una advertencia de vida.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Ninguna.</dd>
+      <dt>EPP</dt><dd>No requiere.</dd>
+      <dt>Preparación</dt><dd>Tanque instalado y reconocido por la impresora.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Toque</strong> el icono de la impresora en la pantalla táctil para abrir la pantalla de estado.</p></li>
+      <li><p><strong>Toque</strong> la sección del tanque.</p></li>
+      <li><p><strong>Abra</strong> <span class="ui">Tank Details</span> (Detalles del tanque) y lea el porcentaje, <span class="ui">Days With Resin</span> (Días con resina) y <span class="ui">Hours Printed</span> (Horas impresas).</p><figure class="fig" data-img="res-tanque-vida-pantalla"></figure></li>
+      <li><p><strong>Anote</strong> los valores en el registro de tanques del laboratorio.</p></li>
+    </ol>
+    <div class="verify"><p>Los valores corresponden al tanque cuyo código del laboratorio está en la etiqueta, y la pantalla indica la versión y la resina esperadas.</p></div>
+    <div class="stop"><p>Detenga el uso y consulte con el responsable del laboratorio si el indicador está en rojo, si la fecha del tanque aparece como 1970 o si la resina programada no coincide con el cartucho.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring (Form 3/Form 3B)</a> (consultado 2026-12-03). <span class="tag verificar">Pendiente de confirmar</span> los nombres exactos de los botones en la versión de firmware instalada en la Form 3+ del laboratorio.</p>
+  </div>
+
+  <div class="callout notice" data-t="Fecha 1970 y tanques reprogramados"><p>Si la vida del tanque muestra una fecha de 1970, Formlabs indica que se trata de un error de firmware: actualice el firmware (la corrección para Form 3 salió con la versión 1.18.3, del 16 de marzo de 2022) y realice una impresión. Si persiste, active la asistencia remota y el registro en Dashboard y contacte con soporte. Además, al <strong>reprogramar</strong> un tanque usado con resinas agresivas o moderadamente agresivas, la impresora deja de mostrar las advertencias de vida: en ese caso el control depende solo del registro del laboratorio.</p></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring</a>; <a href="https://formlabs.com/support/Reprogramming-a-Form-3-Form-3B-resin-tank/">Formlabs — Reprogramming a Form 3/Form 3B resin tank</a> (consultado 2026-12-03).</p>
+
+  <h3>Registro de tanques del laboratorio</h3>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Cada tanque tiene una ficha con su código, versión, material, fecha del primer llenado, días con resina, horas impresas, incidencias (impresiones fallidas, limpiezas, filtrados) y fecha de baja. El registro permite aplicar la vida máxima aunque la impresora no muestre advertencias y comparar el desgaste real con la estimación de 600–800 h.</p>
+  <div class="module-embed" data-mod="control-tanques"></div>
+</section>
+
+<section class="sec" id="s8-5">
+  <h2>8.5 Manipulación segura y almacenamiento</h2>
+  <div class="callout warning" data-t="Riesgo de derrame y contacto con la piel"><p>La resina puede rebasar las paredes y derramarse si el tanque se inclina más de 5–10°. Sostenga el tanque nivelado, con una mano en cada asa. Las resinas pueden causar irritación o reacción alérgica en la piel: use guantes de nitrilo siempre que manipule el tanque, la resina o superficies con resina, y lávese con abundante agua y jabón si hay contacto. Consulte el <a href="#cap-4">capítulo 4</a> y la FDS (SDS) del material.</p></div>
+  <h3>Reglas de manipulación</h3>
+  <ul>
+    <li>Sujete el tanque por las asas o por las paredes laterales; no toque la película por ninguna de sus caras.</li>
+    <li>No apoye el tanque directamente sobre la mesa: póngalo en la base de su estuche. La cara inferior de la película debe permanecer limpia y sin rayaduras.</li>
+    <li>Evite dejar huellas o resina en la cara inferior: la contaminación dispersa el láser y causa fallos; además, la resina en la cara inferior puede dañar el soporte de rodillos de la impresora.</li>
+    <li>Mantenga limpios los bordes y el exterior del marco.</li>
+    <li>Proteja el chip de identificación de la resina líquida y de golpes.</li>
+  </ul>
+  <figure class="fig" data-img="res-tanque-asas"></figure>
+  <h3>Almacenamiento</h3>
+  <p>Cuando el tanque no está instalado en la impresora debe guardarse <strong>siempre en su estuche</strong>, tapado. La tapa naranja bloquea la luz que curaría la resina. Si el estuche tiene resina en su interior o en el fondo, límpielo antes de guardar el tanque. Formlabs sugiere etiquetar el tanque y el estuche con el tipo de resina y la antigüedad del tanque.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-estuche-abierto"></figure>
+    <figure class="fig" data-img="res-tanque-estuche-cerrado"></figure>
+    <figure class="fig" data-img="res-tanque-caja-v2"></figure>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Formlabs — Storing resin tanks (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 4.3.3 y 6.5.2</a> (consultado 2026-12-03).</p>
+  <ul class="checklist" id="cl-almacenar-tanque" data-t="Antes de guardar un tanque">
+    <li>Cartucho retirado de la impresora antes de retirar el tanque.</li>
+    <li>Tanque retirado nivelado, con las dos manos.</li>
+    <li>Sin fragmentos curados flotando en la resina (si los hay, límpielo antes; <a href="#s8-10">sección 8.10</a>).</li>
+    <li>Base del estuche limpia y sin resina.</li>
+    <li>Tanque colocado en la base y tapa naranja cerrada.</li>
+    <li>Etiqueta del laboratorio visible en el estuche (material, código del tanque, versión).</li>
+    <li>Estuche en posición horizontal, en un estante sin luz solar directa y lejos de fuentes de calor.</li>
+    <li>Registro del tanque actualizado (días con resina y horas impresas).</li>
+  </ul>
+  <div class="callout acp" data-t="Tiempo con resina"><p>El tiempo que el tanque pasa con resina cuenta para su vida aunque esté guardado. Para tanques de resinas agresivas o moderadamente agresivas, planifique el trabajo para no tener tanques llenos y sin uso durante semanas.</p></div>
+</section>
+
+<section class="sec" id="s8-6">
+  <h2>8.6 Instalación del tanque</h2>
+  <div class="proc" id="proc-instalar-tanque" data-t="Instalar el tanque de resina y el mezclador">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Colocar el tanque en su soporte de forma que la impresora lo reconozca y pueda llenarlo sin riesgo de derrames.</dd>
+      <dt>Cuándo</dt><dd>En la puesta en marcha, al cambiar de resina, al sustituir un tanque o al reinstalarlo después de limpiarlo o filtrarlo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente; herramienta para el tanque (solo para inspeccionar si el tanque tiene resina).</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo; gafas de seguridad si el tanque contiene resina.</dd>
+      <dt>Preparación</dt><dd>Impresora en reposo, sin impresión en curso. Superficie de trabajo limpia y plana. Tanque correcto para el material (versión y etiqueta del laboratorio). Si va a cambiar de resina, retire antes el cartucho anterior (<a href="#cap-11">capítulo 11</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Prepare el área.</strong> Despeje la zona frente a la impresora y coloque papel absorbente donde apoyará el estuche.</p></li>
+      <li><p><strong>Abra la cubierta</strong> de la impresora.</p></li>
+      <li><p><strong>Inspeccione el soporte del tanque.</strong> Compruebe que no haya resina, restos ni objetos en los raíles, en el soporte ni en los contactos de resorte de la pared posterior izquierda.</p><figure class="fig" data-img="res-tanque-soporte-rieles"></figure></li>
+      <li><p><strong>Retire la tapa</strong> del estuche del tanque.</p></li>
+      <li><p><strong>Retire el embalaje</strong> si el tanque es nuevo, incluida la espuma que sujeta el mezclador.</p></li>
+      <li><p><strong>Inspeccione la película.</strong> Mire la cara inferior y, si el tanque es usado, la interior (sin tocarla con los dedos). No instale el tanque si ve perforaciones, resina entre las capas, arrugas o la cinta del borde despegada (<a href="#s8-9">sección 8.9</a>).</p></li>
+      <li><p><strong>Revise la contaminación.</strong> Elimine huellas o polvo de la cara inferior según el <a href="#proc-limpiar-cara-inferior">procedimiento de limpieza de la cara inferior</a> y compruebe que no haya fragmentos curados en la resina.</p></li>
+      <li><p><strong>Levante el tanque</strong> con una mano en cada lado, nivelado. Evite marcar con los dedos o con resina la parte inferior.</p></li>
+      <li><p><strong>Alinee las paredes laterales</strong> del tanque con los raíles izquierdo y derecho del soporte. Las paredes delantera y trasera quedan por encima de los raíles y la canaleta se dirige al orificio de la torre Z.</p><figure class="fig" data-img="res-tanque-rieles"></figure></li>
+      <li><p><strong>Empuje las asas laterales</strong> hacia la parte posterior de la impresora y hacia abajo hasta que las paredes laterales se acoplen a los raíles. El tanque encaja con un clic y queda firme y a ras de la pared posterior. No hace falta fuerza excesiva; un tanque nuevo puede requerir algo más de presión.</p></li>
+      <li><p><strong>Coloque el mezclador</strong> si no está ya en su sitio: brazos flexibles hacia arriba y hacia el compartimento, deslizándolo a la izquierda hasta el clic (<a href="#proc-instalar-mezclador">procedimiento del capítulo 9</a>).</p></li>
+      <li><p><strong>Confirme el reconocimiento.</strong> La impresora detecta el tanque: aparece un mensaje en la pantalla, suena un aviso y parpadea la luz de estado. Lea en la pantalla la versión del tanque y la resina programada.</p><figure class="fig" data-img="res-tanque-instalado"></figure></li>
+      <li><p><strong>Cierre la cubierta</strong> de la impresora.</p></li>
+    </ol>
+    <figure class="fig" data-img="lab-tanque-instalado"></figure>
+    <div class="verify"><p>El tanque no se mueve al tocarlo suavemente, está a ras de la pared posterior, el mezclador está en reposo a la izquierda y la pantalla muestra el tanque con la resina y la versión esperadas. La resina del tanque y la del cartucho coinciden.</p></div>
+    <div class="stop"><p>Detenga el trabajo si la pantalla muestra <span class="ui">Missing Resin Tank</span> después de reasentar el tanque y limpiar el chip, si el tanque no encaja sin forzarlo, si la resina programada no coincide con el cartucho o si observa cualquier fuga. Consulte la <a href="#s8-12">sección 8.12</a> y el <a href="#cap-31">capítulo 31</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 4.3.3</a>; <a href="https://formlabs.com/support/Setting-Up-Your-Form-3/">Formlabs — Setting up your Form 3</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <h3>Primer llenado de un tanque nuevo (cebado)</h3>
+  <p>La impresora llena el tanque automáticamente desde el cartucho al comenzar la impresión. Formlabs describe además un llenado manual opcional, llamado cebado (<em>priming</em>), que recomienda en particular con resinas viscosas como Flame Retardant Resin.</p>
+  <div class="proc" id="proc-cebar-tanque" data-t="Cebar un tanque nuevo (llenado manual)">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Cubrir la película con resina antes de la primera impresión para acortar el llenado y evitar errores de llenado con resinas viscosas.</dd>
+      <dt>Cuándo</dt><dd>Primera impresión con un tanque nuevo, sobre todo con Flame Retardant Resin. <span class="tag opcional">Opcional</span></dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Cartucho de la resina asignada al tanque; papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Tanque nuevo instalado y programado con la resina del cartucho. Cartucho agitado según el <a href="#cap-7">capítulo 7</a>.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Confirme</strong> en la pantalla que el tanque quedó programado con la misma resina del cartucho.</p></li>
+      <li><p><strong>Retire el cartucho</strong> de la impresora después de cerrar su tapa de ventilación.</p></li>
+      <li><p><strong>Desenrosque la tapa</strong> superior del cartucho sobre papel absorbente.</p></li>
+      <li><p><strong>Vierta</strong> despacio en el tanque solo la resina necesaria para cubrir la película. El tanque admite unos 285 mL; no lo sobrellene.</p></li>
+      <li><p><strong>Cierre</strong> el cartucho y vuelva a instalarlo con la ventilación abierta.</p></li>
+    </ol>
+    <div class="verify"><p>La película está cubierta de forma uniforme y el nivel queda claramente por debajo del borde del tanque. La impresora no muestra <span class="ui">Resin Tank Overfilled</span> (Tanque sobrellenado).</p></div>
+    <div class="stop"><p>Detenga el vertido si la resina se acerca al borde. Si aparece <span class="ui">Resin Tank Overfilled</span>, retire el exceso con una jeringa o un vaso según el <a href="#cap-31">capítulo 31</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Priming-and-inserting-a-resin-tank-for-the-first-time/">Formlabs — Priming and inserting a resin tank for the first time</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout warning" data-t="No perforar ni rellenar"><p>Abrir la tapa superior del cartucho para el cebado es la única manipulación descrita por Formlabs. No perfore el cartucho, no retire la válvula de mordida y no devuelva resina al cartucho (<a href="#cap-7">capítulo 7</a>).</p></div>
+</section>
+
+<section class="sec" id="s8-7">
+  <h2>8.7 Retirada del tanque</h2>
+  <div class="proc" id="proc-retirar-tanque" data-t="Retirar el tanque de resina">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Sacar el tanque de la impresora sin derramar resina, sin dañar la película y dejándolo protegido de la luz.</dd>
+      <dt>Cuándo</dt><dd>Al cambiar de resina, para limpiar o filtrar, para inspeccionar la película, antes de transportar la impresora y al sustituir el tanque.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Estuche del tanque con su tapa; papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresión terminada y pantalla indicando que la impresora está en reposo. Estuche abierto y limpio sobre una superficie plana, cerca de la impresora.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Espere</strong> a que la pantalla indique que la impresión terminó; no abra la cubierta con piezas en movimiento.</p></li>
+      <li><p><strong>Retire la plataforma de impresión</strong> (<a href="#proc-retirar-plataforma">procedimiento del capítulo 10</a>).</p></li>
+      <li><p><strong>Cierre la tapa de ventilación</strong> del cartucho y retire el cartucho si va a cambiar de resina, guardar el tanque o transportar la impresora. Siempre retire el cartucho antes que el tanque para que no gotee resina de la válvula dentro de la impresora.</p></li>
+      <li><p><strong>Sujete el tanque</strong> por las paredes laterales o las asas, una mano en cada lado.</p></li>
+      <li><p><strong>Tire con cuidado</strong> del tanque hacia usted y hacia arriba para liberarlo del soporte.</p></li>
+      <li><p><strong>Mantenga el tanque nivelado</strong> mientras lo traslada; no lo incline más de 5–10°.</p></li>
+      <li><p><strong>Colóquelo</strong> en la base del estuche.</p></li>
+      <li><p><strong>Cierre la tapa</strong> del estuche.</p></li>
+      <li><p><strong>Revise</strong> el soporte del tanque y la zona bajo la canaleta en busca de gotas; límpielas con papel absorbente (ver «Derrames» abajo).</p></li>
+      <li><p><strong>Guarde el estuche</strong> en horizontal, lejos de la luz solar, y actualice el registro.</p></li>
+    </ol>
+    <figure class="fig" data-img="lab-tanque-retirado"></figure>
+    <div class="verify"><p>El tanque está tapado en su estuche, sin resina en el exterior del marco ni en la cara inferior, y el interior de la impresora está seco.</p></div>
+    <div class="stop"><p>Detenga el trabajo si observa resina dentro de la impresora bajo el soporte del tanque, en la LPU o en la bandeja de goteo, o si la película presenta una fuga. No intente desmontar piezas: siga el <a href="#cap-27">capítulo 27</a> y contacte con soporte (<span class="tag nivel-srv">Servicio especializado</span>).</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 4.5, 5.4.2 y 6.5.2</a>; <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Formlabs — Storing resin tanks (Form 3)</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Derrames durante la manipulación</h3>
+  <ul>
+    <li><strong>Fuera de la impresora</strong> (mesa, suelo, estuche): recoja la resina con papel absorbente, limpie con alcohol isopropílico (IPA) y deseche los residuos como se indica en el <a href="#cap-4">capítulo 4</a>.</li>
+    <li><strong>Dentro de la impresora</strong>: siga el artículo oficial <a href="https://formlabs.com/support/Cleaning-After-a-Resin-Spill-Form3/">Cleaning after a resin spill (Form 3)</a> y el <a href="#cap-27">capítulo 27</a>. Si la resina alcanzó la LPU o zonas que requieren desmontar carcasas, no continúe: es una tarea de <span class="tag nivel-srv">Servicio especializado</span>.</li>
+    <li>Nunca vierta resina ni solventes al desagüe.</li>
+  </ul>
+</section>
+
+<section class="sec" id="s8-8">
+  <h2>8.8 Inspección del tanque</h2>
+  <p>El manual de la Form 3+ establece dos inspecciones: la del <strong>interior del tanque antes de cada impresión</strong> y la del <strong>exterior del tanque</strong> (cara inferior de la película, marco, chip) cada mes. Una película en buen estado es la mejor protección contra fallos de impresión y contra fugas que pueden dañar la impresora.</p>
+  <h3>Qué buscar</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Señales de la película y del tanque, y qué hacer</caption>
+    <thead><tr><th>Señal</th><th>Cómo se reconoce</th><th>Causa habitual</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td>Pulido o desgaste ligero</td><td>Zonas mates o brillantes, uniformes, sin relieve</td><td>Uso normal de la película</td><td>Normal. Siga usando si la calidad no se ve afectada.</td></tr>
+      <tr><td>Opacidad localizada</td><td>Zona blanquecina o turbia donde se imprime siempre</td><td>Desgaste por repetir piezas en el mismo sitio</td><td>Use <span class="ui">Layout</span> (Organización) en PreForm para imprimir fuera de esa zona; sustituya si afecta la calidad.</td></tr>
+      <tr><td>Rayaduras</td><td>Líneas finas en la película</td><td>Raspado excesivo, fragmentos curados, herramientas inadecuadas</td><td>Moderadas: evite la zona. Muchas o profundas: sustituya el tanque.</td></tr>
+      <tr><td>Marcas y huellas</td><td>Huellas, polvo o manchas en la cara inferior</td><td>Manipulación sin cuidado</td><td>Limpie la cara inferior con PEC*PAD e IPA.</td></tr>
+      <tr><td>Resina curada o residuos</td><td>La herramienta tropieza con algo al deslizarla; fragmentos visibles</td><td>Impresión fallida, soportes desprendidos</td><td>Limpie con la herramienta para el tanque, malla de limpieza o filtrado.</td></tr>
+      <tr><td>Pigmentos depositados</td><td>Capa de color asentada sobre la película</td><td>Resina sin agitar o tanque parado</td><td>Deslice la herramienta para el tanque sobre la película para resuspenderlos.</td></tr>
+      <tr><td>Perforación, corte o hendidura</td><td>Agujero, corte o surco en la película</td><td>Herramienta afilada, raspado con fuerza, fallos de impresión</td><td>Retire de servicio y deseche de inmediato.</td></tr>
+      <tr><td>Resina entre las capas (acoplamiento óptico)</td><td>Mancha transparente en la película; a veces con resina curada o burbujas alrededor</td><td>Capa superior perforada</td><td>Deseche de inmediato; no imprima alrededor.</td></tr>
+      <tr><td>Arrugas o deformación</td><td>Película ondulada, no tensa o marco deformado</td><td>Daño físico, fallo de la cinta VHB, fin de vida</td><td>Retire de servicio y deseche.</td></tr>
+      <tr><td>Cinta VHB desgarrada o separada</td><td>Desgarros o separación en el borde de la película</td><td>Resinas agresivas o de mezclado intenso, vida máxima alcanzada</td><td>Deseche y limpie cualquier derrame.</td></tr>
+      <tr><td>Fugas</td><td>Resina bajo el tanque, en el estuche o en la impresora</td><td>Película o cinta dañadas</td><td>Retire de servicio, limpie y deseche; si hay resina dentro de la impresora, vea el <a href="#cap-27">capítulo 27</a>.</td></tr>
+      <tr><td>Contaminación de la resina</td><td>Color extraño, partículas, mezcla con otro material</td><td>Herramientas compartidas, tanque mal asignado</td><td>Filtre; si es otro material, deseche la resina según la FDS y revise el <a href="#cap-11">capítulo 11</a>.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/LFS-resin-tank-damage-and-wear/">Formlabs — LFS resin tank damage and wear</a>; <a href="https://formlabs.com/support/Inspecting-and-cleaning-resin-tanks-Form-3/">Formlabs — Inspecting and cleaning resin tanks (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartado 6.5.2</a> (consultado 2026-12-03).</p>
+  <div class="callout notice" data-t="Deterioro por determinadas resinas"><p>Algunas resinas degradan con el tiempo los componentes del tanque. Formlabs clasifica como <strong>agresivas</strong> Tough 2000, Elastic 50A V1, Rigid 4000, Grey Pro, Rigid 10K, ESD y PU Rigid 650/1000, y como <strong>moderadamente agresivas</strong> Draft V2, Elastic 50A V2, Flexible 80A, Model V3 y varias resinas dentales y BioMed. Con ellas la cinta VHB puede desgarrarse y aparecer fugas aunque la película parezca intacta. Las resinas con mezclado intenso (Durable, Flexible 80A, Elastic 50A) también aceleran el daño de la cinta.</p></div>
+
+  <div class="proc" id="proc-inspeccionar-tanque" data-t="Inspeccionar el tanque antes de imprimir">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Detectar resina curada, residuos o daños de la película antes de que causen un fallo o una fuga.</dd>
+      <dt>Cuándo</dt><dd>Interior: antes de cada impresión. Exterior (cara inferior, marco y chip): una vez al mes y siempre que el tanque se haya manipulado.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta para el tanque (<em>Tank Tool</em>); linterna o luz blanca difusa; papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresora en reposo. Plataforma retirada si va a pasar la herramienta por todo el tanque.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Observe</strong> la resina con la cubierta abierta: busque fragmentos flotantes, piezas caídas o soportes desprendidos.</p></li>
+      <li><p><strong>Deslice</strong> la herramienta para el tanque suavemente sobre toda la película, de un lado al otro, sin presionar. Si tropieza con algo, hay resina curada pegada.</p><figure class="fig" data-img="res-tanque-herramienta"></figure></li>
+      <li><p><strong>Compruebe</strong> que el mezclador está en reposo a la izquierda y que el flotador está en su compartimento.</p></li>
+      <li><p><strong>Revise</strong> la película a contraluz cuando el tanque esté fuera de la impresora: perforaciones, cortes, arrugas, manchas transparentes o resina entre las capas.</p><figure class="fig" data-img="res-tanque-pelicula-interior"></figure></li>
+      <li><p><strong>Revise</strong> el borde de la película y la cinta VHB en todo el perímetro.</p></li>
+      <li><p><strong>Revise</strong> la cara inferior: huellas, polvo, resina o rayaduras.</p></li>
+      <li><p><strong>Revise</strong> el chip de la cara inferior del marco: debe estar limpio y seco.</p></li>
+      <li><p><strong>Decida</strong> con la lista de la <a href="#s8-9">sección 8.9</a> si el tanque sigue en servicio, se limpia o se retira.</p></li>
+    </ol>
+    <figure class="fig" data-img="lab-tanque-pelicula"></figure>
+    <div class="verify"><p>La herramienta recorre toda la película sin obstáculos, no hay fragmentos en la resina, la película no tiene daños de desecho y la cara inferior está limpia.</p></div>
+    <div class="stop"><p>No imprima si encuentra perforaciones, resina entre capas, arrugas, cinta despegada o fugas. Retire el tanque de servicio y avise al responsable del laboratorio.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Inspecting-and-cleaning-resin-tanks-Form-3/">Formlabs — Inspecting and cleaning resin tanks (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 6.1 y 6.5.2</a> (consultado 2026-12-03).</p>
+  </div>
+  <ul class="checklist" id="cl-tanque-antes-imprimir" data-t="Tanque: comprobación antes de cada impresión">
+    <li>Tanque del material correcto (etiqueta del laboratorio y pantalla coinciden con el cartucho y el archivo).</li>
+    <li>Indicador de vida en verde, o en amarillo con reemplazo preparado.</li>
+    <li>Sin fragmentos curados: la herramienta recorre la película sin obstáculos.</li>
+    <li>Mezclador en reposo a la izquierda; flotador en su compartimento.</li>
+    <li>Sin perforaciones, arrugas, manchas transparentes ni cinta despegada.</li>
+    <li>Cara inferior limpia; sin resina en el exterior del marco.</li>
+    <li>Tanque asentado a ras de la pared posterior.</li>
+  </ul>
+</section>
+
+<section class="sec" id="s8-9">
+  <h2>8.9 Tanque en buen estado frente a tanque deteriorado</h2>
+  <p>Las fotografías siguientes, publicadas por Formlabs, sirven de referencia para decidir. El pulido es normal; los demás daños obligan a desechar el tanque.</p>
+  <h3>Desgaste aceptable: pulido de la película</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-pulido-1"></figure>
+    <figure class="fig" data-img="res-tanque-pulido-2"></figure>
+  </div>
+  <h3>Daños que obligan a desechar el tanque</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-acoplamiento-optico"></figure>
+    <figure class="fig" data-img="res-tanque-perforacion-superior"></figure>
+    <figure class="fig" data-img="res-tanque-perforacion-inferior"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-cinta-vhb-desgarro"></figure>
+    <figure class="fig" data-img="res-tanque-cinta-vhb-separacion"></figure>
+    <figure class="fig" data-img="res-tanque-pelicula-desprendida"></figure>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/LFS-resin-tank-damage-and-wear/">Formlabs — LFS resin tank damage and wear</a> (consultado 2026-12-03). El artículo es común a los tanques LFS de Form 3, Form 3+, Form 3B, Form 3B+, Form 3L y Form 3BL.</p>
+  <figure class="fig diagram" data-t="Ilustración: corte de la película de doble capa">
+    <svg viewBox="0 0 660 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="660" height="300" fill="#FFFFFF"/>
+      <text x="110" y="24" text-anchor="middle" font-weight="bold" fill="#0B8F61">A. Película sana</text>
+      <text x="330" y="24" text-anchor="middle" font-weight="bold" fill="#B26A00">B. Acoplamiento óptico</text>
+      <text x="550" y="24" text-anchor="middle" font-weight="bold" fill="#C0392B">C. Perforación completa</text>
+      <g>
+        <rect x="20" y="50" width="180" height="70" fill="#E0E4E9"/>
+        <text x="110" y="90" text-anchor="middle" fill="#48515C">Resina</text>
+        <rect x="20" y="120" width="180" height="6" fill="#0B4F8C"/>
+        <rect x="20" y="126" width="180" height="16" fill="#E8F1FA"/>
+        <text x="110" y="138" text-anchor="middle" font-size="11" fill="#0B4F8C">cámara de aire</text>
+        <rect x="20" y="142" width="180" height="6" fill="#0B4F8C"/>
+        <path d="M110 250 L110 150" stroke="#F26B1D" stroke-width="3"/>
+        <polygon points="104,160 116,160 110,148" fill="#F26B1D"/>
+        <text x="110" y="270" text-anchor="middle" fill="#48515C">Láser desde la LPU</text>
+      </g>
+      <g>
+        <rect x="240" y="50" width="180" height="70" fill="#E0E4E9"/>
+        <text x="330" y="90" text-anchor="middle" fill="#48515C">Resina</text>
+        <rect x="240" y="120" width="80" height="6" fill="#0B4F8C"/>
+        <rect x="340" y="120" width="80" height="6" fill="#0B4F8C"/>
+        <rect x="240" y="126" width="180" height="16" fill="#E8F1FA"/>
+        <rect x="300" y="126" width="60" height="16" fill="#B26A00"/>
+        <rect x="320" y="118" width="20" height="10" fill="#B26A00"/>
+        <rect x="240" y="142" width="180" height="6" fill="#0B4F8C"/>
+        <text x="330" y="180" text-anchor="middle" fill="#B26A00">Capa superior perforada:</text>
+        <text x="330" y="197" text-anchor="middle" fill="#B26A00">resina atrapada entre capas</text>
+        <text x="330" y="226" text-anchor="middle" fill="#C0392B" font-weight="bold">Desechar de inmediato</text>
+      </g>
+      <g>
+        <rect x="460" y="50" width="180" height="70" fill="#E0E4E9"/>
+        <text x="550" y="90" text-anchor="middle" fill="#48515C">Resina</text>
+        <rect x="460" y="120" width="80" height="6" fill="#0B4F8C"/>
+        <rect x="560" y="120" width="80" height="6" fill="#0B4F8C"/>
+        <rect x="460" y="126" width="180" height="16" fill="#E8F1FA"/>
+        <rect x="540" y="118" width="20" height="32" fill="#E0E4E9"/>
+        <rect x="460" y="142" width="80" height="6" fill="#0B4F8C"/>
+        <rect x="560" y="142" width="80" height="6" fill="#0B4F8C"/>
+        <path d="M550 152 Q546 170 550 184 Q554 170 550 152 Z" fill="#C0392B"/>
+        <text x="550" y="206" text-anchor="middle" fill="#C0392B">Ambas capas perforadas:</text>
+        <text x="550" y="223" text-anchor="middle" fill="#C0392B">la resina sale hacia la impresora</text>
+        <text x="550" y="250" text-anchor="middle" fill="#C0392B" font-weight="bold">Desechar de inmediato</text>
+      </g>
+      <text x="330" y="292" text-anchor="middle" font-size="12" fill="#48515C">Esquema no a escala. Las dos capas (azul) están separadas por una cámara de aire.</text>
+    </svg>
+    <figcaption>Ilustración propia basada en el artículo «LFS resin tank damage and wear» de Formlabs.</figcaption>
+  </figure>
+  <h3>Comparación con tanques del laboratorio</h3>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Conserve fotografías de un tanque propio en buen estado y de cada tanque retirado de servicio, con la fecha, las horas y el motivo de la baja. Sirven para formar a los operadores con ejemplos reales del equipo.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-tanque-buen-estado"></figure>
+    <figure class="fig" data-img="lab-tanque-deteriorado"></figure>
+  </div>
+  <ul class="checklist" id="cl-decision-tanque" data-t="¿El tanque sigue en servicio?">
+    <li>No tiene perforaciones, cortes ni hendiduras en la película.</li>
+    <li>No hay manchas transparentes ni resina entre las capas.</li>
+    <li>La película está tensa, sin arrugas, y la cinta del borde está íntegra.</li>
+    <li>No hay fugas en el estuche ni bajo el tanque.</li>
+    <li>El indicador de vida no está en rojo y no se superó la vida máxima del material.</li>
+    <li>El desgaste visible no afecta la calidad, o puede evitarse moviendo las piezas con <span class="ui">Layout</span>.</li>
+    <li>Si alguna casilla queda sin marcar: retire el tanque de servicio, etiquételo «FUERA DE SERVICIO» y siga la <a href="#s8-11">sección 8.11</a>.</li>
+  </ul>
+</section>
+
+<section class="sec" id="s8-10">
+  <h2>8.10 Limpieza del tanque</h2>
+  <div class="callout danger" data-t="Prohibiciones sobre la película"><p>No use nunca herramientas metálicas o afiladas dentro del tanque: ni la herramienta de retirada de piezas, ni rasquetas, ni alicates de corte, ni pinzas metálicas. Use solo la herramienta para el tanque. No limpie la cara interior de la película con alcohol isopropílico ni con ningún otro solvente. Un daño en la película puede provocar una fuga que dañe gravemente la impresora.</p></div>
+  <div class="grid c2">
+    <div class="card"><h4>Herramienta para el tanque</h4><p>Herramienta de plástico de dos piezas con bordes redondeados. Separadas, la pieza inferior actúa como rasqueta; unidas, funcionan como pinza. Es la única herramienta autorizada para tocar la película. Repuesto: Form 3 Tank Cleaning Tool, SKU F3-ASM-000121, 25 USD sin impuestos (<a href="https://formlabs.com/products/form-3-tank-cleaning-tool/">tienda de EE. UU.</a>, consultado 2026-12-03).</p></div>
+    <div class="card"><h4>Herramientas que NO se usan en el tanque</h4><p>Herramienta de retirada de piezas, rasquetas y pinzas del Finish Kit, alicates de corte, espátulas metálicas, cuchillas y cualquier objeto con aristas vivas.</p></div>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-herramienta"></figure>
+    <figure class="fig" data-img="res-tanque-herramienta-separada"></figure>
+  </div>
+
+  <h3>8.10.1 Limpieza después de una impresión fallida</h3>
+  <p>Una impresión fallida deja fragmentos curados pegados a la película o flotando en la resina. Si se imprime encima, la plataforma comprime los fragmentos contra la película y puede perforarla. El diagnóstico de la causa del fallo y la recuperación completa de la impresora se tratan en el <a href="#cap-29">capítulo 29</a>.</p>
+  <div class="proc" id="proc-limpiar-tanque-fallo" data-t="Limpiar el tanque después de una impresión fallida">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar la resina curada y los fragmentos del tanque sin dañar la película.</dd>
+      <dt>Cuándo</dt><dd>Después de cualquier impresión fallida o cuando la inspección detecta resina curada.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta para el tanque; papel absorbente; estuche del tanque; bolsa o recipiente para residuos curados.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresión cancelada o terminada y pantalla en reposo. Superficie plana y limpia con papel absorbente.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Retire la plataforma</strong> de impresión y déjela sobre papel absorbente o en el soporte del Finish Kit.</p></li>
+      <li><p><strong>Cierre la ventilación y retire el cartucho.</strong></p></li>
+      <li><p><strong>Retire el tanque</strong> manteniéndolo nivelado y colóquelo en la base de su estuche sobre la superficie plana.</p></li>
+      <li><p><strong>Identifique los fragmentos.</strong> Busque piezas flotantes y deslice la herramienta suavemente sobre la película para localizar resina curada pegada.</p></li>
+      <li><p><strong>Separe</strong> las dos piezas de la herramienta para el tanque.</p></li>
+      <li><p><strong>Apoye</strong> el lado largo de la pieza inferior sobre la película, junto al fragmento.</p><figure class="fig" data-img="res-tanque-raspado-1"></figure></li>
+      <li><p><strong>Deslice</strong> la herramienta lateralmente por debajo del borde del fragmento, haciendo palanca con presión moderada. Pruebe desde distintos ángulos antes de aumentar la presión.</p><figure class="fig" data-img="res-tanque-raspado-2"></figure></li>
+      <li><p><strong>Gire</strong> la herramienta para levantar el fragmento despegado y sáquelo del tanque apoyado sobre la hoja.</p><figure class="fig" data-img="res-tanque-raspado-3"></figure></li>
+      <li><p><strong>Una</strong> las dos piezas como pinza si el fragmento no se sostiene sobre la hoja; sujételo entre los extremos y retírelo.</p><div class="fig-row"><figure class="fig" data-img="res-tanque-pinza-1"></figure><figure class="fig" data-img="res-tanque-pinza-2"></figure><figure class="fig" data-img="res-tanque-pinza-3"></figure></div></li>
+      <li><p><strong>Deposite</strong> los fragmentos sobre papel absorbente y deséchelos según el <a href="#cap-4">capítulo 4</a>.</p></li>
+      <li><p><strong>Repita</strong> el barrido con la herramienta por toda la película hasta que no encuentre obstáculos.</p></li>
+      <li><p><strong>Filtre la resina</strong> si quedan partículas pequeñas (<a href="#proc-filtrar-resina">procedimiento de filtrado</a>) o use la <a href="#proc-malla-limpieza">malla de limpieza</a> si la resina lo admite.</p></li>
+      <li><p><strong>Inspeccione la película</strong> en busca de daños causados por el fallo (<a href="#s8-9">sección 8.9</a>).</p></li>
+      <li><p><strong>Reasiente el mezclador</strong> en su posición de reposo a la izquierda hasta oír el clic, con los brazos hacia la izquierda (<a href="#cap-9">capítulo 9</a>).</p><figure class="fig" data-img="res-mezclador-desacoplado"></figure></li>
+      <li><p><strong>Limpie la herramienta</strong> con papel absorbente humedecido en IPA limpio y déjela secar al aire, o lávela 5 minutos en la Form Wash (aumente el tiempo si el solvente no es fresco).</p></li>
+      <li><p><strong>Decida</strong> si el tanque sigue en uso con la lista <a href="#cl-decision-tanque">«¿El tanque sigue en servicio?»</a> y anote la incidencia en el registro.</p></li>
+    </ol>
+    <div class="verify"><p>La herramienta recorre toda la película sin tropezar, no hay fragmentos visibles, la película no presenta daños y el mezclador está en reposo.</p></div>
+    <div class="stop"><p>Detenga la limpieza si el fragmento no se despega con presión moderada desde varios ángulos (no aumente la fuerza hasta arriesgar la película), si aparece una perforación o si hay resina bajo el tanque o dentro de la impresora. Consulte el <a href="#cap-29">capítulo 29</a> y, si hay resina en la impresora, el <a href="#cap-27">capítulo 27</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Formlabs — Cleaning after a failed print (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 7.3</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <h3>8.10.2 Malla de limpieza (Cleaning Mesh)</h3>
+  <p>La rutina de malla de limpieza cura una capa fina con forma de rejilla del tamaño de la plataforma en el fondo del tanque. Al retirarla, la malla arrastra los fragmentos pequeños que la herramienta no alcanza. Requiere firmware 1.5.15 o posterior y solo es válida con las resinas que Formlabs incluye en su lista (entre ellas Grey Resin). <strong>Flame Retardant Resin no figura en esa lista</strong>: con ese material use la herramienta y el filtrado.</p>
+  <div class="proc" id="proc-malla-limpieza" data-t="Limpiar el tanque con la malla de limpieza">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar fragmentos pequeños de resina curada atrapándolos en una malla curada.</dd>
+      <dt>Cuándo</dt><dd>Después de una impresión fallida, cuando quedan partículas pequeñas que la herramienta no recoge. Solo con resinas de la lista oficial (Grey Resin sí; Flame Retardant Resin no).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Herramienta para el tanque; estuche del tanque; papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresora en reposo con firmware 1.5.15 o posterior. Tanque instalado. Fragmentos grandes ya retirados con la herramienta.</dd>
+      <dt>Tiempo</dt><dd>Unos 15–20 minutos de rutina en la impresora.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra</strong> <span class="ui">Settings</span> (Ajustes) &gt; <span class="ui">Maintenance</span> (Mantenimiento) &gt; <span class="ui">Cleaning Mesh</span> (Malla de limpieza) en la pantalla táctil.</p></li>
+      <li><p><strong>Pulse</strong> <span class="ui">Clean</span> (Limpiar) y espere a que la rutina termine; la plataforma no desciende durante esta rutina.</p></li>
+      <li><p><strong>Retire</strong> el cartucho, la plataforma y el tanque, en ese orden, y coloque el tanque en la base del estuche.</p><figure class="fig" data-img="res-malla-preparacion"></figure></li>
+      <li><p><strong>Coloque</strong> la herramienta en el lado derecho del tanque, opuesto al mezclador, cerca del centro.</p><figure class="fig" data-img="res-malla-paso1"></figure></li>
+      <li><p><strong>Deslice</strong> el borde inferior de la herramienta por debajo de la malla aplicando presión.</p><figure class="fig" data-img="res-malla-paso2"></figure></li>
+      <li><p><strong>Avance</strong> con la herramienta hasta pasar la mitad de la malla.</p><figure class="fig" data-img="res-malla-paso3"></figure></li>
+      <li><p><strong>Levante</strong> el mango para despegar la malla.</p><figure class="fig" data-img="res-malla-paso4"></figure></li>
+      <li><p><strong>Escurra</strong> la resina líquida de la malla sobre el tanque y deséchela como residuo curado.</p></li>
+      <li><p><strong>Inspeccione</strong> la película y reinstale el tanque, la plataforma y el cartucho.</p></li>
+    </ol>
+    <div class="verify"><p>La malla salió completa y la herramienta recorre la película sin obstáculos.</p></div>
+    <div class="stop"><p>No ejecute la rutina con resinas fuera de la lista oficial ni sobre un tanque con fragmentos grandes. Si la malla se rompe y quedan restos pegados, vuelva al <a href="#proc-limpiar-tanque-fallo">procedimiento con la herramienta</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Cleaning-a-failed-print-with-the-cleaning-mesh/">Formlabs — Cleaning a failed print with the cleaning mesh</a> (consultado 2026-12-03). <span class="tag verificar">Pendiente de confirmar</span> la ruta exacta del menú en la pantalla de la Form 3+ del laboratorio: las fuentes muestran el acceso a <span class="ui">Settings</span> con iconos distintos.</p>
+  </div>
+
+  <h3>8.10.3 Filtrado de la resina</h3>
+  <div class="proc" id="proc-filtrar-resina" data-t="Filtrar la resina del tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Eliminar partículas y fragmentos curados de la resina sin dañar la película.</dd>
+      <dt>Cuándo</dt><dd>Después de una impresión fallida, cuando hay capas curadas o partículas visibles en el tanque y al reemplazar un tanque cuya resina se quiere conservar.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Filtro de pintura o aceite de malla fina (unos 190 µm); soporte de anillo; recipiente de plástico opaco apto para resina; espátula de plástico de esquinas redondeadas; papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Tanque fuera de la impresora (cartucho retirado antes). Zona de trabajo con papel absorbente, lejos de la luz solar.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Suspenda</strong> el filtro sobre el recipiente opaco con el soporte de anillo.</p><figure class="fig" data-img="res-filtrado-materiales"></figure></li>
+      <li><p><strong>Retire</strong> el mezclador del tanque y déjelo sobre una superficie protegida.</p></li>
+      <li><p><strong>Sujete</strong> el tanque por el borde, sin tocar la película.</p></li>
+      <li><p><strong>Incline</strong> el tanque con la canaleta directamente sobre el filtro.</p></li>
+      <li><p><strong>Vierta</strong> la resina a través del filtro.</p></li>
+      <li><p><strong>Arrastre</strong> suavemente la resina hacia la canaleta con la espátula de plástico, con extremo cuidado de no presionar la película.</p><figure class="fig" data-img="res-filtrado-raspado"></figure></li>
+      <li><p><strong>Devuelva</strong> la resina filtrada al tanque cuando haya pasado toda por el filtro. No la vierta en el cartucho.</p><figure class="fig" data-img="res-filtrado-retorno"></figure></li>
+      <li><p><strong>Reinstale</strong> el mezclador y deseche el filtro como residuo de resina.</p></li>
+    </ol>
+    <div class="verify"><p>La resina devuelta no tiene partículas visibles y la película no tiene marcas nuevas.</p></div>
+    <div class="stop"><p>Deténgase si el filtro se rompe o se desborda, o si la resina se derrama fuera del recipiente. Deseche el filtro y los residuos según la sección 13 de la FDS; nunca al desagüe.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-Filtration/">Formlabs — Resin filtration</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 6.5.3</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout acp" data-t="Filtros y espátulas por material"><p>Use filtros nuevos y una espátula de plástico dedicada a cada material (etiquetada con el color del material, <a href="#cap-11">capítulo 11</a>). Así se evita arrastrar partículas de Flame Retardant Resin a Grey Resin, o al revés.</p></div>
+
+  <h3>8.10.4 Limpieza de la cara inferior y del marco</h3>
+  <div class="proc" id="proc-limpiar-cara-inferior" data-t="Limpiar la cara inferior de la película y el exterior del tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Eliminar huellas, polvo o resina de la cara exterior de la película y del marco, que dispersan el láser o ensucian la impresora.</dd>
+      <dt>Cuándo</dt><dd>En la inspección mensual del exterior y siempre que vea contaminación en la cara inferior.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Toallitas PEC*PAD (paños sin pelusa); alcohol isopropílico limpio; papel absorbente; recipiente opaco si hay que vaciar el tanque.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Tanque fuera de la impresora. Para limpiar toda la cara inferior, vacíe antes el tanque en un recipiente opaco.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Vacíe</strong> el tanque en un recipiente opaco si necesita darle la vuelta.</p></li>
+      <li><p><strong>Coloque</strong> el tanque boca abajo sobre una superficie limpia.</p></li>
+      <li><p><strong>Humedezca</strong> una toallita PEC*PAD con una pequeña cantidad de IPA.</p></li>
+      <li><p><strong>Pase</strong> la toallita por la cara inferior de la película para retirar la contaminación o la resina.</p><figure class="fig" data-img="res-tanque-cara-inferior"></figure></li>
+      <li><p><strong>Limpie</strong> el exterior del marco con papel absorbente y mantenga los bordes libres de resina.</p></li>
+      <li><p><strong>Limpie el chip</strong> si tiene resina: bastoncillo con un poco de IPA sobre las placas plateadas; deje secar por completo.</p></li>
+      <li><p><strong>Devuelva</strong> la resina al tanque (filtrándola si es necesario) cuando esté seco.</p></li>
+    </ol>
+    <div class="verify"><p>La cara inferior está transparente, sin vetas ni pelusa, y el chip está seco.</p></div>
+    <div class="stop"><p>No aplique IPA en la cara interior de la película. Si al limpiar descubre resina entre las capas, el tanque queda inutilizable: retírelo de servicio.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Inspecting-and-cleaning-resin-tanks-Form-3/">Formlabs — Inspecting and cleaning resin tanks (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 6.3.2 y 6.5.2</a> (consultado 2026-12-03).</p>
+  </div>
+
+  <h3>8.10.5 Pigmentos depositados</h3>
+  <p>Los pigmentos de algunas resinas se depositan sobre la película cuando el tanque permanece sin uso. Para ayudar al mezclador, deslice la herramienta para el tanque contra la película y vuelva a suspender los pigmentos. Formlabs recomienda también remover la resina del tanque antes de imprimir; con Flame Retardant Resin, si pasaron más de dos semanas desde la última impresión, agite el cartucho 2 minutos y remueva el tanque.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartado 6.5.2</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s8-11">
+  <h2>8.11 Vida útil y sustitución del tanque</h2>
+  <p>La vida de un tanque no es un número fijo. Formlabs indica que depende del tiempo que el tanque pasa expuesto a resina (esté instalado o guardado), del tiempo de impresión, de la resina, de la geometría de las piezas, de la temperatura y de los daños físicos. <strong>No asuma la misma vida útil para todos los materiales.</strong></p>
+  <h3>Cuándo sustituir el tanque (criterios oficiales)</h3>
+  <ol>
+    <li><strong>Daño físico apreciable</strong> en la película. Es esperable después de 600–800 h de impresión.</li>
+    <li><strong>Desgaste que afecta la calidad</strong>. Repetir el mismo modelo en la misma posición desgasta la película más rápido.</li>
+    <li><strong>Perforaciones, cortes, arrugas o hendiduras</strong> en la película.</li>
+    <li><strong>Vida máxima alcanzada</strong> con resinas que degradan los componentes del tanque y acaban provocando fugas.</li>
+  </ol>
+  <div class="table-wrap"><table class="t">
+    <caption>Vida del tanque por grupo de resinas y versión</caption>
+    <thead><tr><th>Grupo</th><th>Resinas</th><th>V1</th><th>V2</th><th>V2.1</th><th>Vida máxima</th></tr></thead>
+    <tbody>
+      <tr><td>Agresivas</td><td>Tough 2000, Elastic 50A V1, Rigid 4000, Grey Pro, Rigid 10K, ESD</td><td>No compatible</td><td>Sí</td><td>Sí</td><td>10 semanas (75 días) con resina o 250 h de impresión, lo primero que ocurra</td></tr>
+      <tr><td>Agresivas</td><td>PU Rigid 650, PU Rigid 1000</td><td>No compatible</td><td>No compatible</td><td>Sí</td><td>75 días o 250 h, lo primero que ocurra</td></tr>
+      <tr><td>Moderadamente agresivas</td><td>Draft V2, Elastic 50A V2, Flexible 80A, Model V3, Dental LT Clear V2, BioMed Black/Clear/White, Dental LT Comfort, BioMed Durable, BioMed Elastic 50A, BioMed Flex 80A, IBT Flex, Premium Teeth</td><td>Sí*</td><td>Sí*</td><td>Sí</td><td>35 semanas (250 días) con resina o 600 h de impresión, lo primero que ocurra</td></tr>
+      <tr><td>No agresivas</td><td>Alumina 4N, Castable Wax 40, IBT</td><td>No compatible</td><td>No compatible</td><td>Sí</td><td>Sin máximo; estimación de 600–800 h</td></tr>
+      <tr><td>Todas las demás</td><td>Incluye Grey Resin y Flame Retardant Resin**</td><td>Sí**</td><td>Sí</td><td>Sí</td><td>Sin máximo; estimación de 600–800 h</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring (Form 3/Form 3B)</a> (consultado 2026-12-03). * «Choosing the right resin» indica V2/V2.1 para Draft Resin y V2.1 para Model Resin: aplique la restricción mayor. ** Flame Retardant Resin: solo V2 o V2.1 según <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a>. La producción de alto volumen puede acortar la vida, y pueden producirse fallos en cualquier momento.</p>
+  <figure class="fig diagram" data-t="Ilustración: decisión de sustitución del tanque">
+    <svg viewBox="0 0 660 250" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="660" height="250" fill="#FFFFFF"/>
+      <rect x="10" y="20" width="200" height="200" rx="10" fill="#FFFFFF" stroke="#0B8F61" stroke-width="3"/>
+      <rect x="10" y="20" width="200" height="40" rx="10" fill="#0B8F61"/>
+      <text x="110" y="46" text-anchor="middle" fill="#FFFFFF" font-weight="bold">VERDE: 100–25 %</text>
+      <text x="22" y="86" fill="#48515C">Uso normal.</text>
+      <text x="22" y="106" fill="#48515C">Inspección antes de</text>
+      <text x="22" y="124" fill="#48515C">cada impresión.</text>
+      <text x="22" y="150" fill="#48515C">Sustituya antes si hay</text>
+      <text x="22" y="168" fill="#48515C">daño físico o pérdida</text>
+      <text x="22" y="186" fill="#48515C">de calidad.</text>
+      <rect x="230" y="20" width="200" height="200" rx="10" fill="#FFFFFF" stroke="#B26A00" stroke-width="3"/>
+      <rect x="230" y="20" width="200" height="40" rx="10" fill="#B26A00"/>
+      <text x="330" y="46" text-anchor="middle" fill="#FFFFFF" font-weight="bold">AMARILLO: 25 %</text>
+      <text x="242" y="86" fill="#48515C">Cerca del final de su</text>
+      <text x="242" y="104" fill="#48515C">vida: puede haber fugas</text>
+      <text x="242" y="122" fill="#48515C">en pocas impresiones.</text>
+      <text x="242" y="150" fill="#48515C">Prepare el reemplazo.</text>
+      <text x="242" y="168" fill="#48515C">Evite impresiones</text>
+      <text x="242" y="186" fill="#48515C">largas sin supervisión.</text>
+      <rect x="450" y="20" width="200" height="200" rx="10" fill="#FFFFFF" stroke="#C0392B" stroke-width="3"/>
+      <rect x="450" y="20" width="200" height="40" rx="10" fill="#C0392B"/>
+      <text x="550" y="46" text-anchor="middle" fill="#FFFFFF" font-weight="bold">ROJO: 0 %</text>
+      <text x="462" y="86" fill="#48515C">Fin de la vida</text>
+      <text x="462" y="104" fill="#48515C">recomendada: riesgo</text>
+      <text x="462" y="122" fill="#48515C">de fuga y daño.</text>
+      <text x="462" y="150" fill="#C0392B" font-weight="bold">Retire y deseche</text>
+      <text x="462" y="168" fill="#C0392B" font-weight="bold">el tanque.</text>
+      <text x="330" y="242" text-anchor="middle" font-size="12" fill="#48515C">Los daños de desecho (perforación, resina entre capas, cinta VHB) obligan a retirar el tanque en cualquier color.</text>
+    </svg>
+    <figcaption>Ilustración propia basada en los colores de advertencia descritos en «Resin tank lifetime and monitoring».</figcaption>
+  </figure>
+
+  <div class="proc" id="proc-sustituir-tanque" data-t="Sustituir y desechar un tanque">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar de servicio un tanque al final de su vida o dañado e instalar uno nuevo del mismo material.</dd>
+      <dt>Cuándo</dt><dd>Cuando se cumple cualquiera de los criterios oficiales de sustitución o el indicador de vida está en rojo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Tanque nuevo de versión compatible; herramienta para el tanque; filtro de 190 µm y recipiente opaco (si se conserva la resina); papel absorbente; etiqueta «FUERA DE SERVICIO».</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresora en reposo. Tanque nuevo verificado (versión, embalaje intacto). Etiqueta del laboratorio preparada para el tanque nuevo.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Retire</strong> la plataforma, cierre la ventilación y retire el cartucho.</p></li>
+      <li><p><strong>Retire</strong> el tanque usado nivelado y colóquelo en su estuche.</p></li>
+      <li><p><strong>Transfiera la resina</strong> si está en buen estado: fíltrela hacia un recipiente opaco (<a href="#proc-filtrar-resina">procedimiento de filtrado</a>) para verterla luego en el tanque nuevo del mismo material. No la devuelva al cartucho.</p></li>
+      <li><p><strong>Etiquete</strong> el tanque usado como «FUERA DE SERVICIO» con la fecha y el motivo.</p></li>
+      <li><p><strong>Instale</strong> el tanque nuevo con el cartucho del mismo material (<a href="#proc-instalar-tanque">procedimiento de instalación</a>) para que quede programado con esa resina.</p></li>
+      <li><p><strong>Registre</strong> el alta del tanque nuevo y la baja del usado.</p></li>
+      <li><p><strong>Prepare el tanque usado para su eliminación</strong>: retire con papel absorbente los restos de resina líquida del interior.</p><figure class="fig" data-img="res-tanque-desecho-limpieza"></figure></li>
+      <li><p><strong>Deseche</strong> el tanque y los residuos según el artículo oficial de eliminación, la FDS de la resina y la normativa aplicable en la ACP (<a href="#cap-4">capítulo 4</a>).</p></li>
+    </ol>
+    <div class="verify"><p>El tanque nuevo aparece en la pantalla con la resina correcta y la vida al 100 %, y el registro refleja la baja y el alta.</p></div>
+    <div class="stop"><p>No reutilice un tanque marcado «FUERA DE SERVICIO» ni lo guarde junto a los tanques en uso. No vierta resina ni solventes al desagüe ni asuma que todos los residuos quedan inertes por exponerlos al sol; siga la FDS.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 6.5.2 y 8.1.1</a>; <a href="https://formlabs.com/support/Disposing-of-resin-tanks/">Formlabs — Disposing of resin tanks</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3)</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s8-12">
+  <h2>8.12 Problemas frecuentes relacionados con el tanque</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Mensajes y síntomas del tanque</caption>
+    <thead><tr><th>Mensaje o síntoma</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Missing Resin Tank</span> (Falta el tanque)</td><td>Tanque mal asentado; chip o contactos sucios</td><td>Retire el tanque por completo, limpie el chip y los contactos con IPA (sin doblarlos), deje secar y reinstale a ras de la pared posterior. Pruebe otro tanque para descartar el chip.</td></tr>
+      <tr><td><span class="ui">Resin Tank Overfilled</span> (Tanque sobrellenado)</td><td>Exceso de resina, flotador bloqueado o tanque no asentado</td><td>Retire el exceso con jeringa o vaso; compruebe que el flotador se mueve libremente y que el tanque está a ras de la pared posterior.</td></tr>
+      <tr><td><span class="ui">Resin Tank Warning</span> (Advertencia del tanque)</td><td>Tanque programado con otra resina o incompatible con el archivo</td><td>Instale el tanque del material correcto. Si quiere dedicar un tanque vaciado y limpio a otra resina, siga la reprogramación del <a href="#proc-reprogramar-tanque">capítulo 11</a> (no aplica a resinas biocompatibles).</td></tr>
+      <tr><td><span class="ui">Resin Tank and Cartridge Warning</span></td><td>Tanque y cartucho no coinciden con el archivo</td><td>Instale el tanque y el cartucho del material del archivo o cambie el material en PreForm.</td></tr>
+      <tr><td>Error 186</td><td>La película alcanzó su estiramiento máximo</td><td>Deseche el tanque.</td></tr>
+      <tr><td><span class="ui">Resin Level Sensor Error</span> (Error del sensor de nivel)</td><td>Impresora desnivelada, flotador trabado</td><td>Nivele la impresora, compruebe el flotador y ejecute la calibración de nivel de resina (<a href="#cap-24">capítulo 24</a>).</td></tr>
+      <tr><td><span class="ui">Mixer Check Failure</span> / Error 169</td><td>Mezclador desacoplado o película con obstáculos</td><td>Vea el <a href="#cap-9">capítulo 9</a>.</td></tr>
+      <tr><td>La impresora no llena el tanque</td><td>Versión de tanque incompatible con la resina; cartucho sin dispensar</td><td>Compruebe la versión (<a href="#s8-2">sección 8.2</a>) y el cartucho (<a href="#cap-7">capítulo 7</a>).</td></tr>
+      <tr><td>Fallos repetidos en la misma zona</td><td>Película desgastada u opaca en esa zona</td><td>Mueva las piezas con <span class="ui">Layout</span> en PreForm o sustituya el tanque.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartado 7.4.1</a> (consultado 2026-12-03). La lista completa de mensajes está en el <a href="#cap-31">capítulo 31</a>.</p>
+</section>

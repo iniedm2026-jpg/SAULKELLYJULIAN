@@ -1,0 +1,301 @@
+<!--meta {"n": 7, "id": "cartuchos", "titulo": "Cartuchos de resina", "resumen": "Cómo funciona el cartucho de resina de la Form 3+, cómo se identifica (material, lote, vencimiento), cómo se instala, se retira y se almacena, y cómo resolver los problemas de dispensación, válvula y reconocimiento.", "nivel": "Operador", "icon": "cartridge"} -->
+
+<section class="sec" id="s7-1">
+  <h2>7.1 Qué es el cartucho y cómo dispensa la resina</h2>
+  <p>El cartucho de resina (<em>Resin Cartridge</em>) es el envase cerrado de 1 L en el que se compra cada resina de Formlabs. Se inserta en la parte trasera de la Form 3+ y alimenta automáticamente el tanque durante la impresión: el operador no vierte resina a mano. El cartucho protege la resina de la luz y de la contaminación y, mediante su chip, informa a la impresora del material, la versión y la cantidad restante.</p>
+  <div class="callout oficial" data-t="Aplicabilidad"><p>Los cartuchos y procedimientos de este capítulo corresponden a la generación Form 3 (Form 3, Form 3+, Form 3B y Form 3B+) y aplican a toda la generación, incluida la Form 3+. Los cartuchos de la Form 4 son distintos (no usan chip de identificación) y no deben usarse en la Form 3+.</p></div>
+
+  <h3>Partes del cartucho</h3>
+  <div class="grid c3">
+    <div class="card"><h4>Cuerpo y asa</h4><p>Envase opaco con un asa (agarre) en la parte superior para insertarlo y retirarlo.</p></div>
+    <div class="card"><h4>Tapa de ventilación (<em>vent cap</em>)</h4><p>Tapa superior que se abre presionándola para dejar entrar aire y que la resina fluya. Se cierra, también presionándola, antes de retirar el cartucho.</p></div>
+    <div class="card"><h4>Válvula de mordida (<em>bite valve</em>)</h4><p>Válvula flexible de goma en la parte inferior. Solo se abre cuando la aprieta el brazo dispensador de la impresora.</p></div>
+    <div class="card"><h4>Cubierta protectora de la válvula</h4><p>Tapa naranja que protege la válvula durante el transporte y el almacenamiento. Se retira antes de insertar el cartucho y se guarda.</p></div>
+    <div class="card"><h4>Chip de identificación</h4><p>Chip EEPROM en la parte inferior (falda) del cartucho, junto a la válvula, con dos placas plateadas. Lo leen los contactos de resorte de la impresora.</p></div>
+    <div class="card"><h4>Etiqueta de lote</h4><p>Pegatina en la falda inferior con el material, el lote (fecha de fabricación) y la fecha de vencimiento.</p></div>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-cartucho-glosario"></figure>
+    <figure class="fig" data-img="res-cartucho-tapa-ventilacion"></figure>
+    <figure class="fig" data-img="res-cartucho-valvula"></figure>
+  </div>
+
+  <h3>Cómo dispensa la resina</h3>
+  <p>Cuando empieza una impresión, el brazo dispensador de la impresora aprieta la válvula de mordida y la resina cae al tanque. Un sensor de nivel situado detrás del tanque (LevelSense) detecta la posición de un flotador metálico del tanque y regula la cantidad. La impresora empieza a llenar el tanque al comenzar la impresión, mantiene el nivel durante todo el trabajo y arranca automáticamente cuando el nivel es correcto. Para que la resina baje, la <strong>tapa de ventilación debe estar abierta</strong>: si está cerrada, entra poco aire y la dispensación falla.</p>
+  <figure class="fig diagram" data-t="Ilustración: dispensación automática de resina">
+    <svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="640" height="330" fill="#FFFFFF"/>
+      <text x="320" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#0B4F8C">Dispensación de resina en la Form 3+ (esquema lateral, no a escala)</text>
+      <rect x="430" y="50" width="120" height="170" rx="8" fill="#48515C"/>
+      <rect x="470" y="38" width="40" height="14" rx="3" fill="#0B4F8C"/>
+      <text x="490" y="34" text-anchor="middle" fill="#0B4F8C">Tapa de ventilación abierta</text>
+      <rect x="445" y="70" width="90" height="120" fill="#E0E4E9"/>
+      <text x="490" y="135" text-anchor="middle" fill="#48515C">Resina</text>
+      <text x="490" y="152" text-anchor="middle" fill="#48515C">(1 L)</text>
+      <rect x="478" y="220" width="24" height="18" fill="#B26A00"/>
+      <text x="565" y="234" fill="#B26A00">Válvula de mordida</text>
+      <rect x="505" y="238" width="60" height="10" fill="#F26B1D"/>
+      <text x="575" y="262" fill="#F26B1D">Brazo dispensador</text>
+      <path d="M490 240 L490 262 L360 262" stroke="#0B4F8C" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+      <polygon points="360,256 360,268 348,262" fill="#0B4F8C"/>
+      <rect x="60" y="250" width="300" height="50" rx="6" fill="#E8F1FA" stroke="#48515C" stroke-width="2"/>
+      <rect x="60" y="272" width="300" height="28" fill="#E0E4E9"/>
+      <text x="210" y="292" text-anchor="middle" fill="#48515C">Tanque de resina</text>
+      <circle cx="90" cy="268" r="8" fill="#48515C"/>
+      <text x="40" y="240" fill="#48515C">Flotador</text>
+      <rect x="370" y="240" width="14" height="70" fill="#0B8F61"/>
+      <text x="300" y="322" fill="#0B8F61">Sensor de nivel (LevelSense) detrás del tanque</text>
+      <path d="M440 80 L415 80" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="300" y="70" fill="#0B4F8C">Entra aire por la ventilación</text>
+      <text x="300" y="86" fill="#0B4F8C">mientras sale la resina</text>
+    </svg>
+    <figcaption>Ilustración propia basada en el manual de la Form 3+ (apartado 5.2.4) y en el artículo «Form 3 error messages» de Formlabs.</figcaption>
+  </figure>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-cartucho-brazo-dispensador"></figure>
+    <figure class="fig" data-img="res-cartucho-contactos"></figure>
+  </div>
+  <h3>Datos del cartucho</h3>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Contenido</span><span class="v">1 L de resina (dispensación fiable del litro completo)</span></div>
+    <div class="spec"><span class="k">Peso</span><span class="v">1.35–1.6 kg según la resina</span></div>
+    <div class="spec"><span class="k">Embalaje de envío</span><span class="v">24 × 20 × 8 cm, 1.5 kg</span></div>
+    <div class="spec"><span class="k">Temperatura de almacenamiento</span><span class="v">10–25 °C</span></div>
+    <div class="spec"><span class="k">Sustitución</span><span class="v">Cuando está vacío, tras 1 L de impresiones</span></div>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 2.2, 5.2.4 y 6.5</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a> (consultado 2026-12-03).</p>
+  <p><strong>Relación con el tanque.</strong> El cartucho y el tanque forman una pareja: la impresora compara la resina del cartucho, la del tanque y la del archivo de impresión. Si no coinciden, muestra una advertencia y no imprime. El tanque nuevo se programa con la resina del cartucho insertado (<a href="#s8-4">sección 8.4</a>).</p>
+</section>
+
+<section class="sec" id="s7-2">
+  <h2>7.2 Identificación, compatibilidad, lote y vencimiento</h2>
+  <h3>Qué indica la etiqueta</h3>
+  <p>La pegatina de la falda inferior del cartucho muestra el material y su versión, el número de lote y la fecha de vencimiento. En los cartuchos con formato reciente, el lote aparece como <code>L-AAAAMMDD</code> (fecha de fabricación) y el vencimiento como <code>E-AAAAMMDD</code>. Algunos cartuchos llevan una pegatina distinta: tipo de resina y lote a la izquierda; vida esperada en formato <code>AAAA-MM</code> a la derecha.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-cartucho-lote-aaaammdd"></figure>
+    <figure class="fig" data-img="res-cartucho-lote-etiqueta"></figure>
+  </div>
+  <p>El lote indica cuándo se fabricó la resina. Junto con la vida útil del material, permite estimar hasta cuándo imprimirá de forma fiable. Ejemplo oficial: un cartucho de Clear Resin con lote 20190531 debería imprimir correctamente al menos hasta el 31 de mayo de 2021. Formlabs controla la calidad por lote: cite siempre el lote al contactar con soporte.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Vida útil de los materiales del laboratorio</caption>
+    <thead><tr><th>Material</th><th>Vida útil (desde la fabricación)</th><th>Tanques admitidos</th><th>Espesores de capa en Form 3+</th></tr></thead>
+    <tbody>
+      <tr><td>Grey Resin V4 / V4.1</td><td>24 meses</td><td>V1, V2 y V2.1</td><td>V4: 25, 50, 100 y 160 µm; V4.1: 25, 50 y 100 µm</td></tr>
+      <tr><td>Flame Retardant Resin</td><td>18 meses</td><td>V2 y V2.1</td><td>50 y 100 µm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right resin</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a> (consultado 2026-12-03). Grey Resin V5 es exclusiva de la Form 4: no la use en la Form 3+.</p>
+  <ul>
+    <li>Los cartuchos comprados a Formlabs llegan con al menos el 25 % de su vida útil restante (por ejemplo, una resina de 24 meses puede enviarse hasta seis meses antes de vencer).</li>
+    <li>Una resina vencida pierde fotorreactividad y cambia su composición; las impresiones pueden fallar. Puede seguir imprimiendo algo más de lo indicado según cómo se haya manejado y almacenado, pero eso no está garantizado.</li>
+    <li>Señales de resina pasada: viscosidad anormalmente alta y grumos.</li>
+    <li>Los cartuchos antiguos vencidos pueden provocar <span class="ui">Cartridge Error</span> (Error del cartucho) al leer el chip, y los fabricados antes de 2021 pueden provocar <span class="ui">Cartridge Incompatible</span> (Cartucho incompatible) con ajustes de impresión personalizados.</li>
+  </ul>
+  <div class="callout acp" data-t="Uso de cartuchos vencidos en el laboratorio"><p>No use resina vencida para piezas de ingeniería, ensayos o entregas. Un cartucho vencido solo puede usarse para pruebas internas con la aprobación del responsable del laboratorio y anotándolo en el registro. La vida útil de un cartucho una vez abierto no figura en las fuentes oficiales consultadas <span class="tag verificar">Pendiente de confirmar</span>: el laboratorio aplica la fecha de vencimiento de la etiqueta y las condiciones de almacenamiento de la <a href="#s7-3">sección 7.3</a>.</p></div>
+  <h3>Compatibilidad</h3>
+  <ul>
+    <li>Use solo cartuchos de la generación Form 3 con resinas compatibles con la Form 3+ (<a href="#cap-12">capítulo 12</a>).</li>
+    <li>La resina del cartucho debe coincidir con la del tanque y con la del archivo de PreForm (material <em>y</em> versión). Si no coincide, la impresora mostrará <span class="ui">Cartridge Warning</span> o <span class="ui">Resin Tank and Cartridge Warning</span>.</li>
+    <li>Compruebe que la versión del tanque admite la resina (<a href="#s8-3">sección 8.3</a>). Flame Retardant Resin exige tanque V2 o V2.1.</li>
+  </ul>
+  <h3>Registro de cartuchos del laboratorio</h3>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Registre cada cartucho al recibirlo: material y versión, lote, fecha de vencimiento, fecha de recepción, fecha de primera instalación, impresora y tanque asociados, y fecha de baja. Use el código de color del <a href="#cap-11">capítulo 11</a>.</p>
+  <div class="module-embed" data-mod="control-cartuchos"></div>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-cartucho-grey"></figure>
+    <figure class="fig" data-img="lab-cartucho-fr"></figure>
+  </div>
+  <figure class="fig" data-img="lab-cartucho-etiquetas-lote"></figure>
+</section>
+
+<section class="sec" id="s7-3">
+  <h2>7.3 Almacenamiento y agitado</h2>
+  <div class="callout oficial" data-t="No guarde el cartucho en la impresora"><p>Formlabs indica retirar el cartucho después de imprimir y no almacenarlo en la impresora, porque puede provocar fugas y derrames de resina.</p></div>
+  <h3>Condiciones de almacenamiento</h3>
+  <ul>
+    <li><strong>Posición vertical</strong>, con la tapa de ventilación cerrada y la cubierta naranja colocada en la válvula.</li>
+    <li><strong>Sin luz solar directa</strong>, en un lugar seco, fresco y bien ventilado, según la FDS de la resina.</li>
+    <li><strong>Temperatura de 10–25 °C</strong> para el mejor rendimiento y vida útil. Las temperaturas altas acortan la vida útil; una exposición breve (durante el envío) tiene un efecto mínimo.</li>
+    <li>Una congelación breve durante el envío no suele perjudicar la resina: descongele y agite bien el cartucho antes de usarlo.</li>
+    <li>Revise periódicamente el lugar de almacenamiento en busca de fugas o derrames y limpie la resina derramada con agua y jabón.</li>
+    <li>No vierta nunca resina de vuelta al cartucho. Para guardar resina del tanque a largo plazo use botellas opacas de boca ancha de HDPE o polipropileno.</li>
+  </ul>
+  <h3>Agitado</h3>
+  <ul>
+    <li>Agite bien el cartucho <strong>antes de cada impresión</strong> para que la resina sea uniforme.</li>
+    <li>Durante el almacenamiento, agite cada cartucho <strong>aproximadamente cada dos semanas</strong>.</li>
+    <li><strong>Flame Retardant Resin</strong>: agítelo con fuerza, girándolo, durante al menos 2 minutos. Si han pasado más de dos semanas desde la última impresión con FR, agite el cartucho 2 minutos y remueva también el tanque (<a href="#cap-14">capítulo 14</a>).</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartados 4.3.5 y 6.5.4</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a> (consultado 2026-12-03).</p>
+  <div class="callout acp" data-t="Clima de Panamá"><p>En Panamá la temperatura ambiente supera con frecuencia los 25 °C. Guarde los cartuchos en el área climatizada del laboratorio, nunca en vehículos, bodegas sin aire acondicionado ni junto a ventanas. Anote en el registro el agitado quincenal de los cartuchos almacenados.</p></div>
+  <ul class="checklist" id="cl-almacenar-cartucho" data-t="Almacenamiento correcto de cartuchos">
+    <li>Tapa de ventilación cerrada.</li>
+    <li>Cubierta naranja colocada en la válvula de mordida.</li>
+    <li>Cartucho en posición vertical, sin apoyarlo sobre la válvula.</li>
+    <li>Exterior y chip limpios, sin resina.</li>
+    <li>Estante en zona climatizada (10–25 °C), sin luz solar directa y ventilada.</li>
+    <li>Etiqueta del laboratorio con código y color del material visible.</li>
+    <li>Fecha de vencimiento vigente y registrada.</li>
+    <li>Sin manchas ni gotas de resina en el estante.</li>
+  </ul>
+  <figure class="fig" data-img="lab-almacenamiento-resina"></figure>
+</section>
+
+<section class="sec" id="s7-4">
+  <h2>7.4 Instalación del cartucho</h2>
+  <div class="proc" id="proc-instalar-cartucho" data-t="Instalar un cartucho de resina">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Insertar el cartucho de forma que la impresora lo reconozca y pueda dispensar resina sin fugas.</dd>
+      <dt>Cuándo</dt><dd>Al preparar una impresión, al sustituir un cartucho vacío y al cambiar de resina.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Tanque del mismo material instalado (o preparado). Cartucho a temperatura ambiente del laboratorio, si estuvo frío.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Inspeccione el cartucho.</strong> Revise la falda y la válvula: no debe haber resina en el exterior, grietas ni fugas. Si encuentra una fuga, coloque el cartucho en una bolsa de plástico y contacte con soporte.</p></li>
+      <li><p><strong>Compruebe la etiqueta:</strong> material y versión correctos, lote y fecha de vencimiento vigentes, y etiqueta de color del laboratorio.</p></li>
+      <li><p><strong>Cierre la cubierta</strong> de la impresora.</p></li>
+      <li><p><strong>Agite</strong> bien el cartucho para mezclar la resina (Flame Retardant Resin: con fuerza, girándolo, al menos 2 minutos).</p></li>
+      <li><p><strong>Retire la cubierta protectora naranja</strong> de la válvula tirando de la lengüeta y guárdela para el almacenamiento.</p><figure class="fig" data-img="res-cartucho-cubierta-valvula"></figure></li>
+      <li><p><strong>Inspeccione la válvula de mordida:</strong> debe estar completa, firme y sin resina curada. No retire la válvula de goma.</p><figure class="fig" data-img="lab-cartucho-valvula"></figure></li>
+      <li><p><strong>Alinee</strong> el cartucho con la abertura de la parte posterior de la impresora.</p></li>
+      <li><p><strong>Empuje el asa hacia abajo</strong> hasta que la parte superior del cartucho quede al nivel de la carcasa de la impresora.</p><figure class="fig" data-img="res-cartucho-instalado"></figure></li>
+      <li><p><strong>Confirme el reconocimiento:</strong> un sensor detecta el cartucho, se ilumina la luz de estado y la pantalla muestra el material y la cantidad estimada.</p></li>
+      <li><p><strong>Abra la tapa de ventilación</strong> presionándola, para que el tanque se llene correctamente.</p><figure class="fig" data-img="res-cartucho-abrir-ventilacion"></figure></li>
+      <li><p><strong>Compruebe la compatibilidad:</strong> la resina del cartucho coincide con la del tanque y con la del archivo que va a imprimir.</p></li>
+    </ol>
+    <div class="verify"><p>El cartucho está a ras de la carcasa, la tapa de ventilación está abierta, la pantalla muestra el material correcto y, al iniciar la impresión, el tanque se llena sin errores de dispensación.</p></div>
+    <div class="stop"><p>No inserte el cartucho si la válvula está dañada, suelta o falta, si hay fugas o si el material no coincide con el tanque. Si aparece <span class="ui">Missing Cartridge</span> (Falta el cartucho) o <span class="ui">Cartridge Dispense Error</span> (Error de dispensación), siga la <a href="#s7-7">sección 7.7</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 4.3.5</a>; <a href="https://formlabs.com/support/Setting-Up-Your-Form-3/">Formlabs — Setting up your Form 3</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3)</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout warning" data-t="No retire la válvula de goma"><p>La válvula de mordida controla la salida de la resina. Si se retira, la resina fluye sin control y causa daños graves en la impresora, que la garantía no cubre.</p></div>
+  <figure class="fig" data-img="lab-cartucho-ventilacion"></figure>
+</section>
+
+<section class="sec" id="s7-5">
+  <h2>7.5 Retirada del cartucho</h2>
+  <div class="proc" id="proc-retirar-cartucho" data-t="Retirar y guardar un cartucho de resina">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Sacar el cartucho sin goteos ni fugas y dejarlo en condiciones de almacenamiento.</dd>
+      <dt>Cuándo</dt><dd>Después de imprimir, al cambiar de resina, cuando está vacío y antes de retirar el tanque o de transportar la impresora.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente; cubierta naranja de la válvula; bastoncillos de algodón y alcohol isopropílico (solo si hay que limpiar el chip).</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresión terminada; tanque todavía instalado (el cartucho se retira siempre antes que el tanque).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Cierre la tapa de ventilación</strong> presionándola.</p></li>
+      <li><p><strong>Sujete</strong> el cartucho por el asa.</p></li>
+      <li><p><strong>Levante</strong> el cartucho en vertical para sacarlo de la impresora. Si gotea resina de la válvula, caerá en la canaleta del tanque, que sigue instalado.</p></li>
+      <li><p><strong>Revise la válvula</strong> sobre papel absorbente: limpie cualquier gota y compruebe que no haya fugas.</p></li>
+      <li><p><strong>Coloque la cubierta naranja</strong> en la válvula.</p></li>
+      <li><p><strong>Limpie el exterior</strong> con papel absorbente seco si tiene resina. Si el chip está sucio, límpielo según el <a href="#proc-limpiar-chip-cartucho">procedimiento de la sección 7.6</a>; no aplique alcohol en otras partes del cartucho.</p></li>
+      <li><p><strong>Guárdelo en posición vertical</strong>, en un lugar ventilado, sin luz solar directa y a 10–25 °C.</p></li>
+      <li><p><strong>Compruebe las etiquetas</strong> (material, lote, vencimiento y etiqueta del laboratorio) y actualice el registro.</p></li>
+    </ol>
+    <div class="verify"><p>Ventilación cerrada, cubierta de la válvula puesta, cartucho vertical y limpio, sin gotas en el estante ni dentro de la impresora.</p></div>
+    <div class="stop"><p>Si el cartucho gotea con la ventilación cerrada, la válvula está dañada o hay resina en el alojamiento del cartucho dentro de la impresora, no lo vuelva a usar: colóquelo en una bolsa, limpie la zona accesible y contacte con soporte. La limpieza del fondo del alojamiento que exige retirar la carcasa trasera es tarea de <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 4.5, 5.4.2 y 6.5.4</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3)</a> (consultado 2026-12-03).</p>
+  </div>
+  <h3>Cartucho vacío y eliminación</h3>
+  <p>Cada cartucho dispensa de forma fiable un litro. Cuando la impresora lo indica como vacío (<span class="ui">Cartridge Worn Out</span> o <span class="ui">Cartridge Dispense Error</span> con el cartucho agotado), sustitúyalo y reanude o reinicie la impresión. Para su eliminación, Formlabs describe vaciar el cartucho boca abajo, con la tapa de ventilación desenroscada, sobre un recipiente opaco; fuera de EE. UU., enjuagarlo tres veces con solvente y recoger el líquido como residuo químico; y retirar el chip como residuo electrónico. Aplique además la FDS y la normativa vigente en la ACP (<a href="#cap-4">capítulo 4</a>). Nunca vierta resina ni solvente al desagüe.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages</a>; <a href="https://formlabs.com/support/Disposing-of-resin-cartridges/">Formlabs — Disposing of resin cartridges</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s7-6">
+  <h2>7.6 Mantenimiento del cartucho</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Tareas de mantenimiento relacionadas con el cartucho</caption>
+    <thead><tr><th>Tarea</th><th>Frecuencia</th><th>Quién</th></tr></thead>
+    <tbody>
+      <tr><td>Inspeccionar la válvula de mordida (daños, resina curada)</td><td>Cada vez que cambie de cartucho y antes de insertarlo</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Agitar el cartucho</td><td>Antes de cada impresión; cada dos semanas en almacenamiento</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Proteger y limpiar el chip del cartucho</td><td>Mensual, o cuando aparezca <span class="ui">Missing Cartridge</span></td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Limpiar los contactos del alojamiento del cartucho (accesibles)</td><td>Cuando aparezca <span class="ui">Missing Cartridge</span> con un chip limpio</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Comprobar fechas de vencimiento</td><td>Al recibir y antes de instalar</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Limpiar el fondo del alojamiento con carcasa trasera retirada</td><td>Solo tras un derrame en esa zona</td><td><span class="tag nivel-srv">Servicio especializado</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartados 6.1, 6.2.1, 6.3.1 y 6.3.2</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3)</a> (consultado 2026-12-03). El calendario completo está en el <a href="#cap-26">capítulo 26</a>.</p>
+  <div class="proc" id="proc-limpiar-chip-cartucho" data-t="Limpiar el chip del cartucho">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Eliminar resina o suciedad del chip para que la impresora reconozca el cartucho.</dd>
+      <dt>Cuándo</dt><dd>En la inspección mensual o cuando la impresora no detecta el cartucho.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Bastoncillo de algodón nuevo; alcohol isopropílico limpio.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Cartucho retirado, con la ventilación cerrada y la cubierta de la válvula puesta.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Localice el chip</strong> en la parte inferior del cartucho, junto a la válvula.</p><figure class="fig" data-img="res-cartucho-chip"></figure></li>
+      <li><p><strong>Humedezca</strong> la punta del bastoncillo con un poco de IPA limpio.</p></li>
+      <li><p><strong>Frote</strong> las dos placas plateadas hasta disolver por completo la resina o la suciedad.</p></li>
+      <li><p><strong>Evite</strong> que el alcohol toque otras partes del cartucho.</p></li>
+      <li><p><strong>Deje secar</strong> el chip por completo antes de insertar el cartucho.</p></li>
+    </ol>
+    <div class="verify"><p>Las placas brillan sin restos y, al insertar el cartucho, la pantalla lo reconoce.</p></div>
+    <div class="stop"><p>Si el chip falta, está despegado o roto, o el cartucho sigue sin reconocerse con el chip limpio y otros cartuchos sí se reconocen, contacte con soporte indicando el lote.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 6.3.2</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout notice" data-t="Contactos de la impresora"><p>Al limpiar los contactos de resorte del alojamiento del cartucho o del soporte del tanque con un bastoncillo y IPA, no los doble y deje que se sequen por completo antes de imprimir.</p></div>
+  <figure class="fig" data-img="res-cartucho-chip-glosario"></figure>
+</section>
+
+<section class="sec" id="s7-7">
+  <h2>7.7 Problemas del cartucho y soluciones</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Problemas frecuentes del cartucho</caption>
+    <thead><tr><th>Problema o mensaje</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>No reconocido: <span class="ui">Missing Cartridge</span></td><td>Cartucho mal insertado; chip sucio o ausente; contactos sucios</td><td>Retire y vuelva a insertar el cartucho hasta que quede a ras de la parte trasera. Limpie el chip (<a href="#proc-limpiar-chip-cartucho">procedimiento</a>) y, si persiste, los contactos de la impresora.</td></tr>
+      <tr><td>Vacío: <span class="ui">Cartridge Dispense Error</span> o <span class="ui">Cartridge Worn Out</span></td><td>Se dispensó el litro completo</td><td>Sustituya el cartucho por uno nuevo del mismo material.</td></tr>
+      <tr><td>Poca resina: <span class="ui">Cartridge Low</span></td><td>La resina estimada no alcanza para la impresión</td><td>Cambie el cartucho antes de empezar. Puede pulsar <span class="ui">Ignore</span> (Ignorar), pero si se agota la impresora se pausa hasta insertar otro, y una pausa larga puede dejar una línea horizontal en las piezas.</td></tr>
+      <tr><td>La resina no baja (cartucho con resina)</td><td>Ventilación cerrada u obstruida; válvula sellada; firmware antiguo</td><td>Actualice el firmware; abra la ventilación; revise el interior de la tapa; afloje la tapa de ventilación; compruebe que la válvula se abre al apretarla.</td></tr>
+      <tr><td>Válvula bloqueada</td><td>La silicona se autoselló o hay resina curada en la abertura</td><td>Siga el <a href="#proc-desbloquear-valvula">procedimiento de desbloqueo</a>.</td></tr>
+      <tr><td>Ventilación cerrada</td><td>No se presionó la tapa tras insertar el cartucho</td><td>Presione la tapa de ventilación para abrirla.</td></tr>
+      <tr><td>Dispensación insuficiente o llenado interrumpido sin mensaje</td><td>Las mismas causas que la resina que no baja; sensor de nivel</td><td>Proceda como en <span class="ui">Cartridge Dispense Error</span>; si persiste, revise el error del sensor de nivel (<a href="#s8-12">sección 8.12</a>). Como último recurso, vierta manualmente una pequeña cantidad en el tanque (cartucho retirado, tapa desenroscada) sin sobrellenar.</td></tr>
+      <tr><td>Derrame al manipular</td><td>Ventilación abierta al retirar; válvula sin cubierta</td><td>Limpie con papel absorbente y agua y jabón (estantes) o IPA (superficies de trabajo); deseche los residuos según la FDS.</td></tr>
+      <tr><td>Fuga por la válvula o la falda</td><td>Válvula dañada, suelta o ausente; cartucho golpeado</td><td>Deje de usarlo de inmediato; colóquelo en una bolsa de plástico; contacte con soporte con fotos y el lote.</td></tr>
+      <tr><td>Resina incorrecta: <span class="ui">Cartridge Warning</span> o <span class="ui">Resin Tank and Cartridge Warning</span></td><td>El cartucho no coincide con el tanque o con el archivo</td><td>Retire el cartucho y coloque el del material correcto (<a href="#cap-11">capítulo 11</a>).</td></tr>
+      <tr><td>Resina vencida: <span class="ui">Cartridge Error</span></td><td>Cartucho antiguo vencido (lectura del chip)</td><td>Compruebe las fechas; si está vencido, deséchelo; si no, contacte con soporte.</td></tr>
+      <tr><td>Advertencia de identificación: <span class="ui">Cartridge Incompatible</span></td><td>Ajustes personalizados con cartuchos anteriores a 2021</td><td>Compruebe las fechas; si está vencido, deséchelo; si no, contacte con soporte.</td></tr>
+      <tr><td>Contaminación de la resina</td><td>Resina devuelta al cartucho, cartucho abierto o mezcla de materiales</td><td>No lo use para piezas de trabajo; consulte al responsable y elimínelo según la FDS.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages</a>; <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartado 7.4.1</a> (consultado 2026-12-03). Lista completa de mensajes: <a href="#cap-31">capítulo 31</a>.</p>
+
+  <div class="proc" id="proc-desbloquear-valvula" data-t="Desbloquear la válvula de mordida">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Recuperar el flujo de resina de una válvula autosellada o con resina curada en la abertura, sin dañarla.</dd>
+      <dt>Cuándo</dt><dd>Cuando el cartucho tiene resina pero no dispensa y la ventilación está abierta.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente; espátula de plástico de esquinas redondeadas (o la punta de las pinzas del Finish Kit o de la Form Wash, según el manual).</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Superficie cubierta con papel absorbente.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Cierre</strong> la tapa de ventilación.</p></li>
+      <li><p><strong>Retire</strong> el cartucho de la impresora.</p></li>
+      <li><p><strong>Dele la vuelta</strong> sobre el papel absorbente para inspeccionar la válvula.</p></li>
+      <li><p><strong>Apriete</strong> la válvula varias veces con los dedos (con guantes) para romper el sellado.</p></li>
+      <li><p><strong>Presione con cuidado</strong> la abertura con la esquina redondeada de una espátula de plástico si no se abre al apretarla. El manual de la Form 3+ indica como alternativa la punta de las pinzas del Finish Kit o de la Form Wash.</p></li>
+      <li><p><strong>Limpie</strong> la resina que haya salido y reinstale el cartucho con la ventilación abierta.</p></li>
+    </ol>
+    <div class="verify"><p>La válvula se abre al apretarla y el tanque se llena sin <span class="ui">Cartridge Dispense Error</span>.</p></div>
+    <div class="stop"><p>No perfore, corte ni retire la válvula, ni introduzca objetos afilados. Si sigue cerrada, contacte con soporte de Formlabs o con el distribuidor y adjunte fotografías de la válvula y el lote.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 7.4.1</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout acp" data-t="Herramienta preferida"><p>Las dos fuentes oficiales difieren en la herramienta. El laboratorio usa primero la esquina redondeada de una espátula de plástico (artículo web), porque es menos probable que dañe la silicona; recurra a las pinzas solo si no hay espátula, sin introducir la punta más de lo necesario.</p></div>
+</section>
+
+<section class="sec" id="s7-8">
+  <h2>7.8 Lo que nunca debe hacerse con un cartucho</h2>
+  <div class="callout danger" data-t="Prohibido"><p>No perfore el cartucho. No fuerce ni retire la válvula de mordida. No rellene el cartucho ni vierta en él resina del tanque o de otro envase. No use un cartucho con la válvula dañada, suelta o ausente. No lo guarde dentro de la impresora. Estas acciones pueden provocar derrames que dañan gravemente la impresora y contaminar la resina.</p></div>
+  <ul>
+    <li>No retire ni cubra la etiqueta de lote y vencimiento; coloque la etiqueta del laboratorio en otra zona (<a href="#cap-11">capítulo 11</a>).</li>
+    <li>No aplique alcohol isopropílico en el cuerpo del cartucho: solo en las placas del chip.</li>
+    <li>No deje el cartucho al sol ni en lugares calurosos.</li>
+    <li>No use cartuchos de la Form 4 ni de otras impresoras en la Form 3+.</li>
+  </ul>
+</section>

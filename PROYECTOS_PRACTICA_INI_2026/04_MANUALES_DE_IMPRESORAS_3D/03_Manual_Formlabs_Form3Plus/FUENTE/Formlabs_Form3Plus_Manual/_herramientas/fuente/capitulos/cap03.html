@@ -1,0 +1,611 @@
+<!--meta {"n": 3, "id": "componentes", "titulo": "Identificación de componentes", "resumen": "Mapa completo de la Form 3+: componentes exteriores, panel posterior, plataforma y eje Z, tanque, mezclador, dispensación, calentamiento, sistema óptico y cartucho, con su ubicación, función, problemas frecuentes, mantenimiento y precauciones.", "nivel": "Todos", "icon": "cube"} -->
+
+<section class="sec" id="s3-1">
+  <h2>3.1 Cómo usar este capítulo</h2>
+  <p>Antes de operar la impresora conviene reconocer cada pieza por su nombre. Los mensajes de la pantalla, los artículos de soporte de Formlabs y PreForm usan los nombres en inglés; aquí encontrará el nombre en español, el nombre original y, para cada componente, su <strong>ubicación</strong>, su <strong>función</strong>, por qué es <strong>importante</strong>, los <strong>problemas frecuentes</strong> documentados, el <strong>mantenimiento</strong> que le corresponde y las <strong>precauciones</strong>.</p>
+  <p>En la versión HTML, el visor interactivo muestra la impresora en ocho vistas (frontal, lateral con la cubierta abierta, posterior, interior, cavidad sin tanque, conjunto de la LPU, cartucho y cara inferior del cartucho). Toque un punto para ver la ficha del componente.</p>
+  <div class="module-embed" data-mod="visor-componentes"></div>
+  <figure class="fig" data-img="eq-form3-componentes-qsg"></figure>
+  <h3>Convenciones de orientación</h3>
+  <ul>
+    <li><strong>Frente</strong>: el lado de la pantalla táctil y el logotipo.</li>
+    <li><strong>Parte posterior</strong>: el lado de los puertos y del conector de alimentación. La torre Z y el cartucho están en la mitad posterior.</li>
+    <li><strong>Izquierda y derecha</strong>: siempre vistas desde el frente. La LPU se desplaza de izquierda a derecha (eje X); la plataforma sube y baja (eje Z).</li>
+  </ul>
+  <h3>Quién puede intervenir cada componente</h3>
+  <div class="grid c3">
+    <div class="card"><h4><span class="tag nivel-op">Operador</span></h4><p>Componentes que se manipulan en el uso diario: cubierta, pantalla, plataforma, tanque, mezclador y cartucho. Limpieza exterior e inspección visual.</p></div>
+    <div class="card"><h4><span class="tag nivel-tec">Técnico capacitado</span></h4><p>Tareas de mantenimiento documentadas por Formlabs que requieren preparación: limpieza de la ventana óptica, inspección y lubricación de los husillos, limpieza de contactos y de la bandeja de goteo.</p></div>
+    <div class="card"><h4><span class="tag nivel-srv">Servicio especializado</span></h4><p>Todo lo que exige retirar carcasas o intervenir electrónica u óptica interna: placa base, fuente de alimentación, láser, interior de la LPU, ventiladores, calentador y cableado.</p></div>
+  </div>
+  <div class="callout warning" data-t="No abra la impresora"><p>Formlabs indica que solo deben abrir la impresora o examinar sus componentes internos los usuarios que cuenten con la asistencia de Formlabs o de un proveedor de servicios certificado. Un desmontaje no autorizado puede dañar el equipo y anular la garantía. Desconecte el cable de alimentación antes de cualquier tarea de mantenimiento: las piezas móviles y los husillos pueden causar aplastamiento o enredo.</p></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §2.3, §6 y §7.5</a>; <a href="https://formlabs.com/support/Quick-Start-Guide-Form3/">Formlabs — Quick Start Guide (Form 3/Form 3B)</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-2">
+  <h2>3.2 Arquitectura general</h2>
+  <p>La Form 3+ se organiza en seis subsistemas que trabajan juntos en cada capa:</p>
+  <ol>
+    <li><strong>Movimiento vertical (eje Z)</strong>: la torre Z, situada atrás, contiene el husillo que sube y baja el carril y la plataforma.</li>
+    <li><strong>Recipiente de resina</strong>: el tanque, con su película flexible en el fondo, descansa en el soporte del tanque, que la tensa.</li>
+    <li><strong>Alimentación de resina</strong>: el cartucho, colocado en la parte superior de la torre, dispensa resina a la canaleta del tanque; el flotador y el sensor de nivel regulan la cantidad.</li>
+    <li><strong>Sistema óptico</strong>: la LPU, bajo el tanque, recorre el eje X; su láser cura la resina a través de la ventana óptica y de la película.</li>
+    <li><strong>Control térmico</strong>: un calentador y un ventilador en la torre llevan aire caliente al tanque.</li>
+    <li><strong>Control y seguridad</strong>: placa base, pantalla táctil, conectividad y sensores (incluido el interbloqueo de la cubierta, que apaga el láser al abrirla).</li>
+  </ol>
+  <figure class="fig diagram" data-t="Ilustración: subsistemas de la Form 3+">
+    <svg viewBox="0 0 760 450" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <defs>
+        <marker id="c3-ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z" fill="#48515C"/></marker>
+        <marker id="c3-am" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#B26A00"/></marker>
+      </defs>
+      <rect width="760" height="450" fill="#FFFFFF"/>
+      <!-- cubierta -->
+      <path d="M70 290 L70 70 Q70 40 100 40 L460 40 Q490 40 490 70 L490 290 Z" fill="#F26B1D" opacity="0.18" stroke="#F26B1D" stroke-width="2"/>
+      <!-- torre Z -->
+      <rect x="240" y="58" width="80" height="232" fill="#E0E4E9" stroke="#48515C" stroke-dasharray="5 4"/>
+      <line x1="280" y1="66" x2="280" y2="226" stroke="#48515C" stroke-width="3" stroke-dasharray="2 3"/>
+      <text x="246" y="76" fill="#48515C" font-size="11">Torre Z</text>
+      <!-- cartucho -->
+      <rect x="330" y="56" width="54" height="66" rx="6" fill="#B26A00" opacity="0.85"/>
+      <text x="357" y="94" text-anchor="middle" fill="#FFFFFF" font-size="11">Cartucho</text>
+      <path d="M384 112 Q430 150 412 228" fill="none" stroke="#B26A00" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#c3-am)"/>
+      <!-- carril y plataforma -->
+      <rect x="252" y="128" width="56" height="20" fill="#7F8A96"/>
+      <rect x="168" y="148" width="224" height="14" fill="#48515C"/>
+      <rect x="246" y="162" width="68" height="56" fill="#E8F1FA" stroke="#0B4F8C"/>
+      <text x="280" y="194" text-anchor="middle" fill="#0B4F8C" font-size="11">Pieza</text>
+      <path d="M210 74 L210 136" stroke="#48515C" stroke-width="2" marker-start="url(#c3-ar)" marker-end="url(#c3-ar)"/>
+      <text x="196" y="110" fill="#48515C" font-weight="bold">Z</text>
+      <!-- tanque -->
+      <rect x="138" y="226" width="284" height="56" rx="4" fill="none" stroke="#0B4F8C" stroke-width="2"/>
+      <rect x="140" y="246" width="280" height="34" fill="#F26B1D" opacity="0.35"/>
+      <line x1="138" y1="282" x2="422" y2="282" stroke="#0B4F8C" stroke-width="4"/>
+      <rect x="150" y="254" width="34" height="20" rx="3" fill="#0B8F61"/>
+      <!-- LPU -->
+      <rect x="226" y="302" width="108" height="40" rx="4" fill="#0B4F8C"/>
+      <text x="280" y="327" text-anchor="middle" fill="#FFFFFF">LPU</text>
+      <circle cx="244" cy="296" r="5" fill="#48515C"/><circle cx="316" cy="296" r="5" fill="#48515C"/>
+      <line x1="280" y1="302" x2="280" y2="284" stroke="#C0392B" stroke-width="3"/>
+      <path d="M150 322 L214 322" stroke="#48515C" stroke-width="2" marker-start="url(#c3-ar)" marker-end="url(#c3-ar)"/>
+      <text x="176" y="314" fill="#48515C" font-weight="bold">X</text>
+      <line x1="84" y1="352" x2="476" y2="352" stroke="#48515C" stroke-width="3" stroke-dasharray="2 3"/>
+      <!-- base -->
+      <rect x="70" y="362" width="420" height="60" rx="8" fill="#48515C"/>
+      <rect x="244" y="374" width="72" height="34" rx="3" fill="#0B4F8C"/>
+      <text x="280" y="396" text-anchor="middle" fill="#FFFFFF" font-size="11">Pantalla</text>
+      <!-- etiquetas -->
+      <g font-size="12" fill="#48515C">
+        <line x1="490" y1="52" x2="540" y2="52" stroke="#48515C"/><text x="546" y="56">1 Cubierta (interbloqueo)</text>
+        <line x1="384" y1="80" x2="540" y2="84" stroke="#48515C"/><text x="546" y="88">2 Cartucho (1 L)</text>
+        <line x1="320" y1="116" x2="540" y2="116" stroke="#48515C"/><text x="546" y="120">3 Torre Z y husillo Z</text>
+        <line x1="392" y1="155" x2="540" y2="150" stroke="#48515C"/><text x="546" y="154">4 Carril y plataforma</text>
+        <line x1="422" y1="200" x2="540" y2="184" stroke="#B26A00"/><text x="546" y="188" fill="#B26A00">5 Dispensación a la canaleta</text>
+        <line x1="422" y1="250" x2="540" y2="218" stroke="#48515C"/><text x="546" y="222">6 Tanque y película</text>
+        <line x1="184" y1="262" x2="140" y2="262" stroke="#0B8F61"/><text x="76" y="266" fill="#0B8F61" font-size="11">7 Mezclador</text>
+        <line x1="334" y1="300" x2="540" y2="252" stroke="#48515C"/><text x="546" y="256">8 Ventana óptica y rodillos</text>
+        <line x1="334" y1="330" x2="540" y2="286" stroke="#48515C"/><text x="546" y="290">9 LPU (láser 405 nm)</text>
+        <line x1="476" y1="352" x2="540" y2="320" stroke="#48515C"/><text x="546" y="324">10 Husillo X</text>
+        <line x1="316" y1="392" x2="540" y2="356" stroke="#48515C"/><text x="546" y="360">11 Pantalla y base</text>
+      </g>
+      <text x="546" y="400" fill="#48515C" font-size="11">Esquema frontal simplificado.</text>
+      <text x="546" y="416" fill="#48515C" font-size="11">La torre y el cartucho están</text>
+      <text x="546" y="432" fill="#48515C" font-size="11">detrás del tanque.</text>
+    </svg>
+    <figcaption>Ilustración propia: esquema simplificado de los subsistemas de la Form 3+ (no está a escala; la torre Z y el cartucho están detrás del tanque).</figcaption>
+  </figure>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §5.2.4 y glosario</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-3">
+  <h2>3.3 Componentes exteriores</h2>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-form3plus-hero"></figure>
+    <figure class="fig" data-img="eq-gl-carcasas"></figure>
+  </div>
+
+  <h3>Cubierta naranja (<em>Cover</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Parte superior de la impresora; se abre girando hacia arriba y hacia atrás.</dd>
+    <dt>Función</dt><dd>Funda de material naranja resistente que evita la exposición del usuario al láser e impide que la luz ambiental cure la resina. Lleva los imanes del interbloqueo.</dd>
+    <dt>Importancia</dt><dd>Es parte del sistema de protección láser: si la cubierta está abierta, la pantalla muestra «Cover open» y el láser se desactiva.</dd>
+    <dt>Problemas frecuentes</dt><dd>Restos de resina, rayones y grietas. Una grieta que deje pasar la luz obliga a sustituir la cubierta.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección visual cada 3 meses; limpieza con paño de microfibras no abrasivo y agua jabonosa o limpiacristales (<a href="#cap-25">capítulo 25</a>).</dd>
+    <dt>Precauciones</dt><dd>No la abra hasta que la pantalla indique que la impresión terminó. No apoye objetos sobre ella ni la use como superficie de trabajo. Para trasladar la impresora, consulte el <a href="#s5-3">apartado 5.3</a>.</dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-cubierta"></figure>
+
+  <h3>Pantalla táctil (<em>Touchscreen</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Frente de la impresora, en la carcasa frontal, bajo la cubierta.</dd>
+    <dt>Función</dt><dd>Interfaz LCD capacitiva de 5.5 in que muestra la información de impresión, los ajustes y los mensajes de error.</dd>
+    <dt>Importancia</dt><dd>Es la interfaz para iniciar trabajos, confirmar la plataforma, nivelar, conectar a la red y ejecutar las herramientas de mantenimiento (<a href="#cap-6">capítulo 6</a>).</dd>
+    <dt>Problemas frecuentes</dt><dd>Restos de resina por tocarla con guantes sucios.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección cada 3 meses; limpieza con paño de microfibras y limpiacristales.</dd>
+    <dt>Precauciones</dt><dd>Quítese o cambie los guantes contaminados antes de tocar la pantalla.</dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-pantalla-tactil"></figure>
+
+  <h3>Luces de estado y logotipo iluminado</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Frente de la impresora. El manual muestra dos luces de estado; el blog técnico de Formlabs menciona dos indicadores LED y un altavoz.</dd>
+    <dt>Función</dt><dd>Indican el estado de la impresora y se iluminan al detectar el tanque, la plataforma o el cartucho.</dd>
+    <dt>Importancia</dt><dd>Permiten ver de lejos si la impresora necesita atención.</dd>
+    <dt>Problemas frecuentes</dt><dd>Formlabs no publica una tabla de colores; el significado se consulta en los mensajes de la pantalla.</dd>
+    <dt>Mantenimiento</dt><dd>Ninguno específico.</dd>
+    <dt>Precauciones</dt><dd><span class="tag verificar">Pendiente de confirmar</span> la ubicación exacta de cada luz y sus colores en el equipo del laboratorio (foto pendiente al final de este capítulo).</dd>
+  </dl>
+
+  <h3>Carcasas (<em>Shells</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Cinco cubiertas: posterior (plástico), laterales izquierda y derecha (metal), superior (plástico, rodea el tanque bajo la cubierta naranja) y frontal (plástico, sostiene el conjunto de la pantalla).</dd>
+    <dt>Función</dt><dd>Protegen los componentes internos: electrónica, LPU, ventiladores y fuente de alimentación.</dd>
+    <dt>Importancia</dt><dd>Forman la barrera física con las partes eléctricas y ópticas.</dd>
+    <dt>Problemas frecuentes</dt><dd>Restos de resina y golpes.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección cada 3 meses; limpieza de restos con agua jabonosa y papel absorbente.</dd>
+    <dt>Precauciones</dt><dd>Solo se retiran con la autorización de Formlabs o de un proveedor de servicios certificado y con la impresora desconectada. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+
+  <h3>Torre Z (bastidor vertical)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Torre vertical en la parte posterior de la impresora, detrás del tanque.</dd>
+    <dt>Función</dt><dd>Sirve de soporte a muchas piezas: guía la subida y bajada de la plataforma (eje Z) y rodea el cartucho, el calentador y el mecanismo de dispensación.</dd>
+    <dt>Importancia</dt><dd>De su rigidez depende la alineación entre la plataforma y el tanque.</dd>
+    <dt>Problemas frecuentes</dt><dd>Restos de resina en el husillo o en las rejillas.</dd>
+    <dt>Mantenimiento</dt><dd>Ver husillo Z en el <a href="#s3-5">apartado 3.5</a>.</dd>
+    <dt>Precauciones</dt><dd>No introduzca las manos mientras la plataforma se mueve.</dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-torre-z"></figure>
+
+  <h3>Base y pies niveladores (<em>Leveling feet</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Un pie de goma roscado en cada esquina inferior.</dd>
+    <dt>Función</dt><dd>Apoyan la impresora y permiten nivelarla con el disco de nivelación cuando la pantalla lo solicita.</dd>
+    <dt>Importancia</dt><dd>Si la impresora no está nivelada, la resina puede salirse del tanque y la precisión se resiente; la impresora no imprime hasta quedar nivelada.</dd>
+    <dt>Problemas frecuentes</dt><dd>Mensaje de impresora inclinada tras moverla o si la mesa no es firme. La impresora se envía con los pies completamente retraídos y su altura solo se puede subir durante la configuración inicial.</dd>
+    <dt>Mantenimiento</dt><dd>Nivelación desde la pantalla (<a href="#proc-nivelar-impresora">procedimiento de nivelación</a>).</dd>
+    <dt>Precauciones</dt><dd>Los cuatro pies deben apoyar sobre una superficie sólida. No calce la impresora con objetos.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-pies-niveladores"></figure>
+    <figure class="fig" data-img="eq-disco-nivelacion-girar"></figure>
+  </div>
+
+  <h3>Ubicación del cartucho</h3>
+  <p>El cartucho se inserta desde arriba en una abertura de la parte posterior de la impresora, dentro de la torre Z; con la cubierta cerrada, solo quedan a la vista su parte superior, el mango y la tapa de ventilación. Sus componentes se describen en el <a href="#s3-10">apartado 3.10</a>.</p>
+  <figure class="fig" data-img="eq-cartucho-instalado"></figure>
+
+  <h3>Ventilación del equipo</h3>
+  <p>Según el glosario oficial, un ventilador calefactor lleva aire del calentador al tanque, y unos ventiladores de refrigeración extraen el aire caliente para alejarlo de la electrónica. Formlabs pide no cubrir la impresora con embalajes, fundas ni cubiertas durante la impresión, porque el aislamiento puede dañar la LPU.</p>
+  <div class="callout verificar" data-t="Rejillas exteriores"><p>Las fuentes consultadas no indican dónde están las tomas y salidas de aire exteriores. <span class="tag verificar">Pendiente de confirmar</span> mediante inspección visual del equipo del laboratorio (sin retirar carcasas). Mientras tanto, deje libres todos los lados de la impresora.</p></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §2.4, §3.1.1, §4.3.2, §6.4 y glosario</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a>; <a href="https://formlabs.com/blog/form-3-form-2-3d-printer-comparison/">Formlabs — Form 3+ vs. Form 2</a>; <a href="https://formlabs.com/support/Receiving-Your-Form-3/">Formlabs — Receiving and unboxing your Form 3/Form 3B</a>; <a href="https://formlabs.com/support/Leveling-Formlabs-SLA-printers/">Formlabs — Leveling Formlabs SLA printers</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-4">
+  <h2>3.4 Panel posterior: puertos, alimentación y etiquetas</h2>
+  <figure class="fig" data-img="eq-puerto-alimentacion"></figure>
+  <div class="table-wrap"><table class="t">
+    <caption>Elementos del panel posterior</caption>
+    <thead><tr><th>Elemento</th><th>Ubicación</th><th>Función</th><th>Precauciones</th></tr></thead>
+    <tbody>
+      <tr><td>Puerto Ethernet (RJ-45)</td><td>Lado izquierdo del panel (visto desde atrás), encima del USB</td><td>Conexión a la red local 10/100/1000 Mbit/s.</td><td>Cable no incluido; mínimo Cat5 (Cat5e o Cat6 para 1000BASE-T). Siga las políticas de TI.</td></tr>
+      <tr><td>Puerto USB</td><td>Debajo del puerto Ethernet</td><td>Conexión directa a un computador cercano; cable incluido.</td><td>Se puede usar aunque la impresora también esté en la LAN.</td></tr>
+      <tr><td>Botón de reinicio</td><td>Debajo del puerto USB</td><td>Restablece los ajustes de fábrica.</td><td>Borra registros de diagnóstico, ajustes, trabajos y redes. Úselo solo si el soporte de Formlabs lo indica (<a href="#s6-12">apartado 6.12</a>).</td></tr>
+      <tr><td>Etiqueta de nombre de serie</td><td>Panel posterior</td><td>Identifica la unidad con un nombre del tipo AdjetivoAnimal; también aparece en la pantalla.</td><td>Anótelo en el registro del equipo; lo pide el soporte.</td></tr>
+      <tr><td>Etiqueta de modelo y normativa</td><td>Panel posterior</td><td>Modelo, datos eléctricos nominales y marcas de conformidad.</td><td>No la retire ni la cubra.</td></tr>
+      <tr><td>Conector de alimentación</td><td>Extremo derecho del panel (visto desde atrás)</td><td>Entrada de red 100–240 V~; la impresora se enciende al conectar el cable.</td><td>Use el cable suministrado y un tomacorriente con tierra.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-puertos-traseros"></figure>
+    <figure class="fig" data-img="eq-conexion-alimentacion"></figure>
+  </div>
+  <div class="callout notice" data-t="Sin interruptor de encendido documentado"><p>El manual indica que la impresora se inicia automáticamente al conectar el cable y que, para apagarla por completo, hay que desconectar el cable. No busque ni accione otros elementos del panel para encenderla.</p></div>
+  <div class="callout verificar" data-t="Datos de la etiqueta"><p>El contenido exacto de la etiqueta de modelo de la unidad del laboratorio (modelo, valores eléctricos y fecha) debe registrarse con la foto pendiente <code>lab-eq-etiqueta-serie</code>. <span class="tag verificar">Pendiente de confirmar</span>.</p></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §1.2.1, §4.4, §5.2.2, §7.2 y glosario</a>; <a href="https://formlabs.com/support/Connecting-Formlabs-SLA-printers/">Formlabs — Connecting Formlabs SLA printers</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-5">
+  <h2>3.5 Plataforma de impresión y eje Z</h2>
+
+  <h3>Plataforma de impresión (<em>Build Platform</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Sobre el tanque, enganchada al carril de la torre Z.</dd>
+    <dt>Función</dt><dd>Superficie de aluminio a la que se adhieren las piezas; baja hasta la película y sube capa a capa.</dd>
+    <dt>Importancia</dt><dd>Su limpieza y su correcta fijación determinan la adherencia de la primera capa.</dd>
+    <dt>Problemas frecuentes</dt><dd>Resina curada o restos sobre la superficie; plataforma mal asentada o no detectada. Con el tiempo se raya al retirar piezas: según Formlabs, esos arañazos ayudan a la adherencia.</dd>
+    <dt>Mantenimiento</dt><dd>Limpieza después de cada impresión (<a href="#cap-10">capítulo 10</a>).</dd>
+    <dt>Precauciones</dt><dd>Use guantes; la superficie puede tener resina líquida. Las herramientas de retirada tienen bordes afilados: oriéntelas en sentido contrario a usted.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-plataforma"></figure>
+    <figure class="fig" data-img="eq-gl-cierre-plataforma"></figure>
+  </div>
+
+  <h3>Cierre (palanca de bloqueo) de la plataforma (<em>Build platform lock</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Sobre la plataforma, en el carril.</dd>
+    <dt>Función</dt><dd>Palanca que fija la plataforma en su posición. Se levanta para insertar o retirar la plataforma y se baja para asegurarla.</dd>
+    <dt>Importancia</dt><dd>Una plataforma suelta desplaza la referencia Z y puede causar fallos de adherencia o capas desalineadas.</dd>
+    <dt>Problemas frecuentes</dt><dd>Palanca que no queda bajada; resina curada en el mecanismo.</dd>
+    <dt>Mantenimiento</dt><dd>Mantenerlo limpio. Dentro del carril hay un resorte que permite el movimiento del cierre.</dd>
+    <dt>Precauciones</dt><dd>Los tres tornillos de regulación ajustan la tensión del cierre. Formlabs aconseja contactar con soporte antes de tocarlos, porque un ajuste incorrecto puede dañar la máquina. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-tornillos-cierre"></figure>
+
+  <h3>Carril de la plataforma (brazo de soporte, <em>Build platform carriage</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Brazo metálico que sale de la torre Z hacia el frente.</dd>
+    <dt>Función</dt><dd>Soporte sobre el que se desliza y se bloquea la plataforma; lo mueve el husillo Z.</dd>
+    <dt>Importancia</dt><dd>Transmite el movimiento vertical con precisión.</dd>
+    <dt>Problemas frecuentes</dt><dd>Goteos de resina desde la plataforma.</dd>
+    <dt>Mantenimiento</dt><dd>Limpieza de restos con papel absorbente e IPA, con la impresora desconectada.</dd>
+    <dt>Precauciones</dt><dd>No fuerce el carril a mano con la impresora encendida.</dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-carril-plataforma"></figure>
+
+  <h3>Sensor de la plataforma y placa de fin de carrera</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>En el eje Z, en la torre.</dd>
+    <dt>Función</dt><dd>Al insertar la plataforma se activa un interruptor de fin de carrera que confirma que está en su sitio. Una placa con dos sensores ópticos detecta cuándo el carril llega a la parte superior de la torre y cuándo hay plataforma instalada.</dd>
+    <dt>Importancia</dt><dd>La impresora no inicia un trabajo si no detecta la plataforma; la posición superior sirve de referencia del eje Z.</dd>
+    <dt>Problemas frecuentes</dt><dd>Plataforma no detectada por estar mal insertada o por restos en la zona de contacto.</dd>
+    <dt>Mantenimiento</dt><dd>Inserción correcta y limpieza de la zona accesible.</dd>
+    <dt>Precauciones</dt><dd>No intente puentear ni ajustar los sensores. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-sensor-plataforma"></figure>
+    <figure class="fig" data-img="eq-gl-placa-fin-carrera"></figure>
+  </div>
+
+  <h3>Husillo del eje Z (tornillo guía, <em>Z lead screw</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Varilla roscada vertical dentro de la torre Z, visible por su abertura frontal.</dd>
+    <dt>Función</dt><dd>Controla el movimiento vertical del carril de la plataforma.</dd>
+    <dt>Importancia</dt><dd>De su estado depende la regularidad del espesor de capa.</dd>
+    <dt>Problemas frecuentes</dt><dd>Falta de lubricante, restos u objetos extraños en la rosca y ruidos intermitentes durante la impresión.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección cada 3 meses y lubricación con grasa de litio cuando falte lubricante o haya ruidos (<a href="#cap-25">capítulo 25</a>). <span class="tag nivel-tec">Técnico capacitado</span></dd>
+    <dt>Precauciones</dt><dd>Desconecte la impresora antes de tocarlo: riesgo de aplastamiento o enredo. Use guantes limpios.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-husillo-z"></figure>
+    <figure class="fig" data-img="lab-eq-eje-z"></figure>
+  </div>
+
+  <h3>Guías y motor del eje Z</h3>
+  <p>El manual y el glosario oficial describen la torre, el husillo y el carril, pero no publican el tipo de guías lineales ni de motor del eje Z. Son componentes internos sin mantenimiento asignado al usuario. <span class="tag verificar">Pendiente de confirmar</span> con el soporte de Formlabs si se necesita esta información para una reparación. <span class="tag nivel-srv">Servicio especializado</span></p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §3.1.2, §4.3.4, §6.4.5 y glosario</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-6">
+  <h2>3.6 Tanque de resina y soporte del tanque</h2>
+  <p>Esta sección identifica las piezas. El uso, la vida útil, las versiones y la limpieza del tanque se desarrollan en el <a href="#cap-8">capítulo 8</a>.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-tanque"></figure>
+    <figure class="fig" data-img="eq-gl-pelicula-tanque"></figure>
+  </div>
+
+  <h3>Tanque de resina (<em>Resin Tank</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>En el centro de la cavidad, sobre el soporte del tanque y debajo de la plataforma.</dd>
+    <dt>Función</dt><dd>Recipiente que contiene la resina que llega del cartucho. La resina se cura sobre la plataforma cuando el láser atraviesa la película del fondo.</dd>
+    <dt>Importancia</dt><dd>Es un consumible: su estado determina la calidad de cada impresión.</dd>
+    <dt>Problemas frecuentes</dt><dd>Resina curada en la película, restos de impresiones fallidas, perforaciones, cortes o hendiduras y desgaste.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección antes de cada impresión (interior) y mensual (exterior); sustitución cuando el desgaste afecta a la calidad.</dd>
+    <dt>Precauciones</dt><dd>Manténgalo nivelado con las dos manos: la resina puede derramarse si se inclina más de 5–10°. No use herramientas metálicas ni afiladas dentro del tanque; use solo la herramienta para el tanque.</dd>
+  </dl>
+
+  <h3>Película protectora (<em>Tank film</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Fondo del tanque.</dd>
+    <dt>Función</dt><dd>Película resistente de doble capa; las piezas se forman en el espacio lleno de resina entre la película y la plataforma. En la tecnología LFS se flexiona para despegar cada capa con poca fuerza.</dd>
+    <dt>Importancia</dt><dd>La calidad de las piezas depende de que esté limpia, tensa y sin daños.</dd>
+    <dt>Problemas frecuentes</dt><dd>Huellas en la cara inferior (obstruyen la trayectoria óptica), arañazos y resina curada adherida.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección y limpieza según el <a href="#cap-8">capítulo 8</a>.</dd>
+    <dt>Precauciones</dt><dd>No toque la cara inferior del tanque con los dedos.</dd>
+  </dl>
+
+  <h3>Marco, asas y canaleta del tanque</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Paredes laterales del tanque con un asa de plástico a cada lado; la canaleta está en la parte posterior, bajo el orificio dosificador del cartucho.</dd>
+    <dt>Función</dt><dd>Las paredes laterales se acoplan a los raíles del soporte; las asas sirven para insertar, retirar y transportar el tanque; la canaleta recibe la resina del cartucho.</dd>
+    <dt>Importancia</dt><dd>Un tanque mal asentado no se detecta o no tensa bien la película.</dd>
+    <dt>Problemas frecuentes</dt><dd>Resina seca en la canaleta o en las paredes laterales.</dd>
+    <dt>Mantenimiento</dt><dd>Limpieza exterior según el <a href="#cap-8">capítulo 8</a>.</dd>
+    <dt>Precauciones</dt><dd>Sujete siempre el tanque por las asas.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-asas-tanque"></figure>
+    <figure class="fig" data-img="eq-gl-canaleta-tanque"></figure>
+  </div>
+
+  <h3>Chip de identificación del tanque y contenedor</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>El chip EEPROM está en la parte inferior del marco del tanque. El contenedor con tapa es la caja de almacenamiento que acompaña a cada tanque.</dd>
+    <dt>Función</dt><dd>El chip identifica el tanque y el tipo de resina que contiene. El contenedor protege el tanque de la luz y del polvo cuando está fuera de la impresora.</dd>
+    <dt>Importancia</dt><dd>Gracias al chip, la impresora empareja el tanque con el cartucho correcto.</dd>
+    <dt>Problemas frecuentes</dt><dd>La resina curada o la contaminación en el chip impiden identificar el tanque.</dd>
+    <dt>Mantenimiento</dt><dd>Revisión mensual; limpieza con bastoncillo de algodón y alcohol isopropílico limpio, dejando secar por completo.</dd>
+    <dt>Precauciones</dt><dd>Evite que el chip entre en contacto con resina líquida.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-chip-tanque"></figure>
+    <figure class="fig" data-img="eq-gl-contenedor-tanque"></figure>
+  </div>
+
+  <h3>Soporte del tanque y raíles (<em>Tank carrier</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Conjunto bajo la carcasa superior, alrededor de la cavidad del tanque.</dd>
+    <dt>Función</dt><dd>Sostiene el tanque y tensa la película. Alberga el tensor de la película, el sensor de nivel, los contactos de detección del tanque, los enganches del tanque y los sensores de bloqueo de la cubierta. Sus raíles laterales sujetan las paredes del tanque y tiran de ellas durante la impresión.</dd>
+    <dt>Importancia</dt><dd>De él dependen el asiento del tanque, la tensión de la película y la detección del tanque.</dd>
+    <dt>Problemas frecuentes</dt><dd>Resina derramada en los raíles o en los contactos.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección visual y limpieza de derrames lo antes posible.</dd>
+    <dt>Precauciones</dt><dd>No desmonte el soporte. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-soporte-tanque"></figure>
+    <figure class="fig" data-img="eq-soporte-tanque-rieles"></figure>
+  </div>
+
+  <h3>Tensor de la película (<em>Film tensioner</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Dentro del soporte del tanque.</dd>
+    <dt>Función</dt><dd>Un motor tira hacia fuera de las paredes laterales del tanque para que la película quede tensa.</dd>
+    <dt>Importancia</dt><dd>Una película tensa es indispensable para el despegue suave de cada capa.</dd>
+    <dt>Problemas frecuentes</dt><dd>No se documentan fallos específicos para el operador.</dd>
+    <dt>Mantenimiento</dt><dd>Ninguno para el operador.</dd>
+    <dt>Precauciones</dt><dd>Interno. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-tensor-pelicula"></figure>
+
+  <h3>Contactos de detección del tanque (<em>Tank spring fingers</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Parte posterior izquierda del soporte del tanque.</dd>
+    <dt>Función</dt><dd>Contactos eléctricos que leen el chip del tanque para detectar su presencia y comunicar el tipo de resina.</dd>
+    <dt>Importancia</dt><dd>Sin buena lectura, la impresora no reconoce el tanque.</dd>
+    <dt>Problemas frecuentes</dt><dd>Resina curada o contaminación sobre los contactos; contactos doblados.</dd>
+    <dt>Mantenimiento</dt><dd>Revisión mensual; limpieza con bastoncillo e IPA limpio sin doblarlos. <span class="tag nivel-tec">Técnico capacitado</span></dd>
+    <dt>Precauciones</dt><dd>Deje secar el IPA por completo antes de imprimir.</dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-contactos-tanque"></figure>
+
+  <h3>Imanes y sensores de bloqueo de la cubierta (<em>Interlock</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Imanes en la cubierta; sensores de bloqueo en el soporte del tanque.</dd>
+    <dt>Función</dt><dd>El sensor detecta los imanes para saber si la cubierta está cerrada. Con la cubierta abierta aparece «Cover open» y el láser se desactiva.</dd>
+    <dt>Importancia</dt><dd>Es la protección láser principal: si se altera o falla, existe riesgo de exposición a radiación láser de clase 3B.</dd>
+    <dt>Problemas frecuentes</dt><dd>Mensaje «Cover open» con la cubierta cerrada (cubierta mal asentada u obstruida).</dd>
+    <dt>Mantenimiento</dt><dd>Mantener limpias las zonas de cierre.</dd>
+    <dt>Precauciones</dt><dd>No coloque imanes ni objetos para engañar al sensor. Si el mensaje persiste, detenga el equipo y contacte con soporte. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-imanes-bloqueo"></figure>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §3.1.1, §6.3, §6.5.2 y glosario</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-7">
+  <h2>3.7 Mezclador y control del nivel de resina</h2>
+
+  <h3>Mezclador (<em>Mixer</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Dentro del tanque. Durante la impresión se acopla magnéticamente al soporte de rodillos de la LPU; en reposo queda en el compartimento del lado izquierdo del tanque.</dd>
+    <dt>Función</dt><dd>Limpia el área de impresión y hace circular la resina. Sus espátulas superior e inferior limpian la plataforma y la película, respectivamente.</dd>
+    <dt>Importancia</dt><dd>Cada tanque incluye su mezclador; sin él no se mantiene la consistencia de la impresión.</dd>
+    <dt>Problemas frecuentes</dt><dd>Mezclador mal orientado o no encajado; el «Error 169» se relaciona con el sensor de movimiento del acoplador del mezclador.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección y limpieza según el <a href="#cap-9">capítulo 9</a>.</dd>
+    <dt>Precauciones</dt><dd>Instálelo con los brazos flexibles hacia arriba y hacia el compartimento.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-mezclador"></figure>
+    <figure class="fig" data-img="eq-mezclador-instalado"></figure>
+  </div>
+
+  <h3>Compartimento del mezclador y flotador (<em>Mixer case, Float</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Lado izquierdo del tanque. El flotador está unido de forma permanente al interior del compartimento.</dd>
+    <dt>Función</dt><dd>El compartimento guarda el mezclador cuando no está en uso. El flotador es un elemento articulado que flota sobre la resina; su contrapeso de aluminio pasa por delante de la placa del sensor de nivel.</dd>
+    <dt>Importancia</dt><dd>La medición del nivel depende de que el flotador se mueva libremente.</dd>
+    <dt>Problemas frecuentes</dt><dd>Flotador trabado por resina curada o mal colocado.</dd>
+    <dt>Mantenimiento</dt><dd>Comprobar que el mezclador y el flotador estén bien instalados al inspeccionar el tanque.</dd>
+    <dt>Precauciones</dt><dd>No intente desmontar el flotador del tanque.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-compartimento-mezclador"></figure>
+    <figure class="fig" data-img="eq-gl-flotador"></figure>
+  </div>
+
+  <h3>Sensor de nivel (LevelSense)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Detrás del tanque, en el soporte del tanque.</dd>
+    <dt>Función</dt><dd>Dos bobinas de inducción determinan la cantidad de resina detectando la altura relativa del flotador. La impresora llena el tanque al comenzar la impresión, mantiene el nivel durante el proceso y empieza a imprimir cuando el nivel es correcto.</dd>
+    <dt>Importancia</dt><dd>Evita imprimir con poca resina y evita desbordes.</dd>
+    <dt>Problemas frecuentes</dt><dd>Lecturas de nivel incorrectas. Formlabs documenta una calibración del nivel de resina desde la pantalla (<a href="#s24-6">apartado 24.6</a>).</dd>
+    <dt>Mantenimiento</dt><dd>Ninguno directo; mantener limpio el flotador.</dd>
+    <dt>Precauciones</dt><dd>Interno. No coloque objetos metálicos cerca del flotador.</dd>
+  </dl>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §4.3.3, §5.2.4, §6.5.2 y glosario</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Setting-Up-Your-Form-3/">Formlabs — Setting up your Form 3/Form 3B</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-8">
+  <h2>3.8 Dispensación y calentamiento</h2>
+
+  <h3>Sistema de dispensación</h3>
+  <p>La resina recorre este camino: cartucho → válvula de mordida → canaleta del tanque → tanque. El <strong>brazo dispensador del cartucho</strong>, un brazo de plástico situado en la torre bajo el cartucho, presiona la válvula de mordida para que la resina fluya. Bajo la canaleta y el mecanismo dispensador hay una <strong>bandeja de goteo</strong> que recoge las gotas.</p>
+  <dl class="kv">
+    <dt>Problemas frecuentes</dt><dd>Válvula de mordida bloqueada por resina curada; tapa de ventilación cerrada, que impide la dispensación correcta; restos de resina en la bandeja de goteo.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección de la válvula en cada cambio de cartucho; inspección de la bandeja de goteo cada 3 meses (desconectar, retirar plataforma, tanque y cartucho, limpiar con IPA y papel absorbente). <span class="tag nivel-tec">Técnico capacitado</span></dd>
+    <dt>Precauciones</dt><dd>El brazo dispensador es interno: no lo accione a mano ni introduzca herramientas en la abertura del cartucho.</dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-brazo-dispensador"></figure>
+
+  <h3>Calentador, ventilador calefactor y sensor térmico</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>En la torre Z, detrás del tanque; la salida del ventilador calefactor se ve en la torre, sobre la cavidad.</dd>
+    <dt>Función</dt><dd>El ventilador calefactor lleva aire caliente del calentador a la cámara; un sensor térmico en la toma de aire mide la temperatura. La resina se calienta a unos 35 °C antes de imprimir.</dd>
+    <dt>Importancia</dt><dd>La temperatura influye en la viscosidad de la resina y en la calidad de las capas.</dd>
+    <dt>Problemas frecuentes</dt><dd>Error de calentador: la impresora deja de calentar si no alcanza 30 °C tras 60 minutos. El ambiente frío o las corrientes de aire alargan el calentamiento.</dd>
+    <dt>Mantenimiento</dt><dd>Mantener libre la salida de aire; sin intervención interna.</dd>
+    <dt>Precauciones</dt><dd>El calentador y los ventiladores son internos. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+  <figure class="fig" data-img="eq-gl-ventilador-calefactor"></figure>
+  <p>Los <strong>ventiladores de refrigeración</strong>, también internos, extraen el aire caliente para alejarlo de la electrónica.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §5.2.4, §5.4.4, §6.2.1, §6.4.3 y glosario</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-9">
+  <h2>3.9 Sistema óptico y desplazamiento de la LPU</h2>
+  <figure class="fig" data-img="eq-gl-soporte-rodillos"></figure>
+
+  <h3>Bastidor (alojamiento) de la LPU (<em>LPU housing</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Bajo el tanque. En reposo queda a la derecha de la cavidad.</dd>
+    <dt>Función</dt><dd>Bastidor de aluminio que se desplaza de izquierda a derecha a lo largo del husillo del eje X. Lleva la LPU (asegurada en su lado derecho), el soporte de rodillos y el acoplamiento del mezclador.</dd>
+    <dt>Importancia</dt><dd>Su movimiento en X, combinado con el galvanómetro en Y, permite dibujar cada capa.</dd>
+    <dt>Problemas frecuentes</dt><dd>Restos u objetos extraños en su recorrido.</dd>
+    <dt>Mantenimiento</dt><dd>Para limpiar la ventana óptica se lleva a la posición de mantenimiento con las herramientas de la pantalla (<a href="#cap-25">capítulo 25</a>).</dd>
+    <dt>Precauciones</dt><dd>Durante el transporte se bloquea con el pasador de envío (<a href="#proc-retirar-pasador-envio">procedimiento</a>).</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-alojamiento-lpu"></figure>
+    <figure class="fig" data-img="eq-lpu-alojamiento-mantenimiento"></figure>
+  </div>
+
+  <h3>Light Processing Unit (LPU) y láser</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Dentro del bastidor de la LPU, bajo el tanque.</dd>
+    <dt>Función</dt><dd>Conjunto intercambiable que contiene el láser y los espejos que controlan su trayectoria para conseguir un punto focal limpio. El láser es un diodo violeta de 405 nm de 250 mW como máximo.</dd>
+    <dt>Importancia</dt><dd>Es el corazón de la impresora. En la Form 3+, Formlabs mejoró la alineación entre la LPU y la plataforma y actualizó un componente de estabilización de la LPU.</dd>
+    <dt>Problemas frecuentes</dt><dd>Defectos de impresión por superficies ópticas sucias; fallos que el soporte diagnostica a partir de los registros.</dd>
+    <dt>Mantenimiento</dt><dd>Ninguno interno para el usuario. La sustitución se hace cuando lo aconseje Formlabs o un proveedor certificado. La LPU se calibra sola al encender la impresora.</dd>
+    <dt>Precauciones</dt><dd>No abra la LPU ni retire sus tapas; el haz es dañino para los ojos. <span class="tag nivel-srv">Servicio especializado</span></dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-lpu"></figure>
+    <figure class="fig" data-img="eq-lpu-render-form3plus"></figure>
+  </div>
+
+  <h3>Ventana óptica (<em>Optical window</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Franja de vidrio en la parte superior del bastidor de la LPU, rodeada por los rodillos.</dd>
+    <dt>Función</dt><dd>Protege el interior de la LPU y deja pasar el haz hacia la película del tanque.</dd>
+    <dt>Importancia</dt><dd>Polvo, huellas o resina en la ventana bloquean parte del láser y causan agujeros, líneas o zonas sin curar en las piezas.</dd>
+    <dt>Problemas frecuentes</dt><dd>Polvo, manchas y restos de resina.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección y limpieza con toallitas PEC*PAD según el artículo oficial (<a href="#cap-25">capítulo 25</a>). <span class="tag nivel-tec">Técnico capacitado</span></dd>
+    <dt>Precauciones</dt><dd>No toque el vidrio con los dedos. Use solo los productos y el procedimiento de Formlabs.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-ventana-optica"></figure>
+    <figure class="fig" data-img="lab-eq-ventana-optica"></figure>
+  </div>
+
+  <h3>Soporte de rodillos (<em>Roller holder</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Parte superior del bastidor de la LPU, alrededor de la ventana óptica.</dd>
+    <dt>Función</dt><dd>Barras metálicas segmentadas (rodillos) que actúan como cojinetes para que el bastidor se mueva con fluidez bajo la película.</dd>
+    <dt>Importancia</dt><dd>Unos rodillos limpios protegen la película y mantienen la calidad.</dd>
+    <dt>Problemas frecuentes</dt><dd>Rodillos contaminados con resina que no giran libremente. Si se imprime sin cartucho adecuado o con resina derramada, el soporte puede dañarse.</dd>
+    <dt>Mantenimiento</dt><dd>Formlabs indica sustituir el soporte de rodillos cuando estén contaminados y no giren con facilidad; hágalo según las instrucciones de Formlabs o con el soporte técnico.</dd>
+    <dt>Precauciones</dt><dd>No intente limpiar los rodillos con herramientas metálicas.</dd>
+  </dl>
+
+  <h3>Husillo del eje X (<em>X lead screw</em>)</h3>
+  <dl class="kv">
+    <dt>Ubicación</dt><dd>Varilla roscada horizontal en la parte posterior de la cavidad, bajo el tanque.</dd>
+    <dt>Función</dt><dd>Desplaza el bastidor de la LPU de izquierda a derecha.</dd>
+    <dt>Importancia</dt><dd>Un movimiento irregular produce defectos en las capas.</dd>
+    <dt>Problemas frecuentes</dt><dd>Falta de lubricante, restos en la rosca, ruidos intermitentes o atascos.</dd>
+    <dt>Mantenimiento</dt><dd>Inspección cada 3 meses y lubricación con grasa de litio cuando sea necesario (<a href="#cap-25">capítulo 25</a>). <span class="tag nivel-tec">Técnico capacitado</span></dd>
+    <dt>Precauciones</dt><dd>Desconecte el cable de alimentación antes de girarlo a mano.</dd>
+  </dl>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-husillo-x"></figure>
+    <figure class="fig" data-img="lab-eq-husillo-x"></figure>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §3.1.1, §6.4.5, §7.4, §7.5 y glosario</a>; <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the optical window (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Light Processing Unit (Form 3/Form 3B)</a>; <a href="https://formlabs.com/blog/form-3-plus-improvements/">Formlabs — What's Improved on My Form 3+</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-10">
+  <h2>3.10 Cartucho de resina</h2>
+  <p>Aquí se identifican sus partes; el manejo, el almacenamiento y la sustitución se desarrollan en el <a href="#cap-7">capítulo 7</a>.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-cartucho"></figure>
+    <figure class="fig" data-img="eq-gl-valvula-mordida"></figure>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Partes del cartucho</caption>
+    <thead><tr><th>Parte</th><th>Ubicación</th><th>Función</th><th>Cuidados</th></tr></thead>
+    <tbody>
+      <tr><td>Cuerpo y mango</td><td>Envase de 1 L con mango superior</td><td>Contiene la resina; el mango sirve para insertarlo y retirarlo.</td><td>Agítelo antes de cada impresión y cada dos semanas en almacenamiento.</td></tr>
+      <tr><td>Tapa de ventilación (<em>vent cap</em>)</td><td>Parte superior</td><td>Deja entrar aire para que la resina se dispense bien.</td><td>Ábrala antes de imprimir; ciérrela antes de retirar el cartucho.</td></tr>
+      <tr><td>Válvula de mordida (<em>bite valve</em>)</td><td>Parte inferior</td><td>Válvula flexible que se abre cuando el brazo dispensador la presiona.</td><td>Revísela en cada cambio. <strong>Nunca la retire</strong>: la resina fluiría sin control y dañaría la máquina (daño no cubierto por la garantía).</td></tr>
+      <tr><td>Cubierta naranja de la válvula</td><td>Sobre la válvula, en cartuchos nuevos</td><td>Protege la válvula durante el almacenamiento.</td><td>Retírela antes de insertar el cartucho; guárdela para el almacenamiento.</td></tr>
+      <tr><td>Chip de identificación (EEPROM)</td><td>Falda inferior, cerca de la válvula</td><td>Está programado con el tipo de resina.</td><td>Protéjalo de la resina; límpielo con IPA y bastoncillo si se contamina.</td></tr>
+      <tr><td>Contactos de detección</td><td>En la impresora, al fondo del alojamiento del cartucho</td><td>Dos contactos que leen el chip.</td><td>Revisión mensual; no los doble.</td></tr>
+      <tr><td>Etiqueta, lote y fecha</td><td>Etiqueta del material en el cuerpo; fecha en una etiqueta blanca en la parte inferior</td><td>Identifican el material, su versión y su antigüedad.</td><td>Formlabs indica desechar la resina de más de 24 meses. Registre lote y fecha (<a href="#cap-7">capítulo 7</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-gl-tapa-ventilacion"></figure>
+    <figure class="fig" data-img="eq-gl-chip-cartucho"></figure>
+    <figure class="fig" data-img="eq-gl-contactos-cartucho"></figure>
+  </div>
+  <div class="callout notice" data-t="Derrames"><p>Para cambiar de resina, retire el cartucho antes de retirar el tanque, para evitar que la resina gotee de la válvula dentro de la impresora. Cambie siempre el tanque y el cartucho juntos (<a href="#cap-11">capítulo 11</a>).</p></div>
+  <div class="callout verificar" data-t="Número de lote"><p>Las fuentes consultadas para este capítulo no muestran la posición exacta del número de lote en la etiqueta del cartucho. <span class="tag verificar">Pendiente de confirmar</span> con una foto de un cartucho del laboratorio (ver el <a href="#cap-7">capítulo 7</a>).</p></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §4.3.5, §5.4.2, §6.2.1, §6.3, §6.5.4 y glosario</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3/Form 3B)</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-11">
+  <h2>3.11 Sensores e interbloqueos: qué hace el operador</h2>
+  <p>La lista técnica de sensores está en el <a href="#s2-12">apartado 2.12</a>. Esta tabla resume la relación del operador con cada uno.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Sensores y actuación del operador</caption>
+    <thead><tr><th>Sensor</th><th>Qué hace el operador</th><th>Qué no debe hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Interbloqueo de la cubierta</td><td>Cerrar bien la cubierta; atender el mensaje «Cover open».</td><td>Engañar al sensor con imanes u objetos; imprimir con la cubierta dañada.</td></tr>
+      <tr><td>Contactos del tanque y del cartucho</td><td>Mantener chips y contactos limpios y secos.</td><td>Doblar los contactos; limpiarlos con herramientas metálicas.</td></tr>
+      <tr><td>Sensor de la plataforma</td><td>Insertar la plataforma hasta el fondo y bajar el cierre.</td><td>Forzar la plataforma o el carril.</td></tr>
+      <tr><td>Nivel de resina (LevelSense y flotador)</td><td>Verificar que el flotador se mueva libremente; ejecutar la calibración de nivel si el soporte o un mensaje lo indican.</td><td>Añadir resina a mano hasta el borde del tanque sin seguir las indicaciones de la impresora.</td></tr>
+      <tr><td>Sensor térmico</td><td>Mantener el ambiente entre 18 y 28 °C y la salida de aire libre.</td><td>Cubrir la impresora durante la impresión.</td></tr>
+      <tr><td>Nivelación</td><td>Nivelar con el disco cuando la pantalla lo pida.</td><td>Calzar la impresora con objetos.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §3.1.1, §4.3.2, §6.3 y glosario</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-12">
+  <h2>3.12 Componentes reservados al servicio especializado</h2>
+  <p>Los siguientes componentes aparecen en el glosario oficial, pero están detrás de las carcasas o dentro de conjuntos sellados. No forman parte de las tareas del operador ni del técnico del laboratorio. <span class="tag nivel-srv">Servicio especializado</span></p>
+  <div class="table-wrap"><table class="t">
+    <caption>Componentes internos</caption>
+    <thead><tr><th>Componente</th><th>Función según Formlabs</th></tr></thead>
+    <tbody>
+      <tr><td>Placa base</td><td>Circuito principal a través del cual se comunican todos los sistemas.</td></tr>
+      <tr><td>Fuente de alimentación</td><td>Convierte la red de 100–240 V~ a +24 V CC.</td></tr>
+      <tr><td>Antena Wi-Fi</td><td>Conectividad inalámbrica; sale por un orificio de la placa base.</td></tr>
+      <tr><td>Conjunto de la pantalla y su cable</td><td>Pantalla táctil y placa de la pantalla, conectadas a la placa base por un cable plano.</td></tr>
+      <tr><td>Cable de la LPU</td><td>Cable plano flexible entre la LPU y la placa base.</td></tr>
+      <tr><td>Láser e interior de la LPU</td><td>Fuente de luz, galvanómetro, espejos y lentes.</td></tr>
+      <tr><td>Calentador y ventiladores</td><td>Calentamiento de la cámara y refrigeración de la electrónica.</td></tr>
+      <tr><td>Tensor de la película, LevelSense y sensores de bloqueo</td><td>Alojados en el soporte del tanque, bajo la carcasa superior.</td></tr>
+      <tr><td>Guías y motores de los ejes</td><td>No descritos en las fuentes públicas.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warning" data-t="Antes de cualquier reparación"><p>Contacte con Formlabs o con un proveedor de servicios certificado para recibir instrucciones y autorización. Recopile antes el nombre de serie, la versión de firmware, los mensajes de la pantalla y fotografías del problema (<a href="#cap-27">capítulo 27</a>).</p></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES), §6, §7.5 y glosario</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s3-13">
+  <h2>3.13 Fotografías del equipo del laboratorio</h2>
+  <p>Las fotografías oficiales de este capítulo muestran la Form 3+ o la generación Form 3. Para que el manual refleje la unidad del laboratorio, se deben tomar las siguientes fotos (los detalles de ángulo, distancia y seguridad están en el registro de imágenes). <span class="tag acp">Recomendación del laboratorio</span></p>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-eq-impresora-completa"></figure>
+    <figure class="fig" data-img="lab-eq-vista-frontal"></figure>
+    <figure class="fig" data-img="lab-eq-vista-lateral"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-eq-vista-posterior"></figure>
+    <figure class="fig" data-img="lab-eq-etiqueta-serie"></figure>
+    <figure class="fig" data-img="lab-eq-interior-cubierta-abierta"></figure>
+  </div>
+  <figure class="fig" data-img="lab-eq-luces-estado"></figure>
+  <div class="callout acp" data-t="Al fotografiar el equipo"><p>Desconecte la impresora antes de fotografiar el interior; retire el tanque solo si la foto lo requiere y guárdelo en su contenedor. No retire carcasas. En la etiqueta posterior, oculte el nombre de serie y cualquier código QR o número de serie antes de publicar la imagen.</p></div>
+</section>

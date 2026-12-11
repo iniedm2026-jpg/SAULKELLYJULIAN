@@ -1,0 +1,279 @@
+<!--meta {"n": 15, "id": "preform-instalacion", "titulo": "Instalación y configuración de PreForm", "resumen": "Cómo descargar, instalar y configurar PreForm para trabajar con la Form 3+: requisitos del sistema, selección de la impresora, material, versión de resina, altura de capa y diferencias entre versiones.", "nivel": "Operador", "icon": "software"} -->
+
+<section class="sec" id="s15-1">
+  <h2>15.1 Qué es PreForm y qué papel cumple</h2>
+  <p><strong>PreForm</strong> es el programa gratuito de Formlabs que convierte un modelo 3D (por ejemplo, un archivo STL exportado desde un programa de diseño) en un trabajo de impresión que la Form 3+ entiende. En PreForm se elige la impresora, el material y la altura de capa; se orienta la pieza; se generan los soportes; se revisa el resultado capa por capa y, finalmente, se envía el trabajo a la impresora. Formlabs lo describe así: «Prepare your models automatically in minutes, upload them to your printer, and let it build» (prepare sus modelos automáticamente en minutos, envíelos a la impresora y déjela construir). No requiere licencias ni pagos anuales y no tiene límite de instalaciones.</p>
+  <p>El manual oficial de la Form 3+ resume su función en una línea: «Usa el software PreForm para procesar archivos STL u OBJ. Prepara, guarda y sube archivos FORM a la impresora» (manual §5.2.3). El archivo <code>.form</code> es el formato propio de PreForm: guarda el modelo ya orientado y soportado junto con la impresora, el material y la altura de capa elegidos.</p>
+
+  <figure class="fig diagram" data-t="Ilustración: del modelo CAD a la pieza impresa">
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="760" height="200" fill="#FFFFFF"/>
+      <g>
+        <rect x="10" y="50" width="130" height="80" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+        <text x="75" y="80" text-anchor="middle" font-weight="bold" fill="#0B4F8C">Programa CAD</text>
+        <text x="75" y="100" text-anchor="middle" fill="#48515C">Diseño de la pieza</text>
+        <text x="75" y="118" text-anchor="middle" fill="#48515C">STL · OBJ · 3MF · STEP</text>
+      </g>
+      <path d="M145 90 H185" stroke="#48515C" stroke-width="2" marker-end="url(#fl15)"/>
+      <g>
+        <rect x="190" y="30" width="230" height="120" rx="8" fill="#FFFFFF" stroke="#F26B1D" stroke-width="2.5"/>
+        <text x="305" y="55" text-anchor="middle" font-weight="bold" fill="#F26B1D">PreForm</text>
+        <text x="305" y="78" text-anchor="middle" fill="#48515C">1 Impresora, material, capa</text>
+        <text x="305" y="96" text-anchor="middle" fill="#48515C">2 Orientación y soportes</text>
+        <text x="305" y="114" text-anchor="middle" fill="#48515C">3 Revisión por capas</text>
+        <text x="305" y="132" text-anchor="middle" fill="#48515C">4 Guardar archivo .form</text>
+      </g>
+      <path d="M425 90 H465" stroke="#48515C" stroke-width="2" marker-end="url(#fl15)"/>
+      <text x="445" y="80" text-anchor="middle" font-size="11" fill="#48515C">USB · LAN</text>
+      <g>
+        <rect x="470" y="50" width="130" height="80" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+        <text x="535" y="80" text-anchor="middle" font-weight="bold" fill="#0B4F8C">Form 3+</text>
+        <text x="535" y="100" text-anchor="middle" fill="#48515C">Cola y confirmación</text>
+        <text x="535" y="118" text-anchor="middle" fill="#48515C">en la pantalla</text>
+      </g>
+      <path d="M605 90 H645" stroke="#48515C" stroke-width="2" marker-end="url(#fl15)"/>
+      <g>
+        <rect x="650" y="50" width="100" height="80" rx="8" fill="#FFFFFF" stroke="#0B8F61" stroke-width="2"/>
+        <text x="700" y="85" text-anchor="middle" font-weight="bold" fill="#0B8F61">Pieza</text>
+        <text x="700" y="105" text-anchor="middle" fill="#48515C">Posprocesado</text>
+      </g>
+      <defs><marker id="fl15" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#48515C"/></marker></defs>
+      <text x="380" y="185" text-anchor="middle" font-size="12" fill="#48515C">Ilustración propia. Flujo general; cada etapa se desarrolla en los capítulos 16 y 19.</text>
+    </svg>
+    <figcaption>Ilustración propia: lugar que ocupa PreForm entre el diseño de la pieza y la impresora.</figcaption>
+  </figure>
+
+  <figure class="fig" data-img="sw-software-preform"></figure>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/software/">Formlabs — Software</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual Form 3+ (ES, REV 01)</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s15-2">
+  <h2>15.2 Versión actual y requisitos del sistema</h2>
+  <p>Formlabs publica versiones nuevas de PreForm con frecuencia. A la fecha de consulta (2026-12-03), la versión más reciente publicada en las notas de versión oficiales es <strong>PreForm 3.65.1</strong>, del 20 de noviembre de 2026. Antes de instalar, revise la página de notas de versión: es probable que exista una versión posterior cuando usted lea este manual.</p>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Versión más reciente (consulta 2026-12-03)</span><span class="v">PreForm 3.65.1 (20-nov-2026)</span></div>
+    <div class="spec"><span class="k">Windows</span><span class="v">Windows 10 de 64 bits (versión 1809) o posterior; ARM no compatible</span></div>
+    <div class="spec"><span class="k">macOS</span><span class="v">macOS 13 o posterior (descargas separadas para Apple Silicon e Intel)</span></div>
+    <div class="spec"><span class="k">Gráficos</span><span class="v">OpenGL 2.1</span></div>
+    <div class="spec"><span class="k">Memoria</span><span class="v">4 GB de RAM (8 GB recomendados)</span></div>
+    <div class="spec"><span class="k">Componente adicional (Windows)</span><span class="v">Biblioteca de tiempo de ejecución C++ de Microsoft</span></div>
+    <div class="spec"><span class="k">Costo</span><span class="v">Gratuito, sin licencias</span></div>
+    <div class="spec"><span class="k">Procesador, tarjeta gráfica y disco</span><span class="v">No publicados por Formlabs</span></div>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/PreForm-Release-Notes/">Formlabs — PreForm downloads and release notes</a>; <a href="https://formlabs.com/software/preform/">Formlabs — PreForm</a>; <a href="https://formlabs.com/3d-printers/resin/tech-specs/">Formlabs — Tech Specs (PreForm System Requirements)</a> (consultados 2026-12-03).</p>
+  <div class="callout verificar" data-t="Requisito de macOS: dos fuentes oficiales distintas">
+    <p>El artículo «Installing PreForm software» todavía indica «macOS 10.12 or higher», pero las notas de versión de PreForm 3.56.0 establecen: «You now require macOS 13 or higher». Este manual adopta el dato más reciente (macOS 13). Si el laboratorio usa una Mac, confirme la versión del sistema antes de instalar.</p>
+  </div>
+  <div class="callout acp" data-t="Computadora de trabajo del laboratorio">
+    <p>Use una computadora institucional asignada al laboratorio, con el sistema operativo y los controladores de video actualizados por la unidad de tecnología de la información (TI). Formlabs indica que la causa más común de cierres inesperados de PreForm son los controladores gráficos desactualizados y los archivos muy grandes, y recomienda mantener los archivos importados por debajo de 100 MB cuando sea posible.</p>
+  </div>
+</section>
+
+<section class="sec" id="s15-3">
+  <h2>15.3 Descargar e instalar PreForm</h2>
+  <p>PreForm se descarga solo desde la página oficial de Formlabs. No use instaladores copiados de otras computadoras ni de sitios de terceros: el instalador oficial está firmado digitalmente por Formlabs (instalador firmado para Windows y aplicación firmada para Mac, según el artículo «Connectivity and security»).</p>
+
+  <div class="proc" id="proc-instalar-preform" data-t="Descargar e instalar PreForm">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Instalar la versión oficial más reciente de PreForm en la computadora del laboratorio.</dd>
+      <dt>Cuándo</dt><dd>Primera instalación, cambio de computadora o reinstalación indicada por soporte.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span> con apoyo de TI si la computadora exige permisos de administrador.</dd>
+      <dt>Herramientas</dt><dd>Computadora que cumpla los requisitos de la sección 15.2; conexión a internet autorizada.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Cierre otras aplicaciones. Si ya existe una versión instalada, guarde cualquier archivo abierto en PreForm.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra la página oficial.</strong> Entre en <a href="https://formlabs.com/software/preform/">formlabs.com/software/preform</a> (el manual de la Form 3+ remite a la misma página de producto).</p></li>
+      <li><p><strong>Elija el instalador de su sistema.</strong> Pulse el botón de descarga para Windows (archivo EXE) o macOS (archivo DMG). En Mac, seleccione la descarga para Apple Silicon o para Intel según el procesador del equipo.</p></li>
+      <li><p><strong>Abra la carpeta de descargas.</strong> Localice el archivo descargado.</p></li>
+      <li><p><strong>Ejecute el instalador.</strong> Haga doble clic en el archivo; se abre la ventana de instalación.</p></li>
+      <li><p><strong>Siga las indicaciones.</strong> Acepte los pasos del asistente hasta terminar. Si Windows solicita credenciales de administrador, detenga el proceso y pida la instalación a TI.</p></li>
+      <li><p><strong>Inicie PreForm.</strong> Ábralo desde el menú Inicio (Windows) o la carpeta Aplicaciones (macOS).</p></li>
+      <li><p><strong>Conceda el acceso a la red local si el sistema lo pide.</strong> PreForm necesita acceso a la red local para encontrar impresoras conectadas por Ethernet o Wi-Fi (ver <a href="#s15-11">sección 15.11</a>).</p></li>
+    </ol>
+    <div class="verify"><p>Abra <span class="ui">Help</span> (Ayuda) › <span class="ui">About PreForm</span> (Acerca de PreForm) y anote el número de versión en el registro del laboratorio. Debe coincidir con la versión publicada en las notas de versión o ser posterior.</p></div>
+    <div class="stop"><p>Detenga la instalación y consulte a TI si el antivirus bloquea el instalador, si aparece una advertencia de firma digital no válida o si el archivo no proviene de formlabs.com.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Install-PreForm-Software/">Formlabs — Installing PreForm software</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware for Formlabs SLA printers</a> (ruta Help › About PreForm); <a href="https://formlabs.com/support/Connectivity-and-Security/">Formlabs — Connectivity and security</a> (consultados 2026-12-03).</p>
+  </div>
+  <figure class="fig" data-img="lab-sw-preform-version"></figure>
+
+  <h3>¿Hace falta Bonjour en Windows?</h3>
+  <p>El manual de la Form 3+ (2023) indica que, después de instalar PreForm en Windows, se compruebe que <strong>Bonjour</strong> (software de Apple para descubrir equipos en la red local) esté instalado, porque era necesario para conectar por Wi-Fi o Ethernet. Las notas de versión de <strong>PreForm 3.58.1</strong> (23 de abril de 2026) cambiaron esto: Formlabs eliminó la dependencia de Bonjour y aclara que «When using PreForm 3.58.0 or later, Bonjour-related troubleshooting steps are no longer needed» (con PreForm 3.58.0 o posterior ya no se necesitan los pasos de solución de problemas relacionados con Bonjour).</p>
+  <div class="callout tip"><p>Si el laboratorio usa PreForm 3.58.0 o posterior, no instale Bonjour solo por seguir el manual impreso de 2023. Si por alguna razón se usa una versión anterior, la indicación del manual sigue vigente.</p></div>
+</section>
+
+<section class="sec" id="s15-4">
+  <h2>15.4 Primer inicio de PreForm</h2>
+  <p>Cada vez que PreForm se abre, aparece primero la ventana <span class="ui">Job Setup</span> (Configuración del trabajo). Si es el primer arranque después de una actualización, también aparece la ventana <span class="ui">What's New</span> (Novedades). Cierre o complete ambas antes de abrir un modelo. La guía de inicio rápido de la Form 3/Form 3+ añade que la primera vez se muestra un tutorial de introducción, que puede volver a abrirse desde <span class="ui">Help</span> (Ayuda) › <span class="ui">Show Onboarding Tutorial</span> (Mostrar tutorial de introducción). El manual de la Form 3+ también recomienda aprender con «los tutoriales disponibles en el menú de software».</p>
+  <ul>
+    <li>Para volver a abrir <span class="ui">Job Setup</span> en cualquier momento, use el control <strong>&lt;</strong> para abrir el cuadro <span class="ui">Job Info</span> (Información del trabajo) y haga clic en el nombre de la impresora. En las versiones recientes el botón se llama <span class="ui">Edit Job Setup</span> (Editar configuración del trabajo).</li>
+    <li>Para ver de nuevo las novedades, use <span class="ui">Help</span> › <span class="ui">What's new?</span> (¿Qué hay de nuevo?).</li>
+    <li>Iniciar sesión con una cuenta Formlabs (botón <span class="ui">Account</span>, Cuenta) no es necesario para preparar ni para enviar trabajos por USB o red local. Solo hace falta para Dashboard y la impresión remota, que requieren autorización institucional (ver <a href="#cap-32">capítulo 32</a>).</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Opening-PreForm/">Formlabs — Opening PreForm</a>; <a href="https://formlabs.com/support/Quick-Start-Guide-Form3/">Formlabs — Quick Start Guide (Form 3/Form 3+)</a>; <a href="https://formlabs.com/support/Logging-in-to-Dashboard-via-PreForm/">Formlabs — Logging in to Dashboard via PreForm</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s15-5">
+  <h2>15.5 Conectar y seleccionar la Form 3+</h2>
+  <p>PreForm trabaja con dos ideas distintas de «impresora»:</p>
+  <div class="grid c2">
+    <div class="card"><h4>Tipo de impresora</h4><p>Se elige en <span class="ui">Job Setup</span> como <span class="ui">Printer Type</span> (Tipo de impresora). Define el volumen de impresión, los materiales y las alturas de capa disponibles. Puede prepararse un trabajo para la Form 3+ sin que la impresora esté conectada.</p></div>
+    <div class="card"><h4>Impresora física</h4><p>Es la Form 3+ del laboratorio, identificada por su <strong>nombre de serie</strong> (formato AdjetivoAnimal, impreso en el panel trasero según el manual §1.2.1). Aparece en PreForm cuando está conectada por USB, o por Ethernet o Wi-Fi en la misma red local que la computadora.</p></div>
+  </div>
+  <p>El manual de la Form 3+ establece que «el software de preparación de impresiones PreForm debe estar conectado a la misma red de área local (LAN) que la impresora para poder enviar una impresión» y que «la conexión USB también puede usarse mientras la Form 3+ está conectada a una red LAN» (manual §4.4). Los detalles de cada tipo de conexión están en el <a href="#cap-32">capítulo 32</a>.</p>
+
+  <div class="proc" id="proc-seleccionar-form3plus" data-t="Seleccionar la Form 3+ en PreForm">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Que PreForm prepare el trabajo para la Form 3+ y lo asocie a la impresora del laboratorio.</dd>
+      <dt>Cuándo</dt><dd>Al preparar cada trabajo nuevo o al cambiar de computadora.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>PreForm instalado; Form 3+ encendida y conectada por USB, Ethernet o Wi-Fi.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Compruebe en la pantalla de la impresora que está encendida y en reposo.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra Job Setup.</strong> Haga clic en <span class="ui">Edit Job Setup</span> (o en <strong>&lt;</strong> › nombre de la impresora en versiones anteriores).</p></li>
+      <li><p><strong>Elija el tipo de impresora.</strong> En <span class="ui">Printer Type</span> seleccione la familia Form 3 y, dentro de ella, Form 3+. Un recuadro azul marca la selección.</p></li>
+      <li><p><strong>Busque la impresora física.</strong> En la lista de impresoras debe aparecer el nombre de serie de la Form 3+ del laboratorio.</p></li>
+      <li><p><strong>Agréguela por dirección IP si no aparece.</strong> En la pantalla de la impresora toque el icono de ajustes: la dirección IP se muestra junto a <span class="ui">Connectivity</span> (Conectividad). En PreForm, dentro de <span class="ui">Job Setup</span>, haga clic en <span class="ui">+ Add Printer</span> (Añadir impresora), escriba la dirección IP y pulse <span class="ui">Connect</span> (Conectar).</p></li>
+      <li><p><strong>Aplique.</strong> Pulse <span class="ui">Apply</span> (Aplicar) cuando haya completado también el material y la altura de capa (sección 15.6).</p></li>
+    </ol>
+    <div class="verify"><p>El nombre de serie de la Form 3+ aparece con su estado (por ejemplo, <span class="ui">IDLE</span>, en reposo) y PreForm muestra el cartucho y el tanque que la impresora tiene instalados.</p></div>
+    <div class="stop"><p>Si la impresora no aparece ni por IP, no cambie la configuración de red de la computadora ni del cortafuegos por su cuenta: avise al técnico responsable y a TI (ver <a href="#s32-11">sección 32.11</a>).</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Selecting-a-printer-in-PreForm/">Formlabs — Selecting a printer in PreForm</a>; <a href="https://formlabs.com/support/Manually-adding-a-printer-to-PreForm/">Formlabs — Manually adding a printer to PreForm</a>; Manual Form 3+ §4.4 (consultados 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s15-6">
+  <h2>15.6 Material, versión de resina, altura de capa y ajuste de impresión</h2>
+  <p>En la misma ventana <span class="ui">Job Setup</span> se definen los tres datos que más influyen en el resultado. PreForm solo muestra las combinaciones validadas por Formlabs para la impresora elegida: si un material no es compatible con la Form 3+, no aparece o aparece deshabilitado. Formlabs usa como ejemplo que la Ceramic Resin no es compatible con la Form 3.</p>
+
+  <div class="table-wrap"><table class="t">
+    <caption>Datos que se eligen en Job Setup</caption>
+    <thead><tr><th>Dato (nombre en PreForm)</th><th>Qué significa</th><th>Cómo decidir</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Material</span> (Material)</td><td>Familia de resina (Grey, Flame Retardant, Tough…).</td><td>Debe coincidir con el cartucho y el tanque instalados. Vea los <a href="#cap-12">capítulos 12 a 14</a>.</td></tr>
+      <tr><td>Versión de la resina</td><td>Cada material tiene versiones (por ejemplo, Grey V4 o V4.1). Al pasar el cursor sobre el material se ven las versiones disponibles.</td><td>Use la versión impresa en la etiqueta del cartucho del laboratorio. Grey Resin V5 es para la familia Form 4 y no debe elegirse para la Form 3+.</td></tr>
+      <tr><td><span class="ui">Layer Thickness</span> (Altura o espesor de capa)</td><td>Grosor de cada capa, en micras (µm) o milímetros.</td><td>Capas finas: más detalle y más tiempo. Capas gruesas: más rapidez y menos detalle (<a href="#s18-2">sección 18.2</a>).</td></tr>
+      <tr><td><span class="ui">Adaptive</span> (Adaptativa)</td><td>Cambia el espesor de capa durante la impresión según la geometría: más fino en curvas y pendientes, más grueso en zonas verticales.</td><td>Puede no estar disponible para todos los materiales o impresoras.</td></tr>
+      <tr><td><span class="ui">Print Setting</span> (Ajuste de impresión)</td><td>Variante validada del perfil de impresión. El menú solo aparece si el material tiene más de un ajuste.</td><td>Use <em>Default</em> salvo indicación del capítulo del material o del técnico responsable.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Selecting-a-material-in-PreForm/">Formlabs — Selecting a material in PreForm</a>; <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a> (consultados 2026-12-03).</p>
+
+  <div class="proc" id="proc-configurar-job-setup" data-t="Configurar material, versión y altura de capa">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar el trabajo configurado para la Form 3+ con la resina realmente instalada.</dd>
+      <dt>Cuándo</dt><dd>Antes de orientar y soportar cualquier modelo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>PreForm; etiqueta del cartucho a la vista (o su registro en el control de cartuchos).</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Consulte el material y la versión del cartucho y del tanque instalados en la impresora.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra Job Setup.</strong> Haga clic en <span class="ui">Edit Job Setup</span>.</p></li>
+      <li><p><strong>Confirme el tipo de impresora.</strong> Debe estar seleccionada la Form 3+.</p></li>
+      <li><p><strong>Elija el material.</strong> Desplácese hasta <span class="ui">Choose Material</span> (Elegir material), pase el cursor sobre el material y haga clic en la versión que indica la etiqueta del cartucho.</p></li>
+      <li><p><strong>Elija la altura de capa.</strong> En <span class="ui">Choose Layer Thickness</span> (Elegir espesor de capa) seleccione el valor deseado entre los que ofrece PreForm para ese material.</p></li>
+      <li><p><strong>Revise el ajuste de impresión.</strong> Si aparece el menú <span class="ui">Print Setting</span>, deje <em>Default</em> salvo instrucción escrita.</p></li>
+      <li><p><strong>Aplique los cambios.</strong> Pulse <span class="ui">Apply</span>.</p></li>
+    </ol>
+    <div class="verify"><p>El panel derecho de PreForm muestra la Form 3+, el material con su versión y la altura de capa elegidos. Al enviar, la ventana de impresión debe mostrar el mismo material en el cartucho y en el tanque de la impresora.</p></div>
+    <div class="stop"><p>No continúe si no puede confirmar la versión de la resina del cartucho. El manual de la Form 3+ exige confirmar que el tanque y el cartucho coinciden con el tipo y la versión de resina del archivo antes de iniciar (manual §5.4.3).</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Selecting-a-material-in-PreForm/">Formlabs — Selecting a material in PreForm</a>; <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a>; Manual Form 3+ §5.4.3 (consultados 2026-12-03).</p>
+  </div>
+  <figure class="fig" data-img="lab-sw-job-setup-form3plus"></figure>
+  <div class="callout tip" data-t="Alturas de capa de Grey Resin en la Form 3+">
+    <p>Las notas de versión de PreForm 3.50.0 añadieron ajustes de Grey Resin V4.1 a 25 µm y a 160 µm para las impresoras de la generación Form 3. Las alturas exactas disponibles dependen del material y de la versión de PreForm; confírmelas en <span class="ui">Choose Layer Thickness</span> y en el <a href="#cap-13">capítulo 13</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="s15-7">
+  <h2>15.7 Volumen de impresión y unidades</h2>
+  <p>El volumen de impresión de la Form 3+ es de <strong>145 × 145 × 185 mm</strong> según su manual (§2.2). PreForm dibuja ese volumen como una caja transparente sobre la plataforma: todo el modelo, con sus soportes y su base, debe quedar dentro.</p>
+  <div class="callout verificar" data-t="Altura del volumen: dato distinto en un artículo web">
+    <p>El artículo «Designing with PreForm in mind» indica 145 × 145 × 193 mm para «Form 3 and Form 3B». Este manual usa el valor del manual oficial de la Form 3+ (185 mm de altura). En la práctica, PreForm marca cualquier modelo que exceda el volumen real y no permite enviarlo.</p>
+  </div>
+  <p>PreForm trabaja en milímetros o en pulgadas. Si un modelo aparece diminuto o gigantesco al importarlo, casi siempre es un problema de unidades del archivo y no de la escala: use <span class="ui">Edit</span> (Edición) › <span class="ui">Model Units</span> (Unidades del modelo) › <span class="ui">mm</span> o <span class="ui">in</span>. Formlabs advierte que reducir la escala de una pieza para que quepa altera sus dimensiones; si se necesitan las medidas reales, divida la pieza en partes en el programa CAD (<a href="#s17-10">sección 17.10</a>).</p>
+  <p class="fuente">Fuentes: Manual Form 3+ §2.2; <a href="https://formlabs.com/support/Design-Models-for-Printability/">Formlabs — Designing with PreForm in mind</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s15-8">
+  <h2>15.8 Importar el primer modelo y preparar el proyecto</h2>
+  <p>Con la impresora, el material y la capa configurados, el siguiente paso es abrir el modelo: <span class="ui">File</span> (Archivo) › <span class="ui">Open</span> (Abrir). PreForm admite STL, OBJ, 3MF, STEP y varios formatos nativos de CAD (lista completa en la <a href="#s16-3">sección 16.3</a>). Desde PreForm 3.62.0 el trabajo se organiza en <strong>proyectos</strong>: un mismo archivo FORM puede contener varias construcciones (<em>builds</em>), cada una con su impresora, material y altura de capa. Para el laboratorio basta, en general, una construcción por archivo.</p>
+  <div class="callout acp" data-t="Nombres de archivo y carpetas">
+    <p>Guarde cada trabajo como archivo FORM en la carpeta de red o local que defina el laboratorio, con un nombre que identifique la solicitud, el material y la fecha (por ejemplo, <code>2026-12-03_SOL-0123_Grey_100um.form</code>). El nombre del trabajo es el que verá el operador en la cola de la impresora y, si se autoriza, en Dashboard.</p>
+  </div>
+  <p>El uso completo de las herramientas (orientación, soportes, revisión y envío) se explica paso a paso en el <a href="#cap-16">capítulo 16</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Opening-a-model-in-PreForm/">Formlabs — Opening a model in PreForm</a>; <a href="https://formlabs.com/global/support/working-with-projects-in-preform/">Formlabs — Working with projects in PreForm</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s15-9">
+  <h2>15.9 Actualizar PreForm y mantenerlo compatible con el firmware</h2>
+  <p>PreForm busca actualizaciones automáticamente cuando tiene conexión a internet. También puede comprobarlo de forma manual con <span class="ui">Help</span> › <span class="ui">Check For Updates…</span> (Buscar actualizaciones). El manual de la Form 3+ indica actualizar el firmware de la impresora «cuando PreForm indica que hay una nueva versión del firmware disponible» (§6.5) y revisar las notas de publicación de PreForm y del firmware.</p>
+  <ul>
+    <li>El firmware vigente de la Form 3/Form 3+ al 2026-12-03 es la versión <strong>2.5.6</strong> (24 de marzo de 2026), que Formlabs declara «Compatible with PreForm 3.33.0 and later».</li>
+    <li>Las notas de PreForm indicaban para la Form 3/3+ compatibilidad con firmware 1.19.7 o posterior.</li>
+    <li>Si un trabajo en cola falla después de actualizar el firmware, Formlabs recomienda eliminarlo, actualizar PreForm y volver a enviarlo.</li>
+  </ul>
+  <div class="callout acp" data-t="Cuándo actualizar">
+    <p>No actualice PreForm ni el firmware a mitad de un lote de piezas que deban salir iguales. Programe la actualización entre trabajos, anote las versiones antes y después en el registro del equipo y haga una impresión de verificación. El procedimiento del firmware está en el <a href="#s32-10">capítulo 32</a>.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Install-PreForm-Software/">Formlabs — Installing PreForm software</a>; <a href="https://formlabs.com/support/Firmware-Release-Notes/">Formlabs — Firmware downloads and release notes</a>; <a href="https://formlabs.com/support/PreForm-Software-Issues/">Formlabs — PreForm software issues</a>; Manual Form 3+ §6.5 (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s15-10">
+  <h2>15.10 Diferencias entre versiones y funciones que no aplican a la Form 3+</h2>
+  <p>PreForm es el mismo programa para todas las impresoras de Formlabs, por eso muestra funciones pensadas para otros equipos. La tabla resume las funciones recientes y su situación con la Form 3+ según las fuentes consultadas.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Funciones de PreForm por versión y aplicabilidad a la Form 3+</caption>
+    <thead><tr><th>Función</th><th>Desde</th><th>¿Aplica a la Form 3+?</th></tr></thead>
+    <tbody>
+      <tr><td>Confirmación de plataforma «Print Now?»</td><td>3.29</td><td>Sí (Form 3 y posteriores).</td></tr>
+      <tr><td>Print Settings Editor (editor de ajustes)</td><td>3.33.0</td><td>Tiene sección para la generación Form 3. Uso avanzado; Formlabs no da soporte a ajustes personalizados.</td></tr>
+      <tr><td>Hollow (vaciado de modelos)</td><td>3.41.0</td><td>Herramienta general de preparación; no se encontró restricción por impresora.</td></tr>
+      <tr><td>Importar carpeta y formatos CAD nativos</td><td>3.43</td><td>Sí (función del programa).</td></tr>
+      <tr><td>Nuevo flujo de soportes con colores por tipo</td><td>3.51.0 / 3.52.0</td><td>Sí (función del programa).</td></tr>
+      <tr><td>Slicer en ejes X, Y y Z; conmutador del estimador de tiempo</td><td>3.52.1</td><td>Sí (función del programa).</td></tr>
+      <tr><td>Herramienta de medida</td><td>3.53</td><td>Sí (función del programa).</td></tr>
+      <tr><td>Estimación de costo SLA</td><td>3.54.0</td><td>Sí; el usuario introduce el costo por litro.</td></tr>
+      <tr><td>Supports V2</td><td>3.54.0</td><td><span class="tag verificar">Pendiente de confirmar</span> Las notas los vinculan a ajustes de Form 4/4L y Form Studio 1; no se encontró ninguno para la generación Form 3.</td></tr>
+      <tr><td>Z-Bleed Compensation</td><td>3.55.0</td><td>No: limitada a Form 4 y Form 4L.</td></tr>
+      <tr><td>Cup Mitigation, Custom Peel, Custom Squish, Coarse Early Layers, Scrape Routine (Print Settings Editor)</td><td>—</td><td>No figuran en la sección de la generación Form 3 del editor; solo en Form 4 y Form Studio 1.</td></tr>
+      <tr><td>Proyectos con varias construcciones</td><td>3.62.0</td><td>Sí (función del programa).</td></tr>
+      <tr><td>Pack, Fill Build Chamber, Fuse</td><td>—</td><td>No: son de las impresoras SLS (Fuse).</td></tr>
+      <tr><td>One-Click Print</td><td>No indicada</td><td><span class="tag verificar">Pendiente de confirmar</span> Existe artículo oficial, sin lista de impresoras; compruebe si aparece en su versión.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/PreForm-Release-Notes/">Formlabs — PreForm release notes</a>; <a href="https://formlabs.com/support/Using-the-Print-Settings-Editor/">Formlabs — Using the PreForm Print Settings Editor (SLA)</a>; <a href="https://formlabs.com/support/what-are-supports-v2/">Formlabs — What are Supports V2?</a>; <a href="https://formlabs.com/support/Finalizing-a-print-job-with-One-Click-Print/">Formlabs — One-Click Print</a> (consultados 2026-12-03).</p>
+  <div class="callout warning" data-t="Ajustes de impresión personalizados">
+    <p>Formlabs advierte que los ajustes personalizados y los materiales de terceros conllevan «risk of damage to the printer» (riesgo de daño a la impresora), que el soporte puede pedir volver al ajuste por defecto y que no ayuda a desarrollar ajustes personalizados. En el laboratorio, el Print Settings Editor queda reservado al técnico responsable con autorización escrita.</p>
+  </div>
+</section>
+
+<section class="sec" id="s15-11">
+  <h2>15.11 Problemas frecuentes de instalación y configuración</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Síntomas y acciones</caption>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td>PreForm no encuentra la impresora en la red.</td><td>El sistema operativo no concedió a PreForm acceso a la red local, o un cortafuegos lo bloquea.</td><td>macOS: Formlabs indica habilitar PreForm en <span class="ui">System Settings › Privacy &amp; Security › Local Network</span>. Windows: permitir PreForm en el cortafuegos. En equipos institucionales, solicítelo a TI.</td></tr>
+      <tr><td>Falta el icono naranja de imprimir.</td><td>La impresora no está bien conectada a la misma red local.</td><td>Cierre otras instancias de PreForm, guarde los archivos, reinicie PreForm y vuelva a conectar la impresora (manual §7.4.1).</td></tr>
+      <tr><td>PreForm se cierra al abrir archivos.</td><td>Controladores gráficos desactualizados o archivos muy grandes.</td><td>Pida a TI actualizar los controladores; reduzca archivos a menos de 100 MB cuando sea posible.</td></tr>
+      <tr><td>Modelos que no se dibujan, pantalla blanca o texto ausente.</td><td>Problema gráfico.</td><td>Formlabs propone, entre otros pasos, abrir la variante «PreForm (Software Rendering)» de la carpeta de instalación en Windows; si funciona, actualizar controladores. Coordine con TI.</td></tr>
+      <tr><td>El modelo aparece minúsculo o gigante.</td><td>Unidades del archivo.</td><td><span class="ui">Edit › Model Units</span> (sección 15.7).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/PreForm-Software-Issues/">Formlabs — PreForm software issues and troubleshooting</a>; Manual Form 3+ §7.4.1 (consultados 2026-12-03).</p>
+
+  <ul class="checklist" id="cl-preform-configurado" data-t="PreForm listo para trabajar con la Form 3+">
+    <li>PreForm descargado de formlabs.com e instalado en la computadora del laboratorio.</li>
+    <li>Versión de PreForm anotada en el registro (Help › About PreForm).</li>
+    <li>Form 3+ seleccionada como tipo de impresora en Job Setup.</li>
+    <li>Impresora física visible por su nombre de serie (USB, Ethernet o Wi-Fi autorizado).</li>
+    <li>Material y versión iguales a los de la etiqueta del cartucho instalado.</li>
+    <li>Altura de capa elegida entre las que ofrece PreForm para ese material.</li>
+    <li>Unidades del modelo correctas (mm).</li>
+    <li>Archivo guardado como FORM con el nombre normalizado del laboratorio.</li>
+  </ul>
+</section>

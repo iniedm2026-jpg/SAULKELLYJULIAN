@@ -1,0 +1,76 @@
+<!--meta {"n": 36, "id": "costos", "titulo": "Calculadora de costos de impresión", "resumen": "Método para estimar el costo de un trabajo en dólares o balboas a partir de los datos de PreForm, el precio de la resina, el desgaste del tanque, el solvente, la energía y la mano de obra, con sus limitaciones.", "nivel": "Todos", "icon": "calc"} -->
+<section class="sec" id="s36-1">
+  <h2>36.1 Para qué sirve la estimación</h2>
+  <p>La calculadora ayuda a responder dos preguntas habituales del laboratorio: cuánto cuesta aproximadamente una pieza y qué parte del costo se debe a cada recurso. Sirve para comparar alternativas (por ejemplo, una orientación con más soportes frente a otra con menos), justificar pedidos de material y planificar el presupuesto de consumibles.</p>
+  <div class="callout notice" data-t="Es una estimación">
+    <p>El resultado depende por completo de los datos que usted introduce. El manual no contiene precios propios: solo muestra los precios publicados que figuran en los datos verificados del <a href="#cap-33">capítulo 33</a> y del <a href="#cap-12">capítulo 12</a>, con su fecha y fuente, y siempre sin envío, impuestos ni recargos de importación a Panamá.</p>
+  </div>
+</section>
+
+<section class="sec" id="s36-2">
+  <h2>36.2 Componentes del costo</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Cómo se calcula cada componente</caption>
+    <thead><tr><th>Componente</th><th>Cálculo</th><th>De dónde sale el dato</th></tr></thead>
+    <tbody>
+      <tr><td>Resina</td><td>Volumen (mL) × (1 + margen de desperdicio) × precio por litro ÷ 1000</td><td>Volumen: PreForm. Precio: su cotización o el precio publicado con fecha.</td></tr>
+      <tr><td>Desgaste del tanque</td><td>Precio del tanque × horas de impresión del trabajo ÷ vida de referencia del tanque en horas</td><td>Vida de referencia: tabla oficial por material (<a href="#cap-8">capítulo 8</a>).</td></tr>
+      <tr><td>Lavado</td><td>Precio del solvente por litro × litros por llenado ÷ trabajos lavados por llenado</td><td>Registro del solvente (<a href="#cap-35">capítulo 35</a>).</td></tr>
+      <tr><td>Energía</td><td>Horas de impresión × consumo medio medido (kW) × tarifa por kWh</td><td>Medición propia y tarifa eléctrica de la institución.</td></tr>
+      <tr><td>Mano de obra</td><td>Horas del operador × costo por hora</td><td>Tiempo real de preparación, retirada, lavado, curado y acabado.</td></tr>
+      <tr><td>Otros consumibles</td><td>Importe directo</td><td>Guantes, papel, lijas y similares.</td></tr>
+    </tbody>
+  </table></div>
+  <p>El total se divide entre el número de piezas del trabajo para obtener el costo por pieza.</p>
+</section>
+
+<section class="sec" id="s36-3">
+  <h2>36.3 Datos de entrada y precauciones</h2>
+  <h3>Volumen de resina</h3>
+  <p>Use el volumen estimado que muestra PreForm para el trabajo preparado (<a href="#cap-16">capítulo 16</a>). Compruebe en el resumen de su versión de PreForm si esa cifra ya incluye los soportes y la base. Si la incluye, no marque «Sumar soportes y base por separado»: contaría dos veces el mismo volumen.</p>
+  <h3>Margen por desperdicio</h3>
+  <p>Representa la resina que no termina en la pieza: impresiones fallidas, goteo durante la retirada y limpieza. Es un supuesto del laboratorio <span class="tag acp">Recomendación del laboratorio</span>: ajústelo con su propio historial de consumo (capítulo 35).</p>
+  <h3>Moneda</h3>
+  <p>La calculadora trabaja en dólares (USD) o balboas (B/.). En Panamá el balboa circula a la par con el dólar estadounidense (1 B/. = 1 USD), por lo que el cambio de moneda solo cambia la presentación del resultado.</p>
+  <h3>Precios</h3>
+  <ul>
+    <li>Anote la fecha de cada precio que use y su origen (cotización, factura o tienda).</li>
+    <li>Si el proveedor no publica precio, el catálogo del capítulo 33 indica «Precio no publicado; solicitar cotización».</li>
+    <li>Los precios de lista del fabricante no incluyen envío, impuestos ni recargos de importación.</li>
+  </ul>
+  <div class="callout caution"><p>Si no ha medido el consumo eléctrico del sistema, deje ese campo en cero. No use un valor supuesto: el resultado parecería más preciso de lo que es.</p></div>
+</section>
+
+<section class="sec" id="s36-4">
+  <h2>36.4 Uso de la calculadora</h2>
+  <div class="proc" id="proc-estimar-costo" data-t="Estimar el costo de un trabajo">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Obtener una estimación documentada del costo de un trabajo de impresión.</dd>
+      <dt>Cuándo</dt><dd>Antes de aprobar un trabajo o al cerrar un pedido interno.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>PreForm con el trabajo preparado; precios con fecha.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Elija la moneda.</strong> Dólares o balboas.</p></li>
+      <li><p><strong>Seleccione el material.</strong> Si el manual tiene un precio publicado verificado, aparece con su fecha y puede pulsar «Usar este precio»; si no, escriba el precio de su cotización.</p></li>
+      <li><p><strong>Copie el volumen y el tiempo de impresión desde PreForm.</strong> Decida si debe sumar soportes y base por separado (sección 36.3).</p></li>
+      <li><p><strong>Complete el desgaste del tanque.</strong> Precio del tanque y vida de referencia en horas para su material.</p></li>
+      <li><p><strong>Complete lavado, energía, mano de obra y otros.</strong> Deje en cero lo que no conozca.</p></li>
+      <li><p><strong>Indique el número de piezas.</strong> La calculadora muestra el costo por pieza.</p></li>
+      <li><p><strong>Guarde o imprima la estimación.</strong> «Guardar estimación» la conserva en este navegador; «Exportar CSV» genera una tabla para el informe.</p></li>
+    </ol>
+    <div class="verify"><p>La tabla de resultados muestra cada componente y la barra de colores refleja qué recurso pesa más en el costo.</p></div>
+    <p class="fuente"><span class="tag acp">Recomendación del laboratorio</span></p>
+  </div>
+  <div class="module-embed" data-mod="calculadora-costos"></div>
+</section>
+
+<section class="sec" id="s36-5">
+  <h2>36.5 Limitaciones de la estimación</h2>
+  <ul>
+    <li>No incluye la depreciación de la impresora, Form Wash y Form Cure, ni las plataformas, los repuestos o el mantenimiento correctivo.</li>
+    <li>No incluye la gestión de residuos químicos (resina y solvente usados), que puede tener un costo propio para la institución.</li>
+    <li>El desgaste real del tanque depende del daño acumulado en la película, no solo de las horas.</li>
+    <li>Los precios cambian con el tiempo y con el proveedor; revise la fecha de cada precio antes de usar una estimación antigua.</li>
+  </ul>
+</section>

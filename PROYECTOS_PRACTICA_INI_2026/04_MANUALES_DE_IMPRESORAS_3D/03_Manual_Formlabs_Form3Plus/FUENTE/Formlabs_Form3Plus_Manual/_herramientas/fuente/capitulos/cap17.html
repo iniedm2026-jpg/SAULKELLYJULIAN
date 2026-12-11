@@ -1,0 +1,425 @@
+<!--meta {"n": 17, "id": "diseno-resina", "titulo": "Diseño de piezas para impresión en resina", "resumen": "Reglas de diseño verificadas para la Form 3+: paredes, detalles, orificios, holguras, voladizos, islas, piezas huecas con drenaje, efecto ventosa, deformación y resistencia, con lo que se resuelve en PreForm y lo que exige volver al CAD.", "nivel": "Operador", "icon": "ruler"} -->
+
+<section class="sec" id="s17-1">
+  <h2>17.1 Diseñar para la Form 3+: qué cambia</h2>
+  <p>Un buen resultado empieza en el modelo. PreForm corrige muchos problemas con la orientación y los soportes, pero no puede engrosar una pared, abrir una holgura entre dos piezas ni añadir un chaflán: eso se hace en el programa de diseño (CAD). Este capítulo reúne las reglas que Formlabs publica para la generación Form 3 y explica el porqué de cada una, para que el diseñador y el operador hablen el mismo idioma.</p>
+  <p>Cuatro rasgos de la estereolitografía de baja fuerza (LFS) de la Form 3+ condicionan el diseño:</p>
+  <div class="grid c2">
+    <div class="card"><h4>La pieza se imprime invertida</h4><p>Cuelga de la plataforma y cada capa se forma sobre la película del fondo del tanque. Formlabs señala que el efecto ventosa es un problema propio de la impresión SLA invertida.</p></div>
+    <div class="card"><h4>Cada capa se despega</h4><p>Entre capa y capa la pieza se separa de la película. Las paredes, voladizos y puentes demasiado finos o largos pueden deformarse o romperse en ese despegue (Formlabs habla del «peel process»).</p></div>
+    <div class="card"><h4>La resina es líquida</h4><p>Toda cavidad cerrada se llena de resina o de aire. Si no puede vaciarse ni ventilarse, genera succión durante la impresión y resina atrapada después.</p></div>
+    <div class="card"><h4>Hay posprocesado</h4><p>La pieza se lava en IPA y se poscura. Las paredes delgadas y los alambres absorben IPA y se debilitan; el interior de una cavidad cerrada no se lava.</p></div>
+  </div>
+  <p>Este capítulo trata la geometría. La orientación, los soportes y la revisión en PreForm se explican paso a paso en el <a href="#cap-16">capítulo 16</a>; la elección del material, en los <a href="#cap-12">capítulos 12</a>, <a href="#cap-13">13</a> y <a href="#cap-14">14</a>.</p>
+</section>
+
+<section class="sec" id="s17-2">
+  <h2>17.2 Valores mínimos verificados</h2>
+  <div class="callout oficial" data-t="Condiciones de los valores">
+    <p>Formlabs obtuvo estos valores con <strong>Clear Resin</strong> a <strong>100 µm</strong> en la Form 3, e indica: «You may experience slight variations with other Formlabs Resins and at other layer heights» (puede haber ligeras variaciones con otras resinas y otras alturas de capa) y «minimum features are not guaranteed» (los tamaños mínimos no están garantizados).</p>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Reglas de diseño de Formlabs para la Form 3 y Form 3B (aplicables a la generación Form 3)</caption>
+    <thead><tr><th>Rasgo</th><th>Valor recomendado</th><th>Qué ocurre fuera del valor</th></tr></thead>
+    <tbody>
+      <tr><td>Pared soportada (unida a otras por dos o más lados)</td><td>Mínimo 0.2 mm</td><td>Puede deformarse durante el despegue.</td></tr>
+      <tr><td>Pared no soportada (unida por menos de dos lados)</td><td>Mínimo 0.2 mm</td><td>Puede deformarse o desprenderse del modelo.</td></tr>
+      <tr><td>Voladizo horizontal sin soporte</td><td>Máximo 5.0 mm</td><td>Ligera deformación desde 1 mm, creciente con la longitud.</td></tr>
+      <tr><td>Ángulo de voladizo sin soporte</td><td>Mínimo 10° desde la horizontal</td><td>Por debajo, el voladizo puede romperse durante el despegue.</td></tr>
+      <tr><td>Puente o luz horizontal</td><td>Máximo 29 mm (viga de 5 mm × 3 mm)</td><td>Las luces mayores probablemente fallen; las vigas más anchas deben ser más cortas.</td></tr>
+      <tr><td>Alambre vertical</td><td>0.2 mm hasta 7 mm de alto; 1.5 mm hasta 30 mm</td><td>Aparece ondulación.</td></tr>
+      <tr><td>Detalle en relieve</td><td>Mínimo 0.1 mm de ancho y alto</td><td>Puede no verse.</td></tr>
+      <tr><td>Detalle grabado</td><td>Mínimo 0.15 mm de ancho y profundidad</td><td>Se funde con el resto del modelo.</td></tr>
+      <tr><td>Holgura entre partes móviles</td><td>Mínimo 0.5 mm</td><td>Las partes pueden fusionarse.</td></tr>
+      <tr><td>Diámetro de orificio (X, Y y Z)</td><td>Mínimo 0.5 mm</td><td>Puede cerrarse durante la impresión.</td></tr>
+      <tr><td>Orificio de drenaje</td><td>Mínimo 2.5 mm de diámetro</td><td>La pieza puede atrapar resina (ver <a href="#s17-7">17.7</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Design-specifications-for-3D-models-form-3/">Formlabs — Design specifications for 3D models (Form 3/Form 3B)</a>; <a href="https://media.formlabs.com/m/1c71724afe93e57c/original/-ENUS-Form-3-Design-Guide.pdf">Formlabs — Form 3 Design Guide (marzo de 2022, PDF)</a> (consultados 2026-12-03). Las probetas de pared medían 25 × 25 mm; la de ángulo, 35 × 10 × 3 mm.</p>
+
+  <div class="fig-row">
+    <figure class="fig" data-img="sw-dis-pared-soportada"></figure>
+    <figure class="fig" data-img="sw-dis-pared-no-soportada"></figure>
+    <figure class="fig" data-img="sw-dis-voladizo-max"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="sw-dis-angulo-voladizo"></figure>
+    <figure class="fig" data-img="sw-dis-puente-max"></figure>
+    <figure class="fig" data-img="sw-dis-alambre-vertical"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="sw-dis-relieve"></figure>
+    <figure class="fig" data-img="sw-dis-grabado"></figure>
+    <figure class="fig" data-img="sw-dis-holgura"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="sw-dis-orificio"></figure>
+    <figure class="fig" data-img="sw-dis-drenaje"></figure>
+  </div>
+
+  <div class="callout warning" data-t="Mínimo no es lo mismo que recomendado para su pieza">
+    <p>Los valores de la tabla son el límite de lo que la impresora puede reproducir, no el espesor adecuado para una pieza funcional. Las fichas de varios materiales de ingeniería indican espesores mayores (por ejemplo, 1.0 mm de pared en algunas resinas, y un espesor específico para la clasificación al fuego de la Flame Retardant Resin). Consulte siempre la ficha del material en los <a href="#cap-12">capítulos 12</a>, <a href="#cap-13">13</a> y <a href="#cap-14">14</a>.</p>
+  </div>
+  <div class="callout acp" data-t="Margen de diseño en el laboratorio">
+    <p>Para piezas de la División, no diseñe en el valor mínimo. Si un rasgo queda a menos del doble del mínimo de la tabla, imprima antes una probeta con la resina y la altura de capa reales (<a href="#proc-probeta-diseno">procedimiento de probeta</a>) y registre el resultado.</p>
+  </div>
+</section>
+
+<section class="sec" id="s17-3">
+  <h2>17.3 Paredes, detalles y geometrías delgadas</h2>
+  <h3>Paredes</h3>
+  <p>Formlabs distingue dos tipos de pared:</p>
+  <ul>
+    <li><strong>Pared soportada:</strong> está unida a otras paredes por dos o más lados (por ejemplo, la pared de una caja). Con menos de 0.2 mm puede combarse durante el despegue de cada capa.</li>
+    <li><strong>Pared no soportada:</strong> está unida por menos de dos lados (por ejemplo, una aleta). Con menos de 0.2 mm puede combarse o desprenderse del modelo durante la impresión.</li>
+  </ul>
+  <p>Cuanto más alta y más larga es una pared delgada, más superficie ofrece a las fuerzas del despegue. Si la función lo permite, añada nervios, una esquina o un pliegue que la convierta en «soportada».</p>
+  <h3>Detalles en relieve y grabados</h3>
+  <ul>
+    <li>Un relieve (texto o nervio saliente) de menos de 0.1 mm de ancho y alto puede no verse.</li>
+    <li>Un grabado (texto o ranura hundidos) de menos de 0.15 mm se funde con el resto de la pieza.</li>
+    <li>Los textos de identificación de piezas técnicas deben ser bastante mayores que estos mínimos para leerse después del lijado (<a href="#cap-23">capítulo 23</a>). Evite colocarlos en caras que llevarán soportes.</li>
+  </ul>
+  <h3>Alambres, pines y varillas</h3>
+  <p>Formlabs llama alambre a todo rasgo cuya longitud supera el doble de su ancho. Con 0.2 mm de diámetro puede imprimirse hasta unos 7 mm de alto antes de que aparezca ondulación; con 1.5 mm, hasta 30 mm sin defectos. Para pines más largos aumente el diámetro, acórtelos o divídalos.</p>
+  <div class="callout caution" data-t="Lavado de paredes delgadas y alambres">
+    <p>Formlabs advierte que las paredes delgadas pueden absorber IPA e hincharse durante el lavado, lo que deforma la pieza, y que los alambres finos se debilitan con el IPA y se dañan con facilidad. Reduzca al mínimo el tiempo de inmersión de este tipo de piezas, dentro de los tiempos del material (<a href="#cap-21">capítulo 21</a>).</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/1c71724afe93e57c/original/-ENUS-Form-3-Design-Guide.pdf">Formlabs — Form 3 Design Guide</a> (consultado 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s17-4">
+  <h2>17.4 Orificios, holguras, encajes y tolerancias</h2>
+  <h3>Orificios</h3>
+  <p>Los orificios de menos de 0.5 mm de diámetro, en cualquier eje, pueden cerrarse durante la impresión. Para orificios de precisión (alojamientos de pasadores, roscas, ejes), una práctica habitual es imprimirlos algo menores y llevarlos a medida con broca o escariador después del poscurado <span class="tag acp">Recomendación del laboratorio</span>. Esa operación se registra en la orden de trabajo.</p>
+  <h3>Holguras entre partes que se imprimen juntas</h3>
+  <p>Cuando dos partes móviles se imprimen ya ensambladas (engranajes, bisagras, articulaciones), necesitan al menos <strong>0.5 mm</strong> de separación; con menos, pueden fusionarse. Recuerde que entre esas partes quedará resina líquida que debe salir en el lavado: deje caminos para que drene.</p>
+  <h3>Encajes y tolerancias</h3>
+  <div class="callout verificar" data-t="Tolerancia dimensional">
+    <p>Formlabs no publica, en las fuentes consultadas, una tolerancia dimensional general de la Form 3+ aplicable a cualquier pieza, ni holguras recomendadas para ajustes a presión, deslizantes o con apriete entre piezas impresas por separado. La resolución XY de 25 µm y el punto láser de 85 µm (<a href="#cap-2">capítulo 2</a>) describen la máquina, no la tolerancia de la pieza. Las holguras de encaje deben establecerse con probetas en el laboratorio.</p>
+  </div>
+  <p>Factores que afectan la medida final y que el diseño debe prever:</p>
+  <ul>
+    <li><strong>Material y altura de capa:</strong> los valores de Formlabs se obtuvieron con Clear a 100 µm; otras resinas y capas pueden variar.</li>
+    <li><strong>Primeras capas:</strong> Formlabs indica que las piezas impresas directamente sobre la plataforma se deforman menos, pero sus capas inferiores salen más grandes en X e Y; recomienda achaflanar los bordes inferiores. En piezas con soportes, la cara apoyada lleva marcas que deben lijarse (<a href="#cap-23">capítulo 23</a>).</li>
+    <li><strong>Escala:</strong> reducir la escala de un modelo en PreForm para que quepa sacrifica exactitud dimensional; divida la pieza en el CAD.</li>
+    <li><strong>Posprocesado:</strong> un lavado prolongado hincha las secciones delgadas; el poscurado se hace con los parámetros del material (<a href="#cap-21">capítulos 21</a> y <a href="#cap-22">22</a>).</li>
+    <li><strong>Calibración:</strong> la verificación dimensional de la impresora se trata en el <a href="#cap-24">capítulo 24</a>.</li>
+  </ul>
+
+  <div class="proc" id="proc-probeta-diseno" data-t="Validar un rasgo crítico con una probeta">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Comprobar con la resina y la capa reales un espesor, orificio, holgura o encaje cercano al límite.</dd>
+      <dt>Cuándo</dt><dd>Antes de imprimir una pieza con rasgos de menos del doble del mínimo o con encajes entre piezas.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span> con el diseñador.</dd>
+      <dt>Herramientas</dt><dd>Programa CAD, PreForm, calibrador (pie de rey), pasadores o piezas de acoplamiento.</dd>
+      <dt>EPP</dt><dd>El del posprocesado (<a href="#cap-4">capítulo 4</a>).</dd>
+      <dt>Preparación</dt><dd>Identifique el rasgo crítico y su valor de diseño.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Diseñe una probeta pequeña.</strong> Reproduzca solo el rasgo crítico en varias medidas escalonadas alrededor del valor de diseño (por ejemplo, cinco orificios o cinco holguras con pasos iguales).</p></li>
+      <li><p><strong>Imprima en las mismas condiciones.</strong> Use la misma resina, versión, altura de capa y una orientación equivalente a la de la pieza final.</p></li>
+      <li><p><strong>Posprocese igual que la pieza.</strong> Lave y poscure con los mismos parámetros.</p></li>
+      <li><p><strong>Mida y pruebe.</strong> Mida con el calibrador y pruebe el ajuste con la pieza de acoplamiento real.</p></li>
+      <li><p><strong>Registre el resultado.</strong> Anote material, capa, orientación, medidas y la variante que funcionó, y comuníquelo al diseñador.</p></li>
+    </ol>
+    <div class="verify"><p>El registro indica qué medida de diseño produce el ajuste requerido con esa resina y esa capa.</p></div>
+    <p class="fuente">Fuente: <span class="tag acp">Recomendación del laboratorio</span> basada en las condiciones de ensayo descritas en el <a href="https://media.formlabs.com/m/1c71724afe93e57c/original/-ENUS-Form-3-Design-Guide.pdf">Form 3 Design Guide</a> (consultado 2026-12-03).</p>
+  </div>
+</section>
+
+<section class="sec" id="s17-5">
+  <h2>17.5 Voladizos, puentes, ángulos e islas</h2>
+  <h3>Voladizos y ángulos</h3>
+  <p>Un voladizo es una parte que sobresale en horizontal, paralela a la plataforma. Formlabs desaconseja imprimirlos sin soporte: a partir de 1 mm se deforman ligeramente y la deformación crece con la longitud; el máximo recomendado sin soporte es 5.0 mm. Para que PreForm los sostenga desde dentro de la pieza, active los soportes internos (<span class="ui">Allow Internal Supports on Model</span>, ver <a href="#s16-6">sección 16.6</a>).</p>
+  <p>Si el voladizo forma un ángulo con la horizontal, por debajo de 10° puede romperse durante el despegue. Con materiales rígidos, las superficies inclinadas más de 45° pueden sostenerse solas. En el diseño, por tanto, conviene sustituir los salientes planos por chaflanes o transiciones inclinadas.</p>
+  <h3>Puentes</h3>
+  <p>Un puente o luz es el tramo entre dos apoyos. Para una viga de 5 mm de ancho y 3 mm de espesor, las luces de más de 29 mm probablemente fallen; las vigas más anchas deben ser más cortas. Formlabs señala además que incluso los puentes que se sostienen solos pueden deformarse sin soporte adicional.</p>
+  <h3>Islas (mínimos)</h3>
+  <p>En PreForm, un <strong>mínimo</strong> es el punto más bajo de una zona del modelo respecto a la plataforma: la primera parte de esa zona que se imprime. Sin soporte, esa capa nacería sin nada a qué unirse. Formlabs recomienda que los rasgos «crezcan» de una base común en lugar de imprimirse por separado y unirse después. El diseño ayuda mucho: un chaflán o un nervio inclinado transforma una isla en una prolongación de la pieza.</p>
+
+  <figure class="fig diagram" data-t="Ilustración: saliente con isla frente a saliente con chaflán">
+    <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect width="760" height="300" fill="#FFFFFF"/>
+      <text x="190" y="22" text-anchor="middle" font-weight="bold" fill="#C0392B">Incorrecto: saliente plano</text>
+      <text x="570" y="22" text-anchor="middle" font-weight="bold" fill="#0B8F61">Correcto: saliente con chaflán</text>
+      <g>
+        <rect x="60" y="40" width="260" height="14" fill="#48515C"/>
+        <text x="190" y="51" text-anchor="middle" fill="#FFFFFF" font-size="11">Plataforma</text>
+        <rect x="90" y="54" width="70" height="190" fill="#F26B1D"/>
+        <rect x="160" y="180" width="120" height="30" fill="#F26B1D"/>
+        <line x1="160" y1="180" x2="280" y2="180" stroke="#C0392B" stroke-width="4"/>
+        <circle cx="270" cy="180" r="9" fill="none" stroke="#C0392B" stroke-width="2"/>
+        <text x="190" y="140" fill="#C0392B" font-size="12">Cara paralela a la plataforma:</text>
+        <text x="190" y="156" fill="#C0392B" font-size="12">nace en el aire (mínimo)</text>
+        <rect x="40" y="252" width="300" height="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="190" y="285" text-anchor="middle" fill="#48515C" font-size="12">Necesita soportes en la cara inferior del saliente</text>
+      </g>
+      <g>
+        <rect x="440" y="40" width="260" height="14" fill="#48515C"/>
+        <text x="570" y="51" text-anchor="middle" fill="#FFFFFF" font-size="11">Plataforma</text>
+        <rect x="470" y="54" width="70" height="190" fill="#F26B1D"/>
+        <polygon points="540,100 660,180 660,210 540,210" fill="#F26B1D"/>
+        <line x1="540" y1="100" x2="660" y2="180" stroke="#0B8F61" stroke-width="4"/>
+        <text x="600" y="112" fill="#0B8F61" font-size="12">Más de 45°: crece</text>
+        <text x="600" y="128" fill="#0B8F61" font-size="12">desde la pieza</text>
+        <rect x="420" y="252" width="300" height="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="570" y="285" text-anchor="middle" fill="#48515C" font-size="12">Cada capa se apoya en la anterior</text>
+      </g>
+    </svg>
+    <figcaption>Ilustración propia: vista real durante la impresión (la pieza cuelga de la plataforma). El saliente plano empieza como una isla; con un chaflán de más de 45° crece desde el cuerpo de la pieza. El ángulo de 45° es la referencia de Formlabs para materiales rígidos.</figcaption>
+  </figure>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/1c71724afe93e57c/original/-ENUS-Form-3-Design-Guide.pdf">Formlabs — Form 3 Design Guide</a>; <a href="https://formlabs.com/global/support/Model-Orientation/">Formlabs — Model orientation</a>; <a href="https://formlabs.com/global/support/How-supports-work-in-SLA-printing/">Formlabs — How supports work</a>; <a href="https://formlabs.com/global/support/Reducing-unsupported-minima-in-PreForm/">Formlabs — Reducing unsupported minima</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s17-6">
+  <h2>17.6 Piezas huecas, cavidades cerradas, drenaje y ventilación</h2>
+  <p>Vaciar una pieza ahorra resina y tiempo de curado de material (<a href="#s18-7">sección 18.7</a>), pero crea una cavidad. Formlabs explica que el problema de una cavidad totalmente cerrada es que <strong>atrapa aire durante la impresión</strong> y que la succión resultante puede, en el peor caso, trabar los motores y no dejar subir la plataforma. Además, según el material y la impresora, una pieza hueca puede atrapar resina dentro.</p>
+  <h3>Reglas para piezas huecas</h3>
+  <ul>
+    <li><strong>Siempre con orificios.</strong> Formlabs pide orificios de drenaje en toda cavidad cerrada, tanto para evitar ventosas como para que no quede material atrapado. Diámetro mínimo: <strong>2.5 mm</strong>.</li>
+    <li><strong>Al menos dos orificios.</strong> Uno tan cerca de la plataforma como sea posible y al menos otro en la superficie que prefiera; añada más si hay otras zonas con riesgo de ventosa. Así uno deja entrar aire o resina mientras el otro deja salir la resina.</li>
+    <li><strong>Discretos, no excesivos.</strong> Colóquelos en caras ocultas o intégrelos en rasgos existentes. Demasiados orificios debilitan la pieza.</li>
+    <li><strong>Pared con espesor suficiente.</strong> El espesor de la pared determina directamente la resistencia; un cascarón delgado hace frágil un modelo grande. En PreForm, las zonas más delgadas que el doble del espesor de pared elegido no se vacían.</li>
+    <li><strong>Sin voladizos interiores negativos.</strong> Evite varios voladizos negativos dentro de la cavidad: también atrapan resina.</li>
+    <li><strong>Alternativa sin orificios:</strong> diseñar la pieza en dos mitades y unirlas después. Queda una junta, pero no un orificio permanente.</li>
+  </ul>
+  <div class="callout oficial" data-t="Drenaje en la Form 3">
+    <p>El Form 3 Design Guide afirma que los orificios de drenaje «are recommended», aunque «not entirely necessary when using a Form 3 printer», y advierte en el mismo apartado que, sin orificios de al menos 2.5 mm, la pieza «may trap resin and lead to an explosion of the print». En el laboratorio se aplica la indicación conservadora: <strong>toda cavidad cerrada lleva drenaje</strong> <span class="tag acp">Recomendación del laboratorio</span>.</p>
+  </div>
+
+  <figure class="fig diagram" data-t="Ilustración: pieza hueca sin drenaje y con drenaje">
+    <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect width="760" height="320" fill="#FFFFFF"/>
+      <text x="190" y="22" text-anchor="middle" font-weight="bold" fill="#C0392B">Incorrecto: cavidad cerrada</text>
+      <text x="570" y="22" text-anchor="middle" font-weight="bold" fill="#0B8F61">Correcto: dos orificios</text>
+      <g>
+        <rect x="60" y="40" width="260" height="14" fill="#48515C"/>
+        <text x="190" y="51" text-anchor="middle" fill="#FFFFFF" font-size="11">Plataforma</text>
+        <path d="M110 54 V80 M150 54 V80 M190 54 V80 M230 54 V80 M270 54 V80" stroke="#48515C" stroke-width="2"/>
+        <rect x="90" y="80" width="200" height="150" rx="6" fill="#F26B1D"/>
+        <rect x="104" y="94" width="172" height="122" rx="4" fill="#E0E4E9"/>
+        <text x="190" y="140" text-anchor="middle" fill="#C0392B" font-size="12">Aire o resina</text>
+        <text x="190" y="156" text-anchor="middle" fill="#C0392B" font-size="12">sin salida</text>
+        <path d="M150 180 L190 200 L230 180" fill="none" stroke="#C0392B" stroke-width="2"/>
+        <text x="190" y="270" text-anchor="middle" fill="#C0392B" font-size="12">Succión al imprimir; resina líquida</text>
+        <text x="190" y="286" text-anchor="middle" fill="#C0392B" font-size="12">atrapada después del lavado</text>
+      </g>
+      <g>
+        <rect x="440" y="40" width="260" height="14" fill="#48515C"/>
+        <text x="570" y="51" text-anchor="middle" fill="#FFFFFF" font-size="11">Plataforma</text>
+        <path d="M490 54 V80 M530 54 V80 M610 54 V80 M650 54 V80" stroke="#48515C" stroke-width="2"/>
+        <rect x="470" y="80" width="200" height="150" rx="6" fill="#F26B1D"/>
+        <rect x="484" y="94" width="172" height="122" rx="4" fill="#E8F1FA"/>
+        <rect x="560" y="80" width="20" height="14" fill="#FFFFFF"/>
+        <rect x="656" y="180" width="14" height="20" fill="#FFFFFF"/>
+        <path d="M570 70 V108" stroke="#0B4F8C" stroke-width="2" marker-end="url(#ar17a)"/>
+        <path d="M640 190 H700" stroke="#0B4F8C" stroke-width="2" marker-end="url(#ar17a)"/>
+        <text x="585" y="72" fill="#0B4F8C" font-size="11">1 Orificio junto a la plataforma</text>
+        <text x="600" y="250" fill="#0B4F8C" font-size="11">2 Segundo orificio</text>
+        <text x="570" y="160" text-anchor="middle" fill="#0B8F61" font-size="12">Entra aire, sale resina</text>
+        <text x="570" y="286" text-anchor="middle" fill="#0B8F61" font-size="12">Mínimo 2.5 mm de diámetro cada uno</text>
+      </g>
+      <defs><marker id="ar17a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0B4F8C"/></marker></defs>
+    </svg>
+    <figcaption>Ilustración propia: vista real durante la impresión. Sin orificios, la cavidad no puede igualar la presión ni vaciarse. Con un orificio junto a la plataforma y otro adicional, el aire y la resina circulan durante la impresión y la resina sale en el lavado.</figcaption>
+  </figure>
+  <figure class="fig" data-img="sw-pf-orificio-drenaje"></figure>
+
+  <div class="proc" id="proc-vaciar-modelo" data-t="Vaciar un modelo y añadir drenajes en PreForm">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Reducir el volumen de resina de una pieza maciza sin crear cavidades cerradas.</dd>
+      <dt>Cuándo</dt><dd>Maquetas y piezas no estructurales grandes, cuando la solicitud lo permite.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span>, con aprobación del solicitante para piezas funcionales.</dd>
+      <dt>Herramientas</dt><dd>PreForm 3.41.0 o posterior.</dd>
+      <dt>EPP</dt><dd>No aplica en la computadora.</dd>
+      <dt>Preparación</dt><dd>Modelo importado y con medidas verificadas; decida dónde pueden ir los orificios.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra la herramienta de vaciado.</strong> Seleccione el modelo y abra <span class="ui">Hollow</span> (Vaciar).</p></li>
+      <li><p><strong>Fije el espesor de pared.</strong> Introduzca <span class="ui">Wall Thickness</span> (Espesor de pared). Recuerde que las zonas más delgadas que el doble de ese valor no se vacían.</p></li>
+      <li><p><strong>Ajuste el detalle interior si hace falta.</strong> Un <span class="ui">Feature Size</span> menor suaviza el interior pero alarga el cálculo y agranda el FORM; más <span class="ui">Accuracy</span> mejora las superficies internas.</p></li>
+      <li><p><strong>Vacíe.</strong> Pulse <span class="ui">Hollow Selected</span> (Vaciar selección) o <span class="ui">Hollow All</span>. Con <span class="ui">Reset</span> vuelve al modelo macizo.</p></li>
+      <li><p><strong>Añada los orificios.</strong> Con la herramienta de orificios de PreForm, coloque uno tan cerca de la plataforma como sea posible y al menos otro en una cara oculta. Ajuste el radio para lograr al menos 2.5 mm de diámetro y use la profundidad automática para que atraviese la pared.</p></li>
+      <li><p><strong>Oriente y soporte.</strong> Siga el <a href="#cap-16">capítulo 16</a> y compruebe <span class="ui">Show Cups</span> antes de enviar.</p></li>
+    </ol>
+    <div class="verify"><p>En la vista por capas, la cavidad comunica con el exterior por al menos dos orificios y no hay zonas amarillas de ventosa.</p></div>
+    <div class="stop"><p>No vacíe piezas estructurales ni piezas que deban ser estancas sin aprobación del solicitante. No envíe una pieza hueca sin orificios.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Hollowing-models-in-PreForm/">Formlabs — Hollowing models in PreForm</a>; <a href="https://formlabs.com/blog/how-to-hollow-out-3d-models/">Formlabs — How to hollow out 3D models</a>; <a href="https://formlabs.com/support/Design-Models-for-Printability/">Formlabs — Designing with PreForm in mind</a> (consultados 2026-12-03). Nombres exactos de la herramienta de orificios: <span class="tag verificar">Pendiente de confirmar</span> en la versión instalada.</p>
+  </div>
+  <p>Formlabs no publica un espesor de pared recomendado para el vaciado en la Form 3+. Su ejemplo de ahorro usa 2 mm de pared, pero en una Form 4 con White Resin V5. Defina el espesor con el solicitante según la función de la pieza y, si debe soportar carga, valídelo con una probeta (<a href="#proc-probeta-diseno">17.4</a>). Para reforzar una pieza hueca, Formlabs menciona rellenarla después con epoxi o yeso.</p>
+</section>
+
+<section class="sec" id="s17-7">
+  <h2>17.7 Por qué una pieza hueca con resina líquida dentro puede agrietarse o fugar</h2>
+  <h3>Lo que dice Formlabs</h3>
+  <ul>
+    <li>Sin orificios de drenaje de al menos 2.5 mm, la pieza «may trap resin and lead to an explosion of the print» (puede atrapar resina y provocar una «explosión» de la impresión). <em>Form 3 Design Guide.</em></li>
+    <li>Una cavidad totalmente cerrada atrapa aire durante la impresión; la succión puede incluso impedir que la plataforma suba. <em>Designing with PreForm in mind.</em></li>
+    <li>En el reventón por ventosa, la presión del aire dentro de la cavidad baja al separarse la pieza del tanque y las paredes demasiado delgadas pueden hundirse; los síntomas son un agujero en la pared, una rotura irregular, mal acabado y salpicaduras de resina dentro de la impresora. <em>Cupping blowout.</em></li>
+    <li>En fundición a la cera perdida, cualquier líquido restante dentro del modelo puede generar vapor en el quemado y agrietar el molde de cerámica: «any remaining liquid can cause vapor in burnout and lead to shell cracking». <em>Industrial investment casting.</em></li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/1c71724afe93e57c/original/-ENUS-Form-3-Design-Guide.pdf">Form 3 Design Guide</a>; <a href="https://formlabs.com/support/Design-Models-for-Printability/">Designing with PreForm in mind</a>; <a href="https://formlabs.com/support/Cupping-Blowout/">Cupping blowout</a>; <a href="https://formlabs.com/support/Industrial-investment-casting/">Industrial investment casting</a> (consultados 2026-12-03).</p>
+
+  <h3>Cómo se explica el mecanismo</h3>
+  <div class="callout acp" data-t="Explicación técnica del laboratorio">
+    <p>Lo siguiente es una explicación de ingeniería elaborada por el laboratorio a partir de las indicaciones anteriores. No es texto de Formlabs ni se basa en ensayos publicados para la Form 3+.</p>
+  </div>
+  <ol>
+    <li><strong>Durante la impresión.</strong> Mientras la cavidad está abierta hacia el tanque, cada despegue intenta «tirar» del volumen encerrado. La presión interior baja, la pared trabaja como una membrana y, si es delgada, se hunde o se rompe. Ese es el reventón que describe Formlabs, y puede dejar restos curados en el tanque.</li>
+    <li><strong>Al cerrarse la cavidad.</strong> Cuando se imprime la última capa que la cierra, el interior queda lleno de resina líquida (y a veces de aire) sin salida.</li>
+    <li><strong>Durante el lavado.</strong> El IPA no llega al interior de una cavidad cerrada, así que la resina sigue allí. Si hay un orificio diminuto, el IPA puede entrar y quedar también atrapado.</li>
+    <li><strong>Durante el poscurado.</strong> La luz del poscurado no atraviesa una pared opaca, como la de Grey Resin, de modo que la resina interior no cura. El calor del poscurado dilata el líquido y el aire encerrados mientras la cáscara termina de curar y se vuelve más rígida: la pared queda sometida a presión interna y a tensiones, y puede agrietarse.</li>
+    <li><strong>Después, en uso.</strong> La resina sin curar puede salir lentamente por grietas, por las marcas de soporte o por zonas delgadas. La pieza «suda» resina pegajosa, mancha y pone en contacto con la piel una sustancia que debe manipularse con guantes (<a href="#cap-4">capítulo 4</a>). Además, la masa y el comportamiento mecánico de la pieza ya no son los previstos.</li>
+  </ol>
+  <p>La prevención es la misma en todos los casos: <strong>no dejar cavidades cerradas</strong>. Diseñe la pieza maciza, con drenajes, o en dos mitades.</p>
+  <div class="callout warning" data-t="Pieza que suda resina">
+    <p>Si una pieza terminada presenta resina líquida o pegajosa que sale de su interior, retírela de uso, manipúlela con guantes de nitrilo, colóquela en una bolsa cerrada y trátela como residuo de resina sin curar según el <a href="#cap-4">capítulo 4</a>. Informe al responsable para revisar el diseño.</p>
+  </div>
+</section>
+
+<section class="sec" id="s17-8">
+  <h2>17.8 Efecto ventosa y fuerzas de separación</h2>
+  <p>Formlabs define las ventosas como volúmenes huecos o cavidades del modelo que, con la abertura hacia arriba en la vista de PreForm, atrapan aire contra el tanque de resina. En la impresora real la pieza está invertida: esa abertura queda contra la película del tanque y la cavidad se comporta como una ventosa en cada despegue.</p>
+  <p>Consecuencias según Formlabs: separación entre capas, defectos estructurales, deformación e impresiones fallidas, además de resina contaminada, daño del tanque o derrames de resina.</p>
+
+  <figure class="fig diagram" data-t="Ilustración: efecto ventosa, orientación incorrecta y correcta">
+    <svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect width="760" height="330" fill="#FFFFFF"/>
+      <text x="190" y="22" text-anchor="middle" font-weight="bold" fill="#C0392B">Incorrecto: abertura hacia el tanque</text>
+      <text x="570" y="22" text-anchor="middle" font-weight="bold" fill="#0B8F61">Correcto: abertura hacia la plataforma</text>
+      <g>
+        <rect x="60" y="40" width="260" height="14" fill="#48515C"/>
+        <text x="190" y="51" text-anchor="middle" fill="#FFFFFF" font-size="11">Plataforma</text>
+        <path d="M130 54 V90 M170 54 V90 M210 54 V90 M250 54 V90" stroke="#48515C" stroke-width="2"/>
+        <path d="M100 90 H280 V230 H264 V106 H116 V230 H100 Z" fill="#F26B1D"/>
+        <rect x="116" y="106" width="148" height="124" fill="#E0E4E9"/>
+        <rect x="40" y="230" width="300" height="10" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="190" y="175" text-anchor="middle" fill="#C0392B" font-size="12">Cavidad sellada</text>
+        <text x="190" y="191" text-anchor="middle" fill="#C0392B" font-size="12">por la película: vacío</text>
+        <path d="M190 132 V100" stroke="#C0392B" stroke-width="3" marker-end="url(#ar17b)"/>
+        <text x="190" y="262" text-anchor="middle" fill="#0B4F8C" font-size="11">Película del tanque</text>
+        <text x="190" y="290" text-anchor="middle" fill="#C0392B" font-size="12">Succión en cada despegue: reventón,</text>
+        <text x="190" y="306" text-anchor="middle" fill="#C0392B" font-size="12">delaminación, salpicaduras</text>
+      </g>
+      <g>
+        <rect x="440" y="40" width="260" height="14" fill="#48515C"/>
+        <text x="570" y="51" text-anchor="middle" fill="#FFFFFF" font-size="11">Plataforma</text>
+        <path d="M490 54 V90 M650 54 V90" stroke="#48515C" stroke-width="2"/>
+        <path d="M480 90 H496 V214 H644 V90 H660 V230 H480 Z" fill="#F26B1D"/>
+        <rect x="496" y="90" width="148" height="124" fill="#E8F1FA"/>
+        <rect x="420" y="230" width="300" height="10" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <path d="M570 70 V150" stroke="#0B4F8C" stroke-width="2" marker-end="url(#ar17c)"/>
+        <text x="570" y="175" text-anchor="middle" fill="#0B8F61" font-size="12">La resina entra</text>
+        <text x="570" y="191" text-anchor="middle" fill="#0B8F61" font-size="12">por la abertura</text>
+        <text x="570" y="290" text-anchor="middle" fill="#0B8F61" font-size="12">La cavidad nunca queda sellada</text>
+        <text x="570" y="306" text-anchor="middle" fill="#0B8F61" font-size="12">contra el tanque</text>
+      </g>
+      <defs>
+        <marker id="ar17b" markerWidth="10" markerHeight="10" refX="5" refY="2" orient="auto"><path d="M0,10 L5,0 L10,10 z" fill="#C0392B"/></marker>
+        <marker id="ar17c" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0B4F8C"/></marker>
+      </defs>
+    </svg>
+    <figcaption>Ilustración propia: vista real durante la impresión, cuando la pieza cuelga de la plataforma. En PreForm el modelo se ve al revés: la situación incorrecta corresponde a una cavidad con la abertura «hacia arriba». Formlabs indica girar la abertura hacia abajo o inclinarla 5–15°, o añadir orificios de drenaje.</figcaption>
+  </figure>
+  <figure class="fig" data-img="sw-defecto-ventosa-reventon"></figure>
+
+  <h3>Cómo detectarlas y corregirlas</h3>
+  <ol>
+    <li>Active <span class="ui">Show Cups</span> (Alt+2 en Windows, Option-2 en macOS): PreForm resalta en amarillo las zonas con riesgo.</li>
+    <li>Con la herramienta <span class="ui">Orientation</span>, gire el modelo hasta que la abertura de la cavidad mire hacia abajo o quede inclinada 5–15°.</li>
+    <li>Cuando no quede ninguna zona amarilla, vuelva a generar los soportes.</li>
+    <li>Si la geometría no permite reorientar, vuelva al CAD para rellenar la cavidad o añadir orificios de drenaje.</li>
+  </ol>
+  <p>Formlabs aclara que las ventosas pequeñas o de pared gruesa pueden imprimirse bien, y que el riesgo depende de la resina, el tamaño de la ventosa, la forma del modelo y el espesor de la pared. Aun así, PreForm no bloquea el envío de un modelo con ventosas: la decisión es del operador.</p>
+
+  <h3>Fuerzas de separación en general</h3>
+  <p>Cada capa debe despegarse de la película. La fuerza crece con el área de la capa y con las cavidades que generan succión. El diseño y la orientación las reducen así:</p>
+  <ul>
+    <li>evitando grandes caras planas paralelas a la plataforma (inclinar la pieza o dividirla);</li>
+    <li>evitando cambios bruscos de sección entre capas;</li>
+    <li>acercando las secciones grandes a la plataforma, donde la pieza está mejor anclada;</li>
+    <li>eliminando cavidades selladas mediante drenajes.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Preventing-suction-cups-in-PreForm/">Formlabs — Preventing suction cups in PreForm</a>; <a href="https://formlabs.com/support/Cupping-Blowout/">Formlabs — Cupping blowout</a>; <a href="https://formlabs.com/global/support/Model-Orientation/">Formlabs — Model orientation</a> (consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s17-9">
+  <h2>17.9 Deformación, orientación, soportes y resistencia</h2>
+  <h3>Causas de deformación ligadas al diseño</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Deformación: causa y respuesta de diseño</caption>
+    <thead><tr><th>Causa</th><th>Efecto</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      <tr><td>Pared de menos de 0.2 mm</td><td>Se comba en el despegue.</td><td>Engrosar o nervar (CAD).</td></tr>
+      <tr><td>Voladizo largo sin soporte</td><td>Deformación desde 1 mm.</td><td>Chaflán, soportes internos o reorientación.</td></tr>
+      <tr><td>Alambre largo y fino</td><td>Ondulación.</td><td>Más diámetro o menos altura.</td></tr>
+      <tr><td>Cara grande paralela a la plataforma</td><td>Fuerza de separación alta y curvatura.</td><td>Inclinar la pieza (<a href="#s16-5">16.5</a>).</td></tr>
+      <tr><td>Paredes delgadas en IPA prolongado</td><td>Hinchazón y deformación.</td><td>Lavado mínimo dentro de los tiempos del material.</td></tr>
+      <tr><td>Soporte insuficiente</td><td>Capas desalineadas y paredes combadas.</td><td>Aumentar densidad o tamaño de puntos (<a href="#s16-6">16.6</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/1c71724afe93e57c/original/-ENUS-Form-3-Design-Guide.pdf">Form 3 Design Guide</a>; <a href="https://formlabs.com/global/support/How-supports-work-in-SLA-printing/">How supports work in SLA printing</a>; <a href="https://formlabs.com/global/support/Model-Orientation/">Model orientation</a> (consultados 2026-12-03).</p>
+
+  <h3>Diseñar pensando en la orientación y los soportes</h3>
+  <ul>
+    <li>Decida desde el diseño qué cara será la «cara de soportes» y deje en ella las superficies sin exigencia estética ni de ajuste.</li>
+    <li>Prevea espacio para los soportes: la altura total de la pieza con su raft y la inclinación debe caber en el volumen de impresión (145 × 145 × 185 mm según el manual de la Form 3+; ver la discrepancia en la <a href="#s15-7">sección 15.7</a>).</li>
+    <li>Si la pieza no cabe, divídala en el CAD con uniones de montaje (pestañas, pasadores o superficies de pegado) en lugar de reducir la escala.</li>
+    <li>Agregue chaflanes en los bordes inferiores si la pieza va a imprimirse directamente sobre la plataforma.</li>
+  </ul>
+
+  <h3>Resistencia</h3>
+  <ul>
+    <li><strong>Material:</strong> es el primer factor. Las propiedades publicadas en las fichas técnicas corresponden a piezas posprocesadas según las indicaciones de cada material (<a href="#cap-12">capítulo 12</a> y <a href="#cap-22">capítulo 22</a>).</li>
+    <li><strong>Espesor:</strong> Formlabs señala que el espesor de pared influye directamente en la resistencia y que un cascarón delgado hace frágil un modelo grande.</li>
+    <li><strong>Concentradores de tensión:</strong> los cambios bruscos de sección, las esquinas interiores vivas y los orificios cercanos a un borde concentran tensiones. Redondee las esquinas interiores y aleje los orificios de los bordes <span class="tag acp">Recomendación del laboratorio</span>.</li>
+    <li><strong>Orificios de drenaje:</strong> demasiados orificios debilitan la pieza; colóquelos lejos de las zonas cargadas.</li>
+    <li><strong>Marcas de soporte:</strong> una marca mal retirada en una zona de tensión puede ser el inicio de una grieta; vea el <a href="#cap-23">capítulo 23</a>.</li>
+  </ul>
+  <div class="callout verificar"><p>Las fuentes consultadas no aportan datos de Formlabs sobre cómo varía la resistencia de una pieza de la Form 3+ con su orientación de impresión. No asuma un valor; si la orientación de una pieza estructural es crítica, valídela con ensayo.</p></div>
+</section>
+
+<section class="sec" id="s17-10">
+  <h2>17.10 Qué se hace en PreForm y qué requiere CAD</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Reparto de tareas entre PreForm y el programa de diseño</caption>
+    <thead><tr><th>Necesidad</th><th>En PreForm</th><th>Requiere CAD</th></tr></thead>
+    <tbody>
+      <tr><td>Unidades incorrectas al importar</td><td>Sí: <span class="ui">Edit › Model Units</span>.</td><td>No.</td></tr>
+      <tr><td>Orientación, soportes, distribución</td><td>Sí.</td><td>No.</td></tr>
+      <tr><td>Ventosa</td><td>Reorientar y regenerar soportes.</td><td>Si no basta: rellenar o añadir drenajes.</td></tr>
+      <tr><td>Vaciar una pieza maciza</td><td>Sí (3.41.0 o posterior) con <span class="ui">Hollow</span>.</td><td>Opcional, con más control del interior.</td></tr>
+      <tr><td>Orificios de drenaje</td><td>Sí, con la herramienta de orificios.</td><td>Mejor si deben integrarse en rasgos o quedar ocultos.</td></tr>
+      <tr><td>Mínimos (islas)</td><td>Añadir soportes.</td><td>Chaflanes o nervios para eliminarlos.</td></tr>
+      <tr><td>Pieza mayor que el volumen</td><td>Escalar, con pérdida de exactitud.</td><td>Dividir en partes con uniones.</td></tr>
+      <tr><td>Pared, alambre o detalle por debajo del mínimo</td><td>No.</td><td>Sí: engrosar o rediseñar.</td></tr>
+      <tr><td>Holguras y encajes</td><td>No.</td><td>Sí, validados con probeta.</td></tr>
+      <tr><td>Cavidad cerrada sin drenaje posible</td><td>No.</td><td>Sí: macizar o dividir en dos mitades.</td></tr>
+      <tr><td>Esquinas vivas, chaflanes de base</td><td>No.</td><td>Sí.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Design-Models-for-Printability/">Formlabs — Designing with PreForm in mind</a>; <a href="https://formlabs.com/support/Preventing-suction-cups-in-PreForm/">Formlabs — Preventing suction cups</a>; <a href="https://formlabs.com/support/Hollowing-models-in-PreForm/">Formlabs — Hollowing models in PreForm</a> (consultados 2026-12-03).</p>
+  <div class="callout tip"><p>Cuando devuelva un modelo al diseñador, indique la regla incumplida y el valor de esta tabla o de la <a href="#s17-2">sección 17.2</a>; una captura de PreForm con <span class="ui">Show Minima</span> o <span class="ui">Show Cups</span> activos ahorra explicaciones.</p></div>
+</section>
+
+<section class="sec" id="s17-11">
+  <h2>17.11 Lista de verificación de diseño</h2>
+  <p>Use esta lista al recibir un modelo y antes de prepararlo en PreForm.</p>
+  <ul class="checklist" id="cl-diseno-resina" data-t="Diseño para resina (Form 3+)">
+    <li>Paredes de al menos 0.2 mm y, para piezas funcionales, el espesor que indica la ficha del material.</li>
+    <li>Relieves de al menos 0.1 mm y grabados de al menos 0.15 mm.</li>
+    <li>Orificios de al menos 0.5 mm; los de precisión, previstos para acabado posterior.</li>
+    <li>Holguras entre partes móviles de al menos 0.5 mm.</li>
+    <li>Encajes y tolerancias críticas validados con probeta.</li>
+    <li>Voladizos horizontales sin soporte de 5 mm o menos, o con chaflán o soporte.</li>
+    <li>Ángulos de voladizo de al menos 10°; superficies de más de 45° preferidas.</li>
+    <li>Puentes dentro del límite (29 mm para una viga de 5 × 3 mm).</li>
+    <li>Alambres dentro de la relación diámetro/altura recomendada.</li>
+    <li>Sin cavidades cerradas: macizo, con al menos dos drenajes de 2.5 mm o más, o en dos mitades.</li>
+    <li>Sin ventosas en la orientación prevista (Show Cups).</li>
+    <li>Pieza dentro del volumen de impresión con soportes; si no, dividida en CAD.</li>
+    <li>Cara estética o de ajuste identificada para dejarla sin soportes.</li>
+    <li>Material elegido según la función (<a href="#cap-12">capítulo 12</a>).</li>
+  </ul>
+</section>

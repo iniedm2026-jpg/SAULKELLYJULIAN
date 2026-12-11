@@ -1,0 +1,387 @@
+<!--meta {"n": 28, "id": "defectos", "titulo": "Problemas de calidad de impresión: biblioteca de defectos", "resumen": "Biblioteca de defectos de impresión, lavado, curado y diseño de la Form 3+: cómo reconocer cada uno, sus causas, qué revisar en PreForm y en el equipo, cómo corregirlo y cómo comprobar la solución.", "nivel": "Operador", "icon": "layers"} -->
+
+<section class="sec" id="s28-1">
+  <h2>28.1 Cómo usar esta biblioteca</h2>
+  <p>Este capítulo reúne los defectos que pueden aparecer en las piezas impresas con la Form 3+. Para cada defecto encontrará una imagen o un diagrama identificado, cómo reconocerlo, las causas probables, los ajustes de PreForm que conviene revisar, los componentes que se deben inspeccionar, la solución, la prevención y una prueba para confirmar que el problema quedó resuelto.</p>
+  <p>La mayoría de los artículos oficiales de Formlabs sobre defectos tratan varias impresoras a la vez. Aquí se recoge solo lo que aplica a toda la generación Form 3, incluida la Form 3+. Cuando una fotografía oficial procede de otra impresora SLA de Formlabs, el pie de la imagen lo indica: el aspecto del defecto en la pieza es el mismo, pero el equipo que se ve no es una Form 3+.</p>
+  <div class="grid c4">
+    <div class="card"><h4>Impresión</h4><p>El defecto ya estaba en la pieza al retirarla de la plataforma: adherencia, capas, agujeros, superficie, dimensiones.</p></div>
+    <div class="card"><h4>Lavado</h4><p>La pieza salía bien de la impresora y cambió en el solvente: pegajosa, manchada, teñida o dañada por exceso de lavado.</p></div>
+    <div class="card"><h4>Curado</h4><p>El defecto apareció en la Form Cure o después: pieza blanda, frágil, agrietada, deformada o curada de forma desigual.</p></div>
+    <div class="card"><h4>Diseño</h4><p>El origen está en el modelo o en su preparación en PreForm: soportes, islas, orientación, cavidades y paredes.</p></div>
+  </div>
+  <h3>Escala de gravedad</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Gravedad usada en la biblioteca de defectos</caption>
+    <thead><tr><th>Nivel</th><th>Significado</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>1 — Estético</td><td>La pieza sirve, pero el acabado no es el esperado.</td><td>Corrija en el siguiente trabajo.</td></tr>
+      <tr><td>2 — Funcional</td><td>La pieza puede no cumplir medidas, resistencia o función.</td><td>Revise la causa antes de repetir.</td></tr>
+      <tr><td>3 — Fallo o riesgo</td><td>La impresión falló o quedaron restos que pueden dañar el tanque o el equipo.</td><td>No inicie otra impresión sin limpiar el tanque y encontrar la causa.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Escala de trabajo del laboratorio <span class="tag acp">Recomendación del laboratorio</span>. Formlabs no publica una escala de gravedad de defectos.</p>
+  <div class="callout warning" data-t="Equipo de protección">
+    <p>Use guantes de nitrilo y gafas de seguridad para inspeccionar piezas sin curar, el tanque o la resina. La resina líquida y la resina parcialmente curada pueden irritar la piel. Consulte la FDS de cada material y el <a href="#cap-4">capítulo 4</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="s28-2">
+  <h2>28.2 ¿Impresión, lavado o curado? Cómo diferenciar el origen</h2>
+  <p>Antes de buscar soluciones, ubique en qué etapa apareció el defecto. Una pieza pegajosa no se corrige cambiando soportes, y una pieza con agujeros no mejora con más tiempo de curado. La pregunta clave es: <strong>¿en qué momento vio el defecto por primera vez?</strong></p>
+  <figure class="fig diagram" data-t="Ilustración: origen del defecto según la etapa">
+    <svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" role="img" aria-label="Diagrama de decisión para ubicar la etapa del defecto">
+      <rect x="0" y="0" width="640" height="300" fill="#FFFFFF"/>
+      <rect x="170" y="14" width="300" height="46" rx="8" fill="#0B4F8C"/>
+      <text x="320" y="42" font-size="15" fill="#FFFFFF" text-anchor="middle">¿Cuándo vio el defecto por primera vez?</text>
+      <line x1="320" y1="60" x2="320" y2="84" stroke="#48515C" stroke-width="2"/>
+      <line x1="80" y1="84" x2="560" y2="84" stroke="#48515C" stroke-width="2"/>
+      <line x1="80" y1="84" x2="80" y2="104" stroke="#48515C" stroke-width="2"/>
+      <line x1="240" y1="84" x2="240" y2="104" stroke="#48515C" stroke-width="2"/>
+      <line x1="400" y1="84" x2="400" y2="104" stroke="#48515C" stroke-width="2"/>
+      <line x1="560" y1="84" x2="560" y2="104" stroke="#48515C" stroke-width="2"/>
+      <rect x="10" y="104" width="140" height="58" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+      <text x="80" y="128" font-size="12" fill="#0B4F8C" text-anchor="middle">En PreForm, antes</text>
+      <text x="80" y="146" font-size="12" fill="#0B4F8C" text-anchor="middle">de imprimir</text>
+      <rect x="170" y="104" width="140" height="58" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+      <text x="240" y="128" font-size="12" fill="#0B4F8C" text-anchor="middle">Al retirar la pieza</text>
+      <text x="240" y="146" font-size="12" fill="#0B4F8C" text-anchor="middle">de la plataforma</text>
+      <rect x="330" y="104" width="140" height="58" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+      <text x="400" y="128" font-size="12" fill="#0B4F8C" text-anchor="middle">Después del lavado</text>
+      <text x="400" y="146" font-size="12" fill="#0B4F8C" text-anchor="middle">y el secado</text>
+      <rect x="490" y="104" width="140" height="58" rx="6" fill="#E8F1FA" stroke="#0B4F8C"/>
+      <text x="560" y="128" font-size="12" fill="#0B4F8C" text-anchor="middle">Después del</text>
+      <text x="560" y="146" font-size="12" fill="#0B4F8C" text-anchor="middle">poscurado</text>
+      <line x1="80" y1="162" x2="80" y2="184" stroke="#48515C" stroke-width="2"/>
+      <line x1="240" y1="162" x2="240" y2="184" stroke="#48515C" stroke-width="2"/>
+      <line x1="400" y1="162" x2="400" y2="184" stroke="#48515C" stroke-width="2"/>
+      <line x1="560" y1="162" x2="560" y2="184" stroke="#48515C" stroke-width="2"/>
+      <rect x="10" y="184" width="140" height="40" rx="6" fill="#48515C"/>
+      <text x="80" y="209" font-size="14" fill="#FFFFFF" text-anchor="middle">DISEÑO</text>
+      <rect x="170" y="184" width="140" height="40" rx="6" fill="#F26B1D"/>
+      <text x="240" y="209" font-size="14" fill="#FFFFFF" text-anchor="middle">IMPRESIÓN</text>
+      <rect x="330" y="184" width="140" height="40" rx="6" fill="#0B8F61"/>
+      <text x="400" y="209" font-size="14" fill="#FFFFFF" text-anchor="middle">LAVADO</text>
+      <rect x="490" y="184" width="140" height="40" rx="6" fill="#B26A00"/>
+      <text x="560" y="209" font-size="14" fill="#FFFFFF" text-anchor="middle">CURADO</text>
+      <text x="80" y="246" font-size="11" fill="#48515C" text-anchor="middle">Zonas rojas, ventosas,</text>
+      <text x="80" y="261" font-size="11" fill="#48515C" text-anchor="middle">islas, orientación</text>
+      <text x="240" y="246" font-size="11" fill="#48515C" text-anchor="middle">Tanque, ventana óptica,</text>
+      <text x="240" y="261" font-size="11" fill="#48515C" text-anchor="middle">plataforma, resina</text>
+      <text x="400" y="246" font-size="11" fill="#48515C" text-anchor="middle">Solvente, tiempo,</text>
+      <text x="400" y="261" font-size="11" fill="#48515C" text-anchor="middle">recipiente, secado</text>
+      <text x="560" y="246" font-size="11" fill="#48515C" text-anchor="middle">Secado previo, parámetros,</text>
+      <text x="560" y="261" font-size="11" fill="#48515C" text-anchor="middle">soportes, unidad</text>
+      <text x="630" y="292" font-size="10" fill="#48515C" text-anchor="end">Ilustración propia — Laboratorio de impresión 3D, ACP</text>
+    </svg>
+    <figcaption>Ilustración propia: la etapa en la que aparece el defecto indica dónde buscar la causa.</figcaption>
+  </figure>
+  <div class="table-wrap"><table class="t">
+    <caption>Pistas para diferenciar el origen del defecto</caption>
+    <thead><tr><th>Pista</th><th>Origen probable</th><th>Primera comprobación</th></tr></thead>
+    <tbody>
+      <tr><td>Hay resina curada en el fondo del tanque</td><td>Impresión</td><td>Tanque y plataforma</td></tr>
+      <tr><td>El mismo defecto aparece en la misma posición X-Y en trabajos distintos</td><td>Impresión (tanque u óptica)</td><td>Película del tanque y ventana óptica</td></tr>
+      <tr><td>Todas las piezas del trabajo fallan a la misma altura</td><td>Impresión (pausa, energía, cartucho)</td><td>Mensajes de pantalla e historial</td></tr>
+      <tr><td>PreForm mostraba zonas rojas o ventosas</td><td>Diseño</td><td>Soportes y orientación</td></tr>
+      <tr><td>La pieza estaba bien al salir de la impresora y quedó pegajosa o manchada</td><td>Lavado</td><td>Estado del solvente y tiempo</td></tr>
+      <tr><td>La pieza estaba bien lavada y quedó blanda, agrietada o torcida</td><td>Curado</td><td>Secado, parámetros y soportes</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Elaborada por el laboratorio a partir de <a href="https://formlabs.com/support/Diagnosing-a-print-failure/">Formlabs — Diagnosing a print failure</a> y de los artículos de cada defecto (consultados 2026-12-03).</p>
+  <div class="callout tip" data-t="Guarde la pieza fallida">
+    <p>No deseche la pieza ni los restos hasta terminar el diagnóstico. La pieza fallida, la cara de la base y los fragmentos del tanque son la mejor evidencia del origen del problema.</p>
+  </div>
+</section>
+
+<section class="sec" id="s28-3">
+  <h2>28.3 Método para diagnosticar un defecto</h2>
+  <p>Formlabs recomienda identificar los síntomas y descartar las causas de forma sistemática, empezando por la más probable. Antes de cualquier comprobación, confirme que el firmware de la impresora y PreForm están actualizados: los artículos oficiales lo piden como primer paso.</p>
+  <div class="proc" id="proc-documentar-defecto" data-t="Documentar un defecto de impresión">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Registrar la evidencia necesaria para identificar la causa y, si hace falta, enviarla al soporte de Formlabs.</dd>
+      <dt>Cuándo</dt><dd>Cada vez que una pieza sale con un defecto de gravedad 2 o 3, o cuando un defecto estético se repite.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Cámara o teléfono, calibrador, lupa o linterna, registro del laboratorio.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Espere a que la pantalla indique que la impresión terminó o fue cancelada antes de abrir la cubierta.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Anote</strong> el nombre del trabajo, la resina y su versión, la altura de capa, el número de serie del tanque si lo conoce y cualquier mensaje que mostró la pantalla.</p></li>
+      <li><p><strong>Fotografíe</strong> la pieza sobre la plataforma antes de retirarla, desde el frente y desde los lados.</p><figure class="fig" data-img="lab-diag-fallo-plataforma"></figure></li>
+      <li><p><strong>Revise</strong> el tanque con la herramienta del tanque y fotografíe cualquier resto curado antes de retirarlo.</p></li>
+      <li><p><strong>Determine</strong> la etapa en la que apareció el defecto con la tabla de la <a href="#s28-2">sección 28.2</a>.</p></li>
+      <li><p><strong>Busque</strong> el defecto en la galería (<a href="#s28-4">sección 28.4</a>) filtrando por la categoría correspondiente.</p></li>
+      <li><p><strong>Compare</strong> la posición del defecto con la distribución de las piezas en PreForm: anote si coincide con una zona concreta de la plataforma.</p></li>
+      <li><p><strong>Registre</strong> la causa probable, la acción tomada y el resultado de la prueba final.</p></li>
+    </ol>
+    <div class="verify"><p>El registro permite a otra persona reconstruir qué se imprimió, con qué consumibles y qué se observó, sin necesidad de ver la pieza.</p></div>
+    <div class="stop"><p>Detenga el trabajo y pida asistencia si hay resina fuera del tanque, sobre la carcasa de la LPU o en la cavidad: siga el <a href="#cap-29">capítulo 29</a> y no inicie otra impresión.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Submitting-a-Support-Request-for-Failed-Prints/">Formlabs — Submitting a support request for failed prints</a> (consultado 2026-12-03). Registro interno <span class="tag acp">Recomendación del laboratorio</span>.</p>
+  </div>
+  <ul class="checklist" id="cl-registro-defecto" data-t="Datos mínimos del registro de un defecto">
+    <li>Fecha, operador y nombre del trabajo.</li>
+    <li>Resina, versión y altura de capa.</li>
+    <li>Estado del tanque (vida útil en pantalla) y si está dedicado a esa resina.</li>
+    <li>Mensajes de pantalla durante la impresión.</li>
+    <li>Fotografías de la pieza en la plataforma y de los restos del tanque.</li>
+    <li>Etapa en la que apareció el defecto (diseño, impresión, lavado o curado).</li>
+    <li>Defecto identificado en la biblioteca y causa probable.</li>
+    <li>Acción correctiva y resultado de la prueba.</li>
+  </ul>
+  <h3>Impresión de prueba de Formlabs</h3>
+  <p>El manual oficial indica que, para aislar un problema de impresión, puede hacerse una impresión de prueba con un archivo que Formlabs publica en su sitio de soporte, y adjuntar fotografías claras y bien enfocadas al pedir asistencia. La prueba separa los problemas del equipo de los del modelo: si la pieza de prueba sale bien, el problema está en la preparación del modelo.</p>
+  <div class="proc" id="proc-impresion-prueba" data-t="Hacer la impresión de prueba de Formlabs">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Comprobar el estado de la impresora con una pieza de referencia conocida.</dd>
+      <dt>Cuándo</dt><dd>Después de corregir un defecto de impresión, o antes de pedir soporte por fallos repetidos.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>PreForm, archivo de prueba de Formlabs, cámara, calibrador.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Tanque limpio y sin restos, ventana óptica inspeccionada, plataforma limpia.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Descargue</strong> el archivo de prueba desde el artículo oficial de Formlabs sobre solicitudes de soporte por impresiones fallidas.</p></li>
+      <li><p><strong>Prepare</strong> el trabajo en PreForm sin cambiar la orientación ni los soportes que trae el archivo.</p></li>
+      <li><p><strong>Imprima</strong> con una resina estándar del laboratorio, a la altura de capa que indique el artículo.</p></li>
+      <li><p><strong>Lave y cure</strong> la pieza según el material (capítulos <a href="#cap-21">21</a> y <a href="#cap-22">22</a>).</p></li>
+      <li><p><strong>Fotografíe</strong> la pieza desde los ángulos que pide Formlabs, con buena luz y enfoque.</p><div class="fig-row"><figure class="fig" data-img="diag-prueba-vista-lateral"></figure><figure class="fig" data-img="diag-prueba-fallos-detalle"></figure></div></li>
+      <li><p><strong>Compare</strong> el resultado con la galería y registre la conclusión.</p></li>
+    </ol>
+    <div class="verify"><p>La pieza de prueba se forma completa, con capas continuas, sin agujeros ni láminas colgantes.</p></div>
+    <div class="stop"><p>Si la pieza de prueba falla después de limpiar el tanque y la ventana óptica, no siga repitiendo impresiones: reúna los registros y contacte con soporte (<a href="#cap-31">capítulo 31</a>).</p></div>
+    <p class="fuente">Fuente: Manual de la Form 3+, apartado 7.4.2; <a href="https://formlabs.com/support/Submitting-a-Support-Request-for-Failed-Prints/">Formlabs — Submitting a support request for failed prints</a> (consultado 2026-12-03).</p>
+  </div>
+  <div class="callout verificar" data-t="Parámetros de la impresión de prueba">
+    <p>El artículo oficial se refiere a una resina estándar a 100 µm con los soportes predeterminados. Confirme en el artículo vigente qué resina del laboratorio usar como referencia y la versión del archivo de prueba. <span class="tag verificar">Pendiente de confirmar</span></p>
+  </div>
+</section>
+
+<section class="sec" id="s28-4">
+  <h2>28.4 Galería de defectos</h2>
+  <p>La galería muestra todos los defectos de este capítulo como fichas. En la versión HTML puede filtrarlos por categoría (impresión, lavado, curado o diseño), buscar por nombre o alias (por ejemplo, «rashing», «ragging» o «volume explosion») y abrir cada ficha para ver la descripción completa. En el PDF la galería aparece como una tabla estática.</p>
+  <ul>
+    <li><strong>Filtre por categoría</strong> cuando ya sepa en qué etapa apareció el defecto.</li>
+    <li><strong>Busque por alias</strong> si conoce el nombre en inglés que usa Formlabs.</li>
+    <li><strong>Abra la ficha</strong> para ver causas, ajustes de PreForm, componentes a inspeccionar, solución, prevención y prueba.</li>
+    <li><strong>Siga el enlace de referencia</strong> al artículo oficial cuando necesite el procedimiento completo.</li>
+  </ul>
+  <div class="module-embed" data-mod="galeria-defectos"></div>
+  <div class="callout notice" data-t="Fotografías de otras impresoras">
+    <p>Varias fotografías oficiales de la galería proceden de impresoras SLA anteriores de Formlabs o de la Form 4 (pie de elefante). El pie de cada imagen lo indica. Los defectos de lavado y curado aún no tienen fotografía: el laboratorio debe tomarlas con piezas propias.</p>
+  </div>
+</section>
+
+<section class="sec" id="s28-5">
+  <h2>28.5 La pieza no se forma o se forma a medias</h2>
+  <p>Estos defectos son los más graves porque casi siempre dejan resina curada en el tanque. <strong>No inicie otra impresión sin comprobar que el tanque está libre de residuos</strong>: un fragmento curado bloquea el láser, puede dañar la película al bajar la plataforma y provoca un nuevo fallo.</p>
+  <h3>No adherencia a la plataforma</h3>
+  <p>Las primeras capas no se unen a la plataforma. Formlabs distingue tres casos: la pieza falta por completo y queda una lámina plana curada en el tanque (fallo al inicio); la base se despega en parte; o la pieza se forma a medias y cae al tanque durante la impresión. Si la base sigue unida y lo que se separa son capas dentro de la pieza, el defecto es delaminación.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-no-adherencia-plataforma-vacia"></figure>
+    <figure class="fig" data-img="diag-no-adherencia-fragmento-tanque"></figure>
+  </div>
+  <p>Causas oficiales: imprimir sin base cuando la pieza no tiene una cara plana para sujetarse; una primera capa demasiado pequeña para resistir las fuerzas de separación; residuos, opacidad o daños en el tanque; ventana óptica contaminada; y espacio excesivo entre la plataforma y la película del tanque. El orden de revisión que propone Formlabs es: soportes, orientación, tanque, superficies ópticas y, por último, la altura de la plataforma con el ajuste fino del eje Z (<a href="#cap-24">capítulo 24</a>). El <a href="#cap-30">capítulo 30</a> incluye un árbol de decisión completo para este defecto.</p>
+  <h3>Silueta de la base (pieza parcialmente formada)</h3>
+  <figure class="fig" data-img="diag-silueta-base"></figure>
+  <p>Solo las primeras capas se adhieren y forman una silueta de la base; el resto no se imprime. Formlabs explica que las primeras capas reciben exposición adicional y curan aunque el láser esté debilitado, mientras que las siguientes fallan. La causa habitual es la contaminación de la ventana óptica de la LPU o de la película del tanque. Revise primero el tanque y después la ventana óptica (<a href="#cap-25">capítulo 25</a>).</p>
+  <h3>Característica sin desarrollar (volume explosion)</h3>
+  <figure class="fig" data-img="diag-caracteristica-sin-desarrollar"></figure>
+  <p>Un hueco dentro de la pieza que se ensancha a medida que la impresión se aleja de la plataforma, con bordes afilados y superficie rugosa, como un cráter. Formlabs lo describe como si el material hubiera «explotado» hacia fuera; en inglés se le conoce como <em>undeveloped feature</em> y también como <em>volume explosion</em>. Un trozo de la pieza se queda pegado al tanque, bloquea el láser y crece con cada capa. Causas: restos o daños en el tanque, orientación o soportes inadecuados y superficies ópticas contaminadas.</p>
+  <h3>Impresión incompleta</h3>
+  <figure class="fig" data-img="diag-ilus-impresion-incompleta"></figure>
+  <p>Todas las piezas terminan a la misma altura con un corte limpio. Revise los mensajes de pantalla: un corte de energía produce «Error 293: Reset While Printing»; un cartucho vacío u obstruido produce «DISPENSE ERROR»; y las pausas largas a la espera de un cartucho nuevo dejan una línea horizontal en las piezas. Consulte el <a href="#cap-31">capítulo 31</a>.</p>
+  <h3>Piezas o fragmentos adheridos al fondo del tanque</h3>
+  <p>Es la consecuencia de cualquiera de los defectos anteriores. Retire los restos con la herramienta del tanque o imprimiendo la malla de limpieza (cleaning mesh), filtre la resina y vuelva a colocar el mezclador. El procedimiento completo está en el <a href="#cap-29">capítulo 29</a>.</p>
+  <div class="callout notice" data-t="Sin herramientas metálicas en el tanque">
+    <p>Formlabs indica no usar la herramienta de retirada de piezas, la espátula, alicates de corte u otras herramientas metálicas para inspeccionar el tanque o retirar resina curada. Pueden dañar la película y provocar impresiones fallidas o un derrame de resina.</p>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Resumen: la pieza no se forma o se forma a medias</caption>
+    <thead><tr><th>Defecto</th><th>Señal</th><th>Causa más frecuente</th><th>Gravedad</th></tr></thead>
+    <tbody>
+      <tr><td>No adherencia</td><td>Plataforma vacía, lámina en el tanque</td><td>Soportes, tanque, óptica, altura Z</td><td>3</td></tr>
+      <tr><td>Silueta de la base</td><td>Solo la base en la plataforma</td><td>Contaminación óptica</td><td>3</td></tr>
+      <tr><td>Volume explosion</td><td>Cráter que se ensancha</td><td>Restos en el tanque</td><td>3</td></tr>
+      <tr><td>Impresión incompleta</td><td>Corte a la misma altura</td><td>Energía, cartucho, pausa</td><td>3</td></tr>
+      <tr><td>Restos en el tanque</td><td>Fragmentos curados</td><td>Fallo anterior</td><td>3</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Non-Adherence/">Non-adherence</a>, <a href="https://formlabs.com/support/Raft-Silhouette/">Raft silhouetting</a>, <a href="https://formlabs.com/support/Undeveloped-features/">Undeveloped features</a>, <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Cleaning after a failed print (Form 3)</a> (Formlabs, consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s28-6">
+  <h2>28.6 Capas separadas, agujeros, líneas y desplazamientos</h2>
+  <h3>Delaminación</h3>
+  <figure class="fig" data-img="diag-delaminacion"></figure>
+  <p>Las capas curadas se separan entre sí y pueden aparecer trozos de pieza flotando en el tanque. El manual de la Form 3+ enumera como causas: problemas de orientación, distribución o soportes; una impresión que estuvo en pausa durante mucho tiempo (Formlabs precisa una hora o más en su artículo); un tanque viejo; una plataforma mal sujeta; y superficies ópticas contaminadas. Para comprobar la plataforma de la generación Form 3, bloquéela, sujétela y muévala suavemente: si gira o se desplaza con la manija cerrada, Formlabs indica contactar con soporte.</p>
+  <h3>Línea o separación tras una pausa</h3>
+  <figure class="fig" data-img="diag-ilus-linea-pausa"></figure>
+  <p>Una línea horizontal en todas las piezas a la misma altura indica una pausa. La causa más común en la Form 3+ es un cartucho que se agota a mitad del trabajo: la impresora se detiene hasta que se inserta uno nuevo. Atienda los mensajes de pantalla de inmediato y use cartuchos con suficiente resina para trabajos largos.</p>
+  <h3>Agujeros, cortes y rayas</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-agujeros-cortes"></figure>
+    <figure class="fig" data-img="diag-ilus-rayas"></figure>
+  </div>
+  <p>Una zona pequeña no se forma y deja un agujero, un túnel o una ranura que atraviesa toda la pieza, incluida la base. Formlabs lo explica así: si el láser se bloquea antes de llegar a la resina, esa parte no se forma; un obstáculo en una superficie fija produce un agujero, y uno en una superficie móvil produce un corte lineal que sigue su trayectoria. Las causas son residuos o rayaduras en la cara inferior del tanque o en una superficie óptica. El manual oficial agrupa este defecto como «Agujeros o líneas».</p>
+  <h3>Defectos localizados en una zona</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-tanque-acoplamiento-optico"></figure>
+    <figure class="fig" data-img="diag-tanque-pulido"></figure>
+  </div>
+  <p>Si el fallo aparece siempre en la misma zona de la plataforma, inspeccione la película del tanque a contraluz en esa zona. Formlabs distingue las <strong>marcas de pulido</strong>, que son normales, del <strong>acoplamiento óptico</strong> (resina entre las dos capas de la película), las <strong>perforaciones</strong> y la <strong>cinta VHB despegada</strong>, que obligan a desechar el tanque. Imprimir siempre en la misma zona desgasta la película más rápido; el manual de la Form 3+ recomienda usar la herramienta de distribución de PreForm para imprimir lejos de las zonas desgastadas. Consulte el <a href="#cap-8">capítulo 8</a>.</p>
+  <h3>Capas desplazadas en el eje X</h3>
+  <figure class="fig" data-img="diag-desplazamiento-capas-x"></figure>
+  <p>Las capas se desplazan a la izquierda o a la derecha durante la impresión, solo en el eje X y por igual en todas las piezas del trabajo. Es un defecto propio de la generación Form 3: la LPU se mueve sobre el husillo del eje X y, con el tiempo, la tuerca antirretroceso (ABL) puede degradarse y dejar un residuo negro en la grasa que frena la carcasa de la LPU. Una señal inequívoca es que parte del modelo cuelgue fuera del borde de la plataforma, algo que PreForm no permite. La solución oficial es limpiar y lubricar el husillo del eje X con el kit de Formlabs <span class="tag nivel-tec">Técnico capacitado</span> (<a href="#cap-25">capítulo 25</a>); si persiste, contacte con soporte, porque puede requerir sustituir el conjunto del motor del eje X <span class="tag nivel-srv">Servicio especializado</span>.</p>
+  <p class="fuente">Fuente: Manual de la Form 3+, apartado 7.4.2; <a href="https://formlabs.com/support/Delamination/">Delamination</a>, <a href="https://formlabs.com/support/Pinholes-or-Cuts/">Pinholes or cuts</a>, <a href="https://formlabs.com/support/LFS-resin-tank-damage-and-wear/">LFS resin tank damage and wear</a>, <a href="https://formlabs.com/support/X-axis-layer-shifting-Form-3-generation/">X-axis layer shifting (Form 3 generation)</a> (Formlabs, consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s28-7">
+  <h2>28.7 Superficie, base y dimensiones</h2>
+  <h3>Rashing y ragging</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-rashing"></figure>
+    <figure class="fig" data-img="diag-ragging"></figure>
+  </div>
+  <p><strong>Rashing</strong> es una textura rugosa o con bultos en una o ambas caras de una pieza que, por lo demás, se imprimió bien. <strong>Ragging</strong> son láminas finas de resina curada o parcialmente curada que cuelgan horizontalmente de la pieza, como pequeños estantes; pueden desprenderse, flotar en el tanque y causar fallos en las capas siguientes. Ambos se deben a luz difundida que extiende el curado más allá del contorno de cada capa, y comparten causas: resina caducada, restos u opacidad en el tanque, superficies ópticas contaminadas y flujo de resina limitado por soportes demasiado densos. El manual de la Form 3+ los agrupa como «Acabado de la superficie deficiente».</p>
+  <p>Las resinas de Formlabs duran entre 12 y 24 meses en el cartucho, según el tipo; compruebe la fecha antes que nada. Sobre el flujo de resina, Formlabs aclara que en las impresoras LFS (Form 3 y posteriores) la orientación de la pieza no afecta de forma importante al flujo; lo que sí lo limita son los soportes demasiado densos, que puede reducir a mano en PreForm.</p>
+  <h3>Superficie rugosa en general</h3>
+  <figure class="fig" data-img="diag-ilus-superficie-rugosa"></figure>
+  <p>Si la rugosidad no encaja con rashing ni ragging, revise también el lavado (<a href="#s28-9">sección 28.9</a>): una película de resina seca o residuos de otras piezas también dan aspecto áspero.</p>
+  <h3>Sobrecompresión</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-sobrecompresion-1"></figure>
+    <figure class="fig" data-img="diag-sobrecompresion-2"></figure>
+  </div>
+  <p>La base queda más fina de lo esperado o completamente plana, los soportes son más cortos y las piezas cuestan mucho de retirar. Se debe a un espacio insuficiente entre la plataforma y la película del tanque. Formlabs aclara que algo de compresión es normal: las primeras capas siempre son más finas. La corrección oficial es elevar ligeramente la plataforma con el ajuste fino del eje Z (<a href="#cap-24">capítulo 24</a>); el manual de la Form 3+ también menciona aumentar la altura de la base en los ajustes avanzados de PreForm.</p>
+  <h3>Pie de elefante (rebaba en la plataforma)</h3>
+  <figure class="fig" data-img="diag-pie-elefante"></figure>
+  <p>Material curado de más alrededor de la base de la pieza. Puede deberse a sobrecompresión o a parámetros de primeras capas no ajustados al flujo de trabajo; Formlabs señala que el caso ligado a la sobrecompresión es más común en la generación Form 3. Si además hay sobrecompresión, haga el ajuste fino del eje Z; si no la hay, no lo haga, porque puede introducir otros problemas. Para la generación Form 3, Formlabs describe reducir en pasos pequeños la exposición de la primera entrada del parámetro Early Layer Exposure en el Print Settings Editor de PreForm, con una impresión de prueba entre cambios. Esa opción crea ajustes personalizados y requiere cartuchos compatibles (ver el mensaje «CARTRIDGE INCOMPATIBLE» en el <a href="#cap-31">capítulo 31</a>). <span class="tag nivel-tec">Técnico capacitado</span></p>
+  <h3>Marcas de soportes, pérdida de detalle y dimensiones incorrectas</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-ilus-marcas-soportes"></figure>
+    <figure class="fig" data-img="diag-ilus-perdida-detalle"></figure>
+    <figure class="fig" data-img="diag-ilus-dimensiones"></figure>
+  </div>
+  <p>Las <strong>marcas de soportes</strong> son normales; se controlan eligiendo en PreForm qué caras llevan soportes y ajustando el tamaño del punto de contacto. La <strong>pérdida de detalle</strong> suele indicar detalles por debajo del tamaño mínimo imprimible (<a href="#cap-17">capítulo 17</a>); si antes salían bien, sospeche de luz difundida por el tanque o la óptica. Las <strong>dimensiones incorrectas</strong> suelen venir de sobrecompresión (piezas más cortas), pie de elefante (bases más anchas) o alabeo. Formlabs indica que el ajuste fino del eje Z corrige errores pequeños y constantes de adherencia o de exactitud dimensional.</p>
+  <div class="callout verificar" data-t="Tamaños mínimos de diseño">
+    <p>Formlabs publica una tabla de tamaños mínimos (paredes, voladizos, relieves, agujeros) medida en la Form 2 con Clear Resin a 100 µm. Úsela solo como orientación: no hay una tabla equivalente publicada para la Form 3+. <span class="tag verificar">Pendiente de confirmar</span></p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Rashing/">Rashing</a>, <a href="https://formlabs.com/support/Ragging/">Ragging</a>, <a href="https://formlabs.com/support/Overcompression/">Overcompression</a>, <a href="https://formlabs.com/support/Build-platform-flashing-or-elephant-foot/">Build platform flashing or elephant's foot</a>, <a href="https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/">Fine tuning Formlabs LFS printers</a>, <a href="https://formlabs.com/support/Design-Specs/">Design specifications</a> (Formlabs, consultados 2026-12-03); Manual de la Form 3+, apartado 7.4.2.</p>
+</section>
+
+<section class="sec" id="s28-8">
+  <h2>28.8 Defectos de diseño, soportes y orientación</h2>
+  <p>Estos defectos se pueden prever en PreForm antes de imprimir. Revise siempre las zonas resaltadas en rojo (sin soporte), las ventosas y la vista por capas antes de enviar el trabajo (<a href="#cap-16">capítulo 16</a>).</p>
+  <h3>Soportes insuficientes, desprendidos e islas</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-ilus-soportes-insuficientes"></figure>
+    <figure class="fig" data-img="diag-ilus-soportes-desprendidos"></figure>
+    <figure class="fig" data-img="diag-ilus-islas"></figure>
+  </div>
+  <p>Con <strong>soportes insuficientes</strong>, los voladizos se curvan o caen. Si los soportes se forman pero la pieza se separa de ellos, revise el punto de contacto: Formlabs pide comprobar si la pieza se desprendió justo en el contacto con los soportes. Una <strong>isla</strong> o mínimo es una zona que empieza a imprimirse sin conexión con capas anteriores ni con soportes: se cura sobre la película y no tiene a qué unirse. Corrija aumentando la densidad o el tamaño de los puntos de contacto, añadiendo soportes manuales en cada mínimo o cambiando la orientación.</p>
+  <h3>Deformación, alabeo y bordes levantados</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-ilus-deformacion"></figure>
+    <figure class="fig" data-img="diag-ilus-warping"></figure>
+    <figure class="fig" data-img="diag-ilus-bordes"></figure>
+  </div>
+  <p>La resina se contrae al curar y genera tensiones. Formlabs explica que una pieza se deforma en la capa donde la sección aumenta de golpe, y que las piezas largas y delgadas se curvan mucho si se imprimen casi planas o inclinadas en un solo eje; inclinarlas respecto a X y a Y reduce la deformación. Imprima primero, cerca de la plataforma, la zona de mayor sección. Las imágenes de ejemplo del artículo oficial sobre alabeo son de la Form 4; los principios de orientación son generales, pero las magnitudes pueden variar en la Form 3+.</p>
+  <h3>Cavidades, resina atrapada y efecto ventosa</h3>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-ilus-cavidad-cerrada"></figure>
+    <figure class="fig" data-img="diag-ilus-resina-atrapada"></figure>
+  </div>
+  <figure class="fig" data-img="diag-reventon-ventosa"></figure>
+  <p>Una parte hueca o cóncava abierta hacia el tanque actúa como <strong>ventosa</strong>: atrapa aire y crea succión al separar cada capa, hasta que la pared revienta (en inglés, <em>cupping</em> y <em>blowout</em>). Se reconoce por un agujero o una rotura irregular en la pared, mal acabado en la copa y salpicaduras de resina dentro de la impresora. Formlabs recomienda añadir un orificio de drenaje y orientar el modelo para reducir las ventosas; active la opción Show Cups (mostrar ventosas) y revise con la herramienta Slicer de PreForm. Las <strong>cavidades cerradas</strong> sin drenaje retienen resina líquida, y los canales finos pueden quedar con <strong>resina atrapada</strong> que no sale en el lavado.</p>
+  <h3>Piezas huecas agrietadas</h3>
+  <figure class="fig" data-img="diag-ilus-hueca-agrietada"></figure>
+  <p>Una pieza vaciada que retiene resina o solvente en su interior puede agrietarse durante o después del posprocesado. Añada orificios de drenaje y ventilación, lave y seque el interior antes de curar. Formlabs publica una guía para vaciar modelos y colocar drenajes.</p>
+  <div class="callout verificar" data-t="Grietas diferidas en piezas huecas">
+    <p>Formlabs no documenta de forma específica las grietas que aparecen días después en piezas huecas. Las causas descritas aquí se basan en las indicaciones oficiales sobre drenaje, secado y solvente atrapado. <span class="tag verificar">Pendiente de confirmar</span></p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Advanced-Support-Structure-Settings/">Advanced support structure settings</a>, <a href="https://formlabs.com/support/Model-Orientation/">Model orientation</a>, <a href="https://formlabs.com/support/Cupping-Blowout/">Cupping and blowouts</a>, <a href="https://formlabs.com/blog/how-to-hollow-out-3d-models/">How to hollow out 3D models</a> (Formlabs, consultados 2026-12-03).</p>
+</section>
+
+<section class="sec" id="s28-9">
+  <h2>28.9 Defectos de lavado</h2>
+  <p>Si la pieza estaba bien al retirarla de la plataforma, el defecto se produjo en el lavado o en el secado. Los parámetros de lavado dependen del material, de su versión y del equipo (Form Wash de 1.ª o 2.ª generación); consulte el <a href="#cap-21">capítulo 21</a> y no extrapole tiempos entre resinas.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-diag-pieza-pegajosa"></figure>
+    <figure class="fig" data-img="lab-diag-manchas-blancas"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-diag-cambio-color"></figure>
+    <figure class="fig" data-img="lab-diag-lavado-excesivo"></figure>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Defectos de lavado</caption>
+    <thead><tr><th>Defecto</th><th>Cómo se reconoce</th><th>Causa oficial</th><th>Solución</th></tr></thead>
+    <tbody>
+      <tr><td>Pieza pegajosa</td><td>Tacto pegajoso o ceroso tras secar</td><td>Solvente sucio: Formlabs observa pegajosidad con IPA de más del 5 % de resina en unos materiales y del 10 % en otros</td><td>Relavar en solvente limpio de inmediato; lavado en dos etapas</td></tr>
+      <tr><td>Película tras lavar con TPM</td><td>Capa fina de resina en la superficie</td><td>TPM saturado; puede disolver unas tres veces más resina que el IPA</td><td>Sustituir el TPM</td></tr>
+      <tr><td>Manchas blancas o aspecto turbio</td><td>Velo mate o lechoso</td><td>Residuos de piezas lavadas antes en el mismo recipiente; Clear y Tough 2000 salen turbias del agua y se recuperan al secar</td><td>Secar y reevaluar; recipientes separados</td></tr>
+      <tr><td>Cambio de color</td><td>Tinte de otra resina</td><td>Lavar resinas oscuras y claras en el mismo recipiente</td><td>Recipiente dedicado por resina</td></tr>
+      <tr><td>Daño por lavado excesivo</td><td>Superficie blanda o hinchada, detalles redondeados</td><td>Superar el tiempo máximo: por ejemplo, 20 min en total para Durable Resin y 6 min para High Temp Resin</td><td>Respetar el tiempo del material</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Washing-Prints/">Washing prints</a>, <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Washing prints with TPM</a>, <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Form Wash time settings</a>, <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">Post-processing FAQs</a> (Formlabs, consultados 2026-12-03).</p>
+  <div class="callout warning" data-t="Solventes inflamables">
+    <p>El alcohol isopropílico es inflamable. Manipúlelo con guantes en un lugar ventilado y lejos de fuentes de calor, chispas o llamas. Gestione el solvente usado y los materiales contaminados como residuo peligroso según la normativa local; no los vierta al desagüe.</p>
+  </div>
+  <div class="callout acp" data-t="Control del solvente">
+    <p>Registre la densidad del solvente con hidrómetro cada semana y después de cada lavado grande, y anote el cambio de solvente en el control del <a href="#cap-21">capítulo 21</a>. Así podrá descartar el solvente sucio como causa en minutos.</p>
+  </div>
+</section>
+
+<section class="sec" id="s28-10">
+  <h2>28.10 Defectos de curado</h2>
+  <p>El poscurado completa las propiedades del material con luz y calor. Los parámetros dependen del material, de su versión y del modelo de Form Cure; use la tabla del <a href="#cap-22">capítulo 22</a>.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-diag-curado-insuficiente"></figure>
+    <figure class="fig" data-img="lab-diag-curado-desigual"></figure>
+    <figure class="fig" data-img="lab-diag-pieza-fragil"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="diag-ilus-grietas"></figure>
+    <figure class="fig" data-img="diag-ilus-deformacion-curado"></figure>
+  </div>
+  <ul>
+    <li><strong>Curado insuficiente.</strong> La pieza sigue blanda o pegajosa. Formlabs atribuye la pegajosidad tras el curado a tres causas: solvente sucio en el lavado, parámetros de curado incorrectos o una Form Cure averiada (un banco de LED apagado o que no alcanza la temperatura). Formlabs indica que el sobrecurado es aceptable salvo indicación contraria y que las piezas gruesas necesitan más tiempo porque tardan más en calentarse.</li>
+    <li><strong>Curado desigual.</strong> Distribuya las piezas de forma uniforme en la plataforma giratoria para que la luz y el calor lleguen a todas las zonas.</li>
+    <li><strong>Piezas frágiles.</strong> Curar piezas con solvente atrapado puede curar el solvente dentro, impedir que la pieza gane resistencia y alterar sus propiedades. Deje secar por completo antes de curar; el manual de la Form 3+ indica al menos 30 minutos de secado tras lavar con IPA.</li>
+    <li><strong>Grietas.</strong> Formlabs advierte que la pieza debe estar dentro de la Form Cure mientras se calienta; colocarla cuando el precalentamiento ya terminó puede causar grietas.</li>
+    <li><strong>Deformación en el curado.</strong> Las piezas pesadas sin apoyo suficiente pueden caerse dentro de la cámara; los tiempos largos y los materiales blandos son más propensos. La forma oficial de prevenir el alabeo en el curado es dejar la pieza sobre sus soportes.</li>
+  </ul>
+  <div class="callout notice" data-t="No cure piezas húmedas">
+    <p>Formlabs indica no operar la Form Cure con resina sin curar, resina parcialmente curada o solventes en la plataforma giratoria. El vapor de solvente se condensa en las superficies internas de la unidad.</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Form-Cure/">Using Form Cure</a>, <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Form Cure time and temperature settings</a>, <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">Post-processing FAQs</a>, <a href="https://formlabs.com/support/Model-Orientation/">Model orientation</a> (Formlabs, consultados 2026-12-03); Manual de la Form 3+, apartado 5.3.</p>
+</section>
+
+<section class="sec" id="s28-11">
+  <h2>28.11 Prevención</h2>
+  <p>La mayoría de los defectos de impresión comparten tres causas: restos o desgaste en el tanque, contaminación de la ventana óptica y una preparación deficiente en PreForm. La revisión antes de cada trabajo evita la mayoría.</p>
+  <ul class="checklist" id="cl-prevencion-defectos" data-t="Antes de cada impresión para prevenir defectos">
+    <li>Firmware y PreForm actualizados.</li>
+    <li>Tanque dedicado a la resina del trabajo, sin restos curados y con vida útil en verde.</li>
+    <li>Película del tanque sin perforaciones, rayaduras ni resina entre capas.</li>
+    <li>Plataforma limpia, insertada a fondo y bloqueada.</li>
+    <li>Cartucho del mismo material y versión, con resina suficiente y dentro de su fecha.</li>
+    <li>Sin zonas rojas, islas ni ventosas en PreForm.</li>
+    <li>Distribución de piezas que no repite siempre la misma zona del tanque.</li>
+    <li>Solvente de lavado dentro de su límite de concentración.</li>
+  </ul>
+  <p class="fuente">Lista elaborada por el laboratorio con base en el manual de la Form 3+ (apartados 5.2.4, 6.5.2 y 7.4.2) <span class="tag acp">Recomendación del laboratorio</span>.</p>
+</section>
+
+<section class="sec" id="s28-12">
+  <h2>28.12 Discrepancias y datos pendientes</h2>
+  <ul>
+    <li>En la página oficial «Diagnosing a print failure», los apartados de rashing y ragging tienen las imágenes y descripciones intercambiadas. Esta biblioteca sigue los artículos específicos «Rashing» y «Ragging», que son coherentes entre sí.</li>
+    <li>La fotografía oficial del pie de elefante corresponde a la Form 4 (ESD Resin); el aspecto del defecto es equivalente, pero el procedimiento de compensación por desplazamiento (offset) descrito para la Form 4 no aplica igual a la generación Form 3.</li>
+    <li>Los tamaños mínimos de diseño publicados son de la Form 2. <span class="tag verificar">Pendiente de confirmar</span> para la Form 3+.</li>
+    <li>Las fotografías de defectos de lavado y curado son marcadores: el laboratorio debe tomarlas con piezas reales y registrarlas.</li>
+    <li>Los parámetros de la impresión de prueba (resina y altura de capa) deben confirmarse en el artículo vigente. <span class="tag verificar">Pendiente de confirmar</span></li>
+  </ul>
+</section>

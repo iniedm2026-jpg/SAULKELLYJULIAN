@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Prueba de rutas</title></head>
+<body>
+<iframe id="f" style="width:1280px;height:900px" src="../../02_Prototipo_Navegable/Manual-Form3Plus.html"></iframe>
+<pre id="out">PENDIENTE</pre>
+<script>
+/* Recorre las rutas del manual dentro de un iframe y anota errores de JavaScript y páginas vacías.
+   Uso: servir la carpeta del proyecto con «py -m http.server» y abrir esta página (o volcar el DOM con Edge sin interfaz). */
+const extra = (location.search.match(/rutas=([^&]+)/) || [])[1];
+const RUTAS = ['/', '/guia-rapida', '/indice', '/buscar?q=tanque', '/marcadores', '/checklists', '/pdf', '/fotos', '/acerca',
+  '/componentes', '/simulador', '/resinas', '/resinas?vista=matriz', '/posprocesado', '/diagnostico', '/errores', '/defectos',
+  '/mantenimiento', '/inventario', '/inventario?vista=cartuchos', '/inventario?vista=solventes', '/accesorios', '/kit', '/calculadora',
+  '/videos', '/glosario', '/referencias'].concat(Array.from({ length: 41 }, (_, i) => '/cap/' + (i + 1))).concat(extra ? decodeURIComponent(extra).split(',') : []);
+const res = []; const f = document.getElementById('f');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+f.addEventListener('load', async () => {
+  const w = f.contentWindow; const errs = [];
+  w.addEventListener('error', (e) => errs.push((e.message || 'error') + ' @' + (e.filename || '').split('/').pop() + ':' + e.lineno));
+  const ce = w.console.error; w.console.error = function () { errs.push('console.error: ' + Array.from(arguments).map(String).join(' ')); ce.apply(w.console, arguments); };
+  await sleep(400);
+  for (const r of RUTAS) {
+    const n0 = errs.length; w.location.hash = '#' + r; await sleep(220);
+    const main = w.document.getElementById('main');
+    const txt = main ? main.innerText : '';
+    const fallo = /No se pudo mostrar esta sección|No se pudo cargar el módulo|Página no encontrada/.test(txt);
+    const h1 = main && main.querySelector('h1');
+    res.push((fallo || errs.length > n0 ? 'FALLA ' : 'ok    ') + r + ' | ' + (h1 ? h1.textContent.trim().slice(0, 60) : '(sin h1)') + ' | ' + txt.length + ' car.' + (errs.length > n0 ? ' | ' + errs.slice(n0).join(' || ') : '') + (fallo ? ' | ' + (txt.match(/(No se pudo[^\n]*|Página no encontrada)/) || [''])[0] : ''));
+  }
+  document.getElementById('out').textContent = 'FIN\n' + res.join('\n') + '\nErrores totales: ' + errs.length;
+});
+</script>
+</body></html>
