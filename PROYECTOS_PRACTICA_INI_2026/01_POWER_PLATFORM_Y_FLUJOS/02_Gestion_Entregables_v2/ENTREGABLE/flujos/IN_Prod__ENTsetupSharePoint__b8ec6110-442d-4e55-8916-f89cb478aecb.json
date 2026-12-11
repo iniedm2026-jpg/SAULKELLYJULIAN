@@ -1,0 +1,393 @@
+{
+  "flowId": "b8ec6110-442d-4e55-8916-f89cb478aecb",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTsetupSharePoint",
+  "state": "Started",
+  "createdTime": "2026-10-14T15:36:49.0289019Z",
+  "lastModifiedTime": "2026-10-14T20:49:38.1453341Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "Button",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          }
+        }
+      }
+    },
+    "actions": {
+      "Definicion_listas": {
+        "runAfter": {},
+        "type": "Compose",
+        "inputs": [
+          {
+            "Titulo": "ENTencargados",
+            "Plantilla": 100,
+            "Campos": [
+              "<Field Type=\"Text\" Name=\"Email\" StaticName=\"Email\" DisplayName=\"Email\" Description=\"Correo corporativo del usuario en minúsculas.\" MaxLength=\"255\" />",
+              "<Field Type=\"Choice\" Name=\"Rol\" StaticName=\"Rol\" DisplayName=\"Rol\" Description=\"Rol del usuario en el proyecto.\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><Default>Encargado</Default><CHOICES><CHOICE>Encargado</CHOICE><CHOICE>Revisor</CHOICE></CHOICES></Field>",
+              "<Field Type=\"Choice\" Name=\"Disciplina\" StaticName=\"Disciplina\" DisplayName=\"Disciplina\" Description=\"Disciplina principal del usuario.\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Arquitectura</CHOICE><CHOICE>Civil</CHOICE><CHOICE>Estructural</CHOICE><CHOICE>Mecánica</CHOICE><CHOICE>Eléctrica</CHOICE><CHOICE>Electrónica</CHOICE><CHOICE>Otra</CHOICE></CHOICES></Field>",
+              "<Field Type=\"Boolean\" Name=\"Activo\" StaticName=\"Activo\" DisplayName=\"Activo\" Description=\"Indica si el usuario puede ser asignado.\"><Default>1</Default></Field>",
+              "<Field Type=\"Number\" Name=\"ProyectoID\" StaticName=\"ProyectoID\" DisplayName=\"ProyectoID\" Description=\"ID del proyecto en ENTproyectos al que pertenece la asignación.\" Decimals=\"0\" />",
+              "<Field Type=\"Text\" Name=\"Proyecto\" StaticName=\"Proyecto\" DisplayName=\"Proyecto\" Description=\"Nombre del proyecto.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"AgregadoPor\" StaticName=\"AgregadoPor\" DisplayName=\"AgregadoPor\" Description=\"Correo de quien agregó a la persona al proyecto.\" MaxLength=\"255\" />"
+            ]
+          },
+          {
+            "Titulo": "ENTproyectos",
+            "Plantilla": 100,
+            "Campos": [
+              "<Field Type=\"Text\" Name=\"Codigo\" StaticName=\"Codigo\" DisplayName=\"Codigo\" Description=\"Código o número del proyecto.\" MaxLength=\"255\" />",
+              "<Field Type=\"Note\" Name=\"Descripcion\" StaticName=\"Descripcion\" DisplayName=\"Descripcion\" Description=\"Descripción del proyecto.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Choice\" Name=\"Estado\" StaticName=\"Estado\" DisplayName=\"Estado\" Description=\"Estado del proyecto.\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><Default>Activo</Default><CHOICES><CHOICE>Activo</CHOICE><CHOICE>Cerrado</CHOICE></CHOICES></Field>",
+              "<Field Type=\"Text\" Name=\"EncargadoEmail\" StaticName=\"EncargadoEmail\" DisplayName=\"EncargadoEmail\" Description=\"Correo del encargado principal del proyecto.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"EncargadoNombre\" StaticName=\"EncargadoNombre\" DisplayName=\"EncargadoNombre\" Description=\"Nombre del encargado principal del proyecto.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"RevisorEmail\" StaticName=\"RevisorEmail\" DisplayName=\"RevisorEmail\" Description=\"Correo del revisor principal del proyecto.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"RevisorNombre\" StaticName=\"RevisorNombre\" DisplayName=\"RevisorNombre\" Description=\"Nombre del revisor principal del proyecto.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"CreadoPor\" StaticName=\"CreadoPor\" DisplayName=\"CreadoPor\" Description=\"Correo de quien registró el proyecto.\" MaxLength=\"255\" />"
+            ]
+          },
+          {
+            "Titulo": "ENTentregables",
+            "Plantilla": 100,
+            "Campos": [
+              "<Field Type=\"Text\" Name=\"Codigo\" StaticName=\"Codigo\" DisplayName=\"Codigo\" Description=\"Código único del entregable.\" MaxLength=\"255\" />",
+              "<Field Type=\"Note\" Name=\"Descripcion\" StaticName=\"Descripcion\" DisplayName=\"Descripcion\" Description=\"Descripción del entregable.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Number\" Name=\"ProyectoID\" StaticName=\"ProyectoID\" DisplayName=\"ProyectoID\" Description=\"ID del proyecto en ENTproyectos.\" Decimals=\"0\" />",
+              "<Field Type=\"Text\" Name=\"Proyecto\" StaticName=\"Proyecto\" DisplayName=\"Proyecto\" Description=\"Nombre del proyecto.\" MaxLength=\"255\" />",
+              "<Field Type=\"Choice\" Name=\"Disciplina\" StaticName=\"Disciplina\" DisplayName=\"Disciplina\" Description=\"Disciplina del entregable.\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Arquitectura</CHOICE><CHOICE>Civil</CHOICE><CHOICE>Estructural</CHOICE><CHOICE>Mecánica</CHOICE><CHOICE>Eléctrica</CHOICE><CHOICE>Electrónica</CHOICE><CHOICE>Otra</CHOICE></CHOICES></Field>",
+              "<Field Type=\"Choice\" Name=\"TipoEntregable\" StaticName=\"TipoEntregable\" DisplayName=\"TipoEntregable\" Description=\"Tipo de entregable.\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><CHOICES><CHOICE>Plano</CHOICE><CHOICE>Memoria</CHOICE><CHOICE>Especificación</CHOICE><CHOICE>Cálculo</CHOICE><CHOICE>Presupuesto</CHOICE><CHOICE>Minuta</CHOICE><CHOICE>Revisión</CHOICE><CHOICE>Otro</CHOICE></CHOICES></Field>",
+              "<Field Type=\"Choice\" Name=\"Estado\" StaticName=\"Estado\" DisplayName=\"Estado\" Description=\"Estado de revisión o aprobación.\" Format=\"Dropdown\" FillInChoice=\"FALSE\"><Default>En elaboración</Default><CHOICES><CHOICE>En elaboración</CHOICE><CHOICE>En revisión</CHOICE><CHOICE>Con observaciones</CHOICE><CHOICE>Aprobado</CHOICE><CHOICE>Anulado</CHOICE></CHOICES></Field>",
+              "<Field Type=\"Text\" Name=\"EncargadoEmail\" StaticName=\"EncargadoEmail\" DisplayName=\"EncargadoEmail\" Description=\"Correo del encargado.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"EncargadoNombre\" StaticName=\"EncargadoNombre\" DisplayName=\"EncargadoNombre\" Description=\"Nombre del encargado.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"RevisorEmail\" StaticName=\"RevisorEmail\" DisplayName=\"RevisorEmail\" Description=\"Correo del revisor.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"RevisorNombre\" StaticName=\"RevisorNombre\" DisplayName=\"RevisorNombre\" Description=\"Nombre del revisor.\" MaxLength=\"255\" />",
+              "<Field Type=\"Number\" Name=\"VersionActual\" StaticName=\"VersionActual\" DisplayName=\"VersionActual\" Description=\"Número de la versión vigente.\" Decimals=\"0\" />",
+              "<Field Type=\"DateTime\" Name=\"FechaEntrega\" StaticName=\"FechaEntrega\" DisplayName=\"FechaEntrega\" Description=\"Fecha comprometida de entrega.\" Format=\"DateOnly\" />",
+              "<Field Type=\"DateTime\" Name=\"FechaEnvioRevision\" StaticName=\"FechaEnvioRevision\" DisplayName=\"FechaEnvioRevision\" Description=\"Fecha del último envío a revisión.\" Format=\"DateOnly\" />",
+              "<Field Type=\"DateTime\" Name=\"FechaAprobacion\" StaticName=\"FechaAprobacion\" DisplayName=\"FechaAprobacion\" Description=\"Fecha de aprobación.\" Format=\"DateOnly\" />",
+              "<Field Type=\"Note\" Name=\"ComentarioEstado\" StaticName=\"ComentarioEstado\" DisplayName=\"ComentarioEstado\" Description=\"Comentario registrado en el último cambio de estado.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Text\" Name=\"UltimoCambioPor\" StaticName=\"UltimoCambioPor\" DisplayName=\"UltimoCambioPor\" Description=\"Correo de quien realizó el último cambio.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"ArchivoNombre\" StaticName=\"ArchivoNombre\" DisplayName=\"ArchivoNombre\" Description=\"Nombre del archivo vigente.\" MaxLength=\"255\" />",
+              "<Field Type=\"Note\" Name=\"ArchivoRuta\" StaticName=\"ArchivoRuta\" DisplayName=\"ArchivoRuta\" Description=\"Ruta relativa al servidor del archivo vigente.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Note\" Name=\"ArchivoURL\" StaticName=\"ArchivoURL\" DisplayName=\"ArchivoURL\" Description=\"URL del archivo vigente.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Text\" Name=\"CarpetaRuta\" StaticName=\"CarpetaRuta\" DisplayName=\"CarpetaRuta\" Description=\"Carpeta del entregable en ENTrepositorio.\" MaxLength=\"255\" />"
+            ]
+          },
+          {
+            "Titulo": "ENTversiones",
+            "Plantilla": 100,
+            "Campos": [
+              "<Field Type=\"Number\" Name=\"EntregableID\" StaticName=\"EntregableID\" DisplayName=\"EntregableID\" Description=\"ID del entregable en ENTentregables.\" Decimals=\"0\" />",
+              "<Field Type=\"Text\" Name=\"Codigo\" StaticName=\"Codigo\" DisplayName=\"Codigo\" Description=\"Código del entregable.\" MaxLength=\"255\" />",
+              "<Field Type=\"Number\" Name=\"Version\" StaticName=\"Version\" DisplayName=\"Version\" Description=\"Número de versión.\" Decimals=\"0\" />",
+              "<Field Type=\"Text\" Name=\"ArchivoNombre\" StaticName=\"ArchivoNombre\" DisplayName=\"ArchivoNombre\" Description=\"Nombre del archivo de la versión.\" MaxLength=\"255\" />",
+              "<Field Type=\"Note\" Name=\"ArchivoRuta\" StaticName=\"ArchivoRuta\" DisplayName=\"ArchivoRuta\" Description=\"Ruta relativa al servidor del archivo.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Note\" Name=\"ArchivoURL\" StaticName=\"ArchivoURL\" DisplayName=\"ArchivoURL\" Description=\"URL del archivo.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Note\" Name=\"Motivo\" StaticName=\"Motivo\" DisplayName=\"Motivo\" Description=\"Motivo del reemplazo o de la carga.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Text\" Name=\"SubidoPorEmail\" StaticName=\"SubidoPorEmail\" DisplayName=\"SubidoPorEmail\" Description=\"Correo de quien cargó la versión.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"SubidoPorNombre\" StaticName=\"SubidoPorNombre\" DisplayName=\"SubidoPorNombre\" Description=\"Nombre de quien cargó la versión.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"EstadoEntregable\" StaticName=\"EstadoEntregable\" DisplayName=\"EstadoEntregable\" Description=\"Estado del entregable al registrar la versión.\" MaxLength=\"255\" />",
+              "<Field Type=\"Boolean\" Name=\"Vigente\" StaticName=\"Vigente\" DisplayName=\"Vigente\" Description=\"Indica si es la versión vigente.\"><Default>1</Default></Field>"
+            ]
+          },
+          {
+            "Titulo": "ENThistorial",
+            "Plantilla": 100,
+            "Campos": [
+              "<Field Type=\"Number\" Name=\"EntregableID\" StaticName=\"EntregableID\" DisplayName=\"EntregableID\" Description=\"ID del entregable en ENTentregables.\" Decimals=\"0\" />",
+              "<Field Type=\"Text\" Name=\"ColumnaCambiada\" StaticName=\"ColumnaCambiada\" DisplayName=\"ColumnaCambiada\" Description=\"Campo modificado.\" MaxLength=\"255\" />",
+              "<Field Type=\"Note\" Name=\"ValorAnterior\" StaticName=\"ValorAnterior\" DisplayName=\"ValorAnterior\" Description=\"Valor anterior del campo.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"Note\" Name=\"ValorNuevo\" StaticName=\"ValorNuevo\" DisplayName=\"ValorNuevo\" Description=\"Valor nuevo del campo.\" NumLines=\"6\" RichText=\"FALSE\" />",
+              "<Field Type=\"DateTime\" Name=\"FechaEdicion\" StaticName=\"FechaEdicion\" DisplayName=\"FechaEdicion\" Description=\"Fecha y hora del cambio.\" Format=\"DateTime\" />",
+              "<Field Type=\"Text\" Name=\"FechaEdicionTexto\" StaticName=\"FechaEdicionTexto\" DisplayName=\"FechaEdicionTexto\" Description=\"Fecha y hora del cambio en texto (yyyy-MM-dd HH:mm).\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"ModificadoPor\" StaticName=\"ModificadoPor\" DisplayName=\"ModificadoPor\" Description=\"Correo de quien realizó el cambio.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"Creado\" StaticName=\"Creado\" DisplayName=\"Creado\" Description=\"Sí cuando el registro corresponde a la creación del entregable.\" MaxLength=\"255\" />",
+              "<Field Type=\"Text\" Name=\"VersionElemento\" StaticName=\"VersionElemento\" DisplayName=\"VersionElemento\" Description=\"Versión del elemento en SharePoint.\" MaxLength=\"255\" />"
+            ]
+          },
+          {
+            "Titulo": "ENTrepositorio",
+            "Plantilla": 101,
+            "Campos": [
+              "<Field Type=\"Number\" Name=\"EntregableID\" StaticName=\"EntregableID\" DisplayName=\"EntregableID\" Description=\"ID del entregable en ENTentregables.\" Decimals=\"0\" />",
+              "<Field Type=\"Number\" Name=\"Version\" StaticName=\"Version\" DisplayName=\"Version\" Description=\"Número de versión del archivo.\" Decimals=\"0\" />",
+              "<Field Type=\"Boolean\" Name=\"Vigente\" StaticName=\"Vigente\" DisplayName=\"Vigente\" Description=\"Indica si es el archivo vigente.\"><Default>0</Default></Field>",
+              "<Field Type=\"Note\" Name=\"Motivo\" StaticName=\"Motivo\" DisplayName=\"Motivo\" Description=\"Motivo de la carga o del reemplazo.\" NumLines=\"6\" RichText=\"FALSE\" />"
+            ]
+          }
+        ]
+      },
+      "Definicion_indices": {
+        "runAfter": {
+          "Definicion_listas": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": [
+          {
+            "Lista": "ENTencargados",
+            "Campo": "Email"
+          },
+          {
+            "Lista": "ENTencargados",
+            "Campo": "ProyectoID"
+          },
+          {
+            "Lista": "ENTentregables",
+            "Campo": "Codigo"
+          },
+          {
+            "Lista": "ENTentregables",
+            "Campo": "EncargadoEmail"
+          },
+          {
+            "Lista": "ENTentregables",
+            "Campo": "RevisorEmail"
+          },
+          {
+            "Lista": "ENTversiones",
+            "Campo": "EntregableID"
+          },
+          {
+            "Lista": "ENThistorial",
+            "Campo": "EntregableID"
+          },
+          {
+            "Lista": "ENTrepositorio",
+            "Campo": "EntregableID"
+          }
+        ]
+      },
+      "Para_cada_lista": {
+        "foreach": "@outputs('Definicion_listas')",
+        "actions": {
+          "Cuerpo_lista": {
+            "runAfter": {},
+            "type": "Compose",
+            "inputs": {
+              "__metadata": {
+                "type": "SP.List"
+              },
+              "BaseTemplate": "@items('Para_cada_lista')?['Plantilla']",
+              "Title": "@items('Para_cada_lista')?['Titulo']",
+              "EnableVersioning": true
+            }
+          },
+          "Crear_lista": {
+            "runAfter": {
+              "Cuerpo_lista": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "parameters/method": "POST",
+                "parameters/uri": "_api/web/lists",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=verbose",
+                  "Content-Type": "application/json;odata=verbose"
+                },
+                "parameters/body": "@string(outputs('Cuerpo_lista'))"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Activar_versiones": {
+            "runAfter": {
+              "Crear_lista": [
+                "Succeeded",
+                "Failed",
+                "Skipped",
+                "TimedOut"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "parameters/method": "POST",
+                "parameters/uri": "_api/web/lists/getbytitle('@{items('Para_cada_lista')?['Titulo']}')",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=verbose",
+                  "Content-Type": "application/json;odata=verbose",
+                  "IF-MATCH": "*",
+                  "X-HTTP-Method": "MERGE"
+                },
+                "parameters/body": "{\"__metadata\":{\"type\":\"SP.List\"},\"EnableVersioning\":true}"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Para_cada_campo": {
+            "foreach": "@items('Para_cada_lista')?['Campos']",
+            "actions": {
+              "Cuerpo_campo": {
+                "runAfter": {},
+                "type": "Compose",
+                "inputs": {
+                  "parameters": {
+                    "__metadata": {
+                      "type": "SP.XmlSchemaFieldCreationInformation"
+                    },
+                    "SchemaXml": "@items('Para_cada_campo')",
+                    "Options": 25
+                  }
+                }
+              },
+              "Crear_campo": {
+                "runAfter": {
+                  "Cuerpo_campo": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                    "parameters/method": "POST",
+                    "parameters/uri": "_api/web/lists/getbytitle('@{items('Para_cada_lista')?['Titulo']}')/fields/createfieldasxml",
+                    "parameters/headers": {
+                      "Accept": "application/json;odata=verbose",
+                      "Content-Type": "application/json;odata=verbose"
+                    },
+                    "parameters/body": "@string(outputs('Cuerpo_campo'))"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "HttpRequest"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Activar_versiones": [
+                "Succeeded",
+                "Failed",
+                "Skipped",
+                "TimedOut"
+              ]
+            },
+            "type": "Foreach",
+            "runtimeConfiguration": {
+              "concurrency": {
+                "repetitions": 1
+              }
+            }
+          }
+        },
+        "runAfter": {
+          "Definicion_indices": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      },
+      "Para_cada_indice": {
+        "foreach": "@outputs('Definicion_indices')",
+        "actions": {
+          "Indexar_campo": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "parameters/method": "POST",
+                "parameters/uri": "_api/web/lists/getbytitle('@{items('Para_cada_indice')?['Lista']}')/fields/getbyinternalnameortitle('@{items('Para_cada_indice')?['Campo']}')",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=verbose",
+                  "Content-Type": "application/json;odata=verbose",
+                  "IF-MATCH": "*",
+                  "X-HTTP-Method": "MERGE"
+                },
+                "parameters/body": "{\"__metadata\":{\"type\":\"SP.Field\"},\"Indexed\":true}"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Para_cada_lista": [
+            "Succeeded",
+            "Failed",
+            "Skipped",
+            "TimedOut"
+          ]
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      },
+      "Resultado": {
+        "runAfter": {
+          "Para_cada_indice": [
+            "Succeeded",
+            "Failed",
+            "Skipped",
+            "TimedOut"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "Estructura de SharePoint para Gestión de Entregables verificada."
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

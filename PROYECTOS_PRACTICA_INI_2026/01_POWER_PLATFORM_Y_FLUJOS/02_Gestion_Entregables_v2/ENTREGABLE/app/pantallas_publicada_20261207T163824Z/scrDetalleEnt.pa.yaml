@@ -1,0 +1,2085 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrDetalleEnt:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =Set(varYo, Lower(User().Email));
+        Set(varYoNombre, User().FullName);
+        Set(varEsAdmin, !IsBlank(LookUp(ENTencargados, Email = varYo && Rol.Value = "Admin" && Activo = true)));
+        Refresh(ENTentregables);
+        Refresh(ENTencargados);
+        Refresh(ENTversiones);
+        Refresh(ENTcomentarios);
+        Refresh(ENThistorial);
+        Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+        Set(
+            varRolEnt,
+            With(
+                {yo: ";" & varYo & ";", e: varEnt},
+                {
+                    resp: e.EncargadoEmail = varYo,
+                    editor: yo in e.EditoresEmails,
+                    sup: e.SupervisorEmail = varYo,
+                    ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                    turno: yo in e.ResponsableActualEmails,
+                    revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                    edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                    abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                    participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                }
+            )
+        );
+        // Si quien debe revisar lo abre, pasa de "Pendiente de revisión" a "En revisión" (se avisa al equipo).
+        If(
+            varEnt.Estado.Value = "Pendiente de revisión" && varRolEnt.turno,
+            Patch(ENTentregables, LookUp(ENTentregables, ID = varEnt.ID), {Estado: {Value: "En revisión"}, FechaEstado: Now(), UltimoCambioPor: varYo});
+            Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+            Set(
+                varRolEnt,
+                With(
+                    {yo: ";" & varYo & ";", e: varEnt},
+                    {
+                        resp: e.EncargadoEmail = varYo,
+                        editor: yo in e.EditoresEmails,
+                        sup: e.SupervisorEmail = varYo,
+                        ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                        turno: yo in e.ResponsableActualEmails,
+                        revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                        edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                        abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                        participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                    }
+                )
+            )
+        );
+        // Los comentarios para mí de este entregable quedan como leídos.
+        ForAll(
+            Filter(ENTcomentarios, EntregableID = varEnt.ID && (";" & varYo & ";") in DestinatariosEmails && !((";" & varYo & ";") in Coalesce(LeidoPor, ""))) As c,
+            Patch(ENTcomentarios, LookUp(ENTcomentarios, ID = c.ID), {LeidoPor: If(IsBlank(c.LeidoPor), ";", c.LeidoPor) & varYo & ";"})
+        );
+        RemoveIf(colComNuevosEnt, EntregableID = varEnt.ID);
+        Set(varPopDet, "");
+        Set(varTabDet, "Comentarios");
+        Set(verCargandoDet, false);
+        Set(varTimerVerDet, false)
+    Children:
+      - ctnRaizDet:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =12
+            PaddingBottom: =12
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =12
+            Width: =Parent.Width
+          Children:
+            - ctnHeaderDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 62, 108, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - HeaderDet:
+                      Control: Header@0.0.44
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Fill: =RGBA(0,60,109,1)
+                        Logo: =logoblue
+                        Title: ="Gestión de Entregables - Detalle del entregable"
+            - ctnBarraDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =62
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =10
+                  PaddingBottom: =10
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PaddingTop: =10
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - icoVolverDet:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        Color: =RGBA(0, 120, 212, 1)
+                        Height: =40
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        Icon: =Icon.BackArrow
+                        OnSelect: =Navigate(scrInicioEnt, ScreenTransition.Fade)
+                        Tooltip: ="Volver a la vista general"
+                        Width: =40
+                  - lblSiglaDet:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(255, 255, 255, 1)
+                        Fill: =RGBA(0, 62, 108, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        Text: =varEnt.Sigla
+                        Width: =64
+                  - lblTituloDet:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 48, 84, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =14
+                        Text: =varEnt.Codigo & "   ·   " & varEnt.Title
+                  - lblEstadoDet:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(255, 255, 255, 1)
+                        Fill: |-
+                          =Switch(
+                              varEnt.Estado.Value,
+                              "En edición", RGBA(191, 144, 0, 1),
+                              "Pendiente de revisión", RGBA(0, 120, 212, 1),
+                              "En revisión", RGBA(92, 45, 145, 1),
+                              "Con observaciones", RGBA(164, 38, 44, 1),
+                              "Completado", RGBA(56, 118, 29, 1),
+                              RGBA(128, 128, 128, 1)
+                          )
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        Size: =11
+                        Text: =varEnt.Estado.Value & If(varEnt.NivelRevision.Value = "Gerencia" && varEnt.Estado.Value in ["Pendiente de revisión", "En revisión"], " (gerencia)", "")
+                        Width: =230
+                  - btnArchivoDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        DisplayMode: =If(IsBlank(varEnt.ArchivoURL), DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Launch(varEnt.ArchivoURL)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Archivo vigente (V" & varEnt.VersionActual & ")"
+                        Width: =190
+                  - btnSharePointDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        DisplayMode: =If(IsBlank(varEnt.ID), DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Launch("https://pancanal.sharepoint.com/sites/ENTgestionEntregables/Lists/ENTentregables/DispForm.aspx?ID=" & varEnt.ID)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Ver en SharePoint"
+                        Tooltip: ="Abrir el registro de este entregable en la lista de SharePoint"
+                        Width: =150
+                  - btnActualizarDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =Refresh(ENTentregables);
+                          Refresh(ENTencargados);
+                          Refresh(ENTversiones);
+                          Refresh(ENTcomentarios);
+                          Refresh(ENThistorial);
+                          Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                          Set(
+                              varRolEnt,
+                              With(
+                                  {yo: ";" & varYo & ";", e: varEnt},
+                                  {
+                                      resp: e.EncargadoEmail = varYo,
+                                      editor: yo in e.EditoresEmails,
+                                      sup: e.SupervisorEmail = varYo,
+                                      ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                      turno: yo in e.ResponsableActualEmails,
+                                      revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                      edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                      abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                      participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                  }
+                              )
+                          )
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Actualizar"
+                        Width: =110
+                  - Icon1_2:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(113, 111, 110, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Information
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Launch("https://pancanal.sharepoint.com/sites/ENTgestionEntregables/Shared%20Documents/Manual_usuario_Gestion_Entregables.pdf#page=10")
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =50
+            - ctnCuerpoDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =12
+                Children:
+                  - ctnIzqDet:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =4
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutOverflowY: =LayoutOverflow.Scroll
+                        PaddingBottom: =14
+                        PaddingLeft: =14
+                        PaddingRight: =14
+                        PaddingTop: =14
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - lblTurnoDet:
+                            Control: Label@2.5.1
+                            Properties:
+                              AutoHeight: =true
+                              Color: =RGBA(0, 48, 84, 1)
+                              Fill: =If(varRolEnt.turno && varRolEnt.abierto, RGBA(255, 244, 206, 1), RGBA(232, 240, 248, 1))
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =44
+                              PaddingBottom: =6
+                              PaddingLeft: =10
+                              PaddingRight: =10
+                              PaddingTop: =6
+                              Size: =11
+                              Text: |-
+                                =If(
+                                    !varRolEnt.abierto,
+                                    "Proceso cerrado (" & varEnt.Estado.Value & "). Puede consultar el archivo, las versiones, los comentarios y el historial.",
+                                    varRolEnt.revisor,
+                                    "Le corresponde revisar este entregable: apruébelo, devuélvalo con observaciones" & If(varEnt.NivelRevision.Value <> "Gerencia", " o envíelo a gerencia", "") & ".",
+                                    varRolEnt.turno && varRolEnt.edicion,
+                                    "Le corresponde editarlo: cargue una nueva versión si hace falta y envíelo a revisión cuando esté listo.",
+                                    "Debe actuar: " & Coalesce(varEnt.ResponsableActualNombres, "—") & "."
+                                )
+                        - lblAccTitDet:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =30
+                              Text: ="Acciones"
+                        - ctnAccionesDet:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =(If((varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion, 1, 0) + If(varRolEnt.revisor, 2, 0) + If(varRolEnt.revisor && varEnt.NivelRevision.Value <> "Gerencia", 1, 0) + If(varRolEnt.abierto && (((varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion) || varRolEnt.revisor), 1, 0) + If(varRolEnt.participa || varEsAdmin, 1, 0) + If(varRolEnt.abierto && (varRolEnt.resp || varRolEnt.sup || varEsAdmin), 1, 0) + If(varRolEnt.abierto && (varRolEnt.resp || varEsAdmin), 2, 0) + If(!varRolEnt.participa && !varEsAdmin, 1, 0)) * 44
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =6
+                              LayoutMinHeight: =20
+                            Children:
+                              - btnEnviarRevDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    Fill: =RGBA(0, 62, 108, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(16, 110, 190, 1)
+                                    OnSelect: |-
+                                      =Set(varDestinoGerDet, varEnt.NivelRevision.Value = "Gerencia" && !IsBlank(varEnt.GerenteEmail));
+                                      Reset(txtPopDet);
+                                      Set(varPopDet, "enviar")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(16, 110, 190, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Enviar a revisión"
+                                    Tooltip: ="Enviar el entregable a quien debe revisarlo"
+                                    Visible: =(varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion
+                              - btnAprobarDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(255, 255, 255, 1)
+                                    Fill: =RGBA(0, 62, 108, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(16, 110, 190, 1)
+                                    OnSelect: |-
+                                      =Reset(txtPopDet);
+                                      Set(varPopDet, "aprobar")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(16, 110, 190, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Aprobar y completar"
+                                    Tooltip: ="Aprobar la versión vigente y completar el entregable"
+                                    Visible: =varRolEnt.revisor
+                              - btnRechazarDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(0, 62, 108, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: |-
+                                      =Reset(txtPopDet);
+                                      Set(varPopDet, "rechazar")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Devolver con observaciones"
+                                    Tooltip: ="Devolverlo al equipo con observaciones"
+                                    Visible: =varRolEnt.revisor
+                              - btnGerenciaDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(0, 62, 108, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: |-
+                                      =Reset(cmbPersonaPopDet);
+                                      Reset(cmbSeccionPopDet);
+                                      Reset(txtPopDet);
+                                      Set(varPopDet, "gerencia")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Enviar a gerencia"
+                                    Tooltip: ="Enviarlo al gerente para aprobación o solo informarle"
+                                    Visible: =varRolEnt.revisor && varEnt.NivelRevision.Value <> "Gerencia"
+                              - btnVersionDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(0, 62, 108, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: |-
+                                      =ResetForm(frmVersionDet);
+                                      NewForm(frmVersionDet);
+                                      Set(varSubirYEnviarDet, false);
+                                      Reset(txtPopDet);
+                                      Set(varPopDet, "version")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Subir nueva versión"
+                                    Tooltip: ="Cargar un archivo nuevo; el anterior se conserva"
+                                    Visible: =varRolEnt.abierto && (((varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion) || varRolEnt.revisor)
+                              - btnComentarioDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(0, 62, 108, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: |-
+                                      =ClearCollect(
+                                          colDestDet,
+                                          ForAll(
+                                              Distinct(Filter(ENTencargados, EntregableID = varEnt.ID && Activo = true && Email <> varYo), Email) As m,
+                                              {
+                                                  Email: m.Value,
+                                                  Nombre: LookUp(ENTencargados, EntregableID = varEnt.ID && Activo = true && Email = m.Value, Title),
+                                                  Rol: Concat(Filter(ENTencargados, EntregableID = varEnt.ID && Activo = true && Email = m.Value), Rol.Value, ", "),
+                                                  Sel: true
+                                              }
+                                          )
+                                      );
+                                      Set(varModoComDet, "En la app");
+                                      Reset(txtPopDet);
+                                      Set(varPopDet, "comentario")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Agregar comentario"
+                                    Tooltip: ="Dejar un comentario en la app o enviarlo por correo de prioridad alta"
+                                    Visible: =varRolEnt.participa || varEsAdmin
+                              - btnEditorDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(0, 62, 108, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: |-
+                                      =Reset(cmbPersonaPopDet);
+                                      Reset(cmbSeccionPopDet);
+                                      Reset(txtPopDet);
+                                      Set(varPopDet, "editor")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Agregar editor"
+                                    Tooltip: ="Agregar una persona que trabajará en la edición"
+                                    Visible: =varRolEnt.abierto && (varRolEnt.resp || varRolEnt.sup || varEsAdmin)
+                              - btnSupervisorDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(0, 62, 108, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: |-
+                                      =Reset(cmbPersonaPopDet);
+                                      Reset(cmbSeccionPopDet);
+                                      Reset(txtPopDet);
+                                      Set(varPopDet, "supervisor")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Cambiar supervisor"
+                                    Tooltip: ="Asignar otro supervisor"
+                                    Visible: =varRolEnt.abierto && (varRolEnt.resp || varEsAdmin)
+                              - btnAnularDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    Align: =Align.Left
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =RGBA(0, 62, 108, 1)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(0, 62, 108, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: |-
+                                      =Reset(txtPopDet);
+                                      Set(varPopDet, "anular")
+                                    PaddingLeft: =14
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Anular entregable"
+                                    Tooltip: ="Cancelar el entregable"
+                                    Visible: =varRolEnt.abierto && (varRolEnt.resp || varEsAdmin)
+                              - lblSinAccionesDet:
+                                  Control: Label@2.5.1
+                                  Properties:
+                                    Color: =RGBA(96, 94, 92, 1)
+                                    Font: =Font.'Segoe UI'
+                                    Height: =30
+                                    Size: =10
+                                    Text: |-
+                                      ="No participa en este entregable: solo puede consultarlo."
+                                    Visible: =!varRolEnt.participa && !varEsAdmin
+                        - lblInfoTitDet:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =30
+                              Text: ="Información del entregable"
+                        - htmlInfoDet:
+                            Control: HtmlViewer@2.1.0
+                            Properties:
+                              AutoHeight: =true
+                              DisabledBorderColor: =RGBA(161, 159, 157, 1)
+                              Font: =Font.'Segoe UI'
+                              HtmlText: |-
+                                =With(
+                                    {r: varEnt},
+                                    If(
+                                        IsBlank(r.ID),
+                                        "<i>Sin entregable seleccionado.</i>",
+                                        "<table style='width:100%;border-collapse:collapse;font-family:Segoe UI;font-size:13px;'>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Código</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & r.Codigo & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Nombre</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & r.Title & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Categoría</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & r.Categoria.Value & " (" & r.Sigla & ")" & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Proyecto</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & Coalesce(r.Proyecto, "—") & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Descripción</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & Substitute(Coalesce(r.Descripcion, "—"), Char(10), "<br>") & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Estado</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & "<b>" & r.Estado.Value & If(r.NivelRevision.Value = "Gerencia" && r.Estado.Value in ["Pendiente de revisión", "En revisión"], " (gerencia)", "") & "</b>" & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Versión vigente</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & "V" & r.VersionActual & " · <a href=""" & r.ArchivoURL & """ target=""_blank"">" & r.ArchivoNombre & "</a>" & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Responsable</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & r.EncargadoNombre & " (" & r.EncargadoSeccion.Value & ")" & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Supervisor</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & r.SupervisorNombre & " (" & r.SupervisorSeccion.Value & ")" & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Editores</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & If(IsBlank(r.EditoresNombres), "—", r.EditoresNombres) & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Gerente</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & If(IsBlank(r.GerenteNombre), "—", r.GerenteNombre & " (" & r.GerenteSeccion.Value & ")") & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Informados</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & If(IsBlank(r.InformadosEmails), "—", Substitute(Mid(r.InformadosEmails, 2, Len(r.InformadosEmails) - 2), ";", ", ")) & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Enviado por</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & Coalesce(r.EnviadoPorNombre, "—") & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Debe actuar</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & "<b>" & If(IsBlank(r.ResponsableActualNombres), "—", r.ResponsableActualNombres) & "</b>" & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Motivo / último comentario</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & Substitute(Coalesce(r.ComentarioEstado, "—"), Char(10), "<br>") & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>En este estado desde</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & Text(Coalesce(r.FechaEstado, r.Modified), "dd/mm/yyyy hh:mm") & " (" & DateDiff(Coalesce(r.FechaEstado, r.Modified), Now(), TimeUnit.Days) & " día(s))" & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Registrado</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & Text(r.Created, "dd/mm/yyyy hh:mm") & "</td></tr>" &
+                                        "<tr><td style='padding:6px 8px;border:1px solid #e1e1e1;background:#f3f6f9;width:34%;'>Aprobado</td><td style='padding:6px 8px;border:1px solid #e1e1e1;'>" & If(IsBlank(r.FechaAprobacion), "—", Text(r.FechaAprobacion, "dd/mm/yyyy hh:mm")) & "</td></tr>" &
+                                        "</table>"
+                                    )
+                                )
+                  - ctnDerDet:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =6
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        PaddingBottom: =14
+                        PaddingLeft: =14
+                        PaddingRight: =14
+                        PaddingTop: =14
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                      Children:
+                        - ctnTabsDet:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =6
+                            Children:
+                              - btnTabComDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(varTabDet = "Comentarios", RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(varTabDet = "Comentarios", RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: =Set(varTabDet, "Comentarios")
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Comentarios" & " (" & CountRows(Filter(ENTcomentarios, EntregableID = varEnt.ID)) & ")"
+                              - btnTabVerDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(varTabDet = "Versiones", RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(varTabDet = "Versiones", RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: =Set(varTabDet, "Versiones")
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Versiones" & " (" & CountRows(Filter(ENTversiones, EntregableID = varEnt.ID)) & ")"
+                              - btnTabEqDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(varTabDet = "Equipo", RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(varTabDet = "Equipo", RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: =Set(varTabDet, "Equipo")
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Equipo" & " (" & CountRows(Filter(ENTencargados, EntregableID = varEnt.ID && Activo = true)) & ")"
+                              - btnTabHisDet:
+                                  Control: Classic/Button@2.2.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 62, 108, 1)
+                                    Color: =If(varTabDet = "Historial", RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                                    Fill: =If(varTabDet = "Historial", RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =38
+                                    HoverColor: =RGBA(255, 255, 255, 1)
+                                    HoverFill: =RGBA(232, 240, 248, 1)
+                                    OnSelect: =Set(varTabDet, "Historial")
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 62, 108, 1)
+                                    RadiusBottomLeft: =6
+                                    RadiusBottomRight: =6
+                                    RadiusTopLeft: =6
+                                    RadiusTopRight: =6
+                                    Size: =11
+                                    Text: ="Historial"
+                        - ctnContDet:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =6
+                              LayoutOverflowY: =LayoutOverflow.Scroll
+                            Children:
+                              - htmlComDet:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    Font: =Font.'Segoe UI'
+                                    HtmlText: |-
+                                      =With(
+                                          {cs: Sort(Filter(ENTcomentarios, EntregableID = varEnt.ID), ID, SortOrder.Descending)},
+                                          If(
+                                              IsEmpty(cs),
+                                              "<div style='font-family:Segoe UI;font-size:13px;color:#605E5C;font-style:italic;'>Todavía no hay comentarios en este entregable.</div>",
+                                              Concat(
+                                                  cs,
+                                                  "<div style='font-family:Segoe UI;font-size:13px;margin:0 0 10px 0;padding:8px 12px;border-left:4px solid " &
+                                                  If(Modo.Value = "Correo prioridad alta", "#C19C00", "#003E6C") & ";background:#F7F9FB;'>" &
+                                                  "<b>" & AutorNombre & "</b> <span style='color:#605E5C;'>· " & Text(Created, "dd/mm/yyyy hh:mm") & " · V" & VersionArchivo & " · " &
+                                                  If(Modo.Value = "Correo prioridad alta", "enviado por correo (prioridad alta)", "dejado en la aplicación") & "</span><br>" &
+                                                  "<span style='color:#605E5C;'>Para: " & DestinatariosNombres & "</span>" &
+                                                  "<div style='margin-top:6px;'>" & Substitute(Substitute(Comentario, "<", "&lt;"), Char(10), "<br>") & "</div></div>"
+                                              )
+                                          )
+                                      )
+                                    Visible: =varTabDet = "Comentarios"
+                              - htmlVerDet:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    Font: =Font.'Segoe UI'
+                                    HtmlText: |-
+                                      =With(
+                                          {vs: Sort(Filter(ENTversiones, EntregableID = varEnt.ID), Version, SortOrder.Descending)},
+                                          If(
+                                              IsEmpty(vs),
+                                              "<div style='font-family:Segoe UI;font-size:13px;color:#605E5C;font-style:italic;'>Sin versiones registradas.</div>",
+                                              Concat(
+                                                  vs,
+                                                  "<div style='font-family:Segoe UI;font-size:13px;margin:0 0 8px 0;padding:8px 12px;border-left:4px solid " &
+                                                  If(Vigente, "#38761D", "#A19F9D") & ";background:#F7F9FB;'>" &
+                                                  "<b>V" & Version & "</b>" & If(Vigente, " <span style='color:#38761D;font-weight:bold;'>(vigente)</span>", "") &
+                                                  " · <a href=""" & ArchivoURL & """ target=""_blank"">" & ArchivoNombre & "</a><br>" &
+                                                  "<span style='color:#605E5C;'>" & Text(Created, "dd/mm/yyyy hh:mm") & " · " & SubidoPorNombre & " · " & Coalesce(EstadoEntregable, "") & "</span><br>" &
+                                                  "Motivo: " & Substitute(Coalesce(Motivo, "—"), "<", "&lt;") & "</div>"
+                                              )
+                                          )
+                                      )
+                                    Visible: =varTabDet = "Versiones"
+                              - galEquipoDet:
+                                  Control: Gallery@2.15.0
+                                  Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Fill: =RGBA(255, 255, 255, 1)
+                                    FillPortions: =0
+                                    Height: =Max(CountRows(Self.AllItems), 1) * 58 + 6
+                                    Items: |-
+                                      =SortByColumns(
+                                          AddColumns(
+                                              Filter(ENTencargados, EntregableID = varEnt.ID && Activo = true),
+                                              Orden,
+                                              Switch(Rol.Value, "Responsable", 1, "Supervisor", 2, "Gerente", 3, "Editor", 4, "Informado", 5, 9)
+                                          ),
+                                          "Orden",
+                                          SortOrder.Ascending
+                                      )
+                                    TemplatePadding: =2
+                                    TemplateSize: =54
+                                    Visible: =varTabDet = "Equipo"
+                                  Children:
+                                    - lblRolEqDet:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Align: =Align.Center
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          Fill: =Switch(ThisItem.Rol.Value, "Responsable", RGBA(0, 62, 108, 1), "Supervisor", RGBA(0, 120, 212, 1), "Gerente", RGBA(92, 45, 145, 1), "Editor", RGBA(191, 144, 0, 1), RGBA(128, 128, 128, 1))
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Bold
+                                          Height: =28
+                                          Size: =10
+                                          Text: =ThisItem.Rol.Value
+                                          Width: =110
+                                          X: =8
+                                          Y: =12
+                                    - lblNombreEqDet:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Color: =RGBA(50, 49, 48, 1)
+                                          Font: =Font.'Segoe UI'
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =24
+                                          Size: =11
+                                          Text: =ThisItem.Title & "  (" & ThisItem.Seccion.Value & ")"
+                                          Width: =Parent.TemplateWidth - 260
+                                          X: =128
+                                          Y: =4
+                                    - lblCorreoEqDet:
+                                        Control: Label@2.5.1
+                                        Properties:
+                                          Color: =RGBA(96, 94, 92, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =20
+                                          Size: =9
+                                          Text: =ThisItem.Email & "   ·   agregado por " & Coalesce(ThisItem.AgregadoPor, "—") & " el " & Text(ThisItem.Created, "dd/mm/yyyy")
+                                          Width: =Parent.TemplateWidth - 260
+                                          X: =128
+                                          Y: =28
+                                    - btnQuitarEqDet:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          BorderColor: =RGBA(164, 38, 44, 1)
+                                          Color: =RGBA(164, 38, 44, 1)
+                                          Fill: =RGBA(255, 255, 255, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =30
+                                          HoverColor: =RGBA(164, 38, 44, 1)
+                                          HoverFill: =RGBA(232, 240, 248, 1)
+                                          OnSelect: |-
+                                            =Patch(ENTencargados, LookUp(ENTencargados, ID = ThisItem.ID), {Activo: false});
+                                            With(
+                                                {
+                                                    e2: LookUp(ENTentregables, ID = varEnt.ID),
+                                                    eds: Filter(ENTencargados, EntregableID = varEnt.ID && Rol.Value = "Editor" && Activo = true),
+                                                    infs: Filter(ENTencargados, EntregableID = varEnt.ID && Rol.Value = "Informado" && Activo = true)
+                                                },
+                                                Patch(
+                                                    ENTentregables,
+                                                    e2,
+                                                    {
+                                                        EditoresEmails: If(IsEmpty(eds), "", ";" & Concat(eds, Email & ";")),
+                                                        EditoresNombres: Concat(eds, Title, ", "),
+                                                        InformadosEmails: If(IsEmpty(infs), "", ";" & Concat(infs, Email & ";")),
+                                                        ResponsableActualEmails: If(e2.Estado.Value in ["En edición", "Con observaciones"], ";" & e2.EncargadoEmail & ";" & Concat(eds, Email & ";"), e2.ResponsableActualEmails),
+                                                        ResponsableActualNombres: If(e2.Estado.Value in ["En edición", "Con observaciones"], e2.EncargadoNombre & If(IsEmpty(eds), "", ", " & Concat(eds, Title, ", ")), e2.ResponsableActualNombres),
+                                                        UltimoCambioPor: varYo
+                                                    }
+                                                )
+                                            );
+                                            Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                                            Set(
+                                                varRolEnt,
+                                                With(
+                                                    {yo: ";" & varYo & ";", e: varEnt},
+                                                    {
+                                                        resp: e.EncargadoEmail = varYo,
+                                                        editor: yo in e.EditoresEmails,
+                                                        sup: e.SupervisorEmail = varYo,
+                                                        ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                                        turno: yo in e.ResponsableActualEmails,
+                                                        revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                                        edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                                        abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                                        participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                                    }
+                                                )
+                                            );
+                                            Notify(ThisItem.Title & " ya no participa como " & Lower(ThisItem.Rol.Value) & ".", NotificationType.Success)
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(0, 62, 108, 1)
+                                          RadiusBottomLeft: =6
+                                          RadiusBottomRight: =6
+                                          RadiusTopLeft: =6
+                                          RadiusTopRight: =6
+                                          Size: =10
+                                          Text: ="Quitar"
+                                          Tooltip: ="Quitar a esta persona del entregable"
+                                          Visible: =ThisItem.Rol.Value in ["Editor", "Informado"] && varRolEnt.abierto && (varRolEnt.resp || varRolEnt.sup || varEsAdmin)
+                                          Width: =100
+                                          X: =Parent.TemplateWidth - 112
+                                          Y: =11
+                                    - sepEqDet:
+                                        Control: Rectangle@2.3.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Fill: =RGBA(230, 230, 230, 1)
+                                          Height: =1
+                                          Width: =Parent.TemplateWidth
+                                          Y: =Parent.TemplateHeight - 1
+                              - htmlHisDet:
+                                  Control: HtmlViewer@2.1.0
+                                  Properties:
+                                    AutoHeight: =true
+                                    Font: =Font.'Segoe UI'
+                                    HtmlText: |-
+                                      =With(
+                                          {hs: Sort(Filter(ENThistorial, EntregableID = varEnt.ID), ID, SortOrder.Descending)},
+                                          If(
+                                              IsEmpty(hs),
+                                              "<div style='font-family:Segoe UI;font-size:13px;color:#605E5C;font-style:italic;'>Sin movimientos registrados todavía (se registran en menos de un minuto).</div>",
+                                              "<table style='width:100%;border-collapse:collapse;font-family:Segoe UI;font-size:12px;'>" &
+                                              "<tr style='background:#003E6C;color:#FFFFFF;'><th style='padding:6px;text-align:left;'>Fecha</th><th style='padding:6px;text-align:left;'>Por</th><th style='padding:6px;text-align:left;'>Cambio</th><th style='padding:6px;text-align:left;'>Antes</th><th style='padding:6px;text-align:left;'>Después</th></tr>" &
+                                              Concat(
+                                                  hs,
+                                                  "<tr><td style='padding:6px;border-bottom:1px solid #e1e1e1;white-space:nowrap;'>" & FechaEdicionTexto &
+                                                  "</td><td style='padding:6px;border-bottom:1px solid #e1e1e1;'>" & ModificadoPor &
+                                                  "</td><td style='padding:6px;border-bottom:1px solid #e1e1e1;'><b>" & ColumnaCambiada &
+                                                  "</b></td><td style='padding:6px;border-bottom:1px solid #e1e1e1;color:#605E5C;'>" & Substitute(Coalesce(ValorAnterior, ""), "<", "&lt;") &
+                                                  "</td><td style='padding:6px;border-bottom:1px solid #e1e1e1;'>" & Substitute(Coalesce(ValorNuevo, ""), "<", "&lt;") & "</td></tr>"
+                                              ) & "</table>"
+                                          )
+                                      )
+                                    Visible: =varTabDet = "Historial"
+      - rectPopDet:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            Fill: =RGBA(0, 0, 0, 0.35)
+            Height: =Parent.Height
+            Visible: =!IsBlank(varPopDet) || verCargandoDet
+            Width: =Parent.Width
+      - ctnPopDet:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =RGBA(0, 62, 108, 1)
+            BorderThickness: =2
+            DropShadow: =DropShadow.Bold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =272
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =6
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =18
+            PaddingLeft: =18
+            PaddingRight: =18
+            PaddingTop: =18
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Visible: =!IsBlank(varPopDet)
+            Width: =760
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - ctnPopTitDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =44
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                Children:
+                  - lblPopTituloDet:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 48, 84, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Size: =15
+                        Text: |-
+                          =Switch(
+                              varPopDet,
+                              "version", "Subir nueva versión",
+                              "enviar", "Enviar a revisión",
+                              "aprobar", "Aprobar y completar",
+                              "rechazar", "Devolver con observaciones",
+                              "gerencia", "Enviar a gerencia",
+                              "editor", "Agregar editor",
+                              "supervisor", "Cambiar supervisor",
+                              "comentario", "Agregar comentario",
+                              "anular", "Anular entregable",
+                              ""
+                          )
+                  - icoCerrarPopDet:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        Color: =RGBA(184, 0, 0, 1)
+                        Height: =36
+                        Icon: =Icon.Cancel
+                        OnSelect: =Set(varPopDet, "")
+                        Tooltip: ="Cerrar sin guardar"
+                        Width: =36
+            - lblPopAyudaDet:
+                Control: Label@2.5.1
+                Properties:
+                  AutoHeight: =true
+                  Color: =RGBA(96, 94, 92, 1)
+                  Font: =Font.'Segoe UI'
+                  Size: =10
+                  Text: |-
+                    =Switch(
+                        varPopDet,
+                        "version", "El archivo se guarda en la carpeta del entregable con la sigla, el nombre y la fecha y hora; la versión anterior se conserva. Se avisa por correo a los participantes.",
+                        "enviar", "El entregable pasa a Pendiente de revisión y se avisa por correo a quien debe revisarlo.",
+                        "aprobar", "El entregable queda Completado con la versión vigente y se avisa a todos los participantes.",
+                        "rechazar", "El entregable vuelve al equipo (responsable y editores) en estado Con observaciones. Las observaciones van en el correo.",
+                        "gerencia", "Enviar para aprobación: el gerente pasa a ser quien revisa (puede aprobar, devolver o cargar versiones). Solo informar: recibe un correo y puede consultar el entregable, sin cambiar el estado.",
+                        "editor", "La persona podrá cargar nuevas versiones y enviar el entregable a revisión. Recibirá un correo de aviso.",
+                        "supervisor", "El nuevo supervisor recibirá un correo. Si el entregable está en revisión del supervisor, pasará a revisarlo el nuevo.",
+                        "comentario", "Elija a quién va dirigido y cómo llega: en la aplicación (le aparece al entrar) o por correo inmediato con prioridad alta.",
+                        "anular", "El entregable queda Anulado y sin acciones pendientes; su historial y versiones se conservan.",
+                        ""
+                    )
+            - lblPopEntDet:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(0, 48, 84, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  Size: =10
+                  Text: |-
+                    ="Entregable: " & varEnt.Codigo & " - " & varEnt.Title & "   ·   versión vigente V" & varEnt.VersionActual
+            - frmVersionDet:
+                Control: Form@2.4.4
+                Variant: Classic
+                Layout: Vertical
+                Properties:
+                  BorderColor: =RGBA(245, 245, 245, 1)
+                  DataSource: =ENTentregables
+                  Height: =190
+                  Visible: =varPopDet = "version"
+                Children:
+                  - dcVersionDet:
+                      Control: TypedDataCard@1.0.7
+                      Variant: ClassicAttachmentsEdit
+                      Properties:
+                        BorderColor: =RGBA(245, 245, 245, 1)
+                        DataField: ="{Attachments}"
+                        Default: =ThisItem.Attachments
+                        DisplayName: =DataSourceInfo([@ENTentregables],DataSourceInfo.DisplayName,Attachments)
+                        Required: =false
+                        Update: =dcvVersionDet.Attachments
+                        Width: =Parent.Width
+                        X: =0
+                        Y: =0
+                      Children:
+                        - dckVersionDet:
+                            Control: Label@2.5.1
+                            MetadataKey: FieldName
+                            Properties:
+                              AutoHeight: =true
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =34
+                              PaddingLeft: =0
+                              Text: ="Archivo de la nueva versión"
+                              Width: =Parent.Width - 60
+                              Wrap: =false
+                              Y: =10
+                        - dcvVersionDet:
+                            Control: Attachments@2.3.0
+                            MetadataKey: FieldValue
+                            Properties:
+                              AddAttachmentText: ="Adjuntar archivo"
+                              BorderColor: =If(IsBlank(Parent.Error), Parent.BorderColor, Color.Red)
+                              BorderStyle: =BorderStyle.None
+                              Color: =RGBA(50, 49, 48, 1)
+                              DisplayMode: =Parent.DisplayMode
+                              Fill: =RGBA(245, 245, 245, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =120
+                              ItemColor: =RGBA(255, 255, 255, 1)
+                              ItemFill: =RGBA(0, 120, 212, 1)
+                              Items: =Parent.Default
+                              MaxAttachmentSize: =64
+                              MaxAttachments: =1
+                              MaxAttachmentsText: ="Solo se permite un archivo por versión."
+                              NoAttachmentsColor: =RGBA(161, 159, 157, 1)
+                              NoAttachmentsText: ="No ha adjuntado el archivo."
+                              PaddingBottom: =5
+                              PaddingLeft: =5
+                              PaddingRight: =5
+                              PaddingTop: =5
+                              Tooltip: =Parent.DisplayName
+                              Width: =Parent.Width
+                              Y: =dckVersionDet.Y + dckVersionDet.Height + 5
+                        - dceVersionDet:
+                            Control: Label@2.5.1
+                            MetadataKey: ErrorMessage
+                            Properties:
+                              AutoHeight: =true
+                              Color: =RGBA(168, 0, 0, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =10
+                              Live: =Live.Assertive
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Text: =Parent.Error
+                              Visible: =Parent.DisplayMode=DisplayMode.Edit
+                              Width: =Parent.Width - 60
+                              X: =30
+                              Y: =dcvVersionDet.Y + dcvVersionDet.Height
+                        - dcsVersionDet:
+                            Control: Label@2.5.1
+                            MetadataKey: FieldRequired
+                            Properties:
+                              Align: =Align.Center
+                              Font: =Font.'Segoe UI'
+                              Height: =dckVersionDet.Height
+                              Text: ="*"
+                              Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                              Width: =30
+                              Wrap: =false
+                              Y: =dckVersionDet.Y
+            - lblPersonaPopDet:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  Size: =11
+                  Text: =If(varPopDet = "gerencia", "Gerente *", varPopDet = "editor", "Persona que editará *", "Nuevo supervisor *") & "   y su sección *"
+                  Visible: =varPopDet in ["gerencia", "editor", "supervisor"]
+            - ctnPersonaPopDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  Visible: =varPopDet in ["gerencia", "editor", "supervisor"]
+                Children:
+                  - cmbPersonaPopDet:
+                      Control: Classic/ComboBox@2.4.0
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        DisplayFields: =["DisplayName","Mail"]
+                        FillPortions: =3
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        InputTextPlaceholder: ="Escriba el nombre o el correo"
+                        Items: |-
+                          =Office365Users.SearchUser({searchTerm: Self.SearchText, top: 25})
+                        SearchFields: =["DisplayName","Mail"]
+                        SelectMultiple: =false
+                        SelectionFill: =RGBA(0, 120, 212, 1)
+                        Size: =11
+                        Tooltip: ="Directorio de Office 365"
+                  - cmbSeccionPopDet:
+                      Control: Classic/ComboBox@2.4.0
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        DefaultSelectedItems: =Filter(["INIEDM", "INIEEE", "INIESM"], Value = First(Sort(Filter(ENTencargados, Email = Lower(cmbPersonaPopDet.Selected.Mail) && EntregableID > 0), ID, SortOrder.Descending)).Seccion.Value)
+                        DisplayFields: =["Value"]
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        InputTextPlaceholder: ="Sección"
+                        Items: =["INIEDM", "INIEEE", "INIESM"]
+                        SearchFields: =["Value"]
+                        SelectMultiple: =false
+                        SelectionFill: =RGBA(0, 120, 212, 1)
+                        Size: =11
+            - lblDestinoPopDet:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  Size: =11
+                  Text: ="¿A quién se envía?"
+                  Visible: =varPopDet = "enviar" && !IsBlank(varEnt.GerenteEmail)
+            - ctnDestinoPopDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  Visible: =varPopDet = "enviar" && !IsBlank(varEnt.GerenteEmail)
+                Children:
+                  - btnDestSupPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =If(!varDestinoGerDet, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                        Fill: =If(!varDestinoGerDet, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Set(varDestinoGerDet, false)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: |-
+                          ="Supervisor: " & varEnt.SupervisorNombre
+                  - btnDestGerPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =If(varDestinoGerDet, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                        Fill: =If(varDestinoGerDet, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Set(varDestinoGerDet, true)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: |-
+                          ="Gerente: " & varEnt.GerenteNombre
+            - lblModoPopDet:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  Size: =11
+                  Text: ="¿Cómo llega el comentario?"
+                  Visible: =varPopDet = "comentario"
+            - ctnModoPopDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  Visible: =varPopDet = "comentario"
+                Children:
+                  - btnModoAppPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =If(varModoComDet = "En la app", RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                        Fill: =If(varModoComDet = "En la app", RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Set(varModoComDet, "En la app")
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Dejar en la aplicación"
+                        Tooltip: ="La persona lo verá al entrar a la aplicación"
+                  - btnModoCorreoPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =If(varModoComDet = "Correo prioridad alta", RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                        Fill: =If(varModoComDet = "Correo prioridad alta", RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Set(varModoComDet, "Correo prioridad alta")
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Enviar correo ahora (prioridad alta)"
+                        Tooltip: ="Se envía de inmediato por correo con prioridad alta"
+            - lblDestTitPopDet:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  Size: =11
+                  Text: ="Para (toque para incluir o quitar):"
+                  Visible: =varPopDet = "comentario"
+            - galDestPopDet:
+                Control: Gallery@2.15.0
+                Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(245, 245, 245, 1)
+                  FillPortions: =0
+                  Height: =Min(Max(CountRows(colDestDet), 1), 5) * 44 + 4
+                  Items: =colDestDet
+                  TemplatePadding: =2
+                  TemplateSize: =40
+                  Visible: =varPopDet = "comentario"
+                Children:
+                  - btnSelDestPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        Fill: =If(ThisItem.Sel, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                        Font: =Font.'Segoe UI'
+                        Height: =30
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =Patch(colDestDet, ThisItem, {Sel: !ThisItem.Sel})
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: =If(ThisItem.Sel, "✓", "")
+                        Tooltip: ="Incluir o quitar"
+                        Width: =30
+                        X: =8
+                        Y: =5
+                  - lblDestPopDet:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(50, 49, 48, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =32
+                        OnSelect: |-
+                          =Patch(colDestDet, ThisItem, {Sel: !ThisItem.Sel})
+                        Size: =11
+                        Text: =ThisItem.Nombre & "   ·   " & ThisItem.Rol & "   ·   " & ThisItem.Email
+                        Width: =Parent.TemplateWidth - 56
+                        X: =48
+                        Y: =4
+            - ctnSubirEnviarPopDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =40
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  Visible: =varPopDet = "version" && (varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion
+                Children:
+                  - btnSubirEnviarPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =If(varSubirYEnviarDet, RGBA(255, 255, 255, 1), RGBA(0, 62, 108, 1))
+                        Fill: =If(varSubirYEnviarDet, RGBA(0, 62, 108, 1), RGBA(255, 255, 255, 1))
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Set(varSubirYEnviarDet, !varSubirYEnviarDet)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: =If(varSubirYEnviarDet, "✓ ", "") & "Después de subirla, enviar a revisión"
+            - lblTextoPopDet:
+                Control: Label@2.5.1
+                Properties:
+                  Color: =RGBA(50, 49, 48, 1)
+                  Font: =Font.'Segoe UI'
+                  FontWeight: =FontWeight.Semibold
+                  Height: =26
+                  Size: =11
+                  Text: |-
+                    =Switch(
+                        varPopDet,
+                        "version", "Motivo de la nueva versión *",
+                        "enviar", "Mensaje para quien revisa (opcional)",
+                        "aprobar", "Comentario de aprobación (opcional)",
+                        "rechazar", "Observaciones *",
+                        "gerencia", "Mensaje para el gerente (opcional)",
+                        "comentario", "Comentario *",
+                        "anular", "Motivo de la anulación *",
+                        ""
+                    )
+                  Visible: =varPopDet in ["version", "enviar", "aprobar", "rechazar", "gerencia", "comentario", "anular"]
+            - txtPopDet:
+                Control: Classic/TextInput@2.3.2
+                Properties:
+                  BorderColor: =RGBA(200, 200, 200, 1)
+                  Default: =""
+                  Font: =Font.'Segoe UI'
+                  Height: =110
+                  HintText: ="Escriba aquí"
+                  Mode: =TextMode.MultiLine
+                  Size: =11
+                  Visible: =varPopDet in ["version", "enviar", "aprobar", "rechazar", "gerencia", "comentario", "anular"]
+            - ctnBotPopDet:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  FillPortions: =0
+                  Height: =46
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =10
+                  LayoutJustifyContent: =LayoutJustifyContent.Center
+                Children:
+                  - btnCancelarPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Set(varPopDet, "")
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Cancelar"
+                        Width: =120
+                  - btnInformarPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =With(
+                              {p: cmbPersonaPopDet.Selected, s: cmbSeccionPopDet.Selected.Value, e: LookUp(ENTentregables, ID = varEnt.ID)},
+                              If(
+                                  IsBlank(p.Mail),
+                                  Notify("Elija la persona.", NotificationType.Error),
+                                  IsBlank(s),
+                                  Notify("Elija la sección de la persona.", NotificationType.Error),
+                                  (";" & Lower(p.Mail) & ";") in e.InformadosEmails,
+                                  Notify("Esa persona ya fue informada.", NotificationType.Warning),
+                                  Patch(ENTentregables, e, {InformadosEmails: If(IsBlank(e.InformadosEmails), ";", e.InformadosEmails) & Lower(p.Mail) & ";", UltimoCambioPor: varYo});
+                                  Patch(
+                                      ENTencargados,
+                                      Defaults(ENTencargados),
+                                      {Title: p.DisplayName, Email: Lower(p.Mail), Rol: {Value: "Informado"}, Seccion: {Value: s}, EntregableID: e.ID, Activo: true, NotificarAlta: true, AgregadoPor: varYo}
+                                  );
+                                  If(
+                                      !IsBlank(Trim(txtPopDet.Text)),
+                                      Patch(
+                                          ENTcomentarios,
+                                          Defaults(ENTcomentarios),
+                                          {
+                                              Title: Left(Trim(txtPopDet.Text), 80),
+                                              EntregableID: e.ID,
+                                              Codigo: e.Codigo,
+                                              Comentario: Trim(txtPopDet.Text),
+                                              AutorEmail: varYo,
+                                              AutorNombre: varYoNombre,
+                                              DestinatariosEmails: ";" & Lower(p.Mail) & ";",
+                                              DestinatariosNombres: p.DisplayName,
+                                              Modo: {Value: "En la app"},
+                                              LeidoPor: "",
+                                              VersionArchivo: e.VersionActual,
+                                              EstadoEntregable: e.Estado.Value
+                                          }
+                                      )
+                                  );
+                                  Set(varPopDet, "");
+                                  Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                                  Set(
+                                      varRolEnt,
+                                      With(
+                                          {yo: ";" & varYo & ";", e: varEnt},
+                                          {
+                                              resp: e.EncargadoEmail = varYo,
+                                              editor: yo in e.EditoresEmails,
+                                              sup: e.SupervisorEmail = varYo,
+                                              ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                              turno: yo in e.ResponsableActualEmails,
+                                              revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                              edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                              abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                              participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                          }
+                                      )
+                                  );
+                                  Notify("Se informó a " & p.DisplayName & " por correo; podrá consultar el entregable.", NotificationType.Success)
+                              )
+                          )
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Solo informar al gerente"
+                        Tooltip: ="Le llega un correo y puede consultar el entregable; el estado no cambia"
+                        Visible: =varPopDet = "gerencia"
+                        Width: =220
+                  - btnConfirmarPopDet:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =If(varPopDet in ["rechazar", "anular"], RGBA(164, 38, 44, 1), RGBA(0, 62, 108, 1))
+                        Color: =RGBA(255, 255, 255, 1)
+                        DisplayMode: =If(verCargandoDet, DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =If(varPopDet in ["rechazar", "anular"], RGBA(164, 38, 44, 1), RGBA(0, 62, 108, 1))
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: |-
+                          =Switch(
+                              varPopDet,
+                              "version",
+                              If(
+                                  CountRows(dcvVersionDet.Attachments) <> 1,
+                                  Notify("Adjunte un único archivo.", NotificationType.Error),
+                                  IsBlank(Trim(txtPopDet.Text)),
+                                  Notify("Escriba el motivo de la nueva versión.", NotificationType.Error),
+                                  Set(verCargandoDet, true);
+                                  Set(varTimerVerDet, false);
+                                  Set(varTimerVerDet, true)
+                              ),
+                              "enviar",
+                              With(
+                                  {e: LookUp(ENTentregables, ID = varEnt.ID), ger: varDestinoGerDet && !IsBlank(varEnt.GerenteEmail)},
+                                  Patch(
+                                      ENTentregables,
+                                      e,
+                                      {
+                                          Estado: {Value: "Pendiente de revisión"},
+                                          NivelRevision: {Value: If(ger, "Gerencia", "Supervisor")},
+                                          ResponsableActualEmails: ";" & If(ger, e.GerenteEmail, e.SupervisorEmail) & ";",
+                                          ResponsableActualNombres: If(ger, e.GerenteNombre, e.SupervisorNombre),
+                                          EnviadoPorEmail: varYo,
+                                          EnviadoPorNombre: varYoNombre,
+                                          FechaEstado: Now(),
+                                          FechaEnvioRevision: Now(),
+                                          ComentarioEstado: If(IsBlank(Trim(txtPopDet.Text)), "Enviado a revisión (versión V" & e.VersionActual & ").", Trim(txtPopDet.Text)),
+                                          UltimoCambioPor: varYo
+                                      }
+                                  )
+                              );
+                              Set(varPopDet, "");
+                              Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                              Set(
+                                  varRolEnt,
+                                  With(
+                                      {yo: ";" & varYo & ";", e: varEnt},
+                                      {
+                                          resp: e.EncargadoEmail = varYo,
+                                          editor: yo in e.EditoresEmails,
+                                          sup: e.SupervisorEmail = varYo,
+                                          ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                          turno: yo in e.ResponsableActualEmails,
+                                          revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                          edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                          abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                          participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                      }
+                                  )
+                              );
+                              Notify("Entregable enviado a revisión.", NotificationType.Success),
+                              "aprobar",
+                              With(
+                                  {e: LookUp(ENTentregables, ID = varEnt.ID)},
+                                  Patch(
+                                      ENTentregables,
+                                      e,
+                                      {
+                                          Estado: {Value: "Completado"},
+                                          ResponsableActualEmails: "",
+                                          ResponsableActualNombres: "",
+                                          EnviadoPorEmail: varYo,
+                                          EnviadoPorNombre: varYoNombre,
+                                          FechaEstado: Now(),
+                                          FechaAprobacion: Now(),
+                                          ComentarioEstado: If(IsBlank(Trim(txtPopDet.Text)), "Aprobado por " & varYoNombre & If(e.NivelRevision.Value = "Gerencia", " (gerencia).", " (supervisor)."), Trim(txtPopDet.Text)),
+                                          UltimoCambioPor: varYo
+                                      }
+                                  )
+                              );
+                              Set(varPopDet, "");
+                              Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                              Set(
+                                  varRolEnt,
+                                  With(
+                                      {yo: ";" & varYo & ";", e: varEnt},
+                                      {
+                                          resp: e.EncargadoEmail = varYo,
+                                          editor: yo in e.EditoresEmails,
+                                          sup: e.SupervisorEmail = varYo,
+                                          ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                          turno: yo in e.ResponsableActualEmails,
+                                          revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                          edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                          abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                          participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                      }
+                                  )
+                              );
+                              Notify("Entregable aprobado y completado.", NotificationType.Success),
+                              "rechazar",
+                              If(
+                                  IsBlank(Trim(txtPopDet.Text)),
+                                  Notify("Escriba las observaciones para el equipo.", NotificationType.Error),
+                                  With(
+                                      {e: LookUp(ENTentregables, ID = varEnt.ID)},
+                                      Patch(
+                                          ENTentregables,
+                                          e,
+                                          {
+                                              Estado: {Value: "Con observaciones"},
+                                              ResponsableActualEmails: ";" & e.EncargadoEmail & ";" & If(IsBlank(e.EditoresEmails), "", Mid(e.EditoresEmails, 2)),
+                                              ResponsableActualNombres: e.EncargadoNombre & If(IsBlank(e.EditoresNombres), "", ", " & e.EditoresNombres),
+                                              EnviadoPorEmail: varYo,
+                                              EnviadoPorNombre: varYoNombre,
+                                              FechaEstado: Now(),
+                                              ComentarioEstado: Trim(txtPopDet.Text),
+                                              UltimoCambioPor: varYo
+                                          }
+                                      )
+                                  );
+                                  Set(varPopDet, "");
+                                  Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                                  Set(
+                                      varRolEnt,
+                                      With(
+                                          {yo: ";" & varYo & ";", e: varEnt},
+                                          {
+                                              resp: e.EncargadoEmail = varYo,
+                                              editor: yo in e.EditoresEmails,
+                                              sup: e.SupervisorEmail = varYo,
+                                              ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                              turno: yo in e.ResponsableActualEmails,
+                                              revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                              edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                              abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                              participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                          }
+                                      )
+                                  );
+                                  Notify("Entregable devuelto con observaciones al equipo.", NotificationType.Success)
+                              ),
+                              "gerencia",
+                              With(
+                                  {p: cmbPersonaPopDet.Selected, s: cmbSeccionPopDet.Selected.Value, e: LookUp(ENTentregables, ID = varEnt.ID)},
+                                  If(
+                                      IsBlank(p.Mail),
+                                      Notify("Elija la persona.", NotificationType.Error),
+                                      IsBlank(s),
+                                      Notify("Elija la sección de la persona.", NotificationType.Error),
+                                      Lower(p.Mail) = varYo,
+                                      Notify("Elija a otra persona como gerente.", NotificationType.Error),
+                                      Patch(
+                                          ENTentregables,
+                                          e,
+                                          {
+                                              GerenteEmail: Lower(p.Mail),
+                                              GerenteNombre: p.DisplayName,
+                                              GerenteSeccion: {Value: s},
+                                              NivelRevision: {Value: "Gerencia"},
+                                              Estado: {Value: "Pendiente de revisión"},
+                                              ResponsableActualEmails: ";" & Lower(p.Mail) & ";",
+                                              ResponsableActualNombres: p.DisplayName,
+                                              EnviadoPorEmail: varYo,
+                                              EnviadoPorNombre: varYoNombre,
+                                              FechaEstado: Now(),
+                                              ComentarioEstado: If(IsBlank(Trim(txtPopDet.Text)), "Enviado a gerencia para su aprobación.", Trim(txtPopDet.Text)),
+                                              UltimoCambioPor: varYo
+                                          }
+                                      );
+                                      Patch(
+                                          ENTencargados,
+                                          Defaults(ENTencargados),
+                                          {Title: p.DisplayName, Email: Lower(p.Mail), Rol: {Value: "Gerente"}, Seccion: {Value: s}, EntregableID: e.ID, Activo: true, NotificarAlta: false, AgregadoPor: varYo}
+                                      );
+                                      Set(varPopDet, "");
+                                      Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                                      Set(
+                                          varRolEnt,
+                                          With(
+                                              {yo: ";" & varYo & ";", e: varEnt},
+                                              {
+                                                  resp: e.EncargadoEmail = varYo,
+                                                  editor: yo in e.EditoresEmails,
+                                                  sup: e.SupervisorEmail = varYo,
+                                                  ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                                  turno: yo in e.ResponsableActualEmails,
+                                                  revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                                  edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                                  abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                                  participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                              }
+                                          )
+                                      );
+                                      Notify("Enviado a gerencia: " & p.DisplayName & " recibirá el aviso.", NotificationType.Success)
+                                  )
+                              ),
+                              "editor",
+                              With(
+                                  {p: cmbPersonaPopDet.Selected, s: cmbSeccionPopDet.Selected.Value, e: LookUp(ENTentregables, ID = varEnt.ID)},
+                                  If(
+                                      IsBlank(p.Mail),
+                                      Notify("Elija la persona.", NotificationType.Error),
+                                      IsBlank(s),
+                                      Notify("Elija la sección de la persona.", NotificationType.Error),
+                                      Lower(p.Mail) = e.EncargadoEmail,
+                                      Notify("Esa persona es el responsable del entregable.", NotificationType.Warning),
+                                      Lower(p.Mail) = e.SupervisorEmail,
+                                      Notify("Esa persona es el supervisor.", NotificationType.Warning),
+                                      (";" & Lower(p.Mail) & ";") in e.EditoresEmails,
+                                      Notify("Esa persona ya es editor.", NotificationType.Warning),
+                                      Patch(
+                                          ENTencargados,
+                                          Defaults(ENTencargados),
+                                          {Title: p.DisplayName, Email: Lower(p.Mail), Rol: {Value: "Editor"}, Seccion: {Value: s}, EntregableID: e.ID, Activo: true, NotificarAlta: true, AgregadoPor: varYo}
+                                      );
+                                      With(
+                                          {
+                                              e2: LookUp(ENTentregables, ID = varEnt.ID),
+                                              eds: Filter(ENTencargados, EntregableID = varEnt.ID && Rol.Value = "Editor" && Activo = true),
+                                              infs: Filter(ENTencargados, EntregableID = varEnt.ID && Rol.Value = "Informado" && Activo = true)
+                                          },
+                                          Patch(
+                                              ENTentregables,
+                                              e2,
+                                              {
+                                                  EditoresEmails: If(IsEmpty(eds), "", ";" & Concat(eds, Email & ";")),
+                                                  EditoresNombres: Concat(eds, Title, ", "),
+                                                  InformadosEmails: If(IsEmpty(infs), "", ";" & Concat(infs, Email & ";")),
+                                                  ResponsableActualEmails: If(e2.Estado.Value in ["En edición", "Con observaciones"], ";" & e2.EncargadoEmail & ";" & Concat(eds, Email & ";"), e2.ResponsableActualEmails),
+                                                  ResponsableActualNombres: If(e2.Estado.Value in ["En edición", "Con observaciones"], e2.EncargadoNombre & If(IsEmpty(eds), "", ", " & Concat(eds, Title, ", ")), e2.ResponsableActualNombres),
+                                                  UltimoCambioPor: varYo
+                                              }
+                                          )
+                                      );
+                                      Set(varPopDet, "");
+                                      Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                                      Set(
+                                          varRolEnt,
+                                          With(
+                                              {yo: ";" & varYo & ";", e: varEnt},
+                                              {
+                                                  resp: e.EncargadoEmail = varYo,
+                                                  editor: yo in e.EditoresEmails,
+                                                  sup: e.SupervisorEmail = varYo,
+                                                  ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                                  turno: yo in e.ResponsableActualEmails,
+                                                  revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                                  edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                                  abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                                  participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                              }
+                                          )
+                                      );
+                                      Notify(p.DisplayName & " fue agregado como editor y recibirá un correo.", NotificationType.Success)
+                                  )
+                              ),
+                              "supervisor",
+                              With(
+                                  {p: cmbPersonaPopDet.Selected, s: cmbSeccionPopDet.Selected.Value, e: LookUp(ENTentregables, ID = varEnt.ID)},
+                                  If(
+                                      IsBlank(p.Mail),
+                                      Notify("Elija la persona.", NotificationType.Error),
+                                      IsBlank(s),
+                                      Notify("Elija la sección de la persona.", NotificationType.Error),
+                                      Lower(p.Mail) = e.EncargadoEmail,
+                                      Notify("El responsable no puede ser su propio supervisor.", NotificationType.Error),
+                                      Lower(p.Mail) = e.SupervisorEmail,
+                                      Notify("Esa persona ya es el supervisor.", NotificationType.Warning),
+                                      ForAll(
+                                          Filter(ENTencargados, EntregableID = e.ID && Rol.Value = "Supervisor" && Activo = true) As x,
+                                          Patch(ENTencargados, LookUp(ENTencargados, ID = x.ID), {Activo: false})
+                                      );
+                                      Patch(
+                                          ENTencargados,
+                                          Defaults(ENTencargados),
+                                          {Title: p.DisplayName, Email: Lower(p.Mail), Rol: {Value: "Supervisor"}, Seccion: {Value: s}, EntregableID: e.ID, Activo: true, NotificarAlta: true, AgregadoPor: varYo}
+                                      );
+                                      Patch(
+                                          ENTentregables,
+                                          e,
+                                          {
+                                              SupervisorEmail: Lower(p.Mail),
+                                              SupervisorNombre: p.DisplayName,
+                                              SupervisorSeccion: {Value: s},
+                                              ResponsableActualEmails: If(e.NivelRevision.Value <> "Gerencia" && e.Estado.Value in ["Pendiente de revisión", "En revisión"], ";" & Lower(p.Mail) & ";", e.ResponsableActualEmails),
+                                              ResponsableActualNombres: If(e.NivelRevision.Value <> "Gerencia" && e.Estado.Value in ["Pendiente de revisión", "En revisión"], p.DisplayName, e.ResponsableActualNombres),
+                                              UltimoCambioPor: varYo
+                                          }
+                                      );
+                                      Set(varPopDet, "");
+                                      Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                                      Set(
+                                          varRolEnt,
+                                          With(
+                                              {yo: ";" & varYo & ";", e: varEnt},
+                                              {
+                                                  resp: e.EncargadoEmail = varYo,
+                                                  editor: yo in e.EditoresEmails,
+                                                  sup: e.SupervisorEmail = varYo,
+                                                  ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                                  turno: yo in e.ResponsableActualEmails,
+                                                  revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                                  edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                                  abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                                  participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                              }
+                                          )
+                                      );
+                                      Notify("Supervisor cambiado a " & p.DisplayName & ".", NotificationType.Success)
+                                  )
+                              ),
+                              "comentario",
+                              With(
+                                  {d: Filter(colDestDet, Sel)},
+                                  If(
+                                      IsBlank(Trim(txtPopDet.Text)),
+                                      Notify("Escriba el comentario.", NotificationType.Error),
+                                      IsEmpty(d),
+                                      Notify("Elija al menos un destinatario.", NotificationType.Error),
+                                      Patch(
+                                          ENTcomentarios,
+                                          Defaults(ENTcomentarios),
+                                          {
+                                              Title: Left(Trim(txtPopDet.Text), 80),
+                                              EntregableID: varEnt.ID,
+                                              Codigo: varEnt.Codigo,
+                                              Comentario: Trim(txtPopDet.Text),
+                                              AutorEmail: varYo,
+                                              AutorNombre: varYoNombre,
+                                              DestinatariosEmails: ";" & Concat(d, Email & ";"),
+                                              DestinatariosNombres: Concat(d, Nombre, ", "),
+                                              Modo: {Value: varModoComDet},
+                                              LeidoPor: "",
+                                              VersionArchivo: varEnt.VersionActual,
+                                              EstadoEntregable: varEnt.Estado.Value
+                                          }
+                                      );
+                                      Set(varPopDet, "");
+                                      Set(varTabDet, "Comentarios");
+                                      Notify(
+                                          If(
+                                              varModoComDet = "Correo prioridad alta",
+                                              "Comentario guardado: se enviará por correo con prioridad alta en menos de un minuto.",
+                                              "Comentario guardado: lo verán al entrar a la aplicación."
+                                          ),
+                                          NotificationType.Success
+                                      )
+                                  )
+                              ),
+                              "anular",
+                              If(
+                                  IsBlank(Trim(txtPopDet.Text)),
+                                  Notify("Escriba el motivo de la anulación.", NotificationType.Error),
+                                  Patch(
+                                      ENTentregables,
+                                      LookUp(ENTentregables, ID = varEnt.ID),
+                                      {
+                                          Estado: {Value: "Anulado"},
+                                          ResponsableActualEmails: "",
+                                          ResponsableActualNombres: "",
+                                          EnviadoPorEmail: varYo,
+                                          EnviadoPorNombre: varYoNombre,
+                                          FechaEstado: Now(),
+                                          ComentarioEstado: Trim(txtPopDet.Text),
+                                          UltimoCambioPor: varYo
+                                      }
+                                  );
+                                  Set(varPopDet, "");
+                                  Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                                  Set(
+                                      varRolEnt,
+                                      With(
+                                          {yo: ";" & varYo & ";", e: varEnt},
+                                          {
+                                              resp: e.EncargadoEmail = varYo,
+                                              editor: yo in e.EditoresEmails,
+                                              sup: e.SupervisorEmail = varYo,
+                                              ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                                              turno: yo in e.ResponsableActualEmails,
+                                              revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                                              edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                                              abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                                              participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                                          }
+                                      )
+                                  );
+                                  Notify("Entregable anulado.", NotificationType.Success)
+                              )
+                          )
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: |-
+                          =Switch(
+                              varPopDet,
+                              "version", "Subir versión",
+                              "enviar", "Enviar a revisión",
+                              "aprobar", "Aprobar",
+                              "rechazar", "Devolver con observaciones",
+                              "gerencia", "Enviar para aprobación",
+                              "editor", "Agregar editor",
+                              "supervisor", "Cambiar supervisor",
+                              "comentario", "Guardar comentario",
+                              "anular", "Anular",
+                              "Confirmar"
+                          )
+                        Width: =230
+      - tmrVersionDet:
+          Control: Timer@2.1.0
+          Properties:
+            Duration: =500
+            OnTimerEnd: |-
+              =IfError(
+                  ENTreemplazarArchivo.Run(
+                      Text(varEnt.ID),
+                      Trim(txtPopDet.Text),
+                      varYo,
+                      varYoNombre,
+                      "",
+                      {
+                          name: First(dcvVersionDet.Attachments).Name,
+                          contentBytes: First(dcvVersionDet.Attachments).Value
+                      }
+                  );
+                  Refresh(ENTentregables);
+                  Refresh(ENTversiones);
+                  If(
+                      varSubirYEnviarDet && (varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion,
+                      With(
+                          {e: LookUp(ENTentregables, ID = varEnt.ID), ger: varEnt.NivelRevision.Value = "Gerencia" && !IsBlank(varEnt.GerenteEmail)},
+                          Patch(
+                              ENTentregables,
+                              e,
+                              {
+                                  Estado: {Value: "Pendiente de revisión"},
+                                  NivelRevision: {Value: If(ger, "Gerencia", "Supervisor")},
+                                  ResponsableActualEmails: ";" & If(ger, e.GerenteEmail, e.SupervisorEmail) & ";",
+                                  ResponsableActualNombres: If(ger, e.GerenteNombre, e.SupervisorNombre),
+                                  EnviadoPorEmail: varYo,
+                                  EnviadoPorNombre: varYoNombre,
+                                  FechaEstado: Now(),
+                                  FechaEnvioRevision: Now(),
+                                  ComentarioEstado: "Nueva versión V" & e.VersionActual & ": " & Trim(txtPopDet.Text),
+                                  UltimoCambioPor: varYo
+                              }
+                          )
+                      )
+                  );
+                  Set(varPopDet, "");
+                  Set(varEnt, LookUp(ENTentregables, ID = varEnt.ID));
+                  Set(
+                      varRolEnt,
+                      With(
+                          {yo: ";" & varYo & ";", e: varEnt},
+                          {
+                              resp: e.EncargadoEmail = varYo,
+                              editor: yo in e.EditoresEmails,
+                              sup: e.SupervisorEmail = varYo,
+                              ger: !IsBlank(e.GerenteEmail) && e.GerenteEmail = varYo,
+                              turno: yo in e.ResponsableActualEmails,
+                              revisor: yo in e.ResponsableActualEmails && e.Estado.Value in ["Pendiente de revisión", "En revisión"],
+                              edicion: e.Estado.Value in ["En edición", "Con observaciones"],
+                              abierto: !(e.Estado.Value in ["Completado", "Anulado"]),
+                              participa: e.EncargadoEmail = varYo || yo in e.EditoresEmails || e.SupervisorEmail = varYo || e.GerenteEmail = varYo || yo in e.InformadosEmails
+                          }
+                      )
+                  );
+                  Set(varTabDet, "Versiones");
+                  Notify(If(varSubirYEnviarDet, "Versión cargada y enviada a revisión.", "Versión cargada."), NotificationType.Success),
+                  Notify("No fue posible cargar la versión: " & FirstError.Message, NotificationType.Error)
+              );
+              Set(varTimerVerDet, false);
+              Set(verCargandoDet, false)
+            Start: =varTimerVerDet
+            Visible: =false
+      - lblCargandoDet:
+          Control: Label@2.5.1
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(12, 59, 94, 1)
+            BorderThickness: =2
+            Color: =RGBA(12, 59, 94, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Font: =Font.'Segoe UI'
+            FontWeight: =FontWeight.Bold
+            Height: =120
+            Size: =15
+            Text: ="Guardando la nueva versión en el repositorio y avisando a los participantes..."
+            Visible: =verCargandoDet
+            Width: =460
+            X: =Parent.Width/2-Self.Width/2
+            Y: =Parent.Height/2-Self.Height/2

@@ -1,0 +1,61 @@
+== scrInicioEnt
+  ctnRaizInicioEnt [GroupContainer@1.5.0] 
+    ctnHeaderInicioEnt [GroupContainer@1.5.0] 
+      HeaderInicioEnt [Header@0.0.44] 
+    ctnBarraInicioEnt [GroupContainer@1.5.0] 
+      lblBienvenidaEnt [Label@2.5.1] Text: ="Hola, " & varYoNombre & ". Tiene " & CountRows(Filter(ENTentregables, !IsBlank(Sigla) && (";" & varYo & ";") in ResponsableActualEmails)) & " entregable(s) pe…
+      btnComNuevosEnt [Classic/Button@2.2.0] Text: ="Comentarios nuevos (" & CountRows(colComNuevosEnt) & ")" | Visible: =CountRows(colComNuevosEnt) > 0
+      btnActualizarEnt [Classic/Button@2.2.0] Text: ="Actualizar"
+      btnNuevoEnt [Classic/Button@2.2.0] Text: ="Nuevo entregable" | Tooltip: ="Registrar un entregable: archivo, supervisor y editores"
+      Icon1 [Classic/Icon@2.5.0] 
+    ctnVistasEnt [GroupContainer@1.5.0] 
+      btnVista1Ent [Classic/Button@2.2.0] Text: ="Mis pendientes" & " (" & CountRows(Filter(ENTentregables, !IsBlank(Sigla) && (";" & varYo & ";") in ResponsableActualEmails)) & ")" | Tooltip: ="Ver: Mis pendientes"
+      btnVista2Ent [Classic/Button@2.2.0] Text: ="Por revisar o aprobar" & " (" & CountRows(Filter(ENTentregables, !IsBlank(Sigla) && Estado.Value in ["Pendiente de revisión", "En revisión"] && (";" & varYo &… | Tooltip: ="Ver: Por revisar o aprobar"
+      btnVista3Ent [Classic/Button@2.2.0] Text: ="En los que participo" & "" | Tooltip: ="Ver: En los que participo"
+      btnVista4Ent [Classic/Button@2.2.0] Text: ="Completados" & "" | Tooltip: ="Ver: Completados"
+      btnVista5Ent [Classic/Button@2.2.0] Text: ="Todos" & "" | Visible: =varEsAdmin | Tooltip: ="Ver: Todos"
+    ctnFiltrosEnt [GroupContainer@1.5.0] 
+      txtBuscarEnt [Classic/TextInput@2.3.2] HintText: ="Buscar por nombre, código, descripción, proyecto o persona"
+      cmbCategoriaEnt [Classic/ComboBox@2.4.0] 
+      cmbEstadoEnt [Classic/ComboBox@2.4.0] 
+      cmbSeccionEnt [Classic/ComboBox@2.4.0] 
+      btnLimpiarEnt [Classic/Button@2.2.0] Text: ="Limpiar filtros"
+    ctnListaEnt [GroupContainer@1.5.0] 
+      lblSinResultadosEnt [Label@2.5.1] Text: =If(varVistaEnt = "Mis pendientes", "No tiene entregables pendientes. Use las otras vistas para ver los demás.", "No hay entregables que coincidan con la vista … | Visible: =IsEmpty(galEntregablesEnt.AllItems)
+      galEntregablesEnt [Gallery@2.15.0] 
+        rectColorGalEnt [Rectangle@2.3.0] 
+        lblSiglaGalEnt [Label@2.5.1] Text: =ThisItem.Sigla
+        lblCodigoGalEnt [Label@2.5.1] Text: =ThisItem.Codigo & " · Versión vigente V" & ThisItem.VersionActual
+        lblNombreGalEnt [Label@2.5.1] Text: =ThisItem.Title
+        lblCategoriaGalEnt [Label@2.5.1] Text: =ThisItem.Categoria.Value & If(IsBlank(ThisItem.Proyecto), "", " · " & ThisItem.Proyecto)
+        lblDescGalEnt [Label@2.5.1] Text: =Coalesce(ThisItem.Descripcion, "Sin descripción.")
+        lblMovTitGalEnt [Label@2.5.1] Text: ="MOVIMIENTO"
+        lblEnviadoGalEnt [Label@2.5.1] Text: ="Enviado por: " & Coalesce(ThisItem.EnviadoPorNombre, ThisItem.EncargadoNombre)
+        lblRecibidoGalEnt [Label@2.5.1] Text: ="Recibido por: " & If(IsBlank(ThisItem.ResponsableActualNombres), "—", ThisItem.ResponsableActualNombres)
+        lblMotivoGalEnt [Label@2.5.1] Text: ="Motivo: " & Coalesce(ThisItem.ComentarioEstado, "—") | Tooltip: =Coalesce(ThisItem.ComentarioEstado, "")
+        lblDesdeGalEnt [Label@2.5.1] Text: ="Desde " & Text(Coalesce(ThisItem.FechaEstado, ThisItem.Modified), "dd/mm/yyyy hh:mm") & " · " & DateDiff(Coalesce(ThisItem.FechaEstado, ThisItem.Modified), No…
+        lblPartTitGalEnt [Label@2.5.1] Text: ="PARTICIPANTES"
+        lblRespGalEnt [Label@2.5.1] Text: ="Responsable: " & ThisItem.EncargadoNombre & " (" & ThisItem.EncargadoSeccion.Value & ")"
+        lblSupGalEnt [Label@2.5.1] Text: ="Supervisor: " & ThisItem.SupervisorNombre & " (" & ThisItem.SupervisorSeccion.Value & ")"
+        lblEdGalEnt [Label@2.5.1] Text: ="Editores: " & If(IsBlank(ThisItem.EditoresNombres), "—", ThisItem.EditoresNombres) | Tooltip: =Coalesce(ThisItem.EditoresNombres, "")
+        lblGerGalEnt [Label@2.5.1] Text: ="Gerente: " & If(IsBlank(ThisItem.GerenteNombre), "—", ThisItem.GerenteNombre & " (" & ThisItem.GerenteSeccion.Value & ")")
+        lblEstadoGalEnt [Label@2.5.1] Text: =ThisItem.Estado.Value & If(ThisItem.NivelRevision.Value = "Gerencia" && ThisItem.Estado.Value in ["Pendiente de revisión", "En revisión"], " (gerencia)", "")
+        lblTurnoGalEnt [Label@2.5.1] Text: =If((";" & varYo & ";") in ThisItem.ResponsableActualEmails, If(ThisItem.Estado.Value in ["Pendiente de revisión", "En revisión"], "Le toca: revisar", "Le toca:…
+        btnAbrirGalEnt [Classic/Button@2.2.0] Text: ="Abrir" | Tooltip: ="Ver el detalle, las versiones, los comentarios y las acciones"
+        btnArchivoGalEnt [Classic/Button@2.2.0] Text: ="Archivo vigente" | Tooltip: ="Abrir el archivo vigente: " & ThisItem.ArchivoNombre | DisplayMode: =If(IsBlank(ThisItem.ArchivoURL), DisplayMode.Disabled, DisplayMode.Edit)
+        sepGalEnt [Rectangle@2.3.0] 
+  rectComNuevosEnt [Rectangle@2.3.0] Visible: =verComNuevosEnt
+  ctnComNuevosEnt [GroupContainer@1.5.0] Visible: =verComNuevosEnt
+    ctnComTitEnt [GroupContainer@1.5.0] 
+      lblComTitEnt [Label@2.5.1] Text: ="Comentarios nuevos para usted (" & CountRows(colComNuevosEnt) & ")"
+      icoCerrarComEnt [Classic/Icon@2.5.0] Tooltip: ="Cerrar"
+    lblComAyudaEnt [Label@2.5.1] Text: ="Se dejaron en la aplicación para usted. Ábralos desde el entregable o márquelos como leídos; seguirán disponibles en el detalle de cada entregable."
+    galComNuevosEnt [Gallery@2.15.0] 
+      lblComDeGalEnt [Label@2.5.1] Text: ="De " & ThisItem.AutorNombre & " · " & Text(ThisItem.Created, "dd/mm/yyyy hh:mm") & " · " & ThisItem.Codigo & " - " & LookUp(ENTentregables, ID = ThisItem.Entr…
+      lblComTextoGalEnt [Label@2.5.1] Text: =ThisItem.Comentario | Tooltip: =ThisItem.Comentario
+      btnComVerGalEnt [Classic/Button@2.2.0] Text: ="Ver entregable"
+      btnComLeidoGalEnt [Classic/Button@2.2.0] Text: ="Marcar como leído"
+      sepComGalEnt [Rectangle@2.3.0] 
+    ctnComBotEnt [GroupContainer@1.5.0] 
+      btnComTodosEnt [Classic/Button@2.2.0] Text: ="Marcar todos como leídos"
+      btnComCerrarEnt [Classic/Button@2.2.0] Text: ="Cerrar"

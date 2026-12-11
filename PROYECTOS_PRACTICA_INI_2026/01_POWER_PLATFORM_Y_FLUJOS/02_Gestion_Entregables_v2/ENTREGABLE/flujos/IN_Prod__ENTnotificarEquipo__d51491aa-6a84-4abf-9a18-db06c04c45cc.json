@@ -1,0 +1,164 @@
+{
+  "flowId": "d51491aa-6a84-4abf-9a18-db06c04c45cc",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTnotificarEquipo",
+  "state": "Started",
+  "createdTime": "2026-11-20T12:13:17.3142092Z",
+  "lastModifiedTime": "2026-11-23T17:17:35.677734Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Cuando_se_crea_un_elemento": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTencargados"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnNewItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Es_alta_nueva": {
+        "actions": {
+          "Obtener_entregable": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "table": "ENTentregables",
+                "id": "@int(triggerBody()?['EntregableID'])"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "GetItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Copia": {
+            "runAfter": {
+              "Obtener_entregable": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@createArray(toLower(coalesce(triggerBody()?['AgregadoPor'], '')))",
+              "where": "@and(not(empty(item())), not(equals(item(), toLower(triggerBody()?['Email']))))"
+            }
+          },
+          "Enviar_aviso": {
+            "runAfter": {
+              "Copia": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "request/to": "@toLower(triggerBody()?['Email'])",
+                "request/cc": "@if(equals(length(body('Copia')), 0), '', join(body('Copia'), ';'))",
+                "request/subject": "[Entregables] Fue agregado como @{toLower(triggerBody()?['Rol']?['Value'])} - @{outputs('Obtener_entregable')?['body/Codigo']} - @{outputs('Obtener_entregable')?['body/Title']}",
+                "request/text": "<p>Estimado(a) <strong>@{triggerBody()?['Title']}</strong>,</p><p>Fue agregado(a) como <strong>@{triggerBody()?['Rol']?['Value']}</strong> (sección @{coalesce(triggerBody()?['Seccion']?['Value'], '—')}) al entregable <strong>@{outputs('Obtener_entregable')?['body/Codigo']} - @{outputs('Obtener_entregable')?['body/Title']}</strong> por @{triggerBody()?['AgregadoPor']}.</p><p>@{if(equals(triggerBody()?['Rol']?['Value'], 'Editor'), 'Como editor puede cargar nuevas versiones del archivo y enviarlo a revisión cuando esté listo.', if(equals(triggerBody()?['Rol']?['Value'], 'Informado'), 'Se le comparte para su información: puede consultar el entregable, sus versiones y comentarios en la aplicación.', if(equals(triggerBody()?['Rol']?['Value'], 'Supervisor'), 'Como supervisor le corresponde revisar el entregable y aprobarlo o devolverlo con observaciones.', 'Puede consultar el entregable en la aplicación.')))}</p><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Información general</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Detalle</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Código</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{outputs('Obtener_entregable')?['body/Codigo']}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Nombre</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{outputs('Obtener_entregable')?['body/Title']}</strong></td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Categoría</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(outputs('Obtener_entregable')?['body/Categoria/Value'], '')} (@{coalesce(outputs('Obtener_entregable')?['body/Sigla'], '')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Proyecto</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(outputs('Obtener_entregable')?['body/Proyecto'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Descripción</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(outputs('Obtener_entregable')?['body/Descripcion'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Versión vigente</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">V@{outputs('Obtener_entregable')?['body/VersionActual']} - <a href=\"@{outputs('Obtener_entregable')?['body/ArchivoURL']}\">@{outputs('Obtener_entregable')?['body/ArchivoNombre']}</a></td></tr></tbody></table><br><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Participantes</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Persona</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Ingeniero responsable</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{outputs('Obtener_entregable')?['body/EncargadoNombre']} (@{coalesce(outputs('Obtener_entregable')?['body/EncargadoSeccion/Value'], '—')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Supervisor</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(outputs('Obtener_entregable')?['body/SupervisorNombre'], '—')} (@{coalesce(outputs('Obtener_entregable')?['body/SupervisorSeccion/Value'], '—')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Editores</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(coalesce(outputs('Obtener_entregable')?['body/EditoresNombres'], '')), '—', outputs('Obtener_entregable')?['body/EditoresNombres'])}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Gerente</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(coalesce(outputs('Obtener_entregable')?['body/GerenteNombre'], '')), '—', concat(outputs('Obtener_entregable')?['body/GerenteNombre'], ' (', coalesce(outputs('Obtener_entregable')?['body/GerenteSeccion/Value'], '—'), ')'))}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Debe actuar ahora</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{if(empty(coalesce(outputs('Obtener_entregable')?['body/ResponsableActualNombres'], '')), '—', outputs('Obtener_entregable')?['body/ResponsableActualNombres'])}</strong></td></tr></tbody></table><p style=\"margin-top:18px;\">Ingrese a la aplicación <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/3d28b61a-4e7b-4830-a461-8f3e474c3913?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef\">Gestión de Entregables</a> para ver el detalle, las versiones y los comentarios.</p><p style=\"color:#605e5c;font-size:12px;\">Mensaje automático de Gestión de Entregables. No responda este correo.</p>"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+                "connectionName": "shared_sendmail",
+                "operationId": "SendEmailV3"
+              },
+              "retryPolicy": {
+                "type": "fixed",
+                "count": 10,
+                "interval": "PT1M"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {},
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@coalesce(triggerBody()?['NotificarAlta'], false)",
+                true
+              ]
+            },
+            {
+              "greater": [
+                "@int(coalesce(triggerBody()?['EntregableID'], 0))",
+                0
+              ]
+            },
+            {
+              "not": {
+                "equals": [
+                  "@coalesce(triggerBody()?['Email'], '')",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        "type": "If"
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sendmail": {
+      "connectionName": "shared-sendmail-160a2b09-d910-4472-b5d9-472b88617019",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+      "displayName": "Mail",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1828/1.0.1828.4914/sendmail/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sendmail",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

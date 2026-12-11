@@ -1,0 +1,63 @@
+== scrCrearEnt
+  ctnRaizCrearEnt_1 [GroupContainer@1.5.0] 
+    ctnHeaderCrearEnt_1 [GroupContainer@1.5.0] 
+      HeaderCrearEnt_1 [Header@0.0.44] 
+    ctnBarraCrearEnt_1 [GroupContainer@1.5.0] 
+      icoVolverCrearEnt_1 [Classic/Icon@2.5.0] Tooltip: ="Volver a la vista general"
+      lblTituloCrearEnt_1 [Label@2.5.1] Text: ="Nuevo entregable: usted queda como ingeniero responsable"
+      btnLimpiarCrearEnt_1 [Classic/Button@2.2.0] Text: ="Limpiar" | Tooltip: ="Vaciar el formulario sin guardar"
+      btnGuardarCrearEnt [Classic/Button@2.2.0] Text: ="Guardar en edición" | Tooltip: ="Registra el entregable en estado En edición (usted y los editores siguen trabajando)" | DisplayMode: =If(verCargandoCrearEnt, DisplayMode.Disabled, DisplayMode.Edit)
+      btnEnviarCrearEnt [Classic/Button@2.2.0] Text: ="Guardar y enviar a revisión" | Tooltip: ="Registra el entregable y lo envía al supervisor para su revisión" | DisplayMode: =If(verCargandoCrearEnt, DisplayMode.Disabled, DisplayMode.Edit)
+      Icon1_1 [Classic/Icon@2.5.0] 
+    ctnCuerpoCrearEnt_1 [GroupContainer@1.5.0] 
+      ctnDatosCrearEnt [GroupContainer@1.5.0] 
+        lblSec1CrearEnt [Label@2.5.1] Text: ="1. Datos del entregable"
+        lblNombreCrearEnt [Label@2.5.1] Text: ="Nombre del entregable *"
+        txtNombreCrearEnt [Classic/TextInput@2.3.2] HintText: ="Ej.: Planta de distribución eléctrica edificio 704"
+        lblCategoriaCrearEnt [Label@2.5.1] Text: ="Categoría *"
+        cmbCategoriaCrearEnt [Classic/ComboBox@2.4.0] 
+        lblDescCrearEnt [Label@2.5.1] Text: ="Descripción"
+        txtDescCrearEnt [Classic/TextInput@2.3.2] HintText: ="Alcance, contenido u observaciones del entregable"
+        lblProyectoCrearEnt [Label@2.5.1] Text: ="Proyecto o referencia (opcional)"
+        txtProyectoCrearEnt [Classic/TextInput@2.3.2] HintText: ="Ej.: número de contrato, proyecto o solicitud"
+        lblMiSeccionCrearEnt [Label@2.5.1] Text: ="Mi sección *"
+        cmbMiSeccionCrearEnt [Classic/ComboBox@2.4.0] 
+        lblSec2CrearEnt [Label@2.5.1] Text: ="2. Supervisor"
+        lblAyudaSupCrearEnt [Label@2.5.1] Text: ="Persona que revisará el entregable y podrá aprobarlo, devolverlo con observaciones o enviarlo a gerencia."
+        lblSupervisorCrearEnt [Label@2.5.1] Text: ="Supervisor *"
+        cmbSupervisorCrearEnt [Classic/ComboBox@2.4.0] Tooltip: ="Directorio de Office 365"
+        lblSecSupCrearEnt [Label@2.5.1] Text: ="Sección del supervisor *"
+        cmbSecSupCrearEnt [Classic/ComboBox@2.4.0] 
+        lblSec3CrearEnt [Label@2.5.1] Text: ="3. Editores (opcional)"
+        lblAyudaEdCrearEnt [Label@2.5.1] Text: ="Personas que trabajarán en la edición del archivo: podrán cargar nuevas versiones y enviarlo a revisión. También se pueden agregar después desde el detalle."
+        ctnEditorCrearEnt [GroupContainer@1.5.0] 
+          cmbEditorCrearEnt [Classic/ComboBox@2.4.0] Tooltip: ="Directorio de Office 365"
+          cmbSecEdCrearEnt [Classic/ComboBox@2.4.0] 
+          btnAgregarEdCrearEnt [Classic/Button@2.2.0] Text: ="Agregar"
+        galEditoresCrearEnt [Gallery@2.15.0] Visible: =!IsEmpty(colEditoresNuevoEnt)
+          lblEditorGalCrearEnt [Label@2.5.1] Text: =ThisItem.Nombre & " (" & ThisItem.Seccion & ") · " & ThisItem.Email
+          icoQuitarEdCrearEnt [Classic/Icon@2.5.0] Tooltip: ="Quitar de la lista"
+        lblSec4CrearEnt [Label@2.5.1] Text: ="4. Mensaje para el supervisor (opcional)"
+        txtMensajeCrearEnt [Classic/TextInput@2.3.2] HintText: ="Se incluye en el correo y queda como motivo del envío"
+      ctnArchivoCrearEnt [GroupContainer@1.5.0] 
+        lblSecArchCrearEnt [Label@2.5.1] Text: ="5. Archivo (versión V1)"
+        lblAyudaArchCrearEnt [Label@2.5.1] Text: ="Adjunte un único archivo (PDF, DWG, DOCX, XLSX u otro). Se guarda en el repositorio con la sigla de la categoría, el nombre y la fecha y hora exactas. Las ver…
+        frmArchivoCrearEnt [Form@2.4.4] 
+          dcArchivoCrearEnt [TypedDataCard@1.0.7] 
+            dckArchivoCrearEnt [Label@2.5.1] Text: ="Archivo de la versión V1"
+            dcvArchivoCrearEnt [Attachments@2.3.0] Tooltip: =Parent.DisplayName | DisplayMode: =Parent.DisplayMode
+            dceArchivoCrearEnt [Label@2.5.1] Text: =Parent.Error | Visible: =Parent.DisplayMode=DisplayMode.Edit
+            dcsArchivoCrearEnt [Label@2.5.1] Text: ="*" | Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+        lblNombreFinalCrearEnt [Label@2.5.1] Text: =With( {n: First(dcvArchivoCrearEnt.Attachments).Name}, With( {ext: If(CountRows(Split(n, ".")) > 1, Last(Split(n, ".")).Value, "")}, If( CountRows(dcvArchivoCr…
+        lblCarpetaCrearEnt [Label@2.5.1] Text: ="Carpeta del entregable: " & Coalesce(cmbCategoriaCrearEnt.Selected.Sigla, "[SIGLA]") & "_" & Coalesce(Trim(txtNombreCrearEnt.Text), "[Nombre]") & "_" & Text(N…
+        lblFlujoCrearEnt [Label@2.5.1] Text: ="Recorrido: usted (responsable) y los editores editan → el supervisor revisa → aprueba, devuelve con observaciones o lo envía a gerencia → Completado. Cada pas…
+  tmrCrearEnt_1 [Timer@2.1.0] Visible: =false
+  rectOverlayCrearEnt_1 [Rectangle@2.3.0] Visible: =verCargandoCrearEnt || verCreadoEnt
+  lblCargandoCrearEnt_1 [Label@2.5.1] Text: ="Registrando el entregable y guardando la versión V1 en el repositorio. Se notificará por correo a los participantes." | Visible: =verCargandoCrearEnt
+  ctnCreadoEnt_1 [GroupContainer@1.5.0] Visible: =verCreadoEnt
+    lblTitCreadoEnt [Label@2.5.1] Text: ="Entregable registrado"
+    lblDetCreadoEnt [Label@2.5.1] Text: ="Código: " & varRespCrearEnt.codigo & Char(10) & "Archivo: " & varRespCrearEnt.archivourl & Char(10) & If(varEnviarAlCrearEnt, "Se envió a revisión al supervis…
+    ctnBotCreadoEnt [GroupContainer@1.5.0] 
+      btnVerCreadoEnt [Classic/Button@2.2.0] Text: ="Ver entregable"
+      btnOtroCreadoEnt_1 [Classic/Button@2.2.0] Text: ="Registrar otro"
+      btnVolverCreadoEnt_1 [Classic/Button@2.2.0] Text: ="Volver al inicio"

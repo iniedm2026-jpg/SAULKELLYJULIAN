@@ -1,0 +1,818 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  scrbuscar:
+    Properties:
+      Fill: =RGBA(245, 245, 245, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: |-
+        =Set(varYo, Lower(User().Email));
+        Set(varYoNombre, User().FullName);
+        If(IsBlank(varVistaEnt), Set(varVistaEnt, "Mis pendientes"));
+        Refresh(ENTentregables);
+        Refresh(ENTcomentarios);
+        Refresh(ENTversiones);
+        Set(
+            varEsAdmin,
+            !IsBlank(LookUp(ENTencargados, Email = varYo && Rol.Value = "Admin" && Activo = true))
+        );
+        // Comentarios dejados "En la app" para mí que todavía no he visto: se muestran al entrar (una vez por sesión).
+        ClearCollect(
+            colComNuevosEnt,
+            Sort(
+                Filter(
+                    ENTcomentarios,
+                    Modo.Value = "En la app" && (";" & varYo & ";") in DestinatariosEmails && !((";" & varYo & ";") in Coalesce(LeidoPor, ""))
+                ),
+                ID,
+                SortOrder.Descending
+            )
+        );
+        If(!varComVistosEnt && CountRows(colComNuevosEnt) > 0, Set(verComNuevosEnt, true));
+        Set(varComVistosEnt, true)
+    Children:
+      - ctnRaizInicioEnt_1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =10
+            PaddingBottom: =12
+            PaddingLeft: =12
+            PaddingRight: =12
+            PaddingTop: =12
+            Width: =Parent.Width
+          Children:
+            - ctnHeaderInicioEnt_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(0, 62, 108, 1)
+                  FillPortions: =0
+                  Height: =75
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - HeaderInicioEnt_1:
+                      Control: Header@0.0.44
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Fill: =RGBA(0,60,109,1)
+                        Logo: =logoblue
+                        Title: ="Gestión de Entregables - Búsqueda de Entregables"
+            - ctnBarraInicioEnt_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =60
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =10
+                  PaddingBottom: =10
+                  PaddingLeft: =10
+                  PaddingRight: =10
+                  PaddingTop: =10
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - lblBienvenidaEnt_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 48, 84, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Size: =12
+                        Text: ="Hola, " & varYoNombre & ".   Tiene " & CountRows(Filter(ENTentregables, !IsBlank(Sigla) && (";" & varYo & ";") in ResponsableActualEmails)) & " entregable(s) pendiente(s)."
+                  - btnComNuevosEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(164, 38, 44, 1)
+                        Color: =RGBA(164, 38, 44, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(164, 38, 44, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: =Set(verComNuevosEnt, true)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Comentarios nuevos (" & CountRows(colComNuevosEnt) & ")"
+                        Visible: =CountRows(colComNuevosEnt) > 0
+                        Width: =220
+                  - btnActualizarEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =Refresh(ENTentregables);
+                          Refresh(ENTcomentarios);
+                          Refresh(ENTversiones)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Actualizar"
+                        Width: =120
+                  - btnNuevoEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        Fill: =RGBA(0, 62, 108, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: =Navigate(scrInicioEnt, ScreenTransition.Fade)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Vista General"
+                        Tooltip: |-
+                          ="Registrar un entregable: archivo, supervisor y editores"
+                        Width: =180
+                  - Icon1_3:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Stretch
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(113, 111, 110, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Information
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =Launch("https://pancanal.sharepoint.com/sites/ENTgestionEntregables/Shared%20Documents/Manual_usuario_Gestion_Entregables.pdf#page=5")
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Width: =50
+            - ctnFiltrosEnt_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  FillPortions: =0
+                  Height: =54
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Width: =Parent.Width
+                Children:
+                  - txtBuscarEnt_1:
+                      Control: Classic/TextInput@2.3.2
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        Default: =""
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        HintText: ="Buscar por nombre, código, descripción, proyecto o persona"
+                        LayoutMinWidth: =100
+                        Size: =11
+                        Width: =Parent.Width/4
+                  - cmbCategoriaEnt_1:
+                      Control: Classic/ComboBox@2.4.0
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        DisplayFields: =["Value"]
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        InputTextPlaceholder: ="Categoría"
+                        Items: =["Diseño conceptual", "Diseño de plano final", "Especificación", "Plano final y especificaciones", "Informe técnico"]
+                        LayoutMinWidth: =100
+                        SearchFields: =["Value"]
+                        SelectMultiple: =false
+                        SelectionFill: =RGBA(0, 120, 212, 1)
+                        Size: =11
+                        Width: =Parent.Width/4
+                  - cmbEstadoEnt_1:
+                      Control: Classic/ComboBox@2.4.0
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        DisplayFields: =["Value"]
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        InputTextPlaceholder: ="Estado"
+                        Items: =["En edición", "Pendiente de revisión", "En revisión", "Con observaciones", "Completado", "Anulado"]
+                        LayoutMinWidth: =100
+                        SearchFields: =["Value"]
+                        SelectMultiple: =false
+                        SelectionFill: =RGBA(0, 120, 212, 1)
+                        Size: =11
+                        Width: =Parent.Width/4
+                  - cmbSeccionEnt_1:
+                      Control: Classic/ComboBox@2.4.0
+                      Properties:
+                        BorderColor: =RGBA(200, 200, 200, 1)
+                        DisplayFields: =["Value"]
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        Height: =36
+                        InputTextPlaceholder: ="Sección"
+                        Items: =["INIEDM", "INIEEE", "INIESM"]
+                        LayoutMinWidth: =100
+                        SearchFields: =["Value"]
+                        SelectMultiple: =false
+                        SelectionFill: =RGBA(0, 120, 212, 1)
+                        Size: =11
+                        Width: =Parent.Width/4
+                  - btnLimpiarEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =Reset(txtBuscarEnt_1);
+                          Reset(cmbCategoriaEnt_1);
+                          Reset(cmbEstadoEnt_1);
+                          Reset(cmbSeccionEnt_1)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Limpiar filtros"
+                        Width: =Parent.Width/6
+            - ctnListaEnt_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =RGBA(255, 255, 255, 1)
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                Children:
+                  - lblSinResultadosEnt_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Align: =Align.Center
+                        Color: =RGBA(96, 94, 92, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =60
+                        Size: =12
+                        Text: =If(varVistaEnt = "Mis pendientes", "No tiene entregables pendientes. Use las otras vistas para ver los demás.", "No hay entregables que coincidan con la vista y los filtros.")
+                        Visible: =IsEmpty(galEntregablesEnt_1.AllItems)
+                  - galEntregablesEnt_1:
+                      Control: Gallery@2.15.0
+                      Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Items: |-
+                          =SortByColumns(
+                              Filter(
+                                  ENTentregables,
+
+                                  IsBlank(Trim(txtBuscarEnt_1.Text)) ||
+                                  Lower(Trim(txtBuscarEnt_1.Text)) in Lower(
+                                      Title & " " &
+                                      Codigo & " " &
+                                      Descripcion & " " &
+                                      Proyecto & " " &
+                                      EncargadoNombre & " " &
+                                      SupervisorNombre & " " &
+                                      EditoresNombres
+                                  ),
+
+                                  IsBlank(cmbCategoriaEnt_1.Selected.Value) ||
+                                  Categoria.Value = cmbCategoriaEnt_1.Selected.Value,
+
+                                  IsBlank(cmbEstadoEnt_1.Selected.Value) ||
+                                  Estado.Value = cmbEstadoEnt_1.Selected.Value,
+
+                                  IsBlank(cmbSeccionEnt_1.Selected.Value) ||
+                                  EncargadoSeccion.Value = cmbSeccionEnt_1.Selected.Value ||
+                                  SupervisorSeccion.Value = cmbSeccionEnt_1.Selected.Value ||
+                                  GerenteSeccion.Value = cmbSeccionEnt_1.Selected.Value
+                              ),
+                              "Modified",
+                              SortOrder.Descending
+                          )
+                        LayoutMinHeight: =200
+                        TemplateFill: |-
+                          =Switch(
+                              ThisItem.Estado.Value,
+                              "En edición", RGBA(191, 144, 0, 0.08),
+                              "Pendiente de revisión", RGBA(0, 120, 212, 0.08),
+                              "En revisión", RGBA(92, 45, 145, 0.08),
+                              "Con observaciones", RGBA(164, 38, 44, 0.08),
+                              "Completado", RGBA(56, 118, 29, 0.08),
+                              RGBA(128, 128, 128, 0.08)
+                          )
+                        TemplatePadding: =6
+                        TemplateSize: =150
+                      Children:
+                        - rectColorGalEnt_1:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Fill: |-
+                                =Switch(
+                                    ThisItem.Estado.Value,
+                                    "En edición", RGBA(191, 144, 0, 1),
+                                    "Pendiente de revisión", RGBA(0, 120, 212, 1),
+                                    "En revisión", RGBA(92, 45, 145, 1),
+                                    "Con observaciones", RGBA(164, 38, 44, 1),
+                                    "Completado", RGBA(56, 118, 29, 1),
+                                    RGBA(128, 128, 128, 1)
+                                )
+                              Height: =Parent.TemplateHeight
+                              OnSelect: =Select(Parent)
+                              Width: =8
+                        - lblSiglaGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(255, 255, 255, 1)
+                              Fill: =RGBA(0, 62, 108, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =28
+                              OnSelect: =Select(Parent)
+                              Size: =12
+                              Text: =ThisItem.Sigla
+                              Width: =58
+                              X: =20
+                              Y: =10
+                        - lblCodigoGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(12, 59, 94, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =24
+                              OnSelect: =Select(Parent)
+                              Size: =10
+                              Text: =ThisItem.Codigo & "   ·   Versión vigente V" & ThisItem.VersionActual
+                              Width: =Parent.TemplateWidth * 0.34 - 86
+                              X: =86
+                              Y: =12
+                        - lblNombreGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(12, 59, 94, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =28
+                              OnSelect: =Select(Parent)
+                              Size: =14
+                              Text: =ThisItem.Title
+                              Width: =Parent.TemplateWidth * 0.34 - 20
+                              X: =20
+                              Y: =42
+                        - lblCategoriaGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(39, 113, 194, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              OnSelect: =Select(Parent)
+                              Size: =10
+                              Text: =ThisItem.Categoria.Value & If(IsBlank(ThisItem.Proyecto), "", "   ·   " & ThisItem.Proyecto)
+                              Width: =Parent.TemplateWidth * 0.34 - 20
+                              X: =20
+                              Y: =72
+                        - lblDescGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(96, 94, 92, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =44
+                              OnSelect: =Select(Parent)
+                              Size: =10
+                              Text: =Coalesce(ThisItem.Descripcion, "Sin descripción.")
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =Parent.TemplateWidth * 0.34 - 20
+                              X: =20
+                              Y: =96
+                        - lblMovTitGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(96, 94, 92, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =20
+                              OnSelect: =Select(Parent)
+                              Size: =9
+                              Text: ="MOVIMIENTO"
+                              Width: =Parent.TemplateWidth * 0.30
+                              X: =Parent.TemplateWidth * 0.35
+                              Y: =8
+                        - lblEnviadoGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(50, 49, 48, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              OnSelect: =Select(Parent)
+                              Size: =10
+                              Text: |-
+                                ="Enviado por: " & Coalesce(ThisItem.EnviadoPorNombre, ThisItem.EncargadoNombre)
+                              Width: =Parent.TemplateWidth * 0.30
+                              X: =Parent.TemplateWidth * 0.35
+                              Y: =28
+                        - lblRecibidoGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(0, 48, 84, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              OnSelect: =Select(Parent)
+                              Size: =10
+                              Text: |-
+                                ="Recibido por: " & If(IsBlank(ThisItem.ResponsableActualNombres), "—", ThisItem.ResponsableActualNombres)
+                              Width: =Parent.TemplateWidth * 0.30
+                              X: =Parent.TemplateWidth * 0.35
+                              Y: =50
+                        - lblDesdeGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(96, 94, 92, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =22
+                              OnSelect: =Select(Parent)
+                              Size: =9
+                              Text: ="Desde " & Text(Coalesce(ThisItem.FechaEstado, ThisItem.Modified), "dd/mm/yyyy hh:mm") & "   ·   " & DateDiff(Coalesce(ThisItem.FechaEstado, ThisItem.Modified), Now(), TimeUnit.Days) & " día(s) en este estado"
+                              Width: =Parent.TemplateWidth * 0.30
+                              X: =Parent.TemplateWidth * 0.35
+                              Y: =118
+                        - lblTurnoGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Align: =Align.Center
+                              Color: =RGBA(164, 38, 44, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Semibold
+                              Height: =22
+                              OnSelect: =Select(Parent)
+                              Size: =10
+                              Text: |-
+                                =If((";" & varYo & ";") in ThisItem.ResponsableActualEmails, If(ThisItem.Estado.Value in ["Pendiente de revisión", "En revisión"], "Le toca: revisar", "Le toca: editar o enviar"), "")
+                              Width: =Parent.TemplateWidth * 0.33 - 14
+                              X: =Parent.TemplateWidth * 0.67
+                              Y: =116
+                        - sepGalEnt_1:
+                            Control: Rectangle@2.3.0
+                            Properties:
+                              BorderColor: =RGBA(0, 0, 0, 0)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Height: =4
+                              Width: =Parent.TemplateWidth
+                              Y: =Parent.TemplateHeight - Self.Height
+                        - lblVersionesTitGalEnt_1:
+                            Control: Label@2.5.1
+                            Properties:
+                              Color: =RGBA(96, 94, 92, 1)
+                              Font: =Font.'Segoe UI'
+                              FontWeight: =FontWeight.Bold
+                              Height: =20
+                              OnSelect: =Select(Parent)
+                              Size: =9
+                              Text: ="VERSIONES   ·   vigente V" & ThisItem.VersionActual
+                              Width: =Parent.TemplateWidth * 0.33 - 14
+                              X: =Parent.TemplateWidth * 0.67
+                              Y: =8
+                        - cmbVersionesGalEnt_1:
+                            Control: Classic/ComboBox@2.4.0
+                            Properties:
+                              BorderColor: =RGBA(200, 200, 200, 1)
+                              DisplayFields: =["Etiqueta"]
+                              Font: =Font.'Segoe UI'
+                              Height: =36
+                              InputTextPlaceholder: ="Elija una versión para abrirla"
+                              Items: |-
+                                =AddColumns(
+                                    Sort(
+                                        Filter(ENTversiones, EntregableID = ThisItem.ID),
+                                        Version,
+                                        SortOrder.Descending
+                                    ),
+                                    Etiqueta,
+                                    "V" & ThisRecord.Version & If(ThisRecord.Vigente, " (vigente)", "") & "   ·   " & ThisRecord.ArchivoNombre
+                                )
+                              OnChange: |-
+                                =If(
+                                    !IsBlank(Self.Selected.ArchivoURL),
+                                    Launch(Self.Selected.ArchivoURL)
+                                )
+                              SearchFields: =["Etiqueta"]
+                              SelectMultiple: =false
+                              SelectionFill: =RGBA(0, 120, 212, 1)
+                              Size: =10
+                              Tooltip: ="Cada versión es un archivo del entregable en la biblioteca ENTrepositorio. Al elegirla se abre."
+                              Width: =Parent.TemplateWidth * 0.33 - 14
+                              X: =Parent.TemplateWidth * 0.67
+                              Y: =30
+                        - btnSharePointGalEnt_1:
+                            Control: Classic/Button@2.2.0
+                            Properties:
+                              BorderColor: =RGBA(0, 62, 108, 1)
+                              Color: =RGBA(0, 62, 108, 1)
+                              Fill: =RGBA(255, 255, 255, 1)
+                              Font: =Font.'Segoe UI'
+                              Height: =32
+                              HoverColor: =RGBA(0, 62, 108, 1)
+                              HoverFill: =RGBA(232, 240, 248, 1)
+                              OnSelect: |-
+                                =Launch(
+                                    "https://pancanal.sharepoint.com/sites/ENTgestionEntregables/ENTrepositorio/Forms/AllItems.aspx" &
+                                    If(IsBlank(ThisItem.CarpetaRuta), "", "?id=" & EncodeUrl(ThisItem.CarpetaRuta))
+                                )
+                              PressedColor: =RGBA(255, 255, 255, 1)
+                              PressedFill: =RGBA(0, 62, 108, 1)
+                              RadiusBottomLeft: =6
+                              RadiusBottomRight: =6
+                              RadiusTopLeft: =6
+                              RadiusTopRight: =6
+                              Size: =10
+                              Text: ="Ver en SharePoint (biblioteca)"
+                              Tooltip: ="Abrir la carpeta de este entregable en la biblioteca ENTrepositorio de SharePoint"
+                              Width: =Parent.TemplateWidth * 0.33 - 14
+                              X: =Parent.TemplateWidth * 0.67
+                              Y: =74
+      - rectComNuevosEnt_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            Fill: =RGBA(0, 0, 0, 0.35)
+            Height: =Parent.Height
+            Visible: =verComNuevosEnt
+            Width: =Parent.Width
+      - ctnComNuevosEnt_1:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =RGBA(0, 62, 108, 1)
+            BorderThickness: =2
+            DropShadow: =DropShadow.Bold
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =560
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =8
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            RadiusBottomLeft: =8
+            RadiusBottomRight: =8
+            RadiusTopLeft: =8
+            RadiusTopRight: =8
+            Visible: =verComNuevosEnt
+            Width: =780
+            X: =(Parent.Width - Self.Width) / 2
+            Y: =(Parent.Height - Self.Height) / 2
+          Children:
+            - ctnComTitEnt_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =44
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                Children:
+                  - lblComTitEnt_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 48, 84, 1)
+                        FillPortions: =1
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Bold
+                        Size: =15
+                        Text: ="Comentarios nuevos para usted (" & CountRows(colComNuevosEnt) & ")"
+                  - icoCerrarComEnt_1:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        Color: =RGBA(0, 62, 108, 1)
+                        Height: =36
+                        Icon: =Icon.Cancel
+                        OnSelect: =Set(verComNuevosEnt, false)
+                        Tooltip: ="Cerrar"
+                        Width: =36
+            - lblComAyudaEnt_1:
+                Control: Label@2.5.1
+                Properties:
+                  AutoHeight: =true
+                  Color: =RGBA(96, 94, 92, 1)
+                  Font: =Font.'Segoe UI'
+                  Size: =10
+                  Text: ="Se dejaron en la aplicación para usted. Ábralos desde el entregable o márquelos como leídos; seguirán disponibles en el detalle de cada entregable."
+            - galComNuevosEnt_1:
+                Control: Gallery@2.15.0
+                Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+                Properties:
+                  BorderColor: =RGBA(0, 0, 0, 0)
+                  Fill: =RGBA(255, 255, 255, 1)
+                  Items: =colComNuevosEnt
+                  LayoutMinHeight: =120
+                  TemplateSize: =122
+                Children:
+                  - lblComDeGalEnt_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(0, 48, 84, 1)
+                        Font: =Font.'Segoe UI'
+                        FontWeight: =FontWeight.Semibold
+                        Height: =22
+                        Size: =10
+                        Text: ="De " & ThisItem.AutorNombre & "   ·   " & Text(ThisItem.Created, "dd/mm/yyyy hh:mm") & "   ·   " & ThisItem.Codigo & " - " & LookUp(ENTentregables, ID = ThisItem.EntregableID, Title)
+                        Width: =Parent.TemplateWidth - 24
+                        X: =12
+                        Y: =6
+                  - lblComTextoGalEnt_1:
+                      Control: Label@2.5.1
+                      Properties:
+                        Color: =RGBA(50, 49, 48, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =50
+                        Size: =11
+                        Text: =ThisItem.Comentario
+                        Tooltip: =ThisItem.Comentario
+                        VerticalAlign: =VerticalAlign.Top
+                        Width: =Parent.TemplateWidth - 24
+                        X: =12
+                        Y: =30
+                  - btnComVerGalEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        Fill: =RGBA(0, 62, 108, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =30
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: |-
+                          =Set(varEnt, LookUp(ENTentregables, ID = ThisItem.EntregableID));
+                          Set(verComNuevosEnt, false);
+                          Navigate(scrDetalleEnt, ScreenTransition.Fade)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =10
+                        Text: ="Ver entregable"
+                        Width: =150
+                        X: =12
+                        Y: =84
+                  - btnComLeidoGalEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        Height: =30
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =With(
+                              {c: ThisItem},
+                              Patch(ENTcomentarios, LookUp(ENTcomentarios, ID = c.ID), {LeidoPor: If(IsBlank(c.LeidoPor), ";", c.LeidoPor) & varYo & ";"});
+                              Remove(colComNuevosEnt, c)
+                          )
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =10
+                        Text: ="Marcar como leído"
+                        Width: =170
+                        X: =172
+                        Y: =84
+                  - sepComGalEnt_1:
+                      Control: Rectangle@2.3.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Fill: =RGBA(225, 225, 225, 1)
+                        Height: =1
+                        Width: =Parent.TemplateWidth
+                        Y: =Parent.TemplateHeight - 1
+            - ctnComBotEnt_1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  Height: =44
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =10
+                  LayoutJustifyContent: =LayoutJustifyContent.End
+                Children:
+                  - btnComTodosEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(0, 62, 108, 1)
+                        Fill: =RGBA(255, 255, 255, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(0, 62, 108, 1)
+                        HoverFill: =RGBA(232, 240, 248, 1)
+                        OnSelect: |-
+                          =ForAll(
+                              colComNuevosEnt As c,
+                              Patch(ENTcomentarios, LookUp(ENTcomentarios, ID = c.ID), {LeidoPor: If(IsBlank(c.LeidoPor), ";", c.LeidoPor) & varYo & ";"})
+                          );
+                          Clear(colComNuevosEnt);
+                          Set(verComNuevosEnt, false)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(0, 62, 108, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Marcar todos como leídos"
+                        Width: =220
+                  - btnComCerrarEnt_1:
+                      Control: Classic/Button@2.2.0
+                      Properties:
+                        BorderColor: =RGBA(0, 62, 108, 1)
+                        Color: =RGBA(255, 255, 255, 1)
+                        Fill: =RGBA(0, 62, 108, 1)
+                        Font: =Font.'Segoe UI'
+                        HoverColor: =RGBA(255, 255, 255, 1)
+                        HoverFill: =RGBA(16, 110, 190, 1)
+                        OnSelect: =Set(verComNuevosEnt, false)
+                        PressedColor: =RGBA(255, 255, 255, 1)
+                        PressedFill: =RGBA(16, 110, 190, 1)
+                        RadiusBottomLeft: =6
+                        RadiusBottomRight: =6
+                        RadiusTopLeft: =6
+                        RadiusTopRight: =6
+                        Size: =11
+                        Text: ="Cerrar"
+                        Width: =120

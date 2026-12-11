@@ -1,0 +1,12 @@
+const lista = await (await fetch("http://127.0.0.1:9222/json/list")).json();
+const t = lista.find(x => x.type === "page" && /^https/.test(x.url));
+console.log("pestaña:", t.url.slice(0, 120));
+const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise(ok => ws.onopen = ok);
+let id = 0; const pend = new Map();
+ws.onmessage = m => { const d = JSON.parse(m.data); if (pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
+const send = (method, params = {}) => new Promise(ok => { const i = ++id; pend.set(i, ok); ws.send(JSON.stringify({ id: i, method, params })); });
+const r = await send("Page.captureScreenshot", { format: "png" });
+(await import("node:fs")).writeFileSync(process.argv[2], Buffer.from(r.result.data, "base64"));
+const tt = await send("Runtime.evaluate", { expression: "document.title + ' | ' + location.host", returnByValue: true });
+console.log("título:", tt.result.result.value);
+ws.close();

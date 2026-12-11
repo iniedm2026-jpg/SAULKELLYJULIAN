@@ -1,0 +1,294 @@
+{
+  "flowId": "198e65ec-3a08-453e-9f77-f9326ad22121",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTagregarEquipo",
+  "state": "Started",
+  "createdTime": "2026-10-14T20:47:46.6539225Z",
+  "lastModifiedTime": "2026-10-19T13:22:05.1490987Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "ID del proyecto en ENTproyectos.",
+                "title": "ProyectoID",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_1": {
+                "description": "Correo de la persona.",
+                "title": "Email",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_2": {
+                "description": "Nombre de la persona.",
+                "title": "Nombre",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_3": {
+                "description": "Encargado o Revisor.",
+                "title": "Rol",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_4": {
+                "description": "Disciplina de la persona en el proyecto; vacío si no aplica.",
+                "title": "Disciplina",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_5": {
+                "description": "Correo de quien agrega a la persona.",
+                "title": "AgregadoPor",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "required": [
+              "text",
+              "text_1",
+              "text_2",
+              "text_3",
+              "text_5"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Obtener_proyecto": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTproyectos",
+            "id": "@int(triggerBody()?['text'])"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Inicializar_idpersona": {
+        "runAfter": {
+          "Obtener_proyecto": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "idpersona",
+              "type": "integer",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "Buscar_persona": {
+        "runAfter": {
+          "Inicializar_idpersona": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTencargados",
+            "$filter": "ProyectoID eq @{outputs('Obtener_proyecto')?['body/ID']} and Email eq '@{replace(toLower(triggerBody()?['text_1']), '''', '''''')}' and Rol eq '@{triggerBody()?['text_3']}'",
+            "$top": 1
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Registrar_persona": {
+        "actions": {
+          "Reactivar_persona": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "table": "ENTencargados",
+                "item/Title": "@if(empty(triggerBody()?['text_2']), toLower(triggerBody()?['text_1']), triggerBody()?['text_2'])",
+                "item/Email": "@toLower(triggerBody()?['text_1'])",
+                "item/Rol/Value": "@triggerBody()?['text_3']",
+                "item/Activo": true,
+                "item/ProyectoID": "@outputs('Obtener_proyecto')?['body/ID']",
+                "item/Proyecto": "@outputs('Obtener_proyecto')?['body/Title']",
+                "item/AgregadoPor": "@toLower(triggerBody()?['text_5'])",
+                "item/Disciplina/Value": "@if(empty(triggerBody()?['text_4']), null, triggerBody()?['text_4'])",
+                "id": "@first(outputs('Buscar_persona')?['body/value'])?['ID']"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "PatchItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Id_existente_persona": {
+            "runAfter": {
+              "Reactivar_persona": [
+                "Succeeded"
+              ]
+            },
+            "type": "SetVariable",
+            "inputs": {
+              "name": "idpersona",
+              "value": "@first(outputs('Buscar_persona')?['body/value'])?['ID']"
+            }
+          }
+        },
+        "runAfter": {
+          "Buscar_persona": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Crear_persona": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                  "table": "ENTencargados",
+                  "item/Title": "@if(empty(triggerBody()?['text_2']), toLower(triggerBody()?['text_1']), triggerBody()?['text_2'])",
+                  "item/Email": "@toLower(triggerBody()?['text_1'])",
+                  "item/Rol/Value": "@triggerBody()?['text_3']",
+                  "item/Activo": true,
+                  "item/ProyectoID": "@outputs('Obtener_proyecto')?['body/ID']",
+                  "item/Proyecto": "@outputs('Obtener_proyecto')?['body/Title']",
+                  "item/AgregadoPor": "@toLower(triggerBody()?['text_5'])",
+                  "item/Disciplina/Value": "@if(empty(triggerBody()?['text_4']), null, triggerBody()?['text_4'])"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PostItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Id_nuevo_persona": {
+              "runAfter": {
+                "Crear_persona": [
+                  "Succeeded"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "idpersona",
+                "value": "@outputs('Crear_persona')?['body/ID']"
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "greater": [
+                "@length(outputs('Buscar_persona')?['body/value'])",
+                0
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Respond_to_a_Power_App_or_flow": {
+        "runAfter": {
+          "Registrar_persona": [
+            "Succeeded"
+          ]
+        },
+        "type": "Response",
+        "kind": "PowerApp",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "title": "id",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "existia": {
+                "title": "existia",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "proyecto": {
+                "title": "proyecto",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "additionalProperties": {}
+          },
+          "statusCode": 200,
+          "body": {
+            "id": "@{variables('idpersona')}",
+            "existia": "@{if(greater(length(outputs('Buscar_persona')?['body/value']), 0), 'true', 'false')}",
+            "proyecto": "@{outputs('Obtener_proyecto')?['body/Title']}"
+          }
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

@@ -1,0 +1,85 @@
+== scrDetalleEnt
+  ctnRaizDet [GroupContainer@1.5.0] 
+    ctnHeaderDet [GroupContainer@1.5.0] 
+      HeaderDet [Header@0.0.44] 
+    ctnBarraDet [GroupContainer@1.5.0] 
+      icoVolverDet [Classic/Icon@2.5.0] Tooltip: ="Volver a la vista general"
+      lblSiglaDet [Label@2.5.1] Text: =varEnt.Sigla
+      lblTituloDet [Label@2.5.1] Text: =varEnt.Codigo & " · " & varEnt.Title
+      lblEstadoDet [Label@2.5.1] Text: =varEnt.Estado.Value & If(varEnt.NivelRevision.Value = "Gerencia" && varEnt.Estado.Value in ["Pendiente de revisión", "En revisión"], " (gerencia)", "")
+      btnArchivoDet [Classic/Button@2.2.0] Text: ="Archivo vigente (V" & varEnt.VersionActual & ")" | DisplayMode: =If(IsBlank(varEnt.ArchivoURL), DisplayMode.Disabled, DisplayMode.Edit)
+      btnSharePointDet [Classic/Button@2.2.0] Text: ="Ver en SharePoint" | Tooltip: ="Abrir el registro de este entregable en la lista de SharePoint" | DisplayMode: =If(IsBlank(varEnt.ID), DisplayMode.Disabled, DisplayMode.Edit)
+      btnActualizarDet [Classic/Button@2.2.0] Text: ="Actualizar"
+      Icon1_2 [Classic/Icon@2.5.0] 
+    ctnCuerpoDet [GroupContainer@1.5.0] 
+      ctnIzqDet [GroupContainer@1.5.0] 
+        lblTurnoDet [Label@2.5.1] Text: =If( !varRolEnt.abierto, "Proceso cerrado (" & varEnt.Estado.Value & "). Puede consultar el archivo, las versiones, los comentarios y el historial.", varRolEnt.…
+        lblAccTitDet [Label@2.5.1] Text: ="Acciones"
+        ctnAccionesDet [GroupContainer@1.5.0] 
+          btnEnviarRevDet [Classic/Button@2.2.0] Text: ="Enviar a revisión" | Visible: =(varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion | Tooltip: ="Enviar el entregable a quien debe revisarlo"
+          btnAprobarDet [Classic/Button@2.2.0] Text: ="Aprobar y completar" | Visible: =varRolEnt.revisor | Tooltip: ="Aprobar la versión vigente y completar el entregable"
+          btnRechazarDet [Classic/Button@2.2.0] Text: ="Devolver con observaciones" | Visible: =varRolEnt.revisor | Tooltip: ="Devolverlo al equipo con observaciones"
+          btnGerenciaDet [Classic/Button@2.2.0] Text: ="Enviar a gerencia" | Visible: =varRolEnt.revisor && varEnt.NivelRevision.Value <> "Gerencia" | Tooltip: ="Enviarlo al gerente para aprobación o solo informarle"
+          btnVersionDet [Classic/Button@2.2.0] Text: ="Subir nueva versión" | Visible: =varRolEnt.abierto && (((varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion) || varRolEnt.revisor) | Tooltip: ="Cargar un archivo nuevo; el anterior se conserva"
+          btnComentarioDet [Classic/Button@2.2.0] Text: ="Agregar comentario" | Visible: =varRolEnt.participa || varEsAdmin | Tooltip: ="Dejar un comentario en la app o enviarlo por correo de prioridad alta"
+          btnEditorDet [Classic/Button@2.2.0] Text: ="Agregar editor" | Visible: =varRolEnt.abierto && (varRolEnt.resp || varRolEnt.sup || varEsAdmin) | Tooltip: ="Agregar una persona que trabajará en la edición"
+          btnSupervisorDet [Classic/Button@2.2.0] Text: ="Cambiar supervisor" | Visible: =varRolEnt.abierto && (varRolEnt.resp || varEsAdmin) | Tooltip: ="Asignar otro supervisor"
+          btnAnularDet [Classic/Button@2.2.0] Text: ="Anular entregable" | Visible: =varRolEnt.abierto && (varRolEnt.resp || varEsAdmin) | Tooltip: ="Cancelar el entregable"
+          lblSinAccionesDet [Label@2.5.1] Text: ="No participa en este entregable: solo puede consultarlo." | Visible: =!varRolEnt.participa && !varEsAdmin
+        lblInfoTitDet [Label@2.5.1] Text: ="Información del entregable"
+        htmlInfoDet [HtmlViewer@2.1.0] 
+      ctnDerDet [GroupContainer@1.5.0] 
+        ctnTabsDet [GroupContainer@1.5.0] 
+          btnTabComDet [Classic/Button@2.2.0] Text: ="Comentarios" & " (" & CountRows(Filter(ENTcomentarios, EntregableID = varEnt.ID)) & ")"
+          btnTabVerDet [Classic/Button@2.2.0] Text: ="Versiones" & " (" & CountRows(Filter(ENTversiones, EntregableID = varEnt.ID)) & ")"
+          btnTabEqDet [Classic/Button@2.2.0] Text: ="Equipo" & " (" & CountRows(Filter(ENTencargados, EntregableID = varEnt.ID && Activo = true)) & ")"
+          btnTabHisDet [Classic/Button@2.2.0] Text: ="Historial"
+        ctnContDet [GroupContainer@1.5.0] 
+          htmlComDet [HtmlViewer@2.1.0] Visible: =varTabDet = "Comentarios"
+          htmlVerDet [HtmlViewer@2.1.0] Visible: =varTabDet = "Versiones"
+          galEquipoDet [Gallery@2.15.0] Visible: =varTabDet = "Equipo"
+            lblRolEqDet [Label@2.5.1] Text: =ThisItem.Rol.Value
+            lblNombreEqDet [Label@2.5.1] Text: =ThisItem.Title & " (" & ThisItem.Seccion.Value & ")"
+            lblCorreoEqDet [Label@2.5.1] Text: =ThisItem.Email & " · agregado por " & Coalesce(ThisItem.AgregadoPor, "—") & " el " & Text(ThisItem.Created, "dd/mm/yyyy")
+            btnQuitarEqDet [Classic/Button@2.2.0] Text: ="Quitar" | Visible: =ThisItem.Rol.Value in ["Editor", "Informado"] && varRolEnt.abierto && (varRolEnt.resp || varRolEnt.sup || varEsAdmin) | Tooltip: ="Quitar a esta persona del entregable"
+            sepEqDet [Rectangle@2.3.0] 
+          htmlHisDet [HtmlViewer@2.1.0] Visible: =varTabDet = "Historial"
+  rectPopDet [Rectangle@2.3.0] Visible: =!IsBlank(varPopDet) || verCargandoDet
+  ctnPopDet [GroupContainer@1.5.0] Visible: =!IsBlank(varPopDet)
+    ctnPopTitDet [GroupContainer@1.5.0] 
+      lblPopTituloDet [Label@2.5.1] Text: =Switch( varPopDet, "version", "Subir nueva versión", "enviar", "Enviar a revisión", "aprobar", "Aprobar y completar", "rechazar", "Devolver con observaciones",…
+      icoCerrarPopDet [Classic/Icon@2.5.0] Tooltip: ="Cerrar sin guardar"
+    lblPopAyudaDet [Label@2.5.1] Text: =Switch( varPopDet, "version", "El archivo se guarda en la carpeta del entregable con la sigla, el nombre y la fecha y hora; la versión anterior se conserva. Se…
+    lblPopEntDet [Label@2.5.1] Text: ="Entregable: " & varEnt.Codigo & " - " & varEnt.Title & " · versión vigente V" & varEnt.VersionActual
+    frmVersionDet [Form@2.4.4] Visible: =varPopDet = "version"
+      dcVersionDet [TypedDataCard@1.0.7] 
+        dckVersionDet [Label@2.5.1] Text: ="Archivo de la nueva versión"
+        dcvVersionDet [Attachments@2.3.0] Tooltip: =Parent.DisplayName | DisplayMode: =Parent.DisplayMode
+        dceVersionDet [Label@2.5.1] Text: =Parent.Error | Visible: =Parent.DisplayMode=DisplayMode.Edit
+        dcsVersionDet [Label@2.5.1] Text: ="*" | Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+    lblPersonaPopDet [Label@2.5.1] Text: =If(varPopDet = "gerencia", "Gerente *", varPopDet = "editor", "Persona que editará *", "Nuevo supervisor *") & " y su sección *" | Visible: =varPopDet in ["gerencia", "editor", "supervisor"]
+    ctnPersonaPopDet [GroupContainer@1.5.0] Visible: =varPopDet in ["gerencia", "editor", "supervisor"]
+      cmbPersonaPopDet [Classic/ComboBox@2.4.0] Tooltip: ="Directorio de Office 365"
+      cmbSeccionPopDet [Classic/ComboBox@2.4.0] 
+    lblDestinoPopDet [Label@2.5.1] Text: ="¿A quién se envía?" | Visible: =varPopDet = "enviar" && !IsBlank(varEnt.GerenteEmail)
+    ctnDestinoPopDet [GroupContainer@1.5.0] Visible: =varPopDet = "enviar" && !IsBlank(varEnt.GerenteEmail)
+      btnDestSupPopDet [Classic/Button@2.2.0] Text: ="Supervisor: " & varEnt.SupervisorNombre
+      btnDestGerPopDet [Classic/Button@2.2.0] Text: ="Gerente: " & varEnt.GerenteNombre
+    lblModoPopDet [Label@2.5.1] Text: ="¿Cómo llega el comentario?" | Visible: =varPopDet = "comentario"
+    ctnModoPopDet [GroupContainer@1.5.0] Visible: =varPopDet = "comentario"
+      btnModoAppPopDet [Classic/Button@2.2.0] Text: ="Dejar en la aplicación" | Tooltip: ="La persona lo verá al entrar a la aplicación"
+      btnModoCorreoPopDet [Classic/Button@2.2.0] Text: ="Enviar correo ahora (prioridad alta)" | Tooltip: ="Se envía de inmediato por correo con prioridad alta"
+    lblDestTitPopDet [Label@2.5.1] Text: ="Para (toque para incluir o quitar):" | Visible: =varPopDet = "comentario"
+    galDestPopDet [Gallery@2.15.0] Visible: =varPopDet = "comentario"
+      btnSelDestPopDet [Classic/Button@2.2.0] Text: =If(ThisItem.Sel, "✓", "") | Tooltip: ="Incluir o quitar"
+      lblDestPopDet [Label@2.5.1] Text: =ThisItem.Nombre & " · " & ThisItem.Rol & " · " & ThisItem.Email
+    ctnSubirEnviarPopDet [GroupContainer@1.5.0] Visible: =varPopDet = "version" && (varRolEnt.resp || varRolEnt.editor) && varRolEnt.edicion
+      btnSubirEnviarPopDet [Classic/Button@2.2.0] Text: =If(varSubirYEnviarDet, "✓ ", "") & "Después de subirla, enviar a revisión"
+    lblTextoPopDet [Label@2.5.1] Text: =Switch( varPopDet, "version", "Motivo de la nueva versión *", "enviar", "Mensaje para quien revisa (opcional)", "aprobar", "Comentario de aprobación (opcional)… | Visible: =varPopDet in ["version", "enviar", "aprobar", "rechazar", "gerencia", "comentario", "anular"]
+    txtPopDet [Classic/TextInput@2.3.2] Visible: =varPopDet in ["version", "enviar", "aprobar", "rechazar", "gerencia", "comentario", "anular"] | HintText: ="Escriba aquí"
+    ctnBotPopDet [GroupContainer@1.5.0] 
+      btnCancelarPopDet [Classic/Button@2.2.0] Text: ="Cancelar"
+      btnInformarPopDet [Classic/Button@2.2.0] Text: ="Solo informar al gerente" | Visible: =varPopDet = "gerencia" | Tooltip: ="Le llega un correo y puede consultar el entregable; el estado no cambia"
+      btnConfirmarPopDet [Classic/Button@2.2.0] Text: =Switch( varPopDet, "version", "Subir versión", "enviar", "Enviar a revisión", "aprobar", "Aprobar", "rechazar", "Devolver con observaciones", "gerencia", "Envi… | DisplayMode: =If(verCargandoDet, DisplayMode.Disabled, DisplayMode.Edit)
+  tmrVersionDet [Timer@2.1.0] Visible: =false
+  lblCargandoDet [Label@2.5.1] Text: ="Guardando la nueva versión en el repositorio y avisando a los participantes..." | Visible: =verCargandoDet

@@ -1,0 +1,168 @@
+{
+  "flowId": "458bb688-3c01-4413-92f0-44523b5e434b",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTnotificarComentario",
+  "state": "Started",
+  "createdTime": "2026-11-20T12:12:53.2966884Z",
+  "lastModifiedTime": "2026-11-23T16:36:13.8267583Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Cuando_se_crea_un_elemento": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTcomentarios"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnNewItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Es_correo": {
+        "actions": {
+          "Obtener_entregable": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "table": "ENTentregables",
+                "id": "@int(triggerBody()?['EntregableID'])"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "GetItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Destinatarios": {
+            "runAfter": {
+              "Obtener_entregable": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@split(toLower(coalesce(triggerBody()?['DestinatariosEmails'], '')), ';')",
+              "where": "@not(empty(item()))"
+            }
+          },
+          "Hay_destinatarios": {
+            "actions": {
+              "Enviar_comentario": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "request/to": "@join(body('Destinatarios'), ';')",
+                    "request/subject": "[Entregables] IMPORTANTE - Comentario de @{triggerBody()?['AutorNombre']} - @{outputs('Obtener_entregable')?['body/Codigo']} - @{outputs('Obtener_entregable')?['body/Title']}",
+                    "request/text": "<p>Estimados,</p><p><strong>@{triggerBody()?['AutorNombre']}</strong> dejó un comentario sobre el entregable <strong>@{outputs('Obtener_entregable')?['body/Codigo']} - @{outputs('Obtener_entregable')?['body/Title']}</strong>:</p><table style=\"width:100%;border-collapse:collapse;margin:10px 0;\"><tbody><tr><td style=\"background-color:#FFF4CE;border-left:6px solid #C19C00;padding:12px;\">@{replace(coalesce(triggerBody()?['Comentario'], ''), decodeUriComponent('%0A'), '<br>')}</td></tr></tbody></table><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Detalle</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Valor</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Para</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(triggerBody()?['DestinatariosNombres'], '')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Estado del entregable</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{outputs('Obtener_entregable')?['body/Estado/Value']}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Versión</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">V@{outputs('Obtener_entregable')?['body/VersionActual']} - <a href=\"@{outputs('Obtener_entregable')?['body/ArchivoURL']}\">@{outputs('Obtener_entregable')?['body/ArchivoNombre']}</a></td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Fecha</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{formatDateTime(convertFromUtc(triggerBody()?['Created'], 'SA Pacific Standard Time'), 'dd/MM/yyyy HH:mm')}</td></tr></tbody></table><p style=\"margin-top:18px;\">Ingrese a la aplicación <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/3d28b61a-4e7b-4830-a461-8f3e474c3913?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef\">Gestión de Entregables</a> para ver el detalle, las versiones y los comentarios.</p><p style=\"color:#605e5c;font-size:12px;\">Mensaje automático de Gestión de Entregables. No responda este correo.</p>"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+                    "connectionName": "shared_sendmail",
+                    "operationId": "SendEmailV3"
+                  },
+                  "retryPolicy": {
+                    "type": "fixed",
+                    "count": 10,
+                    "interval": "PT1M"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Destinatarios": [
+                "Succeeded"
+              ]
+            },
+            "else": {
+              "actions": {}
+            },
+            "expression": {
+              "and": [
+                {
+                  "greater": [
+                    "@length(body('Destinatarios'))",
+                    0
+                  ]
+                }
+              ]
+            },
+            "type": "If"
+          }
+        },
+        "runAfter": {},
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@triggerBody()?['Modo']?['Value']",
+                "Correo prioridad alta"
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sendmail": {
+      "connectionName": "shared-sendmail-160a2b09-d910-4472-b5d9-472b88617019",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+      "displayName": "Mail",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1828/1.0.1828.4914/sendmail/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sendmail",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

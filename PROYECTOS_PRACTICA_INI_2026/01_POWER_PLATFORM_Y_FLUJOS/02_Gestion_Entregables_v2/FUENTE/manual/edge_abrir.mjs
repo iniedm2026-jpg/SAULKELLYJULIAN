@@ -1,0 +1,23 @@
+// Abre una URL en una pestaña nueva de la copia de Edge, espera y muestra a dónde llegó (sin elegir cuentas ni escribir nada).
+import fs from "node:fs";
+const url = process.argv[2], espera = Number(process.argv[3] || 25000);
+const v = await (await fetch("http://127.0.0.1:9222/json/version")).json();
+const ws = new WebSocket(v.webSocketDebuggerUrl);
+await new Promise(ok => ws.onopen = ok);
+let id = 0; const pend = new Map();
+ws.onmessage = m => { const d = JSON.parse(m.data); if (pend.has(d.id)) { pend.get(d.id)(d.result); pend.delete(d.id); } };
+const send = (method, params = {}) => new Promise(ok => { const i = ++id; pend.set(i, ok); ws.send(JSON.stringify({ id: i, method, params })); });
+const { targetId } = await send("Target.createTarget", { url });
+await new Promise(s => setTimeout(s, espera));
+ws.close();
+const t = (await (await fetch("http://127.0.0.1:9222/json/list")).json()).find(x => x.id === targetId);
+console.log("llegó a:", t?.url.slice(0, 140));
+const w2 = new WebSocket(t.webSocketDebuggerUrl); await new Promise(ok => w2.onopen = ok);
+let j = 0; const p2 = new Map();
+w2.onmessage = m => { const d = JSON.parse(m.data); if (p2.has(d.id)) { p2.get(d.id)(d.result); p2.delete(d.id); } };
+const s2 = (method, params = {}) => new Promise(ok => { const i = ++j; p2.set(i, ok); w2.send(JSON.stringify({ id: i, method, params })); });
+const { data } = await s2("Page.captureScreenshot", { format: "png" });
+fs.writeFileSync("capturas/_estado_edge.png", Buffer.from(data, "base64"));
+const tx = await s2("Runtime.evaluate", { expression: "document.body ? document.body.innerText.slice(0,250) : ''", returnByValue: true });
+console.log("texto:", JSON.stringify(tx.result?.value));
+w2.close();

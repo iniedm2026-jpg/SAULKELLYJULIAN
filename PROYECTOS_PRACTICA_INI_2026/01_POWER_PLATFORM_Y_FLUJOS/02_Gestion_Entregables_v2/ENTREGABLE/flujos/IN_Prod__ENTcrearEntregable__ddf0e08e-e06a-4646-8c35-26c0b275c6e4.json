@@ -1,0 +1,585 @@
+{
+  "flowId": "ddf0e08e-e06a-4646-8c35-26c0b275c6e4",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTcrearEntregable",
+  "state": "Started",
+  "createdTime": "2026-10-14T15:34:16.1055586Z",
+  "lastModifiedTime": "2026-11-20T12:11:35.6719447Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "Nombre del entregable.",
+                "title": "Titulo",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_1": {
+                "description": "Descripción.",
+                "title": "Descripcion",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_2": {
+                "description": "Categoría (Diseño conceptual, Diseño de plano final, Especificación, Plano final y especificaciones, Informe técnico).",
+                "title": "Categoria",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_3": {
+                "description": "Proyecto o referencia (opcional, puede ir vacío).",
+                "title": "Proyecto",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_4": {
+                "description": "Correo del ingeniero responsable.",
+                "title": "EncargadoEmail",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_5": {
+                "description": "Nombre del ingeniero responsable.",
+                "title": "EncargadoNombre",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_6": {
+                "description": "Sección del responsable (INIEDM, INIEEE, INIESM).",
+                "title": "EncargadoSeccion",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_7": {
+                "description": "Correo del supervisor.",
+                "title": "SupervisorEmail",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_8": {
+                "description": "Nombre del supervisor.",
+                "title": "SupervisorNombre",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_9": {
+                "description": "Sección del supervisor.",
+                "title": "SupervisorSeccion",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_10": {
+                "description": "Editores en JSON: [{Email, Nombre, Seccion}] o [].",
+                "title": "EditoresJSON",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_11": {
+                "description": "Sí = enviar a revisión al crear; No = queda En edición.",
+                "title": "EnviarRevision",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_12": {
+                "description": "Mensaje para el supervisor (opcional).",
+                "title": "Mensaje",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "file": {
+                "description": "Archivo del entregable.",
+                "title": "Archivo",
+                "type": "object",
+                "properties": {
+                  "contentBytes": {
+                    "type": "string",
+                    "format": "byte"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "x-ms-content-hint": "FILE",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "required": [
+              "text",
+              "text_1",
+              "text_2",
+              "text_3",
+              "text_4",
+              "text_5",
+              "text_6",
+              "text_7",
+              "text_8",
+              "text_9",
+              "text_10",
+              "text_11",
+              "text_12",
+              "file"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Ahora": {
+        "runAfter": {},
+        "type": "Compose",
+        "inputs": "@convertFromUtc(utcNow(), 'SA Pacific Standard Time')"
+      },
+      "Sigla": {
+        "runAfter": {
+          "Ahora": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@if(equals(triggerBody()?['text_2'], 'Diseño conceptual'), 'DC', if(equals(triggerBody()?['text_2'], 'Diseño de plano final'), 'DPF', if(equals(triggerBody()?['text_2'], 'Especificación'), 'E', if(equals(triggerBody()?['text_2'], 'Plano final y especificaciones'), 'PFE', if(equals(triggerBody()?['text_2'], 'Informe técnico'), 'IT', 'ENT')))))"
+      },
+      "Enviar": {
+        "runAfter": {
+          "Sigla": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@or(equals(toLower(trim(coalesce(triggerBody()?['text_11'], ''))), 'sí'), equals(toLower(trim(coalesce(triggerBody()?['text_11'], ''))), 'si'))"
+      },
+      "Codigo": {
+        "runAfter": {
+          "Enviar": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@concat(outputs('Sigla'), '-', formatDateTime(outputs('Ahora'), 'yyyyMMdd-HHmmss'))"
+      },
+      "Carpeta": {
+        "runAfter": {
+          "Codigo": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@concat(outputs('Sigla'), '_', substring(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(trim(coalesce(triggerBody()?['text'], '')), '\"', '-'), '*', '-'), ':', '-'), '<', '-'), '>', '-'), '?', '-'), '/', '-'), '\\', '-'), '|', '-'), '#', '-'), '%', '-'), '~', '-'), '&', '-'), '{', '-'), '}', '-'), 0, min(length(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(trim(coalesce(triggerBody()?['text'], '')), '\"', '-'), '*', '-'), ':', '-'), '<', '-'), '>', '-'), '?', '-'), '/', '-'), '\\', '-'), '|', '-'), '#', '-'), '%', '-'), '~', '-'), '&', '-'), '{', '-'), '}', '-')), 60)), '_', formatDateTime(outputs('Ahora'), 'dd_MM_yyyy_HH_mm'))"
+      },
+      "Extension": {
+        "runAfter": {
+          "Carpeta": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@if(greater(lastIndexOf(coalesce(triggerBody()?['file']?['name'], 'archivo'), '.'), 0), substring(coalesce(triggerBody()?['file']?['name'], 'archivo'), lastIndexOf(coalesce(triggerBody()?['file']?['name'], 'archivo'), '.')), '')"
+      },
+      "Nombre_archivo": {
+        "runAfter": {
+          "Extension": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@concat(outputs('Sigla'), '_', substring(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(trim(coalesce(if(greater(lastIndexOf(coalesce(triggerBody()?['file']?['name'], 'archivo'), '.'), 0), substring(coalesce(triggerBody()?['file']?['name'], 'archivo'), 0, lastIndexOf(coalesce(triggerBody()?['file']?['name'], 'archivo'), '.')), coalesce(triggerBody()?['file']?['name'], 'archivo')), '')), '\"', '-'), '*', '-'), ':', '-'), '<', '-'), '>', '-'), '?', '-'), '/', '-'), '\\', '-'), '|', '-'), '#', '-'), '%', '-'), '~', '-'), '&', '-'), '{', '-'), '}', '-'), 0, min(length(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(trim(coalesce(if(greater(lastIndexOf(coalesce(triggerBody()?['file']?['name'], 'archivo'), '.'), 0), substring(coalesce(triggerBody()?['file']?['name'], 'archivo'), 0, lastIndexOf(coalesce(triggerBody()?['file']?['name'], 'archivo'), '.')), coalesce(triggerBody()?['file']?['name'], 'archivo')), '')), '\"', '-'), '*', '-'), ':', '-'), '<', '-'), '>', '-'), '?', '-'), '/', '-'), '\\', '-'), '|', '-'), '#', '-'), '%', '-'), '~', '-'), '&', '-'), '{', '-'), '}', '-')), 80)), '_', formatDateTime(outputs('Ahora'), 'dd_MM_yyyy_HH_mm_ss'), outputs('Extension'))"
+      },
+      "Editores": {
+        "runAfter": {
+          "Nombre_archivo": [
+            "Succeeded"
+          ]
+        },
+        "type": "Query",
+        "inputs": {
+          "from": "@json(if(empty(trim(coalesce(triggerBody()?['text_10'], ''))), '[]', triggerBody()?['text_10']))",
+          "where": "@and(not(empty(trim(coalesce(item()?['Email'], '')))), not(equals(toLower(trim(item()?['Email'])), toLower(trim(triggerBody()?['text_4'])))), not(equals(toLower(trim(item()?['Email'])), toLower(trim(triggerBody()?['text_7'])))))"
+        }
+      },
+      "Correos_editores": {
+        "runAfter": {
+          "Editores": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@body('Editores')",
+          "select": "@toLower(trim(item()?['Email']))"
+        }
+      },
+      "Nombres_editores": {
+        "runAfter": {
+          "Correos_editores": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@body('Editores')",
+          "select": "@coalesce(item()?['Nombre'], item()?['Email'])"
+        }
+      },
+      "Editores_emails": {
+        "runAfter": {
+          "Nombres_editores": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@if(equals(length(body('Correos_editores')), 0), '', concat(';', join(body('Correos_editores'), ';'), ';'))"
+      },
+      "Crear_carpeta": {
+        "runAfter": {
+          "Editores_emails": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTrepositorio",
+            "parameters/path": "@outputs('Carpeta')"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "CreateNewFolder"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Crear_archivo": {
+        "runAfter": {
+          "Crear_carpeta": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "folderPath": "/ENTrepositorio/@{outputs('Carpeta')}",
+            "name": "@{outputs('Nombre_archivo')}",
+            "body": "@triggerBody()?['file']?['contentBytes']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "CreateFile"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Datos_archivo": {
+        "runAfter": {
+          "Crear_archivo": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": {
+          "Nombre": "@outputs('Crear_archivo')?['body/Name']",
+          "Ruta": "@concat('/sites/ENTgestionEntregables', outputs('Crear_archivo')?['body/Path'])",
+          "URL": "@concat('https://pancanal.sharepoint.com/sites/ENTgestionEntregables', replace(outputs('Crear_archivo')?['body/Path'], ' ', '%20'))",
+          "Carpeta": "@concat('/sites/ENTgestionEntregables/ENTrepositorio/', outputs('Carpeta'))"
+        }
+      },
+      "Crear_entregable": {
+        "runAfter": {
+          "Datos_archivo": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTentregables",
+            "item/Title": "@trim(triggerBody()?['text'])",
+            "item/Codigo": "@outputs('Codigo')",
+            "item/Descripcion": "@triggerBody()?['text_1']",
+            "item/Proyecto": "@triggerBody()?['text_3']",
+            "item/Categoria/Value": "@triggerBody()?['text_2']",
+            "item/Sigla": "@outputs('Sigla')",
+            "item/Estado/Value": "@if(outputs('Enviar'), 'Pendiente de revisión', 'En edición')",
+            "item/NivelRevision/Value": "Supervisor",
+            "item/EncargadoEmail": "@toLower(trim(triggerBody()?['text_4']))",
+            "item/EncargadoNombre": "@triggerBody()?['text_5']",
+            "item/EncargadoSeccion/Value": "@triggerBody()?['text_6']",
+            "item/SupervisorEmail": "@toLower(trim(triggerBody()?['text_7']))",
+            "item/SupervisorNombre": "@triggerBody()?['text_8']",
+            "item/SupervisorSeccion/Value": "@triggerBody()?['text_9']",
+            "item/EditoresEmails": "@outputs('Editores_emails')",
+            "item/EditoresNombres": "@join(body('Nombres_editores'), ', ')",
+            "item/ResponsableActualEmails": "@if(outputs('Enviar'), concat(';', toLower(trim(triggerBody()?['text_7'])), ';'), concat(';', toLower(trim(triggerBody()?['text_4'])), ';', if(empty(outputs('Editores_emails')), '', substring(outputs('Editores_emails'), 1))))",
+            "item/ResponsableActualNombres": "@if(outputs('Enviar'), triggerBody()?['text_8'], if(equals(length(body('Nombres_editores')), 0), triggerBody()?['text_5'], concat(triggerBody()?['text_5'], ', ', join(body('Nombres_editores'), ', '))))",
+            "item/EnviadoPorEmail": "@toLower(trim(triggerBody()?['text_4']))",
+            "item/EnviadoPorNombre": "@triggerBody()?['text_5']",
+            "item/FechaEstado": "@utcNow()",
+            "item/FechaEnvioRevision": "@if(outputs('Enviar'), utcNow(), null)",
+            "item/VersionActual": 1,
+            "item/ComentarioEstado": "@if(empty(trim(coalesce(triggerBody()?['text_12'], ''))), if(outputs('Enviar'), 'Enviado a revisión al registrar el entregable.', 'Registro inicial del entregable.'), triggerBody()?['text_12'])",
+            "item/UltimoCambioPor": "@toLower(trim(triggerBody()?['text_4']))",
+            "item/ArchivoNombre": "@outputs('Datos_archivo')?['Nombre']",
+            "item/ArchivoRuta": "@outputs('Datos_archivo')?['Ruta']",
+            "item/ArchivoURL": "@outputs('Datos_archivo')?['URL']",
+            "item/CarpetaRuta": "@outputs('Datos_archivo')?['Carpeta']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "PostItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Propiedades_archivo": {
+        "runAfter": {
+          "Crear_entregable": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTrepositorio",
+            "id": "@outputs('Crear_archivo')?['body/ItemId']",
+            "item/EntregableID": "@outputs('Crear_entregable')?['body/ID']",
+            "item/Version": 1,
+            "item/Vigente": true,
+            "item/Motivo": "Versión inicial."
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "PatchFileItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Registrar_version": {
+        "runAfter": {
+          "Propiedades_archivo": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTversiones",
+            "item/Title": "@outputs('Datos_archivo')?['Nombre']",
+            "item/EntregableID": "@outputs('Crear_entregable')?['body/ID']",
+            "item/Codigo": "@outputs('Codigo')",
+            "item/Version": 1,
+            "item/ArchivoNombre": "@outputs('Datos_archivo')?['Nombre']",
+            "item/ArchivoRuta": "@outputs('Datos_archivo')?['Ruta']",
+            "item/ArchivoURL": "@outputs('Datos_archivo')?['URL']",
+            "item/Motivo": "Versión inicial.",
+            "item/SubidoPorEmail": "@toLower(trim(triggerBody()?['text_4']))",
+            "item/SubidoPorNombre": "@triggerBody()?['text_5']",
+            "item/EstadoEntregable": "@if(outputs('Enviar'), 'Pendiente de revisión', 'En edición')",
+            "item/Vigente": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "PostItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Equipo_responsable": {
+        "runAfter": {
+          "Registrar_version": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTencargados",
+            "item/Title": "@triggerBody()?['text_5']",
+            "item/Email": "@toLower(trim(triggerBody()?['text_4']))",
+            "item/Rol/Value": "Responsable",
+            "item/Seccion/Value": "@triggerBody()?['text_6']",
+            "item/EntregableID": "@outputs('Crear_entregable')?['body/ID']",
+            "item/Activo": true,
+            "item/NotificarAlta": false,
+            "item/AgregadoPor": "@toLower(trim(triggerBody()?['text_4']))"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "PostItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Equipo_supervisor": {
+        "runAfter": {
+          "Equipo_responsable": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTencargados",
+            "item/Title": "@triggerBody()?['text_8']",
+            "item/Email": "@toLower(trim(triggerBody()?['text_7']))",
+            "item/Rol/Value": "Supervisor",
+            "item/Seccion/Value": "@triggerBody()?['text_9']",
+            "item/EntregableID": "@outputs('Crear_entregable')?['body/ID']",
+            "item/Activo": true,
+            "item/NotificarAlta": false,
+            "item/AgregadoPor": "@toLower(trim(triggerBody()?['text_4']))"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "PostItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Equipo_editores": {
+        "foreach": "@body('Editores')",
+        "actions": {
+          "Equipo_editor": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "table": "ENTencargados",
+                "item/Title": "@coalesce(items('Equipo_editores')?['Nombre'], items('Equipo_editores')?['Email'])",
+                "item/Email": "@toLower(trim(items('Equipo_editores')?['Email']))",
+                "item/Rol/Value": "Editor",
+                "item/Seccion/Value": "@items('Equipo_editores')?['Seccion']",
+                "item/EntregableID": "@outputs('Crear_entregable')?['body/ID']",
+                "item/Activo": true,
+                "item/NotificarAlta": false,
+                "item/AgregadoPor": "@toLower(trim(triggerBody()?['text_4']))"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "PostItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Equipo_supervisor": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      },
+      "Responder_a_la_app": {
+        "runAfter": {
+          "Equipo_editores": [
+            "Succeeded"
+          ]
+        },
+        "type": "Response",
+        "kind": "PowerApp",
+        "inputs": {
+          "statusCode": 200,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "title": "id",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "codigo": {
+                "title": "codigo",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "archivourl": {
+                "title": "archivourl",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "archivonombre": {
+                "title": "archivonombre",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "additionalProperties": {}
+          },
+          "body": {
+            "id": "@{outputs('Crear_entregable')?['body/ID']}",
+            "codigo": "@{outputs('Codigo')}",
+            "archivourl": "@{outputs('Datos_archivo')?['URL']}",
+            "archivonombre": "@{outputs('Datos_archivo')?['Nombre']}"
+          }
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

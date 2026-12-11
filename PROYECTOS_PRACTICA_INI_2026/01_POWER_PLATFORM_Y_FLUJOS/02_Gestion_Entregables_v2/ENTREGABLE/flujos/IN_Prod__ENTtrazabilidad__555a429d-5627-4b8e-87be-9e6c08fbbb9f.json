@@ -1,0 +1,362 @@
+{
+  "flowId": "555a429d-5627-4b8e-87be-9e6c08fbbb9f",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTtrazabilidad",
+  "state": "Started",
+  "createdTime": "2026-10-14T15:37:26.3026218Z",
+  "lastModifiedTime": "2026-11-20T12:12:00.2419027Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_an_item_is_created_or_modified": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTentregables"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnUpdatedItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Obtener_cambios": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTentregables",
+            "id": "@triggerBody()?['ID']",
+            "since": "@triggerOutputs()?['body/{TriggerWindowStartToken}']",
+            "until": "@triggerOutputs()?['body/{TriggerWindowEndToken}']",
+            "includeDrafts": false
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItemChanges"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Condicion_creacion": {
+        "actions": {
+          "Registrar_creacion": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "table": "ENThistorial",
+                "item/Title": "@coalesce(triggerBody()?['Codigo'], '')",
+                "item/EntregableID": "@triggerBody()?['ID']",
+                "item/FechaEdicion": "@triggerBody()?['Modified']",
+                "item/FechaEdicionTexto": "@formatDateTime(addHours(triggerBody()?['Modified'], -5), 'yyyy-MM-dd HH:mm')",
+                "item/ModificadoPor": "@coalesce(triggerBody()?['UltimoCambioPor'], triggerBody()?['Editor']?['Email'], '')",
+                "item/VersionElemento": "@coalesce(triggerBody()?['{VersionNumber}'], '')",
+                "item/ColumnaCambiada": "Creación",
+                "item/ValorAnterior": "",
+                "item/ValorNuevo": "@concat('Entregable registrado en estado ', coalesce(triggerBody()?['Estado']?['Value'], ''), ' con la versión V', string(coalesce(triggerBody()?['VersionActual'], 1)), ' (', coalesce(triggerBody()?['ArchivoNombre'], ''), ').')",
+                "item/Creado": "Sí"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "PostItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Obtener_cambios": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Obtener_versiones": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                  "parameters/method": "GET",
+                  "parameters/uri": "_api/web/lists/getbytitle('ENTentregables')/items(@{triggerBody()?['ID']})/versions?$orderby=VersionId desc",
+                  "parameters/headers": {
+                    "Accept": "application/json;odata=nometadata"
+                  }
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "HttpRequest"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Version_actual": {
+              "runAfter": {
+                "Obtener_versiones": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@first(coalesce(body('Obtener_versiones')?['value'], json('[]')))"
+            },
+            "Columnas_rastreadas": {
+              "runAfter": {
+                "Version_actual": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": [
+                {
+                  "Columna": "Title",
+                  "Etiqueta": "Nombre",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/Title']"
+                },
+                {
+                  "Columna": "Descripcion",
+                  "Etiqueta": "Descripción",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/Descripcion']"
+                },
+                {
+                  "Columna": "Proyecto",
+                  "Etiqueta": "Proyecto",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/Proyecto']"
+                },
+                {
+                  "Columna": "Disciplina",
+                  "Etiqueta": "Disciplina",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/Disciplina']"
+                },
+                {
+                  "Columna": "TipoEntregable",
+                  "Etiqueta": "Tipo de entregable",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/TipoEntregable']"
+                },
+                {
+                  "Columna": "Estado",
+                  "Etiqueta": "Estado",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/Estado']"
+                },
+                {
+                  "Columna": "EncargadoEmail",
+                  "Etiqueta": "Encargado",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/EncargadoEmail']"
+                },
+                {
+                  "Columna": "RevisorEmail",
+                  "Etiqueta": "Revisor",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/RevisorEmail']"
+                },
+                {
+                  "Columna": "FechaEntrega",
+                  "Etiqueta": "Fecha de entrega",
+                  "Tipo": "Fecha",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/FechaEntrega']"
+                },
+                {
+                  "Columna": "VersionActual",
+                  "Etiqueta": "Versión vigente",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/VersionActual']"
+                },
+                {
+                  "Columna": "ArchivoNombre",
+                  "Etiqueta": "Archivo vigente",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/ArchivoNombre']"
+                },
+                {
+                  "Columna": "ComentarioEstado",
+                  "Etiqueta": "Comentario de estado",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/ComentarioEstado']"
+                },
+                {
+                  "Columna": "Categoria",
+                  "Etiqueta": "Categoría",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/Categoria']"
+                },
+                {
+                  "Columna": "NivelRevision",
+                  "Etiqueta": "Nivel de revisión",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/NivelRevision']"
+                },
+                {
+                  "Columna": "SupervisorNombre",
+                  "Etiqueta": "Supervisor",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/SupervisorNombre']"
+                },
+                {
+                  "Columna": "GerenteNombre",
+                  "Etiqueta": "Gerente",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/GerenteNombre']"
+                },
+                {
+                  "Columna": "EditoresNombres",
+                  "Etiqueta": "Editores",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/EditoresNombres']"
+                },
+                {
+                  "Columna": "ResponsableActualNombres",
+                  "Etiqueta": "Debe actuar",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/ResponsableActualNombres']"
+                },
+                {
+                  "Columna": "InformadosEmails",
+                  "Etiqueta": "Informados",
+                  "Tipo": "Texto",
+                  "Cambio": "@outputs('Obtener_cambios')?['body/ColumnHasChanged/InformadosEmails']"
+                }
+              ]
+            },
+            "Filtrar_columnas_cambiadas": {
+              "runAfter": {
+                "Columnas_rastreadas": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Query",
+              "inputs": {
+                "from": "@outputs('Columnas_rastreadas')",
+                "where": "@equals(item()?['Cambio'], true)"
+              }
+            },
+            "Para_cada_cambio": {
+              "foreach": "@body('Filtrar_columnas_cambiadas')",
+              "actions": {
+                "Filtrar_valor_anterior": {
+                  "runAfter": {},
+                  "type": "Query",
+                  "inputs": {
+                    "from": "@coalesce(body('Obtener_versiones')?['value'], json('[]'))",
+                    "where": "@not(equals(string(coalesce(item()?[items('Para_cada_cambio')?['Columna']], '')), string(coalesce(outputs('Version_actual')?[items('Para_cada_cambio')?['Columna']], ''))))"
+                  }
+                },
+                "Valor_anterior_real": {
+                  "runAfter": {
+                    "Filtrar_valor_anterior": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": "@first(body('Filtrar_valor_anterior'))"
+                },
+                "Registrar_cambio": {
+                  "runAfter": {
+                    "Valor_anterior_real": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                      "table": "ENThistorial",
+                      "item/Title": "@coalesce(triggerBody()?['Codigo'], '')",
+                      "item/EntregableID": "@triggerBody()?['ID']",
+                      "item/FechaEdicion": "@triggerBody()?['Modified']",
+                      "item/FechaEdicionTexto": "@formatDateTime(addHours(triggerBody()?['Modified'], -5), 'yyyy-MM-dd HH:mm')",
+                      "item/ModificadoPor": "@coalesce(triggerBody()?['UltimoCambioPor'], triggerBody()?['Editor']?['Email'], '')",
+                      "item/VersionElemento": "@coalesce(outputs('Version_actual')?['VersionLabel'], triggerBody()?['{VersionNumber}'], '')",
+                      "item/ColumnaCambiada": "@items('Para_cada_cambio')?['Etiqueta']",
+                      "item/ValorAnterior": "@if(and(equals(items('Para_cada_cambio')?['Tipo'], 'Fecha'), not(empty(string(coalesce(outputs('Valor_anterior_real')?[items('Para_cada_cambio')?['Columna']], ''))))), formatDateTime(addHours(coalesce(outputs('Valor_anterior_real')?[items('Para_cada_cambio')?['Columna']], '1900-01-01T05:00:00Z'), -5), 'dd/MM/yyyy'), string(coalesce(outputs('Valor_anterior_real')?[items('Para_cada_cambio')?['Columna']], '')))",
+                      "item/ValorNuevo": "@if(and(equals(items('Para_cada_cambio')?['Tipo'], 'Fecha'), not(empty(string(coalesce(outputs('Version_actual')?[items('Para_cada_cambio')?['Columna']], ''))))), formatDateTime(addHours(coalesce(outputs('Version_actual')?[items('Para_cada_cambio')?['Columna']], '1900-01-01T05:00:00Z'), -5), 'dd/MM/yyyy'), string(coalesce(outputs('Version_actual')?[items('Para_cada_cambio')?['Columna']], '')))",
+                      "item/Creado": "No"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline",
+                      "operationId": "PostItem"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                }
+              },
+              "runAfter": {
+                "Filtrar_columnas_cambiadas": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@equals(outputs('Obtener_cambios')?['body/SinceVersionExisted'], false)",
+                true
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}
