@@ -1,0 +1,8 @@
+M82 ; Modo de extrusión absoluta
+M98 P"0:/sys/pre_impresion.g" B{material_bed_temperature_layer_0} ; Calibración IDEX auto + bed compensation (cancela la impresión si no termina)
+G90 ; Coordenadas absolutas
+M82 ; Extrusión absoluta (por si la macro la cambió)
+T{initial_extruder_nr} ; Re-confirma la herramienta correcta sin activar macros de choque
+M104 S{material_print_temperature_layer_0} ; Iniciar calentamiento
+M109 S{material_print_temperature_layer_0} ; Esperar temperatura
+G92 E0 ; Reiniciar contador del extrusor

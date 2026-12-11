@@ -1,0 +1,19 @@
+; 00_Test sensor IDEX
+; Prueba de la herramienta de calibracion IDEX (no mueve ningun eje).
+; Asigna temporalmente el pin de la herramienta (duex.e2stop, igual que la macro de Modix)
+; y durante 20 s muestra en la consola si el cubo esta detectando contacto.
+; Al terminar reinicia la placa (M999) para volver a cargar config.g tal como estaba.
+
+M291 S3 R"Test sensor IDEX" P"Herramienta sobre la cama y conectada. Durante 20 s presiona o golpea suave el cubo varias veces y mira la consola. OK para empezar."
+
+M574 Z0 P"nil"                          ; libera el fin de carrera Z actual
+M574 Z1 S1 P"!duex.e2stop"              ; mismo pin y polaridad que usa la macro de Modix
+
+var t = 0
+while var.t < 40
+	echo "Cubo detectado:", sensors.endstops[2].triggered
+	G4 P500
+	set var.t = var.t + 1
+
+M291 S2 R"Test terminado" P"La placa se va a reiniciar para restaurar la configuracion."
+M999                                    ; reinicia la placa y recarga config.g
