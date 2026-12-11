@@ -1,0 +1,226 @@
+Actúa como especialista en impresión 3D multicolor para Bambu Lab, Bambu Studio, análisis de mallas STL y reconstrucción de maquetas topográficas a partir de fotografías y video.
+
+Necesito que ANALICES los archivos adjuntos y GENERES los archivos finales de mi maqueta. Debes trabajar sobre las piezas existentes, conservar su geometría y configurar correctamente sus colores para imprimirlas y ensamblarlas como un rompecabezas.
+
+**1. Archivos adjuntos y objetivo**
+
+Te adjunto dos ZIP:
+
+- **1906(1).zip:** contiene cuatro fotografías y un video de la maqueta original. La fotografía `20260930_110318.jpg` es la panorámica de referencia. También encontrarás `20260930_110642.jpg`, `20260930_110648.jpg`, `20260930_110700.jpg` y el video `20260930_110600.mp4`.
+- **MAQUETA 1906 READY FINAL 2(1).zip:** contiene 30 piezas STL, identificadas mediante nombres como `piece_c1_r1.stl`. Hay tres columnas, c1–c3, y diez filas, r1–r10.
+
+Mi objetivo es obtener esas mismas 30 piezas con los colores **crema, rojo, azul y verde**, distribuidos según las referencias. Cuando imprima y una las piezas, las franjas de color y las zonas locales deben continuar correctamente de una pieza a otra.
+
+Además, necesito ver la maqueta completa ensamblada digitalmente y una comparación con la fotografía panorámica, con el nombre de cada pieza y sus límites claramente identificados.
+
+**2. Restricción principal: conservar las piezas**
+
+Solo puedes modificar la asignación de colores y los datos necesarios para que Bambu Studio los interprete.
+
+Debes conservar:
+
+- Tamaño, escala y dimensiones.
+- Relieve y alturas.
+- Contorno y encajes del rompecabezas.
+- Geometría de las superficies y de la base.
+- Identidad y nombre de las 30 piezas.
+
+No suavices, deformes, simplifiques, remalles, recortes, engroses ni reconstruyas las piezas. No añadas grabados, números, texto, bordes ni elementos imprimibles.
+
+Los nombres deben aparecer en las imágenes y en la documentación, sin incorporarlos físicamente a las piezas.
+
+Conserva los STL originales intactos. No ejecutes reparaciones automáticas que cambien la geometría. Si detectas un problema previo que impida continuar, identifícalo y explica su efecto antes de proponer una modificación.
+
+Puedes colocar las piezas mediante transformaciones de posición para visualizar el conjunto o distribuirlas en placas. Registra esas transformaciones y conserva la correspondencia con sus posiciones de ensamblaje.
+
+**3. Analiza las referencias y arma primero el rompecabezas**
+
+Antes de colorear:
+
+1. Inventaría las 30 piezas y comprueba que no falte ninguna ni haya duplicados.
+2. Lee sus coordenadas originales, límites, dimensiones y orientación. Comprueba si ya conservan la posición que les corresponde en el conjunto.
+3. Reconstruye el ensamblaje utilizando esas coordenadas y la forma real de los encajes.
+4. Usa los nombres c/r como ayuda, verificándolos contra la geometría. Ordena las filas numéricamente: r1, r2… r10.
+5. Analiza las cuatro fotografías y extrae del video los fotogramas necesarios para reconocer zonas y resolver detalles.
+6. Determina cómo se corresponde la maqueta digital con la panorámica mediante rasgos del relieve, ríos y otros elementos reconocibles.
+7. Identifica la orientación correcta de columnas y filas respecto a la fotografía. No supongas que c1 o r1 corresponden automáticamente a un lado concreto de la imagen.
+8. Proyecta los límites reales de las piezas sobre la referencia fotográfica para mostrar qué zona corresponde a cada STL.
+
+El ensamblaje debe conservar las 30 piezas como objetos identificables. No las fusiones permanentemente.
+
+Puedes corregir perspectiva y registrar las fotografías para compararlas. Esas correcciones se aplican a las imágenes de análisis, nunca a la geometría de la maqueta.
+
+Considera los reflejos del vidrio, sombras, iluminación, etiquetas y soportes. No los interpretes como colores que deban imprimirse.
+
+**4. Regla fundamental: los colores se sincronizan por altura común**
+
+Todas las piezas pertenecen a una sola maqueta y deben compartir una referencia vertical común.
+
+No distribuyas las franjas según un porcentaje de la altura de cada pieza. No comprimas ni estires el patrón para hacerlo caber en piezas más bajas.
+
+Ejemplo explicativo:
+
+- Pieza A: 15 capas.
+- Pieza B: 30 capas.
+- Pieza C: 60 capas.
+
+Si las capas 1–4 son crema y la capa 5 es roja, las tres piezas deben tener crema en las capas 1–4 y rojo en la capa 5. Después continuarán con la secuencia común hasta donde exista geometría en cada pieza.
+
+Este ejemplo explica la sincronización; NO determina el patrón definitivo. La distribución final debe obtenerse de las fotografías y del video.
+
+Una pieza más baja simplemente termina antes. No debe recibir franjas adicionales ni cambiar de escala para alcanzar colores situados por encima de su altura.
+
+Establece:
+
+- Una única referencia de altura para todo el conjunto.
+- Una tabla maestra de intervalos de altura y colores.
+- La aplicación de esa tabla a cada pieza, limitada a su geometría real.
+
+Si los STL conservan coordenadas Z negativas, utiliza una transformación vertical común y documentada. No reinicies la altura de cada pieza de manera independiente sin comprobar que todas las bases corresponden al mismo plano de referencia.
+
+**5. Distingue capas de impresión y franjas del relieve**
+
+Un STL contiene geometría; no contiene una altura de capa de impresión predefinida.
+
+Por eso debes definir primero los intervalos de color en unidades físicas, preferentemente milímetros, desde la referencia común. Después conviértelos en números de capa utilizando el perfil de impresión correspondiente.
+
+Para que una misma capa represente una misma altura en todas las piezas:
+
+- Utiliza la misma altura de primera capa.
+- Utiliza la misma altura de las capas siguientes.
+- Mantén la misma referencia de base y orientación vertical.
+- Evita alturas de capa adaptativas que produzcan secuencias diferentes entre piezas.
+
+Comprueba la correspondencia en el resultado laminado. No calcules los cambios de color ignorando la altura de la primera capa.
+
+Si faltan datos de impresora, boquilla o perfil, continúa con el ensamblaje y la definición de colores en milímetros. Solicita únicamente los datos imprescindibles para cerrar la configuración de impresión y no presentes números de capa provisionales como definitivos.
+
+**6. Límite del rojo: 1,0 cm**
+
+Mi indicación es que el rojo no supere **1,0 cm, equivalente a 10 mm**. No lo conviertas por error en 1 mm.
+
+Distingue estas medidas:
+
+- Espesor vertical de una franja roja.
+- Ancho visible de una franja sobre una superficie inclinada.
+- Altura de una capa de impresión.
+
+No son equivalentes.
+
+Antes de fijar el patrón definitivo, comprueba a qué medida corresponde mi indicación de 1,0 cm. Si las referencias y las instrucciones no permiten determinarlo, formula una única pregunta concreta sobre este punto y continúa mientras tanto con el trabajo independiente.
+
+El límite de 10 mm no obliga a que todas las franjas rojas tengan ese grosor. Su distribución debe respetar la referencia y el límite indicado.
+
+No inventes una periodicidad uniforme de franjas rojas si no está respaldada por las imágenes y el video.
+
+**7. Colores comunes y excepciones locales**
+
+Los colores son crema, rojo, azul y verde.
+
+Distingue entre:
+
+- **Franjas compartidas por altura:** deben utilizar exactamente los mismos intervalos verticales donde corresponda.
+- **Zonas locales:** deben aparecer únicamente donde las muestran las referencias, como los trazados azules y las áreas verdes que identifiques.
+
+Que una pieza tenga azul o verde no significa que todas las demás deban tener ese color en toda esa misma capa.
+
+Utiliza máscaras o asignaciones locales para reproducir esas zonas sin alterar el patrón común ni la geometría.
+
+Si una zona coloreada cruza un encaje, debe continuar en la pieza vecina con la posición y altura correctas. Si la referencia muestra que termina, respeta ese final.
+
+Define una paleta única para todo el proyecto y conserva los mismos identificadores de filamento. No introduzcas filamentos adicionales por sombras, reflejos o variaciones de iluminación de las fotografías.
+
+Si detectas que la referencia contiene una distribución incompatible con un patrón exclusivamente horizontal, explica qué zonas requieren pintura local y aplícala. No fuerces toda la maqueta a un solo color por capa.
+
+**8. Formato de entrega para Bambu Studio**
+
+No presentes STL convencionales como archivos que guardan por sí mismos cambios de filamento.
+
+Entrega:
+
+- Los 30 STL originales intactos, como respaldo geométrico.
+- Un proyecto **3MF compatible con Bambu Studio por cada pieza**, conservando su nombre base.
+- Un archivo del conjunto armado que conserve la identidad y los colores de las 30 piezas.
+- Si el perfil de impresora está confirmado, proyectos de impresión organizados en placas adecuadas.
+
+Los 3MF deben contener asignaciones reales de filamento, pintura o configuraciones que Bambu Studio interprete al laminar. No basta con que se vean coloreados en un visor.
+
+Verifica que las asignaciones sobrevivan al guardar y volver a abrir los proyectos.
+
+Utiliza funciones compatibles de pintura, intervalos de altura o modificadores no imprimibles, según corresponda. No alteres la superficie física para conseguir los colores.
+
+Si varias piezas comparten una placa, evita que un cambio global de filamento coloree indebidamente objetos o zonas que requieren otro color en esa misma capa.
+
+Comprueba las dimensiones de cada pieza contra el volumen de impresión de la impresora indicada. Si una pieza no cabe, comunícalo: no la reduzcas, cortes ni cambies sus dimensiones.
+
+No generes G-code para una impresora inventada o un perfil sin confirmar.
+
+**9. Comparación visual que necesito**
+
+Genera imágenes de buena resolución con:
+
+1. La maqueta completa ensamblada y coloreada, vista desde arriba.
+2. Una vista oblicua que permita apreciar el relieve y las franjas.
+3. El conjunto con los límites reales de las piezas y sus nombres.
+4. La fotografía panorámica con los límites correspondientes y los mismos nombres.
+5. Una comparación lado a lado entre la referencia y el conjunto digital, con orientación equivalente.
+6. Acercamientos de las uniones para comprobar la continuidad del rojo, crema, azul y verde.
+
+Las imágenes deben proceder de las mallas entregadas y de sus asignaciones de color. No uses imágenes generadas artificialmente para simular que el resultado coincide.
+
+No deformes el modelo para mejorar la comparación. Documenta las zonas ocultas por reflejos, perspectiva o falta de detalle y no las presentes como verificadas con certeza.
+
+**10. Validación antes de entregar**
+
+Realiza y documenta estas comprobaciones:
+
+- Están presentes las 30 piezas, una sola vez cada una.
+- Los STL de respaldo son idénticos a los originales; compruébalo mediante hashes.
+- La geometría de los proyectos 3MF coincide con la original al descontar las transformaciones de colocación.
+- No se ha aplicado ninguna escala.
+- Las dimensiones, contornos, encajes y alturas se conservan.
+- Todas las piezas utilizan la misma referencia vertical.
+- Los intervalos compartidos de color coinciden entre piezas.
+- Las piezas bajas terminan donde corresponde, sin reajustar el patrón.
+- Las zonas locales continúan correctamente entre piezas vecinas.
+- El rojo cumple el límite indicado conforme a la medida aclarada.
+- Los proyectos se pueden guardar y reabrir conservando las asignaciones.
+- La vista laminada reproduce los colores y cambios previstos.
+
+Registra cualquier tolerancia numérica utilizada en la comparación geométrica y su motivo. No declares igualdad exacta sin comprobarla.
+
+Si no puedes ejecutar alguna prueba, señala cuál queda pendiente. Corrige los errores que encuentres antes de dar el trabajo por terminado.
+
+**11. Entregables finales**
+
+Organiza todo en un ZIP descargable llamado `MAQUETA_1906_MULTICOLOR_FINAL.zip`, que contenga:
+
+- **STL_ORIGINALES:** las 30 piezas intactas.
+- **3MF_POR_PIEZA:** los 30 proyectos con sus colores.
+- **ENSAMBLAJE:** el conjunto armado y coloreado, con objetos identificables.
+- **COMPARATIVAS:** las imágenes de referencia, ensamblaje, identificación y uniones.
+- **TABLAS:** tabla maestra de colores y tabla por pieza en CSV.
+- **VALIDACION:** comprobaciones, resultados y pruebas realmente ejecutadas.
+- **LEEME:** instrucciones breves para abrir los proyectos, identificar filamentos y ensamblar la maqueta.
+
+Incluye en las tablas, según corresponda:
+
+- Nombre de pieza, columna y fila.
+- Posición y orientación en el conjunto.
+- Referencia vertical y altura máxima.
+- Color e identificador de filamento.
+- Altura inicial y final de cada intervalo.
+- Capa inicial y final, cuando el perfil esté confirmado.
+- Aplicación general o zona local.
+- Fotografía o fotograma que respalda la asignación.
+- Incertidumbres que afecten al resultado.
+
+**12. Forma de trabajar**
+
+Ejecuta el trabajo y entrega archivos reales. No te limites a describir un procedimiento.
+
+Primero analiza las referencias y reconstruye el conjunto; después establece el sistema común de colores, aplícalo y valida los resultados.
+
+No inventes datos ni afirmes que analizaste archivos o ejecutaste verificaciones que no hayas realizado. Si una ambigüedad impide decidir correctamente, pregunta solo lo indispensable y continúa con las tareas que no dependan de esa respuesta.
+
+El resultado debe permitir imprimir las mismas piezas, con las mismas dimensiones y encajes, y montar una maqueta cuyos colores correspondan a las referencias y continúen correctamente a través del rompecabezas.
