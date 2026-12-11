@@ -1,0 +1,2656 @@
+[
+ {
+  "n": 9,
+  "id": "resinas",
+  "icon": "drop",
+  "nivel": "Operador capacitado",
+  "titulo": "Resinas y materiales",
+  "resumen": "Familias de resinas compatibles con la Form 4, versiones de formulación, alturas de capa disponibles, almacenamiento, filtrado y Open Material Mode. Los datos de cada resina están en el catálogo de materiales; los tiempos de lavado y curado, en las tablas oficiales por material.",
+  "secciones": [
+   {
+    "id": "9.1",
+    "t": "Biblioteca de materiales compatible con la Form 4",
+    "p": "La compatibilidad depende del material y de su versión. Use siempre la información de la tienda oficial y del artículo «Choosing the right resin» antes de comprar o cargar un cartucho.",
+    "items": [
+     "La tienda oficial lista 32 referencias compatibles con la Form 4 (incluye resinas, versiones y pigmentos del sistema Color); la página de especificaciones indica «23 industry-leading Formlabs materials» más materiales de terceros mediante Open Material Mode. La diferencia se debe a que la tienda cuenta versiones y pigmentos por separado [oficial]",
+     "Categorías oficiales de la tienda: General Purpose (uso general), Impact Resistant (resistentes al impacto), High Stiffness y Temperature Resistant (rigidez y temperatura), Elastomeric (elastoméricas), Specialty (especiales), Casting (fundición) y Dental [oficial]",
+     "La Form 4 no está habilitada para materiales de uso biocompatible: esos materiales requieren una Form 4B. Si se inserta un cartucho de resina biocompatible en una Form 4, la impresora muestra «Error 1.227.1: Resin cartridge is incompatible» [oficial]",
+     "Elastic 50A Resin V1 se retiró el 17/03/2025 y su reemplazo es Flexible 50A Resin V2 (compatible con Form 4/B/L). El Castable Resin original no figura como compatible con la Form 4; para fundición la tienda lista Castable Wax, Clear Cast y True Cast [oficial]",
+     "Si un material o versión no es compatible con la impresora seleccionada, PreForm no lo muestra en la lista de materiales [oficial]",
+     "Formlabs avisa con al menos tres meses de antelación antes de retirar un material; durante la transición se venden ambas versiones en paralelo [oficial]",
+     "Antes de adquirir una resina para un proyecto, confirme en el catálogo de este manual y en la tienda la compatibilidad con la Form 4, el tanque y la plataforma [ACP]"
+    ],
+    "tabla": {
+     "cab": [
+      "Familia (tienda)",
+      "Ejemplos compatibles con la Form 4"
+     ],
+     "filas": [
+      [
+       "General Purpose",
+       "Grey Resin V5, Black Resin V5, White Resin V5, Clear Resin V5, Fast Model Resin, Precision Model Resin, Color Resin y Color Base con pigmentos"
+      ],
+      [
+       "Impact Resistant",
+       "Tough 1000 Resin, Tough 1500 Resin V2, Tough 2000 Resin V2"
+      ],
+      [
+       "High Stiffness / Temperature Resistant",
+       "Rigid 4000 Resin, Rigid 10K Resin, High Temp Resin"
+      ],
+      [
+       "Elastomeric",
+       "Flexible 80A Resin (V1.1 y V2), Flexible 50A Resin, Silicone 40A Resin"
+      ],
+      [
+       "Specialty",
+       "ESD Resin, Flame Retardant Resin, Alumina 4N Resin"
+      ],
+      [
+       "Casting",
+       "Castable Wax Resin, Clear Cast Resin, True Cast Resin"
+      ]
+     ],
+     "nota": "Fuente: materials_form4.json (tienda oficial). Durable Resin aparece sin categoría en la tienda. Consulte el catálogo de materiales para versión, propiedades, TDS y SDS."
+    },
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/13/dd/13ddeabd-9108-4d17-9531-261d139eef72/tough-durable-flex-comparison.jpg",
+      "desc": "Comparación de piezas impresas en resinas de las familias resistentes al impacto y flexibles",
+      "fuente": "https://formlabs.com/global/support/Using-Tough-1500-Resin/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/a9/06/a9067f08-f7e6-4bd7-80e3-d58756a02e7f/color-resin-hero.jpg",
+      "desc": "Variedad de piezas impresas en Color Resin V5",
+      "fuente": "https://formlabs.com/global/support/Using-Color-Resin/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Choosing-the-Right-Material/",
+     "https://formlabs.com/global/support/What-happens-when-Formlabs-retires-a-material-formulation/",
+     "https://formlabs.com/global/support/Selecting-a-material-in-PreForm/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "9.2",
+    "t": "Versiones de resina y ajustes de impresión",
+    "p": "Formlabs reformula sus resinas periódicamente. Cada versión tiene su propio código de formulación, compatibilidad y ajustes de impresión.",
+    "items": [
+     "Las resinas de uso general para la generación Form 4 son la versión V5 (por ejemplo, Grey Resin V5, código FLGPGR05, disponible desde abril de 2024 con la razón «Form 4 generation»). Según el historial de versiones, V5 no se puede mezclar con versiones anteriores [oficial]",
+     "Algunas versiones nuevas solo se admiten en la generación más reciente; por ejemplo, Tough 1500 Resin V2 solo es compatible con la generación Form 4, y Tough 1500 Resin V1.1 se retiró de la Form 4 el 31/12/2025 [oficial]",
+     "Otros retiros programados en la Form 4/B/L: Tough 2000 Resin V1.1 y Durable Resin V2.1 (31/08/2026; reemplazos Tough 2000 Resin V2 y Tough 1000 Resin V1), Flexible 80A Resin V1.1 (31/12/2026; reemplazo Flexible 80A Resin V2) [oficial]",
+     "En PreForm, en Job Setup › Choose Material, pase el cursor sobre el material para ver las versiones disponibles para la impresora seleccionada [oficial]",
+     "Ajustes de impresión: «Default» (predeterminado y validado), «Beta» (no totalmente validado; puede no ser consistente) y «Legacy» (el Default anterior, útil para compatibilidad con trabajos antiguos) [oficial]",
+     "Cada ajuste lleva una versión Major.Minor: un cambio mayor implica mejoras en fiabilidad, soportes o tiempo y puede requerir revalidar el flujo de trabajo; uno menor es un cambio pequeño [oficial]",
+     "Registre la versión de resina y la versión del ajuste de impresión de cada trabajo crítico para poder repetir resultados [ACP]",
+     "No mezcle resinas distintas (por ejemplo, Clear y Black): los ajustes de impresión se calculan para las propiedades, el color y el curado de cada resina [oficial]"
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-version-history/",
+     "https://formlabs.com/global/support/What-happens-when-Formlabs-retires-a-material-formulation/",
+     "https://formlabs.com/global/support/Selecting-a-material-in-PreForm/",
+     "https://formlabs.com/global/support/Choosing-the-Right-Material/"
+    ]
+   },
+   {
+    "id": "9.3",
+    "t": "Alturas de capa disponibles en la Form 4",
+    "p": "La Form 4 admite capas de 25 a 200 µm, pero la disponibilidad real depende de cada material. La tabla recoge los valores oficiales para Form 4/4B.",
+    "items": [
+     "Rango de la impresora: 25–200 µm; la disponibilidad por material se confirma en la tabla de compatibilidad de materiales [oficial]",
+     "Formlabs ajusta habitualmente los perfiles a 100 µm y 50 µm porque cubren la mayoría de las necesidades; otras alturas solo existen cuando el material las incluye [oficial]",
+     "Capas más gruesas reducen el tiempo de impresión; capas más finas mejoran el acabado y el detalle en Z [oficial]",
+     "Crear alturas de capa nuevas con el Print Settings Editor es una tarea avanzada que exige reajustar casi todos los demás parámetros (véase el capítulo 14) [oficial]",
+     "Para trabajos institucionales use solo alturas de capa con ajuste oficial «Default» salvo autorización técnica [ACP]"
+    ],
+    "tabla": {
+     "cab": [
+      "Material (versión)",
+      "Alturas de capa en Form 4/4B (µm)",
+      "Vida útil recomendada"
+     ],
+     "filas": [
+      [
+       "Grey Resin V5",
+       "25, 50, 100",
+       "24 meses"
+      ],
+      [
+       "Black Resin V5",
+       "25, 50, 100",
+       "24 meses"
+      ],
+      [
+       "Clear Resin V5",
+       "25, 50, 100",
+       "24 meses"
+      ],
+      [
+       "White Resin V5",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Fast Model Resin",
+       "100, 160, 200",
+       "24 meses"
+      ],
+      [
+       "Precision Model Resin",
+       "25, 50",
+       "24 meses"
+      ],
+      [
+       "Tough 1000 Resin",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Tough 1500 Resin V2",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Tough 2000 Resin V2",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Durable Resin V2.1",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Rigid 4000 Resin",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Rigid 10K Resin V1.1",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "High Temp Resin",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Flame Retardant Resin",
+       "50, 100",
+       "18 meses"
+      ],
+      [
+       "ESD Resin",
+       "50, 100",
+       "24 meses"
+      ],
+      [
+       "Flexible 80A Resin (V1.1 y V2)",
+       "100",
+       "24 meses"
+      ],
+      [
+       "Flexible 50A Resin",
+       "100",
+       "24 meses"
+      ],
+      [
+       "Silicone 40A Resin",
+       "100",
+       "24 meses"
+      ],
+      [
+       "Castable Wax Resin",
+       "25, 50",
+       "24 meses"
+      ],
+      [
+       "Clear Cast Resin",
+       "50, 100",
+       "no indicada [verificar]"
+      ],
+      [
+       "True Cast Resin",
+       "25, 50",
+       "no indicada [verificar]"
+      ],
+      [
+       "Alumina 4N Resin",
+       "50",
+       "3 meses a temperatura ambiente"
+      ],
+      [
+       "Color Resin",
+       "100",
+       "24 meses"
+      ]
+     ],
+     "nota": "Fuente: Choosing the right resin (Formlabs). Los valores pueden cambiar con nuevas versiones de PreForm: confirme en Job Setup."
+    },
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Choosing-the-Right-Material/",
+     "https://formlabs.com/global/support/Creating-a-new-layer-thickness-with-the-Print-Settings-Editor-SLA/"
+    ]
+   },
+   {
+    "id": "9.4",
+    "t": "Atención especial: Grey Resin V5 y Flame Retardant Resin",
+    "p": "Ambas resinas son de uso frecuente en ingeniería. No asuma que las formulaciones o los datos obtenidos en impresoras anteriores son válidos para la Form 4.",
+    "items": [
+     "Grey Resin V5 es la formulación de Grey para la generación Form 4 (FLGPGR05, abril de 2024); no debe mezclarse con Grey V4 ni con Grey V4.1, que corresponden a la Form 3 y anteriores [oficial]",
+     "Los datos de la TDS de Grey Resin V5 se obtuvieron en una Form 4 con ajustes de 100 µm, lavado en Form Wash con IPA ≥99 % y poscurado en Form Cure; las condiciones exactas figuran en la TDS [TDS]",
+     "Las especificaciones de diseño de la Form 4 (paredes mínimas, orificios, holguras) se desarrollaron con Grey Resin V5 a 50 µm en una Form 4 [oficial]",
+     "Flame Retardant Resin (FLFRGR01, mayo de 2023) es compatible con Form 4/4B a 50 y 100 µm y tiene una vida útil de 18 meses [oficial]",
+     "La clasificación UL 94 V-0 de la TDS de Flame Retardant se obtuvo con probetas impresas en Form 3/Form 3+ y la TDS la declara válida para Form 3, 3+, 3B, 3B+, 3L y 3BL; la TDS descargada no menciona la Form 4 [verificar]",
+     "Las propiedades frente al fuego dependen de respetar las condiciones de impresión, lavado y poscurado documentadas en la TDS; cualquier cambio invalida la referencia [TDS]",
+     "Agite el cartucho de Flame Retardant vigorosamente, girándolo, durante al menos dos minutos antes de imprimir; si han pasado más de dos semanas desde la última impresión, agítelo dos minutos y remueva la resina del tanque. Una mezcla insuficiente puede afectar a las propiedades ignífugas [oficial]",
+     "No declare piezas de Flame Retardant impresas en la Form 4 como conformes con UL 94 o FAR 25.853 sin confirmación escrita de Formlabs o ensayo propio acreditado [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "La certificación de resistencia al fuego indicada en la TDS de Flame Retardant Resin se obtuvo en impresoras Form 3. No la extrapole a la Form 4 sin verificación documental [verificar]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/44/1d/441d6099-b066-4a4a-ac91-97a91480be3b/flame-retardant-resin.jpg",
+      "desc": "Taladrado de una pieza impresa en Flame Retardant Resin",
+      "fuente": "https://formlabs.com/global/support/Using-Flame-Retardant-Resin/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-version-history/",
+     "https://formlabs.com/global/support/Using-Flame-Retardant-Resin/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/",
+     "https://formlabs.com/global/support/Choosing-the-Right-Material/"
+    ]
+   },
+   {
+    "id": "9.5",
+    "t": "Vida útil, número de lote y almacenamiento de la resina",
+    "items": [
+     "La vida útil (shelf life) es el periodo en que la resina del cartucho funciona según lo previsto; la mayoría de las resinas tiene 24 meses. Pasado ese plazo disminuye su fotorreactividad y pueden fallar las impresiones [oficial]",
+     "Los cartuchos comprados a Formlabs se envían con al menos el 25 % de su vida útil restante (por ejemplo, una resina de 24 meses puede enviarse hasta seis meses antes de su vencimiento) [oficial]",
+     "El número de lote indica la fecha de fabricación en formato AAAAMMDD; algunos cartuchos llevan una etiqueta con la fecha de vencimiento en formato AAAA-MM [oficial]",
+     "Almacene la resina según la SDS, lejos de la luz solar directa, en un lugar seco, fresco y ventilado; para mejor rendimiento, entre 10 y 25 °C [oficial]",
+     "Una congelación breve (por ejemplo, durante el transporte) no suele afectar a la vida útil: descongele y agite bien el cartucho antes de usarlo. Las temperaturas altas reducen la vida útil [oficial]",
+     "Antes de imprimir, revise si la resina muestra signos de vencimiento, como viscosidad anormalmente alta o grumos [oficial]",
+     "Para almacenamiento prolongado fuera del tanque use envases opacos de boca ancha de HDPE o polipropileno; otros materiales pueden tener fugas [oficial]",
+     "Rotule cada envase con material, versión, lote y fecha, y aplique el principio «primero en vencer, primero en usar» [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/3e/f0/3ef0a893-59dc-4c7d-a0f3-d9ae414603ae/f4-cartridge-lot.jpg",
+      "desc": "Ubicación del número de lote en un cartucho de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-Care/",
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/",
+     "https://formlabs.com/global/support/Choosing-the-Right-Material/"
+    ]
+   },
+   {
+    "id": "9.6",
+    "t": "Manejo seguro de la resina líquida",
+    "items": [
+     "La SDS es la fuente principal de información sobre seguridad y manejo de cada material [oficial]",
+     "Use guantes químicamente resistentes de nitrilo o neopreno (no de látex) al manipular resina líquida, componentes de la impresora o piezas sin lavar [oficial]",
+     "Para retirar resina de la piel, lave con abundante agua y jabón; no use alcohol, desinfectante de manos ni otros disolventes [oficial]",
+     "La SDS de Grey Resin V5 indica usar guantes, ropa y protección ocular (gafas de seguridad) [SDS]",
+     "Salvo que se indique lo contrario, las resinas Formlabs no están aprobadas para contacto con alimentos ni para uso médico en el cuerpo humano. No ingiera resina líquida ni sólida [oficial]",
+     "No coma, beba ni fume en el área de impresión [oficial]",
+     "En emergencias, consulte la SDS y busque atención médica; Formlabs indica el servicio ChemTel (+01-813-248-0585) para ayuda de 24 horas en la interpretación de la SDS [oficial]",
+     "Para el detalle de primeros auxilios, EPP y derrames, consulte el capítulo 2 y el capítulo 30 [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "La resina puede causar irritación o reacción alérgica en la piel. Nunca limpie la piel con IPA: use agua y jabón [SDS]"
+     }
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-Care/"
+    ]
+   },
+   {
+    "id": "9.7",
+    "t": "Contaminación cruzada y cambio de material",
+    "items": [
+     "Use un tanque distinto para cada tipo de resina; limpiar un tanque para cambiar de resina puede causar contaminación y fallos [oficial]",
+     "Use un mezclador por tanque. Si traslada un mezclador a un tanque de otro material, lávelo antes con disolvente limpio (por ejemplo, en Form Wash) durante 5–10 minutos; pasar mezcladores entre resinas opacas y transparentes puede contaminar el color [oficial]",
+     "No vierta resina del tanque en el cartucho: puede contaminar la resina del cartucho [oficial]",
+     "Con materiales para aplicaciones biocompatibles se exigen accesorios dedicados (tanque, plataforma y equipo de acabado); no aplica a la Form 4, pero sí si la unidad convive con una Form 4B [oficial]",
+     "Reprogramar un tanque para otra resina exige vaciarlo y limpiarlo por completo; mezclar tipos de resina en un tanque puede dañarlo o afectar a las impresiones (véase 11.9) [oficial]",
+     "Identifique físicamente cada tanque, mezclador y envase con el material y la versión [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "cambiar-resina"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-Care/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Reprogramming-a-resin-tank-Form-4-generation/",
+     "https://formlabs.com/global/support/Choosing-the-Right-Material/"
+    ]
+   },
+   {
+    "id": "9.8",
+    "t": "Filtrado de resina",
+    "p": "El filtrado retira contaminación y partículas pequeñas de resina parcialmente curada.",
+    "items": [
+     "Filtre la resina del tanque si una impresión falló total o parcialmente, si hay capas o trozos curados adheridos al fondo, si se ven partículas o al reemplazar el tanque [oficial]",
+     "Material (de terceros): filtro de pintura o aceite de malla fina o de 190 micras, espátula de plástico con esquinas redondeadas, recipiente de plástico opaco, guantes de nitrilo y soporte de anillo [oficial]",
+     "Procedimiento: suspenda el filtro sobre el recipiente en el soporte; retire el tanque con guantes, saque el mezclador y déjelo sobre una superficie protegida; sujete el tanque por el borde sin tocar la película; incline el tanque con el pico sobre el filtro y vierta [oficial]",
+     "Arrastre la resina hacia el pico con suavidad; en los tanques Form 4 tenga extremo cuidado de no rayar, perforar ni deformar la película con la herramienta [oficial]",
+     "Cuando toda la resina haya pasado, viértala de nuevo en el tanque; nunca en el cartucho [oficial]",
+     "Deseche filtros, guantes y restos según la sección 13 de la SDS y la normativa local; la resina líquida o parcialmente curada puede considerarse residuo peligroso [SDS]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/08/96/0896188b-ee74-4039-9891-30960f2e6a33/filtering-resin-supplies.jpg",
+      "desc": "Materiales para filtrar resina: recipiente opaco con soporte de anillo y filtro de pintura, toallas y espátula de esquinas redondeadas",
+      "fuente": "https://formlabs.com/global/support/Resin-Filtration/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-Filtration/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "9.9",
+    "t": "Open Material Mode (materiales de terceros)",
+    "p": "Open Material Mode permite imprimir cualquier resina fotopolimérica de 405 nm. Es una licencia de pago único por impresora y su uso cambia el comportamiento de seguridad de la máquina.",
+    "items": [
+     "Requisitos en la Form 4: firmware 1.6.0 o posterior y PreForm 3.38.1 o posterior; código de activación incluido en el correo de compra [oficial]",
+     "Activación: Settings › General › Advanced capabilities › Activate new capability; la impresora debe conectarse a internet durante la activación (no después) [oficial]",
+     "Los trabajos se preparan con un ajuste personalizado del Print Settings Editor con el conmutador «Open Material» activado, y en Job Setup se elige «Open Material» [oficial]",
+     "En este modo la impresora no dispensa resina del cartucho, no detecta el nivel de resina ni avisa de sobrellenado, desactiva la comprobación de coincidencia tanque/cartucho y no emite avisos de vida útil del tanque [oficial]",
+     "Use un tanque dedicado y vierta la resina manualmente sin superar la línea de llenado máximo; vigile el nivel durante la impresión [oficial]",
+     "Según la resina, la vida útil del tanque puede acortarse y el rendimiento degradarse hasta causar fallos del tanque y daños en la impresora; el usuario es responsable de vigilarlo [oficial]",
+     "Criterios de aptitud: curado a 405 nm (lo más importante); Formlabs ha impreso resinas entre 100 y 30 000 cP; un módulo de 1500 MPa o más suele imprimirse con facilidad; partículas mayores que la altura de capa pueden dañar la película [oficial]",
+     "La impresora calienta la resina; con resinas de terceros pueden evaporarse componentes volátiles: asegure ventilación y lea la SDS del fabricante [oficial]",
+     "Uso en la ACP: solo con autorización escrita del responsable técnico y de seguridad, con la SDS del material archivada y la activación de red aprobada por seguridad informática [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "Formlabs advierte que el uso del Print Settings Editor o de materiales de terceros conlleva riesgos, incluido el daño a la impresora [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/7a/42/7a4292d4-fa9e-4c32-9b6b-42baf3e7b089/f4-omm-settings-general.png",
+      "desc": "Pantalla Settings › General de una impresora de la generación Form 4",
+      "fuente": "https://formlabs.com/global/support/Setting-up-Open-Material-Mode/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/27/1a/271a5b81-5725-45e1-b1c2-b9c0a30fa727/f4-omm-activated.png",
+      "desc": "Mensaje «Open Material Mode activated» en la pantalla de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Setting-up-Open-Material-Mode/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-Open-Material-Mode/",
+     "https://formlabs.com/global/support/Printing-with-Open-Material-Mode/",
+     "https://formlabs.com/global/support/Determining-if-your-material-will-work-on-a-Formlabs-SLA-printer-with-Open-Material-Mode/",
+     "https://formlabs.com/global/support/Using-the-Print-Settings-Editor/"
+    ]
+   },
+   {
+    "id": "9.10",
+    "t": "Propiedades de referencia y fichas técnicas",
+    "items": [
+     "Para elegir material, combine la TDS de la resina con los artículos oficiales de propiedades mecánicas, térmicas, eléctricas, ópticas y de densidad [oficial]",
+     "Densidad de Grey Resin V5: 1,11 g/cm³ en estado líquido y 1,21 g/cm³ poscurada [oficial]",
+     "Dureza Shore D de Clear, Black, White y Grey V5: 80 D; ojo: estas probetas se imprimieron en una Form 3 [oficial]",
+     "Los artículos de propiedades incluyen resistividad y rigidez dieléctrica (ASTM D257, D149), índice de refracción, conductividad térmica, CTE y temperatura de transición vítrea para resinas seleccionadas [oficial]",
+     "Las propiedades varían según geometría, orientación, ajustes de impresión, temperatura y poscurado; los valores de TDS son de referencia, no garantías de diseño [TDS]",
+     "Compruebe siempre en qué impresora se obtuvo cada dato; muchos artículos de propiedades usan muestras de Form 3 [verificar]",
+     "Para piezas funcionales críticas, valide con ensayos propios en las condiciones reales de uso [ACP]"
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Density-of-selected-Formlabs-SLA-resins/",
+     "https://formlabs.com/global/support/Mechanical-properties-of-selected-Formlabs-SLA-resins/",
+     "https://formlabs.com/global/support/Thermal-properties-of-selected-Formlabs-SLA-resins/",
+     "https://formlabs.com/global/support/Electrical-properties-of-selected-Formlabs-SLA-resins/",
+     "https://formlabs.com/global/support/Optical-properties-of-selected-Formlabs-SLA-resins/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 10,
+  "id": "cartuchos",
+  "icon": "cartridge",
+  "nivel": "Operador capacitado",
+  "titulo": "Cartuchos de resina",
+  "resumen": "Identificación, preparación, colocación, retiro, almacenamiento y eliminación de los cartuchos Resin Cartridge V2 de la Form 4, con la solución de los problemas de dispensado documentados por Formlabs.",
+  "secciones": [
+   {
+    "id": "10.1",
+    "t": "Descripción e identificación del cartucho",
+    "items": [
+     "La Form 4 usa un único cartucho del tipo Resin Cartridge V2 [oficial]",
+     "Cada cartucho contiene y puede dispensar de forma fiable un litro de resina [oficial]",
+     "Los cartuchos de la generación Form 4 no usan chip de identificación (ID chip): llevan una etiqueta RFID que no requiere mantenimiento y que la impresora lee para reconocer el material [oficial]",
+     "Una celda de carga en el alojamiento (Resin Cartridge Load Cell) mide el nivel exacto de resina del cartucho; por eso el cartucho debe quedar suelto en su ranura [oficial]",
+     "El rediseño de la válvula llena un tanque vacío en 2–8 minutos con la mayoría de las resinas (5–10 veces más rápido que en la Form 3); el cuerpo usa 63 % menos plástico y ocupa 30 % menos espacio [oficial]",
+     "Partes que debe reconocer el operador: asa, tapa de ventilación (vent cap), válvula de mordida (bite valve) de goma en la parte inferior, cubierta naranja de la válvula y etiqueta con el número de lote [oficial]",
+     "El número de lote (AAAAMMDD) identifica la fecha de fabricación; inclúyalo siempre al contactar con soporte por un problema con el cartucho [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f9/3d/f93dd5de-2454-4189-a3f1-dac773f23794/f4-qsg-printer-components.png",
+      "desc": "Componentes de la Form 4; el cartucho de resina se inserta en la parte posterior superior",
+      "fuente": "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/3e/f0/3ef0a893-59dc-4c7d-a0f3-d9ae414603ae/f4-cartridge-lot.jpg",
+      "desc": "Número de lote en la etiqueta de un cartucho de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/"
+     }
+    ],
+    "guias": [
+     "instalar-cartucho"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/"
+    ]
+   },
+   {
+    "id": "10.2",
+    "t": "Compatibilidad, vencimiento y verificación previa",
+    "items": [
+     "La resina del cartucho debe coincidir con la del trabajo y con la del tanque, incluido el número de versión; si no coincide, la impresora muestra «Error 1.6.27: Cartridge mismatch» [oficial]",
+     "Con Color Resin, si el color del cartucho no coincide con el del trabajo aparece «Error 1.22.2: Cartridge color mismatch» [oficial]",
+     "Un cartucho de resina para uso biocompatible no funciona en una Form 4 («Error 1.227.1»); está destinado a la Form 4B [oficial]",
+     "Antes de usar el cartucho, compruebe que la resina no haya superado su vida útil (24 meses en la mayoría de las resinas; la fecha de producción está en la etiqueta inferior) [oficial]",
+     "Inspeccione el cartucho en busca de fugas, en especial alrededor de la falda y de la válvula de goma; no use un cartucho con fugas [oficial]",
+     "Verifique que la válvula de mordida no esté dañada, floja ni ausente; si lo está, deje de usar el cartucho de inmediato [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "AVISO",
+      "txt": "No retire la válvula de goma del fondo del cartucho ni la pinche con objetos afilados. Sin ella, la resina fluye sin control y causa daños graves a la máquina no cubiertos por la garantía [oficial]"
+     }
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/",
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/"
+    ]
+   },
+   {
+    "id": "10.3",
+    "t": "Preparación, agitado y colocación",
+    "items": [
+     "Agite el cartucho para mezclar bien la resina antes de insertarlo [oficial]",
+     "Algunas resinas exigen más: Flame Retardant, al menos dos minutos girándolo; Precision Model contiene pigmentos que sedimentan y requiere agitado vigoroso antes de cada impresión; Color Resin debe agitarse semanalmente durante el almacenamiento; Castable Wax, Rigid 10K y ESD requieren agitar el cartucho y remover la resina del tanque [oficial]",
+     "Alinee el cartucho con la abertura posterior de la impresora y bájelo hasta que su parte superior quede al nivel de la parte superior de la impresora; debe quedar suelto en la ranura para que la celda de carga mida bien [oficial]",
+     "Con la impresora encendida, la pantalla muestra un mensaje y suena una notificación al detectar el cartucho [oficial]",
+     "Presione la tapa de ventilación para abrirla antes de iniciar la impresión; con la tapa cerrada el tanque no se llena correctamente [oficial]",
+     "La notificación «Cartridge inserted» recuerda abrir la tapa; Formlabs recomienda desactivarla solo si el operador abre la tapa sistemáticamente [oficial]"
+    ],
+    "imgs": [],
+    "guias": [
+     "instalar-cartucho"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Using-Flame-Retardant-Resin/",
+     "https://formlabs.com/global/support/Resin-Care/",
+     "https://formlabs.com/global/support/Using-Color-Resin/",
+     "https://formlabs.com/global/support/Using-Castable-Wax-Resin/",
+     "https://formlabs.com/global/support/Using-Rigid-10k-Resin/",
+     "https://formlabs.com/global/support/Using-ESD-Resin/",
+     "https://formlabs.com/global/support/Controlling-printer-notifications-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "10.4",
+    "t": "Retiro, almacenamiento y cambio de material",
+    "items": [
+     "Retire el cartucho después de imprimir: no lo guarde dentro de la impresora, porque puede provocar fugas y derrames [oficial]",
+     "Para retirarlo: cierre la tapa de ventilación presionándola y levante el cartucho por el asa [oficial]",
+     "Retire el cartucho antes que el tanque, para que las gotas caigan en el pico del tanque y no en el colector de goteo ni en la impresora [oficial]",
+     "Almacene los cartuchos en posición vertical, lejos de la luz solar directa, en un área ventilada y con la tapa de ventilación cerrada; considere volver a colocar la cubierta naranja de la válvula [oficial]",
+     "Revise periódicamente la zona de almacenamiento en busca de fugas; limpie la resina derramada fuera de la impresora con agua y jabón [oficial]",
+     "Para cambiar de material, retire el cartucho y el tanque y coloque el par cartucho/tanque del nuevo material; no limpie ni reutilice el mismo tanque para otra resina salvo reprogramación justificada [oficial]",
+     "Asigne un estante rotulado por material y versión, con bandeja de contención [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "cambiar-resina"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/",
+     "https://formlabs.com/global/support/Resin-Care/"
+    ]
+   },
+   {
+    "id": "10.5",
+    "t": "Válvula de mordida y resina que no fluye",
+    "p": "Cuando la impresora debe dispensar, el brazo dispensador aprieta la válvula de mordida para que la resina fluya al tanque. La resina puede curarse sobre la válvula y bloquearla.",
+    "items": [
+     "Síntoma típico: la impresora permanece mucho tiempo en la fase «Filling» (llenado) sin dispensar resina [oficial]",
+     "Compruebe primero que la tapa de ventilación esté abierta [oficial]",
+     "Para abrir una válvula sellada: cierre la tapa, retire el cartucho, póngalo boca abajo y apriete la válvula varias veces contra la carcasa hasta que se abra [oficial]",
+     "Si no se abre, presione con cuidado la abertura con la esquina redondeada de una espátula de plástico o un objeto similar; si sigue cerrada, contacte con soporte y envíe fotos del sello [oficial]",
+     "«Error 1.9.23: Cartridge is dispensing slowly»: las resinas recientes de la familia Tough hacen que la válvula se hinche con el tiempo; imprima e instale el calce (shim) oficial, agite el cartucho y compruebe que el entorno esté entre 18 y 28 °C [oficial]",
+     "«Error 1.9.7: Printing paused due to low resin»: compruebe que el cartucho no esté vacío, que la tapa esté abierta y que la válvula se abra al apretarla [oficial]",
+     "La impresora puede dispensar lentamente o no dispensar sin mostrar error; aplique los mismos pasos aunque no haya mensaje [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/25/0b/250b2986-4038-426e-9c88-6b70fc6a7d86/f4-resin-cartridge-bite-valve-gif.gif",
+      "desc": "Apertura manual de la válvula de mordida de un cartucho Form 4",
+      "fuente": "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/82/5c/825c9a63-6513-4181-9a4a-94c7d07232d0/tough-shim-printed.jpg",
+      "desc": "Calce impreso para cartuchos de la familia Tough",
+      "fuente": "https://formlabs.com/global/support/Using-Tough-1500-Resin/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Using-Tough-1500-Resin/"
+    ]
+   },
+   {
+    "id": "10.6",
+    "t": "Cartucho vacío, no detectado, con fuga o con aviso de revisión",
+    "tabla": {
+     "cab": [
+      "Mensaje o síntoma",
+      "Significado",
+      "Acción oficial"
+     ],
+     "filas": [
+      [
+       "Error 1.9.22: Cartridge is empty",
+       "No queda resina en el cartucho",
+       "Deseche el cartucho y continúe con uno nuevo; si no está vacío, pruebe otro cartucho, reinicie y actualice el firmware"
+      ],
+      [
+       "Error 1.6.28: Cartridge has exceeded limit",
+       "Ya se dispensó el litro completo",
+       "Sustituya el cartucho y reinicie la impresión"
+      ],
+      [
+       "Error 1.6.2: Cartridge is missing",
+       "Se retiró el cartucho durante la impresión; puede continuar un tiempo con la resina del tanque",
+       "Reinserte el cartucho; si persiste, reinicie, actualice el firmware y pruebe otro cartucho"
+      ],
+      [
+       "Error 1.6.3: Printing paused because of missing cartridge",
+       "La impresión se pausó por falta de cartucho",
+       "Reinserte el cartucho para continuar"
+      ],
+      [
+       "Error 1.227.5: Cartridge check recommended",
+       "Cartucho de la familia Tough tras 50 ciclos de dispensado; la válvula puede hincharse",
+       "Vierta resina del cartucho al tanque hasta la línea máxima; si el lote es anterior a 20251022, deje de usarlo y contacte con soporte"
+      ],
+      [
+       "Fuga de resina",
+       "Daño del cartucho o de la válvula",
+       "No lo use; colóquelo en una bolsa de plástico y contacte con soporte o el distribuidor"
+      ],
+      [
+       "Cartucho no detectado",
+       "Problema de lectura RFID",
+       "Contacte con soporte; reasentar el cable RFID o cambiar la placa RFID es una reparación [tecnico]"
+      ]
+     ],
+     "nota": "Fuentes: Form 4 generation error messages; Schedule of maintenance (Form 4 generation); Resin cartridge maintenance and storage."
+    },
+    "items": [
+     "Los lotes 20251022 y posteriores incluyen un cambio de hardware que impide que la válvula se desprenda; en esos cartuchos el dispensado puede ser lento, pero no hay riesgo de derrame [oficial]",
+     "No instale el calce en cartuchos con lote anterior a 20251022: úselos con normalidad hasta el aviso 1.227.5 y luego siga el procedimiento oficial [oficial]",
+     "Las reparaciones de la placa RFID o del suelo del cartucho (cartridge floor) siguen guías de reparación y quedan reservadas a personal autorizado [tecnico]",
+     "Registre en la bitácora cada aviso de cartucho con su número de lote [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/b9/1e/b91ef702-b10d-4b00-8b1c-6b33c85cb677/tough-shim-clip-1.jpg",
+      "desc": "Instalación del calce en la válvula de un cartucho de la familia Tough",
+      "fuente": "https://formlabs.com/global/support/Using-Tough-1500-Resin/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Using-Tough-1500-Resin/"
+    ]
+   },
+   {
+    "id": "10.7",
+    "t": "Por qué no se rellenan los cartuchos",
+    "items": [
+     "La impresora estima la resina restante según lo que ha dispensado; cuando el cartucho ha dispensado un litro, lo considera vacío aunque se rellene [oficial]",
+     "Si queda poca resina en un cartucho, no la vierta en otro cartucho nuevo: puede contaminarlo con partículas o trozos curados [oficial]",
+     "Vierta el remanente en un tanque del mismo material; puede desenroscar la tapa de ventilación y sostener el cartucho boca abajo sobre el tanque para vaciarlo [oficial]",
+     "No vierta resina del tanque de vuelta al cartucho [oficial]",
+     "No rellene, modifique ni reutilice cartuchos fuera de las instrucciones oficiales [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "AVISO",
+      "txt": "No supere la línea de llenado máximo del tanque al verter manualmente: el sobrellenado puede provocar derrames [oficial]"
+     }
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Why-can-t-I-refill-a-resin-cartridge/",
+     "https://formlabs.com/global/support/Reprogramming-a-resin-tank-Form-4-generation/",
+     "https://formlabs.com/global/support/Priming-and-inserting-a-resin-tank-for-the-first-time/"
+    ]
+   },
+   {
+    "id": "10.8",
+    "t": "Eliminación de cartuchos",
+    "items": [
+     "Deseche el cartucho cuando la resina haya vencido o cuando esté desgastado, dañado o inutilizable [oficial]",
+     "Póngase guantes de nitrilo nuevos y retire el cartucho de la impresora [oficial]",
+     "Si no está vacío, desenrosque la tapa y déjelo boca abajo escurriendo en un recipiente opaco dedicado; la resina escurrida se gestiona como residuo según la normativa (véase capítulo 30) [oficial]",
+     "Fuera de Estados Unidos, Formlabs indica enjuagar el cartucho tres veces con disolvente limpio y añadir el disolvente usado al flujo de residuos químicos [oficial]",
+     "No vierta resina líquida o parcialmente curada, ni disolvente con resina disuelta, por desagües ni con la basura doméstica [oficial]",
+     "Las etiquetas RFID de los cartuchos Form 4 no están cubiertas por la directiva europea RAEE y no requieren separarse del cartucho [oficial]",
+     "En la ACP, entregue cartuchos vacíos, enjuagues y disolvente usado según el procedimiento institucional de residuos y la normativa panameña aplicable [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "La resina líquida (pura, disuelta en disolvente o parcialmente curada) puede clasificarse como residuo peligroso. Consulte la SDS y a la autoridad local [SDS]"
+     }
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Disposing-of-resin-cartridges/",
+     "https://formlabs.com/global/support/Resin-Care/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 11,
+  "id": "tanque",
+  "icon": "tank",
+  "nivel": "Operador capacitado",
+  "titulo": "Tanque de resina",
+  "resumen": "El Form 4 Resin Tank contiene la resina y aporta la película flexible sobre la que cura cada capa. De su estado dependen la calidad y la seguridad de la impresión: aquí se explican su estructura, el primer uso, la inspección, los daños, la limpieza permitida, los criterios oficiales de sustitución, la reprogramación y la eliminación.",
+  "secciones": [
+   {
+    "id": "11.1",
+    "t": "Qué es el Form 4 Resin Tank y cómo está construido",
+    "p": "El tanque es el depósito principal de la resina después de dispensarse desde el cartucho. La luz atraviesa la película del fondo y cura la resina sobre la plataforma.",
+    "items": [
+     "Película de doble capa (dual-layer flexible film): la capa superior es químicamente inerte y elástica; la inferior es resistente y duradera para reducir rayones y perforaciones. Este diseño reduce las fuerzas de despegue [oficial]",
+     "Marco de acero estampado que mantiene la película con alta tensión [oficial]",
+     "Dos bandas de desgaste (wear strips) montadas sobre la película a lo largo de los bordes: protegen la película del mezclador [oficial]",
+     "Tapa integrada, diseño apilable, pestillos sencillos, pico vertedor y volumen sobredimensionado para proteger contra derrames accidentales [oficial]",
+     "Etiqueta RFID que la impresora lee para conocer el identificador único del tanque y el tipo de resina [oficial]",
+     "Líneas de llenado mínimo y máximo impresas en el tanque; al llenar a mano no supere la línea máxima [oficial]",
+     "La capacidad volumétrica del tanque no figura en las fuentes consultadas [verificar]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/b7/85/b785973f-926c-4e36-a216-2387a7962130/f4-resin-tank-with-mixer.png",
+      "desc": "Tanque de resina de la Form 4 con el mezclador colocado",
+      "fuente": "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f1/b8/f1b8859b-9c5f-412d-90ae-20e37ea62796/f4-resin-tank-wear-strips-1-annotated.jpg",
+      "desc": "Puntos de montaje de una banda de desgaste en el tanque de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "inspeccionar-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Disposing-of-resin-tanks/",
+     "https://formlabs.com/global/support/Priming-and-inserting-a-resin-tank-for-the-first-time/",
+     "https://formlabs.com/global/3d-printers/form-4/"
+    ]
+   },
+   {
+    "id": "11.2",
+    "t": "Compatibilidad, identificación y programación automática",
+    "items": [
+     "Use el Form 4 Resin Tank, que la tienda lista como compatible con las resinas de la Form 4; los tanques de Form 3 y Form 4L no son intercambiables [oficial]",
+     "Al insertar un tanque nuevo, la impresora lo programa automáticamente para la resina del cartucho insertado [oficial]",
+     "«Error 1.6.10: Incorrect tank is inserted»: la resina del tanque no coincide con la del trabajo; sustituya el tanque por uno que coincida. Pulsar «Ignore» reprograma el tanque (véase 11.9) [oficial]",
+     "«Error 1.6.33: Unrecognized tank inserted»: reinicie, actualice el firmware y pruebe otro tanque; si persiste, la revisión de la placa RFID es una reparación [tecnico]",
+     "En Open Material Mode use un tanque dedicado; la impresora lo programa para materiales abiertos [oficial]",
+     "Dashboard registra los tanques usados con cada impresora y permite nombrarlos individualmente [oficial]"
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Priming-and-inserting-a-resin-tank-for-the-first-time/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Printing-with-Open-Material-Mode/",
+     "https://formlabs.com/global/support/Managing-Materials-with-Dashboard/"
+    ]
+   },
+   {
+    "id": "11.3",
+    "t": "Primer uso: instalación y cebado del tanque",
+    "items": [
+     "Abra la cubierta, retire todo el embalaje del tanque y quite la tapa del tanque [oficial]",
+     "Con el pico del tanque hacia el fondo de la impresora (alejado de usted), coloque el tanque plano entre los pestillos azules [oficial]",
+     "Presione los laterales del tanque con los pulgares y cierre las dos manijas de los pestillos [oficial]",
+     "Inserte el mezclador y bloquéelo (capítulo 12); el tanque nuevo se programa automáticamente al material del cartucho [oficial]",
+     "Cebado manual opcional: para reducir el tiempo del primer llenado, desenrosque la tapa del cartucho y vierta resina suficiente para cubrir la película, sin superar la línea máxima [oficial]",
+     "Si el tanque se sobrellena aparece «Error 1.9.5: Tank is overfilled with resin»; retire pequeñas cantidades con una jeringa o vaso desechable y viértalas en otro recipiente [oficial]",
+     "Escriba en la etiqueta del tanque el material, la versión y la fecha de primer uso [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "AVISO",
+      "txt": "Sobrellenar el tanque puede provocar derrames de resina [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/df/95/df95f0c0-bafa-4844-b275-4664a5ab1d35/f4-tank-instered.png",
+      "desc": "Pantalla de confirmación de tanque insertado en la Form 4",
+      "fuente": "https://formlabs.com/global/support/Starting-a-remote-print/"
+     }
+    ],
+    "guias": [
+     "instalar-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Priming-and-inserting-a-resin-tank-for-the-first-time/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "11.4",
+    "t": "Manejo, retiro y almacenamiento",
+    "items": [
+     "Use guantes; retire primero el cartucho (para que gotee en el pico del tanque) y después la plataforma [oficial]",
+     "Sujete el tanque por las paredes laterales y deslícelo con suavidad hacia fuera de la impresora; no toque el fondo ni la película [oficial]",
+     "Cubra el tanque con su tapa al retirarlo; mantenga los laterales y la parte inferior libres de resina, porque el fondo apoya sobre la LPU al volver a insertarlo [oficial]",
+     "Inspeccione el tanque en busca de daños y desgaste entre impresiones y antes de guardarlo [oficial]",
+     "Para almacenamiento prolongado, vierta la resina en un envase opaco aparte (HDPE o polipropileno de boca ancha) [oficial]",
+     "Si la resina permanece varias semanas en el tanque, mézclela manualmente antes de imprimir (en resinas viscosas, con una espátula de esquinas redondeadas) [oficial]",
+     "«Error 1.6.12: Tank is not locked»: presione los laterales y cierre ambos pestillos; si persiste, revise los pestillos por daños [oficial]",
+     "Los trabajos de más de 19,0 cm de altura obligan a retirar el tanque para sacar la pieza; PreForm avisa de ello [oficial]",
+     "Guarde los tanques tapados, horizontales, apilados solo como permite su diseño, lejos de la luz solar y rotulados [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "retirar-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Disposing-of-resin-tanks/",
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/",
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-Care/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "11.5",
+    "t": "Inspección antes de imprimir",
+    "items": [
+     "Antes de cada impresión, inspeccione el tanque en busca de resina curada u otros residuos [oficial]",
+     "Use la espátula de plástico incluida para recorrer con cuidado la película y retirar residuos; si ve o nota resina curada, retírela o la siguiente impresión fallará [oficial]",
+     "Revise las bandas de desgaste para comprobar que no haya residuos atrapados bajo la película [oficial]",
+     "Compruebe que el labio del tanque, por donde se desliza el mezclador, esté limpio [oficial]",
+     "Verifique que la parte inferior del tanque esté limpia antes de insertarlo [oficial]",
+     "Tras un fallo detectado o marcado, la impresora recuerda limpiar el tanque («Clean resin tank»); con firmware reciente, también muestra el flujo de limpieza al insertar un tanque con residuos sin limpiar [oficial]",
+     "Además, el mezclador comprueba la presencia de resina curada durante la preimpresión (Mixer Debris Sensing) [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/98/3b/983be23e-04c3-463c-af9a-4c95b9511985/f4-resin-tank-remove-wear-strips-2.jpg",
+      "desc": "Retiro de una banda de desgaste del tanque de la Form 4 para inspeccionarla",
+      "fuente": "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "inspeccionar-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Controlling-printer-notifications-Form-4-and-Form-4L-generation/",
+     "https://formlabs.com/global/support/Firmware-Release-Notes/"
+    ]
+   },
+   {
+    "id": "11.6",
+    "t": "Daños y desgaste: cómo reconocerlos",
+    "p": "Cualquier rayón o residuo en la película produce defectos en las piezas, y la resina puede curarse dentro de los defectos grandes.",
+    "tabla": {
+     "cab": [
+      "Tipo",
+      "Aspecto y causa",
+      "Efecto",
+      "Acción oficial"
+     ],
+     "filas": [
+      [
+       "Impresión fallida adherida",
+       "Resina dura curada sobre la película",
+       "Fallo de la siguiente impresión",
+       "Retirar a mano con la espátula de plástico o con una lámina de limpieza"
+      ],
+      [
+       "Abolladura (denting)",
+       "La plataforma presiona piezas contra residuos previos",
+       "No debería afectar a la calidad",
+       "Si la afecta, imprimir en otra zona (Layout en PreForm) o reemplazar el tanque"
+      ],
+      [
+       "Marcas del mezclador",
+       "Rayas por residuos dentro del tanque o entre la LPU y la película",
+       "Cosmético; no debería afectar",
+       "Comprobar que las bandas de desgaste estén presentes y bien instaladas"
+      ],
+      [
+       "Ranuras y perforaciones",
+       "Herramientas afiladas, fuerza excesiva, fallos, residuos o tocar el fondo",
+       "Desvían la luz y hay riesgo de fuga",
+       "Eliminación y reemplazo inmediatos"
+      ],
+      [
+       "Rayones en la película",
+       "Limpieza con materiales distintos de paños sin pelusa",
+       "Defectos en las piezas",
+       "Limpiar solo con IPA limpio y PEC*PAD"
+      ],
+      [
+       "Cavitación",
+       "Puntos o copos de nieve de unos 1 mm por imprimir detalles pequeños en la misma zona",
+       "Afecta al acabado superficial",
+       "Mover las piezas a otra zona y alternar regiones"
+      ],
+      [
+       "Resina entre las capas de la película",
+       "Resina atrapada o curada entre las dos capas",
+       "Tanque inutilizable",
+       "Sustituir el tanque"
+      ]
+     ],
+     "nota": "Fuente: Resin tank damage and wear (Form 4 and Form 4L generation) e Inspecting and cleaning resin tanks."
+    },
+    "items": [
+     "Arrugas, cortes o desgaste de la película que afecte a la calidad también son criterios de reemplazo (véase 11.8) [oficial]",
+     "Ante cualquier duda sobre un daño, contacte con Formlabs Support con fotos [oficial]",
+     "Fotografíe cada daño y anótelo en la ficha del tanque [ACP]",
+     "Durante el funcionamiento normal el mezclador no toca la película; las rayas solo aparecen cuando residuos dentro del tanque o entre la LPU y la película la levantan [oficial]",
+     "Para prevenir la cavitación, imprima con regularidad en zonas distintas del tanque, por ejemplo con la herramienta Layout de PreForm [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/48/0f/480fd7c1-5e0d-49e5-a188-bf5877612df6/gouge-one.png",
+      "desc": "Ranura que atraviesa la película del tanque: requiere reemplazo inmediato",
+      "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f2/58/f258d1aa-2227-4f25-b824-e80fabe189b3/film-scratches.jpg",
+      "desc": "Rayones en la película causados por limpiar con materiales inadecuados",
+      "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/c3/9e/c39ec11c-0a88-453a-9bce-f04949ae0ec7/film-cavitation-1.jpg",
+      "desc": "Ejemplo de cavitación de la película (puntos de aproximadamente 1 mm)",
+      "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "identificar-tanque-danado"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "11.7",
+    "t": "Herramientas y limpieza permitidas",
+    "items": [
+     "Permitido: espátula de plástico del tanque (incluida con la impresora y en el Finish Kit), usada con su borde plano, en movimiento lateral y con fuerza mínima; no excave con las esquinas [oficial]",
+     "Prohibido: herramientas metálicas para inspeccionar el tanque o retirar resina; la espátula metálica del Finish Kit es solo para la plataforma [oficial]",
+     "Prohibido: toallas de papel u otros limpiadores abrasivos sobre la película [oficial]",
+     "Película (cara superior o inferior): vacíe la resina en un recipiente opaco, coloque el tanque sobre una superficie limpia y plana (boca abajo para la cara inferior) y limpie con un paño sin pelusa con un poco de IPA limpio hasta que no queden vetas [oficial]",
+     "Bandas de desgaste: retírelas con cuidado, límpielas con un paño no abrasivo sin pelusa con IPA, déjelas secar al aire y reinstálelas alineando los puntos centrales y encajando los extremos; el mezclador debe deslizarse libremente [oficial]",
+     "Exterior: paño sin pelusa con IPA limpio; mantenga los laterales y el fondo sin resina [oficial]",
+     "Espátula de plástico: límpiela tras cada uso con IPA y déjela secar, o lávela 5 minutos en Form Wash (más tiempo si el disolvente está muy usado) [oficial]",
+     "No permita que entre ni cure resina entre las dos capas de la película [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "AVISO",
+      "txt": "No use herramientas metálicas en el tanque de la Form 4: pueden dañar la película y provocar fallos o derrames de resina [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/05/6a/056afecd-04d0-4c7d-88b7-fe325fc41a21/f4-fk-numbered.jpg",
+      "desc": "Componentes numerados del Finish Kit de la Form 4, con la espátula de plástico para el tanque y la espátula metálica para la plataforma",
+      "fuente": "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "limpiar-tanque",
+     "retirar-impresion-fallida"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "11.8",
+    "t": "Vida útil, seguimiento del uso y criterios de sustitución",
+    "p": "No existe una vida útil universal del tanque. Formlabs da una estimación y unos criterios de estado físico.",
+    "items": [
+     "Estimación oficial: más de 75 000 capas con cualquier material Formlabs (por ejemplo, unas 190 impresiones de un modelo de 39 mm a 100 µm). Formlabs aclara que la vida exacta de cada tanque depende de las capas impresas, el desgaste físico y los daños accidentales [oficial]",
+     "Reemplace el tanque si observa perforaciones, cortes, arrugas o ranuras en la película [oficial]",
+     "Reemplace el tanque si el desgaste de la película empieza a afectar a la calidad de impresión [oficial]",
+     "Reemplace el tanque si se producen fallos inesperados solo con ese tanque [oficial]",
+     "«Error 1.6.11: Tank has exceeded lifetime» indica que el tanque superó su vida recomendada; considere reemplazarlo [oficial]",
+     "Formlabs recomienda reemplazar el mezclador de la Form 4 cada vez que se reemplaza el tanque [oficial]",
+     "Con resinas de terceros (Open Material Mode) no hay avisos automáticos de vida útil y la vida del tanque puede acortarse [oficial]",
+     "Lleve una ficha por tanque con material, fecha de primer uso, impresiones, incidentes y fotos, y revísela junto con los datos de Dashboard [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "sustituir-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Printing-with-Open-Material-Mode/"
+    ]
+   },
+   {
+    "id": "11.9",
+    "t": "Cambio de material y reprogramación del tanque",
+    "items": [
+     "Caso típico: se inició una impresión con un tanque nuevo pero con el cartucho equivocado [oficial]",
+     "Antes de reprogramar, vacíe y limpie el tanque: inspecciónelo, vierta la resina en un envase opaco apto, retire el resto con una herramienta de lados blandos y limpie bandas, película y marco [oficial]",
+     "Inserte el tanque limpio, envíe un trabajo con la resina deseada e inserte el cartucho correspondiente [oficial]",
+     "Al iniciar, la impresora muestra «Error 1.6.10: Incorrect tank inserted»; pulse «Ignore» y confirme la reprogramación [oficial]",
+     "Mezclar tipos de resina en un tanque puede dañarlo o afectar negativamente a las impresiones [oficial]",
+     "Formlabs advierte que reprogramar un tanque para resinas biocompatibles corre por cuenta y riesgo del usuario [oficial]",
+     "Reprograme solo con autorización del responsable del equipo y registre el cambio en la ficha del tanque [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "cambiar-resina"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Reprogramming-a-resin-tank-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "11.10",
+    "t": "Eliminación del tanque",
+    "items": [
+     "Deseche el tanque cuando esté dañado, haya llegado al final de su vida o no sea apto para el uso [oficial]",
+     "Con guantes nuevos de nitrilo, retire la plataforma, sujete el tanque por las paredes y deslícelo fuera [oficial]",
+     "Transfiera la resina a un tanque nuevo u otro envase; si hay residuos, fíltrela antes. No la devuelva al cartucho original [oficial]",
+     "Retire el resto de resina del tanque viejo y expóngalo al sol o a luz UV para curar el excedente [oficial]",
+     "La etiqueta RFID del tanque no requiere eliminación separada según la directiva RAEE de la UE [oficial]",
+     "Deseche el tanque según la normativa local; en la ACP, siga el procedimiento institucional de residuos peligrosos [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "La resina líquida o parcialmente curada puede considerarse residuo peligroso. Consulte la SDS y a las autoridades locales [SDS]"
+     }
+    ],
+    "imgs": [],
+    "guias": [
+     "sustituir-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Disposing-of-resin-tanks/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 12,
+  "id": "mezclador",
+  "icon": "mixer",
+  "nivel": "Operador capacitado",
+  "titulo": "Mezclador de resina",
+  "resumen": "El mezclador (resin mixer) homogeneiza la resina del tanque y detecta residuos curados. Este capítulo cubre su función, componentes, instalación, limpieza entre materiales, inspección, errores asociados y la recomendación oficial de sustituirlo junto con el tanque.",
+  "secciones": [
+   {
+    "id": "12.1",
+    "t": "Función y ubicación",
+    "items": [
+     "El mezclador mejora la consistencia de impresión al mezclar uniformemente la resina y comprobar si hay residuos [oficial]",
+     "Forma parte de los sistemas de control de la Form 4 como «Mixer Debris Sensing»: detecta resina curada en el tanque para identificar rápidamente fallos de impresión [oficial]",
+     "Se monta en el soporte del mezclador (mixer mount) de la impresora, con el cuerpo plano dentro del tanque [oficial]",
+     "Se desplaza apoyado en el labio del tanque y sobre las bandas de desgaste; en funcionamiento normal no toca la película [oficial]",
+     "Es uno de los cuatro consumibles necesarios para imprimir, junto con el cartucho, el tanque y la plataforma [oficial]",
+     "Durante la preimpresión el mezclador realiza un barrido de la plataforma para detectar residuos (Error 1.7.2 si los encuentra) [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/b7/85/b785973f-926c-4e36-a216-2387a7962130/f4-resin-tank-with-mixer.png",
+      "desc": "Mezclador colocado en el tanque de resina de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/3d-printers/form-4/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "12.2",
+    "t": "Componentes y reensamblaje",
+    "items": [
+     "El mezclador tiene dos piezas: el cuerpo (1), que va dentro del tanque, y el brazo (2), que lo une a la impresora [oficial]",
+     "Si se separan: coloque el cuerpo sobre una superficie plana con las dos muescas redondas hacia arriba [oficial]",
+     "Inserte los pernos del extremo del brazo en las muescas superiores del cuerpo; solo encajan en la orientación correcta [oficial]",
+     "Gire el brazo hasta la posición vertical para fijarlo [oficial]",
+     "Antes de insertarlo, confirme que el brazo está completamente asentado en el cuerpo: un brazo mal asentado es una de las causas de «Error 1.1.6» [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/8e/93/8e93db9b-8b0c-41a4-bbf3-945a844db317/f4-mixer-annotated.jpg",
+      "desc": "Mezclador de la Form 4 con el cuerpo (1) y el brazo (2) señalados",
+      "fuente": "https://formlabs.com/global/support/Reassembling-the-Form-4-generation-mixer/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/36/a0/36a0b4d9-f1bc-40c7-85e7-e7a7509374ab/f4-mixer-assembly.png",
+      "desc": "Reensamblaje del mezclador: pernos del brazo en las muescas del cuerpo",
+      "fuente": "https://formlabs.com/global/support/Reassembling-the-Form-4-generation-mixer/"
+     }
+    ],
+    "guias": [
+     "instalar-mezclador"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Reassembling-the-Form-4-generation-mixer/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "12.3",
+    "t": "Instalación y retiro",
+    "items": [
+     "Retire todo el embalaje del mezclador antes de insertarlo [oficial]",
+     "Abra el pestillo del mezclador antes de insertarlo en la impresora [oficial]",
+     "Inserte el mezclador en su soporte con el cuerpo plano dentro del tanque; si las piezas se separaron, reensámblelas primero [oficial]",
+     "Bloquee el mezclador cerrando el pestillo [oficial]",
+     "Al insertar el tanque, la impresora pregunta si el mezclador está insertado y bloqueado («Lock mixer»); confirme con «Yes» solo si lo está [oficial]",
+     "Para retirarlo: con guantes, abra el pestillo, saque el mezclador y déjelo sobre una superficie protegida, con cuidado de no derramar resina [oficial]",
+     "No desactive la notificación «Lock mixer» salvo que el operador bloquee siempre el mezclador; aun desactivada, debe confirmarse en la pantalla de estado [oficial]"
+    ],
+    "imgs": [],
+    "guias": [
+     "instalar-mezclador",
+     "retirar-mezclador"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Starting-a-remote-print/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Controlling-printer-notifications-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "12.4",
+    "t": "Un mezclador por tanque y limpieza entre materiales",
+    "items": [
+     "Use un mezclador por tanque [oficial]",
+     "Si traslada un mezclador a un tanque con otro material, lávelo siempre antes con disolvente limpio (por ejemplo, en Form Wash) durante 5–10 minutos [oficial]",
+     "Pasar mezcladores entre resinas opacas y transparentes puede contaminar el color [oficial]",
+     "Limpieza completa al cambiar de resina: desbloquee y retire el mezclador, límpielo con un disolvente como IPA o TPM y déjelo secar por completo antes de reinsertarlo [oficial]",
+     "Si usó un disolvente que no se evapora con facilidad, como TPM, puede ser necesario secarlo manualmente [oficial]",
+     "Tiempo estimado de la tarea según el programa oficial: 0,2 horas [oficial]",
+     "Guarde cada mezclador con su tanque y rotúlelo con el mismo material [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "limpiar-mezclador"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "12.5",
+    "t": "Inspección, desgaste y residuos adheridos",
+    "items": [
+     "Revise el mezclador en busca de daños o residuos; límpielo o reemplácelo si es necesario [oficial]",
+     "Compruebe que el labio del tanque esté limpio y sin residuos, porque el mezclador se desliza sobre él [oficial]",
+     "Verifique que las bandas de desgaste estén presentes y bien instaladas: protegen la película del mezclador [oficial]",
+     "Si el mezclador toca la zona elevada de la película por residuos bajo el tanque, deja rayas en la película; es un daño cosmético que no debería afectar a la impresión, pero indica que hay residuos que retirar [oficial]",
+     "Tras insertar el mezclador, compruebe que se mueve libremente a lo largo de las bandas de desgaste [oficial]",
+     "Registre visualmente el estado del cuerpo del mezclador (fisuras, deformaciones, resina curada) en cada cambio de tanque [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/2a/0a/2a0a5d9a-d13d-4277-ac72-fbff0b6c8528/scraping-from-mixer.png",
+      "desc": "Rayas en la película causadas por el contacto del mezclador cuando hay residuos",
+      "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "diagnosticar-mezclador"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "12.6",
+    "t": "Errores relacionados con el mezclador",
+    "tabla": {
+     "cab": [
+      "Código",
+      "Significado",
+      "Acciones del operador"
+     ],
+     "filas": [
+      [
+       "Error 1.1.6: Mixer detected debris",
+       "El mezclador chocó con residuos al recorrer el tanque",
+       "Actualizar firmware; limpiar el tanque (lámina de limpieza), revisar bajo las bandas de desgaste y filtrar; revisar plataforma (rayones profundos o rebabas) y mezclador; limpiar el labio del tanque; asentar el brazo"
+      ],
+      [
+       "Error 1.7.2: Mixer detected debris",
+       "Residuos detectados durante el barrido de la plataforma en la preimpresión",
+       "Retirar resina curada de la plataforma con una espátula y reintentar; si persiste, seguir los pasos de 1.1.6"
+      ],
+      [
+       "Error 1.1.48: Could not home mixer",
+       "El mezclador no volvió a su posición de referencia",
+       "Buscar obstrucciones que impidan llegar a los lados del tanque; si persiste, la revisión del cable o del conjunto motriz es técnica"
+      ],
+      [
+       "Error 1.8.1: Mixer not detected",
+       "La impresora no detecta el mezclador",
+       "Comprobar que está insertado y con el pestillo cerrado; si persiste, revisión técnica de la placa del codificador"
+      ]
+     ],
+     "nota": "Todos los subcódigos del grupo de error 8 se refieren al mezclador. Fuente: Form 4 generation error messages."
+    },
+    "items": [
+     "Reasentar la placa o el cable del codificador del mezclador y sustituir el conjunto motriz (mixer drive assembly) siguen guías de reparación oficiales [tecnico]",
+     "No se encontró en las fuentes un error llamado «Mixer Check Failure» para la Form 4; los errores del mezclador documentados son los de la tabla [verificar]",
+     "Si el error persiste con tanque y plataforma limpios, apague la impresora y mueva el mezclador a mano, despacio, para notar cambios de resistencia; si persisten también sin tanque, debe sustituirse el conjunto motriz del mezclador [oficial]",
+     "Si el movimiento es suave, la causa eran residuos, daños en el mezclador o un brazo mal asentado: repita la limpieza, alinee la plataforma, pruebe con otro tanque si dispone de uno y, si el error se repite, contacte con Formlabs Support o con el distribuidor autorizado [oficial]"
+    ],
+    "imgs": [],
+    "guias": [
+     "diagnosticar-mezclador"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "12.7",
+    "t": "Problemas de movimiento y resinas viscosas",
+    "items": [
+     "Con resinas viscosas como Rigid 4000 o Rigid 10K, mezcle manualmente la resina del tanque con una espátula de esquinas redondeadas; es buena práctica hacerlo con cualquier resina almacenada en el tanque varias semanas [oficial]",
+     "Active el precalentamiento de resina (Resin preheating) para reducir la viscosidad al inicio de la impresión; la ruta aparece como Settings › Configuration en el artículo de errores y como Settings › General en el de tiempos de impresión [verificar]",
+     "Opción avanzada: en el Print Settings Editor, igualar la temperatura de inicio (Start Temperature) a la de funcionamiento reduce las falsas detecciones de residuos [oficial]",
+     "Si el error persiste con tanque y plataforma limpios: apague la impresora, sujete el mezclador y muévalo despacio a mano notando cambios de resistencia; repita sin tanque [oficial]",
+     "Si el movimiento es suave sin tanque, la causa estaba en el tanque, el mezclador o su asentamiento; si persiste la resistencia, se debe sustituir el conjunto motriz del mezclador [tecnico]",
+     "Si el mezclador se mueve de forma inesperada al encender o con la herramienta «Move motors» sin tanque ni mezclador, Formlabs indica sustituir el conjunto motriz [tecnico]"
+    ],
+    "imgs": [],
+    "guias": [
+     "diagnosticar-mezclador"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Understanding-SLA-print-time-estimates/",
+     "https://formlabs.com/global/support/Using-the-Print-Settings-Editor/"
+    ]
+   },
+   {
+    "id": "12.8",
+    "t": "Sustitución del mezclador y procedimientos no documentados",
+    "items": [
+     "Formlabs recomienda reemplazar el mezclador de la Form 4 cada vez que se reemplaza el tanque [oficial]",
+     "Sustituya también el mezclador si está dañado o si no se puede limpiar [oficial]",
+     "No se encontró en las fuentes un procedimiento oficial de ajuste de la base del mezclador para la Form 4; no intente ajustes no documentados [verificar]",
+     "El conjunto motriz del mezclador es un repuesto de la tienda oficial y su cambio sigue la guía de reparación correspondiente [tecnico]",
+     "Mantenga en existencia un mezclador de repuesto por cada tanque de repuesto [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "sustituir-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 13,
+  "id": "plataforma",
+  "icon": "platform",
+  "nivel": "Operador capacitado",
+  "titulo": "Plataforma de impresión",
+  "resumen": "Plataforma estándar y Form 4 Flex Build Platform: instalación, detección, retiro de piezas, limpieza y el procedimiento oficial de paralelismo «Align build platform». En la Form 4 la plataforma no se «nivela»: se ajusta su paralelismo con la LPU.",
+  "secciones": [
+   {
+    "id": "13.1",
+    "t": "Tipos de plataforma: estándar y Flex",
+    "items": [
+     "La plataforma (build platform) es la superficie sobre la que se imprime cada pieza [oficial]",
+     "La tienda lista dos plataformas compatibles con las resinas de la Form 4: Form 4 Build Platform (estándar) y Form 4 Flex Build Platform [oficial]",
+     "La Flex tiene dos piezas: el cuerpo y la superficie de impresión, unida mediante imanes en los canales de alineación y en la cara superior; al empujar las pestañas de liberación hacia dentro, la superficie se curva y libera las piezas [oficial]",
+     "La Flex no es compatible con Durable Resin, Flexible 80A Resin ni Elastic 50A Resin: use la plataforma estándar con esas resinas [oficial]",
+     "La Flex está aprobada para resinas de uso biocompatible; para cumplimiento total, no debe usarse con otras resinas (aplica a la Form 4B) [oficial]",
+     "Elija la Flex para lotes de piezas pequeñas o medianas que requieran retiro rápido; la estándar para resinas incompatibles con la Flex o piezas que necesiten la espátula [ACP]"
+    ],
+    "tabla": {
+     "cab": [
+      "Aspecto",
+      "Form 4 Build Platform",
+      "Form 4 Flex Build Platform"
+     ],
+     "filas": [
+      [
+       "Construcción",
+       "Una pieza",
+       "Cuerpo y superficie flexible imantada"
+      ],
+      [
+       "Retiro de piezas",
+       "Espátula metálica o herramienta de retiro en el soporte (jig)",
+       "Flexión de la superficie mediante las pestañas"
+      ],
+      [
+       "Resinas excluidas",
+       "Ninguna indicada",
+       "Durable, Flexible 80A, Elastic 50A"
+      ],
+      [
+       "Riesgo específico",
+       "Herramientas afiladas sobre superficie resbaladiza",
+       "Montaje incorrecto puede dañar plataforma, tanque o impresora; piezas proyectadas al flexionar"
+      ]
+     ],
+     "nota": "Fuentes: Printing with the Form 4 Flex Build Platform; Setting up and using the Finish Kit; materials_form4.json."
+    },
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/90/c3/90c31581-38ce-47cb-919a-2db68df80d4e/build-platform-flex.jpg",
+      "desc": "Form 4 Flex Build Platform",
+      "fuente": "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+     }
+    ],
+    "guias": [
+     "instalar-plataforma"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/",
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "13.2",
+    "t": "Instalación, sujeción y detección",
+    "items": [
+     "Levante el pestillo de la plataforma, alinee la plataforma con su soporte, empújela hasta su sitio y baje el pestillo para fijarla [oficial]",
+     "Al insertarla, la impresora pregunta si la plataforma está bloqueada y libre de impresiones previas o resina curada; confirme con «Yes» solo si es así [oficial]",
+     "«Error 1.6.14: Could not detect build platform»: inserte y fije una plataforma; si está seguro de que hay una plataforma limpia, puede pulsar «Ignore» [oficial]",
+     "Si el error persiste, abra la cubierta, retire la plataforma e inspeccione el perno pulsador (plunger pin) de la esquina superior derecha del soporte; compárelo con la foto de un perno normal y uno atascado [oficial]",
+     "Con la Flex, asegúrese de que la superficie esté bien montada antes de insertarla [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/c1/c7/c1c7d36a-77e3-4688-9422-8007ce5b7683/f4-build-platform-inserted.png",
+      "desc": "Pantalla de confirmación de plataforma insertada en la Form 4",
+      "fuente": "https://formlabs.com/global/support/Starting-a-remote-print/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/25/14/2514e689-598c-4a92-a181-32bf965238b1/f4-bp-plunger.jpg",
+      "desc": "Perno pulsador de detección de la plataforma en estado normal",
+      "fuente": "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/ee/47/ee47a27a-3a6c-4c45-a96d-c44e8e118ad3/f4-bp-plunger-stuck.jpg",
+      "desc": "Perno pulsador de detección atascado",
+      "fuente": "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+     }
+    ],
+    "guias": [
+     "instalar-plataforma",
+     "retirar-plataforma"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Starting-a-remote-print/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "13.3",
+    "t": "Retiro de piezas de la plataforma estándar",
+    "items": [
+     "Use guantes al manipular piezas y superficies con resina o disolvente [oficial]",
+     "Fije el soporte (jig) del Finish Kit al borde de la mesa apretando las abrazaderas por debajo y deje espacio de trabajo alrededor [oficial]",
+     "Deslice el asa de la plataforma en el soporte con la impresión hacia arriba [oficial]",
+     "Retire las piezas con la herramienta de retiro o la espátula metálica; la espátula metálica nunca debe usarse en el tanque [oficial]",
+     "Las piezas impresas directamente sobre la plataforma requieren especial cuidado; sepárelas por la cara menos crítica, porque las tenazas pueden astillarlas [oficial]",
+     "Tras una impresión, el estado de la plataforma en pantalla cambia a «Remove parts» [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "Usar herramientas afiladas sobre superficies resbaladizas, como una plataforma con resina, puede provocar movimientos bruscos. Oriente siempre la herramienta lejos del cuerpo [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/05/6a/056afecd-04d0-4c7d-88b7-fe325fc41a21/f4-fk-numbered.jpg",
+      "desc": "Finish Kit de la Form 4: soporte (jig), espátula metálica, tenazas y demás componentes",
+      "fuente": "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "retirar-piezas"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Printing-directly-on-the-build-platform-in-PreForm/",
+     "https://formlabs.com/global/support/Starting-a-remote-print/"
+    ]
+   },
+   {
+    "id": "13.4",
+    "t": "Uso de la Form 4 Flex Build Platform",
+    "items": [
+     "Antes de imprimir: plataforma limpia y seca, superficie plana y alineada con el cuerpo; accione las pestañas más cercanas y compruebe que las dos varillas de alineación asientan en sus canales [oficial]",
+     "En PreForm, oriente el lado largo de las piezas perpendicular al eje de flexión (perpendicular al frente de la plataforma) [oficial]",
+     "Las piezas de 3 cm o menos pueden no liberarse: júntelas para que sus balsas se solapen o active «Overlap Rafts» en Layout [oficial]",
+     "Evite las mini-balsas (mini-rafts) con la Flex: su superficie es demasiado pequeña para liberarse [oficial]",
+     "Imprima directamente sobre la plataforma las piezas con caras grandes y planas para ahorrar tiempo y resina [oficial]",
+     "Retiro: retire la plataforma y lave las piezas adheridas; piezas grandes, plataforma en el soporte con piezas hacia arriba empujando gradualmente las pestañas; piezas pequeñas, plataforma de lado y cubierta con toalla de papel, presionando las dos pestañas superiores; piezas grandes o frágiles, plataforma plana, sujetando la pieza y empujando una pestaña cada vez [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "No apunte la superficie de la Flex hacia la cara: las piezas o residuos proyectados pueden causar lesiones [oficial]"
+     },
+     {
+      "nivel": "AVISO",
+      "txt": "Imprimir con una Flex mal montada puede dañar la plataforma, el tanque o la impresora [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/aa/80/aa80d043-0280-4408-bf36-eb485fbeb6ee/build-platform-flex-actuated.jpg",
+      "desc": "Flex Build Platform con las pestañas accionadas para comprobar las varillas de alineación",
+      "fuente": "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/ec/e8/ece8cae1-35c2-4325-bcf6-4ef1e0059515/parts-oriented-perpendicular-good.png",
+      "desc": "Orientación recomendada: piezas perpendiculares al eje de flexión",
+      "fuente": "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/2e/65/2e65ad78-d0c9-4efa-8698-2dda0ad6f91f/bpflex-small-parts.png",
+      "desc": "Retiro de piezas pequeñas con la plataforma de lado",
+      "fuente": "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+     }
+    ],
+    "guias": [
+     "retirar-piezas"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+    ]
+   },
+   {
+    "id": "13.5",
+    "t": "Limpieza, inspección y almacenamiento",
+    "items": [
+     "Inspeccione la plataforma en busca de resina líquida, pegajosidad o resina curada en la superficie de impresión [oficial]",
+     "Retire la resina líquida o la pegajosidad con alcohol isopropílico y toallas de papel; use una espátula para la resina curada (tiempo estimado: 0,1 h) [oficial]",
+     "Revise si hay rayones profundos o rebabas: pueden provocar detecciones de residuos («Error 1.1.6»); limpie o reemplace la plataforma si es necesario [oficial]",
+     "Flex: la resina bajo la superficie impide que asiente plana y puede provocar falsas detecciones de residuos («Error 1.7.2»); revise y limpie ambas caras [oficial]",
+     "La plataforma entra en contacto con la LPU durante la alineación: debe estar completamente libre de resina antes de ese procedimiento [oficial]",
+     "Guarde la plataforma limpia y seca, protegida del polvo y de golpes en el borde de impresión [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/b7/ae/b7aeb14e-db6e-43a5-9f69-37b2e4b0fdc0/bp-flex-resin-under-surface.jpeg",
+      "desc": "Resina bajo la superficie de impresión de una Flex Build Platform",
+      "fuente": "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+     }
+    ],
+    "guias": [
+     "limpiar-plataforma"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/",
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "13.6",
+    "t": "Paralelismo: qué es y cuándo ajustarlo",
+    "p": "La Form 4 exige que la plataforma y la superficie de la LPU estén paralelas. No se ajustan tornillos por esquinas ni se usa papel: la impresora baja la plataforma sobre unas galgas colocadas en la LPU.",
+    "items": [
+     "Las desviaciones de paralelismo pueden causar problemas de adherencia y fallos de impresión [oficial]",
+     "La impresora viene precalibrada; el usuario puede calibrar cada plataforma para mejorar la precisión y el éxito de impresión [oficial]",
+     "Use «Align build platform» ante sobrecompresión (capas iniciales muy finas y piezas difíciles de retirar), falta de adherencia, o tras reemplazar la LPU [oficial]",
+     "Pequeñas diferencias entre plataformas pueden requerir calibraciones individuales; repita el ajuste al cambiar de plataforma si está resolviendo uno de esos problemas [oficial]",
+     "Ejecutar «Align build platform» restablece el valor de compensación Z previamente fijado en Z-Axis Fine Tuning [oficial]",
+     "Es una función avanzada de diagnóstico: no la aplique de forma rutinaria sin síntomas [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "ajustar-paralelismo"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "13.7",
+    "t": "Procedimiento oficial «Align build platform»",
+    "items": [
+     "Herramientas: cuatro galgas de alineación (alignment shims) y llave hexagonal de 4 mm, ambas en el portaherramientas (tool caddy) [oficial]",
+     "Preparación: actualice el firmware; impresora en «Idle»; guantes de nitrilo; retire y limpie la plataforma por completo; tape el tanque y retírelo junto con el mezclador; retire el cartucho; cierre la cubierta [oficial]",
+     "En la pantalla: Settings › Tools › Align build platform; cuando se indique, coloque las cuatro galgas en las esquinas de la LPU y pulse «Next» [oficial]",
+     "Inserte una plataforma limpia; con la Flex, compruebe que la superficie esté bien montada [oficial]",
+     "Afloje 1–2 vueltas los dos tornillos de alineación del lado derecho de la plataforma, hasta poder moverla a mano; no los retire [oficial]",
+     "Cierre la cubierta: la impresora baja la plataforma hasta apoyarla sobre la textura de la LPU. Abra la cubierta y, presionando la plataforma para que quede plana, apriete los tornillos en dos pasadas [oficial]",
+     "Cierre la cubierta: la impresora calibra el límite del eje Z. Devuelva las galgas al portaherramientas, reinserte tanque, mezclador y cartucho, e imprima modelos pequeños de prueba [oficial]",
+     "Si los fallos continúan, contacte con Formlabs Support o con el distribuidor autorizado [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/ef/c8/efc822eb-00ce-489c-a90f-d3c1aa847a8f/f4-tool-caddy-remove.gif",
+      "desc": "Extracción del portaherramientas de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/e2/7f/e27f1d5b-e531-4a63-b23c-461302db542b/f4-align-bp-3.jpg",
+      "desc": "Galgas de alineación colocadas en las esquinas de la LPU",
+      "fuente": "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/7e/9f/7e9f3d80-4bac-4b14-be1a-bcf00f962dc0/f4-align-bp-7.jpg",
+      "desc": "Aflojado de los tornillos de alineación de la plataforma de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "ajustar-paralelismo"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "13.8",
+    "t": "Diferenciar paralelismo, adherencia, ajustes dimensionales y calibraciones",
+    "tabla": {
+     "cab": [
+      "Herramienta o situación",
+      "Para qué sirve",
+      "Dónde se hace",
+      "Quién"
+     ],
+     "filas": [
+      [
+       "Align build platform",
+       "Paralelismo plataforma–LPU ante sobrecompresión, falta de adherencia o tras cambiar la LPU",
+       "Settings › Tools › Align build platform",
+       "Operador capacitado"
+      ],
+      [
+       "Problemas de adherencia",
+       "Primero revise limpieza de plataforma, residuos en tanque, orientación, soportes y estado de la Flex",
+       "Inspección y PreForm",
+       "Operador"
+      ],
+      [
+       "Z-Axis Fine Tune",
+       "Corregir errores dimensionales pequeños y constantes en Z o mitigar adherencia",
+       "Settings › Tools › Calibration › Z-Axis Fine Tune",
+       "Operador capacitado"
+      ],
+      [
+       "Fit Tuning",
+       "Ajustar el ajuste dimensional (expansión horizontal) por impresora y material; requiere firmware 1.10.0 o posterior",
+       "Settings › Tools › Calibration › Fit Tuning",
+       "Operador capacitado"
+      ],
+      [
+       "Factores de corrección X/Y/Z y Outer Boundary Offset",
+       "Escalado dimensional de un ajuste personalizado",
+       "Print Settings Editor (PreForm)",
+       "Usuario avanzado"
+      ],
+      [
+       "Calibración del acelerómetro / Level printer",
+       "Nivelación de la impresora (no de la plataforma)",
+       "Settings › Tools › Calibration › Accelerometer; Settings › Tools › Level printer",
+       "Operador capacitado"
+      ],
+      [
+       "Sustitución de LPU, placas o motores",
+       "Reparaciones con guía oficial",
+       "Guías de reparación",
+       "Técnico autorizado [tecnico]"
+      ]
+     ],
+     "nota": "Fuentes: Aligning the build platform; Fine-tuning (Form 4 generation); Fit Tuning; Improving dimensional accuracy with the Print Settings Editor; Calibrating the printer accelerometer."
+    },
+    "items": [
+     "Las piezas impresas directamente sobre la plataforma salen algo más cortas por la compresión de las primeras capas; eso no es un problema de paralelismo [oficial]",
+     "Ajustar «Z-Compression Correction» en PreForm corrige la imprecisión en Z de un solo modelo, sin cambiar la impresora [oficial]",
+     "Los valores de Fit Tuning de una impresora no sirven para otra: cada equipo requiere su propia prueba [oficial]",
+     "Antes de alinear la plataforma por mala adherencia, descarte causas más simples: plataforma sucia, residuos en el tanque, orientación y soportes [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "ajustar-paralelismo",
+     "fit-tuning",
+     "diagnosticar-adhesion"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/",
+     "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/",
+     "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/",
+     "https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Calibrating-the-printer-accelerometer-Form-4-generation/",
+     "https://formlabs.com/global/support/Printing-directly-on-the-build-platform-in-PreForm/"
+    ]
+   },
+   {
+    "id": "13.9",
+    "t": "Problemas específicos de la Flex",
+    "items": [
+     "Falta de adherencia: con piezas rectangulares macizas, la superficie puede flexionarse o desacoplarse por tensiones internas; no imprima esas piezas directamente sobre la plataforma: añada balsas de soporte [oficial]",
+     "Piezas deformadas: imprimir piezas grandes directamente cerca de los bordes cortos puede deformarlas; añada balsas y reoriente la pieza [oficial]",
+     "Falsas detecciones de residuos (grupo de error 7, por ejemplo «Error 1.7.2»): revise ambas caras de la superficie y compruebe que quede plana antes de imprimir [oficial]",
+     "Si hay problemas de fiabilidad con la Flex, Formlabs remite al ajuste fino del eje Z [oficial]",
+     "Si la superficie flexible se deforma de forma permanente, deje de usarla y consulte con soporte la sustitución [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/27/7b/277b9d28-b396-45e9-a00b-92e0d14ef67c/small-parts-overlap-rafts.png",
+      "desc": "Piezas pequeñas con balsas solapadas para facilitar su liberación en la Flex",
+      "fuente": "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+     }
+    ],
+    "guias": [
+     "diagnosticar-adhesion"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 14,
+  "id": "preform",
+  "icon": "layers",
+  "nivel": "Operador capacitado",
+  "titulo": "Software PreForm",
+  "resumen": "Manual de PreForm para la Form 4: instalación y actualización, configuración del trabajo, apertura de modelos, orientación, soportes, vaciado y orificios, prevención de ventosas, disposición automática, revisión con Slicer y Summary, Print Settings Editor y envío del trabajo.",
+  "secciones": [
+   {
+    "id": "14.1",
+    "t": "Instalación, requisitos y actualización",
+    "items": [
+     "Descargue PreForm solo desde la página oficial formlabs.com/software y ejecute el instalador (Preform_setup en Windows; DMG en macOS) [oficial]",
+     "Requisitos según la ficha de la Form 4: Windows 10 de 64 bits o superior (ARM no admitido), macOS 13 o posterior, OpenGL 2.1, biblioteca de tiempo de ejecución C++ de Microsoft (Windows) y 4 GB de RAM (8 GB recomendados) [oficial]",
+     "PreForm comprueba actualizaciones a diario al iniciarse si hay internet; manualmente: Help › Check For Updates…; versión instalada: Help › About PreForm (Windows) o PreForm › About PreForm (Mac) [oficial]",
+     "En Windows, el actualizador automático se activa o desactiva en File › Settings › Updater [oficial]",
+     "Mantenga PreForm y el firmware al día y compatibles: si actualiza el firmware con trabajos en cola, puede que deba actualizar PreForm y volver a subir el trabajo [oficial]",
+     "Formlabs no admite PreForm en máquinas virtuales; si se intenta, debe activarse la aceleración 3D [oficial]",
+     "Al primer inicio, el sistema operativo pide permiso de acceso a la red local; sin él, PreForm no detecta impresoras en red [oficial]",
+     "En los equipos de la ACP, la instalación, las actualizaciones y los permisos de red deben gestionarse con Tecnología de la Información [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f0/9e/f09ed3cd-b359-49e8-a996-86f506a8723a/preform-updater.png",
+      "desc": "Opción del actualizador de PreForm en File › Settings (Windows)",
+      "fuente": "https://formlabs.com/global/support/How-do-I-update-PreForm/"
+     }
+    ],
+    "guias": [
+     "conectar-preform"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Install-PreForm-Software/",
+     "https://formlabs.com/global/support/How-do-I-update-PreForm/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/PreForm-Software-Issues/"
+    ]
+   },
+   {
+    "id": "14.2",
+    "t": "Interfaz y configuración del trabajo (Job Setup)",
+    "items": [
+     "Al iniciar PreForm se abre la ventana «Job Setup» (y «What's New» tras una actualización); para volver a ella, pulse «<» y luego el nombre de la impresora, o «Edit Job Setup» [oficial]",
+     "En Job Setup seleccione, en orden: tipo de impresora (Form 4), material, versión del material, altura de capa (Choose Layer Thickness) y ajuste de impresión (Choose Print Setting: Default, Beta o Legacy); pulse «Apply» [oficial]",
+     "Elementos de la ventana principal: barra de herramientas a la izquierda de la escena 3D (Orientation, Supports, Layout, Hollow, Hole…), volumen de impresión con la plataforma virtual, cubo de vista arriba a la derecha y panel Summary [oficial]",
+     "Navegación: clic en una cara del cubo para cambiar la vista; icono Home para la vista por defecto; arrastrar con clic derecho para girar; rueda para zoom; Mayús + clic derecho para desplazar [oficial]",
+     "Los manipuladores de escala, orientación y traslación se muestran u ocultan en View › Show Manipulators [oficial]",
+     "Si la impresora no aparece, puede añadirse manualmente en Job Setup › «+ Add Printer» con la dirección que muestra la pantalla de la impresora (Settings › Connectivity) [oficial]",
+     "El tutorial inicial puede repetirse en Help › Show Onboarding Tutorial [oficial]",
+     "No registre direcciones de red en este manual; consulte la configuración de red autorizada con Tecnología de la Información [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/44/38/4438cd0e-4755-4412-b963-12a2eb3e9cb1/3d-scene-ui.png",
+      "desc": "Interfaz de PreForm con la escena 3D y los paneles laterales",
+      "fuente": "https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/"
+     }
+    ],
+    "guias": [
+     "preparar-modelo-preform"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Opening-PreForm/",
+     "https://formlabs.com/global/support/Selecting-a-material-in-PreForm/",
+     "https://formlabs.com/global/support/Changing-the-model-view-in-PreForm/",
+     "https://formlabs.com/global/support/Moving-and-rotating-a-model-in-PreForm/",
+     "https://formlabs.com/global/support/Manually-adding-a-printer-to-PreForm/",
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+    ]
+   },
+   {
+    "id": "14.3",
+    "t": "Abrir modelos, proyectos y archivos FORM",
+    "items": [
+     "File › Open abre uno o varios modelos (Ctrl en Windows o Cmd en macOS para seleccionar varios) [oficial]",
+     "Formatos admitidos: FORM (trabajos de PreForm), FPS (ajustes de impresión), STL, OBJ, 3MF, STEP/STP/STPZ, SolidWorks (SLDPRT/SLDASM), PTC Creo (PRT/ASM), JT, CATIA V5 (CATPart/CATProduct), Inventor (IPT/IAM) y Rhino (3DM) [oficial]",
+     "File › Import Folder (desde 3.43) importa todos los modelos compatibles de una carpeta y los agrupa; no admite archivos FORM [oficial]",
+     "Ensamblajes (desde 3.52, formatos como STEP, SLDASM, ASM o IAM): marque «Separate models» para separarlos en sus componentes [oficial]",
+     "Proyectos (desde 3.62): al abrir un FORM puede abrirlo como proyecto nuevo o añadir sus builds al proyecto actual; solo se importa un FORM a la vez [oficial]",
+     "Calidad de importación CAD: Preferences › Import Model Quality Settings (Chordal Tolerance 1–100 µm; Angle Tolerance 5–40°) [oficial]",
+     "Si el modelo aparece demasiado pequeño o grande, cambie las unidades en Edit › Model Units (mm o in) [oficial]",
+     "Si un STL/OBJ/3MF tiene caras invertidas u otras irregularidades, PreForm ofrece una reparación automática; tras repararlo, revíselo con el Slicer [oficial]",
+     "Guarde el trabajo como archivo FORM para conservar orientación, soportes y ajustes [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/30/5c/305c6417-5db2-4b6e-93fc-3d19ee317af3/form-file-overwrite-project.png",
+      "desc": "Diálogo al abrir un archivo FORM: proyecto nuevo o añadir al proyecto actual",
+      "fuente": "https://formlabs.com/global/support/Opening-a-model-in-PreForm/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/76/e8/76e8c11a-6391-40b3-8051-6d52327ba375/assembly-import-preform-3-52.png",
+      "desc": "Importación de un ensamblaje con la opción de separar modelos",
+      "fuente": "https://formlabs.com/global/support/Opening-a-model-in-PreForm/"
+     }
+    ],
+    "guias": [
+     "preparar-modelo-preform"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Opening-a-model-in-PreForm/",
+     "https://formlabs.com/global/support/Design-Models-for-Printability/",
+     "https://formlabs.com/global/support/PreForm-Software-Issues/",
+     "https://formlabs.com/global/support/Supporting-a-model-PreForm/"
+    ]
+   },
+   {
+    "id": "14.4",
+    "t": "Orientación de modelos",
+    "p": "No existe un ángulo universal: la orientación se decide para cada modelo según superficies críticas, fuerzas, deformación y tiempo.",
+    "items": [
+     "Herramienta Orientation: arrastre la esfera para giro libre, un anillo para girar sobre un eje, o escriba el ángulo; Mayús al girar aplica pasos de 15° [oficial]",
+     "Girar sobre X o Y elimina los soportes; girar sobre Z no los cambia [oficial]",
+     "«Select Base…» permite elegir la cara que mira a la plataforma; las caras con detalle fino o críticas deben quedar alejadas de los soportes [oficial]",
+     "Coloque las secciones más grandes cerca de la plataforma; minimice el área transversal XY de cada capa y los cambios bruscos de área entre capas [oficial]",
+     "Oriente los modelos para que las ramas crezcan desde una base común y no se fusionen durante la impresión [oficial]",
+     "Las caras grandes paralelas a la plataforma pueden mostrar hoyuelos de la textura de la LPU: inclínelas ligeramente [oficial]",
+     "En geometrías simétricas que se ensanchan (como conos), inclínelas para evitar fuerzas de succión [oficial]",
+     "La ficha de la Form 4 incluye orientación automática (Auto-orient); el procedimiento detallado no figura en los artículos descargados [verificar]",
+     "Mueva los modelos a distintas zonas de la plataforma para prolongar la vida del tanque [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/ec/e9/ece9951d-8b75-4446-a307-f6add833e78b/heavy-long-orient-2.png",
+      "desc": "Pieza larga con la zona más pesada orientada hacia la plataforma (orientación recomendada)",
+      "fuente": "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/36/33/36339848-8593-4269-ad7b-6ba3a05e96f0/branching-features-2.png",
+      "desc": "Pieza con ramificaciones que crecen desde una base común",
+      "fuente": "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/82/8d/828df19e-4a5a-44c8-b737-277966f9a083/symmetric-expanding-2.jpg",
+      "desc": "Cono orientado para crecer de forma asimétrica y reducir la succión",
+      "fuente": "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/"
+     }
+    ],
+    "guias": [
+     "orientar-modelo"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Moving-and-rotating-a-model-in-PreForm/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/"
+    ]
+   },
+   {
+    "id": "14.5",
+    "t": "Soportes: generación, edición e impresión directa",
+    "items": [
+     "Pulse «Supports» y luego «Auto-Generate All» (sin selección) o «Auto-Generate Selected»; más soportes aumentan la probabilidad de éxito, pero también el posprocesado [oficial]",
+     "Las zonas con soporte insuficiente se resaltan en rojo; avisos de validación: «Unsupported Minima Detected» y «Models Need More Support» [oficial]",
+     "Edición manual: Touchpoints Placements › Manual Placement; haga clic o arrastre sobre las zonas rojas (ajuste Brush Radius y Spacing) y pulse «Generate Geometry»; «Support All Minima» añade puntos en todos los mínimos detectados [oficial]",
+     "Para eliminar puntos: «Select & Edit», clic en el punto (se vuelve rojo) y «Generate Structure»; varios puntos pueden editarse a la vez, por ejemplo con el campo «Touchpoint Size» [oficial]",
+     "Tipos de balsa (Raft Type): balsa completa, mini-balsa o «None» para imprimir sobre la plataforma con soportes; también existen soportes internos [oficial]",
+     "Impresión directa: PreForm fusiona los primeros 0,75 mm para asegurar una base plana y comprime las primeras capas, por lo que la altura en Z disminuye ligeramente [oficial]",
+     "Controles de visibilidad de soportes (desde 3.50): opacos, transparentes con regulador u ocultos con solo los puntos de contacto [oficial]",
+     "Los preajustes alternativos de soportes de PreForm 3.51–3.59 se eliminaron en la 3.60.0 [oficial]",
+     "Si los soportes no se generan, la causa más probable son controladores gráficos desactualizados [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/d8/e1/d8e1c543-13a8-4da9-a8ef-ecc643365b7c/pf-no-raft-with-supports.jpg",
+      "desc": "Modelo apoyado sobre la plataforma con soportes y sin balsa",
+      "fuente": "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/d1/d4/d1d4648a-47b9-4a2e-b57f-c15f1c7f773e/pf-support-visibility-controls.jpg",
+      "desc": "Controles de visibilidad de soportes en PreForm",
+      "fuente": "https://formlabs.com/global/support/Controlling-support-structure-visibility-in-PreForm/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/2b/2b/2b2bcdb2-c535-414e-b79e-b330dc960895/pf-supports-transparent.jpg",
+      "desc": "Estructura de soporte transparente con puntos de contacto visibles",
+      "fuente": "https://formlabs.com/global/support/Controlling-support-structure-visibility-in-PreForm/"
+     }
+    ],
+    "guias": [
+     "generar-soportes"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Supporting-a-model-PreForm/",
+     "https://formlabs.com/global/support/Printing-directly-on-the-build-platform-in-PreForm/",
+     "https://formlabs.com/global/support/Controlling-support-structure-visibility-in-PreForm/",
+     "https://formlabs.com/global/support/PreForm-Release-Notes/",
+     "https://formlabs.com/global/support/PreForm-Software-Issues/"
+    ]
+   },
+   {
+    "id": "14.6",
+    "t": "Piezas huecas, orificios de drenaje y ventosas",
+    "items": [
+     "Desde PreForm 3.41.0 la herramienta «Hollow» vacía modelos: defina Wall Thickness (las zonas de menos del doble de ese espesor no se vacían), Feature Size y Accuracy; «Hollow All/Selected» y «Reset» [oficial]",
+     "El vaciado se basa en la topología: si el modelo es una unión de varios cuerpos, PreForm vacía cada uno y el resultado puede ser inesperado [oficial]",
+     "Herramienta «Hole» (desde 3.41.0): Diameter, Depth Mode (Automatic o Explicit), Depth y Padding; haga clic en el modelo y pulse «Apply Edits» [oficial]",
+     "Una cavidad cerrada atrapa aire y resina y forma una ventosa (suction cup) que puede dañar el tanque, causar fallos o derrames [oficial]",
+     "Active «Show Cups» (Job Info o View › Print Validation): las ventosas se resaltan en amarillo; gire el modelo con la abertura hacia abajo o inclinada 5–15° y regenere los soportes [oficial]",
+     "Valores de diseño de la Form 4: orificio de drenaje mínimo 0,75 mm; orificio mínimo 0,5 mm; pared con soporte mínima 0,2 mm [oficial]",
+     "Para huecos internos completamente cerrados, Formlabs recomienda rellenarlos o añadir drenajes en el software de diseño 3D [oficial]",
+     "Desde PreForm 3.65.0, vaciados, orificios, etiquetas y texturas aparecen como entradas editables en la lista de modelos [oficial]",
+     "Planifique la limpieza de cavidades: la resina atrapada que no se drena puede provocar defectos posteriores; véase el capítulo 17 [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/69/7d/697d56f3-c74e-4dd6-984e-aa40e9e3fb92/hollow-2-pf-3-41.png",
+      "desc": "Panel Hollow de PreForm antes de vaciar un modelo",
+      "fuente": "https://formlabs.com/global/support/Hollowing-models-in-PreForm/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/38/e5/38e5e018-5861-40a7-aa5f-57da36c06468/drill-preview-3-pf-3-41.jpg",
+      "desc": "Vista previa de un orificio de drenaje con la herramienta Hole",
+      "fuente": "https://formlabs.com/global/support/Adding-holes-to-models-in-PreForm/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/d7/2c/d72ca2e6-8b25-4b8b-b241-cd49590ee6be/minimum-drain-hole-diameter.png",
+      "desc": "Diagrama del diámetro mínimo de orificio de drenaje (0,75 mm)",
+      "fuente": "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "piezas-huecas"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Hollowing-models-in-PreForm/",
+     "https://formlabs.com/global/support/Adding-holes-to-models-in-PreForm/",
+     "https://formlabs.com/global/support/Preventing-suction-cups-in-PreForm/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/",
+     "https://formlabs.com/global/support/Design-Models-for-Printability/"
+    ]
+   },
+   {
+    "id": "14.7",
+    "t": "Disposición automática, duplicado y escalado",
+    "items": [
+     "Herramienta Layout: defina Model Spacing (distancia mínima entre modelos, incluidos soportes y balsas) y pulse «Layout All» o «Layout Selected» [oficial]",
+     "«Overlap Rafts» permite solapar balsas sin solapar modelos; se recomienda con piezas pequeñas en plataformas flexibles [oficial]",
+     "«Lock Rotation» conserva la orientación de un modelo durante la disposición automática [oficial]",
+     "Existe la función «Fill Build Platform» para crear copias con propiedades compartidas [oficial]",
+     "Desde 3.62.0 se pueden mover modelos fuera del volumen de impresión para organizar el proyecto, pero no se puede enviar un trabajo con modelos fuera («Models Outside of Build Volume») [oficial]",
+     "La ficha de la Form 4 incluye rotar, escalar, duplicar y reflejar; escalar un modelo para que quepa reduce la precisión dimensional: es preferible dividirlo en secciones [oficial]",
+     "Volumen de impresión de la Form 4: 20,0 × 12,5 × 21,0 cm [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/b6/46/b6469c09-52d2-42c2-a33b-ab4e8d7c06c0/preform-layout-model-spacing.png",
+      "desc": "Panel Layout con el ajuste Model Spacing",
+      "fuente": "https://formlabs.com/global/support/Automatic-layout-settings-for-SLA-printing/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/8e/2a/8e2a17af-9fac-4cd0-a0d5-ce7d6c46f720/small-models-overlap-raft-success.png",
+      "desc": "Modelos pequeños con balsas solapadas",
+      "fuente": "https://formlabs.com/global/support/Automatic-layout-settings-for-SLA-printing/"
+     }
+    ],
+    "guias": [
+     "preparar-modelo-preform"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Automatic-layout-settings-for-SLA-printing/",
+     "https://formlabs.com/global/support/Moving-and-rotating-a-model-in-PreForm/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/Design-Models-for-Printability/"
+    ]
+   },
+   {
+    "id": "14.8",
+    "t": "Revisión: Slicer, validación, tiempo y consumo",
+    "items": [
+     "Slicer (desde 3.52): botones X, Y, Z bajo el deslizador para seccionar en cualquier eje; soportes en naranja y modelo en azul; puede escribir el número de capa (Z) o la posición en mm (X/Y) [oficial]",
+     "Revise los avisos de validación de impresión: soportes insuficientes, ventosas (Cup Detected) y modelos fuera del volumen [oficial]",
+     "Tiempo estimado: aparece como «Time Estimate» con «~»; para el tiempo calculado, más preciso, pulse «Time Estimate» y se mostrará como «Print Time» (también visible en la pantalla de la impresora tras la carga) [oficial]",
+     "Ninguno de los dos tiempos incluye la preimpresión (calentamiento, llenado, comprobación de residuos y óptica); con Open Material Mode las estimaciones pueden ser inexactas [oficial]",
+     "Panel Summary (SLA): Total Print Cost (resina curada, sin la usada para llenar el tanque), Model Cost y Support & Raft Cost tras introducir el coste por litro; también muestra volumen [oficial]",
+     "El panel «Print Report» (Edit › Print Report) está documentado solo para impresoras SLS; para la Form 4 use el panel Summary [oficial]",
+     "Antes de enviar, confirme que hay resina suficiente en cartucho y tanque para el volumen indicado [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/89/5d/895dee1e-5603-4140-9c3a-e56599982fe0/slicer-preform-3-52.png",
+      "desc": "Herramienta Slicer de PreForm con los botones de eje",
+      "fuente": "https://formlabs.com/global/support/Inspecting-layers-with-the-Slicer-tool-in-PreForm/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/a9/4a/a94aaadd-6264-4baf-9abf-b7bba99f8880/pf-summary-sla.png",
+      "desc": "Panel Summary de PreForm para una impresión SLA",
+      "fuente": "https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/"
+     }
+    ],
+    "guias": [
+     "preparar-modelo-preform"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Inspecting-layers-with-the-Slicer-tool-in-PreForm/",
+     "https://formlabs.com/global/support/Understanding-SLA-print-time-estimates/",
+     "https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/",
+     "https://formlabs.com/global/support/Using-the-Print-Report-panel-in-PreForm/",
+     "https://formlabs.com/global/support/Supporting-a-model-PreForm/",
+     "https://formlabs.com/global/support/Preventing-suction-cups-in-PreForm/"
+    ]
+   },
+   {
+    "id": "14.9",
+    "t": "Print Settings Editor y ajustes personalizados",
+    "p": "El Print Settings Editor (Edit › Print Settings Editor, desde PreForm 3.33.0) está pensado para usuarios avanzados. Formlabs recomienda empezar siempre con sus ajustes validados.",
+    "items": [
+     "Un ajuste personalizado siempre parte de una copia de un ajuste Formlabs: «New Print Setting», elegir el ajuste base, «Copy & Edit Selected», renombrar, editar y «Save» [oficial]",
+     "Los ajustes pueden exportarse e importarse como archivos FPS, editarse con deshacer/rehacer y eliminarse [oficial]",
+     "Parámetros disponibles en la Form 4: altura de capa y capas iniciales gruesas, Open Material, exposiciones en mJ/cm² (modelo, perímetro, soportes, voladizos, superficie superior y capas iniciales), temperaturas de inicio y funcionamiento, velocidades de barrido, detección de residuos, despegue (peel) y compresión (squish), viscosidad, compensación de Z-bleed y precisión dimensional [oficial]",
+     "Precisión dimensional: factores de corrección X, Y, Z y Outer Boundary Offset, calculados a partir de mediciones de una pieza de prueba con micrómetro [oficial]",
+     "Cualquier cambio de exposición afecta a la precisión dimensional; un cambio de altura de capa obliga a reajustar casi todo [oficial]",
+     "Si surge un problema con ajustes personalizados, Formlabs Support pedirá volver a los ajustes predeterminados; no use el editor para resolver fallos [oficial]",
+     "Formlabs advierte que su uso conlleva riesgos, incluido el daño a la impresora [oficial]",
+     "Los ejemplos numéricos de los artículos (por ejemplo, la capa de 150 µm para ESD) son tutoriales, no valores universales [oficial]",
+     "En la ACP, los ajustes personalizados requieren autorización técnica, registro del archivo FPS y validación con piezas de prueba [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "Alterar perfiles oficiales puede reducir la fiabilidad, las propiedades de las piezas y la vida del tanque, e incluso dañar la impresora. No use parámetros experimentales como valores de producción [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/4a/f2/4af2e9ef-d430-4ec8-bd64-0a8b9d747719/pse-create-custom.png",
+      "desc": "Creación de un ajuste personalizado en el Print Settings Editor",
+      "fuente": "https://formlabs.com/global/support/Printing-with-Open-Material-Mode/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/5d/4f/5d4f14c1-5612-4e88-b97f-a8927ce2beb0/pse-scaling-obo-example.png",
+      "desc": "Pieza de prueba para calcular los factores de escala y el Outer Boundary Offset",
+      "fuente": "https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Introduction-to-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Using-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Creating-a-new-layer-thickness-with-the-Print-Settings-Editor-SLA/",
+     "https://formlabs.com/global/support/Printing-with-Open-Material-Mode/"
+    ]
+   },
+   {
+    "id": "14.10",
+    "t": "Envío del trabajo e inicio en la impresora",
+    "items": [
+     "Revise antes de enviar: impresora correcta, material y versión, altura de capa, ajuste de impresión, soportes, Slicer, tiempo y volumen [ACP]",
+     "En «Edit Job Setup» seleccione la impresora y los ajustes, pulse «Apply» y luego «Print Now» (si la impresora está lista) o «Upload to Queue» [oficial]",
+     "«Print Now» solo aparece si la impresora está en «Ready to Print» y el cartucho y el tanque coinciden con la resina del trabajo; con un grupo de impresoras solo hay «Upload to Queue» [oficial]",
+     "Si no confirmó en la impresora que la plataforma está lista, aparece «Print Now?»: verifique que esté limpia y bloqueada y pulse «Confirm and Print Now» [oficial]",
+     "No desconecte la impresora mientras se sube el trabajo; si aparece «Upload Failed», Formlabs indica restablecer la impresora a valores de fábrica, rehacer el archivo FORM y, si persiste, reinstalar PreForm [oficial]",
+     "En la impresora, los trabajos se inician desde Queue (botón de reproducción), History (Add to queue) o Favorites [oficial]",
+     "Errores de trabajo: «Error 1.15.1/1.15.3» (actualice PreForm y firmware y vuelva a subir), «Error 1.15.5» (Fit Tuning cambió: vuelva a subir), «Error 1.15.6» (sin espacio: borre trabajos de la cola) [oficial]",
+     "La impresión remota requiere cuenta Formlabs e impresora conectada a internet; en la ACP solo se habilita con autorización de seguridad informática [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/6f/ad/6fadf7b0-9f84-401c-bb15-24db4eacda0f/preform-3290-bp-confirmation.png",
+      "desc": "Ventana de confirmación de plataforma lista antes de «Print Now»",
+      "fuente": "https://formlabs.com/global/support/Sending-a-print-job-from-PreForm-to-a-printer/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/14/fb/14fb031c-6a53-4666-a198-2a4b610c6183/f4l-queue.png",
+      "desc": "Cola de impresión en la pantalla táctil (captura de una Form 4L, misma interfaz de la generación Form 4)",
+      "fuente": "https://formlabs.com/global/support/Starting-a-print-job-on-the-printer-touchscreen/"
+     }
+    ],
+    "guias": [
+     "preparar-modelo-preform",
+     "primera-impresion"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Sending-a-print-job-from-PreForm-to-a-printer/",
+     "https://formlabs.com/global/support/Starting-a-print-job-on-the-printer-touchscreen/",
+     "https://formlabs.com/global/support/Uploading-Confirming-a-Print/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Starting-a-remote-print/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 15,
+  "id": "primera-impresion",
+  "icon": "play",
+  "nivel": "Usuario nuevo",
+  "titulo": "Primera impresión paso a paso",
+  "resumen": "Secuencia completa para que un usuario nuevo, bajo supervisión de un operador capacitado, realice su primera impresión en la Form 4: preparación, consumibles, PreForm, envío, supervisión, retiro, posprocesado, limpieza y registro.",
+  "secciones": [
+   {
+    "id": "15.1",
+    "t": "Antes de empezar: área de trabajo y protección personal",
+    "items": [
+     "Lea el manual de instrucciones de Formlabs y sus instrucciones de seguridad antes de usar la Form 4 [oficial]",
+     "Temperatura de funcionamiento de la Form 4: 18–28 °C; compruebe el área antes de empezar [oficial]",
+     "Póngase guantes de nitrilo o neopreno (no de látex) y gafas de seguridad, según la SDS de la resina [SDS]",
+     "No coma, beba ni fume en el área de impresión; tenga a mano agua y jabón para la piel [oficial]",
+     "Tenga preparados: Finish Kit (soporte, espátulas, tenazas), toallas de papel, paños sin pelusa, recipiente para residuos y la SDS del material [ACP]",
+     "La primera impresión de un usuario nuevo debe hacerse con un operador capacitado presente [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "primera-impresion"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/Resin-Care/"
+    ]
+   },
+   {
+    "id": "15.2",
+    "t": "Inspección de la impresora y de los consumibles",
+    "items": [
+     "Encienda la impresora con el interruptor posterior; si pide nivelación, siga las indicaciones de la pantalla [oficial]",
+     "Tanque: inspeccione la película con la espátula de plástico y retire cualquier resina curada o residuo [oficial]",
+     "Plataforma: debe estar limpia y seca; con la Flex, superficie plana y bien alineada [oficial]",
+     "Mezclador: sin daños ni residuos, con el brazo completamente asentado [oficial]",
+     "Cartucho: sin fugas en la falda ni en la válvula, válvula intacta y resina dentro de su vida útil [oficial]",
+     "Compruebe que el cartucho, el tanque y el trabajo correspondan al mismo material y versión [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f9/3d/f93dd5de-2454-4189-a3f1-dac773f23794/f4-qsg-printer-components.png",
+      "desc": "Componentes de la Form 4 necesarios para imprimir: cartucho, plataforma, tanque y mezclador",
+      "fuente": "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+     }
+    ],
+    "guias": [
+     "inspeccionar-tanque",
+     "encender"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Leveling-Formlabs-SLA-printers/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "15.3",
+    "t": "Colocar los consumibles",
+    "items": [
+     "Cartucho: agítelo, insértelo en la abertura posterior hasta que quede a ras y suelto, y abra la tapa de ventilación [oficial]",
+     "Tanque: retire la tapa, colóquelo con el pico hacia el fondo entre los pestillos azules, presione los laterales y cierre los pestillos [oficial]",
+     "Mezclador: con el pestillo abierto, insértelo con el cuerpo plano dentro del tanque y cierre el pestillo; confirme «Yes» en la pantalla [oficial]",
+     "Plataforma: levante su pestillo, empújela hasta su soporte y baje el pestillo; confirme «Yes» si está bloqueada y limpia [oficial]",
+     "Con los consumibles coincidentes y confirmados, el estado de la impresora cambia a «Ready»; si una notificación desaparece, pulse «Tank» o «Build Platform» en la pantalla principal para confirmar [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/df/95/df95f0c0-bafa-4844-b275-4664a5ab1d35/f4-tank-instered.png",
+      "desc": "Confirmación de tanque insertado en la pantalla de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Starting-a-remote-print/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/c1/c7/c1c7d36a-77e3-4688-9422-8007ce5b7683/f4-build-platform-inserted.png",
+      "desc": "Confirmación de plataforma insertada en la pantalla de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Starting-a-remote-print/"
+     }
+    ],
+    "guias": [
+     "instalar-cartucho",
+     "instalar-tanque",
+     "instalar-mezclador",
+     "instalar-plataforma"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Starting-a-remote-print/"
+    ]
+   },
+   {
+    "id": "15.4",
+    "t": "Preparar el modelo en PreForm",
+    "items": [
+     "Abra PreForm actualizado; en Job Setup elija Form 4, el material y la versión del cartucho insertado, la altura de capa y el ajuste «Default»; pulse «Apply» [oficial]",
+     "Abra el modelo con File › Open (STL, OBJ, 3MF u otro formato compatible) y compruebe las unidades [oficial]",
+     "Oriente el modelo: superficies críticas lejos de los soportes, secciones grandes cerca de la plataforma y sin ventosas («Show Cups») [oficial]",
+     "Genere los soportes con «Auto-Generate All» y compruebe que no queden zonas rojas sin soporte [oficial]",
+     "Revise capas con el Slicer y calcule el tiempo con «Time Estimate»; consulte el volumen en el panel Summary [oficial]",
+     "Para la primera impresión, use un modelo pequeño y sencillo con el ajuste oficial del material [ACP]",
+     "Guarde el trabajo como archivo FORM [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/44/38/4438cd0e-4755-4412-b963-12a2eb3e9cb1/3d-scene-ui.png",
+      "desc": "Escena 3D de PreForm con el modelo preparado",
+      "fuente": "https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/"
+     }
+    ],
+    "guias": [
+     "preparar-modelo-preform",
+     "orientar-modelo",
+     "generar-soportes"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Selecting-a-material-in-PreForm/",
+     "https://formlabs.com/global/support/Opening-a-model-in-PreForm/",
+     "https://formlabs.com/global/support/Supporting-a-model-PreForm/",
+     "https://formlabs.com/global/support/Preventing-suction-cups-in-PreForm/",
+     "https://formlabs.com/global/support/Understanding-SLA-print-time-estimates/"
+    ]
+   },
+   {
+    "id": "15.5",
+    "t": "Enviar, confirmar e iniciar",
+    "items": [
+     "Pulse «Print Now» si la impresora está lista o «Upload to Queue»; si aparece «Print Now?», confirme que la plataforma está limpia y bloqueada [oficial]",
+     "No desconecte la impresora durante la carga [oficial]",
+     "Si los consumibles ya estaban insertados y confirmados, la impresión empieza automáticamente; si no, inicie el trabajo en la pantalla desde Queue con el botón de reproducción [oficial]",
+     "La preimpresión prepara el tanque, calienta la resina, comprueba residuos en la plataforma y revisa la óptica; su duración varía y no se incluye en el tiempo estimado [oficial]",
+     "Si aparece un mensaje de discrepancia de cartucho o tanque, no lo ignore: corrija el consumible (capítulos 10 y 11) [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/78/9a/789aa813-bf95-4d38-8d6b-1f49072fa627/preform-3290-bp-notice.png",
+      "desc": "Aviso de PreForm para confirmar que la plataforma está lista",
+      "fuente": "https://formlabs.com/global/support/Sending-a-print-job-from-PreForm-to-a-printer/"
+     }
+    ],
+    "guias": [
+     "primera-impresion"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Sending-a-print-job-from-PreForm-to-a-printer/",
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/",
+     "https://formlabs.com/global/support/Starting-a-print-job-on-the-printer-touchscreen/",
+     "https://formlabs.com/global/support/Understanding-SLA-print-time-estimates/"
+    ]
+   },
+   {
+    "id": "15.6",
+    "t": "Supervisar la impresión",
+    "items": [
+     "Supervise en la pantalla táctil el estado del trabajo y cualquier mensaje de error (capítulo 16) [oficial]",
+     "La impresora calienta la resina a 25–45 °C según el material y la mantiene durante la impresión [oficial]",
+     "Si la impresora se detiene por falta de resina («Error 1.9.7»), compruebe el cartucho, la tapa de ventilación y la válvula [oficial]",
+     "Una interrupción de la alimentación eléctrica hace fallar la impresión sin posibilidad de reanudarla [oficial]",
+     "No abra la cubierta ni retire consumibles durante la impresión salvo que la pantalla lo indique [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/d1/ed/d1ed1472-adfb-4ea9-8308-17a5b526f82c/f4-qsg-touchscreen.png",
+      "desc": "Pantalla táctil de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Choosing-an-Uninterruptible-Power-Supply-UPS-for-your-Formlabs-printer/"
+    ]
+   },
+   {
+    "id": "15.7",
+    "t": "Al terminar: retirar la plataforma y las piezas",
+    "items": [
+     "Al finalizar, la impresora pasa a «Idle» y la plataforma muestra «Remove parts» [oficial]",
+     "Con guantes, retire la plataforma levantando su pestillo; si el trabajo supera 19,0 cm de altura, retire también el tanque para sacar la pieza [oficial]",
+     "Plataforma estándar: colóquela en el soporte (jig) con las piezas hacia arriba y sepárelas con la herramienta de retiro o la espátula metálica, orientando la herramienta lejos del cuerpo [oficial]",
+     "Flex: lave las piezas adheridas y flexione la superficie con las pestañas sin apuntarla hacia la cara [oficial]",
+     "Inmediatamente después de terminar puede retirarse la pieza y la plataforma para iniciar otro trabajo [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/9e/d5/9ed5df0b-30d1-49ae-a493-4493b6e05f06/bpflex-large-parts.png",
+      "desc": "Retiro de piezas grandes de la Flex Build Platform montada en el soporte",
+      "fuente": "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+     }
+    ],
+    "guias": [
+     "retirar-piezas",
+     "retirar-plataforma"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Starting-a-remote-print/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/",
+     "https://formlabs.com/global/support/Uploading-Confirming-a-Print/"
+    ]
+   },
+   {
+    "id": "15.8",
+    "t": "Posprocesado: lavar, secar, curar y retirar soportes",
+    "items": [
+     "Lave la resina líquida de las piezas, poscure cuando el material lo requiera y retire los soportes [oficial]",
+     "Use los tiempos de lavado y de poscurado de las tablas oficiales para el material y la versión exactos; no aplique tiempos universales (capítulos 17 a 19) [oficial]",
+     "Algunas resinas necesitan poscurado para alcanzar sus propiedades mecánicas óptimas; las piezas deben estar completamente secas antes del poscurado [oficial]",
+     "Retire los soportes con las tenazas con cuidado (capítulo 20) [oficial]",
+     "Inspeccione dimensiones y defectos; si hay fallos, consulte el capítulo 16 y el capítulo 22 [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "usar-form-wash",
+     "secar-piezas",
+     "usar-form-cure",
+     "retirar-soportes"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/",
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Choosing-the-Right-Material/"
+    ]
+   },
+   {
+    "id": "15.9",
+    "t": "Limpieza final y registro",
+    "items": [
+     "Entre impresiones mantenga limpia la Form 4, con especial atención a la resina derramada; maneje el tanque con cuidado [oficial]",
+     "Limpie la plataforma (IPA y toallas para resina líquida; espátula para la curada) [oficial]",
+     "Inspeccione el tanque antes de la siguiente impresión o antes de guardarlo [oficial]",
+     "Si no va a imprimir de nuevo, cierre la tapa de ventilación y retire el cartucho: no lo guarde en la impresora [oficial]",
+     "Registre en la bitácora: fecha, usuario, archivo, material y versión, altura de capa, ajuste, tanque usado, resultado e incidencias [ACP]",
+     "Deseche guantes y toallas con resina según el procedimiento institucional de residuos [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "limpiar-plataforma",
+     "inspeccionar-tanque"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 16,
+  "id": "monitoreo",
+  "icon": "eye",
+  "nivel": "Operador capacitado",
+  "titulo": "Monitoreo, retiro de piezas e impresiones fallidas",
+  "resumen": "Cómo seguir una impresión en la pantalla, en Dashboard o con la cámara; qué ocurre ante falta de resina, corte de energía o pérdida de red; cómo retirar las piezas; y cómo recuperar el tanque después de un fallo con la lámina de limpieza (Print cleaning sheet) o retirando residuos a mano.",
+  "secciones": [
+   {
+    "id": "16.1",
+    "t": "Estado y progreso en la pantalla de la impresora",
+    "items": [
+     "Estados mostrados en la generación Form 4: «Not Ready» (faltan consumibles o confirmaciones), «Ready» (lista), «Printing» (imprimiendo) e «Idle» (en reposo, por ejemplo al terminar) [oficial]",
+     "Al subir un trabajo, la impresora puede empezar a calentar la resina y muestra «Preheating» arriba a la derecha; se desactiva en Settings › General › Resin preheating [oficial]",
+     "«Error 1.3.12: Heating resin to printing temperature» informa de que la resina se está calentando y no indica necesariamente un problema [oficial]",
+     "El tiempo de impresión calculado se muestra en la pantalla al terminar la carga del trabajo [oficial]",
+     "Sensores de la Form 4 que intervienen en el monitoreo: temperatura de resina por infrarrojos, nivel de resina en el tanque por ultrasonidos (LevelSense), fuerza en el eje Z, celda de carga del cartucho, nivelación y cámara [oficial]",
+     "Las alertas llegan por la pantalla táctil y por un altavoz con avisos sonoros; por SMS o correo solo a través de Dashboard [oficial]",
+     "La visualización exacta del tiempo restante y del porcentaje de progreso en pantalla no se describe en los artículos descargados; verifíquela en el equipo [verificar]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/d1/ed/d1ed1472-adfb-4ea9-8308-17a5b526f82c/f4-qsg-touchscreen.png",
+      "desc": "Pantalla táctil de la Form 4",
+      "fuente": "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Starting-a-remote-print/",
+     "https://formlabs.com/global/support/Understanding-SLA-print-time-estimates/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/"
+    ]
+   },
+   {
+    "id": "16.2",
+    "t": "Monitoreo remoto: Dashboard, Form Mobile y cámara",
+    "p": "Estas funciones dependen de una cuenta Formlabs, del registro de la impresora y de conexión a internet. En la ACP requieren autorización previa de seguridad informática.",
+    "items": [
+     "Dashboard muestra la capa que se está imprimiendo, si queda poca resina y la hora prevista de finalización; secciones Printers, Prints y Timeline [oficial]",
+     "Para usarlo hay que crear una cuenta y registrar la impresora; en la Form 4: Settings › Connectivity › Remote printing and monitoring › Add printer to account [oficial]",
+     "Form Mobile App (firmware 1.17.1): supervisar impresiones, ver la cámara, controlar la impresora a distancia y ver timelapses e historial [oficial]",
+     "Cámara integrada de 5 MP: timelapses, instantáneas desde Dashboard y foto automática al terminar cada impresión; está a la izquierda de la torre del eje Z y apunta a la plataforma y al tanque [oficial]",
+     "Activar o desactivar la cámara: Settings › Configuration › Camera; el icono de cámara tachado indica que está desactivada [oficial]",
+     "Analytics › Share post-print photos controla si las fotos se envían a Formlabs; si la impresora tiene internet y la opción está activa, se suben a sus servidores [oficial]",
+     "Mantenga la cámara y el envío de fotos desactivados salvo autorización expresa; no habilite Wi-Fi, nube ni acceso remoto sin aprobación de seguridad informática [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f7/d0/f7d09273-e4db-450f-96c0-752a43854147/dashboard-print-list-jan-2023.png",
+      "desc": "Lista de impresiones activas en la página Prints de Dashboard",
+      "fuente": "https://formlabs.com/global/support/Tracking-Print-Progress-with-Dashboard/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/a4/e5/a4e591ac-0433-4fd6-bf1a-3fa675e71301/f4-adjusting-camera-settings-disabled-camera-annotated.png",
+      "desc": "Cámara desactivada en la pantalla de la Form 4 (icono tachado)",
+      "fuente": "https://formlabs.com/global/support/Adjusting-the-camera-privacy-settings-Form-4-generation/"
+     }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Tracking-Print-Progress-with-Dashboard/",
+     "https://formlabs.com/global/support/Starting-a-remote-print/",
+     "https://formlabs.com/global/support/Firmware-Release-Notes/",
+     "https://formlabs.com/global/support/Adjusting-the-camera-privacy-settings-Form-4-generation/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/"
+    ]
+   },
+   {
+    "id": "16.3",
+    "t": "Pausas, falta de resina, cortes de energía y pérdida de red",
+    "tabla": {
+     "cab": [
+      "Situación",
+      "Comportamiento documentado",
+      "Qué hacer"
+     ],
+     "filas": [
+      [
+       "Poca resina en el tanque",
+       "«Error 1.9.7»: la impresora se pausa para rellenar el tanque",
+       "Comprobar cartucho no vacío, tapa abierta y válvula funcional"
+      ],
+      [
+       "Resina insuficiente para terminar",
+       "«Error 1.9.6»: se pausa cuando el cartucho se vacía",
+       "Sustituir el cartucho durante la impresión"
+      ],
+      [
+       "Cartucho retirado",
+       "Continúa un tiempo con la resina del tanque («Error 1.6.2») y luego se pausa («Error 1.6.3»)",
+       "Reinsertar el cartucho para continuar"
+      ],
+      [
+       "Open Material Mode",
+       "«Error 1.9.24»: pausa para rellenar el tanque a mano",
+       "Verter resina sin superar la línea máxima"
+      ],
+      [
+       "Corte o interrupción de energía",
+       "La impresión falla y no puede reanudarse",
+       "Formlabs recomienda un SAI (UPS); la Form 4 consume 150–250 W típicos y 480 W en pico y no requiere onda sinusoidal pura"
+      ],
+      [
+       "Pérdida de red durante la impresión",
+       "No se documenta en las fuentes consultadas",
+       "Verificar en el equipo [verificar]"
+      ]
+     ],
+     "nota": "Fuentes: Form 4 generation error messages; Choosing an Uninterruptible Power Supply (UPS)."
+    },
+    "items": [
+     "Los controles manuales de pausa, cancelación y reanudación desde la pantalla no se describen en los artículos descargados; consulte el manual del equipo antes de usarlos [verificar]",
+     "Las notificaciones de la impresora se gestionan en Settings › Configuration › Notifications and alerts (firmware 1.15.2 o posterior) [oficial]",
+     "Si un error interrumpe la impresión, anote el código exacto y consulte el capítulo 31 [ACP]",
+     "Conecte la impresora a un SAI aprobado por la unidad de mantenimiento eléctrico [ACP]"
+    ],
+    "imgs": [],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Choosing-an-Uninterruptible-Power-Supply-UPS-for-your-Formlabs-printer/",
+     "https://formlabs.com/global/support/Controlling-printer-notifications-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "16.4",
+    "t": "Retiro seguro de las piezas",
+    "items": [
+     "Use guantes al manipular piezas y superficies con resina líquida o disolvente [oficial]",
+     "Plataforma estándar: fíjela en el soporte (jig) del Finish Kit y separe las piezas con la herramienta de retiro o la espátula metálica, orientando la herramienta lejos del cuerpo [oficial]",
+     "Flex: lave primero las piezas adheridas y luego flexione la superficie con las pestañas según el tamaño de las piezas; nunca apunte la superficie hacia la cara [oficial]",
+     "Si el trabajo supera 19,0 cm de altura en la Form 4/4B, hay que retirar el tanque para sacar la impresión; PreForm avisa cuando el trabajo supera ese límite [oficial]",
+     "Al terminar la impresión, retire la plataforma de la impresora, lave la resina líquida de la pieza y después poscure y retire los soportes según corresponda (capítulos 17 a 20) [oficial]",
+     "Fije la plataforma estándar en el soporte con la pieza hacia arriba, deslizando el asa de la plataforma sobre el anclaje del soporte, que debe estar sujeto al borde de la mesa con sus abrazaderas [oficial]",
+     "La espátula metálica se usa solo en la plataforma, nunca en el tanque [oficial]",
+     "Antes de reinsertar la plataforma, retire toda la resina curada: los restos provocan detecciones de residuos en la siguiente preimpresión («Error 1.7.3») [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "Las herramientas afiladas sobre superficies resbaladizas pueden moverse bruscamente. Oriente la herramienta lejos de usted [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/05/6a/056afecd-04d0-4c7d-88b7-fe325fc41a21/f4-fk-numbered.jpg",
+      "desc": "Herramientas del Finish Kit de la Form 4 para retirar piezas",
+      "fuente": "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "retirar-piezas"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "16.5",
+    "t": "Identificar el tipo de fallo",
+    "p": "El artículo de diagnóstico de Formlabs es genérico para impresoras SLA; agrupa los síntomas así (se omite el desplazamiento de capas en X, exclusivo de la Form 3).",
+    "tabla": {
+     "cab": [
+      "Grupo",
+      "Defecto",
+      "Descripción"
+     ],
+     "filas": [
+      [
+       "Piezas ausentes",
+       "Raft silhouetting",
+       "Solo quedan en la plataforma las primeras capas o la silueta de la balsa"
+      ],
+      [
+       "Piezas ausentes",
+       "Non-adherence",
+       "Las piezas se despegan total o parcialmente de la plataforma"
+      ],
+      [
+       "Piezas incompletas o dañadas",
+       "Delamination",
+       "Las capas curadas se separan entre sí"
+      ],
+      [
+       "Piezas incompletas o dañadas",
+       "Undeveloped features",
+       "Una zona no cura y el hueco crece en capas sucesivas"
+      ],
+      [
+       "Piezas incompletas o dañadas",
+       "Cupping blowout",
+       "Se rompe un orificio en el lateral de una pieza cóncava o hueca"
+      ],
+      [
+       "Piezas incompletas o dañadas",
+       "Pinholes or cuts",
+       "Pequeños agujeros, túneles o cortes sin formar"
+      ],
+      [
+       "Superficie deficiente",
+       "Rashing y ragging",
+       "Textura rugosa o colgajos finos de resina curada"
+      ],
+      [
+       "Precisión dimensional",
+       "Overcompression",
+       "Capas iniciales muy finas, balsa plana y piezas difíciles de retirar"
+      ],
+      [
+       "Precisión dimensional",
+       "Build platform flashing (elephant's foot)",
+       "Material curado extra donde la pieza toca la plataforma"
+      ]
+     ],
+     "nota": "Fuente: Diagnosing a print failure (SLA)."
+    },
+    "items": [
+     "Fotografíe la plataforma y el tanque antes de limpiar: ayuda al diagnóstico y a las consultas con soporte [ACP]",
+     "Si marca una impresión como fallida, la impresora recuerda limpiar el tanque («Clean resin tank») [oficial]",
+     "En los fallos de «piezas ausentes» la plataforma queda casi vacía; la impresión o sus restos suelen quedar en el tanque y deben retirarse antes de imprimir de nuevo [oficial]",
+     "Compare el síntoma con las fotos de «Diagnosing a print failure» y con el capítulo 22 (Defectos de impresión y calidad) para localizar la causa [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/cd/18/cd186db1-c52e-4764-acd2-6a62dfc2e57d/non-adherence-print-missing-from-build-platform.jpg",
+      "desc": "Falta de adherencia: la impresión no está en la plataforma",
+      "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/c0/aa/c0aab06f-3821-4fed-8346-76f719e15e63/delamination.jpg",
+      "desc": "Delaminación: capas separadas en una pieza impresa",
+      "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/99/48/99481bd7-db30-470b-8edd-3ee9991f1cfb/cupping_blowout_example_small.png",
+      "desc": "Rotura por ventosa (cupping blowout) en una pieza hueca",
+      "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/"
+     }
+    ],
+    "guias": [
+     "diagnosticar-adhesion"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Diagnosing-a-print-failure/",
+     "https://formlabs.com/global/support/Controlling-printer-notifications-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "16.6",
+    "t": "Qué hacer inmediatamente después de un fallo",
+    "items": [
+     "Un fallo puede dejar trozos parcialmente curados flotando en el tanque o resina dura adherida a la película; si ve o nota resina curada, retírela o la siguiente impresión fallará [oficial]",
+     "Retire los residuos a mano con la espátula de plástico o imprimiendo una lámina de limpieza [oficial]",
+     "Revise bajo las bandas de desgaste y, de forma opcional, filtre la resina con un filtro de 190 micras [oficial]",
+     "Revise la plataforma (resina curada, rayones profundos o rebabas) y el mezclador (daños o residuos) [oficial]",
+     "Inspeccione la película en busca de daños; ante ranuras o perforaciones, deseche el tanque y sustitúyalo [oficial]",
+     "Si el fallo vino de una pieza pegada al tanque durante la impresión, el mezclador puede haber chocado con la plataforma: revise ambos [oficial]",
+     "No inicie otra impresión hasta completar la limpieza y registrar el incidente [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "retirar-impresion-fallida",
+     "imprimir-lamina-limpieza"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "16.7",
+    "t": "Print cleaning sheet: qué es, cuándo usarla y cuándo no",
+    "p": "La lámina de limpieza es una pieza fina que se imprime directamente sobre la película del tanque y une la resina curada y parcialmente curada en una sola pieza que se retira junto con la impresión fallida.",
+    "items": [
+     "Tarda aproximadamente 2–15 segundos según el material; todas las resinas Formlabs tienen una duración predefinida [oficial]",
+     "Con firmware 1.15.0 o posterior puede fijarse un tiempo personalizado por resina (útil con ajustes personalizados u Open Material Mode); el máximo equivale a una exposición de 5000 mJ/cm² [oficial]",
+     "Úsela tras un fallo de impresión, para residuos difíciles de encontrar y para comprobar la textura de liberación de la LPU después de limpiarla (si la lámina sale con agujeros, repita la limpieza) [oficial]",
+     "También sirve para comprobar si una resina de terceros cura en la impresora (Open Material Mode) [oficial]",
+     "Requisitos: ningún trabajo activo e impresora en «Idle»; sin mezclador, plataforma ni cartucho [oficial]",
+     "No la use como sustituto del reemplazo cuando la película tenga ranuras o perforaciones: ese tanque debe desecharse [ACP]",
+     "No la use si el tanque no tiene resina suficiente para cubrir la película ni con la cubierta abierta [ACP]",
+     "Si la resina curada no sale con facilidad, puede reimprimir la lámina: el curado adicional crea una lámina más fuerte capaz de levantar residuos muy adheridos [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/95/c2/95c25065-5a99-4ece-b786-7ca34a483223/cleaning-mesh.jpg",
+      "desc": "Lámina de limpieza impresa en una Form 4",
+      "fuente": "https://formlabs.com/global/support/Cleaning-after-a-resin-spill-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/17/51/17514bf5-3fdd-48b0-b655-37f6c3264326/f4l-print-cleaning-sheet.png",
+      "desc": "Pantalla «Print cleaning sheet» con la opción de tiempo personalizado (captura de una Form 4L, misma interfaz de la generación Form 4)",
+      "fuente": "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "imprimir-lamina-limpieza"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/",
+     "https://formlabs.com/global/support/Determining-if-your-material-will-work-on-a-Formlabs-SLA-printer-with-Open-Material-Mode/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "16.8",
+    "t": "Procedimiento oficial de la lámina de limpieza",
+    "items": [
+     "Soporte recomendado: imprima los soportes de lámina (cleaning sheet holders) del archivo FORM oficial «Form 4 cleaning sheet holders V4» (66 unidades) con PreForm actualizado, en cualquier resina, y lávelos y poscúrelos [oficial]",
+     "Inserte el tanque que sufrió el fallo, presione sus laterales y cierre los pestillos; retire mezclador, plataforma y cartucho si están colocados [oficial]",
+     "Pulse Maintenance › Print cleaning sheet; coloque el soporte en el centro del borde derecho de la LPU con su cara plana tocando suavemente la película (alternativa: un trozo limpio de soporte con balsa en una esquina de la LPU) [oficial]",
+     "Opcional: «Edit» para introducir un tiempo personalizado en segundos; con un ajuste personalizado, el tiempo por defecto es el del material Formlabs de base. Pulse «Start» [oficial]",
+     "Al terminar, abra la cubierta sin retirar el tanque, levante el soporte y despegue la lámina con cuidado porque gotea resina; cuelgue el soporte en la barra de la plataforma para escurrir [oficial]",
+     "Si la lámina sigue adherida o no usó soporte, apoye el borde de la espátula de plástico plano junto a una esquina (las esquinas coinciden con las de la LPU), levántela y despéguela [oficial]",
+     "Al despegar la lámina pueden soltarse una o ambas bandas de desgaste: límpielas y reinstálelas [oficial]",
+     "Para ahorrar resina, puede escurrir la resina no curada de la lámina a través de un filtro de vuelta al tanque [oficial]",
+     "Formlabs indica que la lámina curada puede ir a la basura (exprimiendo antes la resina no curada con guantes o curándola al sol 24–48 h); en la ACP, deséchela según el procedimiento institucional de residuos [ACP]"
+    ],
+    "imgs": [],
+    "guias": [
+     "imprimir-lamina-limpieza"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "16.9",
+    "t": "Retiro manual de resina curada y cuándo contactar con soporte",
+    "items": [
+     "Use la espátula de plástico del Finish Kit o una herramienta similar no metálica, con fuerza mínima y sin excavar con las esquinas [oficial]",
+     "Abra la cubierta, apoye el borde plano de la espátula sobre la película, raspe lateralmente para meter el borde bajo la resina curada y gire la herramienta para levantarla [oficial]",
+     "No use herramientas metálicas para inspeccionar el tanque ni retirar resina: pueden dañar la película y provocar fallos o derrames [oficial]",
+     "Tras retirar el fallo principal, inspeccione la resina y el tanque en busca de fragmentos pequeños y filtre la resina si es necesario [oficial]",
+     "Limpie la espátula tras cada uso (IPA o 5 minutos en Form Wash) [oficial]",
+     "Contacte con Formlabs Support si duda sobre un daño del tanque, si la lámina de limpieza sigue saliendo con agujeros después de limpiar la textura de liberación, o si observa daños en la textura de la LPU que no puede retirar (envíe fotos) [oficial]",
+     "No improvise herramientas (cúteres, destornilladores, espátulas metálicas) sobre la película [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "AVISO",
+      "txt": "Una herramienta metálica puede perforar la película del tanque y provocar fugas de resina sobre la LPU [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/92/ee/92ee9ed0-1b0b-420c-88df-bcb4942d3798/gouge-two.png",
+      "desc": "Ranura en la película del tanque, uno de los daños que obliga a sustituirlo",
+      "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "retirar-impresion-fallida",
+     "solicitar-soporte"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/"
+    ]
+   }
+  ]
+ }
+]

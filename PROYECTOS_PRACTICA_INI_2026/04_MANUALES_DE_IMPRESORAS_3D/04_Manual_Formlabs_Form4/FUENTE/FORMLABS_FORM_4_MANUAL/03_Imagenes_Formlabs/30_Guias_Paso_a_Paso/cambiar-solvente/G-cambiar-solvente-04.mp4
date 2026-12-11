@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<!-- https://salesforce.stackexchange.com/questions/171159/play-video-in-lightning-page/172278 -->
+<html>
+    <head>
+        <meta name="viewport" content="width=device-width">
+        <style type="text/css">
+            body{
+                overflow: hidden;
+                margin:0px;
+            }
+        </style>
+    </head>
+
+    <body>
+        <video crossOrigin="anonymous" autoplay="autoplay" controls="controls" loop="loop" muted="muted" style="width: 100%;">
+            <source src="" type="video/mp4" ></source> 
+        </video>
+
+        <script>
+            var videoUrl = location.hash.replace(/#/, "");
+            document.getElementsByTagName('source')[0].setAttribute('src', videoUrl);
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1697 @@
+[
+ {
+  "n": 31,
+  "id": "errores",
+  "icon": "alert",
+  "nivel": "Operador capacitado",
+  "titulo": "Mensajes de error y diagnóstico",
+  "resumen": "Método para leer los mensajes de error de la Form 4, decidir cuándo detenerse y qué datos reunir. La biblioteca de mensajes y los árboles de diagnóstico son módulos aparte del manual; este capítulo explica cómo usarlos.",
+  "secciones": [
+   {
+    "id": "31.1",
+    "t": "Cómo presenta la Form 4 los mensajes de error",
+    "p": "Ante una anomalía, la pantalla táctil muestra un mensaje de error y permite ver más detalles. Algunos mensajes informan de etapas normales de funcionamiento y no indican una falla.",
+    "items": [
+     "Ante cualquier anomalía, la pantalla táctil muestra el mensaje de error y más detalles sobre él [oficial]",
+     "Los mensajes se conservan en inglés en este manual, tal como aparecen en pantalla, con su traducción en la biblioteca de errores [ACP]",
+     "Algunos códigos son informativos y aparecen en el uso normal: 1.3.12 (Heating resin to printing temperature) y 1.9.20 (Filling tank) [oficial]",
+     "Otros indican pausas de seguridad o de abastecimiento que se resuelven al corregir la condición: 1.1.17 (Cover opened), 1.6.2 (Cartridge is missing) y 1.9.7 (Printing paused due to low resin) [oficial]",
+     "Si aparece un código que no figura en el artículo oficial, aplique los pasos generales de solución (31.5) y prepare una solicitud de soporte [oficial]",
+     "Lea siempre el mensaje completo antes de tocar Ignore (Ignorar) o cerrarlo: Ignore puede reprogramar un tanque (1.6.10, 1.22.1) o continuar sin detectar la plataforma (1.6.14) [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/99/20/99205ece-62e5-49c3-ba1b-3c2db3dae47a/f4-error-example.png",
+      "desc": "Ejemplo de mensaje de error en la pantalla táctil de la Form 4, con el código y el texto del error.",
+      "fuente": "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "31.2",
+    "t": "Estructura del código de error (X.YY.ZZ)",
+    "p": "El código identifica la máquina, el subsistema y el fallo concreto. Conocer el grupo orienta el diagnóstico antes de consultar la ficha.",
+    "items": [
+     "Los códigos de la generación Form 4 tienen el formato X.YY.ZZ: X es el código de máquina, YY el subsistema (grupo) y ZZ el código único del aviso [oficial]",
+     "El código de máquina de la generación Form 4 es 1, por lo que todos los códigos empiezan por 1 [oficial]",
+     "Ejemplo oficial: el grupo 3 corresponde al calentador y la temperatura de la resina; el error 1.3.1 indica que la resina no alcanzó la temperatura objetivo [oficial]",
+     "Anote siempre el código completo de tres partes; dos códigos del mismo grupo pueden requerir acciones muy distintas [ACP]",
+     "Algunos códigos se documentan en pareja o en grupo porque comparten procedimiento (por ejemplo, 1.3.6 y 1.3.7, o 1.9.13 a 1.9.19) [oficial]"
+    ],
+    "tabla": {
+     "cab": [
+      "Grupo",
+      "Subsistema",
+      "Subcódigos según la fuente"
+     ],
+     "filas": [
+      [
+       "1",
+       "Comunicación de subsistemas y control de motores",
+       "1–61"
+      ],
+      [
+       "3",
+       "Calentador",
+       "1–12"
+      ],
+      [
+       "4",
+       "Acelerómetro",
+       "1–7"
+      ],
+      [
+       "5",
+       "Unidad de retroiluminación UV",
+       "1–11"
+      ],
+      [
+       "6",
+       "Consumibles (cartucho, tanque, plataforma)",
+       "1–32"
+      ],
+      [
+       "7",
+       "Detección de residuos en la preimpresión",
+       "1–7"
+      ],
+      [
+       "8",
+       "Mezclador",
+       "1"
+      ],
+      [
+       "9",
+       "Sistema de dispensado de resina",
+       "1–25"
+      ],
+      [
+       "10",
+       "Light Processing Unit (LPU)",
+       "1–9"
+      ],
+      [
+       "12",
+       "Cámara",
+       "1–5"
+      ],
+      [
+       "13",
+       "Fase de compresión (squish)",
+       "No indicado"
+      ],
+      [
+       "15",
+       "Estado de la impresión",
+       "1–6"
+      ],
+      [
+       "20",
+       "Resin Pumping System",
+       "1–15"
+      ],
+      [
+       "22",
+       "Color Resin",
+       "1–4"
+      ],
+      [
+       "227",
+       "Cartucho insertado",
+       "1–4 (la fuente documenta además 1.227.5 y 1.227.6)"
+      ],
+      [
+       "23, 196, 225, 226, 240",
+       "Varios e internos",
+       "Códigos sueltos"
+      ]
+     ],
+     "nota": "Fuente: Form 4 and Form 4L generation error messages (consultado el 2026-12-03). La discrepancia del grupo 227 se registra en 31.10."
+    },
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "31.3",
+    "t": "Método de lectura de un mensaje",
+    "p": "Propuesta de método institucional para pasar del mensaje a la acción correcta, apoyado en los pasos oficiales de Formlabs.",
+    "items": [
+     "Paso 1. No cierre el mensaje de inmediato: fotografíe la pantalla con el código y el texto completos. Formlabs pide fotos del código en las solicitudes de soporte [oficial] [ACP]",
+     "Paso 2. Anote la hora, el trabajo, la resina y su versión, el tanque, la plataforma y lo que ocurría (preimpresión, impresión, tras una actualización) [oficial] [ACP]",
+     "Paso 3. Clasifique el mensaje: informativo, consumible (cartucho, tanque, plataforma), residuos, ambiente (temperatura, nivel), archivo o versión (PreForm y firmware) o hardware interno [ACP]",
+     "Paso 4. Busque el código en la biblioteca de errores del manual y lea la ficha completa: significado, causas, comprobaciones, procedimiento y criterio de soporte [ACP]",
+     "Paso 5. Aplique solo los pasos de su nivel de autorización. Los pasos marcados [tecnico] (reasentar cables internos, sustituir placas, LPU o fuente) quedan reservados al técnico autorizado [ACP]",
+     "Paso 6. Registre en la bitácora el mensaje, los pasos realizados y el resultado, aunque el problema se haya resuelto [ACP]",
+     "Paso 7. Si el mensaje persiste o se repite, escale con los datos de la sección 35.2 [oficial] [ACP]"
+    ],
+    "guias": [
+     "solicitar-soporte"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "31.4",
+    "t": "Cuándo detenerse",
+    "p": "Situaciones en las que el operador debe detener el trabajo, no continuar imprimiendo y avisar al responsable.",
+    "items": [
+     "Error 1.3.4 (Heater is overheated): detenga los trabajos en curso; continuar puede dañar la impresora [oficial]",
+     "Errores 1.1.32, 1.1.33 y 1.1.34 (fallas de ventiladores): seguir usando la impresora puede dañar la LPU, la retroiluminación o la fuente [oficial]",
+     "Error 1.10.8 (LPU has exceeded lifetime): seguir imprimiendo puede provocar fallos de impresión [oficial]",
+     "Error 1.227.5 con un cartucho de lote anterior al 20251022: deje de usar el cartucho [oficial]",
+     "Derrame extenso o resina que pudo entrar en la impresora: cancele la impresión, desconecte la impresora y contacte a soporte con fotos [oficial]",
+     "Tanque con perforaciones o surcos en la película: retírelo de inmediato por riesgo de fuga [oficial]",
+     "Falta un imán de enclavamiento de la cubierta (1.1.17): contacte a soporte [oficial]",
+     "Cualquier paso que exija retirar paneles o desconectar cables internos: deténgase y avise al técnico autorizado [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "PELIGRO",
+      "txt": "Antes de cualquier intervención interna, desconecte el cable de alimentación y espere cinco minutos. No haga mantenimiento con la impresora conectada [oficial] [tecnico]"
+     },
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "La resina puede irritar la piel o causar una reacción alérgica. Use guantes al tocar resina o superficies con resina y lave la piel con abundante agua y jabón [oficial]"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Cleaning-after-a-resin-spill-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-Light-Processing-Unit/"
+    ]
+   },
+   {
+    "id": "31.5",
+    "t": "Pasos generales de solución (oficiales)",
+    "p": "Formlabs recomienda estos pasos para la mayoría de los problemas de errores de programa, software o electricidad. En la ACP, los pasos de firmware se hacen solo como actualización autorizada (capítulo 32).",
+    "items": [
+     "Asegúrese de que el firmware de la impresora esté actualizado [oficial]",
+     "Actualice PreForm, regenere el trabajo de impresión y vuelva a cargarlo [oficial]",
+     "Apague y encienda la impresora con el interruptor trasero y déjela apagada al menos 30 segundos [oficial]",
+     "Si el problema persiste con el firmware actualizado, reinstale manualmente el paquete de firmware más reciente [oficial]",
+     "Si el problema empezó justo después de actualizar el firmware, vuelva a la versión anterior [oficial]",
+     "Toda reinstalación o reversión de firmware se registra y la autoriza el responsable del equipo [ACP]"
+    ],
+    "guias": [
+     "actualizar-firmware",
+     "apagar",
+     "encender"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Updating-firmware-SLA/"
+    ]
+   },
+   {
+    "id": "31.6",
+    "t": "Avisos de operación normal y de consumibles",
+    "p": "Mensajes frecuentes que el operador capacitado puede resolver sin intervención técnica, siguiendo la ficha correspondiente.",
+    "items": [
+     "1.6.12 (Tank is not locked): presione los lados del tanque con los pulgares y cierre los pestillos [oficial]",
+     "1.6.27 (Cartridge mismatch): la resina y la versión del material del cartucho deben coincidir con las del trabajo [oficial]",
+     "1.6.28 y 1.9.22: el cartucho dispensó su litro de resina; sustitúyalo y deséchelo según el procedimiento institucional [oficial] [ACP]",
+     "1.6.11 (Tank has exceeded lifetime): considere sustituir el tanque y revise los criterios de daño del capítulo 25 [oficial]",
+     "1.7.2 y 1.7.3 (residuos en la preimpresión): retire la resina curada de la plataforma con un rascador y reintente [oficial]",
+     "1.15.5 (Fit tuning incompatible): vuelva a cargar el trabajo desde PreForm [oficial]",
+     "1.15.6 y 1.196.3 (almacenamiento): elimine trabajos de la cola (Queue) [oficial]",
+     "1.12.2 (Camera is not connected): ignórelo si la cámara se desconectó a propósito por decisión institucional [oficial] [verificar]"
+    ],
+    "tabla": {
+     "cab": [
+      "Código",
+      "Mensaje",
+      "Tipo"
+     ],
+     "filas": [
+      [
+       "1.3.12",
+       "Heating resin to printing temperature",
+       "Informativo"
+      ],
+      [
+       "1.9.20",
+       "Filling tank",
+       "Informativo"
+      ],
+      [
+       "1.9.7",
+       "Printing paused due to low resin",
+       "Pausa de abastecimiento"
+      ],
+      [
+       "1.1.17",
+       "Cover opened",
+       "Pausa de seguridad"
+      ],
+      [
+       "1.6.2",
+       "Cartridge is missing",
+       "Consumible"
+      ],
+      [
+       "1.6.9",
+       "Tank is missing",
+       "Consumible"
+      ],
+      [
+       "1.6.14",
+       "Could not detect build platform",
+       "Consumible"
+      ]
+     ],
+     "nota": "Fuente: artículo oficial de mensajes de error de la generación Form 4."
+    },
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "31.7",
+    "t": "Registros de diagnóstico (diagnostic logs)",
+    "p": "La Form 4 guarda registros de diagnóstico con información detallada de su funcionamiento. Adjuntarlos acelera la solución con Formlabs o con el distribuidor.",
+    "items": [
+     "Con internet (Wi-Fi o Ethernet): toque el engranaje de la pantalla Home › Support › Send diagnostic information (Enviar información de diagnóstico) › Upload; aparece una confirmación al terminar [oficial]",
+     "Sin internet: en PreForm, Edit Job Setup › seleccione el nombre de serie de la impresora › Download Logs › Browse › elija la carpeta › OK [oficial]",
+     "Los registros descargados se guardan cifrados, en formato FORMLOGS, y se adjuntan a la solicitud de soporte [oficial]",
+     "Si PreForm muestra ERROR_BAD_STATE, puede faltar espacio en la impresora: elimine trabajos de la cola, reinicie e intente de nuevo [oficial]",
+     "El restablecimiento de fábrica borra los registros: descárguelos antes de restablecer [oficial]",
+     "En la ACP, use preferentemente la descarga por PreForm (USB o red local autorizada); no conecte la impresora a internet para cargar registros sin autorización de seguridad informática [ACP]",
+     "Guarde el archivo FORMLOGS en la carpeta institucional del caso y anote su nombre en la bitácora [ACP]"
+    ],
+    "guias": [
+     "solicitar-soporte",
+     "conectar-preform"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "31.8",
+    "t": "Restablecimiento de fábrica",
+    "p": "Puede corregir comportamientos anómalos, como mensajes de error desconocidos, actualizaciones de firmware incompletas, una pantalla táctil que no responde o problemas de conexión con PreForm.",
+    "items": [
+     "El restablecimiento borra la configuración personalizada, los trabajos de la cola (Queue), las conexiones de red y los registros de diagnóstico [oficial]",
+     "Desde la pantalla: Settings › General › Factory reset › Reset; confirme con Reset [oficial]",
+     "Con el botón físico: apague la impresora, enciéndala y, cuando aparezca el logotipo de Formlabs, mantenga pulsado el botón de reinicio (sobre el puerto USB trasero) al menos 10 segundos, hasta ver Resetting to factory defaults [oficial]",
+     "Si pulsa el botón demasiado pronto, la impresora no arranca y la pantalla parpadea hasta que la apague y encienda; si lo suelta antes de tiempo, repita el proceso. Puede usar un clip u otra herramienta pequeña [oficial]",
+     "La pantalla muestra Factory reset complete antes de inicializar. Para confirmar, toque Queue: la cola debe estar vacía [oficial]",
+     "Si el restablecimiento no resuelve el problema, contacte a Formlabs Support o al distribuidor autorizado [oficial]",
+     "En la ACP, el restablecimiento solo lo realiza o autoriza el responsable del equipo; después hay que volver a configurar la conexión autorizada [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "AVISO",
+      "txt": "El restablecimiento de fábrica borra toda la información de los trabajos, la configuración personalizada y los registros de diagnóstico. Cargue o descargue los registros antes de restablecer [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/67/9b/679bc48c-1789-4968-b64c-e2b46bb5dbdb/f4-screen-reset.png",
+      "desc": "Pantalla Factory reset de la Form 4, con el botón Reset.",
+      "fuente": "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/9e/1f/9e1f8599-7015-40c6-a25f-78aeccb00d47/f4-ports-reset.jpg",
+      "desc": "Panel trasero de la Form 4 con la ubicación del botón de restablecimiento de fábrica, sobre el puerto USB.",
+      "fuente": "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "31.9",
+    "t": "Asistencia remota y analítica para soporte",
+    "p": "Durante un diagnóstico, Formlabs Support puede pedir acceso remoto o más datos de la impresora. Ambas funciones requieren conexión a internet.",
+    "items": [
+     "Remote Assistance (Asistencia remota): con el firmware actualizado, toque el engranaje › Support › Remote Assistance; el interruptor se vuelve azul al activarse [oficial]",
+     "Analytics (Analítica): engranaje › Analytics › active Share print logs y Share post-print photos [oficial]",
+     "Ambas funciones envían datos o dan acceso a terceros: no las active sin autorización escrita de seguridad informática [ACP]",
+     "Si se autorizan, actívelas solo durante el caso de soporte, desactívelas al cerrarlo y regístrelo en la bitácora [ACP]",
+     "La cámara toma fotos posteriores a la impresión; revise la configuración de privacidad de la cámara antes de compartir fotos [oficial] [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "No habilite acceso remoto, nube ni Wi-Fi sin autorización de seguridad informática de la ACP [ACP]"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Connectivity-and-Security/"
+    ]
+   },
+   {
+    "id": "31.10",
+    "t": "Alcance de la biblioteca y discrepancias registradas",
+    "p": "La biblioteca de errores del manual incluye solo los mensajes aplicables a la Form 4. El artículo oficial cubre también la Form 4L.",
+    "items": [
+     "Se excluyeron los códigos exclusivos de la Form 4L: 1.1.51 a 1.1.56 (ventiladores dobles), 1.6.4 a 1.6.7, 1.9.9 a 1.9.12, 1.22.3, 1.22.4, 1.227.2 a 1.227.4 y 1.227.6 [oficial]",
+     "Los códigos 1.6.27, 1.6.28, 1.9.22, 1.9.23, 1.22.2 y 1.227.1 son exclusivos de la generación Form 4 [oficial]",
+     "Discrepancia: para el error 1.5.1, el artículo pide un ambiente «below 18 °C», mientras que la especificación de la Form 4 indica de 18 a 28 °C y el error 1.3.3 usa 28 °C como límite [verificar]",
+     "Discrepancia: el programa de mantenimiento llama «Tank missing alert» al error 1.6.9 y el artículo de errores, «Tank is missing» [verificar]",
+     "Discrepancia: el grupo 227 se declara con subcódigos 1 a 4, pero se documentan 1.227.5 y 1.227.6 [verificar]",
+     "Los códigos 1.23.3, 1.196.3, 1.225.1 y 1.240.5 se documentan sin el texto del mensaje en pantalla; compruebe el texto exacto en el equipo cuando aparezcan [verificar]",
+     "Las fichas de la biblioteca reflejan el artículo consultado el 2026-12-03; revíselas cuando Formlabs actualice el artículo o el firmware [ACP]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 32,
+  "id": "firmware",
+  "icon": "refresh",
+  "nivel": "Operador capacitado",
+  "titulo": "Firmware y actualizaciones",
+  "resumen": "Cómo consultar la versión de firmware de la Form 4, comprobar su compatibilidad con PreForm y aplicar una actualización autorizada por USB o por red, con verificación posterior y solución de fallos. La impresora no se actualiza de forma automática y solo se usa firmware oficial de Formlabs.",
+  "secciones": [
+   {
+    "id": "32.1",
+    "t": "Qué es el firmware y política institucional",
+    "p": "El firmware es el programa interno que controla la impresora; se ejecuta en el módulo SOM, conectado a la placa base. Formlabs publica versiones nuevas con nuevas funciones, ajustes de impresión y correcciones.",
+    "items": [
+     "Formlabs publica con regularidad versiones de firmware que corrigen errores y mejoran el funcionamiento [oficial]",
+     "El SOM (System on Module) se conecta a la placa base y ejecuta el firmware de la impresora [oficial]",
+     "Política propuesta: en la ACP no se aceptan actualizaciones automáticas. Cada actualización la aprueba y ejecuta una persona autorizada, tras leer las notas de versión [ACP]",
+     "Use solo firmware descargado de fuentes oficiales de Formlabs: PreForm, el artículo de descargas y notas de versión o Dashboard [oficial] [ACP]",
+     "Está prohibido instalar firmware modificado, de terceros o no oficial [ACP]",
+     "Registre en la bitácora cada actualización: fecha, versión anterior, versión nueva, versión de PreForm, persona responsable y resultado [ACP]",
+     "Nota de la fuente: si la impresora tiene internet, recibe avisos de firmware nuevo y basta tocar Install para actualizar; en la ACP, no acepte esos avisos sin autorización [oficial] [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "No instale firmware no oficial ni modificado. Puede dejar la impresora inoperante y anular el soporte del fabricante [ACP]"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-SOM/",
+     "https://formlabs.com/global/support/Checking-the-firmware-version-for-Formlabs-SLA-printers/"
+    ]
+   },
+   {
+    "id": "32.2",
+    "t": "Consultar la versión instalada",
+    "p": "Antes de cualquier actualización o solicitud de soporte, anote la versión de firmware instalada. Hágalo sin trabajos en curso.",
+    "items": [
+     "En la pantalla de la Form 4: Settings › Firmware Updates (Configuración › Actualizaciones de firmware) [oficial]",
+     "El artículo genérico de consulta indica Settings › System › Printer Details › Firmware Version, una ruta de otras generaciones; en la Form 4, compruebe la ruta en el equipo [verificar]",
+     "Settings › General › About this printer muestra los datos de la impresora: modelo (Model), almacenamiento (Storage), nombre de serie y direcciones MAC [oficial]",
+     "Desde PreForm: Edit Job Setup › seleccione la impresora › Firmware Update. La ventana muestra la versión actual y avisa si hay una más reciente [oficial]",
+     "Compare la versión con la última publicada en el artículo de notas de versión del firmware [oficial]",
+     "Asegúrese de que no haya ningún trabajo en curso antes de consultar o actualizar [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/af/c6/afc6e689-6bdc-4c46-bcab-ad5c7b5e9819/f4-ui.png",
+      "desc": "Pantalla táctil de la Form 4 encendida, desde donde se accede a Settings.",
+      "fuente": "https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Checking-the-firmware-version-for-Formlabs-SLA-printers/",
+     "https://formlabs.com/global/support/viewing-the-mac-address-of-your-formlabs-device/",
+     "https://formlabs.com/global/support/Checking-a-printer-s-model-type/"
+    ]
+   },
+   {
+    "id": "32.3",
+    "t": "Versiones vigentes y notas de versión",
+    "p": "Datos tomados del artículo oficial de descargas y notas de versión, consultado el 2026-12-03. Antes de actualizar, compruebe que no haya una versión más reciente.",
+    "items": [
+     "Última versión publicada para la Form 4: firmware 1.17.1, del 23 de septiembre de 2026 [oficial]",
+     "El mismo paquete de firmware (form4-public-1.17.1) se publica para la Form 4, Form 4B, Form 4L y Form 4BL [oficial]",
+     "Todas las versiones de 2026 indican «Compatible with PreForm 3.40.1 and later» [oficial]",
+     "La versión 1.15.0 añadió el tiempo personalizado de la lámina de limpieza y el modo High Volume Manufacturing; la 1.15.2, el menú Settings › Configuration › Notifications and alerts [oficial]",
+     "La versión 1.17.1 añadió compatibilidad con la aplicación Form Mobile, que envía datos a la nube. Su uso requiere autorización de seguridad informática [oficial] [ACP]",
+     "Las versiones anteriores a 2025 están en los archivos de firmware heredado (Legacy firmware archive) [oficial]"
+    ],
+    "tabla": {
+     "cab": [
+      "Versión",
+      "Fecha",
+      "Cambios principales (resumen)"
+     ],
+     "filas": [
+      [
+       "1.17.1",
+       "2026-09-23",
+       "Compatibilidad con Form Mobile; correcciones del nivel de resina mostrado y de la reconexión a la nube"
+      ],
+      [
+       "1.17.0",
+       "2026-08-18",
+       "Optimización de memoria y disco; lámina de limpieza en Open Material Mode"
+      ],
+      [
+       "1.16.1",
+       "2026-06-18",
+       "Marcar trabajos como favoritos; pestañas separadas de cola e historial"
+      ],
+      [
+       "1.15.2",
+       "2026-05-26",
+       "Menú de notificaciones y alertas; corrección del dispensado al ignorar el aviso de exceso de resina"
+      ],
+      [
+       "1.15.1",
+       "2026-03-23",
+       "Corrección de entradas duplicadas de Fit Tuning y de la comunicación con Dashboard"
+      ],
+      [
+       "1.15.0",
+       "2026-02-02",
+       "Tiempo personalizado de la lámina de limpieza; modo High Volume Manufacturing; mensaje Downloading job"
+      ]
+     ],
+     "nota": "Fuente: Firmware downloads and release notes, sección Form 4. Todas las versiones listadas: compatibles con PreForm 3.40.1 y posteriores."
+    },
+    "fuentes": [
+     "https://formlabs.com/global/support/Firmware-Release-Notes/"
+    ]
+   },
+   {
+    "id": "32.4",
+    "t": "Compatibilidad con PreForm",
+    "p": "El firmware y PreForm deben ser compatibles. Un trabajo generado con una versión de PreForm incompatible puede ser rechazado (error 1.15.3).",
+    "items": [
+     "Consulte la versión de PreForm en Help › About PreForm (Windows) o PreForm › About PreForm (Mac) [oficial]",
+     "Última versión de PreForm publicada al consultar las fuentes: 3.65.1, del 20 de noviembre de 2026 [oficial]",
+     "Las notas de PreForm 3.52.1 indican que la Form 4 es compatible con firmware 1.7.2 y posteriores [oficial]",
+     "Las notas de firmware indican la compatibilidad con PreForm en la sección What's New de cada versión [oficial]",
+     "PreForm busca actualizaciones a diario al abrirse si el equipo tiene internet. En Windows, el actualizador se activa o desactiva en File › Settings › Updater [oficial]",
+     "Defina con TI si PreForm se actualiza solo o de forma controlada, y mantenga la misma versión en todos los equipos que envían trabajos [ACP]",
+     "Errores asociados a la incompatibilidad: 1.10.5, 1.15.1 y 1.15.3. Se resuelven actualizando PreForm y el firmware y volviendo a cargar el trabajo [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f0/9e/f09ed3cd-b359-49e8-a996-86f506a8723a/preform-updater.png",
+      "desc": "Opción Updater de la configuración de PreForm en Windows, para activar o desactivar las actualizaciones automáticas.",
+      "fuente": "https://formlabs.com/global/support/How-do-I-update-PreForm/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/How-do-I-update-PreForm/",
+     "https://formlabs.com/global/support/PreForm-Release-Notes/",
+     "https://formlabs.com/global/support/Firmware-Release-Notes/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "32.5",
+    "t": "Requisitos previos y precauciones",
+    "p": "Lista de comprobación antes de una actualización autorizada.",
+    "items": [
+     "Confirme el modelo en Settings › General › About this printer › Model. La Form 4 no imprime materiales biocompatibles; la Form 4B sí [oficial]",
+     "Lea las notas de la versión de destino y confirme su compatibilidad con la versión de PreForm instalada [oficial]",
+     "Compruebe que la impresora esté inactiva (Idle), sin trabajos en curso [oficial]",
+     "Libere espacio si es necesario: Settings › General › About this printer › Storage permite eliminar trabajos de la cola [oficial]",
+     "Si usa el Resin Pumping System, déjelo conectado durante la actualización; la desconexión de la bomba durante la actualización produce el error 1.20.6 [oficial]",
+     "La actualización desde la pantalla táctil requiere internet; por USB no se necesita ninguna red [oficial]",
+     "Prefiera la conexión USB con un equipo autorizado; no conecte la impresora a Wi-Fi ni a internet sin autorización de seguridad informática [ACP]",
+     "Descargue los registros de diagnóstico y anote la versión actual antes de actualizar, para poder volver atrás o informar a soporte [ACP]",
+     "No apague ni desconecte la impresora mientras se instala el firmware [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "Compruebe que las versiones de PreForm y del firmware sean compatibles antes de actualizar o de volver a una versión anterior [oficial]"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Checking-a-printer-s-model-type/",
+     "https://formlabs.com/global/support/Connectivity-and-Security/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "32.6",
+    "t": "Actualización autorizada con PreForm (USB o red)",
+    "p": "Procedimiento oficial para actualizar desde PreForm. La versión manual, con un archivo descargado, permite actualizar sin conectar la impresora a internet.",
+    "items": [
+     "Abra la versión más reciente de PreForm instalada en el equipo autorizado [oficial]",
+     "Conecte la impresora al equipo por USB, Ethernet o Wi-Fi, según la conexión autorizada [oficial] [ACP]",
+     "Haga clic en Edit Job Setup, seleccione la impresora y haga clic en Firmware Update [oficial]",
+     "Con internet en el equipo: haga clic en Update; PreForm descarga el firmware y luego lo carga en la impresora [oficial]",
+     "Sin internet (actualización manual): descargue el archivo oficial desde las notas de versión en un equipo autorizado; en Firmware Update, haga clic en Upload File, seleccione el archivo, haga clic en Open y luego en Update [oficial]",
+     "En la impresora, toque Continue para terminar la instalación. Si no aparece, vaya a Settings › Firmware Updates [oficial]",
+     "Al terminar, confirme el reinicio en la pantalla o espere 30 segundos al reinicio automático [oficial]"
+    ],
+    "guias": [
+     "actualizar-firmware",
+     "conectar-preform"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Connectivity-and-Security/"
+    ]
+   },
+   {
+    "id": "32.7",
+    "t": "Actualización desde Dashboard (Bulk Firmware Updater)",
+    "p": "Dashboard permite gestionar el firmware de varias impresoras. Requiere que la impresora esté conectada a internet y registrada en Dashboard, algo que en la ACP debe autorizar seguridad informática.",
+    "items": [
+     "Solo los administradores de un grupo de impresoras ven el Bulk Firmware Updater; los miembros, no [oficial]",
+     "Ruta: Dashboard › Printers › Manage updates; para cada impresora puede elegir Automatic updates o Manual update [oficial]",
+     "Manual update muestra las cinco versiones de firmware más recientes de la impresora [oficial]",
+     "Al pulsar Apply, la actualización empieza de inmediato si la impresora está inactiva; si está imprimiendo, empieza al terminar el trabajo [oficial]",
+     "Los modelos distintos tienen versiones distintas: para fijar una versión concreta, filtre el grupo por tipo de impresora [oficial]",
+     "Política propuesta: mantenga la Form 4 en Manual update y nunca en Automatic updates [ACP]",
+     "El uso de Dashboard es opcional y depende de la autorización de seguridad informática [opcional] [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/49/45/4945bd99-c209-440e-8ad8-33ce0991fce5/update-icons.png",
+      "desc": "Iconos del estado de actualización de firmware en el panel de gestión de Dashboard.",
+      "fuente": "https://formlabs.com/global/support/Using-the-Bulk-Firmware-Updater-in-Dashboard/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-the-Bulk-Firmware-Updater-in-Dashboard/"
+    ]
+   },
+   {
+    "id": "32.8",
+    "t": "Verificación posterior y reinicio",
+    "p": "Después de actualizar, compruebe que la impresora funcione con normalidad antes de devolverla a producción.",
+    "items": [
+     "Confirme el reinicio o espere el reinicio automático de 30 segundos [oficial]",
+     "Compruebe la nueva versión en Settings › Firmware Updates o en la ventana Firmware Update de PreForm [oficial] [verificar]",
+     "Compruebe que la impresora reconozca el cartucho, el tanque, el mezclador y la plataforma, sin mensajes de error [ACP]",
+     "Vuelva a cargar desde PreForm los trabajos de la cola si la impresora los rechaza; puede ocurrir con trabajos generados con versiones anteriores (1.15.3) o tras cambios de Fit Tuning (1.15.5) [oficial]",
+     "Haga una impresión de prueba pequeña con un material conocido. Formlabs pide probar el funcionamiento tras actualizar el firmware cuando se sustituye el SOM [oficial] [ACP]",
+     "Registre el resultado en la bitácora y actualice el dato de versión en el control del equipo [ACP]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-SOM/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "32.9",
+    "t": "Fallos de actualización",
+    "p": "Soluciones oficiales a los problemas más comunes durante o después de una actualización.",
+    "items": [
+     "Pantalla congelada durante o después de la actualización: desenchufe la impresora, espere al menos 30 segundos y vuelva a conectarla [oficial]",
+     "Espacio insuficiente (Not enough space): elimine trabajos de la cola en Settings › General › About this printer › Storage [oficial]",
+     "Error «decryption failed» o actualización automática incompleta: haga una actualización manual con PreForm y el archivo descargado [oficial]",
+     "Error 1.1.31 (Incompatible firmware): actualice o reinstale el firmware más reciente y reinicie [oficial]",
+     "Problema surgido justo después de actualizar, o error 1.23.3: vuelva a la versión anterior [oficial]",
+     "Para volver a una versión anterior: compruebe el modelo y la versión de PreForm, elija en las notas de versión un firmware compatible con ambos, descárguelo y cárguelo como actualización manual [oficial]",
+     "El restablecimiento de fábrica puede corregir actualizaciones incompletas, pero borra registros y configuración; requiere autorización [oficial] [ACP]"
+    ],
+    "guias": [
+     "actualizar-firmware"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "32.10",
+    "t": "Información para soporte y registros de diagnóstico",
+    "p": "Datos de firmware y software que conviene incluir en cualquier solicitud de soporte relacionada con una actualización.",
+    "items": [
+     "Versión de firmware anterior y actual, y versión de PreForm del equipo usado [oficial] [ACP]",
+     "Contexto: si el problema apareció justo después de una actualización de software o de firmware [oficial]",
+     "Frecuencia del problema: persistente o intermitente [oficial]",
+     "Registros de diagnóstico (archivo FORMLOGS descargado con PreForm, o carga desde Settings › Support si está autorizado) [oficial]",
+     "Fotos del mensaje de error y lista de pasos ya intentados [oficial]",
+     "No incluya en documentos compartidos direcciones IP, contraseñas ni nombres de red [ACP]"
+    ],
+    "guias": [
+     "solicitar-soporte"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Updating-firmware-SLA/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 33,
+  "id": "herramientas",
+  "icon": "tool",
+  "nivel": "Operador capacitado",
+  "titulo": "Herramientas, consumibles y repuestos",
+  "resumen": "Inventario de referencia de herramientas, EPP, consumibles, piezas imprimibles y repuestos de la Form 4 según Formlabs, con su uso y su nivel de autorización. La galería visual del manual amplía cada elemento. No supone que la institución disponga de todos ellos.",
+  "secciones": [
+   {
+    "id": "33.1",
+    "t": "Contenido de la caja y accesorios incluidos",
+    "p": "El paquete estándar de la Form 4 llega en varias cajas: la impresora, el Finish Kit, el tanque y la plataforma. El tanque, la plataforma, los cartuchos y los accesorios llegan aparte.",
+    "items": [
+     "Accesorios incluidos: cable de alimentación, disco de nivelación, calzas de paralelismo y llaves hexagonales (en la bandeja de herramientas) y cable USB [oficial]",
+     "La bandeja de herramientas (tool caddy), sobre la impresora, guarda las calzas de paralelismo, una llave hexagonal de 2,5 mm y otra de 4 mm [oficial]",
+     "El cable de alimentación y el cable USB-C vienen sobre la espuma, dentro de la caja de la impresora; si no los encuentra, revise todas las cajas del envío [oficial]",
+     "Para imprimir se necesitan cartucho, plataforma, tanque y mezclador [oficial]",
+     "Suministros adicionales recomendados antes de recibir la impresora: guantes desechables no reactivos (nitrilo o neopreno), toallas de papel y un disolvente de lavado adecuado [oficial]",
+     "Guarde el embalaje completo: se exige para el servicio en garantía [oficial]"
+    ],
+    "tabla": {
+     "cab": [
+      "Paquete",
+      "Dimensiones",
+      "Peso"
+     ],
+     "filas": [
+      [
+       "Impresora",
+       "52,3 × 55 × 71,4 cm",
+       "22,6 kg"
+      ],
+      [
+       "Finish Kit",
+       "48,0 × 32,0 × 28,0 cm",
+       "3,4 kg"
+      ],
+      [
+       "Cartucho de resina",
+       "8,9 × 10,2 × 28,6 cm",
+       "1,5 kg"
+      ],
+      [
+       "Tanque de resina",
+       "41,3 × 40,0 × 8,7 cm",
+       "0,9 kg"
+      ],
+      [
+       "Plataforma",
+       "24,0 × 15,0 × 10,0 cm",
+       "1 kg"
+      ],
+      [
+       "Mezclador",
+       "28,0 × 12,5 × 3,9 cm",
+       "0,1 kg"
+      ]
+     ],
+     "nota": "Dimensiones y pesos de los paquetes de envío. Fuente: Receiving and unboxing your Form 4 generation printer."
+    },
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/07/a7/07a76b60-2dc0-44af-bd90-2c968a2f85c6/f4-qsg-printer-components-accessories.png",
+      "desc": "Accesorios incluidos con la Form 4: cable de alimentación, disco de nivelación, calzas de paralelismo, cable USB y llaves hexagonales.",
+      "fuente": "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/7a/93/7a93d4c6-3fee-4ef4-a8e8-33aa91755fde/form4-tool-caddy.png",
+      "desc": "Modelo en PreForm de la bandeja de herramientas de la Form 4, que guarda las calzas y las llaves hexagonales.",
+      "fuente": "https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/"
+     }
+    ],
+    "guias": [
+     "desembalar"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/",
+     "https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/"
+    ]
+   },
+   {
+    "id": "33.2",
+    "t": "Finish Kit (Form 4)",
+    "p": "Herramientas para retirar la pieza de la plataforma, enjuagarla y quitar los soportes.",
+    "items": [
+     "Dos cubetas de enjuague con tapas a presión que reducen la evaporación del disolvente [oficial]",
+     "Cesta de enjuague para pasar las piezas de una cubeta a otra; puede apoyarse en el borde para escurrir [oficial]",
+     "Botella de enjuague con disolvente limpio para enjuagar piezas y canales internos [oficial]",
+     "Rascador plástico para inspeccionar y limpiar el tanque de la Form 4, y rascador metálico solo para retirar piezas de la plataforma [oficial]",
+     "Plantilla (jig) que sujeta la plataforma: fíjela al borde de la mesa con las abrazaderas de tornillo y deslice el mango de la plataforma con la pieza hacia arriba [oficial]",
+     "Alicates de corte al ras para retirar soportes con cuidado [oficial]",
+     "Guantes de nitrilo desechables y paños de microfibra sin pelusa para limpiar los componentes ópticos [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "PRECAUCIÓN",
+      "txt": "Las herramientas afiladas pueden resbalar de golpe sobre una plataforma con resina. Oriéntelas lejos del cuerpo, sobre todo al cortar o raspar [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/05/6a/056afecd-04d0-4c7d-88b7-fe325fc41a21/f4-fk-numbered.jpg",
+      "desc": "Componentes numerados del Finish Kit de la Form 4: cubetas, cesta, botella, rascadores, plantilla, alicates, guantes y paños.",
+      "fuente": "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "configurar-finish-kit",
+     "retirar-piezas",
+     "retirar-soportes"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "33.3",
+    "t": "Equipo de protección personal (EPP)",
+    "p": "Requisitos de protección tomados de la hoja de datos de seguridad (SDS) en español y de los artículos de Formlabs.",
+    "items": [
+     "Guantes impermeables y resistentes a productos químicos; revíselos antes de usarlos y quíteselos sin tocar la cara exterior [SDS]",
+     "Formlabs indica guantes desechables no reactivos de nitrilo o neopreno para resina e IPA [oficial]",
+     "Gafas o anteojos de seguridad aprobados según normas nacionales reconocidas; la resina provoca irritación ocular grave (H319) [SDS]",
+     "Ropa de protección elegida según la tarea y aprobada por un especialista [SDS]",
+     "Protección respiratoria solo si la ventilación no mantiene la exposición bajo los límites aplicables [SDS]",
+     "Debe haber estaciones lavaojos y duchas de seguridad cerca del lugar de uso [SDS]",
+     "Si la resina toca la piel, lave con abundante agua y jabón; no use IPA en la piel [oficial] [SDS]",
+     "Use guantes nuevos y limpios para tocar la textura de liberación de la LPU [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "No coma, beba ni fume al manipular productos químicos. Lávese las manos después de manipularlos, antes de las pausas y al final de la jornada [SDS]"
+     }
+    ],
+    "fuentes": [
+     "https://media.formlabs.com/m/7454582a3b77ccf4/original/-ES-Safety-Data-Sheet-Grey-V5-Resin.pdf",
+     "https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/",
+     "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "33.4",
+    "t": "Herramientas de limpieza del tanque y de la óptica",
+    "p": "Use solo materiales y procesos aprobados por Formlabs para limpiar el tanque, la película y la óptica.",
+    "items": [
+     "Rascador plástico: retira la resina curada de la película con el borde plano, de forma lateral y con la mínima fuerza [oficial]",
+     "Lámina de limpieza (Maintenance › Print cleaning sheet) con su soporte imprimible: el archivo oficial contiene 66 soportes para la Form 4 [oficial]",
+     "Toallitas no abrasivas o PEC*PAD con IPA limpio al 90 % o más, no reciclado, para la textura de liberación de la LPU [oficial]",
+     "Perilla sopladora de goma y toallita fotográfica seca para retirar polvo de la LPU [oficial]",
+     "Linterna, luz LED o luz de teléfono para inspeccionar la textura con luz rasante [oficial]",
+     "Para limpiar la película del tanque, use IPA limpio y PEC*PAD; otros materiales la rayan [oficial]",
+     "No use hisopos, toallitas prehumedecidas o secas, tensioactivos, desnaturalizantes ni otros productos en la óptica, salvo que Formlabs o un proveedor certificado los recomienden [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "AVISO",
+      "txt": "No use herramientas metálicas ni afiladas para inspeccionar el tanque ni para retirar resina curada de la película o de la LPU: pueden dañarlas y provocar fallos o derrames [oficial]"
+     }
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/dd/cc/ddcc7f94-f0e9-4d22-ad2b-76e1d58814af/f4-lpu-wet-wipe.jpg",
+      "desc": "Toallita no abrasiva humedecida con alcohol isopropílico para limpiar la LPU de la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/e3/7c/e37c27a5-10aa-475b-8a5a-ff7d92210243/f4-cleaning-sheet-holder.png",
+      "desc": "Modelo en PreForm del soporte para la lámina de limpieza de la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/"
+     }
+    ],
+    "guias": [
+     "inspeccionar-tanque",
+     "limpiar-tanque",
+     "imprimir-lamina-limpieza",
+     "limpiar-release-texture"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Formlabs-approved-distributors-for-supplies-SLA/"
+    ]
+   },
+   {
+    "id": "33.5",
+    "t": "Disolventes de lavado",
+    "p": "Consumibles para lavar piezas y limpiar resina. Los tiempos de lavado por material están en el capítulo 17.",
+    "items": [
+     "IPA al 90 % o más para la mayoría de las resinas; al 96 % o más para resinas biocompatibles [oficial]",
+     "El IPA es volátil e inflamable: úselo y guárdelo lejos de fuentes de ignición, en recipientes rotulados y cerrados; la SDS del proveedor es la fuente principal [oficial]",
+     "La solución de lavado Formlabs (Formlabs Resin Washing Solution) no es inflamable, se recomienda para Form Wash V2 y Form Wash L y disuelve el doble de resina que el IPA [oficial]",
+     "Tras lavar con la solución, enjuague las piezas en agua de 30 a 60 segundos, dentro de las 8 horas; si quedan húmedas, pueden hincharse [oficial]",
+     "El TPM es una alternativa al IPA según el caso de uso; se lava con un segundo baño de agua [oficial] [opcional]",
+     "Nunca vierta al desagüe disolvente con resina disuelta; elimínelo como residuo peligroso según la normativa local y el procedimiento institucional [oficial] [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/12/90/12902561-4c11-43d4-a3a0-1e044d3ba0c0/formlabs-resin-washing-solution.jpg",
+      "desc": "Envase de solución de lavado Formlabs (Formlabs Resin Washing Solution).",
+      "fuente": "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/5a/10/5a1007f0-5897-4f01-9728-750a0fc90e14/ipa-flammable.png",
+      "desc": "Pictograma de líquido inflamable asociado al alcohol isopropílico.",
+      "fuente": "https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/"
+     }
+    ],
+    "guias": [
+     "usar-form-wash",
+     "cambiar-solvente"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/",
+     "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/",
+     "https://media.formlabs.com/m/2442d3f96153aefb/original/-ES-Safety-Data-Sheet-Resin-Washing-Solution.pdf",
+     "https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/"
+    ]
+   },
+   {
+    "id": "33.6",
+    "t": "Materiales para derrames",
+    "p": "Suministros que Formlabs recomienda tener a mano para limpiar un derrame de resina en la Form 4.",
+    "items": [
+     "Guantes de nitrilo, y agua y jabón [oficial]",
+     "Toallas de papel de baja pelusa o paños de microfibra desechables [oficial]",
+     "IPA limpio al 70 % o más e hisopos de algodón para puertos y contactos [oficial]",
+     "PEC*PAD o toallitas no abrasivas sin pelusa [oficial]",
+     "Limpiador de plásticos Novus 1 (Plastic Clean & Shine) o similar [oficial]",
+     "Espátula plástica: una metálica raya la carcasa [oficial]",
+     "Linterna, para inspeccionar el recolector de goteo de la torre Z [oficial]",
+     "Jeringas o goteros desechables para retirar la resina acumulada [oficial]"
+    ],
+    "av": [
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "Si el derrame es extenso o la resina pudo entrar en la impresora, desconéctela, fotografíe el derrame y contacte a Formlabs Support o al distribuidor autorizado [oficial]"
+     }
+    ],
+    "guias": [
+     "derrame",
+     "derrame-extenso"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Cleaning-after-a-resin-spill-Form-4-generation/",
+     "https://formlabs.com/global/support/Cleaning-after-an-extensive-resin-spill-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "33.7",
+    "t": "Consumibles de impresión: tanques, mezcladores, cartuchos y plataformas",
+    "p": "Su sustitución depende del desgaste y del estado observado, no de una fecha fija.",
+    "items": [
+     "Tanque: sustitúyalo si la película tiene perforaciones, cortes, arrugas o surcos, si el desgaste afecta la calidad o si hay fallos que solo ocurren con ese tanque [oficial]",
+     "Formlabs estima una vida de más de 75 000 capas por tanque con cualquier material Formlabs. Es una estimación del fabricante, no un criterio de sustitución; el error 1.6.11 avisa cuando se supera la vida recomendada [oficial]",
+     "Mezclador: Formlabs recomienda sustituirlo cada vez que se sustituye el tanque y limpiarlo a fondo al cambiar de resina [oficial]",
+     "Cartucho: contiene y dispensa de forma fiable un litro. La mayoría de las resinas dura 24 meses; la fecha de producción está en la etiqueta de la base [oficial]",
+     "Revise entre impresiones si hay fugas en el faldón y en la válvula de mordida del cartucho; si las hay, no lo use [oficial]",
+     "Plataforma estándar: imprescindible con Durable, Flexible 80A y Elastic 50A. La Form 4 Flex Build Platform no es compatible con estas resinas [oficial]",
+     "Una plataforma con rayas profundas o rebabas debe limpiarse o sustituirse [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/b7/85/b785973f-926c-4e36-a216-2387a7962130/f4-resin-tank-with-mixer.png",
+      "desc": "Tanque de resina de la Form 4 con el mezclador instalado.",
+      "fuente": "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/3e/f0/3ef0a893-59dc-4c7d-a0f3-d9ae414603ae/f4-cartridge-lot.jpg",
+      "desc": "Ubicación del número de lote en un cartucho de resina de la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/"
+     }
+    ],
+    "guias": [
+     "sustituir-tanque",
+     "identificar-tanque-danado",
+     "instalar-cartucho",
+     "instalar-mezclador"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Reassembling-the-Form-4-generation-mixer/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/"
+    ]
+   },
+   {
+    "id": "33.8",
+    "t": "Piezas imprimibles oficiales",
+    "p": "Formlabs publica archivos para imprimir accesorios y piezas de la Form 4. Imprímalos con el material indicado.",
+    "items": [
+     "Imprima solo los archivos descargados del artículo oficial de piezas imprimibles [oficial] [ACP]",
+     "Registre en el inventario las piezas imprimidas y su material [ACP]",
+     "Las piezas que se instalan dentro de la impresora (clip HDMI, herramienta de cubierta, herramienta de recorte del émbolo) las usa solo el técnico autorizado [tecnico]",
+     "El tapón de escape permite conectar el VOC Extractor o diseñar un adaptador propio de extracción de aire [oficial] [opcional]",
+     "La calza para cartuchos Tough evita interrupciones del dispensado con cartuchos de lote 20251022 o posterior [oficial]"
+    ],
+    "tabla": {
+     "cab": [
+      "Pieza",
+      "Uso",
+      "Material indicado"
+     ],
+     "filas": [
+      [
+       "Tapón de escape (Exhaust plug)",
+       "Acceso para extracción de aire",
+       "No indicado (STL y STEP)"
+      ],
+      [
+       "Bandeja de herramientas",
+       "Guarda calzas y llaves",
+       "Diseñada para Fuse 1 (SLS)"
+      ],
+      [
+       "Soporte para plataformas",
+       "Guardar plataformas",
+       "No indicado (STL, STEP y FORM)"
+      ],
+      [
+       "Soportes para lámina de limpieza (66)",
+       "Retirar la lámina de limpieza",
+       "Cualquier resina Formlabs"
+      ],
+      [
+       "Mango de la plataforma",
+       "Sustituir un mango roto",
+       "No indicado (STL)"
+      ],
+      [
+       "Clip de retención HDMI",
+       "Sujetar el cable HDMI de la LPU",
+       "Nylon 12 (SLS) o la mayoría de las resinas"
+      ],
+      [
+       "Faldón de la bomba (RPS)",
+       "Posicionar la bomba de resina",
+       "Tough 2000 V2 recomendada"
+      ],
+      [
+       "Calza para cartuchos Tough",
+       "Mitigar el dispensado lento",
+       "General Purpose, Fast Model o familia Tough"
+      ],
+      [
+       "Herramienta de cubierta",
+       "Alinear las bisagras",
+       "Cualquier material no flexible"
+      ],
+      [
+       "Herramienta de recorte del émbolo",
+       "Recortar el émbolo atascado",
+       "Resina rígida (Grey, Tough 1500, Rigid 10K)"
+      ]
+     ],
+     "nota": "Fuente: Printable parts for Formlabs devices y Form 4 generation error messages."
+    },
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/c7/96/c796b794-f679-4017-96c2-03b8563fbaf3/tough-family-cartridge-shim-pf.png",
+      "desc": "Modelo en PreForm de la calza para cartuchos de la familia Tough.",
+      "fuente": "https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/cf/71/cf7191c5-3224-4633-b2fa-69125fbabd8e/form4-exhaust-plug.png",
+      "desc": "Modelo en PreForm del tapón del puerto de escape de la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "33.9",
+    "t": "Repuestos y componentes reemplazables (técnico autorizado)",
+    "p": "Formlabs publica guías de sustitución para la Form 4. Son procedimientos de reparación reservados al técnico autorizado; el operador solo identifica la necesidad y la comunica.",
+    "items": [
+     "Componentes con guía oficial: LPU 4, unidad de retroiluminación, panel difusor, filtro del ventilador de la LPU, SOM, placa base (anterior y posterior al 2024-11-15), fuente de alimentación, pantalla táctil y bisagras de la cubierta [oficial] [tecnico]",
+     "La biblioteca de errores cita además: placa LevelSense, placas RFID de cartucho y de tanque, piso del cartucho, accionamiento del mezclador, sensor de temperatura de resina, cámara, final de carrera Z, pestillo del tanque y ventilador de la LPU [oficial] [tecnico]",
+     "Herramientas: destornillador hexagonal de 2,5 mm (bandeja de herramientas), hexagonal de 2 mm, destornillador Phillips, pinzas antiestáticas y muñequera antiestática, según la guía [oficial] [tecnico]",
+     "Las piezas incorrectas pueden causar quemaduras, descargas, incendio o explosión. Deseche las piezas según la normativa local [oficial]",
+     "Tras sustituir la LPU: Inspect optics, Align build platform e impresión de prueba [oficial] [tecnico]",
+     "Tras sustituir el SOM: actualice el firmware y pruebe la impresora [oficial] [tecnico]",
+     "El filtro de malla trasero sí lo limpia el operador: se retira con la mano, se aspira y se vuelve a colocar [oficial]",
+     "No suponga que la institución tiene repuestos: confirme las existencias en el inventario antes de programar una intervención [ACP] [verificar]"
+    ],
+    "av": [
+     {
+      "nivel": "PELIGRO",
+      "txt": "Desconecte el cable de alimentación y espere cinco minutos antes de cualquier sustitución. No haga mantenimiento con la impresora conectada [oficial] [tecnico]"
+     }
+    ],
+    "tabla": {
+     "cab": [
+      "Componente",
+      "Tiempo estimado",
+      "Herramientas indicadas"
+     ],
+     "filas": [
+      [
+       "LPU 4",
+       "15–30 min",
+       "Hexagonal de 2,5 mm, guantes"
+      ],
+      [
+       "Unidad de retroiluminación",
+       "30 min",
+       "Hexagonal de 2,5 mm, guantes"
+      ],
+      [
+       "Filtro del ventilador de la LPU",
+       "15 min",
+       "Hexagonal de 2,5 mm, guantes"
+      ],
+      [
+       "SOM",
+       "30 min",
+       "Hexagonales de 2,5 y 2 mm, pinzas ESD, guantes"
+      ],
+      [
+       "Panel difusor",
+       "30 min",
+       "Hexagonal de 2,5 mm, Phillips, guantes"
+      ],
+      [
+       "Fuente de alimentación",
+       "45 min",
+       "Hexagonal de 2,5 mm, Phillips, guantes"
+      ],
+      [
+       "Pantalla táctil",
+       "20 min",
+       "Hexagonal de 2,5 mm, guantes"
+      ],
+      [
+       "Bisagras de la cubierta",
+       "30–45 min",
+       "Hexagonales de 2,5 y 2 mm, herramienta de cubierta, guantes"
+      ],
+      [
+       "Placa base",
+       "No indicado",
+       "Hexagonales de 2,5 y 2 mm, muñequera antiestática, guantes"
+      ]
+     ],
+     "nota": "Fuente: guías oficiales Replacing the Form 4… Solo técnico autorizado."
+    },
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/b1/a8/b1a8a64c-756a-4ec9-a86f-e6f215e588d0/f4-lpu-standalone.jpg",
+      "desc": "Light Processing Unit 4 (LPU 4) de repuesto para la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Replacing-the-Form-4-Light-Processing-Unit/"
+     },
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/a5/67/a567b2af-449a-4eed-afa0-3c2a12563899/f4-blu-standalone.png",
+      "desc": "Unidad de retroiluminación (Backlight Unit) de repuesto para la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Replacing-the-Form-4-Backlight-Unit/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Replacing-the-Form-4-Light-Processing-Unit/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-Backlight-Unit/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-Light-Processing-Unit-fan-filter/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-SOM/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-motherboard-post-2024-11-15/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-motherboard-pre-2024-11-15/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-diffuser-panel/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-power-supply/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-touchscreen-assembly/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-cover-hinges/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "33.10",
+    "t": "Adquisición de repuestos y suministros",
+    "p": "Criterios para comprar y reponer elementos sin salirse de las recomendaciones del fabricante.",
+    "items": [
+     "Los repuestos de la Form 4 (LPU, retroiluminación, placa base, fuente, filtros y placas) se venden en la tienda de Formlabs o se piden a soporte, como el final de carrera Z [oficial]",
+     "Algunos suministros de mantenimiento no se venden en formlabs.com; Formlabs lista proveedores externos por región (Norteamérica, UE, Suiza y Reino Unido) [oficial]",
+     "Las fuentes consultadas no listan proveedores para Panamá ni para América Latina: confirme el canal con el distribuidor autorizado [verificar]",
+     "Formlabs no ha probado ni aprobado ningún UPS. Consumo de la Form 4/4B: de 150 a 250 W en uso normal y 480 W en pico; no requiere onda sinusoidal pura [oficial]",
+     "Mantenga en el inventario un mínimo de consumibles críticos (guantes, IPA, toallas, PEC*PAD) definido por el responsable del equipo [ACP]",
+     "Antes de comprar, confirme la compatibilidad exacta con la Form 4 (no Form 4L ni Form 3) y la versión del material [ACP]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Formlabs-approved-distributors-for-supplies-SLA/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 34,
+  "id": "registros",
+  "icon": "calendar",
+  "nivel": "Todos",
+  "titulo": "Registros: calendario, inventario, tanques y bitácora",
+  "resumen": "Cómo usar los cuatro registros locales del manual: calendario de mantenimiento, inventario de resinas, control de tanques y bitácora. Los datos se guardan solo en el navegador del equipo (localStorage), no se sincronizan entre computadoras y deben exportarse con regularidad como respaldo.",
+  "secciones": [
+   {
+    "id": "34.1",
+    "t": "Propósito y alcance de los registros",
+    "p": "Los registros documentan el uso y el mantenimiento de la Form 4 con datos que introduce el personal. No se conectan con la impresora.",
+    "items": [
+     "El manual incluye cuatro registros: calendario de mantenimiento, inventario de resinas, control de tanques y bitácora de impresiones y mantenimiento [ACP]",
+     "Todos los datos se introducen a mano; el manual no lee los sensores ni el historial de la impresora [ACP]",
+     "Las estadísticas que muestra el manual se calculan solo con los registros introducidos; no estiman ni inventan datos de producción [ACP]",
+     "Los criterios de mantenimiento y sustitución proceden de Formlabs; los intervalos de calendario que no fija Formlabs son propuestas institucionales [oficial] [ACP]",
+     "Los registros complementan, pero no sustituyen, los sistemas oficiales de mantenimiento y activos de la ACP [ACP]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "34.2",
+    "t": "Dónde se guardan los datos (localStorage)",
+    "p": "El manual funciona sin conexión y guarda los registros en el almacenamiento local (localStorage) del navegador con el que se abre.",
+    "items": [
+     "Los datos quedan solo en ese navegador y en ese perfil de usuario de esa computadora [ACP]",
+     "No se sincronizan entre computadoras, navegadores ni usuarios: lo registrado en un equipo no aparece en otro [ACP]",
+     "Borrar los datos de navegación o del sitio, usar una ventana privada o de incógnito, reinstalar el navegador o cambiar de perfil puede eliminar o esconder los registros [ACP]",
+     "Abrir el manual desde otra ubicación o carpeta puede tratarse como un sitio distinto y mostrar registros vacíos [ACP] [verificar]",
+     "Designe una sola computadora y un solo navegador como puesto oficial de registro de la Form 4 [ACP]",
+     "No guarde en los registros contraseñas, direcciones IP, nombres de red ni datos personales sensibles [ACP]"
+    ],
+    "av": [
+     {
+      "nivel": "ADVERTENCIA",
+      "txt": "Si se borran los datos del navegador, se pierden los registros no exportados. Exporte un respaldo con regularidad [ACP]"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "34.3",
+    "t": "Respaldo, exportación e importación",
+    "p": "Procedimiento propuesto para no perder información y poder trasladarla a otro equipo.",
+    "items": [
+     "Exporte un respaldo JSON completo al menos una vez por semana y siempre antes de actualizar el navegador o el sistema [ACP]",
+     "Use la exportación CSV para análisis en hojas de cálculo o informes; para restaurar, use el respaldo JSON [ACP]",
+     "Guarde los respaldos en una carpeta institucional con copia de seguridad, no solo en el escritorio del equipo [ACP]",
+     "Nombre los archivos con la fecha, por ejemplo «form4_registros_AAAA-MM-DD.json» [ACP]",
+     "Para pasar los datos a otro equipo: exporte en el original e importe el JSON en el nuevo; compruebe después que estén todos los registros [ACP]",
+     "Compruebe en la pantalla de importación si los datos se combinan con los existentes o los reemplazan antes de confirmar [verificar]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "34.4",
+    "t": "Calendario de mantenimiento",
+    "p": "El programa oficial de la Form 4 organiza las tareas por momento (entre impresiones, al cambiar de resina, según necesidad) y no por fechas fijas.",
+    "items": [
+     "Cada tarea muestra componente, nombre, frecuencia, fuente, última ejecución, próxima revisión, responsable, estado, procedimiento y observaciones [ACP]",
+     "Estados disponibles: Al día, Próximo a vencer, Vencido, Pendiente de inspección y Requiere servicio técnico [ACP]",
+     "Las tareas entre impresiones se registran por impresión, no por fecha [oficial] [ACP]",
+     "Las tareas según necesidad (LPU, husillo Z, firmware y PreForm) llevan un intervalo de revisión propuesto por la institución, marcado como [ACP] en el calendario [ACP]",
+     "Los consumibles que dependen del desgaste (tanque, mezclador y cartucho) se evalúan con los criterios oficiales de daño, desgaste o vida útil, no con una fecha inventada [oficial] [ACP]",
+     "Formlabs ofrece el programa de mantenimiento en PDF (solo en inglés) como recurso descargable [oficial]"
+    ],
+    "tabla": {
+     "cab": [
+      "Componente",
+      "Tarea oficial",
+      "Momento",
+      "Tiempo estimado"
+     ],
+     "filas": [
+      [
+       "Plataforma",
+       "Inspeccionar y limpiar resina líquida o curada",
+       "Entre impresiones",
+       "0,1 h"
+      ],
+      [
+       "Cartucho",
+       "Revisar fugas en el faldón y en la válvula de mordida",
+       "Entre impresiones",
+       "0,1 h"
+      ],
+      [
+       "Cartucho",
+       "Comprobar la vida útil (24 meses para la mayoría de las resinas)",
+       "Entre impresiones",
+       "0,1 h"
+      ],
+      [
+       "Tanque",
+       "Revisar residuos con el rascador plástico",
+       "Entre impresiones",
+       "0,1 h"
+      ],
+      [
+       "Mezclador",
+       "Limpiar a fondo con IPA o TPM",
+       "Al cambiar de resina",
+       "0,2 h"
+      ],
+      [
+       "PreForm",
+       "Buscar actualizaciones",
+       "Según necesidad",
+       "0,1 h"
+      ],
+      [
+       "Firmware",
+       "Consultar si hay actualizaciones (instalación autorizada)",
+       "Según necesidad",
+       "0,1 h"
+      ],
+      [
+       "Tanque",
+       "Inspeccionar daños y desgaste tras un fallo",
+       "Según necesidad",
+       "0,2 h"
+      ],
+      [
+       "LPU",
+       "Inspeccionar la textura de liberación",
+       "Según necesidad",
+       "0,2 h"
+      ],
+      [
+       "Husillo del eje Z",
+       "Inspeccionar; limpiar y lubricar si hace falta",
+       "Según necesidad",
+       "0,3 h"
+      ]
+     ],
+     "nota": "Fuente: Schedule of maintenance (Form 4 generation). Los intervalos de calendario adicionales son propuestas [ACP]"
+    },
+    "guias": [
+     "mantenimiento-preventivo"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "34.5",
+    "t": "Inventario de resinas",
+    "p": "Registro de cada cartucho o envase recibido, con identificación visual del material.",
+    "items": [
+     "Campos: nombre de la resina, versión, color, código de lote, fecha de recepción, apertura y vencimiento, cantidad estimada, tanque asignado, ubicación, estado y observaciones [ACP]",
+     "El número de lote está en la parte inferior o en el faldón del cartucho; en los cartuchos con formato AAAAMMDD indica la fecha de producción [oficial]",
+     "Calcule el vencimiento con la fecha del lote y la vida útil de cada resina, según el artículo oficial de elección de material (24 meses para la mayoría) [oficial]",
+     "Ejemplo oficial: una Clear Resin con lote 20190531 debería imprimir bien al menos hasta el 31 de mayo de 2021 [oficial]",
+     "La cantidad restante se estima y registra a mano; el manual no lee el nivel real del cartucho [ACP]",
+     "Para las resinas de la familia Tough, registre el lote: los lotes anteriores al 20251022 requieren atención ante el error 1.227.5 [oficial]",
+     "Registre la versión del material: el cartucho debe coincidir en resina y versión con el trabajo (error 1.6.27) [oficial]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/3e/f0/3ef0a893-59dc-4c7d-a0f3-d9ae414603ae/f4-cartridge-lot.jpg",
+      "desc": "Número de lote impreso en un cartucho de resina de la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-Care/",
+     "https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "34.6",
+    "t": "Control de tanques",
+    "p": "Registro individual de cada tanque, con sus inspecciones y su estado, sin porcentajes de vida inventados.",
+    "items": [
+     "Campos: identificador interno, material asignado, fechas de instalación y de primer uso, horas y capas (si se dispone del dato), impresiones, estado de la película, de las bandas de desgaste y del mezclador, inspecciones, última limpieza, observaciones y fecha de sustitución [ACP]",
+     "Estados: Disponible, En uso, Pendiente de limpieza, Pendiente de inspección, Dañado y Retirado [ACP]",
+     "Criterios oficiales para marcarlo como dañado: perforaciones, cortes, arrugas o surcos en la película; desgaste que afecta la calidad; fallos que solo ocurren con ese tanque [oficial]",
+     "Los rayones del mezclador y la cavitación (puntos de unos 1 mm) suelen ser daños estéticos: regístrelos y cambie la zona de impresión [oficial]",
+     "Compruebe y registre que las dos bandas de desgaste estén instaladas; protegen la película del mezclador [oficial]",
+     "Registre como capas el dato que muestre la impresora o Dashboard, si lo hay; no calcule porcentajes de vida útil [verificar] [ACP]",
+     "Al reprogramar un tanque para otra resina (Ignore en el error 1.6.10), el tanque debe estar limpio y sin resina; registre el cambio [oficial] [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/f1/b8/f1b8859b-9c5f-412d-90ae-20e37ea62796/f4-resin-tank-wear-strips-1-annotated.jpg",
+      "desc": "Puntos de montaje de las bandas de desgaste en un tanque de la Form 4.",
+      "fuente": "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+     }
+    ],
+    "guias": [
+     "inspeccionar-tanque",
+     "identificar-tanque-danado"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Reprogramming-a-resin-tank-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "34.7",
+    "t": "Bitácora de impresiones y mantenimiento",
+    "p": "Registro cronológico de cada impresión, incidencia y tarea de mantenimiento.",
+    "items": [
+     "Campos de impresión: fecha, proyecto, pieza, resina y versión, altura de capa, tiempo de impresión, consumo estimado, tanque, plataforma, operador y resultado [ACP]",
+     "Campos de posprocesado: tiempo y equipo de lavado, tiempo y temperatura de curado y equipo de curado, según las tablas oficiales de cada material [ACP]",
+     "Ante un error, registre el código completo, el texto en inglés, la foto, los pasos realizados y el resultado [oficial] [ACP]",
+     "Registre las actualizaciones de firmware y PreForm (versiones anterior y nueva) y los restablecimientos de fábrica [ACP]",
+     "La bitácora aporta los datos que pide soporte: intentos previos, impresiones correctas y fallidas, altura de capa y resina [oficial]",
+     "Edite o elimine entradas solo para corregir errores de captura; deje constancia en Observaciones [ACP]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+    ]
+   },
+   {
+    "id": "34.8",
+    "t": "Buenas prácticas de calidad del registro",
+    "p": "Recomendaciones para que los registros sean fiables y útiles en auditorías y en casos de soporte.",
+    "items": [
+     "Registre cada tarea el mismo día en que se realiza, con fechas en formato AAAA-MM-DD [ACP]",
+     "Use siempre los mismos identificadores internos de tanques, plataformas y cartuchos [ACP]",
+     "Identifique al responsable de cada entrada con su nombre o código de empleado, según la política institucional [ACP]",
+     "Revise una vez al mes las tareas vencidas y los materiales próximos a vencer [ACP]",
+     "Guarde el nombre de serie de la impresora solo en el inventario institucional restringido, no en documentos compartidos [ACP]",
+     "Conserve los respaldos exportados el tiempo que establezca la política de archivo de la ACP [ACP] [verificar]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 35,
+  "id": "soporte",
+  "icon": "help",
+  "nivel": "Todos",
+  "titulo": "Soporte técnico, referencias y datos por verificar",
+  "resumen": "Cómo preparar una solicitud de soporte con los datos que pide Formlabs, sin publicar identificadores sensibles; documentación oficial de referencia; distribuidores y suministros; niveles de autorización propuestos; y lista de datos y discrepancias pendientes de verificar.",
+  "secciones": [
+   {
+    "id": "35.1",
+    "t": "Canales de soporte oficiales",
+    "p": "Formlabs atiende las solicitudes por su portal de soporte y por medio de los distribuidores autorizados (partners).",
+    "items": [
+     "Formlabs Support: formulario de contacto en support.formlabs.com/s/contact-support [oficial]",
+     "Distribuidor autorizado: listado oficial de partners en formlabs.com/global/company/partners/ [oficial]",
+     "Ante un derrame extenso, o si la resina pudo entrar en la impresora, contacte de inmediato y envíe fotos [oficial]",
+     "En la ACP, las solicitudes las canaliza la persona designada como responsable del equipo, que guarda el número de caso en la bitácora [ACP]",
+     "El distribuidor autorizado de la institución y sus datos de contacto están por confirmar [verificar]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Cleaning-after-a-resin-spill-Form-4-generation/",
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+    ]
+   },
+   {
+    "id": "35.2",
+    "t": "Preparar una solicitud de soporte",
+    "p": "Datos que Formlabs pide para dar la respuesta más rápida y eficaz.",
+    "items": [
+     "Registros de diagnóstico de la impresora (archivo FORMLOGS o carga autorizada) [oficial]",
+     "Nombre de serie de la impresora, enviado solo por el canal oficial de soporte [oficial] [ACP]",
+     "Fotos del código de error y de cualquier otro síntoma [oficial]",
+     "Contexto: si ocurrió tras la instalación, tras una actualización de software u otro cambio; frecuencia, y si es persistente o intermitente [oficial]",
+     "Resina, versión y número de lote; altura de capa y ajustes de impresión [oficial]",
+     "Archivos FORM del modelo y descripción de intentos previos, con las impresiones correctas y fallidas [oficial]",
+     "Todos los pasos de solución ya intentados; por ejemplo: «Reorienté el modelo en PreForm. Inspeccioné el tanque y no vi daños, opacidad ni residuos» [oficial]",
+     "Para derrames: foto del derrame inicial, foto cenital de la textura de liberación, resina y versión, archivo FORM, registros y causa (impresión fallida o tanque dañado) [oficial]"
+    ],
+    "guias": [
+     "solicitar-soporte"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Cleaning-after-an-extensive-resin-spill-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "35.3",
+    "t": "Identificación del equipo sin publicar datos sensibles",
+    "p": "Formlabs identifica cada máquina con un nombre de serie (serial name), no con un número de serie. Es un dato que se entrega a soporte, pero que no debe publicarse.",
+    "items": [
+     "El nombre de serie está en la etiqueta del panel trasero, con el formato Form4-AdjetivoAnimal (Form4-AdjectiveAnimal) [oficial]",
+     "En la pantalla se ve en la barra de estado (formato AdjectiveAnimal), salvo que la impresora tenga un nombre personalizado; también en Settings › General › About this printer [oficial]",
+     "El programa de mantenimiento indica además tocar el icono de la impresora en la pantalla Home [oficial]",
+     "Un nombre de visualización personalizado (Settings › General) evita mostrar el nombre de serie en la barra de estado [oficial] [ACP]",
+     "El modelo (Form 4 o Form 4B) aparece en el campo Model de About this printer [oficial]",
+     "Las direcciones MAC están en Settings › General › About this printer › Wi-Fi MAC address y Ethernet MAC address; entréguelas solo a TI [oficial] [ACP]",
+     "No incluya el nombre de serie, la IP, contraseñas ni nombres de red en este manual, en capturas de pantalla ni en documentos compartidos [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/22/2f/222f49b3-d694-4cbe-9f94-f9a6bbb40cfa/f4-display-name-default.png",
+      "desc": "Menú Settings de una Form 4 con el nombre de visualización predeterminado.",
+      "fuente": "https://formlabs.com/global/support/Changing-your-printer-s-display-name-Form-4-and-Form-4L-generation/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Checking-a-printer-s-model-type/",
+     "https://formlabs.com/global/support/viewing-the-mac-address-of-your-formlabs-device/",
+     "https://formlabs.com/global/support/Changing-your-printer-s-display-name-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "35.4",
+    "t": "Garantía, traslado y envío a servicio",
+    "p": "El embalaje original se exige para el servicio en garantía y protege la impresora en el transporte.",
+    "items": [
+     "El embalaje incluye una caja de cartón, dos insertos inferiores de espuma, uno superior, una bolsa de nailon y una funda de microfibra [oficial]",
+     "Antes de embalar, retire la plataforma, el mezclador, el tanque y el cartucho, apague la impresora y desconéctela [oficial]",
+     "Limpie la resina de la plataforma y guárdela lejos de la luz solar; guarde el tanque con su tapa y el cartucho con la tapa de ventilación cerrada [oficial]",
+     "Si envía la impresora a Formlabs para servicio, no incluya la plataforma, el tanque, los cables ni otros accesorios: no se devuelven [oficial]",
+     "Precinte la caja con cinta reforzada en todas las juntas y esquinas [oficial]",
+     "Coordine cualquier envío con el área de compras o logística y regístrelo en la bitácora [ACP]"
+    ],
+    "imgs": [
+     {
+      "u": "https://formlabs-media.formlabs.com/filer_public/d2/af/d2af4887-714c-4eed-be0a-c24d2036b02a/f4-package-2.png",
+      "desc": "Colocación de la funda de microfibra sobre la Form 4 antes de embalarla.",
+      "fuente": "https://formlabs.com/global/support/Shipping-your-Form-4-generation-printer/"
+     }
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Shipping-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/"
+    ]
+   },
+   {
+    "id": "35.5",
+    "t": "Documentación oficial de referencia",
+    "p": "Documentos oficiales que respaldan este manual. Prevalece siempre la versión más reciente publicada por Formlabs.",
+    "items": [
+     "Manual de la Form 4 en PDF, disponible en español en el artículo Manuals and documentation [oficial]",
+     "Guía de inicio rápido de la Form 4 (artículo y PDF en inglés) [oficial]",
+     "Programa de mantenimiento de la generación Form 4 (artículo y PDF en inglés) [oficial]",
+     "Mensajes de error de la generación Form 4 y notas de versión del firmware y de PreForm [oficial]",
+     "Hojas de datos de seguridad (SDS) y fichas técnicas (TDS) de cada resina y de la solución de lavado. Formlabs publica SDS en español para la mayoría de sus resinas y para la solución de lavado [SDS] [TDS]",
+     "Lea el manual de instrucciones y sus indicaciones de seguridad antes de usar la Form 4 [oficial]"
+    ],
+    "tabla": {
+     "cab": [
+      "Documento",
+      "Uso",
+      "Enlace"
+     ],
+     "filas": [
+      [
+       "Form 4 manual (ES)",
+       "Manual de instrucciones y seguridad",
+       "https://media.formlabs.com/m/24f22be14aa1525e/original/-ES-Form-4-Manual.pdf"
+      ],
+      [
+       "Manuals and documentation",
+       "Índice de manuales y guías",
+       "https://formlabs.com/global/support/Manuals-and-documentation/"
+      ],
+      [
+       "Quick Start Guide (Form 4)",
+       "Instalación y primeros pasos",
+       "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/"
+      ],
+      [
+       "Schedule of maintenance (Form 4 generation)",
+       "Mantenimiento preventivo",
+       "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/"
+      ],
+      [
+       "Form 4 generation error messages",
+       "Mensajes de error",
+       "https://formlabs.com/global/support/Form-4-generation-error-messages/"
+      ],
+      [
+       "Firmware release notes",
+       "Versiones de firmware",
+       "https://formlabs.com/global/support/Firmware-Release-Notes/"
+      ],
+      [
+       "PreForm release notes",
+       "Versiones de PreForm",
+       "https://formlabs.com/global/support/PreForm-Release-Notes/"
+      ],
+      [
+       "SDS Grey Resin V5 (ES)",
+       "Seguridad química de referencia",
+       "https://media.formlabs.com/m/7454582a3b77ccf4/original/-ES-Safety-Data-Sheet-Grey-V5-Resin.pdf"
+      ]
+     ],
+     "nota": "Enlaces copiados de los artículos oficiales consultados el 2026-12-03."
+    },
+    "fuentes": [
+     "https://formlabs.com/global/support/Manuals-and-documentation/",
+     "https://formlabs.com/global/support/Quick-Start-Guide-Form-4/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Firmware-Release-Notes/",
+     "https://formlabs.com/global/support/PreForm-Release-Notes/"
+    ]
+   },
+   {
+    "id": "35.6",
+    "t": "Distribuidores y suministros aprobados",
+    "p": "Formlabs publica una lista de proveedores externos para los suministros de mantenimiento que no vende directamente.",
+    "items": [
+     "Suministros listados por Formlabs: guantes de nitrilo no reactivos, PEC*PAD, TPM, acetato de n-butilo, IPA al 90 % o más (UE y Reino Unido) y rascadores plásticos para tanque [oficial]",
+     "La lista cubre Norteamérica, la Unión Europea, Suiza y el Reino Unido; no incluye Panamá [oficial] [verificar]",
+     "No use en la óptica productos no recomendados por Formlabs o por un proveedor de servicio certificado: pueden dañar la máquina [oficial]",
+     "Formlabs no ha probado ni aprobado ningún UPS; considere el consumo de la Form 4/4B (de 150 a 250 W normal, 480 W pico) [oficial]",
+     "Los repuestos y consumibles de marca Formlabs se compran en la tienda oficial o a través del distribuidor autorizado [oficial] [verificar]",
+     "Consulte la sección «Formlabs-approved distributors» antes de cualquier compra de mantenimiento [ACP]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Formlabs-approved-distributors-for-supplies-SLA/"
+    ]
+   },
+   {
+    "id": "35.7",
+    "t": "Niveles de autorización (propuesta)",
+    "p": "Propuesta de reparto de tareas para la Form 4 en la División de Ingeniería. Debe aprobarla la jefatura correspondiente.",
+    "items": [
+     "Usuario nuevo: consulta el manual, prepara modelos en PreForm y opera la impresora bajo supervisión [ACP]",
+     "Operador capacitado: imprime, retira piezas, lava, cura, limpia el tanque, la plataforma, la LPU y el filtro de malla, resuelve errores de consumibles y descarga registros [ACP]",
+     "Técnico autorizado: reasienta cables internos y sustituye la LPU, la retroiluminación, el SOM, la placa base, la fuente, las placas de sensores y otros componentes según las guías oficiales [ACP] [tecnico]",
+     "Responsable del equipo: autoriza actualizaciones de firmware, restablecimientos de fábrica y reprogramación de tanques, y canaliza el soporte [ACP]",
+     "Seguridad informática: autoriza cualquier conexión Wi-Fi, a internet, Dashboard, Form Mobile, Remote Assistance o Analytics [ACP]",
+     "Salud ocupacional y ambiente: valida el EPP y el procedimiento de eliminación de resina, disolventes y piezas curadas [ACP]"
+    ],
+    "tabla": {
+     "cab": [
+      "Tarea",
+      "Nivel mínimo propuesto"
+     ],
+     "filas": [
+      [
+       "Consultar la versión de firmware",
+       "Operador capacitado"
+      ],
+      [
+       "Instalar o revertir firmware",
+       "Responsable del equipo o técnico autorizado"
+      ],
+      [
+       "Restablecimiento de fábrica",
+       "Responsable del equipo"
+      ],
+      [
+       "Descargar registros de diagnóstico",
+       "Operador capacitado"
+      ],
+      [
+       "Limpiar el tanque y la LPU",
+       "Operador capacitado"
+      ],
+      [
+       "Align build platform",
+       "Operador capacitado"
+      ],
+      [
+       "Sustituir el filtro del ventilador de la LPU",
+       "Técnico autorizado"
+      ],
+      [
+       "Sustituir la LPU, la placa base o el SOM",
+       "Técnico autorizado"
+      ],
+      [
+       "Activar Wi-Fi, Dashboard o Remote Assistance",
+       "Con autorización de seguridad informática"
+      ]
+     ],
+     "nota": "Propuesta institucional [ACP], no aprobada."
+    },
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "35.8",
+    "t": "Datos por verificar en el equipo institucional",
+    "p": "Información que no puede obtenerse de las fuentes oficiales y que debe confirmarse en la Form 4 de la ACP o con documentación adicional.",
+    "items": [
+     "Modelo exacto (Form 4 o Form 4B) en Settings › General › About this printer › Model [verificar]",
+     "Versión de firmware instalada y versión de PreForm de cada computadora que envía trabajos [verificar]",
+     "Fecha de fabricación, para saber qué guía de placa base aplica (anterior o posterior al 2024-11-15), y tipo de imanes de la cubierta (pegados o bajo el embellecedor) [verificar]",
+     "Modo de conexión autorizado (USB, Ethernet o Wi-Fi) y si se debe deshabilitar el hardware Wi-Fi con el procedimiento oficial [verificar] [opcional]",
+     "Existencias de repuestos y consumibles: tanques, mezcladores, plataformas, filtros, cartuchos, IPA y PEC*PAD [verificar]",
+     "Distribuidor autorizado en Panamá, estado de la garantía y ubicación del embalaje original [verificar]",
+     "Equipos de posprocesado disponibles (generación de Form Wash y Form Cure) y disolvente usado [verificar]",
+     "Normativa local y procedimiento institucional para eliminar resina líquida, disolvente contaminado y resina curada [verificar]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Checking-a-printer-s-model-type/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-motherboard-post-2024-11-15/",
+     "https://formlabs.com/global/support/Replacing-the-Form-4-motherboard-pre-2024-11-15/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/global/support/Disabling-Wi-Fi-hardware-Form-4-generation/",
+     "https://formlabs.com/global/support/Disposing-of-resin/"
+    ]
+   },
+   {
+    "id": "35.9",
+    "t": "Discrepancias registradas en las fuentes",
+    "p": "Contradicciones o diferencias detectadas entre artículos oficiales. Se aplica el criterio más conservador mientras se confirman.",
+    "items": [
+     "Ruta de la versión de firmware: el artículo genérico indica Settings › System › Printer Details; el de actualización indica Settings › Firmware Updates para la Form 4, y los datos del equipo están en Settings › General › About this printer [verificar]",
+     "Error 1.5.1: la fuente pide un ambiente «below 18 °C», pero el rango de funcionamiento especificado es de 18 a 28 °C [verificar]",
+     "Concentración de IPA: los artículos de derrames citan IPA limpio al 70 % o más; la limpieza de la textura de liberación, al 90 % o más no reciclado; el lavado, al 90 % o más. Use al menos el 90 % en la óptica [oficial] [ACP]",
+     "Limpieza de la LPU: el programa de mantenimiento indica toallita fotográfica seca y perilla sopladora (IPA solo si hace falta); el artículo de la textura de liberación indica toallita no abrasiva empapada en IPA [oficial] [verificar]",
+     "Resina curada: varios artículos permiten desecharla como residuo doméstico; en la ACP, la eliminación sigue la normativa local y el procedimiento institucional [oficial] [ACP]",
+     "Error 1.6.9: «Tank missing alert» en el programa de mantenimiento y «Tank is missing» en el artículo de errores [verificar]",
+     "Nombre de serie: etiqueta trasera y Settings › General › About this printer (artículo de desembalaje), frente a tocar el icono de la impresora en Home (programa de mantenimiento) [verificar]",
+     "El artículo de desembalaje enlaza la configuración del Finish Kit con un artículo de la Form 2; use el artículo específico de la generación Form 4 [verificar]"
+    ],
+    "fuentes": [
+     "https://formlabs.com/global/support/Checking-the-firmware-version-for-Formlabs-SLA-printers/",
+     "https://formlabs.com/global/support/Updating-firmware-SLA/",
+     "https://formlabs.com/global/support/Form-4-generation-error-messages/",
+     "https://formlabs.com/3d-printers/resin/tech-specs/",
+     "https://formlabs.com/global/support/Cleaning-after-a-resin-spill-Form-4-generation/",
+     "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/",
+     "https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/",
+     "https://formlabs.com/global/support/Disposing-of-resin/",
+     "https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/",
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/"
+    ]
+   }
+  ]
+ }
+]

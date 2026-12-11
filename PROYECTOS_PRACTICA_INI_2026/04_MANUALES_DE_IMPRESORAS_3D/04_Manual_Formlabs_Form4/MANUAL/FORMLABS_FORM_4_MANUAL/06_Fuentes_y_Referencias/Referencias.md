@@ -1,0 +1,329 @@
+# Referencias — Manual Formlabs Form 4
+
+Versión 1.0 · diciembre de 2026. Fuentes oficiales de Formlabs consultadas para elaborar el manual. Ante discrepancias prevalece la documentación oficial vigente.
+
+## Artículos de soporte de Formlabs (168)
+
+- [Adding and removing printers on Dashboard](https://formlabs.com/global/support/Adding-and-removing-printers-on-Dashboard/)
+- [Adding holes to models in PreForm](https://formlabs.com/global/support/Adding-holes-to-models-in-PreForm/)
+- [Adjusting the camera privacy settings (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Adjusting-the-camera-privacy-settings-Form-4-generation/)
+- [Advanced support removal techniques](https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/)
+- [Aligning the build platform (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/)
+- [Automatic layout settings for SLA printing](https://formlabs.com/global/support/Automatic-layout-settings-for-SLA-printing/)
+- [Best practices for post-curing prints](https://formlabs.com/global/support/Best-practices-for-post-curing-prints/)
+- [Best practices for printing with Form 4 and Form 4L generation printers](https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/)
+- [Best practices for washing prints](https://formlabs.com/global/support/Washing-Prints/)
+- [Calibrating the printer accelerometer (Form 4 generation)](https://formlabs.com/global/support/Calibrating-the-printer-accelerometer-Form-4-generation/)
+- [Changing the model view in PreForm](https://formlabs.com/global/support/Changing-the-model-view-in-PreForm/)
+- [Changing your printer's display name (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Changing-your-printer-s-display-name-Form-4-and-Form-4L-generation/)
+- [Checking a printer's model type](https://formlabs.com/global/support/Checking-a-printer-s-model-type/)
+- [Checking the firmware version of your Formlabs devices](https://formlabs.com/global/support/Checking-the-firmware-version-for-Formlabs-SLA-printers/)
+- [Choosing an Uninterruptible Power Supply (UPS) for your Formlabs printer](https://formlabs.com/global/support/Choosing-an-Uninterruptible-Power-Supply-UPS-for-your-Formlabs-printer/)
+- [Choosing the right resin](https://formlabs.com/global/support/Choosing-the-Right-Material/)
+- [Choosing the right wash solvent](https://formlabs.com/global/support/Choosing-the-right-wash-solvent/)
+- [Cleaning a solvent spill](https://formlabs.com/global/support/Cleaning-a-solvent-spill/)
+- [Cleaning after a resin spill (Form 2)](https://formlabs.com/global/support/Cleaning-After-a-Resin-Spill/)
+- [Cleaning after a resin spill (Form 4 generation)](https://formlabs.com/global/support/Cleaning-after-a-resin-spill-Form-4-generation/)
+- [Cleaning after an extensive resin spill (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Cleaning-after-an-extensive-resin-spill-Form-4-and-Form-4L-generation/)
+- [Cleaning and lubricating the Z-axis lead screw (Form 4 generation)](https://formlabs.com/global/support/Cleaning-and-lubricating-the-Z-axis-lead-screw-Form-4-generation/)
+- [Cleaning and maintaining the Form Cure](https://formlabs.com/global/support/Cleaning-and-Maintaining-Form-Cure/)
+- [Cleaning and maintaining the Form Wash](https://formlabs.com/global/support/Cleaning-and-maintaining-the-Form-Wash/)
+- [Cleaning internal cavities and channels](https://formlabs.com/global/support/Cleaning-Internal-Cavities-and-Channels/)
+- [Cleaning the rear mesh filter (Form 4 generation)](https://formlabs.com/global/support/Cleaning-the-rear-mesh-filter-Form-4-generation/)
+- [Cleaning the release texture (Form 4 generation)](https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/)
+- [Connecting a Formlabs SLA printer via USB, Ethernet, or Wi-Fi](https://formlabs.com/global/support/Connecting-Formlabs-SLA-printers/)
+- [Connectivity and security](https://formlabs.com/global/support/Connectivity-and-Security/)
+- [Controlling printer notifications (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Controlling-printer-notifications-Form-4-and-Form-4L-generation/)
+- [Controlling support structure visibility in PreForm](https://formlabs.com/global/support/Controlling-support-structure-visibility-in-PreForm/)
+- [Creating a new layer thickness with the Print Settings Editor (SLA)](https://formlabs.com/global/support/Creating-a-new-layer-thickness-with-the-Print-Settings-Editor-SLA/)
+- [Cure chamber door film peeling (Form Cure V2 and Form Cure L V2)](https://formlabs.com/global/support/Cure-chamber-door-film-peeling-Form-Cure-V2-and-Form-Cure-L-V2/)
+- [Dashboard overview and setup](https://formlabs.com/global/support/Dashboard-Overview-and-Setup/)
+- [Density of selected Formlabs SLA resins](https://formlabs.com/global/support/Density-of-selected-Formlabs-SLA-resins/)
+- [Design specifications for 3D models (Form 4 generation)](https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/)
+- [Designing with PreForm in mind](https://formlabs.com/global/support/Design-Models-for-Printability/)
+- [Device on fire error message (Form Cure V1)](https://formlabs.com/global/support/Device-on-fire-error-message-Form-Cure-V1/)
+- [Diagnosing a print failure (SLA)](https://formlabs.com/global/support/Diagnosing-a-print-failure/)
+- [Disabling Wi-Fi hardware (Form 4 generation)](https://formlabs.com/global/support/Disabling-Wi-Fi-hardware-Form-4-generation/)
+- [Disposing of Formlabs packaging](https://formlabs.com/global/support/Disposing-of-Formlabs-packaging/)
+- [Disposing of resin](https://formlabs.com/global/support/Disposing-of-resin/)
+- [Disposing of resin cartridges](https://formlabs.com/global/support/Disposing-of-resin-cartridges/)
+- [Disposing of resin tanks](https://formlabs.com/global/support/Disposing-of-resin-tanks/)
+- [Electrical properties of selected Formlabs SLA resins](https://formlabs.com/global/support/Electrical-properties-of-selected-Formlabs-SLA-resins/)
+- [Fast Cure time settings](https://formlabs.com/global/support/Fast-Cure-time-settings/)
+- [Fine tuning (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Fine-tuning-Form-4-generation/)
+- [Firmware downloads and release notes](https://formlabs.com/global/support/Firmware-Release-Notes/)
+- [Fit Tuning (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/)
+- [Form 4 and Form 4L generation error messages](https://formlabs.com/global/support/Form-4-generation-error-messages/)
+- [Form Cure V1 does not turn on](https://formlabs.com/global/support/Display-and-or-Form-Cure-will-not-turn-on/)
+- [Form Cure V1 time and temperature settings](https://formlabs.com/global/support/Form-Cure-Time-and-Temperature-Settings/)
+- [Form Cure V2 time and temperature settings](https://formlabs.com/global/support/Form-Cure-2nd-Generation-time-and-temperature-settings/)
+- [Form Wash/Form Wash L time settings](https://formlabs.com/global/support/Form-Wash-Time-Settings/)
+- [Formlabs-approved distributors for supplies (SLA)](https://formlabs.com/global/support/Formlabs-approved-distributors-for-supplies-SLA/)
+- [Hollowing models in PreForm](https://formlabs.com/global/support/Hollowing-models-in-PreForm/)
+- [How do I update PreForm?](https://formlabs.com/global/support/How-do-I-update-PreForm/)
+- [Improving dimensional accuracy with the Print Settings Editor](https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/)
+- [Inspecting and cleaning resin tanks (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/)
+- [Inspecting layers with the Slicer tool in PreForm](https://formlabs.com/global/support/Inspecting-layers-with-the-Slicer-tool-in-PreForm/)
+- [Inspecting the Backlight Unit and LPU (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Inspecting-the-Form-4-Backlight-Unit-and-LPU/)
+- [Installing PreForm software](https://formlabs.com/global/support/Install-PreForm-Software/)
+- [Introduction to Formlabs Resin Washing Solution](https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/)
+- [Introduction to isopropyl alcohol (IPA)](https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/)
+- [Introduction to post-curing prints](https://formlabs.com/global/support/Introduction-to-Post-Curing-Prints/)
+- [Introduction to the PreForm Print Settings Editor](https://formlabs.com/global/support/Introduction-to-the-Print-Settings-Editor/)
+- [Introduction to tripropylene glycol monomethyl ether (TPM)](https://formlabs.com/global/support/Tripropylene-glycol-monomethyl-ether-TPM/)
+- [Leveling Formlabs SLA printers](https://formlabs.com/global/support/Leveling-Formlabs-SLA-printers/)
+- [Managing materials with Dashboard](https://formlabs.com/global/support/Managing-Materials-with-Dashboard/)
+- [Manually adding a printer to PreForm](https://formlabs.com/global/support/Manually-adding-a-printer-to-PreForm/)
+- [Manuals and documentation (SLA)](https://formlabs.com/global/support/Manuals-and-documentation/)
+- [Mechanical properties of selected Formlabs SLA resins](https://formlabs.com/global/support/Mechanical-properties-of-selected-Formlabs-SLA-resins/)
+- [Moving and rotating a model in PreForm](https://formlabs.com/global/support/Moving-and-rotating-a-model-in-PreForm/)
+- [Opening a model in PreForm](https://formlabs.com/global/support/Opening-a-model-in-PreForm/)
+- [Opening PreForm](https://formlabs.com/global/support/Opening-PreForm/)
+- [Optical properties of selected Formlabs SLA resins](https://formlabs.com/global/support/Optical-properties-of-selected-Formlabs-SLA-resins/)
+- [Painting prints](https://formlabs.com/global/support/Painting-Prints/)
+- [Polishing Clear Resin for a transparent finish](https://formlabs.com/global/support/Polishing-Clear-Resin-for-a-Transparent-Finish/)
+- [PreForm downloads and release notes](https://formlabs.com/global/support/PreForm-Release-Notes/)
+- [PreForm software issues and troubleshooting](https://formlabs.com/global/support/PreForm-Software-Issues/)
+- [Preparing and inserting a resin tank for the first time](https://formlabs.com/global/support/Priming-and-inserting-a-resin-tank-for-the-first-time/)
+- [Preparing prints for painting](https://formlabs.com/global/support/Priming-Prints/)
+- [Preparing your workspace for the Form 4 generation printer](https://formlabs.com/global/support/Preparing-your-workspace-for-the-Form-4-generation-printer/)
+- [Preventing suction cups in PreForm](https://formlabs.com/global/support/Preventing-suction-cups-in-PreForm/)
+- [Priming a printer and starting a remote print (SLA)](https://formlabs.com/global/support/Starting-a-remote-print/)
+- [Printable parts for Formlabs devices](https://formlabs.com/global/support/Printable-parts-for-Formlabs-devices/)
+- [Printing directly on the build platform in PreForm](https://formlabs.com/global/support/Printing-directly-on-the-build-platform-in-PreForm/)
+- [Printing with High Volume Manufacturing mode (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Printing-with-High-Volume-Manufacturing-mode-Form-4-and-Form-4L-generation/)
+- [Printing with Open Material Mode (SLA)](https://formlabs.com/global/support/Printing-with-Open-Material-Mode/)
+- [Printing with the Form 4 Flex Build Platform](https://formlabs.com/global/support/Printing-with-the-Form-4-Build-Platform-Flex/)
+- [Quick Start Guide (Form 4)](https://formlabs.com/global/support/Quick-Start-Guide-Form-4/)
+- [Reassembling the Form 4 generation mixer](https://formlabs.com/global/support/Reassembling-the-Form-4-generation-mixer/)
+- [Receiving and setting up the Form Cure V1](https://formlabs.com/global/support/Form-Cure-Overview-and-Set-Up/)
+- [Receiving and setting up the Form Cure V2](https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/)
+- [Receiving and setting up the Form Wash V1](https://formlabs.com/global/support/Receiving-and-Setting-Up-Form-Wash/)
+- [Receiving and setting up the Form Wash V2](https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/)
+- [Receiving and unboxing your Form 4 generation printer](https://formlabs.com/global/support/Receiving-and-unboxing-your-Form-4-generation-printer/)
+- [Removing support marks](https://formlabs.com/global/support/Removing-Support-Marks/)
+- [Replacing the Form 4 Backlight Unit](https://formlabs.com/global/support/Replacing-the-Form-4-Backlight-Unit/)
+- [Replacing the Form 4 cover hinges](https://formlabs.com/global/support/Replacing-the-Form-4-cover-hinges/)
+- [Replacing the Form 4 diffuser panel](https://formlabs.com/global/support/Replacing-the-Form-4-diffuser-panel/)
+- [Replacing the Form 4 Light Processing Unit](https://formlabs.com/global/support/Replacing-the-Form-4-Light-Processing-Unit/)
+- [Replacing the Form 4 Light Processing Unit fan filter](https://formlabs.com/global/support/Replacing-the-Form-4-Light-Processing-Unit-fan-filter/)
+- [Replacing the Form 4 motherboard (post 2024-11-15)](https://formlabs.com/global/support/Replacing-the-Form-4-motherboard-post-2024-11-15/)
+- [Replacing the Form 4 motherboard (pre 2024-11-15)](https://formlabs.com/global/support/Replacing-the-Form-4-motherboard-pre-2024-11-15/)
+- [Replacing the Form 4 power supply](https://formlabs.com/global/support/Replacing-the-Form-4-power-supply/)
+- [Replacing the Form 4 Resin Pumping System pump skirt](https://formlabs.com/global/support/Replacing-the-Form-4-Resin-Pumping-System-pump-skirt/)
+- [Replacing the Form 4 SOM](https://formlabs.com/global/support/Replacing-the-Form-4-SOM/)
+- [Replacing the Form 4 touchscreen assembly](https://formlabs.com/global/support/Replacing-the-Form-4-touchscreen-assembly/)
+- [Replacing the Form Cure (1st Generation) display assembly](https://formlabs.com/global/support/Replacing-the-Form-Cure-1st-Generation-display-assembly/)
+- [Replacing the Form Cure (2nd Generation) door](https://formlabs.com/global/support/Replacing-the-Form-Cure-2nd-Generation-door/)
+- [Replacing the Form Cure (2nd Generation) fuse](https://formlabs.com/global/support/Replacing-the-Form-Cure-2nd-Generation-fuse/)
+- [Replacing the Form Cure (2nd Generation) heaters](https://formlabs.com/global/support/Replacing-the-Form-Cure-2nd-Generation-heater/)
+- [Replacing the Form Cure (2nd Generation) LED modules](https://formlabs.com/global/support/Replacing-the-Form-Cure-2nd-Generation-LED-modules/)
+- [Replacing the Form Wash (2nd Generation) impeller](https://formlabs.com/global/support/Replacing-the-Form-Wash-2nd-Generation-impeller/)
+- [Replacing the Form Wash (2nd Generation) outer lid assembly](https://formlabs.com/global/support/Replacing-the-Form-Wash-2nd-Generation-outer-lid-assembly/)
+- [Replacing wash solvent](https://formlabs.com/global/support/Replacing-IPA/)
+- [Reprogramming a resin tank (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Reprogramming-a-resin-tank-Form-4-generation/)
+- [Resin care](https://formlabs.com/global/support/Resin-Care/)
+- [Resin cartridge maintenance and storage](https://formlabs.com/global/support/Resin-cartridge-maintenance-and-storage/)
+- [Resin filtration](https://formlabs.com/global/support/Resin-Filtration/)
+- [Resin tank damage and wear (Form 4 and Form 4L generation)](https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/)
+- [Resin version history](https://formlabs.com/global/support/Resin-version-history/)
+- [Safety with the Form Cure](https://formlabs.com/global/support/Safety-with-Form-Cure/)
+- [Safety with the Form Wash](https://formlabs.com/global/support/Safety-with-Form-Wash/)
+- [Schedule of maintenance (Form 4 generation)](https://formlabs.com/global/support/Schedule-of-maintenance-Form-4-generation/)
+- [Selecting a material in PreForm](https://formlabs.com/global/support/Selecting-a-material-in-PreForm/)
+- [Sending a print job from PreForm to a printer](https://formlabs.com/global/support/Sending-a-print-job-from-PreForm-to-a-printer/)
+- [Setting up and using the Finish Kit (Form 4 generation)](https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/)
+- [Setting up Open Material Mode (SLA)](https://formlabs.com/global/support/Setting-up-Open-Material-Mode/)
+- [Setting up your Form 4 generation printer](https://formlabs.com/global/support/Setting-up-your-Form-4-generation-printer/)
+- [Shipping your Form 4 generation printer](https://formlabs.com/global/support/Shipping-your-Form-4-generation-printer/)
+- [Silicone 40A Resin IPA sonication wash guide](https://formlabs.com/global/support/Silicone-40A-IPA-Sonication-wash-guide/)
+- [Starting a print job on the printer touchscreen](https://formlabs.com/global/support/Starting-a-print-job-on-the-printer-touchscreen/)
+- [Supporting a model in PreForm](https://formlabs.com/global/support/Supporting-a-model-PreForm/)
+- [Thermal properties of selected Formlabs SLA resins](https://formlabs.com/global/support/Thermal-properties-of-selected-Formlabs-SLA-resins/)
+- [Tracking print progress with Dashboard](https://formlabs.com/global/support/Tracking-Print-Progress-with-Dashboard/)
+- [Troubleshooting a Dashboard connection](https://formlabs.com/global/support/Troubleshooting-a-Dashboard-connection/)
+- [Troubleshooting connectivity on a Formlabs SLA printer](https://formlabs.com/global/support/Troubleshooting-connectivity-on-a-Formlabs-SLA-printer/)
+- [Troubleshooting the Form Cure V2](https://formlabs.com/global/support/Troubleshooting-the-Form-Cure-2nd-Generation/)
+- [Troubleshooting the Form Wash V1](https://formlabs.com/global/support/troubleshooting-the-form-wash-v1/)
+- [Troubleshooting the Form Wash V2](https://formlabs.com/global/support/Troubleshooting-the-Form-Wash-2nd-Generation/)
+- [Understanding SLA print time estimates](https://formlabs.com/global/support/Understanding-SLA-print-time-estimates/)
+- [Understanding the Summary panel in PreForm](https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/)
+- [Updating firmware for Formlabs SLA printers](https://formlabs.com/global/support/Updating-firmware-SLA/)
+- [Uploading and confirming a print (SLA)](https://formlabs.com/global/support/Uploading-Confirming-a-Print/)
+- [Using Castable Wax 40 Resin](https://formlabs.com/global/support/Using-Castable-Wax-40-Resin/)
+- [Using Castable Wax Resin](https://formlabs.com/global/support/Using-Castable-Wax-Resin/)
+- [Using Color Resin](https://formlabs.com/global/support/Using-Color-Resin/)
+- [Using ESD Resin](https://formlabs.com/global/support/Using-ESD-Resin/)
+- [Using Flame Retardant Resin](https://formlabs.com/global/support/Using-Flame-Retardant-Resin/)
+- [Using Rigid 10K Resin](https://formlabs.com/global/support/Using-Rigid-10k-Resin/)
+- [Using Silicone 40A Resin](https://formlabs.com/global/support/Using-Silicone-40A-Resin/)
+- [Using the Bulk Firmware Updater in Dashboard](https://formlabs.com/global/support/Using-the-Bulk-Firmware-Updater-in-Dashboard/)
+- [Using the Form Cure V1](https://formlabs.com/global/support/Using-Form-Cure/)
+- [Using the Form Cure V2](https://formlabs.com/global/support/Using-the-Form-Cure-2nd-Generation/)
+- [Using the Form Wash](https://formlabs.com/global/support/Using-Form-Wash/)
+- [Using the Formlabs Fast Cure](https://formlabs.com/global/support/Using-the-Formlabs-Fast-Cure/)
+- [Using the PreForm Print Settings Editor (SLA)](https://formlabs.com/global/support/Using-the-Print-Settings-Editor/)
+- [Using the Print Report panel in PreForm (SLS)](https://formlabs.com/global/support/Using-the-Print-Report-panel-in-PreForm/)
+- [Using Tough 1500 Resin V2](https://formlabs.com/global/support/Using-Tough-1500-Resin/)
+- [Viewing the MAC address of your Formlabs device](https://formlabs.com/global/support/viewing-the-mac-address-of-your-formlabs-device/)
+- [Washing prints with TPM](https://formlabs.com/global/support/Washing-prints-with-TPM/)
+- [What are my options for recycling used solvent?](https://formlabs.com/global/support/What-are-my-options-for-recycling-used-solvent/)
+- [What happens when Formlabs retires a material formulation?](https://formlabs.com/global/support/What-happens-when-Formlabs-retires-a-material-formulation/)
+- [What post-processing is required?](https://formlabs.com/global/support/What-post-processing-is-required/)
+- [Why can't I refill a resin cartridge?](https://formlabs.com/global/support/Why-can-t-I-refill-a-resin-cartridge/)
+- [Will my resin work on a Formlabs SLA printer with Open Material Mode?](https://formlabs.com/global/support/Determining-if-your-material-will-work-on-a-Formlabs-SLA-printer-with-Open-Material-Mode/)
+
+## Hojas de datos de seguridad (SDS) (29)
+
+- [SDS (español): Black V5 Resin](https://media.formlabs.com/m/9d829a7ff349fd/original/-ES-Safety-Data-Sheet-Black-V5-Resin.pdf)
+- [SDS (español): Castable Wax Resin](https://media.formlabs.com/asset/fc82462f-574e-47d4-bf82-e88aff5490e6/-ES-Safety-Data-Sheet-Castable-Wax-Resin.pdf)
+- [SDS (español): Clear Cast Resin V1](https://media.formlabs.com/m/79fc8d09c535e807/original/-ES-Safety-Data-Sheet-Clear-Cast-Resin-V1.pdf)
+- [SDS (español): Clear V5 Resin](https://media.formlabs.com/m/697878c9d1f2dbfd/original/-ES-Safety-Data-Sheet-Clear-V5-Resin.pdf)
+- [SDS (español): Color Base](https://media.formlabs.com/asset/76e33743-0fb1-4157-a430-f171d822130b/-ES-Safety-Data-Sheet-Color-Base.pdf)
+- [SDS (español): Color Pigments](https://media.formlabs.com/asset/071fa3e7-5bce-4ca6-9ca9-037983451f37/-ES-Safety-Data-Sheet-Color-Pigments.pdf)
+- [SDS (español): Durable V2 Resin](https://media.formlabs.com/asset/871dc680-8ef9-4490-bbd7-86381cc961b8/-ES-Safety-Data-Sheet-Durable-V2-Resin.pdf)
+- [SDS (español): ESD Resin](https://media.formlabs.com/asset/2e98a678-1195-4f94-b2e4-0093b8c3bfc8/-ES-Safety-Data-Sheet-ESD-Resin.pdf)
+- [SDS (español): Fast Model V1 Resin](https://media.formlabs.com/m/a047353a52be9dd/original/-ES-Safety-Data-Sheet-Fast-Model-V1-Resin.pdf)
+- [SDS (español): Flame Retardant Resin](https://media.formlabs.com/m/168ca409cf67409/original/-ES-Safety-Data-Sheet-Flame-Retardant-Resin.pdf)
+- [SDS (español): Flexible 50A Resin](https://media.formlabs.com/asset/09f59b5c-b938-49bb-9120-e035dcdd7c34/-ES-Safety-Data-Sheet-Flexible-50A-Resin.pdf)
+- [SDS (español): Flexible 80A Resin](https://media.formlabs.com/m/53785a0ebd0e1ee4/original/-ES-Safety-Data-Sheet-Flexible-80A-Resin.pdf)
+- [SDS (español): Flexible 80A Resin V2](https://media.formlabs.com/asset/2f62a525-c44c-4a73-b90c-01589373a731/-ES-Safety-Data-Sheet-Flexible-80A-Resin-V2.pdf)
+- [SDS (español): Grey V5 Resin](https://media.formlabs.com/m/7454582a3b77ccf4/original/-ES-Safety-Data-Sheet-Grey-V5-Resin.pdf)
+- [SDS (español): High Temp Resin V2](https://media.formlabs.com/asset/2976f5d4-018f-4867-abb5-04b6e28ba380/-ES-Safety-Data-Sheet-High-Temp-Resin-V2.pdf)
+- [SDS (español): Precision Model V1 Resin](https://media.formlabs.com/m/466a3a1f3c955f80/original/-ES-Safety-Data-Sheet-Precision-Model-V1-Resin.pdf)
+- [SDS (español): Resin Washing Solution](https://media.formlabs.com/m/2442d3f96153aefb/original/-ES-Safety-Data-Sheet-Resin-Washing-Solution.pdf)
+- [SDS (español): Rigid 10K Resin](https://media.formlabs.com/m/2d246333f14115e0/original/-ES-Safety-Data-Sheet-Rigid-10K-Resin.pdf)
+- [SDS (español): Rigid Resin](https://media.formlabs.com/asset/fb179a17-dce7-4559-9ac6-3c16304e359f/-ES-Safety-Data-Sheet-Rigid-Resin.pdf)
+- [SDS (español): Silicone 40A Resin](https://media.formlabs.com/m/46047b350618dd4e/original/-ES-Safety-Data-Sheet-Silicone-40A-Resin.pdf)
+- [SDS (español): Tough 1000 Resin](https://media.formlabs.com/asset/dab61c3b-4d10-41fa-99b5-41faed7fe096/-ES-Safety-Data-Sheet-Tough-1000-Resin.pdf)
+- [SDS (español): Tough 1500 Resin](https://media.formlabs.com/m/25819027a1d3063b/original/-ES-Safety-Data-Sheet-Tough-1500-Resin.pdf)
+- [SDS (español): Tough 1500 V2 Resin](https://media.formlabs.com/m/3b428449278dc399/original/-ES-Safety-Data-Sheet-Tough-1500-V2-Resin.pdf)
+- [SDS (español): Tough 2000 Resin](https://media.formlabs.com/m/11f1fa36f772b1ca/original/-ES-Safety-Data-Sheet-Tough-2000-Resin.pdf)
+- [SDS (español): Tough 2000 V2 Resin](https://media.formlabs.com/asset/b101335a-12b1-4d3a-9976-40dfda4d0365/-ES-Safety-Data-Sheet-Tough-2000-V2-Resin.pdf)
+- [SDS (español): True Cast Resin](https://media.formlabs.com/asset/16775a77-dec0-4ef5-94f3-c6d845e0506a/-ES-Safety-Data-Sheet-True-Cast-Resin.pdf)
+- [SDS (español): White V5 Resin](https://media.formlabs.com/m/12b8a134241b9d2e/original/-ES-Safety-Data-Sheet-White-V5-Resin.pdf)
+- [SDS (inglés): Alumina 4N Resin](https://media.formlabs.com/asset/85b1cb7f-2a48-4356-aeec-947dd8812aec/-ENUS-Safety-Data-Sheet-Alumina-4N-Resin.pdf)
+- [SDS (inglés): Color V5 Resin](https://media.formlabs.com/m/6184909c4c9b260/original/-ENUS-Safety-Data-Sheet-Color-V5-Resin.pdf)
+
+## Hojas de datos técnicos (TDS) (22)
+
+- [TDS: Alumina 4N](https://media.formlabs.com/m/35a40632d8faa55d/original/-ENUS-Alumina-4N-TDS.pdf)
+- [TDS: Black Resin V5](https://media.formlabs.com/m/44db0c354678d098/original/-ENUS-Black-Resin-V5-TDS.pdf)
+- [TDS: Castable Wax](https://media.formlabs.com/m/2940168342261f32/original/-ENUS-Castable-Wax-TDS.pdf)
+- [TDS: Clear Cast](https://media.formlabs.com/m/73f204c05847d367/original/-ENUS-Clear-Cast-TDS.pdf)
+- [TDS: Clear Resin V5](https://media.formlabs.com/m/5fd5e7daf1460058/original/-ENUS-Clear-Resin-V5-TDS.pdf)
+- [TDS: Color Resin V5](https://media.formlabs.com/m/3b7dd8c185a2d62/original/-ENUS-Color-Resin-V5-TDS.pdf)
+- [TDS: Durable](https://media.formlabs.com/m/3cc0667b453908e5/original/-ENUS-Durable-TDS.pdf)
+- [TDS: ESD](https://media.formlabs.com/m/56fb4afef2daed7e/original/-ENUS-ESD-TDS.pdf)
+- [TDS: Fast Model](https://media.formlabs.com/m/2627f4d1c4f991ad/original/-ENUS-Fast-Model-TDS.pdf)
+- [TDS: Flame Retardant](https://media.formlabs.com/m/4d112451b4287cee/original/-ENUS-Flame-Retardant-TDS.pdf)
+- [TDS: Flexible 50A V1](https://media.formlabs.com/asset/6c4f970f-53d8-4fb7-8d36-a153d93d26bb/-ENUS-Flexible-50A-V1-TDS.pdf)
+- [TDS: Flexible 80A](https://media.formlabs.com/m/442fcd13220df367/original/-ENUS-Flexible-80A-TDS.pdf)
+- [TDS: Flexible 80A V2](https://media.formlabs.com/asset/af9d9268-d8c4-4019-9ccd-bd3af926c67e/-ENUS-Flexible-80A-V2-TDS.pdf)
+- [TDS: Grey Resin V5](https://media.formlabs.com/m/2b42aa20e7da7db7/original/-ENUS-Grey-Resin-V5-TDS.pdf)
+- [TDS: High Temp](https://media.formlabs.com/m/41c07afd78a70b19/original/-ENUS-High-Temp-TDS.pdf)
+- [TDS: Precision Model Resin](https://media.formlabs.com/m/37fc9dc612bb3fb7/original/-ENUS-Precision-Model-Resin-TDS.pdf)
+- [TDS: Rigid 10K](https://media.formlabs.com/m/522eb50e6c8ac0e3/original/-ENUS-Rigid-10K-TDS.pdf)
+- [TDS: Rigid 4000](https://media.formlabs.com/m/4f8db0ba395cd2de/original/-ENUS-Rigid-4000-TDS.pdf)
+- [TDS: Silicone 40A](https://media.formlabs.com/m/2e6bb2b3d645b427/original/-ENUS-Silicone-40A-TDS.pdf)
+- [TDS: Tough 2000](https://media.formlabs.com/m/22b228e34b2eb42d/original/-ENUS-Tough-2000-TDS.pdf)
+- [TDS: True Cast Resin](https://media.formlabs.com/m/164b2f4e0ae2f12b/original/-ENUS-True-Cast-Resin-TDS.pdf)
+- [TDS: White Resin V5](https://media.formlabs.com/m/4b2ebc1971c90e36/original/-ENUS-White-Resin-V5-TDS.pdf)
+
+## Páginas oficiales de producto y especificaciones (2)
+
+- [Especificaciones técnicas de las impresoras de resina Formlabs](https://formlabs.com/3d-printers/resin/tech-specs/)
+- [Página oficial de la Form 4](https://formlabs.com/global/3d-printers/form-4/)
+
+## Videos oficiales (49)
+
+- [Presentación de la Form 4](https://www.youtube.com/watch?v=ch1T15LZeIU) — Formlabs, 1:46
+- [Presentación de la Form 4 y la Form 4L](https://www.youtube.com/watch?v=j0vAknaoZkI) — Formlabs, 1:54
+- [Del diseño a la pieza impresa con la Form 4: flujo de trabajo](https://www.youtube.com/watch?v=s9rH8MSw5r4) — Formlabs, 4:46
+- [Cómo funcionan la Form 4 y la Form 4L: Low Force Display explicado](https://www.youtube.com/watch?v=AQKwDapNjk0) — Formlabs Support, 4:18
+- [Dentro de la Form 4: el motor de impresión Low Force Display (LFD)](https://www.youtube.com/watch?v=aOt5n1LfRXc) — Formlabs, 4:04
+- [Desembalaje de la Form 4 paso a paso](https://www.youtube.com/watch?v=sMc4ezYyhDg) — Formlabs Support, 2:17
+- [Primeros pasos con la Form 4 y la Form 4L: PreForm y primera impresión](https://www.youtube.com/watch?v=U29JzSdHs9c) — Formlabs Support, 5:04
+- [Consumibles de la Form 4 y la Form 4L: tanque, cartucho y plataforma](https://www.youtube.com/watch?v=7iZ4TplVYco) — Formlabs Support, 5:21
+- [Insertar el tanque de resina en la Form 4](https://www.youtube.com/watch?v=-PKFf6zQ244) — Formlabs Support, 1:06
+- [No use estas herramientas dentro del tanque de resina](https://www.youtube.com/watch?v=WP0RmrhJW9g) — Formlabs Support, 0:39
+- [Precaución: manipule con cuidado la válvula del cartucho](https://www.youtube.com/watch?v=cBmYwlqzpNM) — Formlabs Support, 0:39
+- [Instalación de la cuña del cartucho de las resinas Tough V2](https://www.youtube.com/watch?v=NLwwffGCHC0) — Formlabs Support, 2:20
+- [Formlabs Resin Pumping System: flujo de trabajo](https://www.youtube.com/watch?v=6OQqgcRhVGs) — Formlabs, 3:01
+- [Open Material Mode: preparar un trabajo para la Form 4](https://www.youtube.com/watch?v=vFNgG-cCWsk) — Formlabs, 3:50
+- [Filtre su resina: retirar restos con filtros de pintura](https://www.youtube.com/watch?v=UdX94R3k7YU) — Formlabs Support, 1:02
+- [Cómo alinear la plataforma de impresión de la Form 4 y la Form 4L](https://www.youtube.com/watch?v=7V5QYi9ZWXo) — Formlabs Support, 2:55
+- [Cómo orientar modelos en PreForm](https://www.youtube.com/watch?v=kvU7iFZEsKM) — Formlabs Support, 2:35
+- [Soportes automáticos en PreForm en un clic](https://www.youtube.com/watch?v=JB8NDMeD5ms) — Formlabs Support, 3:47
+- [Soportes manuales en PreForm](https://www.youtube.com/watch?v=v9pQGmaQgOw) — Formlabs Support, 6:19
+- [Cómo iniciar una impresión SLA en PreForm](https://www.youtube.com/watch?v=Vcxz9ss2MAs) — Formlabs Support, 2:57
+- [Cómo evitar ventosas y reventones en PreForm](https://www.youtube.com/watch?v=nvszFYbPBGA) — Formlabs Support, 3:23
+- [PreForm 3.62: novedades principales](https://www.youtube.com/watch?v=sldMbNOWen8) — Formlabs, 1:19
+- [Novedades de PreForm 3.54: nuevo algoritmo de soportes y estimador de costo](https://www.youtube.com/watch?v=kmzTL41s5Xc) — Formlabs, 3:20
+- [Cómo limpiar restos del tanque de resina de la Form 4](https://www.youtube.com/watch?v=0DkdNsZI6lA) — Formlabs Support, 11:19
+- [Cómo imprimir una lámina de limpieza (Cleaning Sheet) en la Form 4](https://www.youtube.com/watch?v=kstuhj8g7Xw) — Formlabs Support, 1:48
+- [Guía de mantenimiento de la Form 4 y la Form 4L](https://www.youtube.com/watch?v=sZqX2b3WuVY) — Formlabs Support, 4:50
+- [Limpieza del Release Texture de la Form 4](https://www.youtube.com/watch?v=UkxmcWN6MaM) — Formlabs Support, 3:49
+- [Inspección de la LPU y la unidad de retroiluminación de la Form 4 y la Form 4L](https://www.youtube.com/watch?v=lThqvAfRheE) — Formlabs Support, 3:34
+- [Fallos de impresión por óptica contaminada (SLA)](https://www.youtube.com/watch?v=IbsBY7P8j7A) — Formlabs Support, 7:09
+- [Reemplazo de la LPU 4 de la Form 4](https://www.youtube.com/watch?v=siBwPJuMiMs) — Formlabs Support, 3:53
+- [Reemplazo de la unidad de retroiluminación (BLU) de la Form 4](https://www.youtube.com/watch?v=vl4RPbnOSZA) — Formlabs Support, 3:53
+- [Reemplazo del conjunto de la pantalla táctil de la Form 4](https://www.youtube.com/watch?v=pcfXssPu0s0) — Formlabs Support, 4:54
+- [Reemplazo del conjunto de cola de milano de la Form 4](https://www.youtube.com/watch?v=zVg9Cfn4uwo) — Formlabs Support, 4:50
+- [Cómo actualizar el firmware de las impresoras SLA de Formlabs](https://www.youtube.com/watch?v=wPH-sliBieA) — Formlabs Support, 4:49
+- [Descargar y enviar registros de diagnóstico](https://www.youtube.com/watch?v=cInYTX0WqLk) — Formlabs Support, 1:54
+- [Cómo configurar Dashboard para impresoras Formlabs](https://www.youtube.com/watch?v=bOj05WNATKs) — Formlabs Support, 6:23
+- [Posprocesamiento de piezas de la Form 4: lavado, retiro de soportes y curado](https://www.youtube.com/watch?v=cz0hCnMPNf8) — Formlabs Support, 6:39
+- [Lavado de piezas con Form Wash y Form Wash L](https://www.youtube.com/watch?v=8VYsxvuxsLM) — Formlabs Support, 0:35
+- [Limpieza y mantenimiento de la Form Wash (V2)](https://www.youtube.com/watch?v=9I209AK-rrI) — Formlabs Support, 3:41
+- [Presentación de la Form Cure (2.ª generación)](https://www.youtube.com/watch?v=TzMLxaOn990) — Formlabs, 1:05
+- [Desembalaje de la Form Cure (2.ª generación)](https://www.youtube.com/watch?v=o3f-weXUGNM) — Formlabs Support, 2:20
+- [Uso y mantenimiento de la Form Cure (2.ª generación)](https://www.youtube.com/watch?v=W-5DlVOTAyU) — Formlabs Support, 3:44
+- [Cómo eliminar las marcas de soporte: lijado y pulido](https://www.youtube.com/watch?v=iwFKuCesQiA) — Formlabs Support, 4:50
+- [Herramientas de acabado para piezas SLA](https://www.youtube.com/watch?v=6ejjh0GdyDc) — Formlabs, 13:09
+- [Tough 1500 Resin V2: piezas resistentes al impacto](https://www.youtube.com/watch?v=f-70ZizCqf0) — Formlabs, 0:58
+- [Tough 2000 Resin V2: piezas rígidas y robustas](https://www.youtube.com/watch?v=5IiBvTZ3cQk) — Formlabs, 1:10
+- [Tough 1000 Resin: piezas dúctiles y resistentes al impacto](https://www.youtube.com/watch?v=7HyAdNvtUGY) — Formlabs, 1:15
+- [Nueva Flexible 80A Resin](https://www.youtube.com/watch?v=wA9J3-aWG9c) — Formlabs, 1:24
+- [Rigid 10K y Rigid 4000: moldes de inyección y utillajes](https://www.youtube.com/watch?v=3uTXU_y1C2c) — Formlabs, 4:41
+
+## Hojas de datos de seguridad (SDS) conservadas — carpeta `SDS/` (7)
+
+- `ENUS-Safety-Data-Sheet-Grey-V5-Resin.pdf`
+- `ENUS-Safety-Data-Sheet-Tough-1500-V2-Resin.pdf`
+- `ENUS-Safety-Data-Sheet-Tough-2000-V2-Resin.pdf`
+- `ES-Safety-Data-Sheet-Clear-V5-Resin.pdf`
+- `ES-Safety-Data-Sheet-Flame-Retardant-Resin.pdf`
+- `ES-Safety-Data-Sheet-Grey-V5-Resin.pdf`
+- `ES-Safety-Data-Sheet-Resin-Washing-Solution.pdf`
+
+## Hojas de datos técnicos (TDS) conservadas — carpeta `TDS/` (24)
+
+- `ENUS-Alumina-4N-TDS.pdf`
+- `ENUS-Black-Resin-V5-TDS.pdf`
+- `ENUS-Castable-Wax-TDS.pdf`
+- `ENUS-Clear-Cast-TDS.pdf`
+- `ENUS-Clear-Resin-V5-TDS.pdf`
+- `ENUS-Color-Resin-V5-TDS.pdf`
+- `ENUS-Durable-TDS.pdf`
+- `ENUS-ESD-TDS.pdf`
+- `ENUS-Fast-Model-TDS.pdf`
+- `ENUS-Flame-Retardant-TDS.pdf`
+- `ENUS-Flexible-50A-V1-TDS.pdf`
+- `ENUS-Flexible-80A-TDS.pdf`
+- `ENUS-Flexible-80A-V2-TDS.pdf`
+- `ENUS-Grey-Resin-V5-TDS.pdf`
+- `ENUS-High-Temp-TDS.pdf`
+- `ENUS-Precision-Model-Resin-TDS.pdf`
+- `ENUS-Rigid-10K-TDS.pdf`
+- `ENUS-Rigid-4000-TDS.pdf`
+- `ENUS-Silicone-40A-TDS.pdf`
+- `ENUS-Tough-2000-TDS.pdf`
+- `ENUS-True-Cast-Resin-TDS.pdf`
+- `ENUS-White-Resin-V5-TDS.pdf`
+- `ES-Flame-Retardant-TDS.pdf`
+- `ES-Grey-Resin-V5-TDS.pdf`
+
+## Documentación oficial — carpeta `Documentacion_Oficial/` (246)
+
+Copia de texto de cada artículo consultado (URL, fecha de consulta y contenido), para verificar el manual sin conexión. El texto pertenece a Formlabs y se conserva solo como referencia interna.

@@ -1,0 +1,1292 @@
+[
+ {
+  "n": 17, "id": "form-wash", "icon": "wash", "nivel": "Operador capacitado",
+  "titulo": "Form Wash y lavado de piezas",
+  "resumen": "Cómo retirar la resina líquida de las piezas impresas en la Form 4 con la Form Wash o con el lavado manual del Finish Kit, qué solventes están validados, cuándo cambiar el solvente y cómo evitar el sobrelavado. Los tiempos por material están en la tabla oficial de lavado y curado.",
+  "secciones": [
+   {
+    "id": "17.1", "t": "Equipos y opciones de lavado",
+    "p": "Formlabs ofrece varias formas de lavar piezas SLA. No asuma que todas están disponibles en la institución: confirme el inventario antes de aplicar un procedimiento.",
+    "items": [
+     "Form Wash (1.ª generación, V1): recipiente de hasta 8,6 L de solvente; dimensiones de 26,2 × 29,3 × 34,0 cm y peso de 6,7 kg; incluye bomba de sifón; las herramientas de acabado se adquieren aparte [oficial]",
+     "Form Wash (2.ª generación, V2): recipiente que admite como máximo 16,22 L, pero no debe llenarse con más de 15 L; dimensiones de 31,5 × 29,3 × 40,5 cm y peso de 8,6 kg; no incluye bomba de sifón [oficial]",
+     "Los brazos de montaje de la Form Wash V2 tienen un juego exterior compatible con la plataforma de la Form 4; el juego interior corresponde a plataformas de Form 2 y Form 3 [oficial]",
+     "Form Wash L: recipiente de 42 L con monitor de solvente que avisa cuando debe cambiarse; es el equipo de lavado de formato grande [oficial]",
+     "Lavado manual con el Finish Kit de la Form 4: dos cubetas de enjuague con tapa, cesta de enjuague y botella de enjuague para solvente limpio [oficial]",
+     "Formlabs Resin Washing Solution solo está recomendada para la Form Wash V2 y la Form Wash L; no está prevista para las cubetas del Finish Kit [oficial]",
+     "Registre qué modelo de Form Wash existe en el laboratorio, su número de inventario institucional y el solvente asignado a cada recipiente [ACP]",
+     "Generación de Form Wash instalada en la institución: confirmar en el equipo [verificar]"
+    ],
+    "tabla": {
+     "cab": ["Característica", "Form Wash (1.ª gen., V1)", "Form Wash (2.ª gen., V2)", "Form Wash L"],
+     "filas": [
+      ["Capacidad de solvente", "8,6 L (llenado entre 7,8 y 8,6 L)", "15 L como máximo (7, 10 o 14 L según la posición de los brazos)", "42 L"],
+      ["Tamaño máximo de pieza", "14,5 × 14,5 × 17,5 cm", "20,0 × 14,5 × 18,5 cm en plataforma con cesta; 20,0 × 14,5 × 19,5 cm en plataforma sin cesta; 20,0 × 14,5 × 23,0 cm en cesta", "33,5 × 20 × 30 cm"],
+      ["Volumen encerrado que puede desbordar el recipiente", "Más de 1,8 L", "Más de 2 L en plataforma o 3 L en cesta", "Más de 7,5 L"],
+      ["Bomba de sifón incluida", "Sí", "No", "Sí"],
+      ["Control del solvente", "Hidrómetro incluido (IPA)", "Hidrómetro incluido (IPA)", "Monitor de solvente integrado"]
+     ],
+     "nota": "Datos de Receiving and setting up the Form Wash V1 y V2, Best practices for washing prints y Replacing wash solvent."
+    },
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/7b/97/7b9775ad-799f-43ed-b600-3728509081e4/finishing-sla.png", "desc": "Impresora Form 4 junto a la Form Wash (2.ª generación) y la Form Cure (2.ª generación), el conjunto de posprocesado recomendado por Formlabs.", "fuente": "https://formlabs.com/global/support/What-post-processing-is-required/" }
+    ],
+    "guias": ["usar-form-wash", "configurar-finish-kit"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Receiving-and-Setting-Up-Form-Wash/",
+     "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/",
+     "https://formlabs.com/global/support/Washing-Prints/",
+     "https://formlabs.com/global/support/Replacing-IPA/",
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/"
+    ]
+   },
+   {
+    "id": "17.2", "t": "Componentes y controles de la Form Wash",
+    "p": "La Form Wash limpia la resina sin curar de la superficie de las piezas sumergiéndolas y moviéndolas en solvente al mismo tiempo. Se opera con una perilla: gírela para recorrer el menú y púlsela para seleccionar.",
+    "items": [
+     "Elevador (V2) o soporte de plataforma (V1): sube y baja las piezas para lavarlas y luego escurrirlas automáticamente [oficial]",
+     "Cesta: recipiente desmontable para lavar piezas ya separadas de la plataforma; se sujeta al elevador con un único gancho [oficial]",
+     "Impulsor (impeller): se acopla con imanes en el fondo del recipiente y agita el solvente durante el ciclo [oficial]",
+     "Tapa exterior: limita la evaporación del solvente; manténgala cerrada cuando no se use. Tapa interior: tapa abatible secundaria que contiene el solvente y deja pasar las piezas [oficial]",
+     "Controles de la V2: «Start» (iniciar), «Time» (tiempo) con preajustes «Quick» 1 min, «Short» 5 min, «Default» 10 min, «Long» 20 min o «Custom», «Speed» (velocidad del impulsor «High» o «Low»), «Raise» y «Lower» (subir y bajar) y «# Washes» (número de lavados) [oficial]",
+     "Controles de la V1: «Start», «Open» (abrir), «Sleep» (reposo) y «Time»; durante el ciclo, «Pause» detiene la agitación y saca las piezas del solvente y «End» cancela el tiempo restante [oficial]",
+     "«# Washes» cuenta los lavados completados y «Reset Wash Count» lo pone a cero; úselo como registro para estimar cuándo cambiar el solvente [oficial]",
+     "Los preajustes de la Form Wash V2 no son tiempos por material: el tiempo correcto se toma siempre de la tabla oficial Form Wash time settings [oficial]",
+     "Fuente de alimentación de la Form Wash: 24 V, 2 A; incluye puerto USB para actualizar el firmware [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/80/a2/80a2ef77-f9e7-4a69-93b0-45b39e134fdc/form-wash-2nd-gen-components.png", "desc": "Componentes de la Form Wash (2.ª generación): elevador, brazos de montaje de la plataforma, cesta, impulsor, pantalla, perilla, tapas y recipiente.", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/87/9b/879bbeb7-1ab7-441f-8288-2a6fffe5da94/form-wash-controls.jpg", "desc": "Pantalla y perilla de control de la Form Wash.", "fuente": "https://formlabs.com/global/support/Using-Form-Wash/" }
+    ],
+    "guias": ["usar-form-wash"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-Form-Wash/",
+     "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/",
+     "https://formlabs.com/global/support/Receiving-and-Setting-Up-Form-Wash/"
+    ]
+   },
+   {
+    "id": "17.3", "t": "Instalación y llenado del recipiente",
+    "p": "La Form Wash está lista cuando el recipiente tiene solvente entre las líneas de llenado mínima y máxima, el equipo está conectado y el hidrómetro está calibrado para el solvente usado.",
+    "items": [
+     "Opere la Form Wash en un local bien ventilado entre 18 y 28 °C, sobre una superficie limpia y nivelada con toma de corriente cercana [oficial]",
+     "Espacio mínimo recomendado para la V2: 40 cm de ancho, 40 cm de fondo y 80 cm de alto; para la V1: 38,9 × 41,9 × 64 cm [oficial]",
+     "Retire todo el embalaje antes de conectar la alimentación (incluidas las bridas que sujetan la cesta) y conserve el embalaje para servicio de garantía [oficial]",
+     "Brazos de montaje de la V2: par superior para piezas de hasta 185 mm de alto, par central hasta 120 mm y par inferior hasta 70 mm; inserte las lengüetas en las ranuras y deslice los brazos hacia abajo para fijarlos [oficial]",
+     "Llenado de la V2: 7 L para la posición inferior, 10 L para la central y 14 L para la superior; no supere 15 L [oficial]",
+     "Llenado de la V1: entre la línea mínima (7,8 L) y la máxima (8,6 L) [oficial]",
+     "Use la Solvent Pump (bomba de solvente, accesorio) o la bomba de sifón para trasvasar y reducir el riesgo de derrames [oficial]",
+     "Antes de recibir el equipo, Formlabs recomienda adquirir 15 L de solvente para la V2 y 10 L para la V1 [oficial]",
+     "Ubique la Form Wash con IPA lejos de fuentes de ignición y conforme al plan de seguridad del laboratorio [ACP]"
+    ],
+    "av": [ { "nivel": "AVISO", "txt": "Formlabs desaconseja llenar la Form Wash con agua: puede oxidar las piezas metálicas. El agua contenida en IPA de baja pureza también puede causar óxido con el tiempo [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/1f/0a/1f0a1844-05a6-42dd-ba6b-353ddd00447b/form-wash-2nd-gen-install-build-platform-mount-arms.png", "desc": "Tres pares de ranuras para los brazos de montaje de la plataforma en la Form Wash V2: superior (piezas de hasta 185 mm), central (hasta 120 mm) e inferior (hasta 70 mm).", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/0c/12/0c12de5d-6249-4e08-b62d-610fb951001c/form-wash-2nd-gen-fill-solvent.png", "desc": "Llenado del recipiente de la Form Wash V2 con solvente.", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/" }
+    ],
+    "guias": ["usar-form-wash"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/",
+     "https://formlabs.com/global/support/Receiving-and-Setting-Up-Form-Wash/",
+     "https://formlabs.com/global/support/Using-Form-Wash/",
+     "https://formlabs.com/global/support/Troubleshooting-the-Form-Wash-2nd-Generation/"
+    ]
+   },
+   {
+    "id": "17.4", "t": "Solventes compatibles",
+    "p": "Solo el alcohol isopropílico (IPA), el éter monometílico de tripropilenglicol (TPM) y Formlabs Resin Washing Solution están validados para las resinas y accesorios Formlabs. No use otros solventes sin aprobación de Formlabs.",
+    "items": [
+     "IPA: Formlabs lo recomienda en general con concentración de 90 % o superior; seca rápido, pero es inflamable y su punto de inflamación (12 °C según el artículo de selección de solventes) está por debajo de la temperatura ambiente típica [oficial]",
+     "Las resinas biocompatibles requieren IPA de 96 % o más según el artículo de IPA; la tabla de lavado exige 99 % o más para los materiales marcados con asterisco [oficial]",
+     "TPM: baja volatilidad, punto de inflamación de 111 °C, no clasificado como líquido inflamable según el SGA; deja una textura cerosa en algunas resinas y requiere enjuague con agua o IPA [oficial]",
+     "Formlabs Resin Washing Solution: no inflamable (punto de inflamación de 93,5 °C), disuelve el doble de resina que el IPA antes de saturarse y evapora muy lentamente, por lo que exige un enjuague con agua [oficial]",
+     "Resin Washing Solution no es compatible con: Alumina 4N, Castable Wax, PU Rigid 650 y 1000, Flame Retardant, Flexible 80A, Flexible 50A, Silicone 40A, Tough 1000, Tough 1500 V2, Tough 2000 V2 y todas las resinas biocompatibles [oficial]",
+     "Excepciones de la tabla de lavado: Alumina 4N se lava solo en Ceramic Wash Solution; PU Rigid 650/1000 en PGDA (nunca en IPA); Silicone 40A en mezcla 80/20 de IPA y n-butil acetato o con la guía de sonicación en IPA [oficial]",
+     "Formlabs no fabrica IPA ni TPM: la ficha de datos de seguridad (SDS) del proveedor del solvente es la fuente principal para almacenamiento y manipulación [oficial]",
+     "Use guantes desechables no reactivos (nitrilo o neopreno) y trabaje en área ventilada con cualquiera de los tres solventes [oficial]",
+     "Si la piel entra en contacto con resina, lávela con abundante agua y jabón; no use IPA para limpiar la piel [SDS]",
+     "Solvente elegido para cada Form Wash de la institución: definir con Seguridad Ocupacional según la SDS y la normativa de almacenamiento de inflamables [ACP]"
+    ],
+    "tabla": {
+     "cab": ["Solvente", "Equipos", "Punto de inflamación", "Reemplazo", "Enjuague posterior"],
+     "filas": [
+      ["IPA (≥90 %)", "Form Wash V1, V2, Form Wash L, Finish Kit", "12 °C", "Al 10 % de resina o cuando la junta tórica del hidrómetro supera las alas altas", "No requerido; dejar evaporar"],
+      ["TPM", "Form Wash V1, V2, Form Wash L, Finish Kit", "111 °C", "Al 30–32 % de resina o gravedad específica superior a 1,0", "Agua o IPA limpio"],
+      ["Formlabs Resin Washing Solution", "Form Wash V2 y Form Wash L", "93,5 °C", "Gravedad específica superior a 0,975", "Remojo en agua 30–60 s (o IPA)"]
+     ],
+     "nota": "Choosing the right wash solvent, Tripropylene glycol monomethyl ether (TPM), Formlabs Resin Washing Solution y Replacing wash solvent."
+    },
+    "av": [ { "nivel": "PELIGRO", "txt": "El IPA es inflamable. Úselo y almacénelo lejos de fuentes de ignición, en recipientes pequeños, cerrados y etiquetados. Consulte siempre la SDS del proveedor [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/5a/10/5a1007f0-5897-4f01-9728-750a0fc90e14/ipa-flammable.png", "desc": "Pictograma de líquido inflamable asociado al alcohol isopropílico (IPA).", "fuente": "https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/12/90/12902561-4c11-43d4-a3a0-1e044d3ba0c0/formlabs-resin-washing-solution.jpg", "desc": "Envase de Formlabs Resin Washing Solution, solvente no inflamable para la Form Wash V2 y la Form Wash L.", "fuente": "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/" }
+    ],
+    "guias": ["usar-form-wash"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Choosing-the-right-wash-solvent/",
+     "https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/",
+     "https://formlabs.com/global/support/Tripropylene-glycol-monomethyl-ether-TPM/",
+     "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/",
+     "https://formlabs.com/global/support/Form-Wash-Time-Settings/"
+    ]
+   },
+   {
+    "id": "17.5", "t": "Lavado en la Form Wash paso a paso",
+    "p": "Flujo oficial: insertar las piezas, fijar el tiempo según la resina, retirarlas al terminar el ciclo, revisar si necesitan un segundo lavado, separarlas de la plataforma y secarlas por completo antes del poscurado.",
+    "items": [
+     "Antes de empezar, revise la información de seguridad de la Form Wash y consulte el tiempo vigente del material en la tabla Form Wash time settings [oficial]",
+     "Seleccione «Open» (V1) o «Raise» (V2): la Form Wash saca el soporte y la cesta del recipiente [oficial]",
+     "Lavado con plataforma: raspe la resina líquida sobrante de vuelta al tanque, alinee el borde superior de la plataforma con los brazos del soporte e insértela por completo [oficial]",
+     "Lavado de piezas sueltas: sepárelas de la plataforma y colóquelas en la cesta; nunca lave piezas sueltas en el recipiente sin la cesta [oficial]",
+     "Ajuste el tiempo con la perilla según la resina y seleccione «Start»; verifique que la tapa exterior cierre por completo [oficial]",
+     "Al terminar, el soporte y la cesta suben solos y el solvente que gotea sobre la tapa interior vuelve al recipiente [oficial]",
+     "Revise cavidades y canales: las piezas lavadas sobre la plataforma pueden requerir un enjuague adicional; repita el ciclo si hace falta [oficial]",
+     "Separe las piezas con la herramienta de extracción, la espátula o los alicates de corte, y séquelas por completo antes de la Form Cure [oficial]",
+     "Después del lavado, consulte «# Washes» para decidir si el solvente debe cambiarse [oficial]"
+    ],
+    "av": [
+     { "nivel": "AVISO", "txt": "Lavar piezas sueltas sin la cesta daña las piezas, genera ruido y puede interferir con la agitación o dañar componentes internos de la Form Wash [oficial]" },
+     { "nivel": "PRECAUCIÓN", "txt": "Tenga cuidado con objetos afilados y superficies resbaladizas al retirar piezas mojadas. Revise geometrías cóncavas o huecas que retengan solvente para evitar derrames [oficial]" }
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/4f/b8/4fb8fbfa-4d69-4855-ba7f-af258195071b/form-wash-wash-basket-parts.jpg", "desc": "Piezas separadas de la plataforma colocadas en la cesta de lavado de la Form Wash.", "fuente": "https://formlabs.com/global/support/Using-Form-Wash/" }
+    ],
+    "guias": ["usar-form-wash", "retirar-piezas"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-Form-Wash/",
+     "https://formlabs.com/global/support/Form-Wash-Time-Settings/"
+    ]
+   },
+   {
+    "id": "17.6", "t": "Lavado por etapas y lavado manual con el Finish Kit",
+    "p": "El lavado en varias etapas prolonga la vida del solvente y deja superficies menos pegajosas. El Finish Kit de la Form 4 permite lavar a mano con dos cubetas cuando no hay Form Wash disponible.",
+    "items": [
+     "Finish Kit de la Form 4: llene parcialmente las dos cubetas de enjuague con solvente; si usa TPM, llene una con TPM y la otra con agua [oficial]",
+     "Use la cesta de enjuague para pasar las piezas de una cubeta a otra; la cesta puede apoyarse en el borde de la cubeta para escurrir [oficial]",
+     "Primera etapa: un enjuague preliminar con poco solvente retira la mayor parte de la resina y mantiene más limpio el solvente del baño final [oficial]",
+     "Si las piezas siguen pegajosas tras lavar en IPA, vuelva a lavarlas en IPA limpio de inmediato para que la resina residual no cure con la luz ambiente [oficial]",
+     "Con TPM: deje escurrir bien las piezas y haga el segundo lavado con agua o IPA limpio; el IPA ayuda a eliminar la textura cerosa [oficial]",
+     "Botella de enjuague: manténgala con solvente limpio para enjuagar superficies, detalles de difícil acceso y canales internos [oficial]",
+     "Al circular el solvente a mano, puede ser necesario aumentar el tiempo recomendado de la tabla de lavado [oficial]",
+     "Cierre las tapas de las cubetas cuando no las use para reducir la evaporación; también mida la concentración de resina con hidrómetro [oficial]",
+     "Procedimiento detallado de agitación manual del artículo SLA basic finishing steps: no está entre las fuentes descargadas [verificar]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/05/6a/056afecd-04d0-4c7d-88b7-fe325fc41a21/f4-fk-numbered.jpg", "desc": "Componentes numerados del Finish Kit de la Form 4: cubetas y cesta de enjuague, botella de enjuague, espátulas, plantilla (jig), alicates de corte, guantes y paños.", "fuente": "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/" }
+    ],
+    "guias": ["configurar-finish-kit"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Washing-Prints/",
+     "https://formlabs.com/global/support/Form-Wash-Time-Settings/",
+     "https://formlabs.com/global/support/Replacing-IPA/"
+    ]
+   },
+   {
+    "id": "17.7", "t": "Saturación del solvente y cambio",
+    "p": "Con el tiempo el solvente acumula resina disuelta y pierde eficacia. Formlabs indica medir la concentración con un hidrómetro adecuado al solvente y cambiarlo al alcanzar los límites oficiales.",
+    "items": [
+     "Calibre el hidrómetro incluido solo en IPA limpio de 90 % o más: déjelo flotar, deslice la junta tórica por el vástago hasta alinearla con las alas cortas del flotador y déjela en esa posición [oficial]",
+     "Cambie el IPA cuando la concentración de resina llegue al 10 % o cuando la junta tórica del hidrómetro calibrado suba por encima de las alas altas [oficial]",
+     "TPM: el hidrómetro incluido no sirve; use uno de 0,962–1,000 de gravedad específica y cambie el TPM al 30–32 % de resina o por encima de 1,000 [oficial]",
+     "Resin Washing Solution: use un hidrómetro de 0,900–1,000; la solución nueva mide 0,94 y deja de ser eficaz como lavado final por encima de 0,975 [oficial]",
+     "Señal visual: si queda una película fina de resina en las piezas tras lavar con TPM o con Resin Washing Solution, el solvente está saturado y debe cambiarse [oficial]",
+     "El TPM disuelve unas tres veces más resina que el IPA y Resin Washing Solution unas dos veces más antes de perder eficacia [oficial]",
+     "Cambio en la V2: «Raise», retire el recipiente y la tapa interior, trasvase el solvente usado a un recipiente químicamente resistente, enjuague opcionalmente con IPA o agua, rellene y reinstale [oficial]",
+     "Al reinstalar el recipiente de la V2, la tapa interior debe quedar debajo de las pestañas de la base de la tapa exterior; si queda encima, el elevador se atasca [oficial]",
+     "Anote en la bitácora la fecha, el solvente, la lectura del hidrómetro y el valor de «# Washes» en cada cambio [ACP]"
+    ],
+    "tabla": {
+     "cab": ["Solvente", "Hidrómetro", "Valor de solvente nuevo", "Cambiar cuando"],
+     "filas": [
+      ["IPA", "El incluido con la Form Wash, calibrado en IPA limpio", "Junta tórica alineada con las alas cortas", "10 % de resina o junta tórica por encima de las alas altas"],
+      ["TPM", "Gravedad específica 0,962–1,000 (no incluido)", "No indicado", "30–32 % de resina o gravedad específica superior a 1,000"],
+      ["Resin Washing Solution", "Gravedad específica 0,900–1,000 (no incluido)", "0,94", "Gravedad específica superior a 0,975"]
+     ],
+     "nota": "Replacing wash solvent, Washing prints with TPM y Formlabs Resin Washing Solution. La Form Wash L mide la saturación con su monitor de solvente."
+    },
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/f4/63/f4638468-b9d9-4a2e-91f8-e3db66611cf2/form-wash-2nd-gen-hyrdometer-components.png", "desc": "Partes del hidrómetro de la Form Wash V2: junta tórica, flotador, mango, alas altas, alas cortas y peso.", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/7e/42/7e429b80-aa98-419b-b690-92d43e6463e0/form-wash-2nd-gen-hyrdometer-calibrate.png", "desc": "Calibración del hidrómetro en IPA limpio: la junta tórica se alinea con las alas cortas del flotador.", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/ef/4b/ef4b5e73-ff9b-4d8c-9c6c-0ef7baba2204/fw2-inner-lid-alignment-correct-1.jpg", "desc": "Tapa interior de la Form Wash V2 correctamente alineada al reinstalar el recipiente.", "fuente": "https://formlabs.com/global/support/Replacing-IPA/" }
+    ],
+    "guias": ["cambiar-solvente"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Replacing-IPA/",
+     "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Wash-V2/",
+     "https://formlabs.com/global/support/Washing-prints-with-TPM/",
+     "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/",
+     "https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/"
+    ]
+   },
+   {
+    "id": "17.8", "t": "Piezas huecas, cóncavas, grandes y canales internos",
+    "p": "Los huecos, concavidades, cámaras y canales internos retienen solvente, aire o resina sin curar. Inspeccione cada pieza antes de elegir el método de lavado.",
+    "items": [
+     "Piezas huecas: deben diseñarse con orificios de drenaje; al sacarlas, deje que el solvente drene dentro del recipiente antes de llevarlas a otra superficie [oficial]",
+     "Canales estrechos (mili y microfluídica): enjuáguelos con una jeringa con IPA limpio; Formlabs recomienda IPA y no TPM para estos canales [oficial]",
+     "Procedimiento oficial para canales: jeringa con IPA, lavado de 10 min en IPA limpio con las piezas en la plataforma, nueva jeringa, otros 10 min ya separadas y, al final, aire con jeringa vacía o aire comprimido [oficial]",
+     "Haga pasar al menos 50 mL de IPA por canales de menos de 1 mm de diámetro; mantenga las piezas en la plataforma durante el primer lavado para limitar la exposición a la luz, que puede sellar los canales [oficial]",
+     "Superficies cóncavas lavadas sobre la plataforma: pueden atrapar resina y solvente; sepárelas y lávelas en la cesta o haga un segundo ciclo tras separarlas [oficial]",
+     "Piezas largas que sobresalen de la cesta pueden desplazar la tapa interior; revise el recorrido de la cesta y de la tapa [oficial]",
+     "Piezas muy pequeñas pueden atravesar la cesta y bloquear el impulsor; piezas grandes pueden desbordar el recipiente [oficial]",
+     "Para un baño con alta concentración de resina, añada 5 minutos al tiempo de lavado [oficial]"
+    ],
+    "guias": ["piezas-huecas", "usar-form-wash"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Washing-Prints/",
+     "https://formlabs.com/global/support/Cleaning-Internal-Cavities-and-Channels/"
+    ]
+   },
+   {
+    "id": "17.9", "t": "No sobrelavar y errores frecuentes",
+    "p": "Lavar más tiempo del indicado no mejora la pieza: algunos materiales absorben solvente, se hinchan o pierden calidad. Respete los máximos de la tabla oficial.",
+    "items": [
+     "Máximos oficiales: Durable Resin no más de 20 min en total; High Temp Resin no más de 6 min; Elastic 50A V1 no más de 20 min; Permanent Crown y Temporary CB no más de 3 min en IPA; Draft Resin no más del tiempo recomendado [oficial]",
+     "Las paredes delgadas y los alambres finos absorben IPA, se debilitan y pueden deformarse: minimice el tiempo de inmersión [oficial]",
+     "Pegajosidad tras lavar: con más de 5 % de resina en el IPA (Draft, Tough 2000 V1/V1.1) o más de 10 % (Durable) aparece pegajosidad; use solvente limpio [oficial]",
+     "Transferencia de color: lavar resinas oscuras y claras en el mismo recipiente puede transferir color; mantenga recipientes separados por tipo o color [oficial]",
+     "Use recipientes dedicados para Rigid 4000 y Rigid 10K (partículas de vidrio), Ceramic y Alumina 4N (partículas cerámicas), ESD, Castable y resinas biocompatibles [oficial]",
+     "Error «Motors Jammed» (V2) o «MOTOR JAMMED» (V1): la tapa interior no está bien asentada; desconecte, suba el elevador a mano, vuelva a colocar el recipiente con la tapa interior a ras [oficial]",
+     "Ruidos del impulsor: suelen deberse a un recipiente mal alineado; deslícelo suavemente hacia delante. Si persiste, el impulsor puede requerir reemplazo [oficial]",
+     "Óxido en la placa de elevación de la V2: no llene con agua y prefiera IPA de mayor pureza; la placa oxidada se reemplaza [oficial]",
+     "Junta de la tapa exterior fuera de lugar: impide cerrar la tapa; vuelva a colocarla o reemplace el conjunto de tapa si está dañado [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/89/30/8930c3fb-1850-436d-a1da-b754b1cb6dbc/fw2-inner-lid-alignment-incorrect-1.jpg", "desc": "Tapa interior de la Form Wash V2 mal alineada, apoyada sobre las pestañas: el elevador no podrá bajar.", "fuente": "https://formlabs.com/global/support/Replacing-IPA/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/05/82/05826389-74bb-4867-a354-77241efd5658/form-wash-v2-outer-lid-gasket-1.jpg", "desc": "Junta de la tapa exterior de la Form Wash V2 desalineada, causa de que la tapa no cierre.", "fuente": "https://formlabs.com/global/support/Troubleshooting-the-Form-Wash-2nd-Generation/" }
+    ],
+    "guias": ["usar-form-wash", "cambiar-solvente"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-Wash-Time-Settings/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/",
+     "https://formlabs.com/global/support/Washing-Prints/",
+     "https://formlabs.com/global/support/Troubleshooting-the-Form-Wash-2nd-Generation/",
+     "https://formlabs.com/global/support/troubleshooting-the-form-wash-v1/"
+    ]
+   },
+   {
+    "id": "17.10", "t": "Residuos, derrames y reciclaje de solvente",
+    "p": "El solvente usado contiene resina sin polimerizar y fotoiniciador. Su eliminación depende de la normativa local y del procedimiento institucional de residuos peligrosos.",
+    "items": [
+     "Nunca vierta resina líquida o parcialmente curada, ni solvente con resina disuelta, en desagües, fregaderos, suelo ni basura doméstica [oficial]",
+     "Almacene el solvente usado en un recipiente químicamente resistente, cerrado y etiquetado, designado para resina sin polimerizar y solvente [oficial]",
+     "Informe al gestor de residuos que el envase contiene IPA, TPM o Resin Washing Solution con pequeñas cantidades de monómeros y oligómeros metacrilados y trazas de fotoiniciador; tenga a mano la SDS de la resina [oficial]",
+     "Derrame de IPA: peligro inmediato de incendio; póngase guantes de nitrilo, cancele el lavado, desconecte el equipo, absorba con papel, limpie el resto con papel húmedo y deseche todo como residuo peligroso [oficial]",
+     "Derrame de TPM o de Resin Washing Solution: no presenta riesgo inmediato de incendio, pero deja un residuo aceitoso resbaladizo que no se seca solo; absorba y limpie con papel húmedo [oficial]",
+     "Si el solvente cae sobre la pantalla o la perilla, limpie e inspeccione el equipo; si hay daños, documente con fotos y contacte a Formlabs o al distribuidor autorizado [oficial]",
+     "Reciclaje: Formlabs menciona sistemas comerciales de reciclaje por destilación para grandes volúmenes; no destile IPA con medios caseros [oficial]",
+     "Kit de derrames para solventes inflamables, delantal, gafas y cubrecalzado en un lugar conocido y accesible [oficial]",
+     "Gestor autorizado y procedimiento institucional de residuos peligrosos: definir con el área ambiental de la ACP [ACP]"
+    ],
+    "av": [ { "nivel": "ADVERTENCIA", "txt": "No vierta solventes contaminados al desagüe ni al suelo. La SDS de Resin Washing Solution indica evitar que llegue a desagües, alcantarillas y cursos de agua [SDS]" } ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Isopropyl-Alcohol-IPA/",
+     "https://formlabs.com/global/support/Tripropylene-glycol-monomethyl-ether-TPM/",
+     "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/",
+     "https://formlabs.com/global/support/Cleaning-a-solvent-spill/",
+     "https://formlabs.com/global/support/What-are-my-options-for-recycling-used-solvent/",
+     "https://formlabs.com/global/support/Replacing-IPA/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 18, "id": "secado", "icon": "wind", "nivel": "Operador capacitado",
+  "titulo": "Secado de piezas",
+  "resumen": "Por qué las piezas deben estar completamente secas entre el lavado y el poscurado, cómo secarlas según el solvente usado y qué riesgos implica introducir piezas húmedas en la Form Cure.",
+  "secciones": [
+   {
+    "id": "18.1", "t": "Importancia del secado antes del poscurado",
+    "p": "Formlabs exige que las piezas estén completamente secas antes de entrar en la Form Cure o en la Fast Cure, se hayan lavado con IPA, TPM, Resin Washing Solution o agua.",
+    "items": [
+     "La Form Cure no ventila el aire durante el ciclo: el solvente que se evapora de la pieza se condensa en el calentador, el ventilador y las superficies internas [oficial]",
+     "La condensación puede enturbiar las superficies reflectantes del equipo [oficial]",
+     "Curar piezas con solvente y resina disuelta puede curar el solvente dentro de la pieza, impedir que gane resistencia y alterar sus propiedades [oficial]",
+     "Piezas húmedas con Resin Washing Solution: en la Form Cure V1 la película reflectante se empaña; en la Form Cure V2 la película interior de la puerta forma burbujas y se despega [oficial]",
+     "No opere la Form Cure con resina sin curar, resina parcialmente curada o solventes sobre la plataforma giratoria [oficial]",
+     "Piezas mal secadas también aparecen como pegajosas o débiles tras el poscurado [oficial]"
+    ],
+    "av": [ { "nivel": "AVISO", "txt": "Poscurar piezas mojadas con Resin Washing Solution daña el equipo de curado [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/a4/75/a4752377-7701-4197-9752-01d5add0dbbd/curelv2-rws-bubbling.jpg", "desc": "Burbujas en la película de la puerta de una Form Cure L V2 tras curar piezas con Resin Washing Solution en la superficie. El mismo daño se describe para la Form Cure V2.", "fuente": "https://formlabs.com/global/support/Cure-chamber-door-film-peeling-Form-Cure-V2-and-Form-Cure-L-V2/" }
+    ],
+    "guias": ["secar-piezas"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Washing-prints-with-TPM/",
+     "https://formlabs.com/global/support/Using-the-Form-Cure-2nd-Generation/",
+     "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/",
+     "https://formlabs.com/global/support/Cure-chamber-door-film-peeling-Form-Cure-V2-and-Form-Cure-L-V2/",
+     "https://formlabs.com/global/support/Troubleshooting-the-Form-Cure-2nd-Generation/"
+    ]
+   },
+   {
+    "id": "18.2", "t": "Secado tras lavar con IPA",
+    "p": "El IPA es volátil y se evapora de la superficie, pero requiere tiempo y ventilación.",
+    "items": [
+     "Deje secar las piezas lavadas en IPA al menos 30 minutos para que el solvente se evapore por completo de la superficie; asegure ventilación adecuada [oficial]",
+     "Tough 1000 Resin: Formlabs recomienda secar al aire al menos 30 minutos antes de manipular o poscurar [oficial]",
+     "Tough 2000 Resin V2: secar al aire al menos 10 minutos antes de manipular o poscurar [oficial]",
+     "Silicone 40A Resin (guía de sonicación): secar al aire al menos 30 minutos antes del poscurado [oficial]",
+     "Tough 1500 V1/V1.1 para contacto con la piel: las condiciones ambientales y el diseño (paredes gruesas o zonas donde se acumula IPA) pueden requerir más tiempo de secado [oficial]",
+     "El aire forzado, como un ventilador o aire comprimido limpio, puede acelerar el secado [oficial]",
+     "Seque en un área ventilada designada, lejos de fuentes de ignición, mientras el IPA se evapora [ACP]"
+    ],
+    "guias": ["secar-piezas"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-Form-Wash/",
+     "https://formlabs.com/global/support/Form-Wash-Time-Settings/",
+     "https://formlabs.com/global/support/Silicone-40A-IPA-Sonication-wash-guide/",
+     "https://formlabs.com/global/support/Using-the-Form-Cure-2nd-Generation/"
+    ]
+   },
+   {
+    "id": "18.3", "t": "Secado tras lavar con TPM",
+    "p": "El TPM casi no se evapora, por lo que no basta con dejarlo secar: debe retirarse con un enjuague.",
+    "items": [
+     "Deje escurrir bien las piezas y luego enjuáguelas en agua o IPA hasta disolver todo el TPM restante [oficial]",
+     "Para un enjuague con agua más eficaz, añada una pequeña cantidad de jabón lavavajillas: menos de 2,5 mL (una cucharadita) por cubeta de enjuague [oficial]",
+     "Deje secar las piezas al aire; algunas resinas, como Clear Resin o Tough 2000 Resin, salen turbias del agua y recuperan su aspecto al secarse [oficial]",
+     "La superficie puede sentirse cerosa hasta que la pieza esté completamente seca; en algunas resinas la cerosidad dura hasta una semana si no se poscuran [oficial]",
+     "Las piezas lavadas en TPM se sienten iguales a las lavadas en IPA una vez poscuradas [oficial]",
+     "Si la plataforma también se lavó en TPM, lávela con agua jabonosa, enjuáguela con agua limpia y séquela antes de reutilizarla [oficial]"
+    ],
+    "guias": ["secar-piezas"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Washing-prints-with-TPM/",
+     "https://formlabs.com/global/support/Using-Form-Wash/"
+    ]
+   },
+   {
+    "id": "18.4", "t": "Secado tras lavar con Resin Washing Solution",
+    "p": "Resin Washing Solution evapora muy lentamente y debe enjuagarse con agua o IPA dentro de un plazo máximo.",
+    "items": [
+     "Al terminar el ciclo, pase las piezas a un recipiente con agua y déjelas en remojo 30–60 segundos; no requiere agitación [oficial]",
+     "Enjuague las piezas antes de que pasen ocho horas desde el lavado: si permanecen mojadas con la solución pueden hincharse y perder exactitud y rendimiento mecánico [oficial]",
+     "Secado al aire: 4–6 horas; con aire comprimido: 30–60 segundos; con ventilador: 30–120 minutos [oficial]",
+     "Puede usarse IPA en lugar de agua para el enjuague y obtener un secado más rápido [oficial]",
+     "El recipiente de enjuague debe permitir sumergir las piezas por completo y tener tapa; cambie el agua con regularidad y deséchela según la normativa local [oficial]",
+     "Las piezas recuperan su aspecto normal al secarse [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/8f/0e/8f0e76c0-8ecb-4e04-a392-dd8bb5403374/formlabs-resin-washing-solution-usage-guide.png", "desc": "Guía oficial de uso de Formlabs Resin Washing Solution: lavado, remojo en agua y secado de las piezas.", "fuente": "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/" }
+    ],
+    "guias": ["secar-piezas"],
+    "fuentes": [ "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/" ]
+   },
+   {
+    "id": "18.5", "t": "Secado de cavidades y canales internos",
+    "p": "El solvente atrapado en huecos y canales no se evapora con facilidad y puede curarse dentro de la pieza.",
+    "items": [
+     "Revise superficies y espacios interiores en busca de solvente atrapado antes del poscurado [oficial]",
+     "Use aire comprimido limpio para vaciar canales internos antes del secado [oficial]",
+     "En canales estrechos, empuje aire con una jeringa vacía hasta que el canal se vea despejado y sin IPA, o use aire comprimido [oficial]",
+     "Castable Wax: use aire comprimido para retirar por completo el solvente de canales internos y huecos; Castable y Castable Wax deben estar libres de solvente antes de curar y fundir [oficial]",
+     "Piezas huecas: deje drenar el solvente por los orificios de drenaje antes de retirarlas [oficial]",
+     "Flame Retardant Resin: las cavidades negativas pequeñas son difíciles de limpiar; considere aire a presión [oficial]",
+     "Use gafas de seguridad al aplicar aire comprimido y dirija el chorro lejos de las personas [ACP]"
+    ],
+    "guias": ["secar-piezas", "piezas-huecas"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-Form-Wash/",
+     "https://formlabs.com/global/support/Cleaning-Internal-Cavities-and-Channels/",
+     "https://formlabs.com/global/support/Form-Wash-Time-Settings/",
+     "https://formlabs.com/global/support/Washing-Prints/"
+    ]
+   },
+   {
+    "id": "18.6", "t": "Inspección, residuos y métodos de secado no permitidos",
+    "p": "Antes de pasar a la Form Cure, verifique que la pieza esté seca y limpia. El secado debe hacerse sin fuentes de calor incompatibles con solventes inflamables.",
+    "items": [
+     "Superficie pegajosa tras secar: indica resina diluida que quedó tras evaporarse el IPA; relave en IPA limpio [oficial]",
+     "Película fina de resina tras lavar con TPM o Resin Washing Solution: el solvente está saturado [oficial]",
+     "Textura cerosa: es normal con TPM en varias resinas hasta el poscurado; no confundir con resina sin lavar [oficial]",
+     "Aspecto turbio tras el enjuague con agua: normal en Clear Resin o Tough 2000 Resin; desaparece al secar [oficial]",
+     "No use secadores de pelo, hornos domésticos, pistolas de calor ni otras fuentes de calor para secar piezas con solvente: el IPA tiene un punto de inflamación de 12 °C [ACP]",
+     "Métodos de secado admitidos por Formlabs: aire ambiente con ventilación, ventilador o aire comprimido limpio [oficial]",
+     "Use guantes al manipular piezas aún húmedas con solvente o resina [oficial]"
+    ],
+    "tabla": {
+     "cab": ["Solvente de lavado", "Paso antes de secar", "Tiempo de secado indicado"],
+     "filas": [
+      ["IPA", "Ninguno (dejar evaporar con ventilación)", "Al menos 30 min; algunos materiales indican mínimos propios en la tabla de lavado"],
+      ["TPM", "Escurrir y enjuagar en agua o IPA hasta disolver el TPM", "Secado al aire; tiempo no indicado [verificar]"],
+      ["Resin Washing Solution", "Remojo en agua 30–60 s (o IPA) antes de 8 h", "4–6 h al aire; 30–60 s con aire comprimido; 30–120 min con ventilador"]
+     ],
+     "nota": "Using the Form Wash, Washing prints with TPM y Formlabs Resin Washing Solution. Los tiempos dependen de la geometría y del ambiente."
+    },
+    "guias": ["secar-piezas"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Washing-Prints/",
+     "https://formlabs.com/global/support/Washing-prints-with-TPM/",
+     "https://formlabs.com/global/support/Formlabs-Resin-Washing-Solution/",
+     "https://formlabs.com/global/support/Choosing-the-right-wash-solvent/",
+     "https://formlabs.com/global/support/Using-the-Form-Cure-2nd-Generation/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 19, "id": "form-cure", "icon": "sun", "nivel": "Operador capacitado",
+  "titulo": "Form Cure y poscurado",
+  "resumen": "Función del poscurado con luz de 405 nm y calor, diferencias entre la Form Cure de 1.ª y 2.ª generación, procedimiento de uso, materiales con condiciones especiales y diagnóstico de curado insuficiente. Los parámetros por material se consultan en la tabla oficial de lavado y curado; no existe un tiempo ni una temperatura universal.",
+  "secciones": [
+   {
+    "id": "19.1", "t": "Por qué se realiza el poscurado",
+    "p": "La impresión deja la resina en estado «verde»: algunas conexiones del polímero aún no han reaccionado. La luz y el calor adicionales completan la estructura.",
+    "items": [
+     "El poscurado con luz y calor fortalece la estructura del polímero y mejora la resistencia, la rigidez y la resistencia a la temperatura [oficial]",
+     "El aumento de enlaces contrae ligeramente el material; los ajustes de impresión de cada resina ya compensan la contracción esperada en impresión y poscurado [oficial]",
+     "La luz sola solo cura la superficie: el calor es necesario para alcanzar las propiedades mecánicas óptimas [oficial]",
+     "Algunas resinas funcionales requieren poscurado para lograr sus propiedades óptimas; las resinas estándar no lo requieren [oficial]",
+     "Formlabs define los ajustes ensayando probetas de tracción según normas ASTM y midiendo el cambio del módulo de tracción con distintos tiempos y temperaturas [oficial]",
+     "Una temperatura más alta acelera el poscurado, pero puede deformar algunos materiales según la geometría; otros sistemas de curado producen propiedades distintas [oficial]",
+     "Ejemplo Grey Resin V5 (Form 4, 100 µm): la resistencia a la tracción pasa de 46 MPa en verde a 54 MPa con 5 min a temperatura ambiente y a 62 MPa con 15 min a 60 °C [TDS]"
+    ],
+    "tabla": {
+     "cab": ["Propiedad (Grey Resin V5)", "Verde", "Poscurado 5 min a temperatura ambiente", "Poscurado 15 min a 60 °C"],
+     "filas": [
+      ["Resistencia a la tracción", "46 MPa", "54 MPa", "62 MPa"],
+      ["Módulo de tracción", "2200 MPa", "2500 MPa", "2675 MPa"],
+      ["Alargamiento a la rotura", "22 %", "15 %", "13 %"],
+      ["Resistencia a la flexión", "82 MPa", "91 MPa", "103 MPa"],
+      ["Módulo de flexión", "2000 MPa", "2450 MPa", "2750 MPa"],
+      ["Izod con entalla", "36 J/m", "34 J/m", "32 J/m"]
+     ],
+     "nota": "TDS Grey Resin V5 (ENUS-Grey-Resin-V5-TDS): piezas impresas en Form 4 a 100 µm, lavadas 5 min en Form Wash con IPA ≥99 % y poscuradas en una Form Cure. Las propiedades varían con la geometría, la orientación y los ajustes."
+    },
+    "guias": ["usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Introduction-to-Post-Curing-Prints/",
+     "https://formlabs.com/global/support/Best-practices-for-post-curing-prints/",
+     "https://formlabs.com/global/support/What-post-processing-is-required/"
+    ]
+   },
+   {
+    "id": "19.2", "t": "Modelos de equipo de curado",
+    "p": "Cada equipo tiene su propia tabla de tiempos y temperaturas. No mezcle parámetros de un modelo con otro.",
+    "items": [
+     "Form Cure (1.ª generación, V1): calentador de 100 W que lleva la cámara hasta 80 °C, matriz de 13 LED de 405 nm, tapa de doble pared y fuente de 24 V, 6 A [oficial]",
+     "Form Cure (2.ª generación, V2): dos calentadores de 450 W que llevan la cámara hasta 100 °C y tres matrices con 48 LED de 405 nm en total [oficial]",
+     "Form Cure V2: puerta de doble pared con ventana naranja que bloquea la luz de curado y plataforma giratoria de vidrio [oficial]",
+     "Ambos modelos giran las piezas y las exponen a la luz desde todas las direcciones, incluso por debajo de la plataforma giratoria [oficial]",
+     "Form Cure L y Form Cure L V2: equipos de gran formato con tablas propias de tiempos y temperaturas, no incluidas en este manual [oficial]",
+     "Formlabs Fast Cure: accesorio con tabla de tiempos e intensidad LED propia (artículo Fast Cure time settings) [opcional]",
+     "Modelo de Form Cure instalado en la institución: confirmar en el equipo [verificar]"
+    ],
+    "tabla": {
+     "cab": ["Característica", "Form Cure (1.ª gen., V1)", "Form Cure (2.ª gen., V2)"],
+     "filas": [
+      ["Calentamiento", "100 W, hasta 80 °C", "2 × 450 W, hasta 100 °C"],
+      ["LED de 405 nm", "13", "48 en tres matrices"],
+      ["Diámetro de la plataforma giratoria", "19,3 cm (dato del artículo de buenas prácticas para la Form Cure)", "19,3 cm (dato del artículo de buenas prácticas para la Form Cure)"],
+      ["Altura máxima de pieza", "18,5 cm", "18,5 cm"],
+      ["Dimensiones y peso", "26,2 × 26,2 × 34,0 cm; 5,6 kg", "33,7 × 35,6 × 40,4 cm; 12,1 kg"],
+      ["Contador de uso", "«Total LED Time» (mantener pulsada la perilla)", "«Settings › System › Statistics»"]
+     ],
+     "nota": "El artículo de buenas prácticas indica el diámetro y la altura para «la Form Cure» sin distinguir generación [verificar]."
+    },
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/84/09/84094e48-78ae-4e9e-bd67-e73d288012cc/cure2-product-components-annotated.png", "desc": "Componentes de la Form Cure (2.ª generación): puerta, calentadores, LED, plataforma giratoria, pantalla y perilla.", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/9f/39/9f393f80-3a22-4c38-8c6d-2eedc5ff1e5f/form-cure-diagram.png", "desc": "Diagrama de componentes de la Form Cure (1.ª generación).", "fuente": "https://formlabs.com/global/support/Form-Cure-Overview-and-Set-Up/" }
+    ],
+    "guias": ["usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-Cure-Overview-and-Set-Up/",
+     "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/",
+     "https://formlabs.com/global/support/Using-Form-Cure/",
+     "https://formlabs.com/global/support/Using-the-Form-Cure-2nd-Generation/",
+     "https://formlabs.com/global/support/Best-practices-for-post-curing-prints/",
+     "https://formlabs.com/global/support/Form-Cure-2nd-Generation-time-and-temperature-settings/"
+    ]
+   },
+   {
+    "id": "19.3", "t": "Instalación y seguridad de la Form Cure",
+    "p": "La Form Cure está lista cuando la plataforma giratoria está instalada y el equipo está conectado. Cada ciclo requiere un precalentamiento.",
+    "items": [
+     "Opere la Form Cure en un local bien ventilado entre 18 y 28 °C, sobre una superficie limpia y nivelada [oficial]",
+     "Espacio mínimo para la V2: 38,1 cm de ancho, 66,0 cm de fondo y 45,0 cm de alto; para la V1: 38,9 × 41,9 × 64 cm [oficial]",
+     "Retire el envoltorio plástico, abra la puerta e inserte la plataforma giratoria sobre el soporte circular de la base de la cámara [oficial]",
+     "Conecte el cable y encienda la V2 con el interruptor trasero; el puerto USB sirve para actualizar el firmware [oficial]",
+     "Mantenga la Form Cure alejada de paredes y cortinas: como todo aparato con calefacción, el contacto prolongado con materiales inflamables puede causar incendio [oficial]",
+     "La puerta o tapa tiene un enclavamiento que pausa el calentamiento y apaga la luz de curado al abrirse [oficial]",
+     "Desconecte siempre la alimentación antes de limpiar y no use el equipo con el cable o el enchufe dañados [oficial]"
+    ],
+    "av": [ { "nivel": "PRECAUCIÓN", "txt": "Superficies calientes. La plataforma giratoria metálica y las piezas pueden estar calientes durante y después del ciclo. Deje enfriar por completo antes de tocar o limpiar [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/e0/44/e0445130-9083-4f4b-a4c0-37373c1c7c77/cure2-connect-power-cable.png", "desc": "Inserción de la plataforma giratoria en la cámara de la Form Cure (2.ª generación).", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/8c/6a/8c6adaae-1bd4-4438-939e-2aa190a2fc06/cure2-connect-power-cable.png", "desc": "Conexión del cable de alimentación en la parte trasera de la Form Cure (2.ª generación).", "fuente": "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/" }
+    ],
+    "guias": ["usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/",
+     "https://formlabs.com/global/support/Form-Cure-Overview-and-Set-Up/",
+     "https://formlabs.com/global/support/Safety-with-Form-Cure/"
+    ]
+   },
+   {
+    "id": "19.4", "t": "Controles de la Form Cure",
+    "p": "Ambas generaciones se operan con una perilla: gírela para recorrer el menú y púlsela para seleccionar.",
+    "items": [
+     "«Start» (iniciar) activa el calentador y los LED; la luz de 405 nm empieza a curar cuando el calentador alcanza la temperatura objetivo [oficial]",
+     "V2: seleccione el tipo de material y la versión; el equipo muestra el tiempo y la temperatura recomendados para esa resina [oficial]",
+     "V2: «Time» (tiempo, en minutos), «Temperature» (temperatura, en °C), «1 Min Cure» (curado de un minuto), «Settings» (configuración), «Edit Time» (editar el tiempo durante el ciclo), «Pause» (pausa) y «Abort» (cancelar) [oficial]",
+     "V2: abrir la puerta pausa automáticamente el ciclo; «Pause» conserva el tiempo restante y «Abort» lo cancela [oficial]",
+     "V1: «Material» carga el tiempo y la temperatura recomendados; ajustar «Time» o «Temperature» a mano cambia el material a «Custom» (personalizado) [oficial]",
+     "V1: desde el firmware 1.2.0 hay perfiles preestablecidos para los materiales Formlabs; los perfiles nuevos llegan con las actualizaciones de firmware [oficial]",
+     "Para usar un ajuste alternativo de la tabla (por ejemplo, un poscurado completo), ajuste el tiempo y la temperatura manualmente [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/1b/9a/1b9a87d1-d4a5-4e5d-8cbd-b0290a836289/form-cure-controls.png", "desc": "Controles de la Form Cure (1.ª generación): pantalla con material, tiempo y temperatura, y perilla.", "fuente": "https://formlabs.com/global/support/Using-Form-Cure/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/2d/c1/2dc17ad0-439b-492b-afab-dda504c95a5d/formcureui.png", "desc": "Interfaz de la Form Cure (1.ª generación) con perfiles de material preestablecidos.", "fuente": "https://formlabs.com/global/support/Form-Cure-Time-and-Temperature-Settings/" }
+    ],
+    "guias": ["usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-the-Form-Cure-2nd-Generation/",
+     "https://formlabs.com/global/support/Using-Form-Cure/",
+     "https://formlabs.com/global/support/Form-Cure-Time-and-Temperature-Settings/"
+    ]
+   },
+   {
+    "id": "19.5", "t": "Poscurado paso a paso",
+    "p": "Inserte piezas lavadas y completamente secas, deje que la Form Cure precaliente con las piezas dentro y retírelas al terminar el ciclo.",
+    "items": [
+     "Verifique que las piezas estén completamente secas y sin solvente atrapado en superficies ni interiores [oficial]",
+     "Abra la puerta (V2) o levante la tapa (V1) y distribuya las piezas sobre la plataforma giratoria, espaciadas para que la luz y el calor lleguen a todas las zonas [oficial]",
+     "Consulte el tiempo y la temperatura del material y de la versión en la tabla oficial del modelo de Form Cure que va a usar [oficial]",
+     "Seleccione el material y la versión (V2) o el material o los valores manuales (V1) y pulse «Start» [oficial]",
+     "Durante el precalentamiento la pantalla muestra «Preheating» con la temperatura actual y la objetivo; el temporizador comienza al alcanzar la temperatura [oficial]",
+     "Al terminar, los LED y el calentador se apagan solos; abra y retire las piezas con cuidado porque pueden estar calientes [oficial]",
+     "Fit Tuning y verificación dimensional: deje que la pieza se enfríe a temperatura ambiente antes de medirla [oficial]",
+     "Registre el material, la versión, el ajuste, el tiempo y la temperatura aplicados en la bitácora de posprocesado [ACP]"
+    ],
+    "av": [ { "nivel": "AVISO", "txt": "La pieza debe estar dentro de la Form Cure mientras se calienta. Introducirla después del precalentamiento puede causar grietas [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/45/41/454199dd-b0b5-4d35-8e1f-2a44f5dd662e/form-cure-lift-cover.jpg", "desc": "Apertura de la tapa de la Form Cure (1.ª generación) para colocar piezas sobre la plataforma giratoria.", "fuente": "https://formlabs.com/global/support/Form-Cure-Overview-and-Set-Up/" }
+    ],
+    "guias": ["usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-the-Form-Cure-2nd-Generation/",
+     "https://formlabs.com/global/support/Using-Form-Cure/",
+     "https://formlabs.com/global/support/Best-practices-for-post-curing-prints/",
+     "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "19.6", "t": "Selección de tiempo y temperatura por material",
+    "p": "Los parámetros dependen del material, de su versión y del modelo de Form Cure. Use la tabla oficial; si un material o equipo no figura, consulte la ficha oficial del material.",
+    "items": [
+     "Las tablas oficiales son distintas para la Form Cure V1 y la V2; por ejemplo, Grey Resin V5 usa «Default» 1 min sin calor o «Full cure» 5 min a 60 °C en la V2, y 5 min sin calor o 15 min a 60 °C en la V1 [oficial]",
+     "Para formulaciones anteriores de una resina, use el ajuste de la versión más cercana [oficial]",
+     "El sobrecurado es aceptable salvo que se indique lo contrario; aumente el tiempo en piezas gruesas y voluminosas porque tardan más en calentarse [oficial]",
+     "En la V1, el ajuste «Recommended» logra propiedades cercanas a las óptimas en menos tiempo y el «Full post-cure» las óptimas; use el completo en aplicaciones funcionales [oficial]",
+     "Para resinas biocompatibles, siga los pasos de las instrucciones de uso o de la Manufacturing Guide del material [oficial]",
+     "Formlabs actualiza periódicamente los ajustes; revise la versión vigente al usar una resina nueva o una formulación revisada [oficial]",
+     "Consulte la tabla interactiva de lavado y curado de este manual (datos de wash_cure.json) para ver solo los parámetros oficiales aplicables [ACP]"
+    ],
+    "tabla": {
+     "cab": ["Material", "Form Cure (2.ª gen.)", "Form Cure (1.ª gen.)"],
+     "filas": [
+      ["Grey, Black, White, Clear Resin V5", "Default: 1 min, sin calor · Full cure: 5 min, 60 °C", "Default: 5 min, sin calor · Enhanced mechanical properties: 15 min, 60 °C"],
+      ["Tough 2000 Resin V2", "Low warp: 12 min, 40 °C · Default: 12 min, 70 °C", "Recommended: 60 min, 70 °C"],
+      ["Rigid 4000 Resin", "Default: 6 min, 80 °C", "Full post-cure: 15 min, 80 °C"],
+      ["Precision Model Resin", "Default: 1 min, sin calor", "Full post-cure: 5 min, 35 °C"],
+      ["Flame Retardant Resin", "Default: 5 min de precalentamiento / 10 min de poscurado, 100 °C", "Better toughness: 60 min, 70 °C · Better HDT: 120 min, 80 °C"]
+     ],
+     "nota": "Extracto de Form Cure V2 time and temperature settings y Form Cure V1 time and temperature settings. La tabla completa por material está en wash_cure.json."
+    },
+    "guias": ["usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-Cure-2nd-Generation-time-and-temperature-settings/",
+     "https://formlabs.com/global/support/Form-Cure-Time-and-Temperature-Settings/"
+    ]
+   },
+   {
+    "id": "19.7", "t": "Colocación según tamaño y geometría",
+    "p": "Formlabs recomienda adaptar el poscurado a piezas grandes, largas, gruesas, con soportes densos o con elementos delgados.",
+    "items": [
+     "Diámetro de la plataforma giratoria de la Form Cure: 19,3 cm; altura máxima de pieza: 18,5 cm [oficial]",
+     "La mayoría de las piezas deben poscurarse antes de retirar los soportes para conservar su forma y evitar deformaciones [oficial]",
+     "Soportes densos: pueden bloquear la luz; retírelos solo lo necesario para que la luz llegue a todas las superficies y déjelos siempre que sea posible para evitar deformaciones [oficial]",
+     "Piezas grandes o gruesas: pueden requerir más tiempo o temperatura porque el calor tarda en penetrar; deje tiempo extra para que el equipo alcance la temperatura objetivo [oficial]",
+     "Elementos delgados: pueden deformarse si están mal soportados o expuestos de forma desigual; en piezas planas tipo lámina, apoyarlas directamente en la plataforma giratoria puede dar el mejor soporte [oficial]",
+     "Piezas pesadas sin soporte suficiente pueden combarse durante el poscurado; los tiempos largos y los materiales blandos son más propensos [oficial]",
+     "Las piezas largas o altas pueden requerir arreglos especiales para mantenerse en pie sobre la plataforma giratoria sin soportes [oficial]"
+    ],
+    "guias": ["usar-form-cure", "retirar-soportes"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Best-practices-for-post-curing-prints/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/"
+    ]
+   },
+   {
+    "id": "19.8", "t": "Materiales que requieren condiciones especiales",
+    "p": "Algunos materiales exigen inmersión en agua, precalentamiento, curado térmico adicional o no requieren poscurado. Verifique siempre la fila exacta del material en la tabla oficial.",
+    "items": [
+     "Flexible 50A Resin: poscure las piezas secas sumergidas por completo en agua a temperatura ambiente, en un vaso de vidrio u otro recipiente transparente a UV [oficial]",
+     "Flexible 80A Resin V2: dos ciclos; el ciclo 1 sumergido en agua sin calor y el ciclo 2 a 80 °C en la V2 (o 70 °C en la V1) [oficial]",
+     "Silicone 40A Resin: en la Form Cure V1, poscurado sumergido en agua (45 min a 60 °C); en la V2, 10 min a 60 °C [oficial]",
+     "High Temp Resin V2 y Rigid 10K Resin: disponen de opciones de poscurado térmico (por ejemplo, 180 min a 160 °C para High Temp V2); elija según la TDS y la aplicación [oficial]",
+     "Flame Retardant Resin y Rigid 10K Resin en la V2 incluyen un precalentamiento previo al poscurado (5 min y 3 min, respectivamente) [oficial]",
+     "Castable Wax, Castable Wax 40, Ceramic y Alumina 4N no requieren poscurado; déjelas secar por completo antes de cocer o fundir [oficial]",
+     "Castable Wax 40 Resin no debe poscurarse por encima de la temperatura ambiente: el calor puede fundir la cera sólida y dejar piezas pegajosas [oficial]",
+     "Color Resin V5: poscurar más de lo recomendado causa amarilleo; si hay varios ajustes, use el más corto para la mejor exactitud de color [oficial]",
+     "PU Rigid 650 y 1000: la tabla remite a sus artículos de uso; no están entre las fuentes descargadas [verificar]"
+    ],
+    "guias": ["usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Form-Cure-2nd-Generation-time-and-temperature-settings/",
+     "https://formlabs.com/global/support/Form-Cure-Time-and-Temperature-Settings/",
+     "https://formlabs.com/global/support/Using-Castable-Wax-40-Resin/",
+     "https://formlabs.com/global/support/Using-Color-Resin/"
+    ]
+   },
+   {
+    "id": "19.9", "t": "Curado insuficiente o inadecuado y diagnóstico",
+    "p": "Las piezas pegajosas, débiles, agrietadas, deformadas o decoloradas suelen relacionarse con el secado, el solvente, los parámetros o el estado del equipo.",
+    "items": [
+     "Piezas pegajosas o débiles tras el poscurado: verifique que estén completamente secas, que el TPM o la Resin Washing Solution se hayan enjuagado con agua y que el solvente no esté saturado [oficial]",
+     "Si siguen pegajosas o débiles estando limpias y secas, los LED de la Form Cure V2 pueden requerir reemplazo; los módulos están clasificados para 660 horas de uso con degradación gradual posterior [oficial]",
+     "Consulte las horas de uso de LED en «Settings › System › Statistics» (V2) o manteniendo pulsada la perilla hasta ver «Total LED Time» (V1) [oficial]",
+     "Grietas: pueden aparecer si la pieza se introduce después del precalentamiento [oficial]",
+     "Deformación: temperaturas más altas pueden deformar algunos materiales; las piezas delgadas o mal soportadas también pueden deformarse [oficial]",
+     "Plataforma giratoria que no gira: revise que no haya residuos que la bloqueen y no la sobrecargue; el reemplazo del motor es una reparación [tecnico]",
+     "Errores de la V2: 200/201 sensor de temperatura; 202 sobretemperatura de LED (revisar ventilador, entradas de aire y disipadores); 203 sobretemperatura de la cámara (desconectar y dejar enfriar); 204/205 temperatura por debajo del punto de consigna [oficial]",
+     "Calentamiento lento o insuficiente: puede deberse al fusible o a los calentadores; su revisión y sustitución corresponde a personal autorizado [tecnico]",
+     "Película de la puerta de la V2 con burbujas o desprendida: causada por curar piezas con Resin Washing Solution; solo es un problema de seguridad si partes de la ventana quedan transparentes en lugar de naranjas [oficial]"
+    ],
+    "guias": ["usar-form-cure", "secar-piezas", "solicitar-soporte"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Troubleshooting-the-Form-Cure-2nd-Generation/",
+     "https://formlabs.com/global/support/Using-Form-Cure/",
+     "https://formlabs.com/global/support/Best-practices-for-post-curing-prints/",
+     "https://formlabs.com/global/support/Introduction-to-Post-Curing-Prints/",
+     "https://formlabs.com/global/support/Cure-chamber-door-film-peeling-Form-Cure-V2-and-Form-Cure-L-V2/"
+    ]
+   },
+   {
+    "id": "19.10", "t": "Formlabs Fast Cure (accesorio opcional)",
+    "p": "La Fast Cure es un accesorio de poscurado con pantalla táctil, perfiles preestablecidos y tabla propia de tiempos e intensidad LED. Úsela solo si la institución la adquiere.",
+    "items": [
+     "Contenido: unidad Fast Cure, cable de alimentación y dos bandejas para la plataforma giratoria [opcional]",
+     "Coloque las piezas en la bandeja dejando espacio entre ellas, alinee los orificios de la bandeja con los salientes de la plataforma giratoria y cierre la puerta [oficial]",
+     "Seleccione un perfil preestablecido en la pantalla de inicio y pulse «Start»; si el perfil lo indica, voltee las piezas a mitad del ciclo y pulse «Resume» (reanudar) [oficial]",
+     "Al terminar, el estado «Cooling» (enfriamiento) aparece 10 minutos; Formlabs recomienda dejar enfriar 10 minutos entre ciclos [oficial]",
+     "Puede guardar hasta nueve perfiles personalizados con tiempo, intensidad LED y volteo de piezas mediante «Create Custom Preset» [oficial]",
+     "Las piezas deben estar completamente secas; no use la Fast Cure con resina sin curar o solventes sobre la plataforma o la bandeja [oficial]",
+     "Los tiempos de la Fast Cure están en el artículo Fast Cure time settings; no use los tiempos de la Form Cure en la Fast Cure ni a la inversa [oficial]"
+    ],
+    "av": [ { "nivel": "ADVERTENCIA", "txt": "La cámara de la Fast Cure puede alcanzar 160 °C tras un uso prolongado a alta intensidad LED. Use guantes con aislamiento térmico para retirar bandejas o piezas calientes [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/18/ed/18edab71-45c4-44b7-a500-3d9e42fad719/fastcure-package-contents.png", "desc": "Contenido del paquete de la Formlabs Fast Cure: unidad, cable de alimentación y bandejas.", "fuente": "https://formlabs.com/global/support/Using-the-Formlabs-Fast-Cure/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/d0/67/d0673ba0-6e0d-4a08-8112-08472f041ca6/fastcure-custom-preset.png", "desc": "Pantalla de la Fast Cure para crear un perfil personalizado con tiempo, intensidad LED y volteo de piezas.", "fuente": "https://formlabs.com/global/support/Using-the-Formlabs-Fast-Cure/" }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Using-the-Formlabs-Fast-Cure/",
+     "https://formlabs.com/global/support/Fast-Cure-time-settings/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 20, "id": "acabado", "icon": "tool", "nivel": "Operador capacitado",
+  "titulo": "Retiro de soportes y acabado final",
+  "resumen": "Uso del Finish Kit de la Form 4 para separar piezas de la plataforma, momento adecuado para retirar soportes, técnicas de corte, lijado, pulido de transparentes, imprimación, pintura e inspección final, con las precauciones ante herramientas cortantes y polvo.",
+  "secciones": [
+   {
+    "id": "20.1", "t": "Herramientas del Finish Kit de la Form 4",
+    "p": "El Finish Kit incluye los insumos básicos para retirar la pieza de la plataforma, enjuagarla y quitar los soportes.",
+    "items": [
+     "Cubetas de enjuague (2) con tapa a presión, cesta de enjuague y botella de enjuague para solvente limpio [oficial]",
+     "Espátula plástica para el tanque: para inspeccionar y limpiar el tanque de resina de la Form 4 [oficial]",
+     "Espátula metálica: para retirar piezas de la plataforma; no la use para inspeccionar el tanque de la Form 4 [oficial]",
+     "Plantilla (jig): sujeta la plataforma mientras se retiran las piezas; se fija al borde de la mesa con abrazaderas de tornillo [oficial]",
+     "Alicates de corte al ras (flush cutters): para retirar soportes con cuidado [oficial]",
+     "Guantes de nitrilo desechables y paños de microfibra sin pelusa para los componentes ópticos de la impresora [oficial]",
+     "Herramientas de acabado adicionales de Formlabs: lijadora tipo lápiz, herramienta rotativa con puntas y discos de pulido, cuchilla de modelismo, botella pulverizadora y alfombrilla de silicona [opcional]",
+     "Inventario y estado de las herramientas de corte: revisar antes de cada uso y reemplazar las dañadas [ACP]"
+    ],
+    "av": [ { "nivel": "ADVERTENCIA", "txt": "No use la espátula metálica ni herramientas afiladas sobre la película del tanque: pueden perforarla [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/05/6a/056afecd-04d0-4c7d-88b7-fe325fc41a21/f4-fk-numbered.jpg", "desc": "Componentes numerados del Finish Kit de la Form 4.", "fuente": "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/" }
+    ],
+    "guias": ["configurar-finish-kit"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Removing-Support-Marks/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "20.2", "t": "Retiro de piezas de la plataforma",
+    "p": "Fije la plataforma en la plantilla con la pieza hacia arriba y sepárela con la herramienta adecuada, apuntando siempre lejos del cuerpo.",
+    "items": [
+     "Fije la plantilla al borde de la mesa apretando las abrazaderas por debajo; deje espacio de trabajo alrededor [oficial]",
+     "Con la impresión hacia arriba, deslice el asa de la plataforma sobre el soporte correspondiente de la plantilla [oficial]",
+     "Retire las piezas con la herramienta de extracción o la espátula metálica, haciendo palanca bajo la base generada por PreForm [oficial]",
+     "Las piezas pueden lavarse aún unidas a la plataforma y separarse después, o separarse antes y lavarse en la cesta [oficial]",
+     "Piezas impresas directamente sobre la plataforma: los chaflanes en los bordes de la cara apoyada facilitan su retiro [oficial]",
+     "Si la plataforma se lavó con TPM o Resin Washing Solution, límpiela según el procedimiento del solvente antes de volver a usarla [oficial]"
+    ],
+    "av": [ { "nivel": "PRECAUCIÓN", "txt": "Usar herramientas afiladas sobre superficies resbaladizas, como una plataforma cubierta de resina, puede provocar movimientos bruscos. Oriente las herramientas lejos de usted al cortar o raspar [oficial]" } ],
+    "guias": ["retirar-piezas", "limpiar-plataforma"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Setting-up-and-using-the-Finish-Kit-Form-4-generation/",
+     "https://formlabs.com/global/support/Receiving-and-Setting-Up-Form-Wash/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Washing-prints-with-TPM/"
+    ]
+   },
+   {
+    "id": "20.3", "t": "Cuándo retirar los soportes",
+    "p": "El orden habitual es lavar, secar, poscurar y después retirar soportes, salvo indicación distinta del material o de la geometría.",
+    "items": [
+     "La mayoría de las piezas deben poscurarse antes de retirar los soportes para conservar su forma y evitar deformaciones [oficial]",
+     "Deje los soportes siempre que sea posible durante el poscurado para evitar que los elementos se deformen [oficial]",
+     "Si los soportes son tan densos que bloquean la luz, retire solo los necesarios para que la luz llegue a todas las superficies [oficial]",
+     "Algunas piezas caben mejor en la plataforma giratoria sin soportes, pero las piezas largas o altas pueden requerir arreglos especiales para mantenerse en pie [oficial]",
+     "El artículo de imprimación muestra el retiro de soportes con alicates o con la mano como primer paso de la preparación para pintar [oficial]",
+     "Indicaciones de retiro de soportes propias de cada material (por ejemplo, soportes desprendibles de Silicone 40A): consulte el artículo del material [verificar]"
+    ],
+    "guias": ["retirar-soportes", "usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Best-practices-for-post-curing-prints/",
+     "https://formlabs.com/global/support/Priming-Prints/"
+    ]
+   },
+   {
+    "id": "20.4", "t": "Técnicas de retiro de soportes",
+    "p": "Cortar cerca de la superficie y trabajar de afuera hacia el centro reduce marcas, grietas y tiempo de lijado.",
+    "items": [
+     "Coloque los alicates de corte cerca de la superficie de la pieza para que el corte no deje hoyuelos ni protuberancias [oficial]",
+     "Trabaje desde los bordes exteriores hacia el centro: corte y rompa los soportes del perímetro de la balsa para acceder a los del centro [oficial]",
+     "Rompa la balsa en secciones solo si no se rompe la pieza; es útil cuando hay varios modelos en un mismo trabajo [oficial]",
+     "Detalles finos: retire los soportes con una cuchilla de modelismo muy afilada, pinzas o una lima pequeña [oficial]",
+     "Arranque grandes secciones de soportes solo cuando el acabado superficial y la integridad de los elementos no importen [oficial]",
+     "Use cuchilla de modelismo o bisturí en piezas delicadas, en superficies con acabado importante o donde no entren los alicates [oficial]",
+     "Para reducir el trabajo, oriente el modelo en PreForm para que los soportes toquen superficies planas o poco visibles [oficial]"
+    ],
+    "av": [ { "nivel": "PRECAUCIÓN", "txt": "Algunos métodos de retiro desprenden fragmentos de soportes. Use gafas de seguridad y guantes. Las herramientas de acabado tienen bordes afilados [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/8c/20/8c20af6a-3aeb-4eee-8602-cb75b9dc7c6b/advanced-support-removal-flush-cutters.jpg", "desc": "Corte de soportes con alicates de corte al ras colocados cerca de la superficie de la pieza.", "fuente": "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/f7/68/f768ddaf-cc83-4413-95cc-9f02f37a3654/advanced-support-removal-work-inward.jpg", "desc": "Retiro de soportes desde el perímetro de la balsa hacia el centro.", "fuente": "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/c5/57/c55776de-745f-4e06-bf9b-185f649de303/advanced-support-removal-hobby-knife.jpg", "desc": "Retiro de soportes de detalles pequeños con una cuchilla de modelismo.", "fuente": "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/" }
+    ],
+    "guias": ["retirar-soportes"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/",
+     "https://formlabs.com/global/support/Removing-Support-Marks/"
+    ]
+   },
+   {
+    "id": "20.5", "t": "Eliminación de marcas de soporte y lijado",
+    "p": "Al retirar los puntos de contacto pueden quedar marcas en relieve o hoyuelos. El lijado progresivo los elimina; la cantidad de acabado depende del uso de la pieza.",
+    "items": [
+     "Factores para decidir el acabado: si es prototipo o producto final, importancia del acabado, si formará parte de un ensamble y si tiene mínimos que requirieron soporte [oficial]",
+     "Lijado en seco: comience con el grano más grueso; secuencia sugerida de 150, 220, 400, 800, 1000 y 2000 según el acabado deseado [oficial]",
+     "Retire el polvo enjuagando con IPA o agua con la botella, o cepillando con un cepillo de dientes [oficial]",
+     "Lijado húmedo con aceite mineral o agua: reduce el polvo y da un acabado más fino [oficial]",
+     "Para una superficie más pulida, repita el lijado con granos progresivamente más finos [oficial]",
+     "Use limas pequeñas y pinzas en piezas muy detalladas para no romper elementos pequeños [oficial]"
+    ],
+    "av": [ { "nivel": "PRECAUCIÓN", "txt": "Al lijar plásticos, use mascarilla para no inhalar polvo y guantes, o lávese bien las manos después. Considere el lijado húmedo para reducir el polvo [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/95/ee/95eefb7d-88b1-46da-b858-58aca0f0aee8/support-marks.jpg", "desc": "Marcas de soporte en la superficie de una pieza impresa.", "fuente": "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/9c/e1/9ce16ef4-90ce-4ec8-9bcc-5f21e1d028ad/support-marks-wet-sanding.jpg", "desc": "Lijado húmedo de las marcas de soporte.", "fuente": "https://formlabs.com/global/support/Removing-Support-Marks/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/76/d9/76d95772-b732-4229-99bd-e3c25f4360d4/sanding-stage-2.jpg", "desc": "Pieza en una etapa avanzada de lijado con grano más fino.", "fuente": "https://formlabs.com/global/support/Removing-Support-Marks/" }
+    ],
+    "guias": ["retirar-soportes"],
+    "fuentes": [ "https://formlabs.com/global/support/Removing-Support-Marks/", "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/" ]
+   },
+   {
+    "id": "20.6", "t": "Pulido y acabado de piezas transparentes",
+    "p": "Las piezas de Clear Resin pueden pulirse para mostrar detalles internos, alojar LED o crear ventanas.",
+    "items": [
+     "Paso 1: lije en húmedo, bajo agua corriente o sobre lija mojada; Formlabs recomienda empezar con grano 800 y pasar a 1200 [oficial]",
+     "Paso 2: aplique limpiador acrílico sobre un bloque de corcho [oficial]",
+     "Paso 3: pula la pieza con un paño de microfibra [oficial]",
+     "Paso 4 (opcional): termine con un aerosol acrílico; paso 5: compruebe la transparencia de la pieza final [oficial]",
+     "Acabado con aceite mineral: limpie la pieza con un paño de microfibra y unas gotas de aceite y pula para dar un brillo mate [oficial]",
+     "Recubrimiento con resina: aplique una capa muy fina y cúrela con luz ambiente o en la Form Cure; si la capa es gruesa, no cura por completo [oficial]",
+     "Los pulidores para plástico ayudan a lograr un acabado liso; rocíe las piezas terminadas con una laca transparente resistente a UV [oficial]",
+     "La resina líquida usada para recubrir se manipula con guantes y se desecha como resina líquida [ACP]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/2a/c6/2ac6c7d8-6989-40d9-9b1f-7e82ac70a48e/applying-resin-coat.jpg", "desc": "Aplicación de una capa fina de resina sobre la superficie de una pieza.", "fuente": "https://formlabs.com/global/support/Removing-Support-Marks/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/5d/04/5d04bbf3-a534-48d0-8871-d811e9566275/resin-coating-post-cured.jpg", "desc": "Pieza con recubrimiento de resina ya curado.", "fuente": "https://formlabs.com/global/support/Removing-Support-Marks/" }
+    ],
+    "guias": [],
+    "fuentes": [ "https://formlabs.com/global/support/Polishing-Clear-Resin-for-a-Transparent-Finish/", "https://formlabs.com/global/support/Removing-Support-Marks/" ]
+   },
+   {
+    "id": "20.7", "t": "Imprimación y pintura",
+    "p": "Antes de pintar conviene imprimar. Formlabs describe un procedimiento con aerosol, lijas, varilla de montaje y paño atrapapolvo.",
+    "items": [
+     "Imprimación: retire los soportes, elimine marcas con herramienta rotativa, lima o lija de grano 220 y lije la superficie con grano 220 o 320, luego con 400 o 600 [oficial]",
+     "Taladre un orificio de inicio en una zona poco visible, monte la pieza en una varilla fina e insértela en un bloque de madera [oficial]",
+     "Lave el polvo con cepillo de dientes y agua y pase un paño atrapapolvo con trazos largos y suaves [oficial]",
+     "Agite el aerosol en movimiento circular suave durante 2 a 3 minutos, sin sacudirlo, para evitar burbujas [oficial]",
+     "Imprimación: rocíe en pasadas cortas y rápidas a 6–8 pulgadas (15–20 cm) de la pieza, comenzando y terminando fuera de ella; inspeccione, corrija y aplique una capa final fina [oficial]",
+     "Pintura: pula con limas de uñas («buff» y luego «polish»), retire el polvo y aplique la capa base a 6 pulgadas (unos 15 cm), girando la pieza [oficial]",
+     "Deje secar 20 a 30 minutos entre capas y aplique dos o tres capas; enmascare con cinta las zonas que deben conservar la capa base [oficial]",
+     "Capa superior opcional (una o dos capas ligeras) y acabado con una o dos capas finas de laca transparente [oficial]",
+     "Pinte con aerosoles solo en cabina o área ventilada autorizada, con guantes y mascarilla [ACP]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/17/dd/17ddd86c-d3e8-422e-b970-8f37921f098f/priming-prints-sand-surface.png", "desc": "Lijado de la superficie antes de imprimar.", "fuente": "https://formlabs.com/global/support/Priming-Prints/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/44/3e/443eef73-3770-4492-9427-b6c32c5f244f/priming-prints-first-coat-primer.png", "desc": "Primera capa de imprimación aplicada con aerosol sobre la pieza montada en una varilla.", "fuente": "https://formlabs.com/global/support/Priming-Prints/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/12/92/1292460b-2afd-492f-95e5-8388a8c01623/painting-prints-masking.png", "desc": "Enmascarado con cinta de las zonas que conservarán la capa base.", "fuente": "https://formlabs.com/global/support/Painting-Prints/" }
+    ],
+    "guias": [],
+    "fuentes": [ "https://formlabs.com/global/support/Priming-Prints/", "https://formlabs.com/global/support/Painting-Prints/" ]
+   },
+   {
+    "id": "20.8", "t": "Ensamblaje, pegado e inspección final",
+    "p": "La orientación de impresión, la holgura de diseño y el acabado determinan el ajuste final de piezas que encajan con otras.",
+    "items": [
+     "La orientación afecta el ajuste final de las piezas: considérelo al preparar modelos que encajan con otras piezas [oficial]",
+     "Holgura mínima recomendada entre partes de un modelo en la Form 4: 0,4 mm; con menos, las partes pueden fusionarse [oficial]",
+     "Oriente las superficies complejas, estéticas o de acople lejos de los soportes en lo posible [oficial]",
+     "Las capas inferiores de piezas impresas directamente sobre la plataforma suelen quedar sobredimensionadas en XY; ajuste el modelo si el encaje es crítico [oficial]",
+     "Mida con micrómetro u otro instrumento de alta precisión, de forma consistente, y compare con las tolerancias del capítulo 21 [oficial]",
+     "Pegado: las fuentes descargadas solo dan indicaciones de adhesivos para Silicone 40A Resin; adhesivos compatibles para otras resinas no documentados [verificar]",
+     "Lista de inspección final propuesta: sin resina líquida ni pegajosidad, sin marcas de soporte en superficies funcionales, dimensiones críticas dentro de tolerancia y registro en bitácora [ACP]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/3a/0f/3a0ff100-615b-410d-b21a-9118c0a59e41/minimum-clearance.png", "desc": "Diagrama de holgura mínima entre dos partes de un modelo (0,4 mm recomendado en la Form 4).", "fuente": "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/3a/be/3abec8cb-42a0-49da-a5a1-1482b65bb0cb/advanced-support-removal-gears-orientation.jpg", "desc": "Engranaje orientado con soportes en los dientes (izquierda) y sin soportes en los dientes (derecha) para no afectar el ajuste.", "fuente": "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/" }
+    ],
+    "guias": ["orientar-modelo"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Using-Silicone-40A-Resin/"
+    ]
+   },
+   {
+    "id": "20.9", "t": "Seguridad en el acabado",
+    "p": "El acabado combina herramientas cortantes, polvo de lijado, solventes y posibles restos de resina sin curar.",
+    "items": [
+     "Use guantes al manipular piezas con resina líquida o solvente; la resina puede causar irritación o reacción alérgica en la piel [oficial]",
+     "Use gafas de seguridad al retirar soportes: pueden saltar fragmentos [oficial]",
+     "Use mascarilla al lijar en seco o prefiera el lijado húmedo [oficial]",
+     "Oriente alicates, espátulas y cuchillas lejos del cuerpo, especialmente sobre superficies resbaladizas [oficial]",
+     "Si la resina toca la piel, lave con abundante agua y jabón; no use IPA sobre la piel [SDS]",
+     "Recoja los restos de soportes y el papel con resina en el contenedor de residuos definido por el procedimiento institucional; la resina curada no es automáticamente residuo ordinario [ACP]"
+    ],
+    "guias": ["retirar-soportes"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Safety-with-Form-Wash/",
+     "https://formlabs.com/global/support/Removing-Support-Marks/",
+     "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 21, "id": "calibracion", "icon": "ruler", "nivel": "Operador capacitado",
+  "titulo": "Calibración y precisión dimensional",
+  "resumen": "Calibraciones reales disponibles en la Form 4 (Fit Tuning, Z-Axis Fine Tune, alineación de la plataforma, acelerómetro e inspección óptica), corrección dimensional con el Print Settings Editor, tolerancias de referencia y cuándo solicitar soporte. La Form 4 no tiene una rutina de nivelación manual de la plataforma: use solo los procedimientos oficiales descritos aquí.",
+  "secciones": [
+   {
+    "id": "21.1", "t": "Calibraciones disponibles en la Form 4",
+    "p": "Todas las calibraciones de la Form 4 se inician desde la pantalla táctil, en «Settings › Tools» (Configuración › Herramientas), salvo la corrección dimensional del Print Settings Editor, que se hace en PreForm.",
+    "items": [
+     "Fit Tuning (ajuste de encaje): compensa la expansión horizontal para afinar el ajuste dimensional; por impresora, material y grosor de capa; requiere firmware 1.10.0 o posterior [oficial]",
+     "Z-Axis Fine Tune (ajuste fino del eje Z): corrige errores dimensionales pequeños y consistentes en Z (sobrecompresión) o problemas de adherencia [oficial]",
+     "Align build platform (alinear la plataforma): asegura el paralelismo entre la plataforma y el LPU; se usa ante sobrecompresión, falta de adherencia o tras reemplazar el LPU [oficial]",
+     "Accelerometer (acelerómetro): se recalibra cuando la impresora indica falsamente que no está nivelada [oficial]",
+     "Inspect optics (inspeccionar la óptica): prueba la unidad de retroiluminación y el LPU cuando hay defectos de impresión [oficial]",
+     "Print Settings Editor (PreForm): factores de corrección X, Y, Z y Outer Boundary Offset en ajustes personalizados; solo para usuarios avanzados [oficial]",
+     "La Form 4 no tiene procedimientos de nivelación manual de la plataforma; no aplique rutinas de Form 2, Form 3 ni de impresoras LFS [ACP]"
+    ],
+    "tabla": {
+     "cab": ["Procedimiento", "Cuándo", "Herramientas", "Ruta en pantalla"],
+     "filas": [
+      ["Fit Tuning", "Aplicaciones que requieren alta exactitud de encaje", "Bloque de prueba impreso y bola de rodamiento de 6 mm G100 o más fina", "Settings › Tools › Calibration › Fit Tuning"],
+      ["Z-Axis Fine Tune", "Sobrecompresión o falta de adherencia consistentes", "Modelos pequeños de prueba", "Settings › Tools › Calibration › Z-Axis Fine Tune"],
+      ["Align build platform", "Sobrecompresión, falta de adherencia o tras reemplazar el LPU", "4 calzas de alineación y llave hexagonal de 4 mm (caja de herramientas)", "Settings › Tools › Align build platform"],
+      ["Accelerometer", "Error 1.4.1 o aviso de nivelación con la impresora nivelada", "Nivel de burbuja y disco de nivelación", "Settings › Tools › Calibration › Accelerometer"],
+      ["Inspect optics", "Defectos de impresión que sugieren fallas ópticas", "Hoja de papel sobre el LPU", "Settings › Tools › Inspect optics"]
+     ],
+     "nota": "Artículos oficiales de Form 4 generation. Verifique las rutas en la versión de firmware instalada [verificar]."
+    },
+    "guias": ["fit-tuning", "ajustar-paralelismo", "actualizar-firmware"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/",
+     "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/",
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/",
+     "https://formlabs.com/global/support/Calibrating-the-printer-accelerometer-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-the-Form-4-Backlight-Unit-and-LPU/",
+     "https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/"
+    ]
+   },
+   {
+    "id": "21.2", "t": "Verificaciones iniciales antes de calibrar",
+    "p": "Muchas desviaciones se deben a causas que no requieren calibración: firmware desactualizado, residuos en el tanque, plataforma sucia o lavado y curado distintos.",
+    "items": [
+     "Actualice el firmware de la impresora y PreForm a la versión vigente antes de cualquier calibración [oficial]",
+     "Confirme que la impresora esté en reposo («Idle»), sin trabajos en curso [oficial]",
+     "Inspeccione el tanque en busca de residuos y verifique que la plataforma esté limpia y seca [oficial]",
+     "Use el mismo lavado y curado de su flujo habitual: la resina sin lavar en la pieza de prueba altera el resultado [oficial]",
+     "Si la impresora pide nivelarse, compruebe el nivel físico; un acelerómetro mal calibrado puede indicar desnivel inexistente [oficial]",
+     "Compare primero con las tolerancias típicas de la Form 4 antes de concluir que hay un error dimensional [oficial]"
+    ],
+    "guias": ["actualizar-firmware", "inspeccionar-tanque", "limpiar-plataforma"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/",
+     "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Calibrating-the-printer-accelerometer-Form-4-generation/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "21.3", "t": "Fit Tuning de la Form 4",
+    "p": "Fit Tuning ajusta el encaje dimensional imprimiendo un bloque con orificios cada vez más estrechos y probando una bola de rodamiento de 6 mm. Tiempo estimado: 15 minutos. Cada impresora y material requiere su propia prueba.",
+    "items": [
+     "Material: guantes de nitrilo, bloque de prueba de Fit Tuning (archivo STL oficial) y bola de rodamiento de 6 mm G100 o más fina (se compra aparte) [oficial]",
+     "Abra el archivo en PreForm sin moverlo de su posición central predeterminada; elija la impresora, la resina y el grosor de capa que desea ajustar [oficial]",
+     "Lave a fondo, retire el solvente con aire comprimido, seque, poscure según el material y deje enfriar a temperatura ambiente [oficial]",
+     "El bloque tiene posiciones +20, +10, 0, -10 y -20: +20 es la más holgada y cada orificio es más ajustado hacia -20 [oficial]",
+     "Ajuste válido: la bola cae en el orificio con facilidad o entra con fricción leve; si necesita presión constante o no entra, pruebe otro orificio. El número del orificio válido es el valor de Fit Tuning [oficial]",
+     "Si la bola entra holgada en todos los orificios, imprima con -30 y sume ambos resultados (ejemplo: -30 + -10 = -40); si no entra en ninguno, use +30 (ejemplo: 30 + 10 = +40) [oficial]",
+     "Aplique el valor en «Settings › Tools › Calibration › Fit Tuning › Calibrate a new material»: elija resina y versión, introduzca el grosor de capa y el resultado, y pulse «Confirm» [oficial]",
+     "El valor se aplica a futuros trabajos de ese material y grosor de capa en esa impresora; vuelva a subir los trabajos existentes para que lo usen [oficial]",
+     "Para corregir un valor guardado, use «Reset» (y repita la prueba) o «Edit» (introduzca un nuevo valor sin repetirla) [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/3f/ef/3fef14af-ac46-46c2-91a3-eca797ab7c58/f4-fit-tuning-model-preform.jpg", "desc": "Bloque de prueba de Fit Tuning en PreForm, en su posición central predeterminada.", "fuente": "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/8c/83/8c83d53b-f220-40c9-a008-4d3be410ec2c/f4-fit-tuning-test-block.png", "desc": "Bloque de prueba con las posiciones +20 a -20 para la bola de rodamiento de 6 mm.", "fuente": "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/4e/e9/4ee9d774-d650-4d73-9fb5-c24b42e71575/f4-fit-tuning-test-enter-measured-offset.png", "desc": "Pantalla de la Form 4 para introducir el resultado de la prueba de Fit Tuning.", "fuente": "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/" }
+    ],
+    "guias": ["fit-tuning"],
+    "fuentes": [ "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/" ]
+   },
+   {
+    "id": "21.4", "t": "Z-Axis Fine Tune (ajuste fino del eje Z)",
+    "p": "Función avanzada de diagnóstico que cambia la altura de la plataforma sobre la película del tanque antes de que la primera capa se adhiera. No modifica los ajustes de PreForm.",
+    "items": [
+     "Sobrecompresión (piezas más cortas de lo diseñado): suba la plataforma con el botón «˄» sobre «Z Offset» en pasos de 50 µm; valor máximo 1000 µm. Comience con 50 µm [oficial]",
+     "Falta de adherencia (plataforma vacía sin error): baje la plataforma con «˅» en pasos de 50 µm; valor mínimo -1000 µm. Comience con -50 µm [oficial]",
+     "Ruta: «Settings › Tools › Calibration › Z-Axis Fine Tune»; pulse «Apply» para guardar [oficial]",
+     "Imprima modelos pequeños para probar cada cambio y siga ajustando hasta obtener soportes y balsas consistentes [oficial]",
+     "Ejecutar «Align build platform» restablece el «Z Offset» a 0 µm [oficial]",
+     "Para corregir la compresión en Z de un solo modelo, ajuste «Z-Compression Correction» en PreForm [oficial]",
+     "Si las piezas nunca se adhieren o siguen desplazándose, restablezca los valores predeterminados y contacte a Formlabs Support o al distribuidor autorizado [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/f5/0d/f50d53dc-503c-4435-92c7-ccffc9da0ecf/z-axis-fine-tune_manipulate-pos.png", "desc": "Pantalla «Z-Axis Fine Tune» con un valor positivo de «Z Offset» (plataforma elevada para corregir sobrecompresión).", "fuente": "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/30/2e/302e3a8f-c50a-466f-8b2a-a833be9e3dc6/z-axis-fine-tune_manipulate-negative.png", "desc": "Pantalla «Z-Axis Fine Tune» con un valor negativo de «Z Offset» (plataforma bajada para corregir falta de adherencia).", "fuente": "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/" }
+    ],
+    "guias": ["diagnosticar-adhesion"],
+    "fuentes": [ "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/" ]
+   },
+   {
+    "id": "21.5", "t": "Alineación de la plataforma (Align build platform)",
+    "p": "La impresión exige que la plataforma y la superficie del LPU sean paralelas. La impresora viene precalibrada, pero cada plataforma puede calibrarse individualmente.",
+    "items": [
+     "Úsela ante sobrecompresión, falta de adherencia o después de reemplazar el LPU; repítala al cambiar de plataforma si está diagnosticando esos problemas [oficial]",
+     "Herramientas: cuatro calzas de alineación y llave hexagonal de 4 mm, ambas en la caja de herramientas de la impresora [oficial]",
+     "Preparación: firmware actualizado, impresora en reposo, guantes limpios, plataforma completamente libre de resina, tanque tapado y retirado junto con el mezclador y el cartucho [oficial]",
+     "En «Settings › Tools › Align build platform», coloque las cuatro calzas en las esquinas del LPU cuando se le indique e inserte la plataforma limpia [oficial]",
+     "Afloje 1–2 vueltas los dos tornillos de alineación del lado derecho de la plataforma, sin retirarlos, hasta poder moverla a mano [oficial]",
+     "Cierre la cubierta: la plataforma baja hasta apoyarse sobre la textura del LPU. Ábrala y, presionando la plataforma plana, apriete los tornillos en dos pasadas [oficial]",
+     "Cierre la cubierta para que la impresora calibre el límite del eje Z, devuelva las calzas, reinstale tanque, mezclador y cartucho, e imprima modelos pequeños de prueba [oficial]",
+     "Esta alineación restablece cualquier «Z Offset» de Z-Axis Fine Tune [oficial]"
+    ],
+    "av": [ { "nivel": "AVISO", "txt": "La plataforma toca el LPU durante la alineación; cualquier residuo de resina puede contaminarlo o dañarlo [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/e2/7f/e27f1d5b-e531-4a63-b23c-461302db542b/f4-align-bp-3.jpg", "desc": "Calzas de alineación colocadas en las esquinas del LPU de la Form 4.", "fuente": "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/7e/9f/7e9f3d80-4bac-4b14-be1a-bcf00f962dc0/f4-align-bp-7.jpg", "desc": "Aflojado de los tornillos de alineación de la plataforma de la Form 4 con la llave hexagonal de 4 mm.", "fuente": "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/" }
+    ],
+    "guias": ["ajustar-paralelismo"],
+    "fuentes": [ "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/" ]
+   },
+   {
+    "id": "21.6", "t": "Calibración del acelerómetro",
+    "p": "La impresora usa un acelerómetro interno para comprobar que está nivelada. Si está mal calibrado, puede creer que no lo está aunque sí lo esté.",
+    "items": [
+     "Recalibre cuando aparezca «Error 1.4.1: Printer is out of level» (impresora fuera de nivel) o se le pida nivelar estando la impresora físicamente nivelada [oficial]",
+     "Una impresora desnivelada tiene más probabilidad de fallar o de dosificar una cantidad incorrecta de resina en el tanque [oficial]",
+     "Herramientas: nivel de burbuja y disco de nivelación [oficial]",
+     "En «Settings › Tools › Calibration › Accelerometer», pulse «Start», abra la cubierta y retire el mezclador y el tanque [oficial]",
+     "Coloque el nivel de burbuja sobre el LPU a lo ancho y ajuste las patas con el disco; repita a lo largo del LPU; con ambos ejes nivelados, pulse «Calibrate» [oficial]",
+     "No mueva ni ajuste la impresora durante la calibración; al terminar aparece «Calibration successful» y debe pulsar «Close» [oficial]",
+     "Una calibración incorrecta provoca fallos de impresión; si los problemas de nivelación continúan, contacte a soporte [oficial]"
+    ],
+    "guias": ["solicitar-soporte"],
+    "fuentes": [ "https://formlabs.com/global/support/Calibrating-the-printer-accelerometer-Form-4-generation/" ]
+   },
+   {
+    "id": "21.7", "t": "Precisión dimensional con el Print Settings Editor",
+    "p": "Herramienta de PreForm para usuarios avanzados. Al ajustar un material personalizado, los factores de escala y el Outer Boundary Offset (OBO) determinan la exactitud dimensional.",
+    "items": [
+     "Parámetros de «Dimensional Accuracy»: «X/Y/Z Correction Factor» (factores de escala por eje, para elementos de más de varios milímetros) y «Outer Boundary Offset» (desplazamiento estático en el plano XY, para elementos de escala milimétrica) [oficial]",
+     "Procedimiento: en un ajuste personalizado, ponga los factores en 1 y el OBO en 0, imprima una pieza con varias dimensiones en X e Y, posprocésela y mida con micrómetro u otro instrumento de alta precisión [oficial]",
+     "Calcule la pendiente y la ordenada al origen de la recta de mejor ajuste (medida frente a nominal): la pendiente es el nuevo factor de corrección y el OBO es la ordenada dividida entre -2; promedie los OBO de X e Y [oficial]",
+     "Si no partió de factores 1 y OBO 0, multiplique los factores calculados por los anteriores y sume el OBO calculado al anterior [oficial]",
+     "Cualquier cambio de exposición afecta la exactitud dimensional y puede requerir ajustar el OBO [oficial]",
+     "Formlabs Support pedirá volver al ajuste predeterminado si hay problemas con ajustes personalizados y no ayuda a desarrollarlos; no use el editor para diagnosticar fallos de impresión [oficial]",
+     "Use ajustes personalizados solo con autorización del responsable técnico y documente cada versión [ACP]"
+    ],
+    "tabla": {
+     "cab": ["Nominal (mm)", "Medida X (mm)", "Medida Y (mm)"],
+     "filas": [
+      ["2,5", "2,789", "2,746"], ["5", "5,231", "5,234"], ["10", "10,230", "10,208"],
+      ["15", "15,248", "15,220"], ["20", "20,296", "20,208"], ["25", "25,237", "25,184"],
+      ["Pendiente", "0,9999", "0,9977"], ["Ordenada", "0,256", "0,246"], ["OBO", "-0,128", "-0,123 (promedio -0,126)"]
+     ],
+     "nota": "Ejemplo del artículo Improving dimensional accuracy with the Print Settings Editor (fórmulas SLOPE e INTERCEPT de hoja de cálculo). Datos ilustrativos, no valores para la Form 4 de la institución."
+    },
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/5d/4f/5d4f14c1-5612-4e88-b97f-a8927ce2beb0/pse-scaling-obo-example.png", "desc": "Pieza de prueba de Formlabs con varias dimensiones en X e Y para calcular factores de escala y Outer Boundary Offset.", "fuente": "https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/" }
+    ],
+    "guias": [],
+    "fuentes": [
+     "https://formlabs.com/global/support/Improving-dimensional-accuracy-with-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Using-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Introduction-to-the-Print-Settings-Editor/"
+    ]
+   },
+   {
+    "id": "21.8", "t": "Verificación dimensional, interpretación y soporte",
+    "p": "Compare las mediciones con las tolerancias publicadas para la Form 4 antes de corregir. Distinga entre desviaciones en XY (Fit Tuning, factores, OBO) y en Z (Z-Axis Fine Tune, alineación).",
+    "items": [
+     "Tolerancias típicas en XY de la Form 4 (Grey Resin V5, 100 µm, poscurado 5 min a temperatura ambiente, tres impresoras): 1–30 mm ±0,15 % (mínimo ±0,02 mm); 31–80 mm ±0,2 % (mínimo ±0,06 mm); 81–150 mm ±0,3 % (mínimo ±0,15 mm) [oficial]",
+     "Pieza más corta de lo esperado, balsa delgada y difícil de retirar: sobrecompresión (Z) [oficial]",
+     "Base ensanchada donde la pieza toca la plataforma: pata de elefante; las capas inferiores impresas directamente sobre la plataforma salen sobredimensionadas en XY [oficial]",
+     "Superficies inferiores más gruesas de lo previsto (error típico de 100–500 µm según material y ajustes): efecto Z-bleed, compensable en el Print Settings Editor [oficial]",
+     "Tras reemplazar el LPU, ejecute «Align build platform» e imprima modelos pequeños de prueba [oficial]",
+     "Tras otras reparaciones o sustituciones de componentes, imprima el bloque de Fit Tuning y una pieza de referencia y compare con los registros previos [ACP]",
+     "Para solicitar soporte, reúna registros de diagnóstico, nombre de serie de la impresora, pasos intentados, resina y lote, grosor de capa, archivos FORM e historial de impresiones [oficial]",
+     "Valores de referencia de Fit Tuning y mediciones de la impresora institucional: registrar en la bitácora tras cada calibración [ACP]"
+    ],
+    "tabla": {
+     "cab": ["Rango del elemento", "Tolerancia", "Límite inferior"],
+     "filas": [ ["1–30 mm", "±0,15 %", "±0,02 mm"], ["31–80 mm", "±0,2 %", "±0,06 mm"], ["81–150 mm", "±0,3 %", "±0,15 mm"] ],
+     "nota": "Design specifications for 3D models (Form 4 generation). Elementos en el plano XY."
+    },
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/98/22/9822461d-8656-42d1-a5e0-40db5ca1dadf/minimum-hole-diameter.png", "desc": "Diagrama del diámetro mínimo de orificio recomendado para la Form 4 (0,5 mm).", "fuente": "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/" }
+    ],
+    "guias": ["solicitar-soporte", "fit-tuning", "ajustar-paralelismo"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/",
+     "https://formlabs.com/global/support/Diagnosing-a-print-failure/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Using-the-Print-Settings-Editor/",
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/",
+     "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/"
+    ]
+   }
+  ]
+ },
+ {
+  "n": 22, "id": "defectos", "icon": "alert", "nivel": "Operador capacitado",
+  "titulo": "Defectos de impresión y calidad",
+  "resumen": "Método para diagnosticar defectos comparando síntomas con las categorías oficiales de Formlabs: piezas ausentes, incompletas o dañadas, deformación, defectos de superficie, desviaciones dimensionales y problemas originados en el posprocesado o en la óptica. Un mismo síntoma puede tener varias causas.",
+  "secciones": [
+   {
+    "id": "22.1", "t": "Método de diagnóstico",
+    "p": "Formlabs propone comparar los síntomas con ejemplos fotográficos para acotar la causa. No asuma que un defecto tiene una única causa: revise modelo, orientación, soportes, tanque, plataforma, óptica y posprocesado.",
+    "items": [
+     "Categorías oficiales: piezas ausentes, piezas incompletas o dañadas, mala calidad superficial y exactitud dimensional [oficial]",
+     "Antes de cada impresión, inspeccione el tanque en busca de residuos y verifique que la plataforma esté limpia y seca [oficial]",
+     "Use un mezclador por tanque; si lo pasa a un tanque de otro material, lávelo en solvente limpio 5–10 minutos (por ejemplo, en la Form Wash) [oficial]",
+     "Revise en PreForm las zonas sin soporte (resaltadas en rojo) y las copas de succión (resaltadas en amarillo con «Show Cups») [oficial]",
+     "Si el defecto persiste, inspeccione la óptica con «Settings › Tools › Inspect optics» [oficial]",
+     "Para soporte, aporte registros de diagnóstico, fotos, resina y lote, grosor de capa, archivo FORM y pasos intentados [oficial]",
+     "Fotografíe la pieza defectuosa junto a una pieza correcta y adjunte ambas al registro del incidente [ACP]"
+    ],
+    "imgs": [],
+    "guias": ["inspeccionar-tanque", "solicitar-soporte"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Diagnosing-a-print-failure/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Supporting-a-model-PreForm/",
+     "https://formlabs.com/global/support/Preventing-suction-cups-in-PreForm/",
+     "https://formlabs.com/global/support/Inspecting-the-Form-4-Backlight-Unit-and-LPU/",
+     "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "22.2", "t": "Piezas ausentes: falta de adherencia y silueta de balsa",
+    "p": "La plataforma queda casi vacía al terminar. Formlabs distingue la falta de adherencia (piezas parcial o totalmente desprendidas) de la silueta de balsa (solo las primeras capas adheridas).",
+    "items": [
+     "Falta de adherencia (non-adherence): las primeras capas no se adhieren a la plataforma y las piezas quedan parcial o totalmente desprendidas [oficial]",
+     "Silueta de balsa (raft silhouetting): las primeras capas se adhieren y dejan una silueta de la balsa en la plataforma [oficial]",
+     "Corrección con Z-Axis Fine Tune: baje la plataforma en pasos de -50 µm e imprima modelos pequeños de prueba [oficial]",
+     "Alinee la plataforma con «Align build platform» si la falta de adherencia afecta zonas de la plataforma [oficial]",
+     "Piezas impresas directamente sobre la plataforma: deje al menos un borde de la cara apoyada sin chaflán si no se adhieren; añada un borde (brim) en piezas esbeltas [oficial]",
+     "Tras una impresión fallida, retire los restos curados del tanque antes de volver a imprimir: los residuos en la película causan defectos en las piezas [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/cd/18/cd186db1-c52e-4764-acd2-6a62dfc2e57d/non-adherence-print-missing-from-build-platform.jpg", "desc": "Falta de adherencia: la impresión no aparece en la plataforma al terminar el trabajo. Imagen del artículo genérico SLA; no se indica el modelo de impresora.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/e8/ff/e8ff4b1e-aea2-4799-9056-1ffb14218973/overcompression-pancaking.jpg", "desc": "Silueta de balsa: solo las capas iniciales quedan adheridas a la plataforma. Imagen del artículo genérico SLA; no se indica el modelo de impresora.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" }
+    ],
+    "guias": ["diagnosticar-adhesion", "ajustar-paralelismo", "retirar-impresion-fallida"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Diagnosing-a-print-failure/",
+     "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/",
+     "https://formlabs.com/global/support/Adjusting-build-platform-parallelism-Form-4-generation/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "22.3", "t": "Piezas incompletas o dañadas",
+    "p": "La impresión se completa, pero las piezas presentan capas separadas, zonas sin formar, rupturas o agujeros.",
+    "items": [
+     "Delaminación: las capas curadas de la impresión se separan entre sí [oficial]",
+     "Elementos no desarrollados (undeveloped features): una zona no cura bien y el área faltante se expande hacia afuera en las capas siguientes [oficial]",
+     "Reventón por copa (cupping blowout): se rompe un orificio en el lateral de una pieza cóncava o hueca [oficial]",
+     "Agujeros o cortes (pinholes or cuts): una pequeña región no se forma y deja un orificio, un túnel o una ranura [oficial]",
+     "Las copas de succión pueden causar separación de capas, defectos estructurales, deformación y fallos, además de contaminar la resina o dañar el tanque [oficial]",
+     "Los huecos cerrados deben rellenarse o llevar orificios de drenaje (diámetro mínimo de 0,75 mm en la Form 4) para reducir la succión durante la impresión [oficial]",
+     "Los rayones o residuos en la película del tanque causan defectos en las piezas; las perforaciones desvían la luz y además suponen riesgo de fuga [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/c0/aa/c0aab06f-3821-4fed-8346-76f719e15e63/delamination.jpg", "desc": "Delaminación: capas de la pieza separadas. Imagen del artículo genérico SLA; no se indica el modelo de impresora.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/99/48/99481bd7-db30-470b-8edd-3ee9991f1cfb/cupping_blowout_example_small.png", "desc": "Reventón por copa en el lateral de una pieza hueca. Imagen del artículo genérico SLA.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/c1/20/c1203d90-f774-404c-abfc-885c77461929/pinhole-example.jpg", "desc": "Agujero (pinhole) en una pieza impresa. Imagen del artículo genérico SLA.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" }
+    ],
+    "guias": ["orientar-modelo", "piezas-huecas", "inspeccionar-tanque"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Diagnosing-a-print-failure/",
+     "https://formlabs.com/global/support/Preventing-suction-cups-in-PreForm/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "22.4", "t": "Deformación y alabeo",
+    "p": "El alabeo es uno de los problemas más comunes: produce piezas inexactas, defectos de superficie o fallos tempranos. La orientación es la principal herramienta de prevención en la Form 4.",
+    "items": [
+     "Contracción en barra H: aparece en la capa donde aumenta bruscamente el área transversal (piezas en forma de caja, C o con nervaduras); oriente a unos 45° respecto a la horizontal [oficial]",
+     "Curvado de bordes: la acumulación de fuerzas de contracción de cada capa deforma la pieza o la arranca de los soportes; oriente a 45° [oficial]",
+     "Curvado de superficies grandes: gire la superficie mayor lejos de la plataforma; imprimir directamente sobre la plataforma la mantiene plana, pero sobredimensiona las capas inferiores [oficial]",
+     "Efecto alas de murciélago (bat-winging): caras con poca inclinación se curvan en los extremos por baja densidad de soportes; oriente más vertical o aumente la densidad con puntos de contacto uniformes [oficial]",
+     "Piezas largas con la sección pequeña cerca de la plataforma tienen pocos puntos de contacto al inicio y pueden arrancarse de los soportes; oriente la parte más pesada hacia la plataforma [oficial]",
+     "Elementos que se fusionan durante la impresión aumentan el riesgo de fallo: oriente para que las ramas crezcan desde una base común [oficial]",
+     "Combado en el poscurado: piezas pesadas sin soporte suficiente se deforman en la Form Cure; los tiempos largos y los materiales blandos son más propensos [oficial]",
+     "Paredes de 0,2 mm o menos pueden deformarse o desprenderse; voladizos horizontales de más de 5 mm no se forman por completo [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/f1/75/f175f3fd-6ee5-4083-9ec5-20ca02c6bdf9/heavy-long-orient-1.png", "desc": "Orientación desfavorable en PreForm: pieza larga con la parte más pesada lejos de la plataforma, con riesgo de arrancarse de los soportes.", "fuente": "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/ec/e9/ece9951d-8b75-4446-a307-f6add833e78b/heavy-long-orient-2.png", "desc": "Orientación recomendada: la sección transversal más grande se imprime primero, con más puntos de contacto en las capas iniciales.", "fuente": "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/3f/48/3f487550-1d10-40f1-836e-ee7422ef1c3f/branching-features-1.png", "desc": "Pieza con ramas que se imprimen por separado y luego se fusionan, orientación con mayor riesgo de fallo.", "fuente": "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/" }
+    ],
+    "guias": ["orientar-modelo", "generar-soportes"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/"
+    ]
+   },
+   {
+    "id": "22.5", "t": "Defectos de superficie",
+    "p": "Las piezas se completan, pero con colgajos, textura rugosa, hoyuelos, marcas o patrones de puntos.",
+    "items": [
+     "Ragging: resina curada o parcialmente curada forma colgajos finos que cuelgan horizontalmente de la pieza [oficial]",
+     "Rashing: textura rugosa en uno o más lados de una impresión por lo demás correcta [oficial]",
+     "Hoyuelos por la textura de liberación del LPU: aparecen en superficies paralelas a la plataforma; oriente las superficies grandes con un ángulo leve (Mayús + rotar gira en pasos de 15° en PreForm) [oficial]",
+     "Cavitación de la película del tanque: puntos o copos de unos 1 mm por imprimir repetidamente secciones pequeñas en la misma zona; afecta la superficie. Imprima en otras zonas del tanque [oficial]",
+     "Daños en la textura de liberación del LPU pueden desviar la luz y afectar la calidad; si no se eliminan, fotografíelos y contacte a soporte [oficial]",
+     "Marcas de soporte: oriente los detalles lejos de la plataforma para que los soportes queden en superficies menos visibles; lije después [oficial]",
+     "Polvo bajo el LPU puede oscurecer zonas localizadas; la limpieza requiere retirar el LPU [tecnico]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/13/c9/13c9e62f-58c5-49b4-964f-41716c40658c/ragging-parts-on-build-platform.jpg", "desc": "Ragging: colgajos finos de resina curada en piezas sobre la plataforma. Imagen del artículo genérico SLA.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/97/1c/971c7761-21b5-4555-aef2-c9d6dfca8e94/rashing.jpg", "desc": "Rashing: textura rugosa en un lado de una pieza impresa. Imagen del artículo genérico SLA.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/c3/9e/c39ec11c-0a88-453a-9bce-f04949ae0ec7/film-cavitation-1.jpg", "desc": "Cavitación en la película de un tanque de la generación Form 4: puntos de aproximadamente 1 mm.", "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/" }
+    ],
+    "guias": ["inspeccionar-tanque", "limpiar-release-texture", "orientar-modelo"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Diagnosing-a-print-failure/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/",
+     "https://formlabs.com/global/support/Advanced-Support-Removal-Techniques/"
+    ]
+   },
+   {
+    "id": "22.6", "t": "Defectos dimensionales",
+    "p": "La pieza se completa pero sus medidas no coinciden con el modelo.",
+    "items": [
+     "Sobrecompresión: menos espacio entre plataforma y tanque deja las capas iniciales muy delgadas; la pieza queda más corta de lo esperado [oficial]",
+     "Síntomas de sobrecompresión: balsa comprimida y más delgada, piezas muy difíciles de retirar, balsa completamente plana y soportes notablemente más cortos [oficial]",
+     "Corrección: Z-Axis Fine Tune en pasos de +50 µm o «Align build platform»; para un solo modelo, «Z-Compression Correction» en PreForm [oficial]",
+     "Pata de elefante (build platform flashing): material curado adicional se extiende donde la pieza toca la plataforma [oficial]",
+     "La plataforma restringe la contracción, por lo que las capas inferiores de piezas impresas sobre ella salen sobredimensionadas en XY [oficial]",
+     "Desviaciones de encaje en XY: use Fit Tuning; para materiales personalizados, factores de corrección y OBO en el Print Settings Editor [oficial]"
+    ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/04/9e/049ee0cf-a3ba-45f6-b212-c77ae64a81f8/bp-flashing-comparison.jpg", "desc": "Comparación de una pieza con pata de elefante (material extra en la base) y una pieza correcta. Imagen del artículo genérico SLA.", "fuente": "https://formlabs.com/global/support/Diagnosing-a-print-failure/" }
+    ],
+    "guias": ["fit-tuning", "ajustar-paralelismo"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Diagnosing-a-print-failure/",
+     "https://formlabs.com/global/support/Fine-tuning-Form-4-generation/",
+     "https://formlabs.com/global/support/Best-practices-for-printing-with-Form-4-generation-printers/",
+     "https://formlabs.com/global/support/Fit-Tuning-Form-4-and-Form-4L-generation/"
+    ]
+   },
+   {
+    "id": "22.7", "t": "Defectos originados en el lavado y el poscurado",
+    "p": "Varios defectos no se deben a la impresión sino al solvente, al tiempo de lavado, al secado o al poscurado.",
+    "items": [
+     "Piezas pegajosas tras el lavado: resina diluida que queda al evaporarse el IPA o solvente con alta concentración de resina; relave en solvente limpio [oficial]",
+     "Superficie cerosa: efecto del TPM en varias resinas; desaparece con el poscurado o, en algunas, con el tiempo [oficial]",
+     "Piezas turbias tras el enjuague con agua: normal en Clear Resin o Tough 2000 Resin; se corrige al secar [oficial]",
+     "Transferencia de color o partículas adheridas: recipientes de lavado compartidos entre resinas oscuras y claras, o con resinas con partículas de vidrio o cerámica [oficial]",
+     "Deformación o debilitamiento por sobrelavado: paredes delgadas y alambres absorben IPA; materiales con tiempo máximo de lavado [oficial]",
+     "Grietas: pieza introducida en la Form Cure después del precalentamiento [oficial]",
+     "Amarilleo: poscurar Color Resin más de lo recomendado causa amarilleo [oficial]",
+     "Piezas pegajosas o débiles tras el poscurado: pieza húmeda, solvente saturado o LED de la Form Cure degradados [oficial]"
+    ],
+    "guias": ["usar-form-wash", "cambiar-solvente", "secar-piezas", "usar-form-cure"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Washing-Prints/",
+     "https://formlabs.com/global/support/Washing-prints-with-TPM/",
+     "https://formlabs.com/global/support/Form-Wash-Time-Settings/",
+     "https://formlabs.com/global/support/Design-specifications-for-3D-models-Form-4-generation/",
+     "https://formlabs.com/global/support/Best-practices-for-post-curing-prints/",
+     "https://formlabs.com/global/support/Using-Color-Resin/",
+     "https://formlabs.com/global/support/Troubleshooting-the-Form-Cure-2nd-Generation/"
+    ]
+   },
+   {
+    "id": "22.8", "t": "Defectos causados por el tanque y la óptica",
+    "p": "El estado de la película del tanque, de la textura del LPU y de la unidad de retroiluminación influye directamente en la calidad. Las sustituciones de componentes ópticos corresponden a personal autorizado.",
+    "items": [
+     "Restos curados en la película tras un fallo: retírelos a mano con la espátula plástica o imprimiendo una lámina de limpieza [oficial]",
+     "Abolladuras: pueden aparecer al presionar restos antiguos; no deberían afectar la calidad. Si la afectan, imprima en otra zona con «Layout» en PreForm o reemplace el tanque [oficial]",
+     "Rayas del mezclador: daño estético que no debería afectar la impresión; verifique que las tiras de desgaste estén presentes y bien instaladas [oficial]",
+     "Arañazos en la película: se producen al limpiar con materiales distintos de paños sin pelusa; limpie con IPA limpio y PEC*PAD [oficial]",
+     "Perforaciones o cortes en la película: deseche y reemplace el tanque de inmediato [oficial]",
+     "Inspección óptica: regiones oscuras aisladas sugieren LED fallidos en la unidad de retroiluminación; puntos brillantes, píxeles fallidos del LPU; manchas oscuras pequeñas cerca de los bordes, zonas fallidas del LPU [oficial]",
+     "Reemplazo de la unidad de retroiluminación o del LPU [tecnico]"
+    ],
+    "av": [ { "nivel": "ADVERTENCIA", "txt": "No mire directamente la retroiluminación UV durante la inspección óptica; cubra el LPU con papel como indica la pantalla [oficial]" } ],
+    "imgs": [
+     { "u": "https://formlabs-media.formlabs.com/filer_public/48/0f/480fd7c1-5e0d-49e5-a188-bf5877612df6/gouge-one.png", "desc": "Perforación en la película de un tanque de la generación Form 4: requiere reemplazo inmediato.", "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/f2/58/f258d1aa-2227-4f25-b824-e80fabe189b3/film-scratches.jpg", "desc": "Arañazos en la película del tanque causados por limpiar con materiales inadecuados.", "fuente": "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/" },
+     { "u": "https://formlabs-media.formlabs.com/filer_public/eb/f3/ebf35fc3-6fe5-4a12-ba04-d0a323aae7be/f4-inspect-optics-failed-led.jpeg", "desc": "Form 4 con signos de falla en la unidad de retroiluminación durante la inspección óptica.", "fuente": "https://formlabs.com/global/support/Inspecting-the-Form-4-Backlight-Unit-and-LPU/" }
+    ],
+    "guias": ["identificar-tanque-danado", "imprimir-lamina-limpieza", "sustituir-tanque"],
+    "fuentes": [
+     "https://formlabs.com/global/support/Resin-tank-damage-and-wear-Form-4-generation/",
+     "https://formlabs.com/global/support/Inspecting-the-Form-4-Backlight-Unit-and-LPU/",
+     "https://formlabs.com/global/support/Inspecting-and-cleaning-resin-tanks-Form-4-generation/",
+     "https://formlabs.com/global/support/Cleaning-the-release-texture-Form-4-generation/"
+    ]
+   }
+  ]
+ }
+]
