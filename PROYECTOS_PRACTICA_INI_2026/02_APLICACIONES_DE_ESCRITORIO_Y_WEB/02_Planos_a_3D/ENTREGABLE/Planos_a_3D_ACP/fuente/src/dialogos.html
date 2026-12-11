@@ -1,0 +1,52 @@
+<dialog id="dlg-modelo">
+  <form method="dialog">
+    <h2>Ajustes del modelo de esta hoja</h2>
+    <p class="sutil" id="m-resumen"></p>
+    <label>Método
+      <select id="m-metodo">
+        <option value="auto">Automático</option>
+        <option value="revolucion">Pieza de revolución (torneada)</option>
+        <option value="envolvente">Pieza prismática (intersección de vistas)</option>
+      </select>
+    </label>
+    <label>Vista principal (alzado)
+      <select id="m-principal"><option value="auto">Automática</option></select>
+    </label>
+    <label>Sistema de proyección
+      <select id="m-diedro">
+        <option value="auto">Automático (pulgadas: tercer diedro; mm: primer diedro)</option>
+        <option value="3">Tercer diedro (ASME, EE. UU.)</option>
+        <option value="1">Primer diedro (ISO, Europa)</option>
+      </select>
+    </label>
+    <label>Espesor para planos de una sola vista (unidades reales; vacío = automático)
+      <input id="m-espesor" type="number" min="0" step="any" placeholder="automático">
+    </label>
+    <label>Escala de dibujo (1:N; vacío = la del rótulo)
+      <input id="m-escala" type="text" placeholder="p. ej. 1:4 o 1/2">
+    </label>
+    <fieldset><legend>Vistas que se usan</legend><div id="m-vistas"></div></fieldset>
+    <menu><button value="cancelar">Cancelar</button><button id="m-aplicar" value="aplicar" class="primario">Volver a modelar</button></menu>
+  </form>
+</dialog>
+
+<dialog id="dlg-ayuda">
+  <form method="dialog">
+    <h2>Cómo se usa</h2>
+    <ol>
+      <li><b>Abre un plano</b> (botón «Abrir plano…» o arrastrándolo). Cada hoja de un PDF es una pieza; cambia de hoja con ‹ › o Re Pág / Av Pág.</li>
+      <li>La herramienta lee el dibujo vectorial: separa el marco, el rótulo y las tablas, encuentra las vistas, reconoce el contorno visible, las líneas ocultas, los ejes, las cotas y el rayado de los cortes, y <b>modela la pieza en 3D</b>: por revolución si es torneada o intersecando las vistas si es prismática, con sus agujeros.</li>
+      <li><b>Clic en el modelo</b> (izquierda): la cara se resalta y, a la derecha, el plano va a la línea que la define, centrada y ampliada, y la remarca en todas las vistas donde aparece.</li>
+      <li><b>Clic en el plano</b> (derecha): la línea elegida se remarca y en el modelo se resaltan las caras que representa. Clic dentro de una zona de una vista: la cara que se ve ahí.</li>
+      <li>Si el resultado no es el esperado, abre <b>«Ajustes del modelo»</b>: elige el método, la vista principal, el sistema de proyección o qué vistas usar.</li>
+    </ol>
+    <h3>Controles</h3>
+    <p><b>Modelo:</b> arrastrar = girar · rueda = acercar · botón derecho = desplazar · clic = elegir · doble clic = encuadrar la cara.<br>
+    <b>Plano:</b> arrastrar = desplazar · rueda = ampliar · clic = elegir · doble clic = ampliar ahí.<br>
+    <b>Teclado:</b> F encuadrar · X rayos X · Esc quitar selección · Inicio hoja completa · Re Pág / Av Pág cambiar de hoja · Ctrl+O abrir · F1 ayuda.</p>
+    <h3>Límites</h3>
+    <p>Se modela a partir de las vistas ortogonales (alzado, planta, perfil y cortes). Las piezas muy complejas (fundiciones con muchas vistas parciales) o los planos de conjunto se aproximan o no se modelan. Las roscas se representan por su diámetro y los planos escaneados (imagen) no tienen líneas que leer: hace falta el PDF vectorial del CAD, DXF o SVG.</p>
+    <menu><button value="cerrar" class="primario">Entendido</button></menu>
+  </form>
+</dialog>
+

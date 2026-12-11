@@ -1,0 +1,148 @@
+PLANOS Y MODELOS 3D · RESULTADOS DE LAS PRUEBAS
+Fecha: 2026-10-26T19:32:31.037Z · win32 · Node v26.4.0 · 72 s
+Archivo probado: D:\Pasamanos versión 7\planos modelos 3D\PLANOS_MODELOS_3D.html (abierto como file://, sin servidor)
+Resultado: 73/73 correctas
+
+
+A. Apertura (file://, sin servidor ni Internet)
+  OK    Se abre con doble clic (file://) y arranca
+         file:///D:/Pasamanos%20versi%C3%B3n%207/planos%20modelos%203…
+  OK    Pantalla de bienvenida con ejemplos
+  OK    Todo el código va dentro del HTML (three.js, pdf.js, aplicación)
+
+B. Ejemplo del soporte
+  OK    12 elementos y 9 sólidos generados desde el plano
+         {"triangulos":6224,"mallas":9,"elegibles":9}
+  OK    Modelo 3D a la izquierda y plano a la derecha, sin solaparse
+         {"v":[300,50,995,874],"p":[1047,135,1600,844]}
+  OK    Placa base 400 × 20 × 250 mm (extrusión con 4 agujeros)
+         [400,20,250]
+  OK    Columna Ø114,3 × 300 mm (tubo: hueco interior)
+         [114.3,300,114.3]
+  OK    Perno Ø20 × 120 mm (revolución del alzado)
+         [20,120,20]
+  OK    Cartela 122,85 × 150 × 12 mm (polígono del alzado)
+         [122.85,150,12]
+  OK    «Detectar piezas» en la planta: placa 400 × 250 y brida 200 × 200, cada una con sus 4 agujeros
+         9 zonas: 400×250/4h, 200×200/4h, 402×47, 45×251/1h, 201×25, 201×14, 63×30, 80×12, 80×12
+  OK      los agujeros no se convierten en piezas
+  OK      Ctrl+Z deshace toda la detección
+
+C. Clic en una pieza del modelo 3D → su ubicación en el plano (sin ocultar el 3D)
+  OK    Clic real en e-columna → plano centrado en su contorno
+         sitio [1161,370,1486,696] en área [1047,222,553,622]
+  OK      el modelo 3D sigue visible y del mismo tamaño
+         [300,50,695,824]
+  OK    Clic real en e-brida → plano centrado en su contorno
+         sitio [1161,375,1486,701] en área [1047,232,553,612]
+  OK      el modelo 3D sigue visible y del mismo tamaño
+         [300,50,695,824]
+  OK    Clic real en e-cartela-izquierda → plano centrado en su contorno
+         sitio [1174,350,1473,716] en área [1047,222,553,622]
+  OK      el modelo 3D sigue visible y del mismo tamaño
+         [300,50,695,824]
+  OK    Clic real en e-perno-2 → plano centrado en su contorno
+         sitio [1293,350,1354,716] en área [1047,222,553,622]
+  OK      el modelo 3D sigue visible y del mismo tamaño
+         [300,50,695,824]
+  OK    Pieza sin ubicación propia → se señala la del conjunto (como en el simulador)
+  OK    Conjunto «5 PERNO DE ANCLAJE»: globo y fila de la lista de partes
+         Llamada (globo), Lista de partes
+  OK    La fila resaltada es la del ítem 5
+         5 4 PERNO DE ANCLAJE Ø20 (3/4"), L = 120, ASTM F1554, con tu
+
+D. Plano → 3D y árbol → plano
+  OK    Clic en el globo 4 del plano → selecciona la brida en 3D
+  OK    Clic dentro del contorno de la placa → selecciona la placa
+  OK    Clic en el árbol → plano en la columna
+
+E. Modelar desde el plano: vistas, escala, origen y trazado
+  OK    Plano PDF añadido; rótulo de la hoja leído del cajetín (M-0001)
+         M-0001
+  OK    Escala «ESCALA 1:5» detectada en el texto del plano
+         N = 5
+  OK    Tipo propuesto: planta
+  OK    Vista creada con 1:5 (1,7639 mm por punto)
+         1.763889
+  OK    Tras crear la vista se activa la herramienta Origen
+  OK    Origen de la planta en el centro de la placa
+         [329.64,234.63]
+  OK    Rectángulo → pieza extruida de 400 × 250 mm
+         [400,63,250]
+  OK    Profundidad escrita en la ficha → 20 mm de espesor
+         [400,20,250]
+  OK    Flecha ↑ en el campo → 21 mm
+         [400,21,250]
+  OK    Contorno automático de la brida: cuadrado de 200 mm con 4 agujeros
+         14 vértices, 4 huecos, 200.1 × 200.6 mm, área 39253 (esperada 38982)
+  OK    Contorno automático dentro de un agujero → círculo de Ø18 mm
+         17.80 mm
+  OK    Círculo → Ø114,3 mm
+         114.30 mm
+  OK    Segunda vista: se propone «Alzado frontal» con escala 1:5
+  OK    Polígono de 3 vértices cerrado con clic en el primero
+         3 vértices
+  OK    Cartela trazada en alzado: 122,85 × 150 mm
+         [123.53,150.01,31]
+  OK    Rectángulo + «Revolución» → perno Ø20 × 120 mm
+         [20,120,20]
+  OK    Calibración con la cota de 400 mm → 1,7639 mm por punto
+         1.76012 (clics redondeados al píxel)
+  OK    Medir entre dos agujeros de la brida → 200 mm (±1 %)
+         medido 198,7 mm
+  OK    Ubicación marcada sobre el globo 1 (con el texto leído del PDF)
+         ["llamada:1"]
+  OK    «Buscar 1» encuentra el otro globo y la fila de la lista (no la cantidad «1» de otras filas)
+         2 nuevas · llamada, llamada, lista
+  OK    Ctrl+Z deshace la búsqueda y Ctrl+Y la rehace
+         3 → 1 → 3
+  OK    Arrastrar un vértice en el plano modifica el sólido (≈ +10 mm)
+         [409.12,20,249.47]
+  OK    «Planos en 3D»: cada vista dibujada en el espacio
+  OK    Rayos X con selección: el resto, transparente
+  OK    Explosión separa las piezas y vuelve a su sitio
+
+F. Adjuntar modelos 3D
+  OK    STL importado
+  OK    OBJ importado; «12A_eje» toma el código 12A
+  OK    GLB importado (metros → mm)
+  OK    STEP importado con el complemento OpenCascade (caja 100×60×20 y eje Ø20×80)
+         337 ms · {"s":[100,60,100],"piezas":["CAJA 100x60x20","EJE D20"],"formato":"step"}
+  OK    Cada objeto de los modelos es una pieza del árbol
+
+G. Guardar, abrir y exportar
+  OK    Guardar (.p3d) y volver a abrir conserva todo
+         {"el":22,"vi":2,"mo":4,"ub":3,"tri":2755} · 44 KB
+  OK    Exportar GLB con código y nombre de cada pieza en «extras»
+         {"bytes":227036,"nodos":29,"conCodigo":2}
+  OK    Exportar vínculos (formato vinculos_plano.json, coordenadas 0..1)
+         6 piezas, 8 sitios
+  OK    Exportar vínculos en CSV (separador ; y BOM para Excel)
+  OK    Importar vínculos (el JSON exportado) restaura las ubicaciones
+         {"antes":3,"despues":3,"r":{"añadidos":3,"elementos":1,"sinPieza":0}}
+  OK    Visor HTML autónomo: un archivo que abre el proyecto en modo visor
+         4.9 MB
+  OK      y al hacer clic en una pieza muestra su plano a la derecha
+
+H. Ejemplo real: pasamanos MG 57 con el plano 5184-0002
+  OK    Modelo CAD completo: 1 504 mallas, todas elegibles
+         {"triangulos":2459775,"mallas":1504,"elegibles":1504} · 848 ms
+  OK    161 elementos del catálogo y 315 ubicaciones
+  OK    Las 315 ubicaciones caen sobre su código en el PDF (verificado con pdf.js)
+         315/315 correctas
+  OK    Importar el vinculos_plano.json del simulador 5.8.4: 315 ubicaciones, todas sobre su código
+         {"añadidos":315,"elementos":108,"sinPieza":0} · 315/315 correctas
+  OK    Clic real en una pieza del 8 → plano 5184-0002 en M-0002
+         ANILLO DE SOPORTE (17750 SOPORTE PADEYE) · llamada «8» · 3358 ms
+  OK    Clic real en una pieza del 24C → plano 5184-0002 en M-0003
+         24C · BASE DEL CILINDRO · llamada «24C» · 3815 ms
+  OK    Clic real en una pieza del 10 → plano 5184-0002 en M-0002
+         ASTM F436 - 1 (Circular Washer (Inch) 1) · llamada «10» · 503 ms
+  OK    24C desde el árbol → hoja M-0003, globo con línea guía
+
+I. Pantalla estrecha
+  OK    Modelo arriba y plano debajo, sin desplazamiento horizontal
+         {"v":[0,50,820,462],"p":[55,646.984375,765,297.015625],"sx":820}
+
+J. Consola
+  OK    Sin errores ni excepciones en la consola

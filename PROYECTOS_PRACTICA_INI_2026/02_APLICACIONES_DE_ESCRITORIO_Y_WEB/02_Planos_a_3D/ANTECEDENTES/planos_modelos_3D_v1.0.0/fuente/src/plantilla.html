@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos y modelos 3D</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23142b38'/%3E%3Cpath d='M10 46 26 38V14L10 22zM26 38l14 6V20l-14-6M40 44l14-8V12l-14 8' fill='none' stroke='%23e4b04b' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style data-p3d="estilos">/*ESTILOS*/</style>
+</head>
+<body>
+<noscript>Esta herramienta necesita JavaScript (Microsoft Edge o Google Chrome).</noscript>
+<div id="p3d-carga" data-p3d="carga" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#0d171e;color:#f0f6f8;font:14px Segoe UI,system-ui,sans-serif;z-index:999"><b style="font-size:18px">Planos y modelos 3D</b><span id="p3d-carga-txt" style="color:#afc0c9">Preparando la herramienta…</span></div>
+<!--MODULOS-->
+<!--DATOS-->
+<script data-p3d="cargador">
+/* Cargador de módulos. Todo el código (three.js, pdf.js y la aplicación) va dentro de este archivo, codificado en
+   base64 en etiquetas <script data-mod="ruta">. Abierto con doble clic (file://), Edge y Chrome no dejan cargar
+   módulos desde archivos sueltos, pero sí desde URL blob creadas en la página: cada módulo se decodifica, sus
+   import se reescriben a las URL blob de sus dependencias y se carga con import(). No hace falta servidor ni Internet. */
+(function () {
+  'use strict';
+  var mods = new Map(), urls = new Map(), dec = new TextDecoder();
+  document.querySelectorAll('script[data-mod]').forEach(function (el) { mods.set(el.getAttribute('data-mod'), el); });
+  function bytes(b64) { var s = atob(b64.trim()), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function carpeta(r) { var i = r.lastIndexOf('/'); return i < 0 ? '' : r.slice(0, i); }
+  function normalizar(p) { var o = []; p.split('/').forEach(function (s) { if (s === '..') o.pop(); else if (s && s !== '.') o.push(s); }); return o.join('/'); }
+  function resolver(desde, spec) {
+    if (mods.has(spec)) return spec;
+    if (spec.charAt(0) === '.') { var r = normalizar(carpeta(desde) + '/' + spec); if (mods.has(r)) return r; }
+    return null;
+  }
+  function url(ruta, pila) {
+    if (urls.has(ruta)) return urls.get(ruta);
+    pila = pila || [];
+    if (pila.indexOf(ruta) >= 0) throw new Error('Dependencia circular: ' + pila.concat(ruta).join(' › '));
+    var el = mods.get(ruta); if (!el) throw new Error('Falta el módulo ' + ruta);
+    var src = dec.decode(bytes(el.textContent));
+    src = src.replace(/(\bimport\s*\(\s*|\bfrom\s*|\bimport\s+)(['"])([^'"\n]+)\2/g, function (m, pre, q, spec) {
+      var r = resolver(ruta, spec); return r ? pre + q + url(r, pila.concat(ruta)) + q : m;
+    });
+    var u = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    urls.set(ruta, u); return u;
+  }
+  window.__p3dModulo = function (ruta) { return url(ruta); };
+  window.__p3dTexto = function (ruta) { var el = mods.get(ruta); return el ? dec.decode(bytes(el.textContent)) : null; };
+  window.__p3dBytes = function (ruta) { var el = mods.get(ruta); return el ? bytes(el.textContent) : null; };
+  function fallo(e) {
+    console.error(e);
+    var t = document.getElementById('p3d-carga-txt');
+    if (t) t.textContent = 'No se pudo iniciar: ' + (e && e.message ? e.message : e) + '. Usa Microsoft Edge o Google Chrome actualizados.';
+  }
+  try { import(url('app/principal.js')).catch(fallo); } catch (e) { fallo(e); }
+})();
+</script>
+</body>
+</html>

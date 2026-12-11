@@ -1,0 +1,62 @@
+PLANOS Y MODELOS 3D · FUENTE · CÓMO SE CONSTRUYE Y SE PRUEBA
+Uso interno ACP.
+
+IDEA
+  Igual que el simulador del pasamanos, la herramienta es un único HTML autocontenido que funciona con doble clic
+  (file://), sin servidor ni Internet. Edge y Chrome no dejan cargar módulos de JavaScript desde archivos sueltos, así
+  que cada módulo (three.js, sus complementos, pdf.js y la aplicación) va dentro del HTML en base64, en una etiqueta
+  <script data-mod="ruta">; un cargador pequeño (src\plantilla.html) los decodifica, reescribe sus import a URL blob y
+  arranca la aplicación con import(). El worker de pdf.js se arranca como script clásico (mismo truco que pm-plano.js).
+
+REQUISITOS
+  Node 18 o superior (probado con Node 26). Chrome o Edge para las pruebas. Sin Internet.
+  Para regenerar el ejemplo del soporte: Python 3 con PyMuPDF (fitz).
+  Para regenerar el ejemplo del pasamanos: la fuente del simulador (..\..\fuente: base 5.1.2, plano y catálogo).
+  Para regenerar el STEP de prueba: FreeCAD (freecadcmd), opcional.
+
+PASOS (desde esta carpeta)
+  python -I herramientas\crear_ejemplo_soporte.py ejemplos     (plano PDF ficticio y ejemplos\ejemplo_soporte.p3d)
+  node herramientas\crear_ejemplo_pasamanos.mjs                (..\ejemplos\pasamanos_mg57.js)
+  node herramientas\construir.mjs                              (..\PLANOS_MODELOS_3D.html y ..\complementos\)
+  node pruebas\planos3d_e2e.mjs                                (pruebas\RESULTADOS_PRUEBAS.txt y ..\capturas\)
+
+ESTRUCTURA
+  src\plantilla.html     Esqueleto del HTML y cargador de módulos.
+  src\estilos.css        Estilos (misma paleta que el simulador del pasamanos).
+  src\app\
+    principal.js         Arranque, eventos y acciones (abrir, guardar, importar, exportar, detectar piezas…).
+    estado.js            Proyecto: planos, vistas, modelos y elementos (conjuntos y piezas) con sus ubicaciones;
+                         deshacer/rehacer; selección. Coordenadas del plano en unidades de página.
+    geometria.js         De 2D a 3D: base de cada tipo de vista (U, V, D), extrusión y revolución de contornos.
+    visor3d.js           Escena three.js: cámara orbital, selección por clic, resaltado y recuadro, rayos X,
+                         explosión, aislar, planos de las vistas en el espacio. Índice malla ↔ elemento (gana la
+                         instancia más específica, como el catálogo del simulador).
+    plano.js             Visor de planos (pdf.js e imágenes, TIFF incluido): dibujo de la zona visible con caché,
+                         resaltado en SVG (contorno, globo + línea guía + punto, recuadros), herramientas de trazado,
+                         vistas, origen, escala, medida y edición de vértices; precarga de hojas.
+    varita.js            Contorno automático y detección de todas las zonas de una vista: paredes por luminancia,
+                         cierre, inundación, crecimiento hasta el eje de la línea (transformada de distancia
+                         euclídea), seguimiento de bordes, Douglas–Peucker y detección de círculos.
+    importar.js          Lectores de modelos (GLB/GLTF con Draco y meshopt, OBJ+MTL, STL, PLY, FBX, 3MF, DAE; STEP,
+                         IGES y BREP con el complemento) y conversión a GLB. Nodo glTF → objeto por getDependency.
+    proyecto.js          .p3d (ZIP con fflate), autoguardado en IndexedDB, visor HTML autónomo, vínculos JSON/CSV
+                         (formato de vinculos_plano.json), búsqueda de códigos y lectura de «ESCALA 1:N».
+    ui.js, ayuda.js      Interfaz (barra, árbol, ficha, pestañas, bienvenida) y textos de ayuda.
+    util.js              Utilidades: DOM, eventos, números con coma decimal, diálogos, geometría 2D, iconos.
+  vendor\three\          three.js 0.170.0 (MIT): three.module.min.js y los complementos usados, sin modificar.
+  vendor\pdfjs\          pdf.js 6.3.289 (Apache-2.0), el mismo del simulador, sin modificar.
+  vendor\occt-import-js\ occt-import-js 0.0.23 (LGPL-2.1), sin modificar; se publica en ..\complementos\lector_step.js.
+  herramientas\          construir.mjs, crear_ejemplo_soporte.py, crear_ejemplo_pasamanos.mjs, cdp.mjs (cliente
+                         DevTools, copia del del simulador).
+  ejemplos\              Plano y proyecto del soporte de ejemplo (se incluyen en el HTML).
+  pruebas\               planos3d_e2e.mjs, datos de prueba (plano del soporte, STEP generado con FreeCAD) y
+                         RESULTADOS_PRUEBAS.txt.
+
+FORMATO DEL PROYECTO (.p3d)
+  ZIP con proyecto.json y archivos\ (planos y modelos originales; los modelos que no son glTF se guardan ya
+  convertidos a GLB). proyecto.json: { formato: "planos-modelos-3d", version: 1, nombre, planos[], vistas[],
+  modelos[], elementos[], camara, ajustes, archivos[] }. Cada elemento: { id, padreId, tipo (conjunto | pieza),
+  codigo, nombre, descripcion, color, visible, trazo?, instancias?: [{ modeloId, nodo (índice de nodo glTF), inst? }],
+  datos?, ubicaciones: [{ id, planoId, pagina, tipo (llamada | detalle | lista | zona | texto), texto, rect, globo?,
+  guia?, destino? }] }. Coordenadas del plano en unidades de página (puntos del PDF o píxeles de la imagen), origen
+  arriba a la izquierda. Al exportar vínculos se normalizan a 0..1 como en vinculos_plano.json.

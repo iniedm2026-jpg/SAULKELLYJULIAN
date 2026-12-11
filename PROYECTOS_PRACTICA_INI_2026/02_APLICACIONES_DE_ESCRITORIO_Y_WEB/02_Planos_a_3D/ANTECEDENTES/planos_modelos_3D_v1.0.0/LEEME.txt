@@ -1,0 +1,70 @@
+PLANOS Y MODELOS 3D · VERSIÓN 1.0.0
+Herramienta para las esclusas: de planos 2D a modelos 3D, con cada pieza vinculada a su ubicación exacta en el plano.
+Uso interno ACP.
+
+QUÉ HACE
+  - Añade planos (PDF vectorial del CAD o imágenes PNG, JPG, TIFF de varias hojas, SVG…) y los muestra a la derecha.
+  - Modela en 3D a partir de esos planos: cada vista (planta, alzados, laterales) recibe su escala y su origen, y cada
+    pieza trazada sobre la hoja se convierte en un sólido (extrusión o revolución), con sus agujeros.
+  - Adjunta modelos 3D ya hechos (GLB/GLTF, OBJ+MTL, STL, PLY, FBX, 3MF, DAE y STEP/IGES/BREP) y vincula sus piezas al
+    plano por código o marcándolas.
+  - Al hacer clic en una pieza del modelo 3D, sin ocultar el 3D, el plano de la derecha se abre en su hoja, centrado y
+    ampliado en su ubicación: el contorno trazado, el globo con su línea guía, la vista de detalle o la fila de la lista
+    de partes (como «Ver en plano» del simulador del pasamanos, pero en pantalla dividida).
+  - También al revés: clic en el plano (o en el árbol de piezas) → la pieza se resalta en 3D.
+  - Dibuja las vistas del plano en el espacio («Planos en 3D»), rayos X, explosión, aislar y ocultar piezas.
+  - Guarda el trabajo como proyecto .p3d y exporta: modelo GLB (con código y nombre de cada pieza), visor HTML
+    autónomo (un solo archivo para compartir) y vínculos pieza → plano en JSON (formato de vinculos_plano.json del
+    simulador) y CSV.
+
+CÓMO ABRIRLA
+  Doble clic en INICIAR_PLANOS_MODELOS_3D.bat (o arrastra PLANOS_MODELOS_3D.html a Edge o Chrome).
+  Basta con el archivo HTML: no necesita instalación, servidor ni Internet. Requisitos: Windows 10 u 11 con Microsoft
+  Edge o Google Chrome actualizado (WebGL 2).
+  Junto al HTML pueden ir dos carpetas opcionales:
+    complementos\   lector de STEP, IGES y BREP (OpenCascade). Solo hace falta para importar esos formatos.
+    ejemplos\       ejemplo real del pasamanos MG 57 (modelo CAD + plano 5184-0002 + 315 ubicaciones).
+
+PRIMEROS PASOS
+  1. En la pantalla de inicio abre «Soporte modelado desde su plano» (ejemplo incluido) o «Pasamanos MG 57».
+  2. Haz clic en una pieza del modelo 3D: a la derecha el plano va a su ubicación. Las fichas sobre el plano
+     («Contorno», «Llamada», «Lista de partes»…) llevan a cada una de sus apariciones.
+  3. Para un plano tuyo: botón «Plano» (o arrástralo a la ventana) y sigue «Ayuda › Flujo de trabajo».
+
+MODELAR DESDE UN PLANO (resumen; la ayuda de la herramienta, F1, lo explica completo)
+  1. Vista (Q): recuadra la planta, el alzado o el lateral. Se propone el tipo y se lee la escala del rótulo
+     «ESCALA 1:N» si el PDF lo trae. Sin rótulo: Escala (K), clic en los extremos de una cota y escribe su valor.
+  2. Origen (O): clic en el mismo punto físico (eje, esquina) en cada vista, para que las vistas encajen en 3D.
+  3. Trazar: rectángulo (R), polígono (P), círculo (C) o contorno automático (W: clic dentro de una zona cerrada;
+     detecta también los agujeros). O, en la pestaña «Planos», la varita junto a una vista: «Detectar piezas» crea
+     una pieza por cada zona cerrada del dibujo (después se borran las que sobren, por ejemplo zonas entre cotas).
+  4. En la ficha: código del plano, nombre, conjunto, profundidad y posición «Desde» (mide en otra vista con M y
+     pulsa «Usar como profundidad»). Ejes, pernos y pasadores: «Revolución».
+  5. Ubicaciones: Ubicación (U) recuadra el globo, la vista de detalle o la fila de la lista de partes; «Buscar
+     código» las encuentra en el texto del PDF.
+  6. Guardar (Ctrl+S) crea el .p3d; Archivo › Exportar visor autónomo crea un HTML para compartir.
+
+CONTROLES
+  Vista 3D   arrastrar: girar · rueda: acercar · botón derecho: desplazar · clic: elegir · doble clic: enfocar
+  Plano      arrastrar (Mano) o botón derecho: desplazar · rueda: ampliar · clic en una pieza marcada: elegirla
+  Teclado    V R P C W E U Q O K M (herramientas del plano) · F enfocar · I aislar · H ocultar · Mayús+H mostrar
+             todo · X rayos X · Ctrl+Z / Ctrl+Y deshacer / rehacer · Ctrl+S guardar · Ctrl+O abrir · Supr eliminar
+             · Esc cancelar · F1 ayuda
+
+LIMITACIONES
+  - El modelado desde el plano crea sólidos por extrusión o revolución de cada contorno; no reconstruye
+    automáticamente superficies complejas a partir de varias vistas. Para piezas complejas conviene adjuntar el modelo
+    CAD (STEP o GLB) y vincularlo al plano.
+  - El contorno automático y «Detectar piezas» necesitan zonas cerradas en el dibujo: cotas, ejes o rayados que
+    cruzan una pieza la dividen; en ese caso usa el polígono, sube «Cierre» o borra las zonas que sobren.
+  - DWG y DXF no se leen directamente: exporta el plano a PDF desde el CAD.
+  - El proyecto .p3d guarda una copia de los planos y modelos: pesa lo que pesen ellos.
+  - Probado en Chrome y Edge para Windows (resultados en fuente\pruebas\RESULTADOS_PRUEBAS.txt).
+
+CONTENIDO DE LA CARPETA
+  PLANOS_MODELOS_3D.html          La herramienta completa en un solo archivo (incluye el ejemplo del soporte).
+  INICIAR_PLANOS_MODELOS_3D.bat   Abre la herramienta en Edge o Chrome.
+  complementos\                   Lector STEP/IGES/BREP (occt-import-js 0.0.23, LGPL-2.1) y sus licencias.
+  ejemplos\pasamanos_mg57.js      Ejemplo del pasamanos (modelo del simulador 5.1.2, plano 5184-0002 y vínculos 5.8.4).
+  capturas\                       Capturas de las pruebas automáticas.
+  fuente\                         Código fuente, construcción reproducible y pruebas (ver fuente\LEEME_FUENTE.txt).
