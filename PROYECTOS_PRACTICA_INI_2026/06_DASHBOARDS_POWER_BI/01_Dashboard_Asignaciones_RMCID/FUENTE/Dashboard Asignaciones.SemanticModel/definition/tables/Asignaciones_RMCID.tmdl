@@ -1,0 +1,378 @@
+table Asignaciones_RMCID
+	lineageTag: cd67da7a-8cd7-43db-9100-2c00016b5c96
+
+	measure 'Total Asignaciones' = COUNTROWS ( Asignaciones_RMCID ) + 0
+		formatString: 0
+		displayFolder: Asignaciones
+		lineageTag: 904ffb11-eb56-479d-82c0-a93f8b9a4e02
+
+	measure 'Asignaciones Abiertas' = CALCULATE ( COUNTROWS ( Asignaciones_RMCID ), Asignaciones_RMCID[Cerrada] = FALSE () ) + 0
+		formatString: 0
+		displayFolder: Asignaciones
+		lineageTag: b01b1bde-2845-423d-bfa1-ce3906abd2b9
+
+	measure 'Asignaciones Cerradas' = CALCULATE ( COUNTROWS ( Asignaciones_RMCID ), Asignaciones_RMCID[Cerrada] = TRUE () ) + 0
+		formatString: 0
+		displayFolder: Asignaciones
+		lineageTag: 5f5a74d3-1436-4fc2-8b3b-8b5ccd90ab0c
+
+	measure 'Última Asignación' =
+			VAR _ultima =
+			    TOPN ( 1, Asignaciones_RMCID, Asignaciones_RMCID[Created], DESC, Asignaciones_RMCID[ID], DESC )
+			RETURN
+			    COALESCE ( MAXX ( _ultima, Asignaciones_RMCID[Nombre_Asignacion] ), "Sin asignaciones registradas" )
+		displayFolder: Asignaciones
+		lineageTag: c2431f64-a99a-407e-b7b0-c9f9ab2752c6
+
+	measure 'Última Asignación - Detalle' =
+			VAR _ultima =
+			    TOPN ( 1, Asignaciones_RMCID, Asignaciones_RMCID[Created], DESC, Asignaciones_RMCID[ID], DESC )
+			VAR _persona =
+			    MAXX ( _ultima, COALESCE ( RELATED ( Asig_RMCID[Asignado_nombre] ), Asignaciones_RMCID[AsignadoID: Asignado_mail] ) )
+			VAR _fecha = MAXX ( _ultima, Asignaciones_RMCID[Created] )
+			VAR _estado = MAXX ( _ultima, Asignaciones_RMCID[Estado] )
+			RETURN
+			    IF ( ISBLANK ( _fecha ), " ", _persona & "  ·  " & FORMAT ( _fecha, "dd/mm/yyyy" ) & "  ·  " & _estado )
+		displayFolder: Asignaciones
+		lineageTag: 85e85363-05c0-49ac-8bbe-fa691fb4c09a
+
+	measure 'Última Cerrada' =
+			VAR _ultima =
+			    TOPN (
+			        1,
+			        FILTER ( Asignaciones_RMCID, Asignaciones_RMCID[Cerrada] ),
+			        COALESCE ( Asignaciones_RMCID[FechaTerminado], Asignaciones_RMCID[Modified] ), DESC,
+			        Asignaciones_RMCID[ID], DESC
+			    )
+			RETURN
+			    COALESCE ( MAXX ( _ultima, Asignaciones_RMCID[Nombre_Asignacion] ), "Sin asignaciones cerradas" )
+		displayFolder: Asignaciones
+		lineageTag: c88266e0-b0b2-413c-aa83-adeab3bc5287
+
+	measure 'Última Cerrada - Detalle' =
+			VAR _ultima =
+			    TOPN (
+			        1,
+			        FILTER ( Asignaciones_RMCID, Asignaciones_RMCID[Cerrada] ),
+			        COALESCE ( Asignaciones_RMCID[FechaTerminado], Asignaciones_RMCID[Modified] ), DESC,
+			        Asignaciones_RMCID[ID], DESC
+			    )
+			VAR _persona =
+			    MAXX ( _ultima, COALESCE ( RELATED ( Asig_RMCID[Asignado_nombre] ), Asignaciones_RMCID[AsignadoID: Asignado_mail] ) )
+			VAR _cierre =
+			    MAXX ( _ultima, COALESCE ( Asignaciones_RMCID[FechaTerminado], Asignaciones_RMCID[Modified] ) )
+			VAR _inicio = MAXX ( _ultima, Asignaciones_RMCID[Created] )
+			RETURN
+			    IF (
+			        ISBLANK ( _cierre ),
+			        " ",
+			        _persona & "  ·  Cerrada el " & FORMAT ( _cierre, "dd/mm/yyyy" )
+			            & "  ·  " & INT ( _cierre - _inicio ) & " días"
+			    )
+		displayFolder: Asignaciones
+		lineageTag: 7638534d-f47f-462d-af04-10f3300de0a3
+
+	measure 'Días Transcurridos' =
+			VAR _inicio = MIN ( Asignaciones_RMCID[Created] )
+			VAR _fin =
+			    IF ( SELECTEDVALUE ( Asignaciones_RMCID[Cerrada] ), MAX ( Asignaciones_RMCID[FechaTerminado] ) )
+			RETURN
+			    IF (
+			        HASONEVALUE ( Asignaciones_RMCID[ID] ) && NOT ISBLANK ( _inicio ),
+			        INT ( COALESCE ( _fin, UTCNOW () - 5 / 24 ) - _inicio )
+			    )
+		formatString: 0
+		displayFolder: Asignaciones
+		lineageTag: 14d586b1-732e-488f-837d-88acc52f1679
+
+	column Title
+		dataType: string
+		lineageTag: 02aba76d-32bc-4999-9cc5-589485975669
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column AsignadoID
+		dataType: string
+		lineageTag: e1edf9db-b96c-403a-aa8a-266e8d83b07e
+		summarizeBy: none
+		sourceColumn: AsignadoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'AsignadoID: Asignado_mail'
+		dataType: string
+		lineageTag: 3a754a3a-d3b2-4648-a70e-6381b1679ccc
+		summarizeBy: none
+		sourceColumn: AsignadoID: Asignado_mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre_Asignacion
+		dataType: string
+		lineageTag: 2aa16be1-9f84-4fa3-88b9-91779241220f
+		summarizeBy: none
+		sourceColumn: Nombre_Asignacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: ce2f8daa-44fa-434a-883b-859da094a97d
+		summarizeBy: none
+		sourceColumn: Created
+
+		variation Variation
+			isDefault
+			relationship: 4e073e55-70f7-4627-aa2e-d09cfd66c8d9
+			defaultHierarchy: LocalDateTable_4897df9f-3843-4199-a011-b980a97f066f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 64c5ec86-bd28-4ecc-ba37-54ffa62ed48a
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column CorreoAsignado
+		dataType: string
+		lineageTag: 352ac3ce-011a-4352-9a7d-b8e7a3818987
+		summarizeBy: none
+		sourceColumn: CorreoAsignado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConversacionOrigen
+		dataType: string
+		lineageTag: 2da1a38e-e915-43b3-a261-0b36cd04d9cc
+		summarizeBy: none
+		sourceColumn: ConversacionOrigen
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConversacionAsignacion
+		dataType: string
+		lineageTag: fd6920ed-1ecf-4885-a054-bc2a303e426c
+		summarizeBy: none
+		sourceColumn: ConversacionAsignacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaTerminado
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d6b5dffe-a883-42b9-be51-8d3d68401679
+		summarizeBy: none
+		sourceColumn: FechaTerminado
+
+		variation Variation
+			isDefault
+			relationship: 0d1ee5d6-b785-482e-b8aa-aacf53036670
+			defaultHierarchy: LocalDateTable_a085f21f-1850-4a09-8fcd-2d8c019a6159.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComentarioCierre
+		dataType: string
+		lineageTag: f606b8bd-43b4-49c8-bdaf-c524c5bf440c
+		summarizeBy: none
+		sourceColumn: ComentarioCierre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Color Tag'
+		dataType: string
+		lineageTag: c17a716b-b59e-446d-8737-e6b09be68076
+		summarizeBy: none
+		sourceColumn: Color Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compliance Asset Id'
+		dataType: string
+		lineageTag: c8023503-4950-44ba-b51e-dbe0c0b4ce84
+		summarizeBy: none
+		sourceColumn: Compliance Asset Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: fa189fa4-89ed-4986-8d06-773c168b7dbf
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Content Type'
+		dataType: string
+		lineageTag: 7768b56a-ad40-43ad-8abc-3623cb9f6b3f
+		summarizeBy: none
+		sourceColumn: Content Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ba54dfe6-8616-46f3-9d0b-f64918e9890a
+		summarizeBy: none
+		sourceColumn: Modified
+
+		variation Variation
+			isDefault
+			relationship: 6ac098ed-8f91-4cf0-9cdc-6c348e293b32
+			defaultHierarchy: LocalDateTable_5830bd34-51b1-4d41-a1ed-4a66039538c1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: 2f77f5e7-4f25-4728-9c67-e5e3f5b7f6e7
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: a110d880-f2a9-4770-9aad-be1a7d77fa36
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column Version
+		dataType: string
+		lineageTag: 364a2412-5290-443a-914c-eeda9e0a1ed9
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attachments
+		dataType: string
+		lineageTag: 71043f28-d122-4d6c-9aed-b820b48f0842
+		summarizeBy: none
+		sourceColumn: Attachments
+
+		annotation SummarizationSetBy = Automatic
+
+	column Edit
+		dataType: string
+		lineageTag: 345e540f-4b12-4ae4-8583-e066be6b6487
+		summarizeBy: none
+		sourceColumn: Edit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 77e74a61-579f-4fed-bbbc-78f5b9d32b97
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Child Count'
+		dataType: string
+		lineageTag: 268edb5e-163b-4982-ab9c-3e6e72cfaf9d
+		summarizeBy: none
+		sourceColumn: Item Child Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Folder Child Count'
+		dataType: string
+		lineageTag: 30c43a03-585a-4440-ac1c-8442f3c86897
+		summarizeBy: none
+		sourceColumn: Folder Child Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Label setting'
+		dataType: string
+		lineageTag: dc161d7d-ae22-4131-89ab-d731ff6ec108
+		summarizeBy: none
+		sourceColumn: Label setting
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retention label'
+		dataType: string
+		lineageTag: 153d34e4-5d18-489b-91a5-f2b15e703497
+		summarizeBy: none
+		sourceColumn: Retention label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retention label Applied'
+		dataType: string
+		lineageTag: 2271ca7b-22d6-4caf-b657-98ecf91c9073
+		summarizeBy: none
+		sourceColumn: Retention label Applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Label applied by'
+		dataType: string
+		lineageTag: 7fb1c620-19c8-481b-aa23-77151a49f656
+		summarizeBy: none
+		sourceColumn: Label applied by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item is a Record'
+		dataType: string
+		lineageTag: 6994be76-5154-460c-a034-c3f023549480
+		summarizeBy: none
+		sourceColumn: Item is a Record
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'App Created By'
+		dataType: string
+		lineageTag: 4c35ed95-9a06-4c4f-87f6-7685ad29a2f5
+		summarizeBy: none
+		sourceColumn: App Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'App Modified By'
+		dataType: string
+		lineageTag: 6629021a-11e4-4a7e-bcc0-b7d4817d8487
+		summarizeBy: none
+		sourceColumn: App Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cerrada =
+			VAR _estado = Asignaciones_RMCID[Estado]
+			RETURN
+			    NOT ISBLANK ( Asignaciones_RMCID[FechaTerminado] )
+			        || CONTAINSSTRING ( _estado, "cerrad" )
+			        || CONTAINSSTRING ( _estado, "terminad" )
+			        || CONTAINSSTRING ( _estado, "complet" )
+			        || CONTAINSSTRING ( _estado, "finaliz" )
+			        || CONTAINSSTRING ( _estado, "resuelt" )
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9b4181b1-2866-47aa-b9fa-855be5291ba5
+		summarizeBy: none
+
+	partition Asignaciones_RMCID = m
+		mode: import
+		source =
+				let
+				  Source = SharePoint.Tables("https://pancanal.sharepoint.com/sites/InventariodeEquipo", [Implementation = "2.0", ViewMode = "All"]),
+				  #"Navigation 1" = Source{[Id = "c2cb02c7-4a40-4041-9a81-964d167df14f"]}[Items]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

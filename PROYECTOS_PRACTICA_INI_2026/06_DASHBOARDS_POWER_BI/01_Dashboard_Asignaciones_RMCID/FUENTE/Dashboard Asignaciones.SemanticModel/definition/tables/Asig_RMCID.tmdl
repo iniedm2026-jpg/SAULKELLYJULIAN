@@ -1,0 +1,391 @@
+table Asig_RMCID
+	lineageTag: 3a663285-6250-466a-ae76-35d998a6a53d
+
+	measure 'Fecha Última Asignación' =
+			VAR _lista = MAX ( Asig_RMCID[Ultima_asignacion] )
+			VAR _bitacora =
+			    CALCULATE (
+			        MAX ( Asignaciones_RMCID[Created] ),
+			        REMOVEFILTERS ( Asignaciones_RMCID ),
+			        VALUES ( Asig_RMCID[Asignado_mail] )
+			    )
+			VAR _ultima = MAX ( _lista, _bitacora )
+			RETURN
+			    IF ( NOT ISBLANK ( _ultima ), DATE ( YEAR ( _ultima ), MONTH ( _ultima ), DAY ( _ultima ) ) )
+		formatString: dd/mm/yyyy
+		displayFolder: Turno de asignación
+		lineageTag: 1892db32-c56d-4827-8a9f-42516420e939
+
+	measure 'Días sin Asignación' =
+			VAR _fecha = [Fecha Última Asignación]
+			RETURN
+			    IF ( NOT ISBLANK ( _fecha ), INT ( [Hoy] - _fecha ) )
+		formatString: 0
+		displayFolder: Turno de asignación
+		lineageTag: 05de447d-a46e-459f-ad19-5a4ddea54c25
+
+	measure 'Asignaciones Recibidas' =
+			IF (
+			    NOT ISBLANK ( MAX ( Asig_RMCID[ID] ) ),
+			    COALESCE (
+			        CALCULATE (
+			            COUNTROWS ( Asignaciones_RMCID ),
+			            REMOVEFILTERS ( Asignaciones_RMCID ),
+			            VALUES ( Asig_RMCID[Asignado_mail] )
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		displayFolder: Turno de asignación
+		lineageTag: 5f8df2bb-e84d-43dd-9dad-b100152efe54
+
+	measure 'Asignaciones Abiertas Actuales' =
+			IF (
+			    NOT ISBLANK ( MAX ( Asig_RMCID[ID] ) ),
+			    COALESCE (
+			        CALCULATE (
+			            COUNTROWS ( Asignaciones_RMCID ),
+			            REMOVEFILTERS ( Asignaciones_RMCID ),
+			            VALUES ( Asig_RMCID[Asignado_mail] ),
+			            Asignaciones_RMCID[Cerrada] = FALSE ()
+			        ),
+			        0
+			    )
+			)
+		formatString: 0
+		displayFolder: Turno de asignación
+		lineageTag: bc9c0bfa-13b3-4ea8-8734-35552cec44e1
+
+	measure 'Clave Turno' =
+			VAR _fecha = COALESCE ( [Fecha Última Asignación], DATE ( 1900, 1, 1 ) )
+			VAR _cantidad = MIN ( COALESCE ( [Asignaciones Recibidas], 0 ), 9999 )
+			VAR _id = MIN ( MAX ( Asig_RMCID[ID] ), 9999 )
+			RETURN
+			    INT ( _fecha ) * 100000000 + _cantidad * 10000 + _id
+		formatString: 0
+		isHidden
+		displayFolder: Turno de asignación
+		lineageTag: b46ff1a1-3a1b-44f1-80b0-3ee47a55720d
+
+	measure Turno =
+			IF (
+			    HASONEVALUE ( Asig_RMCID[ID] ),
+			    RANKX ( ALLNOBLANKROW ( Asig_RMCID ), [Clave Turno], , ASC, DENSE )
+			)
+		formatString: 0
+		displayFolder: Turno de asignación
+		lineageTag: c0bb3a0b-4eb7-4b78-940c-2b31bef40b3f
+
+	measure 'Próximo a Asignar' =
+			VAR _siguiente = TOPN ( 1, ALLNOBLANKROW ( Asig_RMCID ), [Clave Turno], ASC )
+			RETURN
+			    COALESCE ( MAXX ( _siguiente, Asig_RMCID[Asignado_nombre] ), "Sin ingenieros registrados" )
+		displayFolder: Turno de asignación
+		lineageTag: 0a1b55f6-ded5-4082-9ec7-e6448e5cb0cc
+
+	measure 'Próximo a Asignar - Días' =
+			VAR _siguiente = TOPN ( 1, ALLNOBLANKROW ( Asig_RMCID ), [Clave Turno], ASC )
+			RETURN
+			    CALCULATE ( [Días sin Asignación], _siguiente )
+		formatString: 0
+		displayFolder: Turno de asignación
+		lineageTag: c99b5c89-a75c-42b7-8940-08611f2a6b89
+
+	measure 'Próximo a Asignar - Fecha' =
+			VAR _siguiente = TOPN ( 1, ALLNOBLANKROW ( Asig_RMCID ), [Clave Turno], ASC )
+			VAR _fecha = CALCULATE ( [Fecha Última Asignación], _siguiente )
+			RETURN
+			    IF (
+			        ISBLANK ( _fecha ),
+			        "Aún no ha recibido asignaciones",
+			        "Última asignación: " & FORMAT ( _fecha, "dd/mm/yyyy" )
+			    )
+		displayFolder: Turno de asignación
+		lineageTag: 0def6606-3926-4889-bf38-f11c533e1b15
+
+	measure 'Siguiente en Turno' =
+			VAR _dos = TOPN ( 2, ALLNOBLANKROW ( Asig_RMCID ), [Clave Turno], ASC )
+			VAR _segundo = TOPN ( 1, _dos, [Clave Turno], DESC )
+			RETURN
+			    IF (
+			        COUNTROWS ( _dos ) >= 2,
+			        "Después: " & MAXX ( _segundo, Asig_RMCID[Asignado_nombre] ),
+			        " "
+			    )
+		displayFolder: Turno de asignación
+		lineageTag: 09c8b9a4-5afa-45b3-a591-a32a7d9adc8b
+
+	measure 'Última Tarea' =
+			VAR _bitacora =
+			    CALCULATE (
+			        MAXX (
+			            TOPN ( 1, Asignaciones_RMCID, Asignaciones_RMCID[Created], DESC, Asignaciones_RMCID[ID], DESC ),
+			            Asignaciones_RMCID[Nombre_Asignacion]
+			        ),
+			        REMOVEFILTERS ( Asignaciones_RMCID ),
+			        VALUES ( Asig_RMCID[Asignado_mail] )
+			    )
+			VAR _lista = TRIM ( SELECTEDVALUE ( Asig_RMCID[Nombre_Tarea] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _bitacora ), _bitacora, IF ( NOT ( _lista IN { "", "." } ), _lista ) )
+		displayFolder: Turno de asignación
+		lineageTag: 918a7751-99fb-4afe-98cd-f69214ce9d7a
+
+	measure 'Color Turno' = IF ( [Turno] = 1, "#FFE3D1" )
+		isHidden
+		displayFolder: Turno de asignación
+		lineageTag: 31fd9ab5-9f9d-47a5-aff4-c025a54b9cd1
+
+	measure 'Color Barra Turno' = IF ( [Turno] = 1, "#FF7C44", "#03405C" )
+		isHidden
+		displayFolder: Turno de asignación
+		lineageTag: cb2b08ac-4cf3-4320-a6a9-6529a918e0ea
+
+	measure Hoy =
+			VAR _panama = UTCNOW () - 5 / 24
+			RETURN
+			    DATE ( YEAR ( _panama ), MONTH ( _panama ), DAY ( _panama ) )
+		formatString: dd/mm/yyyy
+		isHidden
+		displayFolder: Turno de asignación
+		lineageTag: 4740c0ae-eb80-4674-af4b-3a037ca4042e
+
+	column Title
+		dataType: string
+		lineageTag: 5392fea2-5086-46e1-afd0-037f4b705872
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 664dc80d-2a67-4dd5-9a59-89d0b40ee7c9
+		summarizeBy: count
+		sourceColumn: ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Asignado_nombre
+		dataType: string
+		lineageTag: cfbf25c4-e04e-4817-beb1-6285f430586a
+		summarizeBy: none
+		sourceColumn: Asignado_nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column Asignado_mail
+		dataType: string
+		lineageTag: e434be65-a651-4592-a5c2-75433c560839
+		summarizeBy: none
+		sourceColumn: Asignado_mail
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nombre_Tarea
+		dataType: string
+		lineageTag: d5501eaf-c4e2-4ed9-9e11-7cad3b710f29
+		summarizeBy: none
+		sourceColumn: Nombre_Tarea
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ultima_asignacion
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d4fc7603-0cd5-48a6-822f-900fbfd26de2
+		summarizeBy: none
+		sourceColumn: Ultima_asignacion
+
+		variation Variation
+			isDefault
+			relationship: 20528a71-7235-4721-99dc-376eace3f0b1
+			defaultHierarchy: LocalDateTable_d92cbcb4-e39d-45ff-8072-4800e9fae3f3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Created
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d07d1188-8423-408f-a6c2-4b9293b03312
+		summarizeBy: none
+		sourceColumn: Created
+
+		variation Variation
+			isDefault
+			relationship: fc66b501-590a-4257-87b8-3653466b4790
+			defaultHierarchy: LocalDateTable_beb4fbf2-1ec0-4029-b409-b10a39a526c9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Color Tag'
+		dataType: string
+		lineageTag: ed3694f6-dc1c-44d5-8774-1b316186a365
+		summarizeBy: none
+		sourceColumn: Color Tag
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compliance Asset Id'
+		dataType: string
+		lineageTag: 3b2e6973-d653-4d45-b80c-bfc56e0e6a1b
+		summarizeBy: none
+		sourceColumn: Compliance Asset Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Content Type'
+		dataType: string
+		lineageTag: dac5e554-3da3-45c6-ab4a-c76010e9a0d4
+		summarizeBy: none
+		sourceColumn: Content Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Modified
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 11233b6f-3926-42bf-aa93-0e8934022678
+		summarizeBy: none
+		sourceColumn: Modified
+
+		variation Variation
+			isDefault
+			relationship: f7a8322f-333c-4ba8-b197-cd682af03235
+			defaultHierarchy: LocalDateTable_ef1b7497-121a-489a-a5ac-fd6bfe5e90c4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Created By'
+		dataType: string
+		lineageTag: 05c996d5-0e95-45cd-a081-bc6d62aea230
+		summarizeBy: none
+		sourceColumn: Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Modified By'
+		dataType: string
+		lineageTag: fa28023f-8ac2-43a1-a53e-44a810ab3f3d
+		summarizeBy: none
+		sourceColumn: Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	column Version
+		dataType: string
+		lineageTag: 4c919fc3-49ae-4f0c-83cc-134cf21273aa
+		summarizeBy: none
+		sourceColumn: Version
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attachments
+		dataType: string
+		lineageTag: fa05d11e-fa4d-4899-aaf7-6223a8936239
+		summarizeBy: none
+		sourceColumn: Attachments
+
+		annotation SummarizationSetBy = Automatic
+
+	column Edit
+		dataType: string
+		lineageTag: a543decb-cdb7-4f38-aab1-4f9d56e46ed5
+		summarizeBy: none
+		sourceColumn: Edit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 0c6dacc3-b04f-4ab5-86c6-57bcbcdb9946
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Child Count'
+		dataType: string
+		lineageTag: 7e1f6e05-819c-4efd-9a42-88341deaf824
+		summarizeBy: none
+		sourceColumn: Item Child Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Folder Child Count'
+		dataType: string
+		lineageTag: b3682857-e406-400e-856a-a5b1118a700c
+		summarizeBy: none
+		sourceColumn: Folder Child Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Label setting'
+		dataType: string
+		lineageTag: 1abe52f0-2c16-47a1-a2b1-b26e3c83faef
+		summarizeBy: none
+		sourceColumn: Label setting
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retention label'
+		dataType: string
+		lineageTag: d18eac0a-14bc-4299-9b28-32596b737e24
+		summarizeBy: none
+		sourceColumn: Retention label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retention label Applied'
+		dataType: string
+		lineageTag: c167c777-a5de-4fa9-ad69-9879f6c4ec06
+		summarizeBy: none
+		sourceColumn: Retention label Applied
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Label applied by'
+		dataType: string
+		lineageTag: 58cfdd42-883e-4d85-b911-2c7a4cbb67c4
+		summarizeBy: none
+		sourceColumn: Label applied by
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item is a Record'
+		dataType: string
+		lineageTag: 0c5de34d-b478-430a-bfc7-ca21928ae89a
+		summarizeBy: none
+		sourceColumn: Item is a Record
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'App Created By'
+		dataType: string
+		lineageTag: be68e535-4945-4611-87ed-c72e837cffd0
+		summarizeBy: none
+		sourceColumn: App Created By
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'App Modified By'
+		dataType: string
+		lineageTag: 6398873a-6b33-4472-a6e5-d9f4bae00036
+		summarizeBy: none
+		sourceColumn: App Modified By
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asig_RMCID = m
+		mode: import
+		source =
+				let
+				  Source = SharePoint.Tables("https://pancanal.sharepoint.com/sites/InventariodeEquipo", [Implementation = "2.0", ViewMode = "All"]),
+				  #"Navigation 1" = Source{[Id = "f3075947-bfcc-40fb-b3ab-cb3c30c45c30"]}[Items]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
