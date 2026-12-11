@@ -1,0 +1,102 @@
+{
+ "id": "no-enciende",
+ "t": "La impresora no enciende",
+ "cap": 23,
+ "nivel": "Básico",
+ "tiempo": "No indicado",
+ "fuente": "h2s/failure-to-power-on",
+ "fuente_titulo": "H2S Power-On Abnormality Troubleshooting Guide",
+ "fuente_actualizada": "2026-07-03T02:35:37.955Z",
+ "intro": "Guía para diagnosticar una H2S que, al encenderla, no responde: la pantalla queda totalmente sin respuesta y los LED de los componentes electrónicos muestran anomalías parciales o totales. El diagnóstico se basa en observar los LED de las placas AP, TH y MC y en desconectar y reconectar conectores para aislar el módulo defectuoso. Los pasos 1 a 3 los puede hacer el usuario sin abrir la impresora; el resto es exclusivo de un técnico autorizado.",
+ "cuando": "Cuando ya siguió paso a paso la parte 1 de la resolución de fallas de encendido de la serie H2 (ver la guía correspondiente del manual) y descartó las fallas allí indicadas, pero la impresora sigue sin funcionar.",
+ "herr": [
+  "Llave hexagonal H2.0 (tornillo BT2.6×8 de la cubierta de la placa AP)",
+  "Guantes aislantes del calor (si debe trabajar con piezas calientes)"
+ ],
+ "av": [
+  {
+   "nivel": "PELIGRO",
+   "txt": "Antes de realizar cualquier mantenimiento en la impresora o en su electrónica (incluidos los cables del cabezal), apáguela y desconéctela de la red eléctrica para evitar toques accidentales de la pantalla o cortocircuitos que puedan dañar la electrónica o crear riesgos de seguridad."
+  },
+  {
+   "nivel": "PELIGRO",
+   "txt": "Los pasos que exigen retirar cubiertas, desconectar conectores y volver a encender la impresora con las placas expuestas son exclusivos de un técnico autorizado. Haga siempre los cambios de conectores con la impresora apagada y desconectada."
+  },
+  {
+   "nivel": "ADVERTENCIA",
+   "txt": "Al diagnosticar o dar servicio a la impresora, confirme la temperatura del hotend y de la cama caliente y evite trabajar con piezas calientes. Si debe trabajar a altas temperaturas, use guantes aislantes del calor."
+  },
+  {
+   "nivel": "NOTA",
+   "txt": "Si el problema no se resuelve, contacte al soporte técnico de Bambu Lab y adjunte los registros (logs) recientes de la impresora, fotos y otros detalles."
+  },
+  {
+   "nivel": "ADVERTENCIA",
+   "txt": "No abra cubiertas ni toque las placas electrónicas. Si los indicadores no se comportan como se describe, apague la impresora, desconéctela de la toma y avise al técnico autorizado. La revisión interna de las placas (pasos 4 a 19 del procedimiento oficial) la realiza solo el técnico autorizado o el soporte de Bambu Lab y no se reproduce en este manual."
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Confirmar los síntomas",
+   "txt": "Encienda la impresora y compruebe si presenta los síntomas de esta falla.",
+   "puntos": [
+    "La pantalla queda totalmente sin respuesta.",
+    "El LED de estado de la cama caliente está apagado.",
+    "El LED de la placa AP está apagado o muestra un patrón anormal.",
+    "Solo el LED de la fuente de alimentación (caja metálica) puede parpadear o quedar encendido fijo."
+   ],
+   "img": "https://wiki.bambulab.com/h2/maintenance/failure-to-power-on/%E5%B1%8F%E5%B9%95%E4%B8%8D%E8%83%BD%E4%BA%AE.jpg",
+   "frame": null,
+   "img_desc": "Esquina frontal superior izquierda de la impresora con la pantalla táctil apagada (sin imagen).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Observar el LED de la fuente de alimentación",
+   "txt": "En la parte trasera de la impresora, observe el LED de la fuente de alimentación de caja metálica. En esta falla, puede ser el único LED que parpadea o queda encendido fijo.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/maintenance/failure-to-power-on/%E7%94%B5%E6%BA%90%E6%9D%BF%E7%81%AF.png",
+   "frame": null,
+   "img_desc": "Parte trasera de la impresora con el interruptor y el cable de alimentación; un círculo y una flecha rojos señalan el LED verde de la fuente, visible a través de la rejilla.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Observar el LED de la placa AP por la rejilla",
+   "txt": "Mire el LED de la placa AP a través de las ranuras de ventilación de su cubierta, desde un ángulo adecuado, sin retirarla.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/troubleshooting/failure-to-power-on/ap-1.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): cubierta de la placa AP con ranuras de ventilación; a través de ellas se ven los LED verdes de la placa.",
+   "img_reutilizada": false,
+   "av": []
+  }
+ ],
+ "verificacion": "Si después de estas observaciones la impresora sigue sin encender, no intente repararla: registre lo observado (indicadores encendidos o apagados) y avise al técnico autorizado.",
+ "descartadas": [
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/toolhead-module-troubleshooting-for-h2/image13.png",
+   "motivo": "Foto del LED de estado de la cama tomada en una H2C (cama 330 × 320 × 325 mm³ y portaboquillas numerado)."
+  },
+  {
+   "img": "https://wiki.bambulab.com/ams-2-pro/maintenance/replace-ap-board/image-5.png",
+   "motivo": "Retiro de la cubierta AP con piezas de franjas ámbar al lado que parecen el portaboquillas de la H2C; se usaron las otras dos fotos de la cubierta."
+  },
+  {
+   "img": "https://wiki.bambulab.com/h2s/troubleshooting/failure-to-power-on/th-2.webp",
+   "motivo": "Vista por la tapa de interfaz en la que el LED de la placa TH no se distingue en ninguno de los fotogramas revisados."
+  }
+ ],
+ "dudas": [
+  "La página remite a la «parte 1» de la resolución de fallas de encendido de la serie H2, con las comprobaciones básicas previas; esa parte no está en esta página y no se incluyó. Convendría convertirla también, porque contiene probablemente las comprobaciones de usuario (cable, interruptor, etc.).",
+  "Se agregó a cada paso un campo «nivel» («Básico» o «Técnico autorizado») y un aviso de PELIGRO en los pasos técnicos, como pidió el encargo; la wiki no hace esa distinción.",
+  "La página no dice qué patrón de LED es normal y cuál es anormal en las placas AP, TH y MC; solo muestra los patrones (parpadeo rápido, fijo, parpadeo lento).",
+  "Para acceder a la placa MC, la página remite a la guía «Replacing the H2D Purge Chute» (conducto de purga de la H2D), aunque sea una página de la H2S.",
+  "En el diagnóstico de la placa AP, caso 2, el texto dice «observe el LED de la placa AP», pero la decisión se basa en si se recupera la placa MC; se tradujo tal cual.",
+  "El texto dice desconectar «todos los conectores» de la placa MC; el diagrama dice «todos los conectores del frente de la placa MC».",
+  "La identidad del conector 3 de la placa MC (cable de alimentación del TH) se dedujo del diagrama de la página; el texto solo dice «conectores 3, 4 y 10».",
+  "Se clasificó como «Técnico autorizado» abrir la tapa de interfaz del cabezal, porque el LED se observa con la impresora encendida; el encargado puede reclasificarlo si esa tapa es de uso del usuario.",
+  "Las fotos de la cubierta AP provienen de la guía del AMS 2 Pro (ruta ams-2-pro/…), aunque muestran la impresora; se revisaron a la vista.",
+  "Se omitieron los pasos 4 a 19 del procedimiento oficial (abrir cubiertas y desconectar conectores de las placas con la impresora energizada) por la política de no modificar conexiones internas; quedan para el técnico autorizado."
+ ]
+}

@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual H2S — Guía resumida de operación y mantenimiento</title>
+<meta name="author" content="División de Ingeniería">
+<style>
+:root{
+  --azul:#0B4F8C; --azul-osc:#0E2A47; --azul-cl:#E8F1FA; --tinta:#1B2430; --gris:#5B6672; --linea:#D5DBE2; --fondo:#F5F7FA;
+  --rojo:#B3261E; --rojo-cl:#FDECEA; --nar:#B85400; --nar-cl:#FFF1E5; --amb:#8A6100; --amb-cl:#FFF7DD; --verde:#1E7B45; --verde-cl:#E7F5EC; --mor:#6B3FA0; --mor-cl:#F1EAFA;
+}
+@page{
+  size:letter; margin:14mm 13mm 18mm 13mm;
+  @top-left{content:"Manual H2S — Guía resumida de operación y mantenimiento"; font:600 7.5pt "Segoe UI",sans-serif; color:#5B6672; vertical-align:bottom; padding-bottom:3mm}
+  @top-right{content:"Guía resumida · prototipo Fase 1 (v0.2)"; font:7.5pt "Segoe UI",sans-serif; color:#5B6672; vertical-align:bottom; padding-bottom:3mm}
+  @bottom-left{content:"📘 Consultar el manual completo en línea"; font:600 8.5pt "Segoe UI",sans-serif; color:#0B4F8C; text-decoration:underline; vertical-align:top; padding-top:4mm}
+  @bottom-right{content:"Página " counter(page) " de " counter(pages); font:8.5pt "Segoe UI",sans-serif; color:#5B6672; vertical-align:top; padding-top:4mm}
+}
+@page :first{ @top-left{content:none} @top-right{content:none} }
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+body{margin:0; font:8.9pt/1.36 "Segoe UI",system-ui,sans-serif; color:var(--tinta)}
+a{color:var(--azul); text-decoration:none}
+p{margin:0 0 5pt}
+ul,ol{margin:0 0 5pt; padding-left:15pt}
+li{margin:0 0 1.6pt}
+b,strong{font-weight:650}
+h1,h2,h3,h4{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif; color:var(--azul-osc); break-after:avoid; line-height:1.2}
+h2{font-size:15.5pt; font-weight:700; margin:0 0 7pt; padding:0 0 5pt; border-bottom:2.2pt solid var(--azul); display:flex; align-items:baseline; gap:8pt}
+h2 .num{color:var(--azul)}
+h2 .enl{margin-left:auto; font:600 8pt "Segoe UI",sans-serif; color:var(--azul); white-space:nowrap}
+h3{font-size:11pt; font-weight:700; margin:10pt 0 4pt; color:var(--azul)}
+h4{font-size:9.6pt; font-weight:700; margin:6pt 0 2.5pt}
+.sec{break-before:auto; margin-top:16pt}
+.sec.np{break-before:page; margin-top:0}
+.intro{color:var(--gris); margin-bottom:6pt}
+.small{font-size:8.1pt}
+.muted{color:var(--gris)}
+.nowrap{white-space:nowrap}
+.mono{font-family:Consolas,monospace; font-size:8.4pt}
+
+/* Etiquetas */
+.tg{display:inline-block; font:700 6.6pt/1 "Segoe UI",sans-serif; letter-spacing:.02em; text-transform:uppercase; padding:1.6pt 3.6pt 1.4pt; border-radius:3pt; vertical-align:1pt; white-space:nowrap}
+.tg.of{background:var(--verde-cl); color:var(--verde)}
+.tg.acp{background:var(--azul-cl); color:var(--azul)}
+.tg.op{background:var(--mor-cl); color:var(--mor)}
+.tg.vf{background:var(--amb-cl); color:var(--amb); border:.6pt solid #E9C66A}
+
+/* Avisos */
+.av{border-left:3.2pt solid; border-radius:0 5pt 5pt 0; padding:5pt 8pt; margin:5pt 0 7pt; break-inside:avoid}
+.av .s{display:inline-block; font:800 7.4pt "Segoe UI",sans-serif; letter-spacing:.05em; margin-right:5pt}
+.av p:last-child,.av ul:last-child{margin-bottom:0}
+.av.peligro{border-color:var(--rojo); background:var(--rojo-cl)} .av.peligro .s{color:var(--rojo)}
+.av.adv{border-color:var(--nar); background:var(--nar-cl)} .av.adv .s{color:var(--nar)}
+.av.prec{border-color:#C99A00; background:var(--amb-cl)} .av.prec .s{color:var(--amb)}
+.av.nota{border-color:var(--azul); background:var(--azul-cl)} .av.nota .s{color:var(--azul)}
+
+/* Tablas */
+table{width:100%; border-collapse:collapse; margin:3pt 0 7pt; font-size:7.9pt; line-height:1.28}
+thead{display:table-header-group}
+th{background:var(--azul-osc); color:#fff; text-align:left; font-weight:650; padding:3.4pt 5pt; vertical-align:bottom}
+td{padding:3pt 5pt; border-bottom:.6pt solid var(--linea); vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--fondo)}
+tr{break-inside:avoid}
+td.k{font-weight:650; color:var(--azul-osc)}
+tr.grp td{background:var(--azul-cl)!important; font-weight:700; color:var(--azul); padding-top:3.4pt}
+
+/* Rejillas */
+.g2{display:grid; grid-template-columns:1fr 1fr; gap:9pt 14pt}
+.g2 > *{min-width:0}
+.g3{display:grid; grid-template-columns:repeat(3,1fr); gap:8pt}
+.g4{display:grid; grid-template-columns:repeat(4,1fr); gap:6pt}
+.caja{border:.8pt solid var(--linea); border-radius:6pt; padding:7pt 9pt; break-inside:avoid; background:#fff}
+.caja h4{margin-top:0}
+.caja.az{background:var(--azul-cl); border-color:#C4D8EC}
+
+/* Pasos */
+ol.pasos{counter-reset:p; list-style:none; padding-left:0; margin:2pt 0 6pt}
+ol.pasos > li{counter-increment:p; position:relative; padding-left:17pt; margin-bottom:2.6pt; break-inside:avoid}
+ol.pasos > li::before{content:counter(p); position:absolute; left:0; top:.4pt; width:12pt; height:12pt; border-radius:50%; background:var(--azul); color:#fff; font:700 7pt/12pt "Segoe UI",sans-serif; text-align:center}
+.proc{border:.8pt solid var(--linea); border-radius:6pt; padding:7pt 9pt 4pt; margin:0 0 8pt}
+.proc > h4{margin:0 0 3pt; font-size:10pt; color:var(--azul-osc); display:flex; gap:6pt; align-items:baseline}
+.proc > h4 a{margin-left:auto; font:600 7.6pt "Segoe UI",sans-serif; white-space:nowrap}
+.proc .meta{font-size:8pt; color:var(--gris); margin-bottom:3pt}
+
+/* Listas de verificación */
+ul.chk{list-style:none; padding-left:0}
+ul.chk li{position:relative; padding-left:14pt}
+ul.chk li::before{content:""; position:absolute; left:0; top:2.2pt; width:8pt; height:8pt; border:1pt solid var(--azul); border-radius:2pt; background:#fff}
+
+/* Figuras */
+figure{margin:0 0 7pt; break-inside:avoid}
+figure img{display:block; width:100%; height:auto; border-radius:5pt; border:.6pt solid var(--linea)}
+figcaption{font-size:7.6pt; color:var(--gris); margin-top:2.5pt; line-height:1.3}
+.fig-der{float:right; width:46%; margin:0 0 6pt 12pt}
+
+/* Índice */
+.toc{list-style:none; padding:0; margin:4pt 0 10pt}
+.toc li{display:flex; align-items:baseline; gap:6pt; padding:3.6pt 0; border-bottom:.6pt dotted #B9C3CE; font-size:10pt}
+.toc li a{color:var(--tinta)} .toc .n{color:var(--azul); font-weight:700; min-width:16pt}
+.toc .pg{margin-left:auto; font-weight:700; color:var(--azul); font-variant-numeric:tabular-nums}
+.toc li.op a{color:var(--mor)}
+
+/* Portada */
+.cover{height:244mm; display:flex; flex-direction:column; break-after:page}
+.cover .top{display:flex; align-items:center; gap:12pt; padding-bottom:9pt; border-bottom:.8pt solid var(--linea)}
+.cover .top img{height:30pt}
+.cover .top .div{border-left:.8pt solid var(--linea); padding-left:12pt; font-size:8.6pt; color:var(--gris); line-height:1.3}
+.cover .top .div b{color:var(--azul-osc); font-size:9.4pt}
+.cover .banda{margin-top:16pt; background:linear-gradient(135deg,#0E2A47 0%,#0B4F8C 100%); color:#fff; border-radius:10pt; padding:20pt 22pt; display:grid; grid-template-columns:1fr 150pt; gap:16pt; align-items:center}
+.cover .kick{font:700 8pt "Segoe UI",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#9FD3FF; margin-bottom:8pt}
+.cover h1{color:#fff; font-size:27pt; font-weight:750; margin:0 0 9pt; line-height:1.1; letter-spacing:-.01em}
+.cover .sub{font-size:10.6pt; color:#D9E8F6; line-height:1.4; margin:0}
+.cover .banda img{width:150pt; border-radius:7pt; display:block; border:0}
+.cover .acceso{margin-top:14pt; display:grid; grid-template-columns:104pt 1fr; gap:14pt; align-items:center; border:1.2pt solid #C4D8EC; background:var(--azul-cl); border-radius:9pt; padding:12pt 14pt}
+.cover .acceso .qr{width:104pt; height:104pt; background:#fff; padding:6pt; border-radius:5pt}
+.cover .acceso .qr img{width:100%; height:100%; display:block; border:0; border-radius:0}
+.cover .acceso p{margin:0 0 7pt; font-size:10pt}
+.boton{display:inline-block; background:var(--azul); color:#fff!important; font:650 10pt "Segoe UI",sans-serif; padding:6pt 11pt; border-radius:6pt}
+.url{font-family:Consolas,monospace; font-size:7.6pt; color:var(--gris); word-break:break-all; margin-top:5pt}
+.cover .datos{margin-top:14pt; display:grid; grid-template-columns:1fr 1fr; gap:10pt}
+.cover .datos .caja{font-size:8.6pt}
+.cover .pie{margin-top:auto; font-size:7.6pt; color:var(--gris); border-top:.8pt solid var(--linea); padding-top:7pt; line-height:1.4}
+
+/* Láser */
+.banda-op{background:var(--mor-cl); border:1pt solid #CDB8EA; color:#3E2466; border-radius:6pt; padding:6pt 9pt; margin:0 0 8pt; font-size:8.8pt}
+.banda-op b{color:var(--mor)}
+
+/* Página final */
+.cierre{display:grid; grid-template-columns:118pt 1fr; gap:14pt; align-items:center; border:1.2pt solid #C4D8EC; background:var(--azul-cl); border-radius:9pt; padding:12pt 14pt; margin-top:8pt; break-inside:avoid}
+.cierre .qr{width:118pt; height:118pt; background:#fff; padding:6pt; border-radius:5pt}
+.cierre .qr img{width:100%; height:100%; display:block}
+.vlist{columns:3; column-gap:14pt; font-size:7.6pt; line-height:1.3}
+.vlist h4{font-size:8.2pt; margin:5pt 0 1.5pt; color:var(--azul); break-after:avoid}
+.vlist ul{list-style:none; padding:0; margin:0 0 3pt}
+.vlist li{break-inside:avoid; margin:0 0 .8pt}
+.vlist li b{color:var(--amb); font-weight:700}
+.clear{clear:both}
+.defs td.dc{border-left:.6pt solid var(--linea)} .defs td:first-child{border-left:0}
+.dn{display:block; color:var(--azul-osc)} .da{display:block; color:var(--gris); font-size:7.4pt}
+</style>
+</head>
+<body>
+
+<!-- ============================ PORTADA ============================ -->
+<section class="cover">
+  <div class="top">
+    <img src="img/logo-acp.png" alt="Canal de Panamá">
+    <div class="div"><b>División de Ingeniería</b><br>Material de consulta interna</div>
+  </div>
+
+  <div class="banda">
+    <div>
+      <div class="kick">Guía resumida de consulta rápida</div>
+      <h1>Manual H2S — Guía resumida de operación y mantenimiento</h1>
+      <p class="sub">Impresora 3D Bambu Lab H2S (una sola boquilla): seguridad, instalación, carga de filamento, calibración, primera impresión, materiales, mantenimiento y resolución de problemas.</p>
+    </div>
+    <img src="img/portada.jpg" alt="Impresora Bambu Lab H2S, versión estándar">
+  </div>
+
+  <div class="acceso">
+    <div class="qr"><img src="img/qr-manual.svg" alt="Código QR del manual en línea"></div>
+    <div>
+      <p><b>Para consultar los procedimientos completos, imágenes y guías interactivas, abra el manual en línea.</b></p>
+      <a class="boton" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/Manual-H2S.html">📘 Consultar el manual completo en línea</a>
+    </div>
+  </div>
+
+  <div class="datos">
+    <div class="caja">
+      <h4>Qué es este documento</h4>
+      <p>Resumen de consulta rápida del <i>Manual interactivo de uso, operación y mantenimiento de la Bambu Lab H2S</i> (prototipo de la Fase 1, versión 0.2). Reúne lo esencial; los procedimientos completos, con una imagen por paso, están en el manual en línea.</p>
+    </div>
+    <div class="caja">
+      <h4>Estado</h4>
+      <p>Guía resumida de trabajo, <b>no aprobada oficialmente</b>. Los datos marcados <span class="tg vf">Por verificar</span> deben confirmarse en el equipo real antes de aplicarlos. Ante cualquier diferencia, siga el procedimiento completo y la documentación del fabricante.</p>
+    </div>
+  </div>
+
+  <div class="pie">
+    Diciembre de 2026 · Contenido técnico, imágenes y procedimientos de origen © Bambu Lab (documentación oficial), traducidos y adaptados para uso interno. La H2S no debe confundirse con la H2D, H2C, X1 Carbon, P1S, A1 u otras impresoras: este documento aplica solo a la H2S de una boquilla.
+  </div>
+</section>
+
+<!-- ============================ ÍNDICE ============================ -->
+<section>
+  <h2>Contenido</h2>
+  <ol class="toc">
+    <li><span class="n">1</span><a href="#s1">La Bambu Lab H2S en breve: especificaciones y componentes</a><span class="pg" data-sec="1.">0</span></li>
+    <li><span class="n">2</span><a href="#s2">Seguridad</a><span class="pg" data-sec="2.">0</span></li>
+    <li><span class="n">3</span><a href="#s3">Instalación y preparación inicial</a><span class="pg" data-sec="3.">0</span></li>
+    <li><span class="n">4</span><a href="#s4">Encendido, apagado, pantalla y red</a><span class="pg" data-sec="4.">0</span></li>
+    <li><span class="n">5</span><a href="#s5">Carga y descarga de filamento</a><span class="pg" data-sec="5.">0</span></li>
+    <li><span class="n">6</span><a href="#s6">Calibración</a><span class="pg" data-sec="6.">0</span></li>
+    <li><span class="n">7</span><a href="#s7">Software y primera impresión</a><span class="pg" data-sec="7.">0</span></li>
+    <li><span class="n">8</span><a href="#s8">Materiales, placas y humedad</a><span class="pg" data-sec="8.">0</span></li>
+    <li><span class="n">9</span><a href="#s9">Mantenimiento preventivo</a><span class="pg" data-sec="9.">0</span></li>
+    <li><span class="n">10</span><a href="#s10">Resolución de problemas</a><span class="pg" data-sec="10.">0</span></li>
+    <li class="op"><span class="n">11</span><a href="#s11">Accesorio opcional: módulo láser</a><span class="pg" data-sec="11.">0</span></li>
+    <li><span class="n">12</span><a href="#s12">Datos por verificar, referencias y acceso al manual</a><span class="pg" data-sec="12.">0</span></li>
+  </ol>
+
+  <h3>Cómo usar esta guía</h3>
+  <p>Cada sección resume un tema del manual y termina en un enlace <b>«Manual en línea»</b> que abre el capítulo o la guía completa. Use esta guía para recordar lo esencial y el manual en línea para ejecutar un procedimiento paso a paso con sus imágenes.</p>
+
+  <div class="g2">
+    <div>
+      <h4>Etiquetas del contenido</h4>
+      <table>
+        <tbody>
+          <tr><td><span class="tg of">Oficial</span></td><td>Procedimiento o dato documentado por Bambu Lab.</td></tr>
+          <tr><td><span class="tg acp">ACP</span></td><td>Recomendación institucional; no es oficial de Bambu Lab.</td></tr>
+          <tr><td><span class="tg op">Opcional</span></td><td>Función o accesorio opcional, que puede no estar instalado.</td></tr>
+          <tr><td><span class="tg vf">Por verificar</span></td><td>Dato o ruta que debe confirmarse en el equipo real. No lo dé por cierto.</td></tr>
+        </tbody>
+      </table>
+      <h4>Niveles de personal</h4>
+      <p class="small">Usuario nuevo · operador capacitado · técnico autorizado · soporte oficial de Bambu Lab. Los procedimientos marcados para técnico autorizado no deben hacerlos otros niveles. <span class="tg acp">ACP</span></p>
+    </div>
+    <div>
+      <h4>Palabras de señal de seguridad</h4>
+      <div class="av peligro"><span class="s">PELIGRO</span>Situación que, si no se evita, causará lesiones graves o la muerte.</div>
+      <div class="av adv"><span class="s">ADVERTENCIA</span>Situación que, si no se evita, podría causar lesiones graves.</div>
+      <div class="av prec"><span class="s">PRECAUCIÓN</span>Situación que, si no se evita, podría causar lesiones leves o moderadas, o daños al equipo.</div>
+      <div class="av nota"><span class="s">AVISO / NOTA</span>Información sobre prácticas que pueden dañar el equipo o que mejoran el resultado, sin riesgo de lesiones.</div>
+    </div>
+  </div>
+
+  <div class="av nota"><span class="s">NOTA</span>Las rutas de menú se verificaron con el firmware 01.03.00.00 y pueden cambiar con otras versiones <span class="tg vf">Por verificar</span>. Los nombres de menú se dejan en inglés, tal como aparecen en la pantalla y en Bambu Studio.</div>
+</section>
+
+<!-- ============================ 1. LA H2S ============================ -->
+<section class="sec np">
+  <h2 id="s1"><span class="num">1.</span> La Bambu Lab H2S en breve <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/1">Manual en línea: cap. 1 y 3 ›</a></h2>
+  <p class="intro">Impresora 3D de deposición de filamento fundido (FDM) con arquitectura CoreXY, cámara cerrada con calefacción activa y <b>una sola boquilla</b> con hotend de cambio rápido <span class="tg of">Oficial</span>. Comparte el bastidor con la H2D, pero tiene una boquilla y un cabezal distinto: no aplique procedimientos de otros modelos.</p>
+
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:0">Especificaciones verificadas</h3>
+      <table>
+        <tbody>
+          <tr><td class="k">Volumen de impresión</td><td>340 × 320 × 340 mm</td></tr>
+          <tr><td class="k">Boquilla</td><td>Hasta 350 °C; hotend all-metal con boquilla de acero endurecido; diámetros 0.2 / 0.4 / 0.6 / 0.8 mm</td></tr>
+          <tr><td class="k">Cama caliente</td><td>Hasta 120 °C</td></tr>
+          <tr><td class="k">Cámara</td><td>Calentamiento activo hasta 65 °C</td></tr>
+          <tr><td class="k">Filamento</td><td>1.75 mm</td></tr>
+          <tr><td class="k">Velocidad y aceleración</td><td>1000 mm/s y 20 000 mm/s² (máximas)</td></tr>
+          <tr><td class="k">Alimentación</td><td>100–120 / 200–240 VAC. Potencia máxima: datos oficiales discrepantes <span class="tg vf">Por verificar</span></td></tr>
+          <tr><td class="k">Pantalla y conexión</td><td>Táctil de 5"; Wi-Fi 2.4 / 5 GHz; 8 GB eMMC y puerto USB-A</td></tr>
+          <tr><td class="k">Dimensiones y peso</td><td>492 × 514 × 626 mm; 30 kg</td></tr>
+          <tr><td class="k">Filtración del aire</td><td>Prefiltro G3, HEPA H12 y carbón activado</td></tr>
+          <tr><td class="k">Sensores y cámaras</td><td>23 sensores y 3 cámaras anunciados; la cámara BirdsEye solo viene con el módulo láser <span class="tg op">Opcional</span></td></tr>
+        </tbody>
+      </table>
+      <p class="small muted">Todos los datos de la tabla son oficiales de Bambu Lab, salvo los marcados.</p>
+    </div>
+    <div>
+      <figure>
+        <img src="img/frontal.jpg" alt="Vista frontal de la H2S con componentes rotulados">
+        <figcaption>Vista frontal rotulada (en inglés): <i>Screen</i> pantalla · <i>X-axis linear rail</i> guía lineal del eje X · <i>Live view camera</i> cámara Live View · <i>Auxiliary part cooling fan</i> ventilador auxiliar · <i>Heatbed</i> cama caliente · <i>Status indicator</i> indicador de estado · <i>Toolhead</i> cabezal · <i>Purge wiper</i> limpiador de purga. Imagen © Bambu Lab.</figcaption>
+      </figure>
+      <div class="caja az small">
+        <h4>Configuración del equipo de la ACP <span class="tg vf">Por verificar</span></h4>
+        Variante adquirida (H2S, AMS Combo o Laser Full Combo); AMS instalado (AMS 2 Pro o AMS HT) y cantidad; accesorios opcionales (Vision Encoder, botón de parada de emergencia, hotend de alto flujo); placas disponibles; número de serie y firmware.
+      </div>
+    </div>
+  </div>
+
+  <h3>Componentes principales</h3>
+  <table>
+    <thead><tr><th style="width:31%">Componente</th><th>Función</th></tr></thead>
+    <tbody>
+      <tr class="grp"><td colspan="2">Exterior</td></tr>
+      <tr><td class="k">Puerta frontal y tapa superior</td><td>Cierran la cámara para mantener la temperatura y contener emisiones. Ambas tienen sensor Hall; la tapa integra la ventilación superior automática.</td></tr>
+      <tr><td class="k">Pantalla táctil de 5"</td><td>Archivos, controles, filamentos, calibración, ajustes y mensajes HMS.</td></tr>
+      <tr><td class="k">Portabobinas externo</td><td>Soporta la bobina cuando se imprime sin AMS.</td></tr>
+      <tr class="grp"><td colspan="2">Cámara de impresión</td></tr>
+      <tr><td class="k">Cama caliente y placa extraíble</td><td>La cama (hasta 120 °C, base magnética) es el elemento calefactor fijo; la placa (PEI texturizada incluida) es la superficie extraíble que se flexiona para retirar las piezas.</td></tr>
+      <tr><td class="k">Ejes X, Y y Z; correas y poleas</td><td>Guía lineal en X, varillas lineales en Y; tres husillos y tres varillas lisas en Z, movidos por un motor con correa. Las correas transmiten el movimiento CoreXY.</td></tr>
+      <tr><td class="k">Limpiador de boquilla y rampa de purga</td><td>Limpian la boquilla antes de imprimir; los residuos salen por la parte posterior.</td></tr>
+      <tr><td class="k">Cámara Live View y sensores de llama</td><td>Monitoreo en vivo, timelapse y detección por IA (spaghetti, grumos, objetos extraños, placa, llamas). Hay 4 sensores de llama en las esquinas del marco.</td></tr>
+      <tr><td class="k">Filtro de aire y ventiladores</td><td>Filtro de tres etapas en el lateral derecho interior; ventilador auxiliar, ventilador de escape y calentador PTC de la cámara.</td></tr>
+      <tr class="grp"><td colspan="2">Cabezal</td></tr>
+      <tr><td class="k">Extrusor DynaSense</td><td>Empuja el filamento con motor servo; detecta extrusión en vacío y obstrucciones.</td></tr>
+      <tr><td class="k">Hotend de cambio rápido, boquilla y funda de silicona</td><td>Calienta el filamento (hasta 350 °C). Se sujeta con una hebilla sin herramientas; la funda aísla el bloque calefactor.</td></tr>
+      <tr><td class="k">Cortador, ventiladores, cámara del cabezal y sensor eddy current</td><td>Corte del filamento con palanca; enfriamiento de la pieza y del hotend; calibraciones y medición de altura.</td></tr>
+      <tr class="grp"><td colspan="2">Parte posterior</td></tr>
+      <tr><td class="k">Interruptor, toma de alimentación y llave de seguridad</td><td>Sin la llave de seguridad insertada, la impresora no enciende. Ubicación exacta del interruptor <span class="tg vf">Por verificar</span></td></tr>
+      <tr><td class="k">Puertos, entrada de filamento, buffer y salida de residuos</td><td>Puerto AMS de 6 pines y dos de 4 pines reservados; entrada del tubo PTFE con buffer (sensor Hall); salida de purga hacia un recipiente.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================ 2. SEGURIDAD ============================ -->
+<section class="sec">
+  <h2 id="s2"><span class="num">2.</span> Seguridad <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/2">Manual en línea: cap. 2 ›</a></h2>
+
+  <div class="av peligro"><span class="s">PELIGRO · HUMO, OLOR A QUEMADO, CHISPAS O LLAMAS</span>
+    <p style="margin-top:3pt">Detenga el uso inmediatamente. Si es seguro hacerlo, apague con el interruptor y desconecte el cable; <b>no abra la impresora</b>. Aléjese si hay llama o humo denso y siga el plan de emergencia del edificio. Informe al responsable del equipo y registre el incidente. La misma respuesta aplica si hay cables dañados o líquido derramado sobre el equipo.</p>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:19%">Riesgo</th><th>Qué saber</th><th style="width:36%">Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Altas temperaturas</td><td>Boquilla hasta 350 °C, cama hasta 120 °C y cámara hasta 65 °C. Zonas calientes del cabezal y del bloque calefactor.</td><td>Espere a que se enfríen antes de manipular (tiempo de enfriamiento <span class="tg vf">Por verificar</span>). Use guantes térmicos para trabajos en caliente.</td></tr>
+      <tr><td class="k">Eléctrico</td><td>Cable de alimentación, toma e interruptor en la parte posterior.</td><td>Toma con puesta a tierra. No abra cubiertas eléctricas ni manipule tarjetas. Apague y desconecte antes de cualquier mantenimiento <span class="tg of">Oficial</span>.</td></tr>
+      <tr><td class="k">Partes móviles</td><td>Cabezal CoreXY a alta velocidad y cama que se mueve en el eje Z.</td><td>No introduzca las manos durante la impresión. Nunca fuerce el cabezal con los motores energizados.</td></tr>
+      <tr><td class="k">Cortes</td><td>Espátula, cuchilla rascadora, bordes de la placa y cortador de filamento del cabezal.</td><td>Retire la placa con la cama fría o con protección; tenga cuidado con la hoja del rascador.</td></tr>
+      <tr><td class="k">Emisiones</td><td>Compuestos orgánicos volátiles (COV) y partículas, según el material (ABS, ASA, PC, PA).</td><td>Filtro en buen estado (cambio cada 1440 h o 60 días <span class="tg of">Oficial</span>) y local ventilado <span class="tg acp">ACP</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:2pt">Pausar o cancelar una impresión</h3>
+      <p><b>Pausar:</b> para supervisar, cambiar de material o verificar algo. Durante una pausa mantenga las precauciones de la impresión: no introduzca las manos ni fuerce el cabezal.</p>
+      <p><b>Cancelar:</b> ante spaghetti, desprendimiento de la pieza o colisión.</p>
+
+      <h3>Llave de seguridad y parada de emergencia</h3>
+      <ul>
+        <li>La llave de seguridad (<i>safety key</i>) va en la parte posterior; sin ella la impresora no enciende <span class="tg of">Oficial</span>.</li>
+        <li>El botón de parada de emergencia es opcional para imprimir y <b>obligatorio para usar el láser</b> <span class="tg of">Oficial</span>. Si está instalado en el equipo de la ACP: <span class="tg vf">Por verificar</span></li>
+      </ul>
+
+      <h3>Cuándo cortar la energía</h3>
+      <p>Ante humo, llama, olor a quemado, daño eléctrico o líquido derramado, y antes de cualquier mantenimiento. Hay situaciones en las que conviene no cortarla, por ejemplo mientras se enfría el hotend <span class="tg vf">Por verificar</span>. Al reconectar, revise el equipo antes de encenderlo.</p>
+    </div>
+    <div>
+      <h3 style="margin-top:2pt">Prohibiciones</h3>
+      <div class="av peligro" style="margin-top:2pt">
+        <ul style="margin-top:2pt">
+          <li><b>No desactive ni puentee</b> sensores, enclavamientos o mecanismos de seguridad.</li>
+          <li><b>No modifique</b> el firmware, los archivos internos ni las conexiones internas.</li>
+          <li><b>No fuerce</b> los ejes manualmente ni desconecte motores energizados.</li>
+          <li><b>No deje</b> impresiones de alta temperatura sin supervisión periódica <span class="tg acp">ACP</span>.</li>
+        </ul>
+      </div>
+
+      <h3>Autorización del personal <span class="tg acp">ACP</span></h3>
+      <p class="small">Niveles: usuario, operador capacitado, técnico autorizado y soporte oficial de Bambu Lab. Lleve un registro de la capacitación. El manual asigna expresamente:</p>
+      <ul class="small">
+        <li><b>Operador capacitado:</b> extracción en frío (<i>cold pull</i>) desde la pantalla.</li>
+        <li><b>Técnico autorizado:</b> obstrucción persistente o cambio del hotend tras un diagnóstico, nivelación manual asistida (Bed Tramming) y revisión interna cuando la impresora no enciende (o el soporte de Bambu Lab).</li>
+      </ul>
+      <p class="small muted">Matriz completa, responsable del equipo y personal autorizado: <span class="tg vf">Por verificar</span></p>
+
+      <h3>Red e información</h3>
+      <p class="small">Respete las políticas de seguridad informática: no abra puertos, no desactive protecciones, no modifique redes institucionales ni use servicios externos sin autorización de TI. Oculte en las capturas las direcciones IP, los códigos de acceso o vinculación, el número de serie y las cuentas <span class="tg acp">ACP</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 3. INSTALACIÓN ============================ -->
+<section class="sec">
+  <h2 id="s3"><span class="num">3.</span> Instalación y preparación inicial <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/4">Manual en línea: cap. 4 ›</a></h2>
+
+  <div class="g3">
+    <div class="caja"><h4>Ubicación</h4><ul class="small"><li>Superficie firme y nivelada para 30 kg.</li><li>Al menos 10 cm de separación de la pared <span class="tg of">Oficial</span>.</li><li>Espacio para abrir la puerta y la tapa, y acceso a la parte posterior.</li><li>Lugar para el recipiente de residuos de purga.</li></ul></div>
+    <div class="caja"><h4>Ambiente</h4><ul class="small"><li>Trabajo entre 10 y 30 °C con humedad menor de 85 % <span class="tg of">Oficial</span>.</li><li>Clima de Panamá: atención a la humedad, la salinidad y el polvo <span class="tg acp">ACP</span>.</li><li>Local ventilado, lejos de fuentes de calor.</li></ul></div>
+    <div class="caja"><h4>Conexión eléctrica</h4><ul class="small"><li>Tomacorriente con puesta a tierra y capacidad adecuada.</li><li>Evite extensiones y regletas no certificadas <span class="tg acp">ACP</span>.</li><li>UPS o regulador según la política institucional <span class="tg vf">Por verificar</span></li></ul></div>
+  </div>
+
+  <h3>Desembalaje e instalación (guías oficiales, en este orden)</h3>
+  <div class="g2">
+    <div>
+      <div class="proc">
+        <h4>A. Desembalar <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/desembalaje-instalacion">19 pasos ›</a></h4>
+        <ol class="pasos small">
+          <li>Compruebe el contenido: H2S, caja de accesorios, cable de alimentación y Guía de inicio rápido.</li>
+          <li>Corte los flejes, retire las 4 hebillas de la base y levante la caja exterior.</li>
+          <li>Saque la guía y la caja de accesorios; retire las cintas, las espumas, el colchón de aire y la bolsa antihumedad.</li>
+          <li><b>Entre dos personas</b>, levanten la impresora y colóquenla sobre una superficie estable.</li>
+          <li>Retire las cintas, el cartón superior y la película de la puerta frontal.</li>
+        </ol>
+      </div>
+      <div class="proc">
+        <h4>B. Retirar las fijaciones internas <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/desembalaje-fijaciones">19 pasos ›</a></h4>
+        <ol class="pasos small">
+          <li>Retire el cristal superior.</li>
+          <li>Corte las bridas de la caja del cable de alimentación y de ambos lados del cabezal. <span class="av prec" style="display:inline;padding:0 3pt;border:0"><span class="s">PRECAUCIÓN</span>No corte la correa.</span></li>
+          <li>Tire del cabezal hacia la puerta y retire <b>todas</b> las espumas y películas: sobre los husillos, bajo el cabezal y bajo el filtro.</li>
+          <li>Quite los 4 tornillos y el bloque de fijación de la cama; guárdelos para traslados <span class="tg of">Oficial</span>.</li>
+          <li>Levante la placa, retire la espuma protectora y vuelva a colocarla. Retire la película interior y cierre el cristal superior.</li>
+          <li>Retire la cinta detrás de la placa, en la parte trasera, <b>de arriba hacia abajo</b>.</li>
+        </ol>
+      </div>
+    </div>
+    <div>
+      <figure>
+        <img src="img/tornillos.jpg" alt="Tornillos 1 a 4 de sujeción de la cama">
+        <figcaption>Tornillos de sujeción de la cama (1 a 4): se retiran en la instalación y se guardan para trasladar la impresora. Imagen © Bambu Lab.</figcaption>
+      </figure>
+      <div class="proc">
+        <h4>C. Primer encendido y primera calibración <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/desembalaje-primer-encendido">7 pasos ›</a></h4>
+        <ol class="pasos small">
+          <li>Tome la llave de seguridad (viene en una bolsa pegada al panel trasero) e instálela en su conector trasero.</li>
+          <li>Conecte el cable, encienda y haga los ajustes iniciales en la pantalla.</li>
+          <li>Inicie la primera calibración: la cama subirá lentamente.</li>
+          <li>Al terminar, retire las espumas que quedan <b>debajo de la cama</b>.</li>
+        </ol>
+      </div>
+      <div class="proc">
+        <h4>D. Portabobinas y tubo PTFE <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/desembalaje-portabobinas">6 pasos ›</a></h4>
+        <ol class="pasos small">
+          <li>Deslice el portabobinas hacia abajo sobre el soporte trasero.</li>
+          <li>Inserte el tubo PTFE en la entrada de la impresora hasta que no avance: debe verse por la <b>ventana del búfer</b>.</li>
+          <li>Conecte el otro extremo al portabobinas, coloque la bobina y empuje el filamento hasta el tope.</li>
+          <li>Coloque un recipiente bajo la abertura del conducto de purga, en la parte trasera.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="caja">
+      <h4 style="display:flex;gap:6pt;align-items:baseline">Si tiene AMS 2 Pro (H2S AMS Combo) <span class="tg op">Opcional</span><a class="small" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/ams-conexion" style="margin-left:auto;font-weight:600;white-space:nowrap">19 pasos ›</a></h4>
+      <ul class="small">
+        <li>El AMS llega fijado <b>dentro</b> de la cámara: sáquelo (tornillos y fijaciones) antes de quitar los tornillos de la cama, y conéctelo después de la primera calibración.</li>
+        <li>Coloque el desecante en las ranuras traseras del AMS y póngalo sobre la impresora.</li>
+        <li>Tubo PTFE del AMS a la entrada de la impresora (visible en el búfer): se recomienda que no mida menos de 600 mm <span class="tg of">Oficial</span>. Cable de 6 pines al puerto de la impresora.</li>
+        <li>Cuando se enciende el LED del AMS, ya se puede imprimir.</li>
+      </ul>
+      <div class="av prec small" style="margin-bottom:0"><span class="s">PRECAUCIÓN</span>Para secar filamento en más de un AMS 2 Pro a la vez, use solo el adaptador oficial «AMS 2 Pro Switching Adapter»; otros adaptadores pueden dañar el equipo.</div>
+    </div>
+    <div class="caja">
+      <h4>Lista de verificación antes del primer encendido</h4>
+      <ul class="chk small">
+        <li>Superficie firme y nivelada, a 10 cm o más de la pared.</li>
+        <li>Seguros de transporte retirados (tornillos de la cama, bridas, espumas).</li>
+        <li>Placa limpia y alineada con los topes.</li>
+        <li>Tubos PTFE totalmente insertados.</li>
+        <li>AMS conectado con su cable de 6 pines (si aplica).</li>
+        <li>Recipiente de residuos en la salida posterior.</li>
+        <li>Llave de seguridad insertada.</li>
+        <li>Cable en una toma con puesta a tierra, sin extensiones.</li>
+        <li>Interior libre de herramientas y objetos; puerta y tapa cerradas.</li>
+      </ul>
+      <p class="small muted" style="margin:3pt 0 0">Configuración inicial: idioma, región y zona horaria <span class="tg vf">Por verificar</span>; red según la política de TI; calibración inicial y versión de firmware.</p>
+    </div>
+  </div>
+  <p class="small" style="margin-top:7pt"><b>Traslado:</b> siga las guías en línea «Preparar la H2S para el traslado» y «Fijar el AMS y empacar la H2S en su caja», con los tornillos de fijación guardados y el embalaje original. Después de cada traslado, retire los seguros, inspeccione y recalibre <span class="tg acp">ACP</span>.</p>
+</section>
+
+<!-- ============================ 4. ENCENDIDO / PANTALLA / RED ============================ -->
+<section class="sec">
+  <h2 id="s4"><span class="num">4.</span> Encendido, apagado, pantalla y red <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/5">Manual en línea: cap. 5, 6 y 7 ›</a></h2>
+
+  <div class="fig-der" style="width:43%">
+      <figure>
+        <img src="img/encendido.jpg" alt="Llave de seguridad, cable de alimentación e interruptor">
+        <figcaption>Parte posterior: (1) llave de seguridad, (2) cable de alimentación y (3) interruptor. Imagen © Bambu Lab.</figcaption>
+      </figure>
+      <h3>Mensajes HMS</h3>
+      <table>
+        <tbody>
+          <tr><td><b style="color:var(--rojo)">Error</b> (rojo)</td><td>Detiene la impresión.</td></tr>
+          <tr><td><b style="color:var(--amb)">Warning</b> (amarillo)</td><td>Pausa la impresión.</td></tr>
+          <tr><td><b style="color:var(--azul)">Notification</b> (azul)</td><td>Solo aviso.</td></tr>
+        </tbody>
+      </table>
+      <p class="small">El código tiene 4 bloques (por ejemplo, <span class="mono">0C00_0300_0002_001C</span>). La pantalla Assistant/HMS muestra un QR hacia la guía oficial <span class="tg of">Oficial</span>.</p>
+  </div>
+  <h3 style="margin-top:0">Encendido</h3>
+      <ol class="pasos">
+        <li>Abra la puerta y compruebe que no haya objetos, residuos ni herramientas en la cámara.</li>
+        <li>Verifique que la llave de seguridad esté insertada: sin ella no enciende <span class="tg of">Oficial</span>.</li>
+        <li>Accione el interruptor posterior (ubicación exacta y tiempo de arranque <span class="tg vf">Por verificar</span>).</li>
+        <li>En la pantalla de inicio, revise que no haya mensajes HMS pendientes y compruebe las temperaturas de boquilla, cama y cámara.</li>
+      </ol>
+      <p class="small"><b>Cama o placa:</b> la cama es el elemento calefactor fijo y la placa es la superficie extraíble. La cama se controla desde el sistema, sin interruptor propio <span class="tg vf">Por verificar</span>.</p>
+
+      <h3>Apagado</h3>
+      <ul>
+        <li><b>Normal:</b> espere a que la boquilla se enfríe antes de cortar la energía <span class="tg vf">Por verificar</span>.</li>
+        <li><b>Después de imprimir:</b> deje enfriar, retire la pieza y haga una limpieza básica.</li>
+        <li><b>Antes de un mantenimiento:</b> confirme en la pantalla que las temperaturas son seguras para manipular.</li>
+        <li><b>Tras un corte de energía:</b> la recuperación de impresión (Power Loss Recovery) no actúa durante la primera capa <span class="tg of">Oficial</span>. Inspeccione la pieza y el equipo antes de reanudar o descartar el trabajo.</li>
+      </ul>
+  <div class="clear"></div>
+
+  <h3>Mapa de menús de la pantalla táctil</h3>
+  <table>
+    <thead><tr><th style="width:16%">Menú</th><th>Contenido principal</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Homepage</td><td>Print Files, temperatura de boquilla, Filament, Network Settings y HMS.</td></tr>
+      <tr><td class="k">Controls</td><td>Air Management, Speed (Silent / Standard / Sport / Ludicrous), Motion, Nozzle &amp; Extruder, Chamber Temp, Heatbed Temp y LED.</td></tr>
+      <tr><td class="k">Filament</td><td>Device, Spool (Edit / Load / Re-Read), Dry and Humidity, External spool, Tools (Auto Refill) y Guide.</td></tr>
+      <tr><td class="k">Settings</td><td>Account, Wi-Fi, USB Storage, Firmware, Calibration › Print Calibration, Toolbox (Dry Filament, Nozzle Cold Pull, Lead Screws Lubrication, XYZ Axis cleaning), Print Options, AMS Settings, LAN Only y Restore Factory Settings (irreversible).</td></tr>
+      <tr><td class="k">HMS / Assistant</td><td>Lista de mensajes con su código y el QR hacia la guía oficial.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Red y transferencia de archivos</h3>
+  <div class="g2">
+    <ul class="small">
+      <li>Obtenga la <b>autorización de TI</b> antes de conectar el equipo. El modo autorizado (nube, LAN Only o solo USB) está <span class="tg vf">Por verificar</span>.</li>
+      <li>Wi-Fi de 2.4 y 5 GHz <span class="tg of">Oficial</span>. Ethernet no figura en las especificaciones <span class="tg vf">Por verificar</span>.</li>
+      <li><b>LAN Only</b> (Settings › Settings › LAN Only) desactiva la nube, Bambu Handy y el historial. La vinculación se hace con el Access Code, o con IP y Access Code en otra VLAN autorizada.</li>
+    </ul>
+    <ul class="small">
+      <li>No habilite el Developer Mode sin autorización de TI <span class="tg acp">ACP</span>.</li>
+      <li><b>USB:</b> memoria USB-A 2.0 en FAT32 o exFAT, sin hub y de al menos 10 MB/s. El timelapse requiere memoria USB <span class="tg of">Oficial</span>.</li>
+      <li>Impresión por LAN sin USB desde el firmware 01.02.00.00 <span class="tg of">Oficial</span>. Hay una discrepancia en las fuentes <span class="tg vf">Por verificar</span>.</li>
+      <li>Nunca muestre el código de acceso, la IP ni el número de serie en capturas.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ 5. FILAMENTO ============================ -->
+<section class="sec">
+  <h2 id="s5"><span class="num">5.</span> Carga y descarga de filamento <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/9">Manual en línea: cap. 9 ›</a></h2>
+  <p class="intro">Antes de cargar: corte el extremo del filamento en bisel y compruebe que esté recto, sin dobleces, y que la bobina no tenga cruces ni enredos. El material configurado define las temperaturas.</p>
+
+  <div class="g2">
+    <div class="proc">
+      <h4>Filamento externo (portabobinas) <span class="tg of">Oficial</span> <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/primera-impresion-externa">Guía ›</a></h4>
+      <ol class="pasos small">
+        <li>Coloque la bobina e introduzca el filamento por el portabobinas hasta que no avance.</li>
+        <li>Compruebe que aparece la <b>línea verde</b> en el recorrido del filamento en la pantalla.</li>
+        <li>Pulse «Edit» y configure los datos del filamento; luego pulse «Load».</li>
+        <li>La boquilla se calienta y empieza la alimentación: empuje suavemente el filamento para que el extrusor lo sujete.</li>
+        <li>Cuando sale material por la boquilla, el filamento quedó cargado.</li>
+      </ol>
+      <div class="av adv small"><span class="s">ADVERTENCIA</span>Durante la carga la boquilla está caliente: no la toque.</div>
+      <h4>Descarga</h4>
+      <ol class="pasos small">
+        <li>Seleccione el filamento actual en la pantalla y pulse «Unload».</li>
+        <li>Al terminar, retire el filamento a mano.</li>
+        <li>Introduzca la punta en el orificio lateral de la bobina para que no se enrede.</li>
+      </ol>
+    </div>
+    <div class="proc">
+      <h4>Sistema AMS <span class="tg op">Opcional</span> <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/primera-impresion-ams">Guía ›</a></h4>
+      <ol class="pasos small">
+        <li>Compruebe que el tubo PTFE (hasta el fondo, visible en la ventana) y el cable de 6 pines estén conectados.</li>
+        <li>Coloque la bobina en una ranura del AMS.</li>
+        <li>Sujete el embudo alimentador e introduzca el filamento con suavidad.</li>
+        <li>Las bobinas de Bambu Lab se identifican solas por su etiqueta RFID. Con otras marcas, configure el material y el color a mano.</li>
+        <li>Sincronice los materiales y colores del AMS en Bambu Studio.</li>
+      </ol>
+      <ul class="small">
+        <li><b>Auto-Refill</b> y lectura RFID se configuran en Settings › AMS Settings.</li>
+        <li><b>Secado en el AMS:</b> el AMS 2 Pro llega hasta 65 °C y el AMS HT hasta 85 °C. Se puede secar mientras imprime desde el firmware 01.02.00.00 <span class="tg of">Oficial</span>.</li>
+        <li>El AMS Lite <b>no es compatible</b> con la H2S <span class="tg of">Oficial</span>.</li>
+        <li>Compatibilidad de TPU y filamentos con fibra en el AMS instalado: <span class="tg vf">Por verificar</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="caja">
+      <h4>Errores de alimentación</h4>
+      <p class="small">Si el filamento está enredado o se nota resistencia en el tubo, el buffer o el AMS: descárguelo, desenrede la bobina y vuelva a cargarlo. Si el filamento se rompe dentro de un tubo o el error persiste, escale según el capítulo 23 del manual en línea. No desarme el cabezal sin autorización.</p>
+    </div>
+    <div class="caja">
+      <h4>Cambio de color y purgas</h4>
+      <p class="small">Cada cambio de material purga filamento hacia la salida posterior. Vacíe el recipiente de residuos con regularidad (semanal <span class="tg acp">ACP</span>). En multicolor, la torre de purga y el volumen de purga se ajustan en Bambu Studio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 6. CALIBRACIÓN ============================ -->
+<section>
+  <h2 id="s6" style="margin-top:16pt"><span class="num">6.</span> Calibración <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/10">Manual en línea: cap. 10 ›</a></h2>
+  <p class="intro">Las calibraciones son automáticas y se inician desde <b>Settings › Calibration › Print Calibration</b> o desde Bambu Studio. Las duraciones de cada calibración están <span class="tg vf">Por verificar</span>.</p>
+  <table>
+    <thead><tr><th style="width:24%">Calibración</th><th style="width:27%">Dónde</th><th>Cuándo hacerla</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Auto Bed Leveling</td><td>Print Calibration; opción al enviar</td><td>Calibración inicial, tras mover la impresora o tras un mantenimiento de la cama.</td></tr>
+      <tr><td class="k">High-temperature Bed Leveling</td><td>Print Calibration</td><td>Antes de imprimir ABS, ASA, PC o PA.</td></tr>
+      <tr><td class="k">Vibration Compensation</td><td>Print Calibration o Bambu Studio</td><td>Calibración inicial, tras tensar las correas o mover la impresora. También vigila la tensión de las correas.</td></tr>
+      <tr><td class="k">Motor Noise Cancellation</td><td>Print Calibration</td><td>Calibración inicial y tras actualizar a 01.02.00.00 o volver a una versión anterior.</td></tr>
+      <tr><td class="k">Flow Dynamics</td><td>Envío (Auto / On / Off); Bambu Studio › Calibration</td><td>Filamento nuevo, boquilla cambiada o gastada, cambios de velocidad volumétrica o de temperatura.</td></tr>
+      <tr><td class="k">Flow Rate (manual)</td><td>Bambu Studio › Calibration</td><td>Material nuevo o problemas de sobreextrusión o subextrusión.</td></tr>
+      <tr><td class="k">Motion Accuracy Calibration <span class="tg op">Opcional</span></td><td>Settings › Calibration (requiere Vision Encoder)</td><td>Cada 2 semanas y tras golpes, traslados o tensado de correas. Solo si existe el accesorio <span class="tg vf">Por verificar</span></td></tr>
+      <tr><td class="k">Live View Camera Calibration</td><td>Print Calibration</td><td>Solo tras sustituir o reinstalar la cámara.</td></tr>
+      <tr><td class="k">Nozzle Clumping Detection</td><td>Print Calibration</td><td>Para usar la detección de atascos por sondeo.</td></tr>
+      <tr><td class="k">Bed Tramming (nivelación manual asistida)</td><td>Guía oficial con un G-code específico de la H2S</td><td>Procedimiento excepcional: solo si un <b>técnico autorizado</b> lo determina.</td></tr>
+    </tbody>
+  </table>
+  <div class="g2">
+    <div class="caja small">
+      <h4>Según la situación</h4>
+      <ul>
+        <li><b>Después de mover la impresora:</b> Auto Bed Leveling y Vibration Compensation.</li>
+        <li><b>Al cambiar de material:</b> Flow Dynamics; además, High-temperature Bed Leveling antes de ABS, ASA, PC o PA.</li>
+        <li><b>Después de cambiar la boquilla:</b> Flow Dynamics. Las calibraciones completas tras el cambio están <span class="tg vf">Por verificar</span>.</li>
+        <li><b>Después de un mantenimiento o reparación:</b> calibración completa e impresión de prueba <span class="tg acp">ACP</span>.</li>
+      </ul>
+    </div>
+    <div class="av nota small" style="margin-top:0"><span class="s">NOTA</span>La nivelación es automática. No haga ajustes manuales de altura ni de tornillos fuera de los procedimientos oficiales. Los residuos en la boquilla pueden causar errores de nivelación: compruebe que esté limpia antes de nivelar <span class="tg of">Oficial</span>. Si una calibración falla, anote el mensaje HMS y siga la sección 10.</div>
+  </div>
+</section>
+
+<!-- ============================ 7. SOFTWARE Y PRIMERA IMPRESIÓN ============================ -->
+<section class="sec">
+  <h2 id="s7"><span class="num">7.</span> Software y primera impresión <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/14">Manual en línea: cap. 12 a 15 ›</a></h2>
+
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:0">Bambu Studio</h3>
+      <ul class="small">
+        <li>Descárguelo solo del sitio oficial (bambulab.com/en/download/studio). La instalación la hace TI o alguien con permisos de administrador <span class="tg acp">ACP</span>.</li>
+        <li>Soporta la H2S desde la versión 2.2.1. La versión estable al revisar el manual era la 2.9.2 (24-11-2026) <span class="tg of">Oficial</span>. Versión instalada en la ACP: <span class="tg vf">Por verificar</span></li>
+        <li>Seleccione la impresora H2S, el diámetro de boquilla instalado y la placa física.</li>
+        <li>Flujo de trabajo: modelo 3D → laminado → envío → impresión → postproceso.</li>
+      </ul>
+    </div>
+    <div class="proc" style="margin-bottom:6pt">
+      <h4>Primera impresión desde la pantalla <span class="tg of">Oficial</span></h4>
+      <ol class="pasos small">
+        <li>Cargue el filamento (externo o AMS). Instale una memoria USB solo si quiere timelapse.</li>
+        <li>En la pantalla de inicio, pulse «Print Files».</li>
+        <li>Elija un modelo guardado en la impresora (por ejemplo, la peonza bicolor con AMS o el Benchy con filamento externo) y confirme.</li>
+        <li>Al terminar, espere a que el modelo se enfríe y retírelo doblando la placa o con el rascador.</li>
+      </ol>
+      <div class="av adv small" style="margin-bottom:0"><span class="s">ADVERTENCIA</span>La hoja del rascador es afilada. <span class="s" style="color:var(--amb)">PRECAUCIÓN</span>No use fuerza excesiva: puede rayar el recubrimiento de la placa.</div>
+    </div>
+  </div>
+
+  <h3>Primera impresión con Bambu Studio (tutorial del manual, 20 pasos resumidos)</h3>
+  <table>
+    <thead><tr><th style="width:15%">Etapa</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td class="k">1. Preparar</td><td>Inspeccione el interior y encienda. Limpie la placa (paño no tejido y alcohol isopropílico, sin tocar la superficie con los dedos), colóquela contra los topes posteriores y cargue el material.</td></tr>
+      <tr><td class="k">2. Laminar</td><td>Abra Bambu Studio con la H2S y la boquilla de 0.4 mm. Importe el modelo (STL o 3MF). Elija el perfil «0.20mm Standard @BBL H2S» y el filamento cargado <span class="tg vf">Por verificar</span>. Oriente con «Auto Orient» o «Lay on face». Use soportes solo si hay voladizos. Pulse «Slice» y revise la vista previa por capas.</td></tr>
+      <tr><td class="k">3. Enviar</td><td>Pulse «Print» o «Send» y elija la impresora. Confirme la placa, la nivelación, Flow Dynamics (Auto) y la asignación de material. <b>La placa del diálogo debe coincidir con la placa física.</b> En la primera impresión, mantenga los valores predeterminados.</td></tr>
+      <tr><td class="k">4. Supervisar</td><td>Observe la primera capa a través de la puerta: líneas uniformes y bien adheridas. No abra la puerta ni introduzca las manos. Siga el progreso en la pantalla o en la pestaña «Device» de Bambu Studio.</td></tr>
+      <tr><td class="k">5. Terminar</td><td>Espere a que la cama se enfríe, retire la placa y flexiónela para liberar la pieza. Revise la calidad, mida las cotas críticas, limpie el equipo y registre la impresión <span class="tg acp">ACP</span>.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:2pt">Supervisión durante la impresión</h3>
+      <ul class="small">
+        <li><b>Modos de velocidad:</b> Silent (50 %), Standard, Sport (124 %) y Ludicrous (166 %).</li>
+        <li><b>AI Print Monitoring</b> (Settings › Print Options) detecta spaghetti y anomalías, con sensibilidad alta, media o baja. La detección de objetos extraños llegó con el firmware 01.03.00.00.</li>
+        <li>Un sensor detecta el agotamiento del filamento.</li>
+        <li>Detenga la impresión ante spaghetti, desprendimiento o colisión (ver la sección 2).</li>
+      </ul>
+    </div>
+    <div class="g2" style="gap:8pt">
+      <div class="caja small">
+        <h4>Antes de imprimir</h4>
+        <ul class="chk">
+          <li>Placa correcta, limpia y asentada</li>
+          <li>Placa en Bambu Studio igual a la física</li>
+          <li>Material cargado y configurado</li>
+          <li>Filamento seco y sin enredos</li>
+          <li>Boquilla configurada igual a la instalada</li>
+          <li>Recipiente de residuos con espacio</li>
+          <li>Sin mensajes HMS pendientes</li>
+          <li>Interior libre de objetos</li>
+          <li>Vista previa por capas revisada</li>
+        </ul>
+      </div>
+      <div class="caja small">
+        <h4>Después de imprimir</h4>
+        <ul class="chk">
+          <li>Esperar a que la cama se enfríe</li>
+          <li>Retirar la pieza flexionando la placa</li>
+          <li>Limpiar residuos de la placa y del interior</li>
+          <li>Guardar filamentos higroscópicos con desecante</li>
+          <li>Cerrar la puerta y la tapa</li>
+          <li>Registrar la impresión y las anomalías</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 8. MATERIALES ============================ -->
+<section class="sec">
+  <h2 id="s8"><span class="num">8.</span> Materiales, placas y humedad <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/8">Manual en línea: cap. 8, 11 y 17 ›</a></h2>
+  <p class="intro">Use filamento de 1.75 mm. Las temperaturas de impresión <b>no</b> se fijan aquí: dependen del perfil oficial de cada filamento y de su fabricante. Los tiempos de secado provienen de la tabla oficial «Dry Filament» de Bambu Lab.</p>
+  <table>
+    <thead><tr><th style="width:12%">Material</th><th style="width:22%">Cámara y ventilación</th><th style="width:14%">AMS / boquilla</th><th style="width:28%">Secado (tabla oficial)</th><th>Precaución clave</th></tr></thead>
+    <tbody>
+      <tr><td class="k">PLA, PLA Matte, PLA Silk</td><td>No requiere cámara calefactada; baja emisión.</td><td>Compatible (PLA Silk <span class="tg vf">Por verificar</span>); todas las boquillas.</td><td>AMS 2 Pro 45 °C · 12 h; AMS HT 45 °C · 12 h; horno 50 °C · 8 h</td><td>Se deforma con calor moderado. Evitar temperaturas de cámara altas <span class="tg vf">Por verificar</span></td></tr>
+      <tr><td class="k">PETG</td><td>Sin calefacción activa <span class="tg vf">Por verificar</span>; ventilación general.</td><td>Compatible; todas las boquillas.</td><td>AMS 2 Pro 65 °C · 8 h; AMS HT 65 °C · 8 h; horno 60–65 °C · 8 h</td><td>Tiende al stringing; puede adherirse en exceso a placas lisas.</td></tr>
+      <tr><td class="k">ABS y ASA</td><td>Cámara cerrada con calefacción recomendada; emiten COV y estireno: filtro en buen estado y local ventilado.</td><td>Compatible; todas las boquillas.</td><td>AMS 2 Pro 65 °C · 12 h (puede no secar del todo); AMS HT 80 °C · 8 h; horno 75–85 °C · 8 h</td><td>High-temperature Bed Leveling antes de imprimir. Warping con corrientes de aire: no abra la puerta.</td></tr>
+      <tr><td class="k">TPU</td><td>Sin calefacción.</td><td>Restricciones en el AMS <span class="tg vf">Por verificar</span>; preferible 0.4 mm o más.</td><td>AMS 2 Pro 65 °C · 12 h (puede no secar del todo); AMS HT 75 °C · 18 h; horno 70 °C · 8 h</td><td>Imprimir lento. Retirar el TPU del AMS antes de secar materiales de alta temperatura <span class="tg of">Oficial</span>.</td></tr>
+      <tr><td class="k">Nylon (PA)</td><td>Calefacción activa recomendada; filtro y ventilación.</td><td>Preferible AMS HT con secado <span class="tg vf">Por verificar</span>; acero endurecido.</td><td>Muy higroscópico: secar antes de imprimir (ver la tabla oficial de cada variante).</td><td>Absorbe humedad en minutos en el clima de Panamá. High-temperature Bed Leveling.</td></tr>
+      <tr><td class="k">Policarbonato (PC)</td><td>Calefacción activa; filtro y ventilación.</td><td>Compatible <span class="tg vf">Por verificar</span>; acero endurecido.</td><td>AMS 2 Pro 65 °C · 12 h; AMS HT 80 °C · 8 h; horno 75–85 °C · 8 h</td><td>Warping elevado; temperaturas de boquilla altas.</td></tr>
+      <tr><td class="k">Con fibra de carbono o vidrio</td><td>Según la matriz (PLA, PETG, PA…).</td><td>Según material y AMS <span class="tg vf">Por verificar</span>; <b>acero endurecido obligatorio</b>.</td><td>PA-CF / PA-GF: AMS HT 85 °C · 12 h; horno 75–85 °C · 8–12 h</td><td>Abrasivos: cold pull cada 2 bobinas y revisar la cuchilla cada 1–2 bobinas <span class="tg of">Oficial</span>.</td></tr>
+      <tr><td class="k">Soporte (PVA, BVOH)</td><td>Según el material principal.</td><td>Requiere AMS para combinarlo <span class="tg op">Opcional</span>.</td><td>PVA: AMS 2 Pro 65 °C · 12 h; AMS HT 85 °C · 18 h; horno 75–85 °C · 8–12 h</td><td>Extremadamente higroscópico: guardar sellado.</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">Los materiales aprobados para uso en la institución están <span class="tg vf">Por verificar</span>.</p>
+
+  <div class="g2">
+    <div>
+      <h3>Placas de impresión</h3>
+      <ul class="small">
+        <li>Incluida: Textured PEI. Compatibles: Smooth PEI / High Temp <span class="tg of">Oficial</span>; Cool Plate SuperTack y Engineering Plate <span class="tg op">Opcional</span>. La Cool Plate y la 3D Effect Plate no figuran para la H2S en Bambu Studio <span class="tg vf">Por verificar</span>.</li>
+        <li>La placa configurada en Bambu Studio debe ser igual a la física; la cámara detecta el tipo de placa.</li>
+        <li><b>Limpieza:</b> agua tibia y detergente sin aceites; <b>nunca acetona</b> <span class="tg of">Oficial</span>. Alcohol isopropílico para una limpieza rápida. Cualquier grasa arruina la adhesión.</li>
+        <li><b>Retiro de piezas:</b> deje enfriar, flexione la placa y use la espátula con cuidado.</li>
+        <li><b>Reemplazo:</b> cuando pierde adhesión o está dañada <span class="tg acp">ACP</span>.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Humedad y almacenamiento</h3>
+      <ul class="small">
+        <li><b>Señales de filamento húmedo:</b> hilos excesivos, burbujas o chasquidos, superficies rugosas, extrusión irregular y pérdida de resistencia. El stringing por sí solo no confirma humedad.</li>
+        <li><b>Secado:</b> secador dedicado, horno de convección, cama caliente <span class="tg of">Oficial</span> o AMS 2 Pro / AMS HT <span class="tg op">Opcional</span>. Función Dry Filament de la impresora: <span class="tg vf">Por verificar</span></li>
+        <li><b>Almacenamiento:</b> bolsas herméticas o cajas secas con gel de sílice o tamiz molecular; regenere el desecante <span class="tg of">Oficial</span>.</li>
+        <li>En el clima de Panamá hay humedad alta todo el año: revise la humedad y los desecantes cada semana y registre la apertura y el secado de las bobinas <span class="tg acp">ACP</span>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 9. MANTENIMIENTO ============================ -->
+<section class="sec">
+  <h2 id="s9"><span class="num">9.</span> Mantenimiento preventivo <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/mantenimiento">Manual en línea: calendario y cap. 18 a 20 ›</a></h2>
+
+  <div class="av peligro"><span class="s">PELIGRO</span>Apague la impresora y <b>desconéctela</b> antes de cualquier mantenimiento, incluidos los trabajos en la electrónica y en los cables del cabezal: con el equipo encendido puede producirse un cortocircuito. Espere a que el hotend y la cama estén fríos. Las frecuencias oficiales corresponden al uso exclusivo de impresión 3D.</div>
+
+  <table>
+    <thead><tr><th style="width:15%">Frecuencia</th><th>Actividad</th><th style="width:15%">Fuente</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Cada impresión</td><td>Listas de verificación antes y después de imprimir (sección 7).</td><td><span class="tg acp">ACP</span></td></tr>
+      <tr><td class="k">Semanal</td><td>Lavar la placa con agua y detergente · vaciar el recipiente de purga · revisar la humedad del almacén y los desecantes.</td><td><span class="tg acp">ACP</span></td></tr>
+      <tr><td class="k">Semanal o trimestral</td><td>Revisar y limpiar el engranaje del extrusor. La documentación oficial se contradice (semanal en un sitio, 3 meses en otro).</td><td><span class="tg of">Oficial</span> <span class="tg vf">Por verificar</span></td></tr>
+      <tr><td class="k">Cada 2 semanas</td><td>Motion Accuracy Calibration, solo si existe el Vision Encoder.</td><td><span class="tg of">Oficial</span> <span class="tg op">Opcional</span></td></tr>
+      <tr><td class="k">Mensual</td><td>Limpiar y lubricar con aceite la guía lineal del eje X.</td><td><span class="tg of">Oficial</span></td></tr>
+      <tr><td class="k">Mensual</td><td>Inspeccionar correas, cables, PTFE y funda de silicona · respaldar perfiles y proyectos aprobados.</td><td><span class="tg acp">ACP</span></td></tr>
+      <tr><td class="k">4–6 semanas</td><td>Cambiar o regenerar el desecante del AMS 2 Pro, o antes si se satura el indicador.</td><td><span class="tg of">Oficial</span> <span class="tg op">Opcional</span></td></tr>
+      <tr><td class="k">Cada 3 meses</td><td>Aceite en las varillas del eje Y · grasa en los husillos Z y aceite en las varillas lisas Z · limpieza del exterior, la pantalla, la cama y el cabezal · cámaras · marco superior, sensores de llama, paneles y forros · ventilador auxiliar, cubierta del filtro, rejilla y ventilador de escape · residuos del limpiador de boquilla y del paso de los forros.</td><td><span class="tg of">Oficial</span></td></tr>
+      <tr><td class="k">1440 h o 60 días</td><td>Reemplazar el filtro de aire (carbón activado). Con uso del láser, el intervalo aún está en prueba.</td><td><span class="tg of">Oficial</span></td></tr>
+      <tr><td class="k">Por consumo</td><td>Cold pull cada 5 bobinas sin fibra o cada 2 con fibra de carbono · cambiar la tira limpiadora o la funda de silicona si están dañadas.</td><td><span class="tg of">Oficial</span></td></tr>
+      <tr><td class="k">Por consumo</td><td>Cuchilla del cortador: revisarla cada 3–5 bobinas (1–2 con abrasivos) y reemplazarla a las 10–15 bobinas. Las fuentes oficiales no coinciden.</td><td><span class="tg of">Oficial</span> <span class="tg vf">Por verificar</span></td></tr>
+      <tr><td class="k">Según aviso</td><td>Tensión de las correas: no hay frecuencia publicada. La impresora la vigila durante la calibración y avisa con un HMS.</td><td><span class="tg of">Oficial</span></td></tr>
+      <tr><td class="k">Por evento</td><td>Tras una reparación: calibración completa e impresión de prueba · tras un traslado: retirar seguros, inspeccionar y recalibrar · placa: reemplazar al perder adhesión.</td><td><span class="tg acp">ACP</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:2pt">Matriz de lubricación</h3>
+      <table>
+        <thead><tr><th>Componente</th><th>Producto</th><th>Frecuencia</th></tr></thead>
+        <tbody>
+          <tr><td>Guía lineal del eje X (caras superior e inferior)</td><td><b>Aceite</b></td><td>Cada mes</td></tr>
+          <tr><td>Varillas lineales del eje Y (en forma de «S»)</td><td><b>Aceite</b></td><td>Cada 3 meses</td></tr>
+          <tr><td>Husillos del eje Z (3, varillas roscadas)</td><td><b>Grasa</b></td><td>Cada 3 meses</td></tr>
+          <tr><td>Varillas lisas del eje Z (3)</td><td><b>Aceite</b></td><td>Cada 3 meses</td></tr>
+          <tr><td>Correas y poleas · sensores, cámaras y lentes · componentes eléctricos · placa y cama</td><td colspan="2"><b style="color:var(--rojo)">Nunca lubricar.</b> Sensores y cámaras: solo alcohol en un paño escurrido.</td></tr>
+          <tr><td>Engranaje del extrusor</td><td colspan="2">Sin lubricante <span class="tg vf">Por verificar</span>; limpieza con soplador y pinzas.</td></tr>
+        </tbody>
+      </table>
+      <p class="small"><b>Productos autorizados:</b> alcohol (etanol al 75 % o isopropílico al 70 %), paño no tejido bien escurrido, cepillo, soplador, pinzas y guantes. El aceite y la grasa vienen incluidos <span class="tg of">Oficial</span>. No aplique lubricante fuera de estos puntos.</p>
+    </div>
+    <div>
+      <figure>
+        <img src="img/eje_x.jpg" alt="Aceite en la guía lineal del eje X" style="max-height:118pt; object-fit:cover">
+        <figcaption>Aceite en la guía lineal del eje X. Imagen © Bambu Lab.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/eje_z.jpg" alt="Husillo y varilla del eje Z" style="max-height:118pt; object-fit:cover">
+        <figcaption>Eje Z: grasa en el husillo roscado y aceite en la varilla lisa. Imagen © Bambu Lab.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h3>Procedimientos esenciales <span class="small muted" style="font-weight:400">(versión completa con imágenes en el manual en línea)</span></h3>
+  <div class="g2">
+    <div class="proc">
+      <h4>Limpieza y lubricación de los ejes <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/limpieza-lubricacion-ejes">20 pasos ›</a></h4>
+      <ol class="pasos small">
+        <li>Apague la impresora.</li>
+        <li><b>Eje X:</b> limpie la guía lineal y sus ranuras de bolas superior e inferior; aplique aceite en ambas ranuras y mueva el cabezal de lado a lado.</li>
+        <li><b>Eje Y:</b> limpie cada varilla con alcohol, incluido el tramo bajo el carro; aplique aceite arriba y abajo en forma de «S» y mueva el cabezal adelante y atrás.</li>
+        <li><b>Eje Z (3 conjuntos: izquierdo, derecho e interior):</b> limpie la varilla lisa y el husillo con un paño con alcohol; <b>grasa en el husillo</b> y <b>aceite en la varilla lisa</b>.</li>
+        <li>Encienda y suba y baje la cama desde la pantalla (o use Lead Screws Lubrication) para repartir el lubricante. Vuelva a apagar antes de seguir limpiando.</li>
+      </ol>
+      <div class="av prec small" style="margin-bottom:3pt"><span class="s">PRECAUCIÓN</span>No confunda aceite y grasa: la grasa, más espesa, va solo en el husillo roscado.</div>
+    </div>
+    <div class="proc">
+      <h4>Extracción en frío (cold pull) <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/cold-pull">8 pasos ›</a></h4>
+      <p class="meta">Al cambiar de tipo de filamento, ante subextrusión o líneas irregulares, antes de usar TPU o tras errores de sobrecarga del extrusor. Use PLA o PETG, en un tramo de al menos 30 cm.</p>
+      <ol class="pasos small">
+        <li>Toolbox › Nozzle Cold Pull Maintenance › Next; elija la boquilla y el filamento (por ejemplo, 0.4 mm con PLA) y pulse «Start».</li>
+        <li>Cuando se le indique, desconecte el tubo PTFE del cabezal: presione el conector y tire del tubo hacia arriba.</li>
+        <li>Con la boquilla a temperatura, inserte el tramo de filamento en el extrusor.</li>
+        <li>La impresora purga, enfría y retrae el filamento. Si hace falta, sujete el soporte del extrusor y tire hacia arriba en línea recta.</li>
+        <li>Revise la punta extraída; reconecte firmemente el tubo PTFE y haga una prueba de extrusión.</li>
+      </ol>
+      <div class="av adv small" style="margin-bottom:3pt"><span class="s">ADVERTENCIA</span>No toque la boquilla caliente. Puede salir algo de humo: mantenga cerradas la puerta y la tapa hasta que termine.</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="proc">
+      <h4>Cambio del hotend y de la funda de silicona <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/cambio-hotend-oficial">14 pasos ›</a></h4>
+      <div class="av peligro small" style="margin:2pt 0 4pt"><span class="s">PELIGRO</span>Apague y desconecte la impresora. Al retirar el hotend quedan cables y componentes eléctricos expuestos que pueden hacer cortocircuito.</div>
+      <ol class="pasos small">
+        <li>Presione la parte inferior de la cubierta frontal del cabezal y retírela hacia adelante.</li>
+        <li>Retire la funda de silicona tirando hacia abajo por ambos lados de la marca de alta temperatura.</li>
+        <li>Compruebe que el hotend esté a temperatura ambiente y que el filamento esté cortado (si no, use la palanca del cortador).</li>
+        <li>Abra el seguro y retire el hotend sujetándolo por el disipador.</li>
+        <li>Con el seguro totalmente abierto, inserte el nuevo hotend hasta el fondo. Cierre primero la placa metálica izquierda y luego presione el anillo derecho. Compruebe que quede enganchado.</li>
+        <li>Coloque la funda de abajo hacia arriba, plana y sin tocar el plástico. Encaje la cubierta hasta oír un clic.</li>
+        <li>Si cambió el diámetro o el material, actualice la boquilla en Controls › Nozzle &amp; Extruder › Nozzle type y en Bambu Studio <span class="tg vf">Por verificar</span>.</li>
+      </ol>
+      <div class="av adv small" style="margin-bottom:3pt"><span class="s">ADVERTENCIA</span>Si el filamento pegado impide sacar el hotend y hay que calentarlo, use guantes para evitar quemaduras.</div>
+    </div>
+    <div>
+      <figure>
+        <img src="img/hebilla.jpg" alt="Cierre de la placa izquierda y bloqueo con el anillo derecho">
+        <figcaption>Cierre del seguro del hotend: primero la placa metálica izquierda y luego el anillo derecho. Imagen © Bambu Lab.</figcaption>
+      </figure>
+      <div class="proc">
+        <h4>Cambio del filtro de aire <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/cambio-filtro-aire">8 pasos ›</a></h4>
+        <ol class="pasos small">
+          <li>Baje la cama hasta el fondo desde la pantalla; luego apague y desconecte la impresora.</li>
+          <li>Tire hacia afuera de la parte superior de la cubierta (lateral derecho interior) para soltar el broche; inclínela y levántela. Use guantes si el filtro está sucio.</li>
+          <li>Cambie el filtro. Inserte la cubierta en diagonal: primero las 5 pestañas inferiores, luego los 5 clips superiores. Debe quedar sin holgura.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="proc">
+      <h4>Tensado de las correas (cuando lo pida un HMS) <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/tension-correas">9 pasos ›</a></h4>
+      <ol class="pasos small">
+        <li>Apague la impresora: los motores deben quedar desactivados.</li>
+        <li>Afloje 1–2 vueltas los cuatro tornillos del tensor (izquierda y derecha), sin quitarlos.</li>
+        <li>Deslice el cabezal adelante y atrás varias veces y déjelo en la posición más trasera, alineado con la guía.</li>
+        <li>Apriete los tornillos de forma uniforme, solo hasta que queden firmes: el resorte ajusta la tensión.</li>
+        <li>Ejecute Vibration Compensation desde Print Calibration o desde Bambu Studio.</li>
+      </ol>
+      <div class="av prec small" style="margin-bottom:3pt"><span class="s">PRECAUCIÓN</span>No apriete en exceso: puede dañar las roscas.</div>
+    </div>
+    <div class="proc">
+      <h4>Sensores de llama y cámaras (cada 3 meses) <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/limpieza-sensores-llama-camaras">5 pasos ›</a></h4>
+      <ol class="pasos small">
+        <li>Apague la impresora.</li>
+        <li>Limpie los 4 sensores de llama, uno en cada esquina del marco, con un paño no tejido.</li>
+        <li>Limpie las lentes de las cámaras con un paño con poco alcohol, escurrido para que no entre en la carcasa.</li>
+      </ol>
+      <p class="small muted" style="margin:3pt 0 2pt">Otras guías en línea: limpieza de la puerta, la pantalla y la cama; del cabezal; del interior de la cámara; de rejillas y ventilador de extracción; del extrusor; cambio de la tira limpiadora y del limpiador de purga.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ 10. PROBLEMAS ============================ -->
+<section class="sec">
+  <h2 id="s10"><span class="num">10.</span> Resolución de problemas <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/diagnostico">Manual en línea: diagnóstico y cap. 16, 21 y 23 ›</a></h2>
+  <div class="av peligro"><span class="s">PARADA OBLIGATORIA</span>Ante humo, olor a quemado, chispas, llamas, cables dañados o líquido derramado, aplique la respuesta de la sección 2 antes de cualquier diagnóstico.</div>
+
+  <h3 style="margin-top:4pt">Diagnóstico rápido (en orden: de lo más simple al escalamiento)</h3>
+  <table>
+    <thead><tr><th style="width:17%">Síntoma</th><th>Compruebe, en este orden</th><th style="width:27%">Si no se resuelve</th></tr></thead>
+    <tbody>
+      <tr><td class="k">La impresora no enciende</td><td>1) Cable conectado en ambos extremos e interruptor en ON. 2) Llave de seguridad insertada. 3) Conexión directa a una toma con puesta a tierra, sin extensión ni regleta. 4) Que la toma tenga energía, verificado por mantenimiento eléctrico (no manipule tableros). Solo se pueden observar los LED de la fuente y de la placa AP por la rejilla, sin abrir nada.</td><td>Posible falla interna: <b>no abra paneles ni la fuente</b>. Avise al técnico autorizado o al soporte de Bambu Lab con el número de serie y lo verificado.</td></tr>
+      <tr><td class="k">La boquilla no extruye</td><td>1) Anote cualquier mensaje HMS. 2) Que la boquilla alcance la temperatura. 3) Filamento cargado y material correcto. 4) Enredos o resistencia en la bobina, el tubo, el buffer o el AMS: descargue, desenrede y recargue. 5) Si se imprimió material abrasivo o se pasó el intervalo: cold pull, hecho por un operador capacitado.</td><td>Si no calienta, no desmonte el hotend en caliente. Obstrucción persistente: el técnico autorizado sigue la guía oficial de desatasco o cambia el hotend.</td></tr>
+      <tr><td class="k">Bambu Studio no detecta la impresora</td><td>1) Settings › Wi-Fi muestra una red conectada. 2) En LAN Only: vincule con el Access Code; sin LAN Only: use la misma cuenta en Bambu Studio y en la impresora. 3) Misma red o segmentos autorizados. 4) Bambu Studio actualizado (TI).</td><td>Consulte a TI: no abra puertos ni desactive el firewall. Mientras tanto, imprima con memoria USB.</td></tr>
+      <tr><td class="k">Aparece un código HMS</td><td>Identifique el nivel (rojo detiene, amarillo pausa, azul solo avisa). Anote el código completo de 4 bloques, fotografíe la pantalla y consulte el QR o wiki.bambulab.com/en/hms/home desde un equipo autorizado. Ejecute solo las acciones sencillas que su nivel de autorización permita.</td><td>Si requiere desmontaje o reemplazo, escale al técnico autorizado con el código, la foto, la versión de firmware y el registro (Settings › Settings › Export Log to External Storage).</td></tr>
+    </tbody>
+  </table>
+
+  <div class="g2">
+    <div class="proc">
+      <h4>Boquilla obstruida: métodos oficiales <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/boquilla-obstruida">17 pasos ›</a></h4>
+      <ol class="pasos small">
+        <li><b>Calentar y extruir:</b> suba la temperatura un poco por encima de la recomendada (por ejemplo, 250 °C para PLA) y extruya desde la pantalla.</li>
+        <li><b>Aguja:</b> caliente a 220 °C, introduzca la aguja de desatasco y muévala arriba y abajo; alterne con la extrusión manual.</li>
+        <li><b>Extracción en frío:</b> repítala hasta que el filamento salga limpio (sección 9).</li>
+      </ol>
+      <div class="av peligro small" style="margin-bottom:3pt"><span class="s">PELIGRO</span>Al usar la aguja, la boquilla puede expulsar de golpe restos calientes: use guantes y no se acerque a mirar. Si sostiene el hotend en la mano, use un guante de horno y aleje los materiales inflamables.</div>
+    </div>
+    <div class="proc">
+      <h4>Primera capa defectuosa <a href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/guia/optimizar-primera-capa">Guía oficial ›</a></h4>
+      <ol class="pasos small">
+        <li>Ejecute Auto Bed Leveling y High-temperature Bed Leveling, también después de un traslado, de un almacenamiento prolongado o del cambio de la cama.</li>
+        <li>Active «Auto Bed Leveling: On» en el envío del trabajo.</li>
+        <li>Compruebe que la boquilla, la lámina de acero del limpiador (sin hundimiento) y el cepillo de silicona estén limpios, y que el hotend esté bien asegurado.</li>
+        <li>Si persiste, consulte la guía oficial completa en línea antes de aplicar sus ajustes mecánicos o la solución temporal en el G-code de inicio.</li>
+      </ol>
+      <p class="small muted" style="margin:0 0 2pt">Los defectos menores (cerca del 5 % de la superficie) no afectan si la adhesión es buena.</p>
+    </div>
+  </div>
+
+  <h3>Defectos de impresión frecuentes <span class="small muted" style="font-weight:400">(galería de 25 defectos con imagen en línea)</span></h3>
+  <div class="g4">
+    <figure><img src="img/def_warping.jpg" alt="Warping" style="height:62pt;object-fit:cover"><figcaption>Warping</figcaption></figure>
+    <figure><img src="img/def_stringing.jpg" alt="Stringing" style="height:62pt;object-fit:cover"><figcaption>Stringing</figcaption></figure>
+    <figure><img src="img/def_subextrusion.jpg" alt="Subextrusión" style="height:62pt;object-fit:cover"><figcaption>Subextrusión</figcaption></figure>
+    <figure><img src="img/def_spaghetti.jpg" alt="Spaghetti" style="height:62pt;object-fit:cover"><figcaption>Spaghetti (detectado por la cámara) · imágenes © Bambu Lab</figcaption></figure>
+  </div>
+  <table class="defs">
+<thead><tr><th style="width:17%">Defecto y aspecto</th><th style="width:33%">Causas probables (en orden)</th><th style="width:17%">Defecto y aspecto</th><th>Causas probables (en orden)</th></tr></thead>
+<tbody><tr><td class="dc"><b class="dn">Warping</b><span class="da">Esquinas o bordes que se levantan por contracción.</span></td><td>Corrientes de aire o puerta abierta; material (ABS, ASA, PC, PA); placa sucia o inadecuada; falta de brim.</td><td class="dc"><b class="dn">Ghosting / ringing</b><span class="da">Ondulaciones después de esquinas.</span></td><td>Compensación de vibraciones pendiente; correas; velocidad o aceleración.</td></tr><tr><td class="dc"><b class="dn">Mala adhesión</b><span class="da">La pieza no se adhiere o se suelta.</span></td><td>Placa con grasa o huellas; placa incorrecta para el material; temperatura de cama inadecuada; nivelación no realizada.</td><td class="dc"><b class="dn">Z-banding</b><span class="da">Bandas horizontales periódicas.</span></td><td>Husillos Z sucios o sin lubricar; variaciones de temperatura.</td></tr><tr><td class="dc"><b class="dn">Primera capa irregular</b><span class="da">Líneas separadas, aplastadas o con huecos.</span></td><td>Placa sucia o mal asentada; residuos en la boquilla; calibración pendiente.</td><td class="dc"><b class="dn">Manchas, costuras, rugosidad, huecos superiores</b><span class="da">Gotas, costura vertical, textura áspera o almohadillado.</span></td><td>Costura y retracción en el laminador; material húmedo; temperatura; pocas capas superiores, relleno bajo o enfriamiento insuficiente.</td></tr><tr><td class="dc"><b class="dn">Elephant foot</b><span class="da">La base se ensancha.</span></td><td>Cama demasiado caliente; primera capa demasiado comprimida; compensación en el laminador.</td><td class="dc"><b class="dn">Desplazamiento de capas</b><span class="da">Capas corridas lateralmente.</span></td><td>Colisión con la pieza; correas; obstrucción mecánica.</td></tr><tr><td class="dc"><b class="dn">Subextrusión</b><span class="da">Paredes delgadas, huecos o capas incompletas.</span></td><td>Obstrucción parcial; filamento enredado o con fricción; velocidad o flujo excesivos; material húmedo.</td><td class="dc"><b class="dn">Separación o piezas débiles</b><span class="da">Grietas entre capas; la pieza se rompe con facilidad.</span></td><td>Temperatura baja; ventilación excesiva; material húmedo o degradado; orientación o paredes insuficientes.</td></tr><tr><td class="dc"><b class="dn">Sobreextrusión</b><span class="da">Bordes abultados, superficie irregular.</span></td><td>Flow Rate incorrecto; perfil de filamento inadecuado.</td><td class="dc"><b class="dn">Dimensiones incorrectas</b><span class="da">Medidas fuera de tolerancia.</span></td><td>Contracción del material; flujo; precisión de movimiento (Vision Encoder <span class="tg op">Opcional</span>).</td></tr><tr><td class="dc"><b class="dn">Boquilla parcialmente obstruida</b><span class="da">Extrusión intermitente o líneas faltantes.</span></td><td>Restos carbonizados; materiales abrasivos; falta de cold pull periódico.</td><td class="dc"><b class="dn">Soportes, puentes y voladizos</b><span class="da">Soportes caídos, hilos colgantes o voladizos curvados.</span></td><td>Configuración de soportes y orientación; enfriamiento; velocidad de puente; ángulo excesivo sin soportes.</td></tr><tr><td class="dc"><b class="dn">Acumulación en el hotend</b><span class="da">Material que envuelve la boquilla y el bloque.</span></td><td>Pieza desprendida; funda de silicona ausente o dañada. Guía oficial de limpieza en línea.</td><td class="dc"><b class="dn">Spaghetti</b><span class="da">Maraña de filamento en el aire.</span></td><td>Pérdida de adhesión; colisión; soportes insuficientes. Cancele la impresión.</td></tr><tr><td class="dc"><b class="dn">Stringing</b><span class="da">Hilos finos entre zonas separadas.</span></td><td>Humedad (no es la única causa); temperatura o retracción; material (PETG, TPU).</td><td class="dc"><b class="dn">Multicolor</b><span class="da">Colores contaminados o exceso de purga.</span></td><td>Volumen de purga insuficiente o alto; muchos cambios de color por capa.</td></tr></tbody></table>
+  <div class="caja az small">
+    <h4>Escalamiento a soporte técnico</h4>
+    Reúna el código HMS completo, la fotografía de la pantalla, la versión de firmware, el registro exportado, el número de serie (dato interno: no lo publique), la descripción de lo verificado y, si es un problema de extrusión, un video de la extrusión manual. El canal interno de reporte de fallas y el contacto con Bambu Lab están <span class="tg vf">Por verificar</span>.
+  </div>
+</section>
+
+<!-- ============================ 11. LÁSER (OPCIONAL) ============================ -->
+<section class="sec np">
+  <h2 id="s11"><span class="num">11.</span> Accesorio opcional: módulo láser <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/cap/27">Manual en línea: cap. 27 ›</a></h2>
+  <div class="banda-op"><b>ACCESORIO OPCIONAL · NO ADQUIRIDO POR LA ACP.</b> Contenido informativo para evaluar la compra y, si se adquiere, instalar y operar el módulo de forma segura. Solo personal técnico autorizado y capacitado en seguridad láser.</div>
+
+  <div class="g2">
+    <div>
+      <h3 style="margin-top:0">Qué es</h3>
+      <ul class="small">
+        <li>Bambu Lab Laser Module 10W (modelo SL001): láser semiconductor de 10 W ± 1 W, con luz azul de 455 nm ± 5 nm y luz infrarroja de 850 nm ± 5 nm.</li>
+        <li>El módulo es un <b>producto láser de clase 4</b>. El conjunto solo funciona como clase 1 cuando todas las protecciones de la impresora están completas y activas.</li>
+        <li>Para convertir la H2S en H2SL se usa el kit de actualización láser de 10 W. La instalación es relativamente compleja (≈ 1 h): lea toda la guía y vea el video antes de empezar <span class="tg of">Oficial</span>.</li>
+        <li>Área de grabado de 310 × 270 mm; corte de hasta 5 mm en contrachapado de tilo; grabado de hasta 400 mm/s. Valores de la serie H2 <span class="tg vf">Por verificar</span> para la H2S.</li>
+      </ul>
+      <div class="av peligro small"><span class="s">PELIGRO</span>El rayo puede causar daños irreversibles en los ojos, incluso ceguera, por exposición directa o reflejada, y quemar la piel. El trabajo láser puede provocar incendios y genera humo nocivo.</div>
+    </div>
+    <figure>
+      <img src="img/laser.jpg" alt="Partes del módulo láser" style="max-height:215pt; object-fit:contain; background:#fff">
+      <figcaption>Partes del módulo: conector, acople del tubo de aire, palanca de liberación rápida (Unlocked / Locked), indicador de estado, concentrador de aire, sonda de altura, sensor de llama, boquilla de aire con lente y sensor de temperatura. Imagen © Bambu Lab.</figcaption>
+    </figure>
+  </div>
+
+  <div class="g2">
+    <div class="caja">
+      <h4>Condiciones obligatorias de uso</h4>
+      <ul class="small">
+        <li>Botón de parada de emergencia instalado y funcionando; llave de seguridad guardada en un lugar seguro.</li>
+        <li><b>Supervisión permanente:</b> nunca deje el láser trabajando sin una persona presente, lista para pulsar la parada de emergencia.</li>
+        <li>Extintor de CO<sub>2</sub> u otro equipo adecuado junto a la máquina; lejos de papel, alcohol, gasolina u otras sustancias inflamables.</li>
+        <li>Extracción de humos: conducto de 100 mm de diámetro y 2 m hacia el exterior (cumpliendo las normas locales) o hacia un purificador.</li>
+        <li>Puerta, cubierta y ventanas de seguridad láser cerradas. Vigile con la vista en vivo, no mirando directamente.</li>
+        <li>Capacitación en seguridad láser, gafas adecuadas a la longitud de onda y su valor OD, y un responsable de seguridad láser (LSO). Gafas y LSO para la ACP: <span class="tg vf">Por verificar</span></li>
+        <li>Uso solo en interiores y en ambiente seco (humedad menor de 85 %).</li>
+      </ul>
+      <div class="av peligro small" style="margin-bottom:0"><span class="s">PROHIBIDO</span>Desactivar, puentear o retirar los interbloqueos, los sensores, la ventana de seguridad, la placa protectora, la llave o la parada de emergencia <span class="tg acp">ACP</span>.</div>
+    </div>
+    <div>
+      <div class="caja" style="margin-bottom:8pt">
+        <h4>Calibraciones del módulo (página «Assistant»)</h4>
+        <ul class="small">
+          <li><b>Laser Module Begin Setup:</b> una vez, al usar el módulo por primera vez o al cambiarlo; requiere la plataforma y la tarjeta de calibración.</li>
+          <li><b>Laser Module Mount Calibration:</b> cada vez que se reencienden la máquina o los motores, o si hay pérdida de pasos.</li>
+          <li><b>BirdsEye Camera Begin Setup:</b> los cuatro marcadores de la cama deben quedar a la vista.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h4>Materiales (lista oficial de la serie H2, solo referencia)</h4>
+        <p class="small"><b>Grabado y corte:</b> madera, corcho, acrílico (solo parte del opaco), bambú, MDF, papel, cartulina, cartón corrugado, fieltro y polipiel PU.<br>
+        <b>Solo grabado:</b> acero inoxidable, aluminio, metal chapado o pintado, vidrio opaco, cerámica, pizarra, mezclilla y terciopelo.</p>
+        <p class="small" style="margin:0"><b style="color:var(--rojo)">Nunca procese:</b> PVC en cualquier forma, materiales que liberen gases nocivos, materiales desconocidos, ni superficies reflectantes o tipo espejo. <b>No procesables:</b> cobre, oro, acrílico azul, blanco o transparente, vidrio transparente y materiales azules, transparentes o muy reflectantes. Materiales autorizados en la ACP: <span class="tg vf">Por verificar</span></p>
+      </div>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:6pt">Mantenimiento: retire los restos después de cada trabajo y limpie el área. Las frecuencias de limpieza del lente no se incluyen <span class="tg vf">Por verificar</span>. Con uso del láser, el intervalo de cambio del filtro de aire aún está en prueba.</p>
+</section>
+
+<!-- ============================ 12. VERIFICAR / REFERENCIAS ============================ -->
+<section class="sec">
+  <h2 id="s12"><span class="num">12.</span> Datos por verificar, referencias y acceso al manual <a class="enl" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/02_Prototipo_Navegable/Manual-H2S.html#/verificar">Manual en línea ›</a></h2>
+  <p class="intro">El manual registra 63 datos (V01 a V63) que deben confirmarse en el equipo de la ACP o con las áreas responsables. Mientras no se confirmen, no los dé por ciertos.</p>
+  <div class="vlist">
+    <h4>Identificación del equipo</h4>
+    <ul><li><b>V01</b> Variante adquirida</li><li><b>V02</b> Número de serie (registro interno)</li><li><b>V03</b> Código de activo y fecha de adquisición</li><li><b>V04</b> Versión de firmware instalada</li><li><b>V05</b> Idioma de la pantalla</li></ul>
+    <h4>Accesorios instalados</h4>
+    <ul><li><b>V06</b> AMS: modelo y cantidad</li><li><b>V07</b> Botón de parada de emergencia</li><li><b>V08</b> Módulo láser o de corte</li><li><b>V09</b> Vision Encoder</li><li><b>V10</b> Hotends disponibles (incluido alto flujo)</li><li><b>V11</b> Placas disponibles</li></ul>
+    <h4>Hardware y ubicación física</h4>
+    <ul><li><b>V12</b> Ubicación del interruptor</li><li><b>V13</b> Ubicación del puerto USB-A</li><li><b>V14</b> Puerto Ethernet</li><li><b>V15</b> Voltaje y potencia de la placa de características</li><li><b>V16</b> Clavija y tensión de la toma del laboratorio</li><li><b>V17</b> Sensores de llama visibles</li><li><b>V18</b> Cámaras presentes</li><li><b>V19</b> Tapa superior: se abre o se retira</li><li><b>V20</b> Etiquetas de seguridad en el equipo</li><li><b>V21</b> Ventiladores del hotend y de pieza</li></ul>
+    <h4>Firmware y menús</h4>
+    <ul><li><b>V22</b> Rutas de menú en el firmware instalado</li><li><b>V23</b> Lista de Print Calibration</li><li><b>V24</b> «Nozzle offset calibration»</li><li><b>V25</b> Duración de cada calibración</li><li><b>V26</b> XYZ Free Move</li><li><b>V27</b> Historial de impresiones en pantalla</li><li><b>V28</b> Apagado por software o solo interruptor</li><li><b>V29</b> Tiempos de arranque y de enfriamiento seguro</li><li><b>V30</b> Interruptor de Power Loss Recovery</li><li><b>V31</b> Menú Speed fuera de impresión</li></ul>
+    <h4>Bambu Studio</h4>
+    <ul><li><b>V32</b> Versión instalada</li><li><b>V33</b> Perfil «0.20mm Standard @BBL H2S»</li><li><b>V34</b> Placas seleccionables</li><li><b>V35</b> Idioma para las capturas</li><li><b>V36</b> Menús de exportar e importar perfiles</li><li><b>V37</b> First Layer Inspection</li></ul>
+    <h4>Red y seguridad informática</h4>
+    <ul><li><b>V38</b> Modo de conexión autorizado</li><li><b>V39</b> Uso de Bambu Handy</li><li><b>V40</b> Nombre institucional en la red</li><li><b>V41</b> Cuenta institucional y administrador</li><li><b>V42</b> Uso de memorias USB</li></ul>
+    <h4>Institucional</h4>
+    <ul><li><b>V43</b> Responsable y técnicos autorizados</li><li><b>V44</b> Compra de repuestos y proveedor</li><li><b>V45</b> Reporte interno de fallas</li><li><b>V46</b> Materiales aprobados</li><li><b>V47</b> Temperatura y humedad del laboratorio</li><li><b>V48</b> Horas de impresión acumuladas</li><li><b>V49</b> Fecha del último mantenimiento</li><li><b>V50</b> Uso de adhesivos en placas</li></ul>
+    <h4>Discrepancias en fuentes oficiales</h4>
+    <ul><li><b>V51</b> Frecuencia de limpieza del extrusor</li><li><b>V52</b> Criterio de la cuchilla del cortador</li><li><b>V53</b> Impresión por LAN sin memoria USB</li><li><b>V54</b> Calibraciones tras cambiar el hotend</li><li><b>V55</b> TPU y fibras en el AMS instalado</li></ul>
+    <h4>Módulo láser (opcional)</h4>
+    <ul><li><b>V56</b> Bomba de aire del kit para la H2S</li><li><b>V57</b> Ventanas laterales aptas para láser</li><li><b>V58</b> Especificaciones del módulo para la H2S</li><li><b>V59</b> Protección ocular (OD) y LSO</li><li><b>V60</b> Temperatura de operación del láser</li><li><b>V61</b> Materiales autorizados para láser</li><li><b>V62</b> Extinción y descarga de humos</li><li><b>V63</b> Voltaje del purificador de humos</li></ul>
+  </div>
+
+  <h3>Referencias y atribuciones</h3>
+  <ul class="small">
+    <li>Manual interactivo de uso, operación y mantenimiento de la Bambu Lab H2S, prototipo de la Fase 1, versión 0.2 (fuente de este resumen).</li>
+    <li>Documentación oficial de Bambu Lab: wiki de la H2S (wiki.bambulab.com), guía de códigos HMS (wiki.bambulab.com/en/hms/home) y descarga de Bambu Studio (bambulab.com/en/download/studio).</li>
+    <li>Contenido técnico, imágenes y procedimientos de origen © Bambu Lab, traducidos y adaptados para uso interno. Las imágenes de esta guía son oficiales de Bambu Lab.</li>
+    <li>Esta guía resumida no reemplaza el manual completo ni la documentación del fabricante, y no ha sido aprobada oficialmente.</li>
+  </ul>
+
+  <div class="cierre">
+    <div class="qr"><img src="img/qr-manual.svg" alt="Código QR del manual en línea"></div>
+    <div>
+      <p style="font-size:10.4pt"><b>Para consultar los procedimientos completos, imágenes y guías interactivas, abra el manual en línea.</b></p>
+      <p class="small">Allí encontrará las 40 guías paso a paso con imagen en cada paso, la galería de defectos, el asistente de diagnóstico, el calendario de mantenimiento y los videos oficiales.</p>
+      <a class="boton" href="https://sbarria1209-droid.github.io/H2S_Manual_Fase1/Manual-H2S.html">📘 Consultar el manual completo en línea</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

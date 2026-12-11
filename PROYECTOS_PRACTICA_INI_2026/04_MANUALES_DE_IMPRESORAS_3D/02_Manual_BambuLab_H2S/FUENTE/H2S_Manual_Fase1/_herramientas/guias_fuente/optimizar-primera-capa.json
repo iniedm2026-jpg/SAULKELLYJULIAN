@@ -1,0 +1,350 @@
+{
+ "id": "optimizar-primera-capa",
+ "t": "Optimizar la primera capa",
+ "cap": 16,
+ "nivel": "Intermedio",
+ "tiempo": "No indicado",
+ "fuente": "h2s/troubleshooting/first-layer-printing-optimization-guide",
+ "fuente_titulo": "H2S First-Layer Printing Optimization Guide",
+ "fuente_actualizada": "2025-09-11T02:08:35.015Z",
+ "intro": "La calidad de la primera capa influye mucho en la tasa de éxito de la impresión: una irregularidad leve no suele notarse en el modelo final, pero los problemas graves afectan la calidad de la pieza e incluso provocan fallas. En la H2S los problemas de primera capa son de dos tipos, con riesgos distintos: boquilla demasiado cerca de la cama (primera capa demasiado baja) y boquilla demasiado lejos de la cama (primera capa demasiado alta).",
+ "cuando": "Cuando la primera capa presente defectos. Además, si la impresora se trasladó, estuvo almacenada mucho tiempo o se desmontó o reemplazó la cama caliente, debe volver a ejecutar la nivelación de calibración.",
+ "herr": [
+  "Destornillador o llave (tornillo lateral negro de bloqueo de la cama caliente)",
+  "Destornilladores o llaves H2 y H1.5 (3 tornillos de bloqueo laterales de la cama caliente)",
+  "Bambu Studio (solo para la solución temporal de ajuste del eje Z)"
+ ],
+ "av": [
+  {
+   "nivel": "PRECAUCIÓN",
+   "txt": "Con la boquilla demasiado cerca de la cama, la boquilla raspa continuamente la cama caliente y puede dañar la boquilla y la placa de impresión."
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Identificar una primera capa correcta",
+   "txt": "Use este ejemplo oficial de primera capa aceptable como referencia para evaluar la suya.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02l7_49089e85-9862-4ca2-9e98-ab352e98453g.jpg",
+   "frame": null,
+   "img_desc": "Placa Bambu Textured PEI con una primera capa azul que cubre casi toda la superficie de forma plana y uniforme (ejemplo de primera capa correcta).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Reconocer los defectos menores aceptables",
+   "txt": "Los defectos menores, como pequeñas variaciones del ancho de línea o arrugas (por ejemplo, solo el 5 % de la primera capa con defectos y el 95 % restante plano), no suelen afectar la tasa de éxito. Mientras la adhesión general y la unión entre capas no se vean afectadas, no habrá un impacto significativo en la calidad final.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02l7_20996330-df7e-48cd-812a-06896eb7f4fg.jpg",
+   "frame": null,
+   "img_desc": "Primera capa azul en placa Textured PEI, plana en casi toda la superficie, con pequeñas arrugas puntuales en la zona inferior central y a la derecha (defecto menor aceptable).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Ejecutar la nivelación de calibración",
+   "txt": "Sea cual sea el problema de primera capa, ejecute primero «Auto Bed Leveling» y «High-temperature Bed Leveling» en «Settings › Calibration › Print Calibration». Si la impresora se trasladó, estuvo almacenada mucho tiempo o se desmontó o reemplazó la cama caliente, también debe volver a ejecutar esta nivelación.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02l7_49089e85-9862-4ca2-9e98-ab352e98453g.jpg",
+   "frame": null,
+   "img_desc": "Ejemplo de primera capa correcta y uniforme, resultado que se busca con la nivelación. La captura oficial de la pantalla «Print Calibration» se descartó porque muestra la opción de doble boquilla.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Activar la nivelación antes de cada impresión",
+   "txt": "Antes de imprimir, seleccione «On» en «Auto Bed Leveling» en la ventana de envío del trabajo («Send print job»). Así se hace una nivelación relativamente rápida antes de iniciar cada trabajo.",
+   "puntos": [
+    "También puede activarla en la pantalla de la impresora: «Advanced Options › Auto Bed Leveling».",
+    "La impresora guarda los datos de la nivelación previa a la impresión y los de la nivelación de calibración (Auto Bed Leveling y High-temperature Bed Leveling) y los aplica en conjunto de forma automática al imprimir."
+   ],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02l7_49089e85-9862-4ca2-9e98-ab352e98453g.jpg",
+   "frame": null,
+   "img_desc": "Ejemplo de primera capa correcta. Las capturas oficiales de «Send print job» y «Advanced Options» se descartaron porque muestran opciones de doble boquilla (Left/Right Nozzle, Nozzle Offset Calibration).",
+   "img_reutilizada": true,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Para conocer los distintos tipos de nivelación de la cama de la impresora, vea la guía correspondiente del manual (preguntas frecuentes de la H2S)."
+    }
+   ]
+  },
+  {
+   "t": "Identificar: primera capa demasiado baja en gran parte o toda la placa",
+   "txt": "La boquilla está demasiado cerca de la cama caliente en gran parte o en toda la placa. Este problema tiene estos riesgos:",
+   "puntos": [
+    "La boquilla raspa continuamente la cama caliente, lo que puede dañar la boquilla y la placa de impresión.",
+    "La pieza se adhiere en exceso a la cama: cuesta retirarla o incluso se rompe el modelo.",
+    "La extrusión de la primera capa es insuficiente y causa obstrucción (el material se acumula en la punta de la boquilla y bloquea la extrusión)."
+   ],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-2.png",
+   "frame": null,
+   "img_desc": "Primera capa azul en placa Textured PEI con estrías y rayado diagonal repartidos por gran parte de la superficie (primera capa demasiado baja).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Aflojar los tornillos de la base cerámica",
+   "txt": "Solución A: apriete los tornillos delanteros y traseros de la base cerámica. Primero afloje los 3 tornillos de fijación de la base cerámica, ubicados como se indica en la imagen.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-3.png",
+   "frame": null,
+   "img_desc": "Cabezal de la H2S sin cubierta frontal; 3 círculos rojos señalan los tornillos de fijación de la base cerámica, encima del clip de la boquilla.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Apretar los 4 tornillos traseros del conjunto calefactor",
+   "txt": "Apriete moderadamente los 4 tornillos de la parte trasera del conjunto calefactor, con un giro aproximado de 1/8 de vuelta.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-4.png",
+   "frame": null,
+   "img_desc": "Conjunto calefactor (pieza blanca) colgando bajo el cabezal; 4 círculos rojos señalan los tornillos de su parte trasera.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "PRECAUCIÓN",
+     "txt": "Si los tornillos ya están relativamente apretados, no los fuerce para no dañar la base cerámica."
+    }
+   ]
+  },
+  {
+   "t": "Reinstalar la base cerámica",
+   "txt": "Vuelva a instalar la base cerámica y apriete sus tornillos de fijación.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-3.png",
+   "frame": null,
+   "img_desc": "Ubicación de los 3 tornillos de fijación de la base cerámica (círculos rojos) que deben apretarse al reinstalarla.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Presionar la boquilla y cerrar el clip",
+   "txt": "Solución B: compruebe la instalación de la boquilla. Al instalarla, presione la boquilla hacia abajo y luego cierre el clip.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/kakou.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): una mano sostiene el cabezal y la otra asegura el hotend (etiqueta «1 | 0.4») con el clip, con la cubierta frontal retirada.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Verificar que el clip quedó bien cerrado",
+   "txt": "El clip debe cerrarse de la forma correcta para que la boquilla no quede floja.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02p5_f00881cd-2281-496b-8f98-9d67c750684g.jpg",
+   "frame": null,
+   "img_desc": "Comparación de dos fotos: izquierda «yes», clip correctamente enganchado (flechas rojas en el gancho); derecha «NO», clip mal enganchado (flechas rojas en el punto donde no encaja).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Comprobar que la boquilla no se mueve",
+   "txt": "Al terminar, mueva la boquilla con la mano para comprobar que esté firme. Si se mueve de forma evidente, el hotend no está completamente asegurado.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/sway.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): un dedo empuja la punta de la boquilla; muestra el caso de boquilla floja que se mueve.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Confirmar que la boquilla quedó firme",
+   "txt": "Con el hotend bien asegurado, la boquilla no debe moverse al empujarla.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/fastening.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): un dedo empuja la punta de la boquilla con el clip bien cerrado; caso de boquilla firme, sin holgura.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Identificar: primera capa demasiado baja en una zona",
+   "txt": "La primera capa baja en una zona suele aparecer cerca de la puerta frontal de la impresora, como en la imagen.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-5.png",
+   "frame": null,
+   "img_desc": "Primera capa azul en placa Textured PEI, correcta en general, con estrías marcadas en dos zonas de la parte delantera (inferior) de la placa.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Aflojar el tornillo lateral negro de bloqueo",
+   "txt": "Con un destornillador o una llave, afloje alrededor de 1 vuelta el tornillo lateral negro de bloqueo de la parte inferior delantera de la cama caliente. Este tornillo sirve sobre todo para reforzar la rigidez de la cama durante el transporte, pero si está demasiado apretado puede causar zonas bajas locales.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-7.png",
+   "frame": null,
+   "img_desc": "Vista inferior del soporte delantero de la cama caliente; una flecha roja curva indica el giro para aflojar el tornillo lateral negro.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Recalibrar y revisar la primera capa",
+   "txt": "Vuelva a ejecutar el procedimiento de calibración de la impresora y compruebe el resultado de la primera capa.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02l7_49089e85-9862-4ca2-9e98-ab352e98453g.jpg",
+   "frame": null,
+   "img_desc": "Ejemplo de primera capa correcta para comparar el resultado.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Retirar los 3 tornillos de bloqueo laterales",
+   "txt": "Si el problema persiste, retire con destornilladores o llaves H2 y H1.5 los 3 tornillos de bloqueo laterales de la cama caliente, ubicados como se indica en la imagen.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-8.png",
+   "frame": null,
+   "img_desc": "Vista inferior del soporte delantero de la cama caliente; 3 círculos rojos señalan el tornillo lateral negro y los 2 tornillos pequeños del soporte.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Estos 3 tornillos solo sirven para mejorar la resistencia a los impactos durante el transporte. Retirarlos durante el uso normal no afecta la calidad de impresión."
+    }
+   ]
+  },
+  {
+   "t": "Calibrar de nuevo e imprimir una prueba",
+   "txt": "Después de retirar los tornillos, vuelva a ejecutar el procedimiento de calibración y reimprima para comprobar el resultado.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02l7_49089e85-9862-4ca2-9e98-ab352e98453g.jpg",
+   "frame": null,
+   "img_desc": "Ejemplo de primera capa correcta para comparar la impresión de prueba.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Identificar: primera capa demasiado alta o rala",
+   "txt": "Una primera capa demasiado alta suele tener líneas ralas con poca adhesión, y las líneas pueden separarse al retirar la pieza. Este problema tiene estos riesgos:",
+   "puntos": [
+    "Las líneas de la capa inferior quedan ralas, lo que afecta la apariencia y la resistencia estructural.",
+    "La primera capa no se asienta bien sobre la cama y la base del modelo no se adhiere lo suficiente.",
+    "Durante la impresión, el modelo puede caerse o desplazarse y causar «espagueti» (acumulación desordenada de filamento) o grumos, con lo que la impresión falla."
+   ],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-9.png",
+   "frame": null,
+   "img_desc": "Una mano despega de la placa una primera capa azul delgada; se ve una línea donde las pasadas se separan (capa demasiado alta, poca adhesión).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Revisar la lámina de acero del limpiador",
+   "txt": "Compruebe que el limpiador de boquilla (lámina de acero duro o cepillo de silicona blando) esté limpio. Confirme además que la lámina de acero no esté doblada ni deformada: si está hundida en el centro, la boquilla no puede tocarla al limpiarse.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-10.png",
+   "frame": null,
+   "img_desc": "Borde trasero de la cama caliente; recuadro rojo en la lámina de acero del limpiador de boquilla, junto a la marca a cuadros.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Revisar el cepillo de silicona",
+   "txt": "Ubique el cepillo de silicona blando del limpiador de boquilla y compruebe que esté limpio.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-11.png",
+   "frame": null,
+   "img_desc": "Zona del conducto de purga en la parte trasera de la cámara; recuadro rojo en el cepillo de silicona del limpiador de boquilla.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Limpiar la boquilla antes de nivelar",
+   "txt": "Los residuos de material en la boquilla antes de la nivelación pueden causar errores en la altura de nivelación. Asegúrese de que la boquilla esté limpia antes de nivelar.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-12.png",
+   "frame": null,
+   "img_desc": "Cabezal de la H2S con la boquilla limpia, sin residuos, y la funda de silicona «CAUTION HOT».",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Precalentar la cama antes de imprimir",
+   "txt": "Si la primera capa sigue sin ser satisfactoria tras probar los métodos anteriores, precaliente la cama caliente a la temperatura requerida para la impresión y manténgala así de 10 a 15 minutos antes de iniciar el trabajo.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/img_v3_02l7_49089e85-9862-4ca2-9e98-ab352e98453g.jpg",
+   "frame": null,
+   "img_desc": "Ejemplo de primera capa correcta (resultado esperado).",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Nivelar manualmente la cama",
+   "txt": "Realice la nivelación manual de la cama caliente para asegurarse de que no tenga una inclinación evidente (ver la guía correspondiente del manual: nivelación manual de la cama).",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-5.png",
+   "frame": null,
+   "img_desc": "Primera capa con zonas bajas localizadas en la parte delantera, un síntoma que puede indicar desnivel de la cama.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Ajustar el desfase del eje Z en placa texturizada (solución temporal)",
+   "txt": "En Bambu Studio, busque G29.1 en «Printer Settings › Printer Start G-code» y cambie la instrucción original G29.1 Z{-0.01} por G29.1 Z{xxx}, donde xxx es el valor de ajuste. Si la primera capa está demasiado baja, puede cambiarla a Z{0}: equivale a subir la boquilla 0.01 mm respecto del valor predeterminado (con la placa texturizada, el cabezal baja 0.01 mm por defecto para lograr una primera capa uniforme).",
+   "puntos": [
+    "Rango de ajuste recomendado: placa texturizada, de -0.01 mm a 0 mm; placa lisa, de -0.01 mm a 0.01 mm.",
+    "Placa texturizada: valor predeterminado -0.01 mm; primera capa demasiado alta: -0.02 mm; primera capa demasiado baja: 0 mm.",
+    "Placa lisa: valor predeterminado 0 mm; primera capa demasiado alta: -0.01 mm; primera capa demasiado baja: 0.01 mm.",
+    "Lógica de ajuste: primera capa demasiado alta → disminuya el valor (por ejemplo, de -0.02 a -0.03); primera capa demasiado baja → aumente el valor (por ejemplo, de -0.02 a -0.01)."
+   ],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-13.png",
+   "frame": null,
+   "img_desc": "Ventana de ajustes de impresora de Bambu Studio (interfaz en chino) con el perfil «Bambu Lab H2S 0.4 nozzle», pestaña de G-code de la impresora; una flecha roja señala la línea «G29.1 Z{-0.01} ; for Textured PEI Plate» del G-code de inicio.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Este método es una solución temporal para corregir rápidamente la primera capa, pero puede crear nuevos defectos locales; por ejemplo, al corregir una zona baja, una zona que estaba bien puede quedar demasiado alta."
+    }
+   ]
+  },
+  {
+   "t": "Agregar el ajuste para placas no texturizadas",
+   "txt": "Para otros tipos de placa, como la lisa, debe agregar la instrucción {else} G29.1 Z{xxx}. Insértela en la misma posición del G-code de inicio, como se muestra en la imagen.",
+   "puntos": [],
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-14.png",
+   "frame": null,
+   "img_desc": "Misma ventana de Bambu Studio (interfaz en chino, perfil «Bambu Lab H2S 0.4 nozzle»); un recuadro rojo señala las líneas agregadas «{else}» y «G29.1 Z{0.01}» antes de «{endif}».",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Este método es una solución temporal y puede introducir nuevos defectos locales."
+    }
+   ]
+  }
+ ],
+ "verificacion": "Compare la primera capa con el ejemplo de primera capa correcta. Los defectos menores (por ejemplo, un 5 % de la superficie con pequeñas arrugas y el resto plano) no afectan el resultado si la adhesión general y la unión entre capas no se ven afectadas.",
+ "descartadas": [
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/first-layer-printing-optimization-guide/en/printcalibration-en.png",
+   "motivo": "Pantalla «Print Calibration» con «Nozzle Offset Calibration… two nozzles» (interfaz de doble boquilla)."
+  },
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/first-layer-printing-optimization-guide/en/image-6.png",
+   "motivo": "Ventana «Send print job» con «Left Nozzle / Right Nozzle» y «Nozzle Offset Calibration» (doble boquilla)."
+  },
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/first-layer-printing-optimization-guide/en/image-8.png",
+   "motivo": "Pantalla «Plate to Print» con boquillas «L: 0.4mm / R: 0.4mm» (doble boquilla)."
+  },
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/first-layer-printing-optimization-guide/en/image-7.png",
+   "motivo": "Pantalla «Advanced Options» que muestra «Nozzle Offset Calibration… two nozzles» (doble boquilla)."
+  },
+  {
+   "img": "https://public-cdn.bblmw.com/wiki/new/aether/h2s/first-layer-printing-optimization-guide/image-6.png",
+   "motivo": "Frente de la cama con la etiqueta «350 × 320 × 325 mm³» (H2D)."
+  }
+ ],
+ "dudas": [
+  "Las cuatro capturas oficiales de calibración y envío del trabajo muestran la interfaz de la H2D (doble boquilla) y se descartaron; los pasos 3 y 4 reutilizan la foto de primera capa correcta. Conviene sustituirlas por capturas de la H2S si el manual las tiene.",
+  "La foto oficial del tornillo lateral negro de bloqueo (image-6.png) muestra la cama de la H2D (350 × 320 × 325 mm³) y se descartó; se usó la vista inferior del mismo tornillo (image-7.png).",
+  "La página pide aflojar los 3 tornillos de la base cerámica y luego «reinstalar la base cerámica», pero no explica cómo retirarla ni indica si el hotend debe estar frío, ni qué herramienta usar.",
+  "La página no indica el tamaño de destornillador o llave para el tornillo lateral negro (solo «screwdriver or wrench»).",
+  "Tabla de desfase Z con incoherencias en la página: el rango recomendado para placa texturizada es de -0.01 a 0 mm, pero la tabla da -0.02 mm para «primera capa demasiado alta»; el ejemplo de lógica usa -0.02 → -0.03 / -0.01; y la captura de placa no texturizada muestra Z{0.01}, aunque el valor predeterminado de la placa lisa en la tabla es 0. Se tradujo tal cual.",
+  "Las capturas de Bambu Studio del G-code están en chino; la ruta de menú «Printer Settings › Printer Start G-code» se tomó del texto en inglés de la página.",
+  "Los 3 «tornillos de bloqueo laterales» de la imagen image-8.png parecen estar en el soporte delantero bajo la cama; la guía de nivelación manual habla de otros tornillos (2 traseros inferiores y 1 delantero). Conviene revisar que no se confundan.",
+  "La página remite a las preguntas frecuentes de la H2S (tipos de nivelación) y a la guía de nivelación manual; se sustituyó por «ver la guía correspondiente del manual».",
+  "La página termina sugiriendo abrir un ticket de soporte técnico si el problema persiste; no se incluyó como paso."
+ ]
+}

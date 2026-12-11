@@ -1,0 +1,220 @@
+{
+ "id": "precision-movimiento",
+ "t": "Calibración de precisión de movimiento",
+ "cap": 10,
+ "nivel": "Básico",
+ "tiempo": "No indicado",
+ "fuente": "h2/manual/motion-accuracy",
+ "fuente_titulo": "Motion accuracy calibration",
+ "fuente_actualizada": "2026-08-21T02:15:34.461Z",
+ "intro": "La precisión de posicionamiento del sistema de movimiento se ve afectada por desviaciones como el retraso de movimiento (holgura en la transmisión bidireccional por holguras de montaje, desgaste o deformación elástica) y la distorsión de movimiento (falta de ortogonalidad de los componentes y uniformidad del paso de los engranajes). Esta calibración avanzada corrige el posicionamiento absoluto para lograr mayor precisión, sobre todo en objetos grandes, usando la cámara del cabezal y un codificador visual. Si la impresora no sufre cambios de montaje ni daños, los resultados siguen siendo fiables durante varias semanas, sin importar el filamento ni la boquilla que use.",
+ "cuando": "En una impresora nueva, antes de usar por primera vez «Motion Accuracy Enhancement»; después de un golpe fuerte, un traslado o un desmontaje y montaje; después de ajustar los tensores de las correas; y de forma periódica, cada dos semanas.",
+ "herr": [
+  "Vision Encoder (codificador visual): limpio y con el patrón de cada cuadro claramente visible"
+ ],
+ "av": [
+  {
+   "nivel": "NOTA",
+   "txt": "Procedimiento de la documentación de la serie H2. Antes de usarlo, confirme en la pantalla de la H2S de la ACP que existe «Motion Accuracy Calibration» y que dispone del codificador visual (Vision Encoder). Si no aparecen, esta guía no aplica."
+  },
+  {
+   "nivel": "PRECAUCIÓN",
+   "txt": "El codificador visual solo sirve para la calibración de precisión de movimiento y no puede usarse para imprimir: retírelo de la cama al terminar. Guárdelo bien y mantenga los patrones de cada cuadro limpios, visibles y sin daños; de lo contrario, la calibración fallará."
+  },
+  {
+   "nivel": "PRECAUCIÓN",
+   "txt": "Antes de calibrar, asegúrese de que la cama caliente esté a temperatura ambiente. No coloque el codificador visual sobre la cama caliente a alta temperatura, para evitar errores por la dilatación térmica de la placa."
+  },
+  {
+   "nivel": "NOTA",
+   "txt": "Retire la película protectora transparente de la placa del codificador visual."
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Conocer los beneficios de la calibración",
+   "txt": "La calibración mejora la precisión de las piezas impresas. La imagen compara una regla impresa antes y después de calibrar: la impresa después tiene una graduación más precisa. Si su impresora está en buen estado, puede que no vea diferencias de precisión antes y después de calibrar; esto es normal.",
+   "puntos": [
+    "Mejora la precisión dimensional, sobre todo en objetos grandes y de formas regulares.",
+    "En piezas que se ensamblan o empalman, el montaje es mejor y las uniones quedan más ajustadas.",
+    "Mantiene constante el estado de impresión de la impresora.",
+    "Mejora la compatibilidad de montaje entre piezas impresas en distintas impresoras.",
+    "Facilita el montaje con objetos físicos estándar.",
+    "Da mayor precisión al grabado y corte láser (con el módulo láser opcional)."
+   ],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/en1/20250227-114148.jpg",
+   "frame": null,
+   "img_desc": "Comparación de una regla impresa antes y después de la calibración; dos lupas amplían la graduación y muestran marcas más precisas después de calibrar.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Revisar la cámara del cabezal y la cama",
+   "txt": "Antes de calibrar, compruebe lo siguiente:",
+   "puntos": [
+    "La cámara del cabezal funciona correctamente y no hay errores HMS, como suciedad en el lente.",
+    "No hay residuos sobre la cama caliente."
+   ],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/motion_calibration_en.png",
+   "frame": null,
+   "img_desc": "Pantalla «Motion Accuracy Calibration» de la impresora con las secciones de preparación y precauciones y el botón «Start».",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Preparar el codificador visual",
+   "txt": "Tenga a mano el Vision Encoder (codificador visual) y asegúrese de que esté limpio y de que el patrón de cada cuadro pequeño sea claramente visible.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/en1/img_v3_02ja_bff20fd1-adc2-4b0e-985d-ce9b30456ceg.png",
+   "frame": null,
+   "img_desc": "Placa del codificador visual (Vision Encoder), blanca, con una cuadrícula de pequeños patrones impresos.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Retire la película protectora transparente de la placa."
+    }
+   ]
+  },
+  {
+   "t": "Abrir la calibración en la pantalla",
+   "txt": "En la pantalla de la impresora, pulse «Calibration» › «Motion Accuracy Calibration».",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/motion_calibration_en.png",
+   "frame": null,
+   "img_desc": "Pantalla «Motion Accuracy Calibration» con las indicaciones previas («Before Start»), las precauciones y el botón «Start».",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Colocar el codificador visual en la cama",
+   "txt": "Siga las indicaciones de la pantalla: retire la placa de impresión de la cama caliente, coloque el codificador visual y asegúrese de que no haya objetos extraños sobre la placa.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/en1/image-1.png",
+   "frame": null,
+   "img_desc": "Codificador visual colocado sobre la cama caliente en lugar de la placa de impresión.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "PRECAUCIÓN",
+     "txt": "La cama debe estar a temperatura ambiente. No coloque el codificador visual sobre la cama caliente a alta temperatura, para evitar errores por dilatación térmica."
+    }
+   ]
+  },
+  {
+   "t": "Iniciar la calibración",
+   "txt": "Pulse «Start» para calibrar la impresora. Al comenzar, el cabezal va a su posición de origen, la impresora apaga la luz LED de la cámara y enciende la luz de relleno del cabezal.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/motion_calibration_en.png",
+   "frame": null,
+   "img_desc": "Pantalla «Motion Accuracy Calibration» con el botón «Start».",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Esperar el escaneo del codificador",
+   "txt": "Durante la calibración, el cabezal se mueve a distintas posiciones y escanea con su cámara el patrón único de cada cuadro del codificador visual para obtener su posición real. Al comparar la coordenada teórica de cada movimiento con la medida, la impresora calcula el error de cada punto y lo compensa para obtener coordenadas de movimiento corregidas.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/en1/img_v3_02ja_211218f9-c9ed-4115-ace5-0adb33c92d3g.png",
+   "frame": null,
+   "img_desc": "Codificador visual con una lupa que amplía varios cuadros, cada uno con un patrón distinto que la cámara identifica.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Revisar el resultado de la calibración",
+   "txt": "Al terminar con éxito, aparece el aviso correspondiente en la pantalla.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/20260128-151918.jpg",
+   "frame": null,
+   "img_desc": "Pantalla «Calibration completed!» con una cuadrícula de puntos que representa el resultado de la calibración.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Cada calibración se compara con el estado inicial sin calibrar, no con la calibración anterior. Si el estado general de la impresora no cambia mucho, los resultados de cada calibración serán básicamente los mismos."
+    }
+   ]
+  },
+  {
+   "t": "Abrir las opciones de impresión",
+   "txt": "Vaya a «Settings» › «Print Options».",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/settings-print_options_en.png",
+   "frame": null,
+   "img_desc": "Pantalla «Settings» con la opción «Print Options» señalada con un recuadro rojo.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Comprobar «Motion Accuracy Enhancement»",
+   "txt": "Tras una calibración exitosa, la impresora marca automáticamente «Motion Accuracy Enhancement» y aplica los datos de la calibración a la impresión, el corte y el grabado.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/motion_accuracy_enhancement_en.png",
+   "frame": null,
+   "img_desc": "Pantalla «Print Options» con la opción «Motion Accuracy Enhancement» señalada con un recuadro rojo.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Reconocer el aviso de falta de calibración",
+   "txt": "Si no se calibró antes, no se puede activar «Motion Accuracy Enhancement» y la pantalla muestra el aviso correspondiente.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/error_message_1_en.jpg",
+   "frame": null,
+   "img_desc": "Aviso en pantalla que indica que la impresora no tiene datos de calibración de precisión de movimiento (código «0502-4002» en la captura).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Retirar y guardar el codificador visual",
+   "txt": "Retire el codificador visual de la cama al terminar la calibración, porque no puede usarse para imprimir. Guárdelo bien, con los patrones de cada cuadro limpios, visibles y sin daños.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/en1/image-1.png",
+   "frame": null,
+   "img_desc": "Codificador visual sobre la cama caliente, que debe retirarse al terminar.",
+   "img_reutilizada": true,
+   "av": [
+    {
+     "nivel": "PRECAUCIÓN",
+     "txt": "Si los patrones se ensucian o dañan, la calibración fallará."
+    }
+   ]
+  },
+  {
+   "t": "Revisar las causas si la calibración falla",
+   "txt": "Cuando el resultado indica falla, la impresora desactiva «Motion Accuracy Enhancement». Las causas posibles son:",
+   "puntos": [
+    "La cámara del cabezal no puede capturar imágenes, por suciedad en el lente o por una avería. Revise que el lente esté limpio y si hay errores HMS relacionados con la cámara del cabezal.",
+    "Hay un tipo de placa incorrecto sobre la cama o el codificador visual está mal colocado: la impresora no lo reconoce y aparece la ventana de error correspondiente.",
+    "Algunos patrones del codificador están cubiertos o dañados por manchas, y la cámara no los reconoce.",
+    "Si el procedimiento termina y muestra «Calibration failed», la precisión de movimiento calibrada no es la esperada; puede intentarlo de nuevo."
+   ],
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/error_message_2_en.jpg",
+   "frame": null,
+   "img_desc": "Ventana de error que indica que no se detectó la placa del codificador visual (código «0c00-403d» en la captura).",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Después de la calibración, puede que el botón «Motion Accuracy Enhancement» no se pueda pulsar. Normalmente se soluciona reiniciando la impresora. Se recomienda actualizar al firmware más reciente para resolverlo por completo."
+    }
+   ]
+  }
+ ],
+ "verificacion": "Tras una calibración exitosa aparece el aviso correspondiente en la pantalla y «Motion Accuracy Enhancement» queda marcado automáticamente en «Settings › Print Options».",
+ "descartadas": [
+  {
+   "img": "https://wiki.bambulab.com/h2/manual/accuracy/calibration-en.png",
+   "motivo": "Menú «Calibration» que incluye «High-Precision Nozzle Offset Calibration» (interfaz de doble boquilla)."
+  }
+ ],
+ "dudas": [
+  "La página es genérica de la serie H2 y no menciona la H2S de forma explícita; conviene confirmar que la H2S tiene cámara en el cabezal y el menú «Motion Accuracy Calibration», y si el Vision Encoder viene incluido o se compra aparte.",
+  "La lista de causas de falla de la wiki salta del número 2 al 4 (no hay número 3); se tradujeron las cuatro causas que aparecen.",
+  "El texto dice que «Motion Accuracy Enhancement» queda marcado automáticamente, pero en la captura oficial la casilla aparece sin marcar.",
+  "La mención al corte y al grabado láser solo aplica si la H2S tiene el módulo láser opcional; se aclaró entre paréntesis.",
+  "La captura del menú «Calibration» se descartó por mostrar una opción de doble boquilla; el paso «Abrir la calibración» usa la pantalla de «Motion Accuracy Calibration». Los pasos de preparación e inicio reutilizan esa misma pantalla.",
+  "«chamber LED light» se tradujo como «luz LED de la cámara» (cámara de impresión) y «toolhead fill light» como «luz de relleno del cabezal»."
+ ]
+}

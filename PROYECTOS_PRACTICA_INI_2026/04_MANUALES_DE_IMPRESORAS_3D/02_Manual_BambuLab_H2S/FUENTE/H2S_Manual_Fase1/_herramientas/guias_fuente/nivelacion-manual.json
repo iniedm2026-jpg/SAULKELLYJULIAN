@@ -1,0 +1,393 @@
+{
+ "id": "nivelacion-manual",
+ "t": "Nivelación manual de la cama",
+ "cap": 10,
+ "nivel": "Técnico autorizado",
+ "tiempo": "No indicado",
+ "fuente": "h2s/maintenance/manual-bed-leveling",
+ "fuente_titulo": "H2S Bed Tramming",
+ "fuente_actualizada": "2025-09-15T11:33:03.777Z",
+ "intro": "La cama caliente de la H2S se calibra en fábrica y, después de seguir la guía de inicio rápido, puede imprimir directamente. Sin embargo, si la cama se vio afectada durante el transporte y la nivelación automática falla, o si debe desmontarse o reemplazarse por mantenimiento, es importante asegurarse de que quede plana mediante la nivelación manual de la cama (bed tramming).",
+ "cuando": "Solo si nota imprecisión en la nivelación de la cama o si lo solicita el servicio de atención al cliente de Bambu Lab.",
+ "herr": [
+  "Llave hexagonal H2.0 doblada a 90° (es más cómodo si puede usar una llave de trinquete)",
+  "Bloque auxiliar de nivelación manual impreso (archivo «Manual Leveling Assistant Block.3mf») o una galga metálica de nivelación",
+  "Memoria USB con el archivo «h2s_manual_bed_screws_adjust_assist.gcode» en el directorio raíz"
+ ],
+ "av": [
+  {
+   "nivel": "ADVERTENCIA",
+   "txt": "Cuando la cama empiece a bajar automáticamente, deje de girar el tornillo de inmediato y retire la llave hexagonal y la galga de nivelación para evitar cualquier choque con el cabezal en movimiento."
+  },
+  {
+   "nivel": "PRECAUCIÓN",
+   "txt": "Afloje solo los 7 tornillos de fijación de la cama caliente. No los retire por completo, porque después sería difícil volver a instalarlos."
+  }
+ ],
+ "pasos": [
+  {
+   "t": "Preparar la llave hexagonal H2.0",
+   "txt": "Consiga una llave hexagonal H2.0 doblada a 90°.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E5%86%85%E5%85%AD%E8%A7%92%E6%89%B3%E6%89%8B.jpg",
+   "frame": null,
+   "img_desc": "Llave hexagonal larga doblada a 90° (en forma de L).",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Usar una llave de trinquete (opcional)",
+   "txt": "El trabajo es más cómodo si puede usar una llave de trinquete.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E6%A3%98%E8%BD%AE.jpg",
+   "frame": null,
+   "img_desc": "Llave de trinquete con mango azul y rojo y punta hexagonal.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Imprimir el bloque auxiliar de nivelación",
+   "txt": "Imprima el bloque auxiliar de nivelación manual (archivo «Manual Leveling Assistant Block.3mf»). Esta pieza ayuda a mantener una distancia segura entre la boquilla y la placa durante la nivelación manual y evita que la boquilla raye la superficie. Si tiene una galga metálica de nivelación, puede usarla en lugar de imprimir el modelo.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E9%85%8D%E4%BB%B6.jpg",
+   "frame": null,
+   "img_desc": "Bloque auxiliar de nivelación impreso en rojo, rectangular y con un orificio en una esquina, sobre una placa texturizada.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Copiar el G-code de nivelación en la memoria USB",
+   "txt": "Descargue el archivo G-code incluido «h2s_manual_bed_screws_adjust_assist.gcode» y cópielo en el directorio raíz de la memoria USB.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/u%E7%9B%98.jpg",
+   "frame": null,
+   "img_desc": "Memoria USB insertada en el puerto USB de la esquina superior izquierda del frente de la impresora, junto a la pantalla.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Retirar la placa y limpiar la cama",
+   "txt": "Retire la placa de impresión y asegúrese de que la superficie de la cama caliente esté limpia.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/dsc04057_compressed.jpg",
+   "frame": null,
+   "img_desc": "Cama caliente de la H2S sin placa, con la superficie negra limpia; etiqueta frontal «340 × 320 × 340 mm³».",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Limpiar la boquilla",
+   "txt": "Asegúrese de que la boquilla esté limpia y sin material. Si es necesario, caliente la boquilla y límpiela.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/1.jpg",
+   "frame": null,
+   "img_desc": "Primer plano del hotend (etiqueta «1 | 0.4») con la boquilla limpia, sin restos de material.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Ubicar los tornillos laterales derechos",
+   "txt": "Debe aflojar 7 tornillos de fijación: 4 en los dos lados de la cama caliente (una vuelta completa cada uno) y 3 en la parte inferior. La imagen muestra los tornillos del lado derecho con el panel lateral retirado; en una nivelación manual normal no es necesario retirar los paneles laterales.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/热床右侧螺丝.jpg",
+   "frame": null,
+   "img_desc": "Lado derecho de la cama caliente con el panel lateral retirado; 2 círculos rojos señalan los tornillos de fijación laterales.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "PRECAUCIÓN",
+     "txt": "Afloje solo los 7 tornillos de fijación; no los retire por completo, porque después sería difícil volver a instalarlos."
+    }
+   ]
+  },
+  {
+   "t": "Ubicar los tornillos laterales izquierdos",
+   "txt": "Ubique los 2 tornillos de fijación del lado izquierdo de la cama caliente.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/热床左侧螺丝.jpg",
+   "frame": null,
+   "img_desc": "Lado izquierdo de la cama caliente con el panel lateral retirado; 2 círculos rojos señalan los tornillos de fijación laterales.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Subir la cama",
+   "txt": "Antes de aflojar los tornillos, puede subir un poco la cama caliente para evitar que estorbe el ventilador auxiliar de enfriamiento de piezas del lado izquierdo.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/dsc04057_compressed.jpg",
+   "frame": null,
+   "img_desc": "Cama caliente de la H2S sin placa, dentro de la cámara.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Aflojar el tornillo izquierdo delantero",
+   "txt": "Afloje una vuelta completa el tornillo de fijación izquierdo delantero.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/02.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): una mano introduce la llave hexagonal entre el borde izquierdo delantero de la cama y la pared lateral.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Aflojar el tornillo izquierdo trasero",
+   "txt": "Afloje una vuelta completa el tornillo de fijación izquierdo trasero.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/12.jpg",
+   "frame": null,
+   "img_desc": "Mano con la llave hexagonal larga en el espacio entre el lado izquierdo trasero de la cama y la pared lateral.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Aflojar el tornillo derecho trasero",
+   "txt": "Afloje una vuelta completa el tornillo de fijación derecho trasero.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/01.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): mano con la llave hexagonal en el lado derecho trasero de la cama, cerca del pórtico; el tornillo no se distingue con claridad.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Aflojar el tornillo derecho delantero",
+   "txt": "Afloje una vuelta completa el tornillo de fijación derecho delantero.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/4_compressed.jpg",
+   "frame": null,
+   "img_desc": "Una mano sostiene la cama mientras la otra gira la llave hexagonal en el lado derecho delantero, entre la cama y la pared lateral.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Aflojar los 2 tornillos inferiores traseros",
+   "txt": "A continuación, afloje los tornillos de fijación de la parte inferior de la cama, empezando por los 2 traseros.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/热床底部两颗螺丝-v.jpg",
+   "frame": null,
+   "img_desc": "Vista inferior de la parte trasera de la cama caliente; 2 círculos rojos señalan los tornillos de fijación inferiores.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Aflojar el tornillo inferior delantero",
+   "txt": "Afloje el tornillo de fijación inferior delantero.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/热床底部螺丝.jpg",
+   "frame": null,
+   "img_desc": "Vista inferior de la parte delantera de la cama; una flecha roja señala el tornillo inferior delantero, con un destornillador insertado.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Comprobar que la cama quedó suelta",
+   "txt": "Presione cada una de las cuatro esquinas de la cama y compruebe si rebota. Si las esquinas rebotan con normalidad, los tornillos de fijación se aflojaron correctamente.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E6%9D%BE%E5%8A%A8.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): un dedo presiona la esquina delantera derecha de la cama para comprobar que rebota.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Apretar por completo los 4 tornillos de nivelación",
+   "txt": "Apriete por completo los cuatro tornillos de nivelación de las esquinas hasta que ya no giren más.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/20250604-204026.jpg",
+   "frame": null,
+   "img_desc": "Vista superior de la cama caliente sin placa; 4 círculos rojos señalan los tornillos de nivelación de las cuatro esquinas.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "¿Por qué hay que apretarlos? Durante la nivelación manual cada tornillo de esquina se ajusta a mano. Para partir de un punto común, los cuatro tornillos de nivelación deben apretarse primero por completo (hasta el fondo). Así la distancia entre la boquilla y la cama queda al máximo y el estado inicial es el mismo en todas las esquinas."
+    }
+   ]
+  },
+  {
+   "t": "Sostener la cama mientras aprieta",
+   "txt": "Mientras aprieta, se recomienda sostener suavemente la cama y sentir si el tornillo quedó completamente apretado.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E6%8C%89%E5%8E%8B%E9%94%81%E7%B4%A7.jpg",
+   "frame": null,
+   "img_desc": "Llave hexagonal dorada en el tornillo de nivelación de la esquina delantera derecha mientras una mano sostiene la cama por debajo.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Comprobar que las esquinas ya no ceden",
+   "txt": "Después de apretar, ninguna de las cuatro esquinas de la cama debe poder presionarse: no debe haber elasticidad ni rebote.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E4%B8%8D%E8%83%BD%E5%8E%8B%E7%BC%A9.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): una mano presiona la esquina delantera derecha de la cama, que ya no cede.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Iniciar el G-code de nivelación",
+   "txt": "Inserte en el puerto USB de la impresora la memoria con el G-code de nivelación. Cuando la detecte, la pantalla mostrará la lista de archivos: seleccione el G-code de nivelación y pulse «Start Print».",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/u%E7%9B%98.jpg",
+   "frame": null,
+   "img_desc": "Memoria USB insertada en el puerto USB de la esquina superior izquierda del frente de la impresora, junto a la pantalla.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Esperar el recorrido por las esquinas",
+   "txt": "Al ejecutar el G-code, la impresora lleva todos los ejes a su posición de origen y mueve el cabezal para sondear cada una de las cuatro esquinas de la cama. El cabezal se detiene 30 segundos en cada esquina y repite el proceso durante tres rondas completas para lograr una nivelación precisa.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/20250604-204026.jpg",
+   "frame": null,
+   "img_desc": "Vista superior de la cama; los 4 círculos rojos marcan las esquinas que el cabezal visita, donde están los tornillos de nivelación.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Ajustar la esquina delantera izquierda",
+   "txt": "El cabezal se mueve primero al punto de nivelación delantero izquierdo. Introduzca una galga (por ejemplo, una lámina metálica de 2 mm, papel o el modelo impreso) entre la boquilla y la cama. Gire suavemente el tornillo de nivelación hasta que la boquilla apenas toque la galga: debe sentir una ligera resistencia al deslizarla.",
+   "puntos": [
+    "Girar el tornillo de nivelación en sentido horario baja la cama y aumenta la distancia entre la boquilla y la cama.",
+    "Girarlo en sentido antihorario sube la cama y reduce la distancia."
+   ],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/03.webp",
+   "frame": null,
+   "img_desc": "Animación (fotograma central): una mano desliza el bloque auxiliar azul bajo la boquilla del cabezal mientras la llave hexagonal está insertada verticalmente en el tornillo de la esquina; etiqueta frontal «340 × 320 × 340 mm³».",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "ADVERTENCIA",
+     "txt": "Cuando la cama empiece a bajar automáticamente, deje de girar el tornillo de inmediato y retire la llave hexagonal y la galga para evitar choques con el cabezal en movimiento."
+    }
+   ]
+  },
+  {
+   "t": "Ajustar las otras tres esquinas",
+   "txt": "Ajuste las otras tres esquinas de la misma manera, de modo que la resistencia al deslizar la galga sea igual en los cuatro puntos y la cama quede plana y pareja.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/2_compressed.jpg",
+   "frame": null,
+   "img_desc": "Una mano sostiene el bloque auxiliar azul bajo la boquilla del cabezal de la H2S; la llave hexagonal está insertada en el tornillo de nivelación de la esquina.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "ADVERTENCIA",
+     "txt": "Cuando la cama empiece a bajar automáticamente, deje de girar el tornillo de inmediato y retire la llave hexagonal y la galga para evitar choques con el cabezal en movimiento."
+    }
+   ]
+  },
+  {
+   "t": "Completar las tres rondas",
+   "txt": "El G-code hace 3 rondas de nivelación: cada punto se visita 3 veces, de modo que tendrá varias oportunidades de ajustar los tornillos con precisión. Se recomienda completar las tres rondas para obtener el resultado más preciso.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2s/maintenance/manual-bed-leveling/2_compressed.jpg",
+   "frame": null,
+   "img_desc": "Ajuste de una esquina con el bloque auxiliar azul bajo la boquilla y la llave hexagonal en el tornillo de nivelación.",
+   "img_reutilizada": true,
+   "av": []
+  },
+  {
+   "t": "Repetir si la cama sigue desnivelada",
+   "txt": "Si después de completar las tres rondas la cama sigue desnivelada, vuelva a apretar por completo los cuatro tornillos de nivelación y ejecute de nuevo el G-code de nivelación desde el principio.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/20250604-204026.jpg",
+   "frame": null,
+   "img_desc": "Vista superior de la cama; 4 círculos rojos señalan los tornillos de nivelación que deben volver a apretarse por completo.",
+   "img_reutilizada": true,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "Si tras las tres rondas la cama sigue desnivelada, vuelva a apretar los cuatro tornillos de nivelación y repita el G-code desde el principio."
+    }
+   ]
+  },
+  {
+   "t": "Apretar los tornillos laterales derechos",
+   "txt": "Al terminar los ajustes, apriete los 4 tornillos de los lados izquierdo y derecho de la cama y los 2 tornillos inferiores traseros, para que la altura de la cama no cambie en impresiones futuras. Empiece por los del lado derecho.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/热床右侧螺丝.jpg",
+   "frame": null,
+   "img_desc": "Lado derecho de la cama con el panel lateral retirado; 2 círculos rojos señalan los tornillos de fijación que deben apretarse.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "NOTA",
+     "txt": "El tornillo cercano a la puerta frontal no necesita apretarse al terminar la nivelación."
+    }
+   ]
+  },
+  {
+   "t": "Apretar los tornillos laterales izquierdos",
+   "txt": "Apriete los 2 tornillos de fijación del lado izquierdo de la cama.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/热床左侧螺丝.jpg",
+   "frame": null,
+   "img_desc": "Lado izquierdo de la cama con el panel lateral retirado; 2 círculos rojos señalan los tornillos de fijación que deben apretarse.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Apretar los 2 tornillos inferiores traseros",
+   "txt": "Apriete los 2 tornillos de la parte inferior trasera de la cama.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E7%83%AD%E5%BA%8A%E5%BA%95%E9%83%A8%E4%B8%A4%E9%A2%97%E8%9E%BA%E4%B8%9D-v.jpg",
+   "frame": null,
+   "img_desc": "Vista inferior de la parte trasera de la cama; 2 círculos rojos señalan los tornillos inferiores que deben apretarse.",
+   "img_reutilizada": false,
+   "av": []
+  },
+  {
+   "t": "Dejar flojo el tornillo inferior delantero",
+   "txt": "El tornillo inferior delantero no debe quedar apretado al terminar la nivelación: apriételo y luego aflójelo de 1/2 a 1 vuelta. Está pensado para proteger la cama durante el transporte, y mantenerlo flojo ayuda a evitar que la cama se levante demasiado en esa zona.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/%E7%83%AD%E5%BA%8A%E5%BA%95%E9%83%A8%E8%9E%BA%E4%B8%9D.jpg",
+   "frame": null,
+   "img_desc": "Vista inferior de la parte delantera de la cama; una flecha roja señala el tornillo inferior delantero, con un destornillador insertado.",
+   "img_reutilizada": false,
+   "av": [
+    {
+     "nivel": "PRECAUCIÓN",
+     "txt": "Apretar en exceso el tornillo inferior delantero puede desnivelar la superficie de la cama."
+    }
+   ]
+  },
+  {
+   "t": "Ejecutar la nivelación automática",
+   "txt": "En la pantalla de la impresora, pulse «Settings › Calibration › Print Calibration › Auto Bed Leveling» para iniciar la calibración.",
+   "puntos": [],
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/u%E7%9B%98.jpg",
+   "frame": null,
+   "img_desc": "Esquina frontal de la impresora con la pantalla táctil en la página de inicio (iconos del menú lateral visibles) y una memoria USB insertada.",
+   "img_reutilizada": true,
+   "av": []
+  }
+ ],
+ "verificacion": "Si durante la calibración «Auto Bed Leveling» no aparece ningún error ni advertencia, la nivelación fue exitosa. Si sigue habiendo problemas, contacte al equipo de servicio técnico.",
+ "descartadas": [
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/gcode%E8%BF%90%E8%A1%8Cen_(1).jpg",
+   "motivo": "Lista de archivos de la memoria USB con el G-code «H2D_manual_be…» (archivo de la H2D)."
+  },
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/gcode运行en_(2).jpg",
+   "motivo": "Pantalla con «Printer: H2D»."
+  },
+  {
+   "img": "https://wiki.bambulab.com/h2/troubleshooting/manual-bed-leveling/gcode运行en_(3).jpg",
+   "motivo": "Pantalla «Print Calibration» con «Nozzle Offset Calibration… two nozzles» (doble boquilla)."
+  }
+ ],
+ "dudas": [
+  "La página da como ejemplo de galga «una lámina metálica de 2 mm o papel»; los espesores son muy distintos. Se tradujo tal cual.",
+  "El aviso «Si después de las tres rondas la cama sigue desnivelada…» aparece en la wiki en un recuadro rojo de peligro, pero su contenido es una instrucción de procedimiento; se clasificó como NOTA y se convirtió en paso.",
+  "La frase «Next, you need to loosen the bottom screws and the three fixing screws» es ambigua; se interpretó como los 3 tornillos de fijación inferiores (2 traseros y 1 delantero), según las imágenes y el inicio del paso 3 de la wiki.",
+  "Al terminar se aprietan 4 laterales y 2 inferiores traseros; el inferior delantero se aprieta y luego se afloja de 1/2 a 1 vuelta. La nota de la wiki «no necesita apretarse» y la instrucción «apriételo y luego aflójelo» se conservaron ambas.",
+  "Varias imágenes provienen de la guía general de la serie H2 (ruta h2/troubleshooting/manual-bed-leveling); se revisaron y no muestran rasgos de la H2D. Las que sí los muestran (lista de archivos H2D y pantallas de doble boquilla) se descartaron.",
+  "Los archivos «Manual Leveling Assistant Block.3mf» y «h2s_manual_bed_screws_adjust_assist.gcode» se descargan de la wiki; el manual debería ofrecerlos localmente o indicar dónde obtenerlos.",
+  "La página no indica si hay que volver a colocar la placa de impresión antes de la nivelación automática final, ni si la impresora debe estar encendida o apagada mientras se aflojan los tornillos.",
+  "La foto del tornillo derecho trasero (01.webp) no lo señala con claridad en el fotograma central; se probaron otros fotogramas sin mejor resultado.",
+  "La captura oficial del recorrido del G-code y las de la calibración final se descartaron; esos pasos reutilizan otras fotos de la misma página."
+ ]
+}
