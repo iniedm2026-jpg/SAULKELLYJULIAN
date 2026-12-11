@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { getAccessToken } from "file:///C:/Users/FABLAB/mcp-servers/power-automate/lib.mjs";
+const [,, env, flow, run, action, out] = process.argv;
+const API = "https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple";
+const token = await getAccessToken();
+const r = await fetch(`${API}/environments/${env}/flows/${flow}/runs/${run}/actions/${action}?api-version=2016-11-01`, { headers: { Authorization: `Bearer ${token}` } });
+const a = (await r.json()).properties;
+const res = { status: a.status, code: a.code };
+if (a.inputsLink?.uri) res.inputs = JSON.parse(await (await fetch(a.inputsLink.uri)).text());
+if (a.outputsLink?.uri) res.outputs = JSON.parse(await (await fetch(a.outputsLink.uri)).text());
+fs.writeFileSync(out, JSON.stringify(res, null, 2));
+console.log(action, a.status);

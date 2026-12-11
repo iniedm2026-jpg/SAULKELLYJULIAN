@@ -1,0 +1,459 @@
+{
+  "flowId": "2ecf4dbd-8323-467c-8de4-e17fad203afd",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "TICKETS_SAA_Actualizar_Excel",
+  "state": "Started",
+  "lastModifiedTime": "2026-10-21T15:43:57.688323Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "recurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "6"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "6"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "Consultar_modelo": {
+        "runAfter": {},
+        "metadata": {
+          "operationMetadataId": "ce7d8b7a-0999-4dda-9821-0b347220683c"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "groupid": "02b16798-2d99-4045-9810-33e42e8412dd",
+            "datasetid": "985f940f-2c9f-4ad5-bc1a-4631f295fa37",
+            "specification/query": "EVALUATE 'TICKETS'",
+            "specification/serializerSettings/includeNulls": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+            "connectionName": "shared_powerbi",
+            "operationId": "ExecuteDatasetQuery"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT1M",
+            "minimumInterval": "PT1M",
+            "maximumInterval": "PT10M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Esperar_15_min": {
+        "runAfter": {
+          "Consultar_modelo": [
+            "Failed",
+            "TimedOut"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "996a1baa-3c27-481f-86ab-dfaf40c15818"
+        },
+        "type": "Wait",
+        "inputs": {
+          "interval": {
+            "count": 15,
+            "unit": "Minute"
+          }
+        }
+      },
+      "Consultar_modelo_2": {
+        "runAfter": {
+          "Esperar_15_min": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "c99b994b-fff3-4523-a746-89bfa5ba4812"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "groupid": "02b16798-2d99-4045-9810-33e42e8412dd",
+            "datasetid": "985f940f-2c9f-4ad5-bc1a-4631f295fa37",
+            "specification/query": "EVALUATE 'TICKETS'",
+            "specification/serializerSettings/includeNulls": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+            "connectionName": "shared_powerbi",
+            "operationId": "ExecuteDatasetQuery"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT1M",
+            "minimumInterval": "PT1M",
+            "maximumInterval": "PT10M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Esperar_30_min": {
+        "runAfter": {
+          "Consultar_modelo_2": [
+            "Failed",
+            "TimedOut"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "a88fc957-d259-4852-affa-a114c73249ab"
+        },
+        "type": "Wait",
+        "inputs": {
+          "interval": {
+            "count": 30,
+            "unit": "Minute"
+          }
+        }
+      },
+      "Consultar_modelo_3": {
+        "runAfter": {
+          "Esperar_30_min": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "5eaebb70-5b0b-47bf-8964-7c3266e80206"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "groupid": "02b16798-2d99-4045-9810-33e42e8412dd",
+            "datasetid": "985f940f-2c9f-4ad5-bc1a-4631f295fa37",
+            "specification/query": "EVALUATE 'TICKETS'",
+            "specification/serializerSettings/includeNulls": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+            "connectionName": "shared_powerbi",
+            "operationId": "ExecuteDatasetQuery"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT1M",
+            "minimumInterval": "PT1M",
+            "maximumInterval": "PT10M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Filas_modelo": {
+        "runAfter": {
+          "Consultar_modelo": [
+            "Succeeded",
+            "Failed",
+            "TimedOut"
+          ],
+          "Consultar_modelo_2": [
+            "Succeeded",
+            "Skipped",
+            "Failed",
+            "TimedOut"
+          ],
+          "Consultar_modelo_3": [
+            "Succeeded",
+            "Skipped"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "5c88499f-fb8f-491e-b200-52f46e920c7c"
+        },
+        "type": "Compose",
+        "inputs": "@coalesce(body('Consultar_modelo')?['results']?[0]?['tables']?[0]?['rows'], body('Consultar_modelo_2')?['results']?[0]?['tables']?[0]?['rows'], body('Consultar_modelo_3')?['results']?[0]?['tables']?[0]?['rows'], createArray())"
+      },
+      "Filas_para_Excel": {
+        "runAfter": {
+          "Filas_modelo": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "b34f8989-d9b0-4fe2-8781-d066e59d6704"
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@outputs('Filas_modelo')",
+          "select": "@createArray(item()?['TICKETS[TICKETID]'], item()?['TICKETS[DESCRIPTION]'], item()?['TICKETS[AFFECTEDPERSON]'], item()?['TICKETS[SITEID]'], item()?['TICKETS[STATUS]'], item()?['TICKETS[STATUSDATE]'], item()?['TICKETS[PMSCOFFSUMMARY]'], item()?['TICKETS[VP]'], item()?['TICKETS[ACTUALSTART]'], item()?['TICKETS[ACTUALFINISH]'], item()?['TICKETS[YEAR]'], item()?['TICKETS[APPR]'], item()?['TICKETS[QUEUED_INICIAL]'], item()?['TICKETS[INPROG]'], item()?['TICKETS[RESOLVED]'], item()?['TICKETS[QUEUED_PRIMER_APROBACION]'], item()?['TICKETS[QUEUED_SEGUNDO_APROBACION]'], item()?['TICKETS[QUEUED_TERCER_APROBACION]'])"
+        }
+      },
+      "Actualizar_TICKETS_xlsx": {
+        "runAfter": {
+          "Filas_para_Excel": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "5a33ff1b-e2df-40d3-8fde-6207ba7864e8"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "source": "sites/pancanal.sharepoint.com,66a21c7b-3057-4a55-b2c5-0c2f10cc0d02,ea64de86-2f71-42f8-bc52-cd07baa307ac",
+            "drive": "b!exyiZlcwVUqyxQwvEMwNAobeZOpxL_hCvFLNB7qjB6x9cJKjYog4Tp8jNtV-KhcH",
+            "file": "%252fTICKETS.xlsx",
+            "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMHWIULWQJISLVF3FQB5DNHF6JIG",
+            "ScriptParameters/encabezados": "[\"TICKETID\",\"DESCRIPTION\",\"AFFECTEDPERSON\",\"SITEID\",\"STATUS\",\"STATUSDATE\",\"PMSCOFFSUMMARY\",\"VP\",\"ACTUALSTART\",\"ACTUALFINISH\",\"YEAR\",\"APPR\",\"QUEUED_INICIAL\",\"INPROG\",\"RESOLVED\",\"QUEUED_PRIMER_APROBACION\",\"QUEUED_SEGUNDO_APROBACION\",\"QUEUED_TERCER_APROBACION\"]",
+            "ScriptParameters/filas": "@{string(body('Filas_para_Excel'))}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+            "connectionName": "shared_excelonlinebusiness",
+            "operationId": "RunScriptProd"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT1M",
+            "minimumInterval": "PT1M",
+            "maximumInterval": "PT10M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Esperar_Excel_15_min": {
+        "runAfter": {
+          "Actualizar_TICKETS_xlsx": [
+            "Failed",
+            "TimedOut"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "d39ba8dd-260b-4d71-8a38-14345c92f13b"
+        },
+        "type": "Wait",
+        "inputs": {
+          "interval": {
+            "count": 15,
+            "unit": "Minute"
+          }
+        }
+      },
+      "Actualizar_TICKETS_xlsx_2": {
+        "runAfter": {
+          "Esperar_Excel_15_min": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "54715252-17d4-431f-813c-1ed95ecde53f"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "source": "sites/pancanal.sharepoint.com,66a21c7b-3057-4a55-b2c5-0c2f10cc0d02,ea64de86-2f71-42f8-bc52-cd07baa307ac",
+            "drive": "b!exyiZlcwVUqyxQwvEMwNAobeZOpxL_hCvFLNB7qjB6x9cJKjYog4Tp8jNtV-KhcH",
+            "file": "%252fTICKETS.xlsx",
+            "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMHWIULWQJISLVF3FQB5DNHF6JIG",
+            "ScriptParameters/encabezados": "[\"TICKETID\",\"DESCRIPTION\",\"AFFECTEDPERSON\",\"SITEID\",\"STATUS\",\"STATUSDATE\",\"PMSCOFFSUMMARY\",\"VP\",\"ACTUALSTART\",\"ACTUALFINISH\",\"YEAR\",\"APPR\",\"QUEUED_INICIAL\",\"INPROG\",\"RESOLVED\",\"QUEUED_PRIMER_APROBACION\",\"QUEUED_SEGUNDO_APROBACION\",\"QUEUED_TERCER_APROBACION\"]",
+            "ScriptParameters/filas": "@{string(body('Filas_para_Excel'))}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+            "connectionName": "shared_excelonlinebusiness",
+            "operationId": "RunScriptProd"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT1M",
+            "minimumInterval": "PT1M",
+            "maximumInterval": "PT10M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Esperar_Excel_30_min": {
+        "runAfter": {
+          "Actualizar_TICKETS_xlsx_2": [
+            "Failed",
+            "TimedOut"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "fed61ffc-b4eb-47ed-b5a4-a14b7866ce4b"
+        },
+        "type": "Wait",
+        "inputs": {
+          "interval": {
+            "count": 30,
+            "unit": "Minute"
+          }
+        }
+      },
+      "Actualizar_TICKETS_xlsx_3": {
+        "runAfter": {
+          "Esperar_Excel_30_min": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "478596c1-e467-4407-b327-872c12786bf1"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "source": "sites/pancanal.sharepoint.com,66a21c7b-3057-4a55-b2c5-0c2f10cc0d02,ea64de86-2f71-42f8-bc52-cd07baa307ac",
+            "drive": "b!exyiZlcwVUqyxQwvEMwNAobeZOpxL_hCvFLNB7qjB6x9cJKjYog4Tp8jNtV-KhcH",
+            "file": "%252fTICKETS.xlsx",
+            "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMHWIULWQJISLVF3FQB5DNHF6JIG",
+            "ScriptParameters/encabezados": "[\"TICKETID\",\"DESCRIPTION\",\"AFFECTEDPERSON\",\"SITEID\",\"STATUS\",\"STATUSDATE\",\"PMSCOFFSUMMARY\",\"VP\",\"ACTUALSTART\",\"ACTUALFINISH\",\"YEAR\",\"APPR\",\"QUEUED_INICIAL\",\"INPROG\",\"RESOLVED\",\"QUEUED_PRIMER_APROBACION\",\"QUEUED_SEGUNDO_APROBACION\",\"QUEUED_TERCER_APROBACION\"]",
+            "ScriptParameters/filas": "@{string(body('Filas_para_Excel'))}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+            "connectionName": "shared_excelonlinebusiness",
+            "operationId": "RunScriptProd"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT1M",
+            "minimumInterval": "PT1M",
+            "maximumInterval": "PT10M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Actualizar_modelo_semantico": {
+        "runAfter": {
+          "Actualizar_TICKETS_xlsx_3": [
+            "Succeeded",
+            "Failed",
+            "Skipped",
+            "TimedOut"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "ca915d43-fba5-46a4-b49c-e57e0c0d8cb9"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "groupid": "myworkspace",
+            "datasetid": "bec3902f-048b-465a-9d25-ecf4c6a0713d"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+            "connectionName": "shared_powerbi",
+            "operationId": "RefreshDataset"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT1M",
+            "minimumInterval": "PT1M",
+            "maximumInterval": "PT10M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Todo_actualizado": {
+        "actions": {},
+        "runAfter": {
+          "Actualizar_modelo_semantico": [
+            "Succeeded",
+            "Failed",
+            "TimedOut",
+            "Skipped"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Marcar_fallo": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "e4a3f30f-8d9d-4c27-bc76-3c48d478d84e"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "ActualizacionIncompleta",
+                  "message": "@{concat('TICKETS.xlsx: ', if(or(equals(actions('Actualizar_TICKETS_xlsx')?['status'], 'Succeeded'), equals(actions('Actualizar_TICKETS_xlsx_2')?['status'], 'Succeeded'), equals(actions('Actualizar_TICKETS_xlsx_3')?['status'], 'Succeeded')), 'actualizado', 'NO actualizado'), ' | Modelo INI - DASHBOARD AF26 sbarríaF: ', if(equals(actions('Actualizar_modelo_semantico')?['status'], 'Succeeded'), 'actualización iniciada', 'NO se pudo iniciar la actualización'))}"
+                }
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@and(or(equals(actions('Actualizar_TICKETS_xlsx')?['status'], 'Succeeded'), equals(actions('Actualizar_TICKETS_xlsx_2')?['status'], 'Succeeded'), equals(actions('Actualizar_TICKETS_xlsx_3')?['status'], 'Succeeded')), equals(actions('Actualizar_modelo_semantico')?['status'], 'Succeeded'))",
+                true
+              ]
+            }
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "2ef4f2a2-05fa-4eb4-b7a8-a0f036652bd6"
+        },
+        "type": "If"
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_powerbi": {
+      "connectionName": "shared-powerbi-29bf5c83-1fd1-4fbb-b8aa-43a7843786ff",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+      "displayName": "Power BI",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5084/powerbi/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "powerbi",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_excelonlinebusiness": {
+      "connectionName": "df0114f64b134220b68d852d0c62100b",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "displayName": "Excel Online (Business)",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+      "brandColor": "#107C41",
+      "tier": "Standard",
+      "apiName": "excelonlinebusiness",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

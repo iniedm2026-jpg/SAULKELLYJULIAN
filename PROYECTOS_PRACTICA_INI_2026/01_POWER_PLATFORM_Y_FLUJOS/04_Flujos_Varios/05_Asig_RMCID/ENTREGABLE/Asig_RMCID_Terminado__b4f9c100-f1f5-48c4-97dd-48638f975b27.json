@@ -1,0 +1,318 @@
+{
+  "flowId": "b4f9c100-f1f5-48c4-97dd-48638f975b27",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "Asig_RMCID_Terminado",
+  "state": "Started",
+  "lastModifiedTime": "2026-10-23T19:09:55.1306169Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Cuando_llega_respuesta_de_asignacion": {
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "metadata": {
+          "Id::AQMkADA2MmQyNWU4LWM1ZWMtNDM1MS04N2I5LWMyZTAxNWZlY2Q2MAAuAAAD-Zsx3XSTpkiBEdgFkXaZswEAXJJrjrFrMEuKOzNw0SODlwAAAXTuOwAAAA==": "Bandeja de entrada"
+        },
+        "type": "OpenApiConnectionNotification",
+        "inputs": {
+          "parameters": {
+            "folderPath": "Id::AQMkADA2MmQyNWU4LWM1ZWMtNDM1MS04N2I5LWMyZTAxNWZlY2Q2MAAuAAAD-Zsx3XSTpkiBEdgFkXaZswEAXJJrjrFrMEuKOzNw0SODlwAAAXTuOwAAAA==",
+            "subjectFilter": "Asignación para",
+            "importance": "Any",
+            "fetchOnlyWithAttachment": false,
+            "includeAttachments": false
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "OnNewEmailV3"
+          },
+          "authentication": "@parameters('$authentication')"
+        },
+        "conditions": [
+          {
+            "expression": "@not(equals(toLower(coalesce(triggerBody()?['from'], '')), 'caejaen@pancanal.com'))"
+          }
+        ]
+      }
+    },
+    "actions": {
+      "Leer_respuesta": {
+        "runAfter": {},
+        "metadata": {
+          "operationMetadataId": "ef9cc811-5f8e-485a-9c8d-f1c5eb808cad"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages/@{triggerBody()?['id']}?$select=id,subject,from,conversationId,uniqueBody,bodyPreview,receivedDateTime",
+            "Method": "GET",
+            "ContentType": "application/json",
+            "CustomHeader1": "Prefer: outlook.body-content-type=\"text\""
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Asignacion_por_conversacion": {
+        "runAfter": {
+          "Leer_respuesta": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "000781ee-bdbc-4c7b-b312-6b3c4910bf6e"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "table": "c2cb02c7-4a40-4041-9a81-964d167df14f",
+            "$filter": "ConversacionAsignacion eq '@{body('Leer_respuesta')?['conversationId']}'",
+            "$top": 5
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Asignaciones_abiertas_del_remitente": {
+        "runAfter": {
+          "Asignacion_por_conversacion": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "95a6068e-34cb-4556-9809-1fe680abecee"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "table": "c2cb02c7-4a40-4041-9a81-964d167df14f",
+            "$filter": "CorreoAsignado eq '@{toLower(coalesce(body('Leer_respuesta')?['from']?['emailAddress']?['address'], ''))}' and Estado eq 'Asignada'",
+            "$top": 50
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Por_nombre_en_asunto": {
+        "runAfter": {
+          "Asignaciones_abiertas_del_remitente": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "2dfeae6d-1e71-4d18-afd2-326abae55074"
+        },
+        "type": "Query",
+        "inputs": {
+          "from": "@coalesce(outputs('Asignaciones_abiertas_del_remitente')?['body/value'], createArray())",
+          "where": "@and(not(empty(trim(coalesce(item()?['Nombre_Asig'], '')))), contains(toLower(coalesce(body('Leer_respuesta')?['subject'], '')), toLower(trim(item()?['Nombre_Asig']))))"
+        }
+      },
+      "Asignacion": {
+        "runAfter": {
+          "Por_nombre_en_asunto": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "4f1d19b4-aea1-4704-a673-c2cbf80c065f"
+        },
+        "type": "Compose",
+        "inputs": "@first(union(coalesce(outputs('Asignacion_por_conversacion')?['body/value'], createArray()), body('Por_nombre_en_asunto')))"
+      },
+      "Es_del_asignado_y_esta_abierta": {
+        "actions": {
+          "Clasificar_respuesta": {
+            "runAfter": {},
+            "metadata": {
+              "operationMetadataId": "f9e6f188-8eb2-4c12-af38-6b6733a71a5e",
+              "flowSystemMetadata": {
+                "portalOperationId": "aibuilderpredict_customprompt",
+                "portalOperationGroup": "aibuilder",
+                "portalOperationApiDisplayNameOverride": "AI Builder",
+                "portalOperationIconOverride": "https://content.powerapps.com/resource/makerx/static/pauto/images/designeroperations/aibuilderIcon2026.8e878397.png",
+                "portalOperationBrandColorOverride": "#0A76C4",
+                "portalOperationApiTierOverride": "Standard"
+              }
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "recordId": "2bcd7b94-50bc-4767-af4a-367c63fb5487",
+                "item/requestv2/inputText": "@{trim(coalesce(body('Leer_respuesta')?['uniqueBody']?['content'], body('Leer_respuesta')?['bodyPreview'], ''))}",
+                "item/requestv2/inputCategories": "TERMINADA (solo si la persona afirma de forma explícita que ya completó, finalizó, cerró o entregó la tarea asignada), NO_TERMINADA (cualquier otro caso: agradece o acepta la asignación, acusa recibo, dice que ya tiene o recibió la tarea o los documentos, dice enterado u ok, pregunta, pide información, dice que está trabajando en ello, que la terminará después, que no puede hacerla o habla de otro tema)",
+                "item/source": "{\"consumptionSource\":\"PowerAutomate\",\"partnerSource\":\"AIBuilder\",\"consumptionSourceVersion\":\"Flow\",\"partnerSourceVersion\":\"b4f9c100-f1f5-48c4-97dd-48638f975b27\"}"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                "connectionName": "shared_commondataserviceforapps",
+                "operationId": "aibuilderpredict_customprompt"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Indica_tarea_terminada": {
+            "actions": {
+              "Registrar_terminada": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "006ce14c-8514-4c5b-9e04-3b40c6182b11"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "c2cb02c7-4a40-4041-9a81-964d167df14f",
+                    "id": "@outputs('Asignacion')?['ID']",
+                    "item/Estado/Value": "Terminada",
+                    "item/FechaTerminado": "@body('Leer_respuesta')?['receivedDateTime']",
+                    "item/ComentarioCierre": "@{substring(trim(coalesce(body('Leer_respuesta')?['uniqueBody']?['content'], body('Leer_respuesta')?['bodyPreview'], '')), 0, min(length(trim(coalesce(body('Leer_respuesta')?['uniqueBody']?['content'], body('Leer_respuesta')?['bodyPreview'], ''))), 2000))}"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PatchItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Clasificar_respuesta": [
+                "Succeeded"
+              ]
+            },
+            "else": {
+              "actions": {}
+            },
+            "expression": {
+              "and": [
+                {
+                  "contains": [
+                    "@toUpper(coalesce(outputs('Clasificar_respuesta')?['body/responsev2/predictionOutput/text'], ''))",
+                    "TERMINADA"
+                  ]
+                },
+                {
+                  "not": {
+                    "contains": [
+                      "@toUpper(coalesce(outputs('Clasificar_respuesta')?['body/responsev2/predictionOutput/text'], ''))",
+                      "NO_TERMINADA"
+                    ]
+                  }
+                }
+              ]
+            },
+            "metadata": {
+              "operationMetadataId": "f8b0ba1b-0de4-467a-bd82-594fcbb67939"
+            },
+            "type": "If"
+          }
+        },
+        "runAfter": {
+          "Asignacion": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@empty(outputs('Asignacion'))",
+                false
+              ]
+            },
+            {
+              "equals": [
+                "@coalesce(outputs('Asignacion')?['Estado']?['Value'], 'Asignada')",
+                "Asignada"
+              ]
+            },
+            {
+              "equals": [
+                "@toLower(trim(coalesce(outputs('Asignacion')?['CorreoAsignado'], '')))",
+                "@toLower(coalesce(body('Leer_respuesta')?['from']?['emailAddress']?['address'], ''))"
+              ]
+            },
+            {
+              "not": {
+                "equals": [
+                  "@trim(coalesce(body('Leer_respuesta')?['uniqueBody']?['content'], body('Leer_respuesta')?['bodyPreview'], ''))",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "a771bc10-ba64-4d9f-a927-ce0ada606b22"
+        },
+        "type": "If"
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_office365": {
+      "connectionName": "b8301ce9583b4ed1beba2e67ee3eabc1",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+      "displayName": "Office 365 Outlook",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+      "brandColor": "#0078D4",
+      "tier": "Standard",
+      "apiName": "office365",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sharepointonline": {
+      "connectionName": "d991022512f4426b83cdc04b1f790f98",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_commondataserviceforapps": {
+      "connectionName": "shared-commondataser-1bacdf30-1c72-417f-a776-a93c97ff6bc9",
+      "source": "Embedded",
+      "impersonation": {},
+      "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "displayName": "Microsoft Dataverse",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1836/1.0.1836.5148/commondataserviceforapps/icon.png",
+      "brandColor": "",
+      "tier": "Premium",
+      "apiName": "commondataserviceforapps",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

@@ -1,0 +1,808 @@
+{
+  "flowId": "6a4f0a16-d479-4941-8118-bfa6a1b7c91f",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OBS Automatización Calendario",
+  "state": "Started",
+  "lastModifiedTime": "2026-12-01T14:31:36.5605497Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "recurrence": {
+          "frequency": "Month",
+          "interval": 1,
+          "startTime": "2026-11-28T05:00:00",
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "monthDays": [
+              28
+            ],
+            "hours": [
+              "5"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Month",
+          "interval": 1,
+          "startTime": "2026-11-28T05:00:00",
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "monthDays": [
+              28
+            ],
+            "hours": [
+              "5"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "Inicializar_mes_a_generar": {
+        "runAfter": {},
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "MesAGenerar",
+              "type": "string",
+              "value": ""
+            }
+          ]
+        },
+        "description": "Vacío = el mes siguiente. Para regenerar un mes concreto, escriba aaaa-mm (por ejemplo 2027-01)."
+      },
+      "Inicializar_nombres": {
+        "runAfter": {
+          "Inicializar_mes_a_generar": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "Nombres",
+              "type": "object",
+              "value": {}
+            }
+          ]
+        }
+      },
+      "Mes1": {
+        "runAfter": {
+          "Inicializar_nombres": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@if(empty(variables('MesAGenerar')), formatDateTime(startOfMonth(addDays(startOfMonth(convertFromUtc(utcNow(), 'SA Pacific Standard Time')), 32)), 'yyyy-MM-dd'), concat(variables('MesAGenerar'), '-01'))"
+      },
+      "Datos_mes": {
+        "runAfter": {
+          "Mes1": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": {
+          "mes": "@int(formatDateTime(outputs('Mes1'), 'MM'))",
+          "mm": "@formatDateTime(outputs('Mes1'), 'MM')",
+          "anio": "@formatDateTime(outputs('Mes1'), 'yyyy')",
+          "nombre": "@createArray('Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre')[sub(int(formatDateTime(outputs('Mes1'), 'MM')), 1)]",
+          "dias": "@dayOfMonth(addDays(startOfMonth(addDays(outputs('Mes1'), 32)), -1))",
+          "desfase": "@dayOfWeek(outputs('Mes1'))",
+          "desde": "@addDays(outputs('Mes1'), -25, 'yyyy-MM-dd')",
+          "hasta": "@addDays(outputs('Mes1'), 45, 'yyyy-MM-dd')"
+        }
+      },
+      "Geometria": {
+        "runAfter": {
+          "Datos_mes": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": {
+          "filas": "@max(5, div(add(add(outputs('Datos_mes')?['desfase'], outputs('Datos_mes')?['dias']), 6), 7))",
+          "paso": "@if(equals(max(5, div(add(add(outputs('Datos_mes')?['desfase'], outputs('Datos_mes')?['dias']), 6), 7)), 6), 151, 182)",
+          "alto": "@if(equals(max(5, div(add(add(outputs('Datos_mes')?['desfase'], outputs('Datos_mes')?['dias']), 6), 7)), 6), 138, 168)",
+          "clase": "@if(equals(max(5, div(add(add(outputs('Datos_mes')?['desfase'], outputs('Datos_mes')?['dias']), 6), 7)), 6), 'f6', 'f5')",
+          "texto_mes": "@concat(outputs('Datos_mes')?['nombre'], ' ', outputs('Datos_mes')?['anio'])",
+          "tam_mes": "@min(100, div(1480, length(concat(outputs('Datos_mes')?['nombre'], ' ', outputs('Datos_mes')?['anio']))))",
+          "archivo": "@concat('Cumpleaños INI ', outputs('Datos_mes')?['nombre'], ' ', outputs('Datos_mes')?['anio'], '.png')"
+        }
+      },
+      "Obtener_cumpleanos": {
+        "runAfter": {
+          "Geometria": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "table": "aa89fd5b-6bf2-4300-b6fa-e8fc08c2e57f",
+            "$top": 5000
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT30S",
+            "minimumInterval": "PT20S",
+            "maximumInterval": "PT5M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Cumpleanos_del_mes": {
+        "runAfter": {
+          "Obtener_cumpleanos": [
+            "Succeeded"
+          ]
+        },
+        "type": "Query",
+        "inputs": {
+          "from": "@body('Obtener_cumpleanos')?['value']",
+          "where": "@and(not(empty(item()?['FechaParaCalendario'])), equals(int(if(endsWith(coalesce(item()?['FechaParaCalendario'], '1900-01-01T05:00:00Z'), 'Z'), convertFromUtc(coalesce(item()?['FechaParaCalendario'], '1900-01-01T05:00:00Z'), 'SA Pacific Standard Time', 'MM'), formatDateTime(coalesce(item()?['FechaParaCalendario'], '1900-01-01T05:00:00Z'), 'MM'))), outputs('Datos_mes')?['mes']))"
+        }
+      },
+      "Por_persona": {
+        "foreach": "@sort(body('Cumpleanos_del_mes'), 'Title')",
+        "actions": {
+          "Nombre_ordenado": {
+            "runAfter": {},
+            "type": "Compose",
+            "inputs": "@if(contains(coalesce(items('Por_persona')?['Title'], ''), ','), concat(trim(last(split(items('Por_persona')?['Title'], ','))), ' ', trim(first(split(items('Por_persona')?['Title'], ',')))), trim(coalesce(items('Por_persona')?['Title'], '')))"
+          },
+          "Palabras": {
+            "runAfter": {
+              "Nombre_ordenado": [
+                "Succeeded"
+              ]
+            },
+            "type": "Select",
+            "inputs": {
+              "from": "@split(outputs('Nombre_ordenado'), ' ')",
+              "select": "@if(empty(item()), '', concat(toUpper(substring(item(), 0, 1)), toLower(substring(item(), 1, sub(length(item()), 1)))))"
+            }
+          },
+          "Clave_dia": {
+            "runAfter": {
+              "Palabras": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@concat('d', string(int(if(endsWith(items('Por_persona')?['FechaParaCalendario'], 'Z'), convertFromUtc(items('Por_persona')?['FechaParaCalendario'], 'SA Pacific Standard Time', 'dd'), formatDateTime(items('Por_persona')?['FechaParaCalendario'], 'dd')))))"
+          },
+          "Nombres_nuevo": {
+            "runAfter": {
+              "Clave_dia": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@setProperty(variables('Nombres'), outputs('Clave_dia'), concat(coalesce(variables('Nombres')?[outputs('Clave_dia')], ''), '<div>', replace(replace(trim(join(body('Palabras'), ' ')), '  ', ' '), '&', '&amp;'), '</div>'))"
+          },
+          "Guardar_nombres": {
+            "runAfter": {
+              "Nombres_nuevo": [
+                "Succeeded"
+              ]
+            },
+            "type": "SetVariable",
+            "inputs": {
+              "name": "Nombres",
+              "value": "@outputs('Nombres_nuevo')"
+            }
+          }
+        },
+        "runAfter": {
+          "Cumpleanos_del_mes": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      },
+      "Obtener_feriados": {
+        "runAfter": {
+          "Por_persona": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/TestTeam",
+            "table": "8b058874-06cc-490e-acc1-05fa8658cfc6",
+            "$top": 500,
+            "$filter": "Fecha ge '@{outputs('Datos_mes')?['desde']}' and Fecha le '@{outputs('Datos_mes')?['hasta']}'"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT30S",
+            "minimumInterval": "PT20S",
+            "maximumInterval": "PT5M"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Fechas_feriados": {
+        "runAfter": {
+          "Obtener_feriados": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@body('Obtener_feriados')?['value']",
+          "select": "@if(endsWith(coalesce(item()?['Fecha'], '1900-01-01T05:00:00Z'), 'Z'), convertFromUtc(coalesce(item()?['Fecha'], '1900-01-01T05:00:00Z'), 'SA Pacific Standard Time', 'yyyy-MM-dd'), formatDateTime(coalesce(item()?['Fecha'], '1900-01-01T05:00:00Z'), 'yyyy-MM-dd'))"
+        }
+      },
+      "Feriados_texto": {
+        "runAfter": {
+          "Fechas_feriados": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@concat('|', join(body('Fechas_feriados'), '|'), '|')"
+      },
+      "Lunes_de_pago": {
+        "runAfter": {
+          "Feriados_texto": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@range(0, 6)",
+          "select": "@addDays('2025-02-03T00:00:00Z', mul(14, add(div(div(sub(ticks(addDays(outputs('Mes1'), -20)), ticks('2025-02-03T00:00:00Z')), 864000000000), 14), item())), 'yyyy-MM-dd')"
+        }
+      },
+      "Dias_de_pago": {
+        "runAfter": {
+          "Lunes_de_pago": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@body('Lunes_de_pago')",
+          "select": "@if(not(contains(outputs('Feriados_texto'), concat('|', item(), '|'))), item(), if(not(contains(outputs('Feriados_texto'), concat('|', addDays(item(), -3, 'yyyy-MM-dd'), '|'))), addDays(item(), -3, 'yyyy-MM-dd'), if(not(contains(outputs('Feriados_texto'), concat('|', addDays(item(), -4, 'yyyy-MM-dd'), '|'))), addDays(item(), -4, 'yyyy-MM-dd'), addDays(item(), -5, 'yyyy-MM-dd'))))"
+        },
+        "description": "Pago: lunes cada 14 días desde el 2025-02-03; si es feriado, el día hábil anterior."
+      },
+      "Pagos_texto": {
+        "runAfter": {
+          "Dias_de_pago": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@concat('|', join(body('Dias_de_pago'), '|'), '|')"
+      },
+      "Dias_celda": {
+        "runAfter": {
+          "Pagos_texto": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@range(0, mul(7, outputs('Geometria')?['filas']))",
+          "select": {
+            "d": "@sub(add(item(), 1), outputs('Datos_mes')?['desfase'])",
+            "valido": "@and(greaterOrEquals(sub(add(item(), 1), outputs('Datos_mes')?['desfase']), 1), lessOrEquals(sub(add(item(), 1), outputs('Datos_mes')?['desfase']), outputs('Datos_mes')?['dias']))",
+            "col": "@mod(item(), 7)",
+            "fila": "@div(item(), 7)",
+            "fecha": "@addDays(outputs('Mes1'), sub(item(), outputs('Datos_mes')?['desfase']), 'yyyy-MM-dd')"
+          }
+        }
+      },
+      "Celdas": {
+        "runAfter": {
+          "Dias_celda": [
+            "Succeeded"
+          ]
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@body('Dias_celda')",
+          "select": "@concat('<div class=\"cel ', if(not(item()?['valido']), 'vac', if(contains(outputs('Feriados_texto'), concat('|', item()?['fecha'], '|')), 'fer', if(contains(outputs('Pagos_texto'), concat('|', item()?['fecha'], '|')), 'pag', if(equals(item()?['col'], 5), 'opc', '')))), ' n', string(min(4, sub(length(split(if(item()?['valido'], coalesce(variables('Nombres')?[concat('d', string(item()?['d']))], ''), ''), '<div>')), 1))), '\" style=\"left:', string(add(268, mul(item()?['col'], 191))), 'px;top:', string(add(176, mul(item()?['fila'], outputs('Geometria')?['paso']))), 'px;height:', string(outputs('Geometria')?['alto']), 'px\"><div class=\"fondo\"></div>', if(item()?['valido'], concat('<div class=\"num\">', string(item()?['d']), '</div><div class=\"nom\">', if(item()?['valido'], coalesce(variables('Nombres')?[concat('d', string(item()?['d']))], ''), ''), '</div>'), ''), '</div>')"
+        }
+      },
+      "Archivos_adornos": {
+        "runAfter": {
+          "Celdas": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/GetFolderByServerRelativeUrl('/sites/CumpleaosdivisionINI/Shared Documents/Calendarios OBS/Adornos')/Files?$select=Name",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Nombres_adornos": {
+        "runAfter": {
+          "Archivos_adornos": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "type": "Compose",
+        "inputs": {
+          "derecha": "@if(contains(string(body('Archivos_adornos')), concat('\"', concat('Adornos ', outputs('Datos_mes')?['mm'], '.png'), '\"')), concat('Adornos ', outputs('Datos_mes')?['mm'], '.png'), if(contains(string(body('Archivos_adornos')), '\"Adornos general.png\"'), 'Adornos general.png', ''))",
+          "barra": "@if(contains(string(body('Archivos_adornos')), concat('\"', concat('Adornos ', outputs('Datos_mes')?['mm'], ' barra.png'), '\"')), concat('Adornos ', outputs('Datos_mes')?['mm'], ' barra.png'), '')"
+        },
+        "description": "Franja derecha: «Adornos MM.png» o, si no existe, «Adornos general.png» (646×1800 px). Sobre la barra: «Adornos MM barra.png» (270×280 px), opcional."
+      },
+      "Hay_adorno_derecha": {
+        "actions": {
+          "Leer_adorno_derecha": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+                "path": "@{concat('/Shared Documents/Calendarios OBS/Adornos/', outputs('Nombres_adornos')?['derecha'])}",
+                "inferContentType": false
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "GetFileContentByPath"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Nombres_adornos": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "not": {
+            "equals": [
+              "@outputs('Nombres_adornos')?['derecha']",
+              ""
+            ]
+          }
+        },
+        "type": "If"
+      },
+      "Hay_adorno_barra": {
+        "actions": {
+          "Leer_adorno_barra": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+                "path": "@{concat('/Shared Documents/Calendarios OBS/Adornos/', outputs('Nombres_adornos')?['barra'])}",
+                "inferContentType": false
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "GetFileContentByPath"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Hay_adorno_derecha": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "not": {
+            "equals": [
+              "@outputs('Nombres_adornos')?['barra']",
+              ""
+            ]
+          }
+        },
+        "type": "If"
+      },
+      "Adorno_html": {
+        "runAfter": {
+          "Hay_adorno_barra": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@concat(if(equals(actions('Leer_adorno_derecha')?['status'], 'Succeeded'), concat('<img class=\"ad-der\" src=\"data:image/png;base64,', actions('Leer_adorno_derecha')?['outputs']?['body']?['$content'], '\">'), ''), if(equals(actions('Leer_adorno_barra')?['status'], 'Succeeded'), concat('<img class=\"ad-bar\" src=\"data:image/png;base64,', actions('Leer_adorno_barra')?['outputs']?['body']?['$content'], '\">'), ''))"
+      },
+      "Html": {
+        "runAfter": {
+          "Adorno_html": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>Cumpleaños INI</title><style>@page { size: 5120px 2880px; margin: 0; }\nhtml, body { margin: 0; padding: 0; background: #ffffff; }\n#c { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; transform: scale(2.6666667); transform-origin: 0 0;\n  font-family: \"Open Sans\", Calibri, Arial, sans-serif; }\n.titulo { position: absolute; left: 268px; width: 1250px; top: 4px; text-align: center; font-family: Calibri, \"Open Sans\", Arial, sans-serif;\n  font-weight: bold; font-size: 49px; color: #0E3D67; }\n.barra { position: absolute; left: 23px; top: 57px; width: 211px; height: 993px; background: #0E3D67; border-radius: 12px; }\n.mes { position: absolute; left: 23px; top: 57px; width: 211px; height: 993px; display: flex; align-items: center; justify-content: center; }\n.mes span { display: block; transform: rotate(-90deg); white-space: nowrap; color: #ffffff; line-height: 1; font-family: \"Open Sans\", Arial, sans-serif; }\n.dia { position: absolute; top: 73px; width: 180px; height: 68px; border-radius: 12px; background: #0F395F; color: #ffffff; text-align: center;\n  font-family: Calibri, \"Open Sans\", Arial, sans-serif; font-weight: bold; font-size: 27px; line-height: 68px; }\n.dia.dom { background: #A6A6A6; }\n.cel { position: absolute; width: 180px; }\n.cel .fondo { position: absolute; left: 0; top: 0; right: 0; bottom: 0; box-sizing: border-box; border: 1.3px solid #4E6478; border-radius: 12px; }\n.cel.pag .fondo { background: #567894; border-color: #567894; }\n.cel.fer .fondo { background: #C00000; border-color: #C00000; }\n.cel.opc .fondo { background: #A2C6E6; border-color: #7F9DB9; }\n.cel .num { position: absolute; left: 17px; top: 10px; font-size: 28px; color: #1B3A5C; }\n.cel .nom { position: absolute; left: 4px; right: 4px; top: 42px; bottom: 22px; display: flex; flex-direction: column; justify-content: center;\n  align-items: center; text-align: center; font-size: 21px; line-height: 1.2; color: #262626; }\n.cel .nom div { margin: 1px 0; }\n.cel.n3 .nom { font-size: 18px; } .cel.n4 .nom { font-size: 15.5px; line-height: 1.12; }\n.f6 .cel .nom { top: 38px; bottom: 8px; font-size: 19px; } .f6 .cel.n3 .nom { font-size: 16px; } .f6 .cel.n4 .nom { font-size: 14px; }\n.cel.pag .num, .cel.pag .nom, .cel.fer .num, .cel.fer .nom { color: #ffffff; }\n.globos { position: absolute; left: 0; top: 0; }\n.leyenda { position: absolute; left: 1645px; top: 948px; font-size: 20px; color: #262626; }\n.leyenda div { height: 39px; line-height: 30px; }\n.leyenda span { display: inline-block; width: 30px; height: 30px; border-radius: 5px; vertical-align: top; margin-right: 12px; }\n.ad-der { position: absolute; left: 1597px; top: 0; width: 323px; height: 900px; }\n.ad-bar { position: absolute; left: 70px; top: 10px; width: 135px; height: 140px; }</style></head><body><div id=\"c\" class=\"@{outputs('Geometria')?['clase']}\"><div class=\"titulo\">Cumpleaños de la División de Ingeniería</div><div class=\"barra\"></div><div class=\"mes\"><span style=\"font-size:@{outputs('Geometria')?['tam_mes']}px\">@{outputs('Geometria')?['texto_mes']}</span></div><div class=\"dia dom\" style=\"left:268px\">Domingo</div><div class=\"dia\" style=\"left:459px\">Lunes</div><div class=\"dia\" style=\"left:650px\">Martes</div><div class=\"dia\" style=\"left:841px\">Miércoles</div><div class=\"dia\" style=\"left:1032px\">Jueves</div><div class=\"dia\" style=\"left:1223px\">Viernes</div><div class=\"dia\" style=\"left:1414px\">Sábado</div><svg class=\"globos\" width=\"1920\" height=\"1080\" viewBox=\"0 0 1920 1080\"><path d=\"M745 640 q-10 15 0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30\" fill=\"none\" stroke=\"#D9D9D9\" stroke-width=\"6\"/><path d=\"M1078 660 q-10 15 0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30\" fill=\"none\" stroke=\"#BBCAD7\" stroke-width=\"6\"/><path d=\"M917 787 q-10 15 0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30 t0 30\" fill=\"none\" stroke=\"#EDB5B5\" stroke-width=\"6\"/><circle cx=\"740\" cy=\"460\" r=\"150\" fill=\"#D9D9D9\"/><path d=\"M745 612 l-14 28 h28 z\" fill=\"#D9D9D9\"/><circle cx=\"1085\" cy=\"490\" r=\"137\" fill=\"#BBCAD7\"/><path d=\"M1078 626 l-33 34 h66 z\" fill=\"#BBCAD7\"/><circle cx=\"917\" cy=\"640\" r=\"107\" fill=\"#EDB5B5\"/><path d=\"M917 745 l-33 42 h66 z\" fill=\"#EDB5B5\"/></svg>@{join(body('Celdas'), '')}<div class=\"leyenda\"><div><span style=\"background:#567894\"></span>Día de pago</div><div><span style=\"background:#C00000\"></span>Día feriado</div><div><span style=\"background:#A2C6E6;border:1px solid #7F9DB9;box-sizing:border-box\"></span>Día opcional</div></div>@{outputs('Adorno_html')}</div></body></html>"
+      },
+      "Html_a_zip": {
+        "runAfter": {
+          "Html": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT30S",
+            "minimumInterval": "PT20S",
+            "maximumInterval": "PT5M"
+          },
+          "parameters": {
+            "source": "sites/pancanal.sharepoint.com,958fd4c5-f244-4af4-8724-92c90c061583,d6f2ad4d-5bb3-4c05-a3bf-b7c9e2e819e1",
+            "drive": "b!xdSPlUTy9EqHJJLJDAYVg02t8tazWwVMo7-3yeLoGeEMx9oW7kagRZ3xSV1gxQUW",
+            "file": "016BTY2DEGWSKR7LEIHZBZVWJ3RR2UEYML",
+            "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMDBFJLRQZPONJBZV6ZFDWUYTWIJ",
+            "ScriptParameters/htmlBase64": "@base64(outputs('Html'))"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+            "connectionName": "shared_excelonlinebusiness",
+            "operationId": "RunScriptProd"
+          },
+          "authentication": "@parameters('$authentication')"
+        },
+        "description": "Office Script CrearZipHtml (el mismo de OPPSconsolidadoPDF) sobre /Plantillas/OPPSzip.xlsx del sitio OPPS."
+      },
+      "Html_a_pdf": {
+        "runAfter": {
+          "Html_a_zip": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT30S",
+            "minimumInterval": "PT20S",
+            "maximumInterval": "PT5M"
+          },
+          "parameters": {
+            "pageSize": "Default",
+            "inputFileName": "calendario.zip",
+            "includeHeaderFooter": false,
+            "x-region-value": "-ue1",
+            "InputFile0/body": "@json(concat('{\"$content-type\":\"application/zip\",\"$content\":\"', body('Html_a_zip')?['result'], '\"}'))"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_adobepdftools",
+            "connectionName": "shared_adobepdftools",
+            "operationId": "CreatePDFFromStaticHtml"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Pdf_a_png": {
+        "runAfter": {
+          "Html_a_pdf": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 4,
+            "interval": "PT30S",
+            "minimumInterval": "PT20S",
+            "maximumInterval": "PT5M"
+          },
+          "parameters": {
+            "inputFileName": "calendario.pdf",
+            "targetFormat": "PNG",
+            "x-region-value": "-ue1",
+            "InputFile0/body": "@body('Html_a_pdf')?['fileContent']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_adobepdftools",
+            "connectionName": "shared_adobepdftools",
+            "operationId": "ExportPDFToImage"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Guardar_zip_temporal": {
+        "runAfter": {
+          "Pdf_a_png": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "folderPath": "/Shared Documents/Calendarios OBS/_temporal",
+            "name": "@{concat('calendario_', utcNow('yyyyMMddHHmmss'), '.zip')}",
+            "body": "@body('Pdf_a_png')?['fileContent']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "CreateFile"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Extraer_png": {
+        "runAfter": {
+          "Guardar_zip_temporal": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "source": "@outputs('Guardar_zip_temporal')?['body/Path']",
+            "destination": "@{concat('/Shared Documents/Calendarios OBS/_temporal/', utcNow('yyyyMMddHHmmss'))}",
+            "overwrite": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "ExtractFolderV2"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Png_extraido": {
+        "runAfter": {
+          "Extraer_png": [
+            "Succeeded"
+          ]
+        },
+        "type": "Query",
+        "inputs": {
+          "from": "@body('Extraer_png')",
+          "where": "@endsWith(toLower(coalesce(item()?['Name'], '')), '.png')"
+        }
+      },
+      "Leer_png": {
+        "runAfter": {
+          "Png_extraido": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "id": "@first(body('Png_extraido'))?['Id']",
+            "inferContentType": false
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetFileContent"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Guardar_png": {
+        "runAfter": {
+          "Leer_png": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "folderPath": "/Shared Documents/Calendarios OBS",
+            "name": "@{outputs('Geometria')?['archivo']}",
+            "body": "@body('Leer_png')"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "CreateFile"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Borrar_temporales": {
+        "runAfter": {
+          "Guardar_png": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "parameters/method": "POST",
+            "parameters/uri": "_api/web/GetFolderByServerRelativeUrl('/sites/CumpleaosdivisionINI/Shared Documents/Calendarios OBS/_temporal')/recycle()",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        },
+        "description": "Manda a la papelera la carpeta _temporal (zip de Adobe y PNG extraído)."
+      },
+      "Verificar_png": {
+        "runAfter": {
+          "Borrar_temporales": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI",
+            "path": "@outputs('Guardar_png')?['body/Path']",
+            "inferContentType": false
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetFileContentByPath"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Png_valido": {
+        "actions": {
+          "Resultado_calendario": {
+            "runAfter": {},
+            "type": "Compose",
+            "inputs": {
+              "archivo": "@concat('https://pancanal.sharepoint.com/sites/CumpleaosdivisionINI', outputs('Guardar_png')?['body/Path'])",
+              "bytes": "@outputs('Guardar_png')?['body/Size']",
+              "mes": "@outputs('Geometria')?['texto_mes']"
+            }
+          }
+        },
+        "runAfter": {
+          "Verificar_png": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Imagen_no_valida": {
+              "runAfter": {},
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "PNG_NO_VALIDO",
+                  "message": "@{concat('La imagen guardada no es un PNG de 3840x2160: ', outputs('Guardar_png')?['body/Path'])}"
+                }
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "startsWith": [
+                "@coalesce(body('Verificar_png')?['$content'], '')",
+                "iVBORw0KGgoAAAANSUhEUgAADwAAAAhw"
+              ]
+            },
+            {
+              "greater": [
+                "@length(coalesce(body('Verificar_png')?['$content'], ''))",
+                150000
+              ]
+            }
+          ]
+        },
+        "type": "If",
+        "description": "La imagen guardada debe ser un PNG de 3840×2160 (4K)."
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "d991022512f4426b83cdc04b1f790f98",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_excelonlinebusiness": {
+      "connectionName": "df0114f64b134220b68d852d0c62100b",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "displayName": "Excel Online (Business)",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+      "brandColor": "#107C41",
+      "tier": "Standard",
+      "apiName": "excelonlinebusiness",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_adobepdftools": {
+      "connectionName": "shared-adobepdftools-adad3d28-c233-4055-8b03-778077d2d5c8",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_adobepdftools",
+      "displayName": "Adobe PDF Services",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1822/1.0.1822.4888/adobepdftools/icon.png",
+      "brandColor": "#B30B00",
+      "tier": "Premium",
+      "apiName": "adobepdftools",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

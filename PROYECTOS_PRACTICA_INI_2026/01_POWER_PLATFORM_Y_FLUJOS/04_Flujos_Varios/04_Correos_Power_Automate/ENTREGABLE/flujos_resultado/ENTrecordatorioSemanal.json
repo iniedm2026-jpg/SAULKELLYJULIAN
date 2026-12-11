@@ -1,0 +1,209 @@
+{
+  "flowId": "ebed5a33-96b5-4bfe-8336-04e50f64a553",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTrecordatorioSemanal",
+  "state": "Started",
+  "lastModifiedTime": "2026-11-20T12:12:31.0334454Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrencia_diaria": {
+        "recurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "7"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "7"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "Obtener_pendientes": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTentregables",
+            "$filter": "Estado ne 'Completado' and Estado ne 'Anulado'",
+            "$top": 5000
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Para_cada_entregable": {
+        "foreach": "@outputs('Obtener_pendientes')?['body/value']",
+        "actions": {
+          "Dias_en_estado": {
+            "runAfter": {},
+            "type": "Compose",
+            "inputs": "@div(sub(ticks(concat(formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyy-MM-dd'), 'T00:00:00Z')), ticks(concat(formatDateTime(convertFromUtc(coalesce(items('Para_cada_entregable')?['FechaEstado'], items('Para_cada_entregable')?['Modified']), 'SA Pacific Standard Time'), 'yyyy-MM-dd'), 'T00:00:00Z'))), 864000000000)"
+          },
+          "Destinatarios": {
+            "runAfter": {
+              "Dias_en_estado": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@split(toLower(coalesce(items('Para_cada_entregable')?['ResponsableActualEmails'], '')), ';')",
+              "where": "@not(empty(item()))"
+            }
+          },
+          "Toca_recordatorio": {
+            "actions": {
+              "Copia": {
+                "runAfter": {},
+                "type": "Query",
+                "inputs": {
+                  "from": "@createArray(toLower(coalesce(items('Para_cada_entregable')?['SupervisorEmail'], '')))",
+                  "where": "@and(not(empty(item())), not(contains(body('Destinatarios'), item())))"
+                }
+              },
+              "Enviar_recordatorio": {
+                "runAfter": {
+                  "Copia": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "request/to": "@join(body('Destinatarios'), ';')",
+                    "request/cc": "@if(equals(length(body('Copia')), 0), '', join(body('Copia'), ';'))",
+                    "request/subject": "[Entregables] Recordatorio semanal - @{items('Para_cada_entregable')?['Codigo']} - @{items('Para_cada_entregable')?['Title']}",
+                    "request/text": "<table style=\"width:100%;border-collapse:collapse;margin:10px 0;\"><tbody><tr><td style=\"background-color:#DEECF9;border-left:6px solid #0F6CBD;padding:12px;\"><strong>Recordatorio semanal.</strong><br>El entregable <strong>@{items('Para_cada_entregable')?['Codigo']} - @{items('Para_cada_entregable')?['Title']}</strong> lleva <strong>@{div(outputs('Dias_en_estado'), 7)} semana(s)</strong> en estado <strong>@{items('Para_cada_entregable')?['Estado']?['Value']}</strong>@{if(and(equals(items('Para_cada_entregable')?['NivelRevision']?['Value'], 'Gerencia'), or(equals(items('Para_cada_entregable')?['Estado']?['Value'], 'Pendiente de revisión'), equals(items('Para_cada_entregable')?['Estado']?['Value'], 'En revisión'))), ' (gerencia)', '')}. Tiene una acción pendiente: @{if(or(equals(items('Para_cada_entregable')?['Estado']?['Value'], 'Pendiente de revisión'), equals(items('Para_cada_entregable')?['Estado']?['Value'], 'En revisión')), 'revisarlo y aprobarlo o devolverlo con observaciones', 'completar la edición y enviarlo a revisión')}.</td></tr></tbody></table><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Movimiento</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Detalle</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Último envío por</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(items('Para_cada_entregable')?['EnviadoPorNombre'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Debe actuar</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{coalesce(items('Para_cada_entregable')?['ResponsableActualNombres'], '—')}</strong></td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Último motivo / comentario</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(items('Para_cada_entregable')?['ComentarioEstado'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Desde</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{formatDateTime(convertFromUtc(coalesce(items('Para_cada_entregable')?['FechaEstado'], items('Para_cada_entregable')?['Modified']), 'SA Pacific Standard Time'), 'dd/MM/yyyy HH:mm')}</td></tr></tbody></table><br><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Información general</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Detalle</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Código</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{items('Para_cada_entregable')?['Codigo']}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Nombre</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{items('Para_cada_entregable')?['Title']}</strong></td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Categoría</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(items('Para_cada_entregable')?['Categoria']?['Value'], '')} (@{coalesce(items('Para_cada_entregable')?['Sigla'], '')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Proyecto</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(items('Para_cada_entregable')?['Proyecto'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Descripción</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(items('Para_cada_entregable')?['Descripcion'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Versión vigente</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">V@{items('Para_cada_entregable')?['VersionActual']} - <a href=\"@{items('Para_cada_entregable')?['ArchivoURL']}\">@{items('Para_cada_entregable')?['ArchivoNombre']}</a></td></tr></tbody></table><br><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Participantes</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Persona</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Ingeniero responsable</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{items('Para_cada_entregable')?['EncargadoNombre']} (@{coalesce(items('Para_cada_entregable')?['EncargadoSeccion']?['Value'], '—')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Supervisor</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(items('Para_cada_entregable')?['SupervisorNombre'], '—')} (@{coalesce(items('Para_cada_entregable')?['SupervisorSeccion']?['Value'], '—')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Editores</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(coalesce(items('Para_cada_entregable')?['EditoresNombres'], '')), '—', items('Para_cada_entregable')?['EditoresNombres'])}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Gerente</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(coalesce(items('Para_cada_entregable')?['GerenteNombre'], '')), '—', concat(items('Para_cada_entregable')?['GerenteNombre'], ' (', coalesce(items('Para_cada_entregable')?['GerenteSeccion']?['Value'], '—'), ')'))}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Debe actuar ahora</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{if(empty(coalesce(items('Para_cada_entregable')?['ResponsableActualNombres'], '')), '—', items('Para_cada_entregable')?['ResponsableActualNombres'])}</strong></td></tr></tbody></table><p style=\"margin-top:18px;\">Ingrese a la aplicación <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/3d28b61a-4e7b-4830-a461-8f3e474c3913?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef\">Gestión de Entregables</a> para ver el detalle, las versiones y los comentarios.</p><p style=\"color:#605e5c;font-size:12px;\">Mensaje automático de Gestión de Entregables. No responda este correo.</p>"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+                    "connectionName": "shared_sendmail",
+                    "operationId": "SendEmailV3"
+                  },
+                  "authentication": "@parameters('$authentication')",
+                  "retryPolicy": {
+                    "type": "fixed",
+                    "count": 10,
+                    "interval": "PT1M"
+                  }
+                }
+              }
+            },
+            "runAfter": {
+              "Destinatarios": [
+                "Succeeded"
+              ]
+            },
+            "else": {
+              "actions": {}
+            },
+            "expression": {
+              "and": [
+                {
+                  "greater": [
+                    "@outputs('Dias_en_estado')",
+                    0
+                  ]
+                },
+                {
+                  "equals": [
+                    "@mod(outputs('Dias_en_estado'), 7)",
+                    0
+                  ]
+                },
+                {
+                  "greater": [
+                    "@length(body('Destinatarios'))",
+                    0
+                  ]
+                }
+              ]
+            },
+            "type": "If"
+          }
+        },
+        "runAfter": {
+          "Obtener_pendientes": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_office365": {
+      "connectionName": "shared-office365-0d4a2010-a089-4867-bc2d-61ce4e1a67bd",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+      "displayName": "Office 365 Outlook",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+      "brandColor": "#0078D4",
+      "tier": "Standard",
+      "apiName": "office365",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sendmail": {
+      "connectionName": "shared-sendmail-160a2b09-d910-4472-b5d9-472b88617019",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+      "displayName": "Mail",
+      "tier": "Standard",
+      "apiName": "sendmail",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

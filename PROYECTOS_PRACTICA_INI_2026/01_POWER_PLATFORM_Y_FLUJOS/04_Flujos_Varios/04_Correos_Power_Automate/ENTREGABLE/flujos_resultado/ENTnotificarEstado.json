@@ -1,0 +1,340 @@
+{
+  "flowId": "4ef9434a-b652-401b-874a-f7c8645c02e7",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "ENTnotificarEstado",
+  "state": "Started",
+  "lastModifiedTime": "2026-11-20T12:11:53.585596Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_an_item_is_created_or_modified": {
+        "recurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Minute",
+          "interval": 1
+        },
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTentregables"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetOnUpdatedItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Obtener_cambios": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+            "table": "ENTentregables",
+            "id": "@triggerBody()?['ID']",
+            "since": "@triggerOutputs()?['body/{TriggerWindowStartToken}']",
+            "until": "@triggerOutputs()?['body/{TriggerWindowEndToken}']",
+            "includeDrafts": false
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItemChanges"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Condicion_cambio_de_estado": {
+        "actions": {
+          "Obtener_versiones": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/ENTgestionEntregables",
+                "parameters/method": "GET",
+                "parameters/uri": "_api/web/lists/getbytitle('ENTentregables')/items(@{triggerBody()?['ID']})/versions?$orderby=VersionId desc",
+                "parameters/headers": {
+                  "Accept": "application/json;odata=nometadata"
+                }
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "HttpRequest"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Filtrar_estado_distinto": {
+            "runAfter": {
+              "Obtener_versiones": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@coalesce(body('Obtener_versiones')?['value'], json('[]'))",
+              "where": "@not(equals(coalesce(item()?['Estado'], ''), triggerBody()?['Estado']?['Value']))"
+            }
+          },
+          "Estado_anterior": {
+            "runAfter": {
+              "Filtrar_estado_distinto": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@if(equals(outputs('Obtener_cambios')?['body/SinceVersionExisted'], false), 'Nuevo registro', coalesce(first(body('Filtrar_estado_distinto'))?['Estado'], triggerBody()?['Estado']?['Value']))"
+          },
+          "Equipo": {
+            "runAfter": {
+              "Estado_anterior": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@union(createArray(toLower(coalesce(triggerBody()?['EncargadoEmail'], ''))), split(toLower(coalesce(triggerBody()?['EditoresEmails'], '')), ';'))"
+          },
+          "Revisor_actual": {
+            "runAfter": {
+              "Equipo": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@toLower(coalesce(if(equals(coalesce(triggerBody()?['NivelRevision']?['Value'], 'Supervisor'), 'Gerencia'), triggerBody()?['GerenteEmail'], triggerBody()?['SupervisorEmail']), ''))"
+          },
+          "Revisores": {
+            "runAfter": {
+              "Revisor_actual": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@createArray(toLower(coalesce(triggerBody()?['SupervisorEmail'], '')), if(equals(coalesce(triggerBody()?['NivelRevision']?['Value'], 'Supervisor'), 'Gerencia'), toLower(coalesce(triggerBody()?['GerenteEmail'], '')), ''))"
+          },
+          "Todos": {
+            "runAfter": {
+              "Revisores": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@union(outputs('Equipo'), createArray(toLower(coalesce(triggerBody()?['SupervisorEmail'], '')), toLower(coalesce(triggerBody()?['GerenteEmail'], ''))), split(toLower(coalesce(triggerBody()?['InformadosEmails'], '')), ';'))"
+          },
+          "Para_bruto": {
+            "runAfter": {
+              "Todos": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@if(equals(triggerBody()?['Estado']?['Value'], 'Pendiente de revisión'), createArray(outputs('Revisor_actual')), if(or(equals(triggerBody()?['Estado']?['Value'], 'Completado'), equals(triggerBody()?['Estado']?['Value'], 'Anulado')), outputs('Todos'), outputs('Equipo')))"
+          },
+          "Copia_bruto": {
+            "runAfter": {
+              "Para_bruto": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@if(equals(triggerBody()?['Estado']?['Value'], 'Pendiente de revisión'), union(outputs('Equipo'), if(equals(coalesce(triggerBody()?['NivelRevision']?['Value'], 'Supervisor'), 'Gerencia'), createArray(toLower(coalesce(triggerBody()?['SupervisorEmail'], ''))), createArray(''))), if(or(equals(triggerBody()?['Estado']?['Value'], 'Con observaciones'), equals(triggerBody()?['Estado']?['Value'], 'En revisión'), equals(triggerBody()?['Estado']?['Value'], 'En edición')), outputs('Revisores'), createArray('')))"
+          },
+          "Para": {
+            "runAfter": {
+              "Copia_bruto": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@outputs('Para_bruto')",
+              "where": "@not(empty(item()))"
+            }
+          },
+          "Copia": {
+            "runAfter": {
+              "Para": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@outputs('Copia_bruto')",
+              "where": "@and(not(empty(item())), not(contains(body('Para'), item())))"
+            }
+          },
+          "Mensajes": {
+            "runAfter": {
+              "Copia": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": {
+              "En edición": "El entregable se encuentra <strong>en edición</strong>. El equipo (responsable y editores) puede cargar nuevas versiones y enviarlo a revisión desde la aplicación.",
+              "Pendiente de revisión": "@{triggerBody()?['EnviadoPorNombre']} envió el entregable a revisión con la versión <strong>V@{triggerBody()?['VersionActual']}</strong>. Se solicita a <strong>@{if(equals(coalesce(triggerBody()?['NivelRevision']?['Value'], 'Supervisor'), 'Gerencia'), triggerBody()?['GerenteNombre'], triggerBody()?['SupervisorNombre'])}</strong> (@{if(equals(coalesce(triggerBody()?['NivelRevision']?['Value'], 'Supervisor'), 'Gerencia'), 'gerencia', 'supervisor')}) revisarlo y aprobarlo o devolverlo con observaciones desde la aplicación.",
+              "En revisión": "<strong>@{if(equals(coalesce(triggerBody()?['NivelRevision']?['Value'], 'Supervisor'), 'Gerencia'), triggerBody()?['GerenteNombre'], triggerBody()?['SupervisorNombre'])}</strong> comenzó la revisión del entregable (versión V@{triggerBody()?['VersionActual']}).",
+              "Con observaciones": "<strong>@{triggerBody()?['EnviadoPorNombre']}</strong> devolvió el entregable con observaciones. Se solicita al equipo atender los comentarios, cargar una nueva versión y enviarlo nuevamente a revisión desde la aplicación.",
+              "Completado": "El entregable fue <strong>aprobado y completado</strong> por <strong>@{triggerBody()?['EnviadoPorNombre']}</strong> con la versión <strong>V@{triggerBody()?['VersionActual']}</strong>, que queda como versión vigente en el repositorio.",
+              "Anulado": "El entregable fue <strong>anulado</strong> por @{triggerBody()?['EnviadoPorNombre']}. No requiere acciones adicionales; su historial y versiones se conservan para consulta."
+            }
+          },
+          "Titulo_estado": {
+            "runAfter": {
+              "Mensajes": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@if(equals(outputs('Obtener_cambios')?['body/SinceVersionExisted'], false), 'Nuevo entregable', concat(triggerBody()?['Estado']?['Value'], if(and(equals(coalesce(triggerBody()?['NivelRevision']?['Value'], 'Supervisor'), 'Gerencia'), or(equals(triggerBody()?['Estado']?['Value'], 'Pendiente de revisión'), equals(triggerBody()?['Estado']?['Value'], 'En revisión'))), ' (gerencia)', '')))"
+          },
+          "Hay_destinatarios": {
+            "actions": {
+              "Enviar_correo": {
+                "runAfter": {},
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "request/to": "@join(body('Para'), ';')",
+                    "request/cc": "@if(equals(length(body('Copia')), 0), '', join(body('Copia'), ';'))",
+                    "request/subject": "[Entregables] @{if(equals(if(equals(triggerBody()?['Estado']?['Value'], 'Con observaciones'), 'High', 'Normal'), 'High'), 'IMPORTANTE - ', '')}@{outputs('Titulo_estado')} - @{triggerBody()?['Codigo']} - @{triggerBody()?['Title']}",
+                    "request/text": "<p>Estimados,</p><p>@{if(equals(outputs('Obtener_cambios')?['body/SinceVersionExisted'], false), concat('Se registró el entregable <strong>', triggerBody()?['Codigo'], ' - ', triggerBody()?['Title'], '</strong>.'), concat('El entregable <strong>', triggerBody()?['Codigo'], ' - ', triggerBody()?['Title'], '</strong> pasó de <strong>', outputs('Estado_anterior'), '</strong> a <strong>', outputs('Titulo_estado'), '</strong>.'))}</p><p>@{outputs('Mensajes')?[triggerBody()?['Estado']?['Value']]}</p><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Movimiento</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Detalle</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Enviado por</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(triggerBody()?['EnviadoPorNombre'], triggerBody()?['UltimoCambioPor'], '')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Recibido por (debe actuar)</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{if(empty(coalesce(triggerBody()?['ResponsableActualNombres'], '')), '—', triggerBody()?['ResponsableActualNombres'])}</strong></td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Motivo / comentario</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(triggerBody()?['ComentarioEstado'], 'Sin comentarios.')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Fecha</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{formatDateTime(convertFromUtc(triggerBody()?['Modified'], 'SA Pacific Standard Time'), 'dd/MM/yyyy HH:mm')}</td></tr></tbody></table><br><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Información general</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Detalle</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Código</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{triggerBody()?['Codigo']}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Nombre</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{triggerBody()?['Title']}</strong></td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Categoría</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(triggerBody()?['Categoria']?['Value'], '')} (@{coalesce(triggerBody()?['Sigla'], '')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Proyecto</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(triggerBody()?['Proyecto'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Descripción</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(triggerBody()?['Descripcion'], '—')}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Versión vigente</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">V@{triggerBody()?['VersionActual']} - <a href=\"@{triggerBody()?['ArchivoURL']}\">@{triggerBody()?['ArchivoNombre']}</a></td></tr></tbody></table><br><table style=\"width:100%;border-collapse:collapse;margin-top:15px;\"><tbody><tr><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Participantes</th><th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Persona</th></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Ingeniero responsable</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{triggerBody()?['EncargadoNombre']} (@{coalesce(triggerBody()?['EncargadoSeccion']?['Value'], '—')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Supervisor</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{coalesce(triggerBody()?['SupervisorNombre'], '—')} (@{coalesce(triggerBody()?['SupervisorSeccion']?['Value'], '—')})</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Editores</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(coalesce(triggerBody()?['EditoresNombres'], '')), '—', triggerBody()?['EditoresNombres'])}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Gerente</td><td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(coalesce(triggerBody()?['GerenteNombre'], '')), '—', concat(triggerBody()?['GerenteNombre'], ' (', coalesce(triggerBody()?['GerenteSeccion']?['Value'], '—'), ')'))}</td></tr><tr><td style=\"padding:10px;border:1px solid #d9d9d9;\">Debe actuar ahora</td><td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{if(empty(coalesce(triggerBody()?['ResponsableActualNombres'], '')), '—', triggerBody()?['ResponsableActualNombres'])}</strong></td></tr></tbody></table><p style=\"margin-top:18px;\">Ingrese a la aplicación <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/3d28b61a-4e7b-4830-a461-8f3e474c3913?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef\">Gestión de Entregables</a> para ver el detalle, las versiones y los comentarios.</p><p style=\"color:#605e5c;font-size:12px;\">Mensaje automático de Gestión de Entregables. No responda este correo.</p>"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+                    "connectionName": "shared_sendmail",
+                    "operationId": "SendEmailV3"
+                  },
+                  "authentication": "@parameters('$authentication')",
+                  "retryPolicy": {
+                    "type": "fixed",
+                    "count": 10,
+                    "interval": "PT1M"
+                  }
+                }
+              }
+            },
+            "runAfter": {
+              "Titulo_estado": [
+                "Succeeded"
+              ]
+            },
+            "else": {
+              "actions": {}
+            },
+            "expression": {
+              "and": [
+                {
+                  "greater": [
+                    "@length(body('Para'))",
+                    0
+                  ]
+                }
+              ]
+            },
+            "type": "If"
+          }
+        },
+        "runAfter": {
+          "Obtener_cambios": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "or": [
+                {
+                  "equals": [
+                    "@outputs('Obtener_cambios')?['body/ColumnHasChanged/Estado']",
+                    true
+                  ]
+                },
+                {
+                  "equals": [
+                    "@outputs('Obtener_cambios')?['body/ColumnHasChanged/NivelRevision']",
+                    true
+                  ]
+                },
+                {
+                  "equals": [
+                    "@equals(outputs('Obtener_cambios')?['body/SinceVersionExisted'], false)",
+                    true
+                  ]
+                }
+              ]
+            },
+            {
+              "not": {
+                "equals": [
+                  "@coalesce(triggerBody()?['Estado']?['Value'], '')",
+                  ""
+                ]
+              }
+            }
+          ]
+        },
+        "type": "If"
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_office365": {
+      "connectionName": "shared-office365-0d4a2010-a089-4867-bc2d-61ce4e1a67bd",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+      "displayName": "Office 365 Outlook",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+      "brandColor": "#0078D4",
+      "tier": "Standard",
+      "apiName": "office365",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sendmail": {
+      "connectionName": "shared-sendmail-160a2b09-d910-4472-b5d9-472b88617019",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+      "displayName": "Mail",
+      "tier": "Standard",
+      "apiName": "sendmail",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

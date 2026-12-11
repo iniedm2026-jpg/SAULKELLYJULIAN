@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import { getAccessToken } from "file:///C:/Users/FABLAB/mcp-servers/power-automate/lib.mjs";
+const [,, mod, orig, bk] = process.argv;
+const sort = x => Array.isArray(x) ? x.map(sort) : x && typeof x === "object" ? Object.fromEntries(Object.keys(x).sort().map(k => [k, sort(x[k])])) : x;
+const eq = (a, b) => JSON.stringify(sort(a)) === JSON.stringify(sort(b));
+const token = await getAccessToken();
+const r = await fetch("https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple/environments/9abd7fc3-6832-e290-b7fb-b9274ab38415/flows/d2f87692-bc36-44c9-b2dd-d06fadceca59?api-version=2016-11-01", { headers: { Authorization: `Bearer ${token}` } });
+const p = (await r.json()).properties;
+const J = f => JSON.parse(fs.readFileSync(f, "utf8"));
+console.log("publicado = preparado:", eq(p.definition, J(mod).definition), "| respaldo = original:", eq(J(bk).definition, J(orig).definition), "| estado:", p.state);

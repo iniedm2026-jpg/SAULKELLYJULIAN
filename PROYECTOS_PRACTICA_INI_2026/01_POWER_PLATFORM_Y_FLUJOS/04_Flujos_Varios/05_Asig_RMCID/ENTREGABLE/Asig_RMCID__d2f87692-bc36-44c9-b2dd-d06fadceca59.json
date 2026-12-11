@@ -1,0 +1,1233 @@
+{
+  "flowId": "d2f87692-bc36-44c9-b2dd-d06fadceca59",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "Asig_RMCID",
+  "state": "Started",
+  "lastModifiedTime": "2026-10-23T18:49:11.7911134Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "When_a_new_email_arrives_(V3)": {
+        "splitOn": "@triggerOutputs()?['body/value']",
+        "metadata": {
+          "Id::AQMkADA2MmQyNWU4LWM1ZWMtNDM1MS04N2I5LWMyZTAxNWZlY2Q2MAAuAAAD-Zsx3XSTpkiBEdgFkXaZswEAXJJrjrFrMEuKOzNw0SODlwAAAXTuOwAAAA==": "Bandeja de entrada"
+        },
+        "type": "OpenApiConnectionNotification",
+        "inputs": {
+          "parameters": {
+            "from": "rmcid@pancanal.com",
+            "includeAttachments": false,
+            "importance": "Any",
+            "fetchOnlyWithAttachment": false,
+            "folderPath": "Id::AQMkADA2MmQyNWU4LWM1ZWMtNDM1MS04N2I5LWMyZTAxNWZlY2Q2MAAuAAAD-Zsx3XSTpkiBEdgFkXaZswEAXJJrjrFrMEuKOzNw0SODlwAAAXTuOwAAAA=="
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "OnNewEmailV3"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    },
+    "actions": {
+      "Send_an_HTTP_request": {
+        "runAfter": {
+          "Es_primer_correo_de_la_conversacion": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages/@{triggerBody()?['id']}?$select=id,subject,body,from,hasAttachments",
+            "Method": "GET",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Initialize_variable_varTable": {
+        "runAfter": {
+          "Initialize_variable_varSupID": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varTable",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varFechaI": {
+        "runAfter": {
+          "Initialize_variable_varUsuarios": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varFechaI",
+              "type": "string",
+              "value": "@formatDateTime(addDays(utcNow(), -30),'yyyy-MM-dd')"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varFechaF": {
+        "runAfter": {
+          "Initialize_variable_varFechaI": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varFechaF",
+              "type": "string",
+              "value": "@formatDateTime(addDays(utcNow(), -1),'yyyy-MM-dd')"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varUsuarios": {
+        "runAfter": {
+          "Initialize_variable_varTable": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varUsuarios",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varUserId": {
+        "runAfter": {},
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varUserId",
+              "type": "array"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varSupID": {
+        "runAfter": {
+          "Initialize_variable_varUserMail": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varSupID",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varUserMail": {
+        "runAfter": {
+          "Initialize_variable": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varUserMail",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Initialize_variable": {
+        "runAfter": {
+          "Initialize_variable_varUserId": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varUserIDsharepoint",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Run_a_prompt": {
+        "runAfter": {
+          "Compose_attachments": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "flowSystemMetadata": {
+            "portalOperationId": "aibuilderpredict_customprompt",
+            "portalOperationGroup": "aibuilder",
+            "portalOperationApiDisplayNameOverride": "AI Builder",
+            "portalOperationIconOverride": "https://content.powerapps.com/resource/makerx/static/pauto/images/designeroperations/aibuilderIcon2026.8e878397.png",
+            "portalOperationBrandColorOverride": "#0A76C4",
+            "portalOperationApiTierOverride": "Standard"
+          }
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "recordId": "3571d5e5-edb6-49af-a567-3cfb44e005ff",
+            "item/requestv2/correo": "@outputs('Compose_CorreoIA')",
+            "item/source": "{\"consumptionSource\":\"PowerAutomate\",\"partnerSource\":\"AIBuilder\",\"consumptionSourceVersion\":\"Flow\",\"partnerSourceVersion\":\"d2f87692-bc36-44c9-b2dd-d06fadceca59\"}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+            "connectionName": "shared_commondataserviceforapps",
+            "operationId": "aibuilderpredict_customprompt"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Initialize_variable_varApoyo": {
+        "runAfter": {
+          "Initialize_variable_varFechaF": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varApoyo",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varNombre_tarea": {
+        "runAfter": {
+          "Initialize_variable_varApoyo": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varNombre_tarea",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "Set_variable_varApoyo": {
+        "runAfter": {
+          "Parse_JSON_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "SetVariable",
+        "inputs": {
+          "name": "varApoyo",
+          "value": "@body('Parse_JSON_1')?['apoyo']"
+        }
+      },
+      "Set_variable_Nombre_tarea": {
+        "runAfter": {
+          "Set_variable_varApoyo": [
+            "Succeeded"
+          ]
+        },
+        "type": "SetVariable",
+        "inputs": {
+          "name": "varNombre_tarea",
+          "value": "@body('Parse_JSON_1')?['nombre']"
+        }
+      },
+      "Compose_CorreoIA": {
+        "runAfter": {
+          "Send_an_HTTP_request": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@concat(\r\n    'Remitente: ',\r\n    body('Send_an_HTTP_request')?['from']?['emailAddress']?['address'],\r\n    decodeUriComponent('%0A'),\r\n    'Asunto: ',\r\n    body('Send_an_HTTP_request')?['subject'],\r\n    decodeUriComponent('%0A%0A'),\r\n    'Contenido: ',\r\n    body('Send_an_HTTP_request')?['body']?['content']\r\n)"
+      },
+      "Parse_JSON_1": {
+        "runAfter": {
+          "Compose": [
+            "Succeeded"
+          ]
+        },
+        "type": "ParseJson",
+        "inputs": {
+          "content": "@outputs('Compose')",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "apoyo": {
+                "type": "string"
+              },
+              "nombre": {
+                "type": "string"
+              },
+              "remitente": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "Condition": {
+        "actions": {
+          "Get_items": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                "table": "f3075947-bfcc-40fb-b3ab-cb3c30c45c30",
+                "$orderby": "Ultima_asignacion asc",
+                "$top": 100
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "GetItems"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "For_each": {
+            "foreach": "@body('Persona_elegida')",
+            "actions": {
+              "Update_item": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "f3075947-bfcc-40fb-b3ab-cb3c30c45c30",
+                    "id": "@items('For_each')?['ID']",
+                    "item/Nombre_Tarea": "@variables('varNombre_tarea')",
+                    "item/Ultima_asignacion": "@formatDateTime(utcNow(),'yyyy-MM-dd')"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PatchItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Create_item": {
+                "runAfter": {
+                  "Update_item": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "c2cb02c7-4a40-4041-9a81-964d167df14f",
+                    "item/AsignadoID/Id": "@outputs('Update_item')?['body/ID']",
+                    "item/Nombre_Asig": "@variables('varNombre_tarea')",
+                    "item/Estado/Value": "Asignada",
+                    "item/CorreoAsignado": "@items('For_each')?['Asignado_mail']",
+                    "item/ConversacionOrigen": "@triggerBody()?['conversationId']"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PostItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Send_an_email_(V2)": {
+                "runAfter": {
+                  "Create_item": [
+                    "Succeeded"
+                  ],
+                  "Enviar_borrador_asignacion": [
+                    "Failed",
+                    "TimedOut",
+                    "Skipped"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "emailMessage/To": "@{items('For_each')?['Asignado_mail']};caejaen@pancanal.com",
+                    "emailMessage/Subject": "Asignación para \"@{variables('varNombre_tarea')}\"",
+                    "emailMessage/Body": "<p class=\"editor-paragraph\">Estimado(a) @{items('For_each')?['Asignado_nombre']} Reciba un cordial saludo.<br><br>Se le ha asignado como apoyo en \"@{variables('varNombre_tarea')}\". Agradecemos revisar el requerimiento y gestionar las acciones que considere necesarias para su adecuada atención.</p>\n\nA continuación, una copia del cuerpo del correo original donde se solicitó el apoyo.\n<br>\n<hr>\n<p style=\"font-size:14pt;\"><strong>Mensaje de asignación original</strong></p>\n\n@{body('Send_an_HTTP_request')?['body']?['content']}",
+                    "emailMessage/Importance": "Normal"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "shared_office365",
+                    "operationId": "SendEmailV2"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Filtrar_adjuntos_correo_original": {
+                "runAfter": {
+                  "Create_item": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "9fabe402-4a81-4a27-ba42-b2bbd0ef2597"
+                },
+                "type": "Query",
+                "inputs": {
+                  "from": "@coalesce(body('Send_an_HTTP_request_1')?['value'], createArray())",
+                  "where": "@equals(item()?['@odata.type'], '#microsoft.graph.fileAttachment')"
+                }
+              },
+              "Adjuntos_correo_asignacion": {
+                "runAfter": {
+                  "Filtrar_adjuntos_correo_original": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "09327ad8-0805-4424-85db-90d26acf2e66"
+                },
+                "type": "Select",
+                "inputs": {
+                  "from": "@body('Filtrar_adjuntos_correo_original')",
+                  "select": "@if(empty(item()?['contentId']), addProperty(addProperty(addProperty(addProperty(json('{\"@odata.type\":\"#microsoft.graph.fileAttachment\"}'), 'name', item()?['name']), 'contentType', item()?['contentType']), 'contentBytes', item()?['contentBytes']), 'isInline', coalesce(item()?['isInline'], false)), addProperty(addProperty(addProperty(addProperty(addProperty(json('{\"@odata.type\":\"#microsoft.graph.fileAttachment\"}'), 'name', item()?['name']), 'contentType', item()?['contentType']), 'contentBytes', item()?['contentBytes']), 'isInline', coalesce(item()?['isInline'], false)), 'contentId', item()?['contentId']))"
+                }
+              },
+              "Correo_asignacion_con_adjuntos": {
+                "runAfter": {
+                  "Adjuntos_correo_asignacion": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "d8ac1239-70ee-456f-a9c0-09ed828f61b0"
+                },
+                "type": "Compose",
+                "inputs": {
+                  "message": {
+                    "subject": "Asignación para \"@{variables('varNombre_tarea')}\"",
+                    "body": {
+                      "contentType": "HTML",
+                      "content": "<p class=\"editor-paragraph\">Estimado(a) @{items('For_each')?['Asignado_nombre']} Reciba un cordial saludo.<br><br>Se le ha asignado como apoyo en \"@{variables('varNombre_tarea')}\". Agradecemos revisar el requerimiento y gestionar las acciones que considere necesarias para su adecuada atención.</p>\n\nA continuación, una copia del cuerpo del correo original donde se solicitó el apoyo.\n<br>\n<hr>\n<p style=\"font-size:14pt;\"><strong>Mensaje de asignación original</strong></p>\n\n@{body('Send_an_HTTP_request')?['body']?['content']}"
+                    },
+                    "toRecipients": [
+                      {
+                        "emailAddress": {
+                          "address": "@{items('For_each')?['Asignado_mail']}"
+                        }
+                      },
+                      {
+                        "emailAddress": {
+                          "address": "caejaen@pancanal.com"
+                        }
+                      }
+                    ],
+                    "importance": "normal",
+                    "attachments": "@body('Adjuntos_correo_asignacion')"
+                  },
+                  "saveToSentItems": true
+                }
+              },
+              "Crear_borrador_asignacion": {
+                "runAfter": {
+                  "Correo_asignacion_con_adjuntos": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "536dd790-d969-4c6c-9b3a-261e238e2e1c"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "Uri": "https://graph.microsoft.com/v1.0/me/messages",
+                    "Method": "POST",
+                    "ContentType": "application/json",
+                    "Body": "@{string(outputs('Correo_asignacion_con_adjuntos')?['message'])}"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "shared_office365",
+                    "operationId": "HttpRequest"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Enviar_borrador_asignacion": {
+                "runAfter": {
+                  "Crear_borrador_asignacion": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "1721809c-ed52-49a1-b1e7-e13c132b92bf"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "Uri": "https://graph.microsoft.com/v1.0/me/messages/@{body('Crear_borrador_asignacion')?['id']}/send",
+                    "Method": "POST",
+                    "ContentType": "application/json"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                    "connectionName": "shared_office365",
+                    "operationId": "HttpRequest"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Guardar_conversacion_asignacion": {
+                "runAfter": {
+                  "Enviar_borrador_asignacion": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "2c19d793-33a9-4565-9877-dae3be0f7783"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                    "table": "c2cb02c7-4a40-4041-9a81-964d167df14f",
+                    "id": "@outputs('Create_item')?['body/ID']",
+                    "item/ConversacionAsignacion": "@body('Crear_borrador_asignacion')?['conversationId']"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "PatchItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Persona_elegida": [
+                "Succeeded"
+              ]
+            },
+            "type": "Foreach"
+          },
+          "Filtrar_disponibles": {
+            "runAfter": {
+              "Get_items": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@outputs('Get_items')?['body/value']",
+              "where": "@less(coalesce(item()?['Ultima_asignacion'], '1900-01-01'), formatDateTime(addDays(utcNow(), -14), 'yyyy-MM-dd'))"
+            }
+          },
+          "Condicion_hay_disponibles": {
+            "actions": {
+              "Asignar_mas_antiguo_disponible": {
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "varPersonaId",
+                  "value": "@first(body('Filtrar_disponibles'))?['ID']"
+                }
+              }
+            },
+            "runAfter": {
+              "Filtrar_disponibles": [
+                "Succeeded"
+              ]
+            },
+            "else": {
+              "actions": {
+                "Encabezado_tarjeta": {
+                  "type": "Compose",
+                  "inputs": [
+                    {
+                      "type": "TextBlock",
+                      "text": "Asignación pendiente de selección",
+                      "size": "Small",
+                      "isSubtle": true,
+                      "wrap": true
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "@{variables('varNombre_tarea')}",
+                      "size": "Large",
+                      "weight": "Bolder",
+                      "wrap": true
+                    },
+                    {
+                      "type": "FactSet",
+                      "facts": [
+                        {
+                          "title": "Asunto:",
+                          "value": "@{body('Send_an_HTTP_request')?['subject']}"
+                        },
+                        {
+                          "title": "Remitente:",
+                          "value": "@{body('Send_an_HTTP_request')?['from']?['emailAddress']?['name']} (@{body('Send_an_HTTP_request')?['from']?['emailAddress']?['address']})"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "TextBlock",
+                      "text": "Todos los colaboradores tienen una asignación en los últimos 14 días. Seleccione a quién asignar:",
+                      "wrap": true,
+                      "spacing": "Medium",
+                      "weight": "Bolder"
+                    }
+                  ]
+                },
+                "Filas_tarjeta": {
+                  "runAfter": {
+                    "Encabezado_tarjeta": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Select",
+                  "inputs": {
+                    "from": "@outputs('Get_items')?['body/value']",
+                    "select": {
+                      "type": "ColumnSet",
+                      "separator": true,
+                      "spacing": "Medium",
+                      "columns": [
+                        {
+                          "type": "Column",
+                          "width": "stretch",
+                          "verticalContentAlignment": "Center",
+                          "items": [
+                            {
+                              "type": "TextBlock",
+                              "text": "@{item()?['Asignado_nombre']}",
+                              "weight": "Bolder",
+                              "wrap": true
+                            },
+                            {
+                              "type": "TextBlock",
+                              "text": "@{if(equals(item()?['ID'], first(outputs('Get_items')?['body/value'])?['ID']), concat('Mejor opción recomendada · Última asignación: ', formatDateTime(coalesce(item()?['Ultima_asignacion'], '1900-01-01'), 'dd/MM/yyyy')), concat('Última asignación: ', formatDateTime(coalesce(item()?['Ultima_asignacion'], '1900-01-01'), 'dd/MM/yyyy')))}",
+                              "isSubtle": true,
+                              "spacing": "None",
+                              "size": "Small",
+                              "wrap": true
+                            }
+                          ]
+                        },
+                        {
+                          "type": "Column",
+                          "width": "auto",
+                          "verticalContentAlignment": "Center",
+                          "items": [
+                            {
+                              "type": "ActionSet",
+                              "actions": [
+                                {
+                                  "type": "Action.Submit",
+                                  "title": "Asignar",
+                                  "style": "@{if(equals(item()?['ID'], first(outputs('Get_items')?['body/value'])?['ID']), 'positive', 'default')}",
+                                  "data": {
+                                    "personaId": "@{item()?['ID']}"
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                "Tarjeta_asignacion": {
+                  "runAfter": {
+                    "Filas_tarjeta": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Compose",
+                  "inputs": {
+                    "type": "AdaptiveCard",
+                    "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                    "version": "1.2",
+                    "body": "@union(outputs('Encabezado_tarjeta'), body('Filas_tarjeta'))"
+                  }
+                },
+                "Publicar_tarjeta_y_esperar": {
+                  "runAfter": {
+                    "Tarjeta_asignacion": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "OpenApiConnectionWebhook",
+                  "inputs": {
+                    "parameters": {
+                      "poster": "Flow bot",
+                      "location": "Chat with Flow bot",
+                      "body/body/messageBody": "@{string(outputs('Tarjeta_asignacion'))}",
+                      "body/body/updateMessage": "Selección recibida. Se realizará la asignación.",
+                      "body/body/recipient/to": "caejaen@pancanal.com;"
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                      "connectionName": "shared_teams",
+                      "operationId": "PostCardAndWaitForResponse"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Asignar_seleccion_de_Teams": {
+                  "runAfter": {
+                    "Publicar_tarjeta_y_esperar": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "varPersonaId",
+                    "value": "@int(string(outputs('Publicar_tarjeta_y_esperar')?['body/data/personaId']))"
+                  }
+                }
+              }
+            },
+            "expression": {
+              "and": [
+                {
+                  "greater": [
+                    "@length(body('Filtrar_disponibles'))",
+                    0
+                  ]
+                }
+              ]
+            },
+            "type": "If"
+          },
+          "Persona_elegida": {
+            "runAfter": {
+              "Condicion_hay_disponibles": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@outputs('Get_items')?['body/value']",
+              "where": "@equals(item()?['ID'], variables('varPersonaId'))"
+            }
+          },
+          "Obtener_resumen_asignaciones": {
+            "runAfter": {
+              "For_each": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+                "table": "f3075947-bfcc-40fb-b3ab-cb3c30c45c30",
+                "$orderby": "Ultima_asignacion desc",
+                "$top": 100
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "GetItems"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Filas_resumen": {
+            "runAfter": {
+              "Obtener_resumen_asignaciones": [
+                "Succeeded"
+              ]
+            },
+            "type": "Select",
+            "inputs": {
+              "from": "@outputs('Obtener_resumen_asignaciones')?['body/value']",
+              "select": {
+                "type": "ColumnSet",
+                "separator": true,
+                "spacing": "Small",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "3",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "@{if(equals(item()?['ID'], variables('varPersonaId')), concat(item()?['Asignado_nombre'], ' (nueva)'), item()?['Asignado_nombre'])}",
+                        "wrap": true,
+                        "size": "Small",
+                        "weight": "@{if(equals(item()?['ID'], variables('varPersonaId')), 'Bolder', 'Default')}",
+                        "color": "@{if(equals(item()?['ID'], variables('varPersonaId')), 'Accent', 'Default')}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "4",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "@{if(empty(item()?['Nombre_Tarea']), '—', item()?['Nombre_Tarea'])}",
+                        "wrap": true,
+                        "size": "Small",
+                        "weight": "@{if(equals(item()?['ID'], variables('varPersonaId')), 'Bolder', 'Default')}",
+                        "color": "@{if(equals(item()?['ID'], variables('varPersonaId')), 'Accent', 'Default')}"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "2",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "@{if(empty(item()?['Ultima_asignacion']), '—', formatDateTime(coalesce(item()?['Ultima_asignacion'], '1900-01-01'), 'dd/MM/yyyy'))}",
+                        "wrap": true,
+                        "size": "Small",
+                        "weight": "@{if(equals(item()?['ID'], variables('varPersonaId')), 'Bolder', 'Default')}",
+                        "color": "@{if(equals(item()?['ID'], variables('varPersonaId')), 'Accent', 'Default')}"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "Encabezado_resumen": {
+            "runAfter": {
+              "Filas_resumen": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": [
+              {
+                "type": "TextBlock",
+                "text": "Resumen de asignaciones RMCID",
+                "size": "Large",
+                "weight": "Bolder",
+                "wrap": true
+              },
+              {
+                "type": "TextBlock",
+                "text": "Nueva asignación: \"@{variables('varNombre_tarea')}\"",
+                "wrap": true,
+                "isSubtle": true,
+                "spacing": "None"
+              },
+              {
+                "type": "ColumnSet",
+                "spacing": "Medium",
+                "style": "emphasis",
+                "columns": [
+                  {
+                    "type": "Column",
+                    "width": "3",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "Asignado",
+                        "wrap": true,
+                        "size": "Small",
+                        "weight": "Bolder"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "4",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "Última asignación",
+                        "wrap": true,
+                        "size": "Small",
+                        "weight": "Bolder"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Column",
+                    "width": "2",
+                    "items": [
+                      {
+                        "type": "TextBlock",
+                        "text": "Fecha",
+                        "wrap": true,
+                        "size": "Small",
+                        "weight": "Bolder"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "Pie_resumen": {
+            "runAfter": {
+              "Encabezado_resumen": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": [
+              {
+                "type": "TextBlock",
+                "text": "Si desea revisar o editar algo, [haga clic aquí](https://pancanal.sharepoint.com/:l:/s/InventariodeEquipo/JADHAsvCQEpBQJqBlk0WffFPAaSxr6uxJxPYeIYcfX9iWSM?e=BOA9Mk).",
+                "wrap": true,
+                "spacing": "Medium"
+              }
+            ]
+          },
+          "Tarjeta_resumen": {
+            "runAfter": {
+              "Pie_resumen": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": {
+              "type": "AdaptiveCard",
+              "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+              "version": "1.2",
+              "body": "@union(outputs('Encabezado_resumen'), body('Filas_resumen'), outputs('Pie_resumen'))",
+              "actions": [
+                {
+                  "type": "Action.OpenUrl",
+                  "title": "Abrir lista de asignaciones",
+                  "url": "https://pancanal.sharepoint.com/:l:/s/InventariodeEquipo/JADHAsvCQEpBQJqBlk0WffFPAaSxr6uxJxPYeIYcfX9iWSM?e=BOA9Mk"
+                }
+              ]
+            }
+          },
+          "Publicar_tarjeta_resumen": {
+            "runAfter": {
+              "Tarjeta_resumen": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "poster": "Flow bot",
+                "location": "Chat with Flow bot",
+                "body/recipient": "caejaen@pancanal.com",
+                "body/messageBody": "@{string(outputs('Tarjeta_resumen'))}"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_teams",
+                "connectionName": "shared_teams",
+                "operationId": "PostCardToConversation"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Set_variable_Nombre_tarea": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "or": [
+            {
+              "equals": [
+                "@variables('varApoyo')",
+                "si"
+              ]
+            },
+            {
+              "equals": [
+                "@variables('varApoyo')",
+                "Si"
+              ]
+            },
+            {
+              "equals": [
+                "@variables('varApoyo')",
+                "Sí"
+              ]
+            },
+            {
+              "equals": [
+                "@variables('varApoyo')",
+                "sí"
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Compose": {
+        "runAfter": {
+          "Run_a_prompt": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@replace(\r\n    replace(\r\n        outputs('Run_a_prompt')?['body/responsev2/predictionOutput/text'],\r\n        '```json',\r\n        ''\r\n    ),\r\n    '```',\r\n    ''\r\n)"
+      },
+      "Send_an_HTTP_request_1": {
+        "runAfter": {
+          "Compose_CorreoIA": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages/@{body('Send_an_HTTP_request')?['id']}/attachments",
+            "Method": "GET",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Compose_attachments": {
+        "runAfter": {
+          "Send_an_HTTP_request_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": {
+          "name": "@{first(body('Send_an_HTTP_request_1')?['value'])?['name']}",
+          "contentBytes": "@{first(body('Send_an_HTTP_request_1')?['value'])?['contentBytes']}"
+        }
+      },
+      "Initialize_variable_varPersonaId": {
+        "runAfter": {
+          "Initialize_variable_varNombre_tarea": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varPersonaId",
+              "type": "integer",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "Mensajes_misma_conversacion": {
+        "runAfter": {
+          "Initialize_variable_varPersonaId": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "cb9c3efb-b757-42b0-ae81-e6b51cffa42d"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$filter=conversationId eq '@{triggerBody()?['conversationId']}'&$select=id,subject,receivedDateTime&$top=50",
+            "Method": "GET",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Asignacion_misma_conversacion": {
+        "runAfter": {
+          "Mensajes_misma_conversacion": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "02dcc347-eea2-488a-9189-acaa00b4b180"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+            "table": "c2cb02c7-4a40-4041-9a81-964d167df14f",
+            "$filter": "ConversacionOrigen eq '@{triggerBody()?['conversationId']}'",
+            "$top": 5
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Otros_mensajes_conversacion": {
+        "runAfter": {
+          "Asignacion_misma_conversacion": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "765d92ff-62fb-40a0-a134-12edd5477d57"
+        },
+        "type": "Query",
+        "inputs": {
+          "from": "@coalesce(body('Mensajes_misma_conversacion')?['value'], createArray())",
+          "where": "@not(equals(item()?['id'], triggerBody()?['id']))"
+        }
+      },
+      "Es_primer_correo_de_la_conversacion": {
+        "actions": {},
+        "runAfter": {
+          "Otros_mensajes_conversacion": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Motivo_omision": {
+              "runAfter": {},
+              "metadata": {
+                "operationMetadataId": "df803a67-5396-4975-8c94-15d6dc77a357"
+              },
+              "type": "Compose",
+              "inputs": "@concat('No se procesa: la conversación ya existía (', string(length(body('Otros_mensajes_conversacion'))), ' correo(s) previo(s), ', string(length(coalesce(outputs('Asignacion_misma_conversacion')?['body/value'], createArray()))), ' asignación(es) registrada(s)).')"
+            },
+            "Terminar_sin_procesar": {
+              "runAfter": {
+                "Motivo_omision": [
+                  "Succeeded"
+                ]
+              },
+              "metadata": {
+                "operationMetadataId": "76616ed2-0985-4b70-befe-de697bc97c00"
+              },
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Succeeded"
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@length(body('Otros_mensajes_conversacion'))",
+                0
+              ]
+            },
+            {
+              "equals": [
+                "@length(coalesce(outputs('Asignacion_misma_conversacion')?['body/value'], createArray()))",
+                0
+              ]
+            }
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "8ffb43d2-3d18-4b73-b666-c1c9ed6b075a"
+        },
+        "type": "If"
+      }
+    },
+    "outputs": {}
+  },
+  "connectionReferences": {
+    "shared_office365": {
+      "connectionName": "b8301ce9583b4ed1beba2e67ee3eabc1",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+      "displayName": "Office 365 Outlook",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5113/office365/icon.png",
+      "brandColor": "#0078D4",
+      "tier": "Standard",
+      "apiName": "office365",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_commondataserviceforapps": {
+      "connectionName": "shared-commondataser-1bacdf30-1c72-417f-a776-a93c97ff6bc9",
+      "source": "Embedded",
+      "impersonation": {},
+      "id": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+      "displayName": "Microsoft Dataverse",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1836/1.0.1836.5148/commondataserviceforapps/icon.png",
+      "brandColor": "",
+      "tier": "Premium",
+      "apiName": "commondataserviceforapps",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sharepointonline": {
+      "connectionName": "d991022512f4426b83cdc04b1f790f98",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_teams": {
+      "connectionName": "shared-teams-2fc2d5b6-f26e-4444-885f-29a855a13b12",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_teams",
+      "displayName": "Microsoft Teams",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/BV3/1.2.3975.54/teams/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "teams",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "flowId": "792dfa4b-8daf-43a8-b68d-efd330b64b22",
+  "environment": "e42f9227-da75-e921-a616-9693cdb45315",
+  "displayName": "LM_VMO",
+  "state": "Started",
+  "lastModifiedTime": "2026-10-20T20:49:41.4950296Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "recurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "6"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "6"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "metadata": {
+          "operationMetadataId": "be6b6d2a-1186-428c-9938-35c575b85fa7"
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "Obtener_proyectos_LM": {
+        "runAfter": {},
+        "metadata": {
+          "operationMetadataId": "32edd292-a384-428d-a80a-a62603825dea"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/Lista_VMO",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists/getbytitle('LM-Proyectos')/items?$select=ID,Title,NIP,CodigoCC,SIA,SR&$top=5000",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Claves_LM": {
+        "runAfter": {
+          "Obtener_proyectos_LM": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "67d9e58a-7927-4090-b9fd-908348e6959f"
+        },
+        "type": "Select",
+        "inputs": {
+          "from": "@coalesce(body('Obtener_proyectos_LM')?['value'], createArray())",
+          "select": "@concat('N|', toLower(trim(coalesce(item()?['Title'], ''))), '§NIP|', toLower(trim(coalesce(item()?['NIP'], ''))), '§CC|', toLower(trim(coalesce(item()?['CodigoCC'], ''))), '§SIA|', toLower(trim(coalesce(item()?['SIA'], ''))), '§SR|', toLower(trim(coalesce(item()?['SR'], ''))))"
+        }
+      },
+      "Inicializar_varClaves": {
+        "runAfter": {
+          "Claves_LM": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "ae7155c9-0b3c-45d0-a990-80bb454335ef"
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varClaves",
+              "type": "array",
+              "value": "@split(join(body('Claves_LM'), '§'), '§')"
+            }
+          ]
+        }
+      },
+      "Inicializar_varCreados": {
+        "runAfter": {
+          "Inicializar_varClaves": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "1a04b4c0-bf23-4eae-aa56-98cc92aae211"
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varCreados",
+              "type": "integer",
+              "value": 0
+            }
+          ]
+        }
+      },
+      "Obtener_proyectos_VMO": {
+        "runAfter": {
+          "Inicializar_varCreados": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "4cd2b137-234c-4ebb-a9a2-2f9ead5caba3"
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/Lista_VMO",
+            "parameters/method": "GET",
+            "parameters/uri": "_api/web/lists(guid'53c9909e-845c-462e-92a1-40ab89db33d6')/items?$select=ID,Title,Nombre,NIP,NumeroINI,SR,SIA,AF,Comentarios,Estado,Operacion,Fecha_inicio,Fecha_fin_estimada,FechaEntrega&$orderby=ID asc&$top=5000",
+            "parameters/headers": {
+              "Accept": "application/json;odata=nometadata"
+            }
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "HttpRequest"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Para_cada_proyecto_VMO": {
+        "foreach": "@coalesce(body('Obtener_proyectos_VMO')?['value'], createArray())",
+        "actions": {
+          "Datos_VMO": {
+            "runAfter": {},
+            "metadata": {
+              "operationMetadataId": "f700328b-3c42-4242-ad09-84c4f98075f2"
+            },
+            "type": "Compose",
+            "inputs": {
+              "nombre": "@trim(replace(replace(replace(if(empty(trim(coalesce(items('Para_cada_proyecto_VMO')?['Nombre'], ''))), trim(coalesce(items('Para_cada_proyecto_VMO')?['Title'], '')), trim(items('Para_cada_proyecto_VMO')?['Nombre'])), 'Nombre del proyecto:', ''), 'NOMBRE DEL PROYECTO:', ''), 'nombre del proyecto:', ''))",
+              "nip": "@toLower(trim(coalesce(items('Para_cada_proyecto_VMO')?['NIP'], '')))",
+              "cc": "@toLower(trim(coalesce(items('Para_cada_proyecto_VMO')?['NumeroINI'], '')))",
+              "sia": "@toLower(trim(coalesce(items('Para_cada_proyecto_VMO')?['SIA'], '')))",
+              "sr": "@toLower(trim(coalesce(items('Para_cada_proyecto_VMO')?['SR'], '')))"
+            }
+          },
+          "Proyecto_no_existe_en_LM": {
+            "actions": {
+              "Datos_nuevo_LM": {
+                "runAfter": {},
+                "metadata": {
+                  "operationMetadataId": "27ca3e62-3f6d-4a8f-96a8-a4504a4a0277"
+                },
+                "type": "Compose",
+                "inputs": {
+                  "Title": "@outputs('Datos_VMO')?['nombre']",
+                  "CodigoCC": "@items('Para_cada_proyecto_VMO')?['NumeroINI']",
+                  "TipoProyecto": "@if(contains(string(coalesce(items('Para_cada_proyecto_VMO')?['Operacion'], '')), 'Inversi'), 'Inversión', if(contains(string(coalesce(items('Para_cada_proyecto_VMO')?['Operacion'], '')), 'Operaci'), 'Operaciones', null))",
+                  "NIP": "@items('Para_cada_proyecto_VMO')?['NIP']",
+                  "SR": "@items('Para_cada_proyecto_VMO')?['SR']",
+                  "SIA": "@items('Para_cada_proyecto_VMO')?['SIA']",
+                  "AF": "@items('Para_cada_proyecto_VMO')?['AF']",
+                  "Comentarios": "@items('Para_cada_proyecto_VMO')?['Comentarios']",
+                  "Estado": "@if(contains(string(coalesce(items('Para_cada_proyecto_VMO')?['Estado'], '')), 'Terminado'), 'Completado', null)",
+                  "EntregaCliente_Real": "@items('Para_cada_proyecto_VMO')?['FechaEntrega']",
+                  "InicioDR_Real": "@items('Para_cada_proyecto_VMO')?['Fecha_inicio']",
+                  "EntregaCliente_Plan": "@items('Para_cada_proyecto_VMO')?['Fecha_fin_estimada']"
+                }
+              },
+              "Crear_proyecto_LM": {
+                "runAfter": {
+                  "Datos_nuevo_LM": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "7cfc2969-9029-4f84-817b-d202e0a3687b"
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/Lista_VMO",
+                    "parameters/method": "POST",
+                    "parameters/uri": "_api/web/lists/getbytitle('LM-Proyectos')/items",
+                    "parameters/headers": {
+                      "Accept": "application/json;odata=nometadata",
+                      "Content-Type": "application/json;odata=nometadata"
+                    },
+                    "parameters/body": "@string(outputs('Datos_nuevo_LM'))"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline",
+                    "operationId": "HttpRequest"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Claves_con_nuevo": {
+                "runAfter": {
+                  "Crear_proyecto_LM": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "bc1efe5d-2ba1-4838-9104-b67814130903"
+                },
+                "type": "Compose",
+                "inputs": "@union(variables('varClaves'), createArray(concat('N|', toLower(outputs('Datos_VMO')?['nombre'])), concat('NIP|', outputs('Datos_VMO')?['nip']), concat('CC|', outputs('Datos_VMO')?['cc']), concat('SIA|', outputs('Datos_VMO')?['sia']), concat('SR|', outputs('Datos_VMO')?['sr'])))"
+              },
+              "Actualizar_varClaves": {
+                "runAfter": {
+                  "Claves_con_nuevo": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "f50ff9a2-ebc4-46ec-9833-960f0251ca89"
+                },
+                "type": "SetVariable",
+                "inputs": {
+                  "name": "varClaves",
+                  "value": "@outputs('Claves_con_nuevo')"
+                }
+              },
+              "Contar_creado": {
+                "runAfter": {
+                  "Actualizar_varClaves": [
+                    "Succeeded"
+                  ]
+                },
+                "metadata": {
+                  "operationMetadataId": "5dc7ffd8-c921-4c3a-aa32-a6dafb1a9616"
+                },
+                "type": "IncrementVariable",
+                "inputs": {
+                  "name": "varCreados",
+                  "value": 1
+                }
+              }
+            },
+            "runAfter": {
+              "Datos_VMO": [
+                "Succeeded"
+              ]
+            },
+            "else": {
+              "actions": {}
+            },
+            "expression": {
+              "and": [
+                {
+                  "equals": [
+                    "@and(not(empty(outputs('Datos_VMO')?['nombre'])), not(or(contains(variables('varClaves'), concat('N|', toLower(outputs('Datos_VMO')?['nombre']))), and(not(empty(outputs('Datos_VMO')?['nip'])), contains(variables('varClaves'), concat('NIP|', outputs('Datos_VMO')?['nip']))), and(not(empty(outputs('Datos_VMO')?['cc'])), contains(variables('varClaves'), concat('CC|', outputs('Datos_VMO')?['cc']))), and(not(empty(outputs('Datos_VMO')?['sia'])), contains(variables('varClaves'), concat('SIA|', outputs('Datos_VMO')?['sia']))), and(not(empty(outputs('Datos_VMO')?['sr'])), contains(variables('varClaves'), concat('SR|', outputs('Datos_VMO')?['sr']))))))",
+                    true
+                  ]
+                }
+              ]
+            },
+            "metadata": {
+              "operationMetadataId": "d171d41a-b0b5-45e1-abac-d7ad7be07328"
+            },
+            "type": "If"
+          }
+        },
+        "runAfter": {
+          "Obtener_proyectos_VMO": [
+            "Succeeded"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "d455f4da-d64d-468f-b066-32924383bcce"
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      },
+      "Resumen": {
+        "runAfter": {
+          "Para_cada_proyecto_VMO": [
+            "Succeeded",
+            "Failed"
+          ]
+        },
+        "metadata": {
+          "operationMetadataId": "fd4d05ee-8835-4334-a555-e9c66437499c"
+        },
+        "type": "Compose",
+        "inputs": {
+          "proyectosVMO": "@length(coalesce(body('Obtener_proyectos_VMO')?['value'], createArray()))",
+          "creadosEnLM": "@variables('varCreados')"
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-d6a16fd5-9dbe-4254-a6a5-09128718c62e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}
