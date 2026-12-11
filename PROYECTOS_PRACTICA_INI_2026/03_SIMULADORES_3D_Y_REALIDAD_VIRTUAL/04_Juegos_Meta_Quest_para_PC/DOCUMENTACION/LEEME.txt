@@ -1,0 +1,65 @@
+RESPALDO DE JUEGOS DEL META QUEST 3 (orígenes desconocidos)
+===========================================================
+Fecha de la copia: 25-11-2026
+Visor: Meta Quest 3, serie 2G97C5ZH490248
+
+
+CÓMO JUGAR EN LA PC  ->  abrir la carpeta PARA_PC y hacer doble clic en:
+------------------------------------------------------------------------
+  Jugar Tour 360 (PC con mouse y teclado).bat
+  Jugar Virtual Gallery (PC con mouse y teclado).bat
+  Jugar Pasamanos Simulador v4.0.1 (navegador).bat
+  Jugar Pasamanos Simulador v5.4.0 (navegador).bat
+  Jugar Tour 360 (VR con Quest Link).bat      (necesita el visor conectado, ver abajo)
+
+Controles de Tour 360 y Virtual Gallery en la PC (no necesitan visor):
+  - Arrastrar con el mouse (botón izquierdo o derecho): mirar alrededor
+  - Clic: usar botones, flechas de navegación, mapa y puntos del piso (teletransporte)
+  - Rueda del mouse: acercar / alejar la vista
+  - W A S D (o flechas arriba/abajo): caminar donde el juego lo permite
+    (cuartos 3D del Tour 360 y la Virtual Gallery)
+  - Q / E (o flechas izquierda/derecha): girar     R: centrar la vista
+  - F1: mostrar u ocultar la ayuda     Alt+Enter: ventana / pantalla completa     Alt+F4: salir
+
+Simuladores del Pasamanos (no necesitan visor ni internet):
+  Se abre una ventana negra (servidor local) y el navegador con el simulador.
+  No cierre la ventana negra mientras lo usa; al terminar, ciérrela.
+  (No funcionan con doble clic en index.html: el navegador bloquea los archivos locales.)
+
+Tour 360 en VR desde la PC (opcional):
+  Requiere la app "Meta Horizon Link" en la PC y el Quest conectado por cable (o Air Link)
+  con Quest Link activado dentro del visor. La imagen se ve en el visor y la PC procesa los gráficos.
+
+
+Contenido de esta carpeta
+-------------------------
+APK\          Instaladores originales copiados del visor (verificados con MD5: idénticos).
+DATOS_APP\    Datos de cada app (carpeta /sdcard/Android/data/<paquete> del visor).
+PARA_PC\      Versiones que funcionan en la computadora.
+herramientas\ adb portátil y scripts.
+"Reinstalar juegos en el Quest.bat"  Instala los APK (y restaura sus datos) en cualquier Quest
+                                     conectado por USB con el modo desarrollador activado.
+
+Paquete                          Nombre / versión              Tipo                 En la PC
+local.pasamanos.simulador        Simulador Pasamanos 4.0.1     Web (HTML/three.js)  SÍ - navegador
+local.pasamanos.simulador.v54    Pasamanos y compuertas 5.4.0  Web (HTML/three.js)  SÍ - navegador
+com.Tour360.VR2                  Tour 360 9.2.1                Unity (OpenXR)       SÍ - mouse y teclado / VR Link
+com.VirtualGallery.VR1           Virtual Gallery 9.2.1         Unity (OpenXR)       SÍ - mouse y teclado
+com.pancanal.madden.compuertas   Madden compuertas 1.0.0       Unity IL2CPP         NO - falta el proyecto fuente
+quest.side.vr                    SideQuest (app del visor)     Utilidad             No aplica
+
+
+Notas técnicas
+--------------
+- Tour 360 y Virtual Gallery se recompilaron para Windows desde los proyectos Unity de
+  D:\MetaQuest3\MetaQuest_Test (Galeria-Museo y Tour 360), Unity 6000.3.7f1.
+  Los proyectos originales NO se modificaron: se trabajó sobre una copia en
+  D:\ClaudeTemp\Quest_PC_build, a la que se agregó Assets\ModoEscritorio\ (control con mouse
+  y teclado: un "rayo de mando" invisible sigue al puntero, así que todo responde como con
+  los mandos del Quest) y Assets\ModoEscritorio\Editor\CompilarParaPC.cs (compilación).
+  Para recompilar (de a una por vez):
+    Unity.exe -batchmode -projectPath "<copia>" -buildTarget Win64
+      -executeMethod CompilarParaPC.Compilar -modo escritorio|vr -salida "<carpeta>\<Nombre>.exe"
+- Madden compuertas está compilado con IL2CPP (código nativo ARM del Quest) y su proyecto
+  Unity no está en esta PC ni registrado en Unity Hub. Con el proyecto fuente
+  (bundle id com.pancanal.madden.compuertas) se puede preparar igual que los otros dos.
