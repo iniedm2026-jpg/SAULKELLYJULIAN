@@ -22,6 +22,8 @@ git config core.longpaths true
 git config core.autocrlf false
 git config core.quotepath false
 git config http.postBuffer 524288000
+git config http.sslBackend schannel   # certificados de Windows (la red corporativa inspecciona el tráfico TLS)
+function Subir { for ($i = 1; $i -le 4; $i++) { git push -u origin main 2>&1 | Out-Host; if ($LASTEXITCODE -eq 0) { return $true }; Write-Host "  reintento $i…" -ForegroundColor Yellow; Start-Sleep -Seconds (15 * $i) }; return $false }
 
 Write-Host '2/3 Preparando lotes…' -ForegroundColor Cyan
 $lotes = @('.gitignore', '.gitattributes', 'README.md', 'REPLICAR_CON_CLAUDE.md', '_HERRAMIENTAS_REPO')
@@ -39,12 +41,12 @@ foreach ($l in $lotes) {
   git diff --cached --quiet
   if ($LASTEXITCODE -eq 0) { continue }          # sin cambios en este lote
   if ($Pie) { git commit -q -m "$Mensaje · $l" -m $Pie } else { git commit -q -m "$Mensaje · $l" }
-  git push -u origin main
-  if ($LASTEXITCODE) { Write-Host "No se pudo subir el lote $l. Revise la conexión o el inicio de sesión y vuelva a ejecutar: continúa donde quedó." -ForegroundColor Red; exit 1 }
+  if (-not (Subir)) { Write-Host "No se pudo subir el lote $l. Revise la conexión o el inicio de sesión y vuelva a ejecutar: continúa donde quedó." -ForegroundColor Red; exit 1 }
   $hecho++
   Write-Host "  subido: $l" -ForegroundColor Green
 }
 git add -A
 git diff --cached --quiet
-if ($LASTEXITCODE -ne 0) { if ($Pie) { git commit -q -m "$Mensaje · resto" -m $Pie } else { git commit -q -m "$Mensaje · resto" }; git push -u origin main; $hecho++ }
+if ($LASTEXITCODE -ne 0) { if ($Pie) { git commit -q -m "$Mensaje · resto" -m $Pie } else { git commit -q -m "$Mensaje · resto" }; $null = Subir; $hecho++ }
+if (-not (Subir)) { Write-Host 'Quedaron cambios sin subir: vuelva a ejecutar.' -ForegroundColor Red; exit 1 }
 Write-Host "Listo: $hecho lotes subidos. Repositorio: $Remoto" -ForegroundColor Green
