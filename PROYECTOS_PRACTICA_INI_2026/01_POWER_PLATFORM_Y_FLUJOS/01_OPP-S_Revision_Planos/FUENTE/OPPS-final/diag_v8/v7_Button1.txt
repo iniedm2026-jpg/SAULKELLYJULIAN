@@ -1,0 +1,115 @@
+=// Un envío a la vez: si ya se está enviando (doble clic), no se vuelve a mandar el archivo.
+If(
+    !gblGuardando,
+    Set(gblGuardando, true);
+    Set(varEditarRechazado,false);
+    Set(verContainerAttchments,false);
+
+    With(
+        {
+            b: With(
+                { n: Trim(txtNombreDestino_2.Text) },
+                If(
+                    IsBlank(n),
+                    gblNombre,
+                    If(
+                        EndsWith(Lower(n), ".svg"),
+                        Left(n, Len(n) - 4),
+                        n
+                    )
+                )
+            ),
+            // Se toma antes de desbloquear el nombre (más abajo varEdición pasa a false).
+            sufijo: If(varEdición = true, ".svg", "_img.svg"),
+            r: Left(
+                imgFullPath2,
+                Len(imgFullPath2) - Len(Last(Split(imgFullPath2, "/")).Value)
+            )
+        },
+        // Al intentar guardar, el nombre queda editable (varEdición controla el DisplayMode de
+        // txtNombreDestino_2): si ya existe un archivo con ese nombre, se escribe otro.
+        Set(varEdición, false);
+
+        If(
+            IsBlank(txtNombreDestino_2.Text) || IsBlank(Trim(txtNombreDestino_2.Text)),
+            Notify(
+                "Favor de completar/corregir el campo del Nombre del archivo",
+                NotificationType.Error
+            ),
+
+            Set(varNombreEnviada,galEditadas_3);
+
+            // Nunca se guarda con el nombre de un archivo que ya existe en la carpeta de destino. SharePoint no
+            // deja filtrar OPPSrepositorio por nombre ni por ruta (no es delegable): se piden los archivos del
+            // proyecto (por ProyID.Id, que sí lo es) y la ruta se compara aquí. Refresh trae lo último guardado.
+            Refresh(OPPSrepositorio);
+            With(
+                {
+                    repetido: LookUp(
+                        Filter(OPPSrepositorio, ProyID.Id = varProyIDeditado),
+                        Lower('Full Path') = Lower(r & b & sufijo) ||
+                        (CountRows(colEditadas) > 1 && Lower('Full Path') = Lower(r & b & "-2.svg"))
+                    )
+                },
+                If(
+                    !IsBlank(repetido),
+                    Notify(
+                        "Ya existe un archivo con el nombre «" & repetido.'File name with extension' &
+                        "» en la carpeta de destino. Debe cambiar el nombre antes de continuar.",
+                        NotificationType.Error
+                    ),
+
+                    OPPSpdf.Run(
+                        b & sufijo,
+                        First(colEditadas).Svg,
+                        If(CountRows(colEditadas) > 1, b & "-2.svg", ""),
+                        If(CountRows(colEditadas) > 1, Last(colEditadas).Svg, ""),
+                        r,
+                        varProyIDeditado,
+                        varIdentifier,
+                        Lower(User().Email),
+                        RichTextEditor1.HtmlText,
+                        varUserUnidad,
+                        Label4_4.Text
+                    );
+
+                    Set(gblRutaDestino, r);
+                    Set(gblConfirmar, false);
+
+                    Set(
+                        gblEstado,
+                        "Enviadas " & CountRows(colEditadas) &
+                        " imagen(es) a OPPSpdf como " & b & ".svg"
+                    );
+
+                    Notify(
+                        "Archivo editado creado en la carpeta asociada.",
+                        NotificationType.Success
+                    );
+
+                    Set(gblNombre,Blank());
+                    Set(imgFullPath,Blank());
+                    Set(imgFullPath2,Blank());
+
+                    Reset(galEditadas_3);
+
+                    Navigate(
+                        scrEditorPdf,
+                        ScreenTransition.Fade,
+                        {
+                            varDisplayNamePDF: Label10.Text,
+                            varProyIDeditadoPDF: varProyIDeditado,
+                            varIdGetPDF: varIdentifier,
+                            InicioTimerPDF: true
+                        }
+                    );
+
+                    Clear(colEditadas);
+
+                    Reset(galEditadas_3)
+                )
+            )
+        )
+    );
+    Set(gblGuardando, false)
+)

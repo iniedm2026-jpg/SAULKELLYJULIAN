@@ -1,0 +1,887 @@
+====================================================================================================
+FLUJO OPPSconsolidadoPDF | estado Started | modificado 2026-11-23T16:36:42.8299347Z | archivo OPPSconsolidadoPDF__620d373f-4f78-4880-94f1-d8001e3dda4f.json
+TRIGGER When_a_file_is_created_(properties_only): type=OpenApiConnection kind=
+  recurrence: {"frequency": "Minute", "interval": 1}
+  op: GetOnNewFileItems params={"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2"}
+  conditions: [{"expression": "@and(endsWith(toLower(triggerBody()?['{FilenameWithExtension}']), '.html'), or(contains(triggerBody()?['{FilenameWithExtension}'], '_Consolidado_'), contains(triggerBody()?['{FilenameWithExtension}'], '_Rechazo_')))"}]
+  splitOn: @triggerOutputs()?['body/value']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded); shared_excelonlinebusiness->excelonlinebusiness(Embedded); shared_adobepdftools->adobepdftools(Embedded); shared_sendmail->sendmail(Embedded)
+- Inicializar_varPdfOk [InitializeVariable]
+    inputs: {"variables": [{"name": "varPdfOk", "type": "boolean", "value": false}]}
+- Inicializar_varRegTraza [InitializeVariable]
+    inputs: {"variables": [{"name": "varRegTraza", "type": "integer", "value": 0}]}
+- Inicializar_varInformesRev [InitializeVariable]
+    inputs: {"variables": [{"name": "varInformesRev", "type": "array", "value": []}]}
+- Inicializar_varSelloMinRev [InitializeVariable]
+    inputs: {"variables": [{"name": "varSelloMinRev", "type": "string", "value": "@{formatDateTime(convertFromUtc(addMinutes(triggerBody()?['Created'], -30), 'SA Pacific Standard Time'), 'yyyyMMdd-HHmmss')}"}]}
+- Esperar_propiedades [Wait]
+    wait: {"interval": {"count": 30, "unit": "Second"}}
+- Obtener_propiedades_html [OpenApiConnection:GetFileItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2", "id": "@triggerBody()?['ID']"}
+- Datos_documento [Compose]
+    inputs: {"Tipo": "@if(contains(triggerBody()?['{FilenameWithExtension}'], '_Rechazo_'), 'Rechazo', 'Consolidado')", "Estado": "@if(contains(triggerBody()?['{FilenameWithExtension}'], '_Rechazo_'), 'Comentarios rechazados', 'Completado')", "AprobadoRechazado": "@if(contains(triggerBody()?['{FilenameWithExtension}'], '_Rechazo_'), 'Rechazar', 'Aprobar')"}
+- Obtener_proyecto [OpenApiConnection:GetItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Obtener_propiedades_html')?['body/ProyectoId/Id']"}
+- Obtener_contenido_html [OpenApiConnection:GetFileContent @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "id": "@triggerBody()?['{Identifier}']", "inferContentType": false}
+- Ejecutar_script_zip [OpenApiConnection:RunScriptProd @shared_excelonlinebusiness]
+    params: {"source": "sites/pancanal.sharepoint.com,958fd4c5-f244-4af4-8724-92c90c061583,d6f2ad4d-5bb3-4c05-a3bf-b7c9e2e819e1", "drive": "b!xdSPlUTy9EqHJJLJDAYVg02t8tazWwVMo7-3yeLoGeEMx9oW7kagRZ3xSV1gxQUW", "file": "016BTY2DEGWSKR7LEIHZBZVWJ3RR2UEYML", "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMDBFJLRQZPONJBZV6ZFDWUYTWIJ", "ScriptParameters/htmlBase64": "@body('Obtener_contenido_html')?['$content']"}
+- Convertir_HTML_a_PDF [OpenApiConnection:CreatePDFFromStaticHtml @shared_adobepdftools]
+    params: {"pageSize": "A4", "inputFileName": "@{outputs('Obtener_proyecto')?['body/No']}.zip", "InputFile0/body": "@json(concat('{\"$content-type\":\"application/zip\",\"$content\":\"', body('Ejecutar_script_zip')?['result'], '\"}'))", "includeHeaderFooter": false, "x-region-value": "-ue1"}
+- Marcar_pdf_listo [SetVariable]
+    inputs: {"name": "varPdfOk", "value": true}
+- Documento_final [Compose] runAfter[Marcar_pdf_listo:Succeeded,Skipped]
+    inputs: {"Nombre": "@{outputs('Obtener_proyecto')?['body/No']}_@{outputs('Datos_documento')?['Tipo']}@{if(variables('varPdfOk'), '.pdf', '.html')}", "Contenido": "@if(variables('varPdfOk'), json(concat('{\"$content-type\":\"application/pdf\",\"$content\":\"', coalesce(actions('Convertir_HTML_a_PDF')?['outputs']?['body']?['fileContent'], ''), '\"}')), body('Obtener_contenido_html'))"}
+- Condicion_pdf_generado [If]
+    expr: {"and": [{"equals": ["@variables('varPdfOk')", true]}]}
+  - Guardar_pdf_en_biblioteca [OpenApiConnection:CreateFile @shared_sharepointonline]
+      runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "@{concat('/', triggerBody()?['{Path}'])}", "name": "@outputs('Documento_final')?['Nombre']", "body": "@outputs('Documento_final')?['Contenido']"}
+  [else]
+- Adjuntos_del_proyecto [OpenApiConnection:GetItemAttachments @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "itemId": "@outputs('Obtener_propiedades_html')?['body/ProyectoId/Id']"}
+- Filtrar_adjunto_repetido [Query]
+    inputs: {"from": "@coalesce(body('Adjuntos_del_proyecto'), json('[]'))", "where": "@equals(item()?['DisplayName'], outputs('Documento_final')?['Nombre'])"}
+- Eliminar_adjunto_repetido [Foreach]
+  - Eliminar_adjunto_anterior [OpenApiConnection:DeleteAttachment @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "itemId": "@outputs('Obtener_propiedades_html')?['body/ProyectoId/Id']", "attachmentId": "@items('Eliminar_adjunto_repetido')?['Id']"}
+- Adjuntar_al_proyecto [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "itemId": "@outputs('Obtener_propiedades_html')?['body/ProyectoId/Id']", "displayName": "@outputs('Documento_final')?['Nombre']", "body": "@outputs('Documento_final')?['Contenido']"}
+- Get_item_EncargadoOPPS [OpenApiConnection:GetItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Obtener_proyecto')?['body/Encargado_OPPS/Id']"}
+- Get_item_EncargadoINI [OpenApiConnection:GetItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Obtener_proyecto')?['body/Encargado_INI/Id']"}
+- Get_item_SupervisorOPPS [OpenApiConnection:GetItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Obtener_proyecto')?['body/Supervisor_OPPS/Id']"}
+- Select_ids_comentarios [Select]
+    inputs: {"from": "@coalesce(outputs('Obtener_proyecto')?['body/Comentarios'], json('[]'))", "select": "@int(item()?['Id'])"}
+- Obtener_comentarios [OpenApiConnection:HttpRequest @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items?$select=ID,Comentario,AprobadoRechazado,ComentarioRechazado&$top=5000&$filter=ID ge @{min(union(createArray(2147483647), body('Select_ids_comentarios')))} and ID le @{max(union(createArray(-1), body('Select_ids_comentarios')))}", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+- Filtrar_rechazados [Query]
+    inputs: {"from": "@coalesce(body('Obtener_comentarios')?['value'], json('[]'))", "where": "@and(contains(body('Select_ids_comentarios'), item()?['ID']), equals(item()?['AprobadoRechazado'], 'Rechazar'))"}
+- Select_motivos [Select]
+    inputs: {"from": "@body('Filtrar_rechazados')", "select": "@concat('<li>', coalesce(item()?['Comentario'], ''), '<b>Motivo del rechazo:</b> ', coalesce(item()?['ComentarioRechazado'], 'Sin motivo registrado.'), '</li>')"}
+- Motivos_rechazo [Compose]
+    inputs: @concat('<ul>', join(body('Select_motivos'), ''), '</ul>')
+- Buscar_revision_anterior [Scope]
+  - Html_anteriores_del_proyecto [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'3c81d773-0665-4319-a183-aeea95ed40b2')/items?$select=ID,Created,FileLeafRef&$filter=ProyectoIdId eq @{outputs('Obtener_propiedades_html')?['body/ProyectoId/Id']} and ID lt @{triggerBody()?['ID']}&$orderby=ID desc&$top=100", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Html_revision_anterior [Query]
+      inputs: {"from": "@coalesce(body('Html_anteriores_del_proyecto')?['value'], json('[]'))", "where": "@and(endsWith(toLower(coalesce(item()?['FileLeafRef'], '')), '.html'), or(contains(coalesce(item()?['FileLeafRef'], ''), '_Consolidado_'), contains(coalesce(item()?['FileLeafRef'], ''), '_Rechazo_')))"}
+  - Hay_revision_anterior [If]
+      expr: {"and": [{"greater": ["@length(body('Html_revision_anterior'))", 0]}]}
+    - Sello_revision_anterior [Compose]
+        inputs: @formatDateTime(convertFromUtc(first(body('Html_revision_anterior'))?['Created'], 'SA Pacific Standard Time'), 'yyyyMMdd-HHmmss')
+    - Guardar_varSelloMinRev [SetVariable]
+        inputs: {"name": "varSelloMinRev", "value": "@if(greater(outputs('Sello_revision_anterior'), formatDateTime(convertFromUtc(addMinutes(triggerBody()?['Created'], -30), 'SA Pacific Standard Time'), 'yyyyMMdd-HHmmss')), outputs('Sello_revision_anterior'), formatDateTime(convertFromUtc(addMinutes(triggerBody()?['Created'], -30), 'SA Pacific Standard Time'), 'yyyyMMdd-HHmmss'))"}
+    [else]
+- Informes_revision [Query] runAfter[Buscar_revision_anterior:Succeeded,Failed,TimedOut]
+    inputs: {"from": "@coalesce(body('Adjuntos_del_proyecto'), json('[]'))", "where": "@and(startsWith(item()?['DisplayName'], 'Informe revisión '), greater(item()?['DisplayName'], concat('Informe revisión ', variables('varSelloMinRev'))), lessOrEquals(item()?['DisplayName'], concat('Informe revisión ', formatDateTime(convertFromUtc(addMinutes(triggerBody()?['Created'], 1), 'SA Pacific Standard Time'), 'yyyyMMdd-HHmmss'))))"}
+- Para_cada_informe_revision [Foreach]
+    runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+  - Contenido_informe_revision [OpenApiConnection:GetAttachmentContent @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "itemId": "@outputs('Obtener_propiedades_html')?['body/ProyectoId/Id']", "attachmentId": "@items('Para_cada_informe_revision')?['Id']"}
+  - Agregar_informe_revision [AppendToArrayVariable]
+      inputs: {"name": "varInformesRev", "value": {"Name": "@items('Para_cada_informe_revision')?['DisplayName']", "ContentBytes": "@body('Contenido_informe_revision')", "Url": "@items('Para_cada_informe_revision')?['AbsoluteUri']"}}
+- Adjunto_documento_final [Compose] runAfter[Para_cada_informe_revision:Succeeded,Failed,Skipped,TimedOut]
+    inputs: {"Name": "@outputs('Documento_final')?['Nombre']", "ContentBytes": "@outputs('Documento_final')?['Contenido']"}
+- Adjuntos_correo_revision [Compose]
+    inputs: @union(createArray(outputs('Adjunto_documento_final')), variables('varInformesRev'))
+- Enlaces_informes_revision [Select]
+    inputs: {"from": "@variables('varInformesRev')", "select": "@concat('<li><a href=\"', replace(coalesce(item()?['Url'], ''), ' ', '%20'), '\">', item()?['Name'], '</a></li>')"}
+- Condicion_tipo_correo [If]
+    expr: {"and": [{"equals": ["@equals(outputs('Datos_documento')?['Tipo'], 'Rechazo')", true]}]}
+  - Enviar_correo_rechazo [OpenApiConnection:SendEmailV3 @shared_sendmail]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica Rechazada - @{outputs('Obtener_proyecto')?['body/No']}", "request/files": "@outputs('Documento_final')?['Contenido']", "request/filenames": "@outputs('Documento_final')?['Nombre']"}
+      cuerpo(texto): Estimados, Se informa que @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} ha rechazo alguno de los comentarios realizados para el proyecto @{outputs('Obtener_proyecto')?['body/No']} . A continuación, se detalla la información general del comentario de rechazo: @{outputs('Motivos_rechazo')} y las asignaciones de los responsables involucrados en este proceso: Información General Detalle Nombre del Proyecto @{outputs('Obtener_proyecto')?['body/No']} Estado Actual Rechazado Rol Responsable Asignado Encargado OPPS @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} Supervisor OPPS @{outputs('Get_item_SupervisorOPPS')?['body/Encargado/DisplayName']} Se le notifica formalmente que el estado de esta revisión ha sido actualizado a Comentarios Rechazados . Para que el estado cambie a Completado , @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} deberá realizar las correcciones pertinentes e indicar nuevamente que ha finalizado la revisión mediante el siguiente enlace: Acceder a la aplicación OPPS Abrir la aplicación OPP-S @{if(greater(length(body('Enlaces_informes_revision')), 0), concat(' Informes: ', join(body('Enlaces_informes_revision'), ''), ' '), '')} Atentamente, Sistema de Gestión OPPS Canal de Panamá
+  - Enviar_correo_rechazo_sin_informe [OpenApiConnection:SendEmailV3 @shared_sendmail] runAfter[Enviar_correo_rechazo:Failed,TimedOut]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica Rechazada - @{outputs('Obtener_proyecto')?['body/No']}"}
+      cuerpo(texto): Estimados, Se informa que @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} ha rechazo alguno de los comentarios realizados para el proyecto @{outputs('Obtener_proyecto')?['body/No']} . A continuación, se detalla la información general del comentario de rechazo: @{outputs('Motivos_rechazo')} y las asignaciones de los responsables involucrados en este proceso: Información General Detalle Nombre del Proyecto @{outputs('Obtener_proyecto')?['body/No']} Estado Actual Rechazado Rol Responsable Asignado Encargado OPPS @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} Supervisor OPPS @{outputs('Get_item_SupervisorOPPS')?['body/Encargado/DisplayName']} Se le notifica formalmente que el estado de esta revisión ha sido actualizado a Comentarios Rechazados . Para que el estado cambie a Completado , @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} deberá realizar las correcciones pertinentes e indicar nuevamente que ha finalizado la revisión mediante el siguiente enlace: Acceder a la aplicación OPPS Abrir la aplicación OPP-S @{if(greater(length(body('Enlaces_informes_revision')), 0), concat(' Informes: ', join(body('Enlaces_informes_revision'), ''), ' '), '')} No fue posible adjuntar el documento final a este correo. Puede abrirlo aquí: @{outputs('Documento_final')?['Nombre']} Atentamente, Sistema de Gestión OPPS Canal de Panamá
+  [else]
+  - Enviar_correo_consolidado [OpenApiConnection:SendEmailV3 @shared_sendmail]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica Completada - @{outputs('Obtener_proyecto')?['body/No']}", "request/files": "@outputs('Documento_final')?['Contenido']", "request/filenames": "@outputs('Documento_final')?['Nombre']"}
+      cuerpo(texto): Estimados, Se informa que la consolidación de documentos y comentarios para el proyecto @{outputs('Obtener_proyecto')?['body/No']} ha finalizado satisfactoriamente. A continuación, se detalla la información general y las asignaciones de los responsables involucrados en este proceso: Información General Detalle Nombre del Proyecto @{outputs('Obtener_proyecto')?['body/No']} Estado Actual Completado Rol Responsable Asignado Encargado OPPS @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} Supervisor OPPS @{outputs('Get_item_SupervisorOPPS')?['body/Encargado/DisplayName']} Se le notifica formalmente que el estado de esta revisión ha sido actualizado a Completado tras la exitosa consolidación de todos los archivos y comentarios. Puede verificar los detalles finales y descargar la documentación correspondiente ingresando mediante el siguiente enlace: Acceder a la aplicación OPPS Abrir la aplicación OPP-S @{if(greater(length(body('Enlaces_informes_revision')), 0), concat(' Informes: ', join(body('Enlaces_informes_revision'), ''), ' '), '')} Atentamente, Sistema de Gestión OPPS Canal de Panamá
+  - Enviar_correo_consolidado_sin_informe [OpenApiConnection:SendEmailV3 @shared_sendmail] runAfter[Enviar_correo_consolidado:Failed,TimedOut]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email'],\r\n outputs('Get_item_SupervisorOPPS')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica Completada - @{outputs('Obtener_proyecto')?['body/No']}"}
+      cuerpo(texto): Estimados, Se informa que la consolidación de documentos y comentarios para el proyecto @{outputs('Obtener_proyecto')?['body/No']} ha finalizado satisfactoriamente. A continuación, se detalla la información general y las asignaciones de los responsables involucrados en este proceso: Información General Detalle Nombre del Proyecto @{outputs('Obtener_proyecto')?['body/No']} Estado Actual Completado Rol Responsable Asignado Encargado OPPS @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} Supervisor OPPS @{outputs('Get_item_SupervisorOPPS')?['body/Encargado/DisplayName']} Se le notifica formalmente que el estado de esta revisión ha sido actualizado a Completado tras la exitosa consolidación de todos los archivos y comentarios. Puede verificar los detalles finales y descargar la documentación correspondiente ingresando mediante el siguiente enlace: Acceder a la aplicación OPPS Abrir la aplicación OPP-S @{if(greater(length(body('Enlaces_informes_revision')), 0), concat(' Informes: ', join(body('Enlaces_informes_revision'), ''), ' '), '')} No fue posible adjuntar el documento final a este correo. Puede abrirlo aquí: @{outputs('Documento_final')?['Nombre']} Atentamente, Sistema de Gestión OPPS Canal de Panamá
+- Hasta_registro_trazabilidad [Until] runAfter[Condicion_tipo_correo:Succeeded,Failed]
+    limit: {"count": 20, "timeout": "PT30M"}
+    expr: @greater(variables('varRegTraza'), 0)
+  - Esperar_registro [Wait]
+      wait: {"interval": {"count": 1, "unit": "Minute"}}
+  - Buscar_registro_trazabilidad [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items?$select=ID,AdjuntosJSON,CantidadAdjuntos&$filter=ProyectoID eq @{outputs('Obtener_propiedades_html')?['body/ProyectoId/Id']} and Estado eq '@{outputs('Datos_documento')?['Estado']}' and Created ge datetime'@{formatDateTime(addMinutes(triggerBody()?['Created'], -30), 'yyyy-MM-ddTHH:mm:ssZ')}'&$orderby=ID desc&$top=1", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Guardar_id_registro [SetVariable]
+      inputs: {"name": "varRegTraza", "value": "@if(and(greater(length(coalesce(body('Buscar_registro_trazabilidad')?['value'], json('[]'))), 0), not(empty(first(coalesce(body('Buscar_registro_trazabilidad')?['value'], json('[]')))?['AdjuntosJSON']))), first(body('Buscar_registro_trazabilidad')?['value'])?['ID'], 0)"}
+- Condicion_registro_encontrado [If] runAfter[Hasta_registro_trazabilidad:Succeeded,Failed]
+    expr: {"and": [{"greater": ["@variables('varRegTraza')", 0]}]}
+  - Adjuntar_a_trazabilidad [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "OPP-S trazabilidad", "itemId": "@variables('varRegTraza')", "displayName": "@outputs('Documento_final')?['Nombre']", "body": "@outputs('Documento_final')?['Contenido']"}
+  - Objeto_adjunto_trazabilidad [Compose]
+      inputs: {"Nombre": "@outputs('Documento_final')?['Nombre']", "Adjunto": "@outputs('Documento_final')?['Nombre']", "Ruta": "", "Extension": "@if(variables('varPdfOk'), 'pdf', 'html')", "Tipo": "@outputs('Datos_documento')?['Tipo']", "IdRepositorio": null, "ModificadoRepositorio": "@utcNow()", "IdComentario": null, "Comentario": "@if(equals(outputs('Datos_documento')?['Tipo'], 'Rechazo'), outputs('Motivos_rechazo'), '')", "CreadorComentario": "", "UnidadComentario": "", "AprobadoRechazado": "@outputs('Datos_documento')?['AprobadoRechazado']", "ComentarioRechazado": ""}
+  - Adjuntar_informes_revision_traza [Foreach]
+      runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+    - Adjuntar_informe_revision_traza [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "OPP-S trazabilidad", "itemId": "@variables('varRegTraza')", "displayName": "@items('Adjuntar_informes_revision_traza')?['Name']", "body": "@items('Adjuntar_informes_revision_traza')?['ContentBytes']"}
+  - Objetos_informes_revision_traza [Select] runAfter[Adjuntar_informes_revision_traza:Succeeded,Failed]
+      inputs: {"from": "@variables('varInformesRev')", "select": {"Nombre": "@item()?['Name']", "Adjunto": "@item()?['Name']", "Ruta": "", "Extension": "@toLower(last(split(item()?['Name'], '.')))", "Tipo": "Informe revisión", "IdRepositorio": null, "ModificadoRepositorio": "@utcNow()", "IdComentario": null, "Comentario": "", "CreadorComentario": "", "UnidadComentario": "", "AprobadoRechazado": "", "ComentarioRechazado": ""}}
+  - Datos_actualizar_trazabilidad [Compose]
+      inputs: {"AdjuntosJSON": "@string(union(json(coalesce(first(body('Buscar_registro_trazabilidad')?['value'])?['AdjuntosJSON'], '[]')), createArray(outputs('Objeto_adjunto_trazabilidad')), body('Objetos_informes_revision_traza')))", "CantidadAdjuntos": "@add(length(json(coalesce(first(body('Buscar_registro_trazabilidad')?['value'])?['AdjuntosJSON'], '[]'))), add(1, length(body('Objetos_informes_revision_traza'))))"}
+  - Actualizar_registro_trazabilidad [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items(@{variables('varRegTraza')})", "parameters/headers": {"Accept": "application/json;odata=nometadata", "Content-Type": "application/json;odata=nometadata", "IF-MATCH": "*", "X-HTTP-Method": "MERGE"}, "parameters/body": "@string(outputs('Datos_actualizar_trazabilidad'))"}
+  [else]
+====================================================================================================
+FLUJO OPPScreateEncargado | estado Started | modificado 2026-11-23T16:36:51.7044127Z | archivo OPPScreateEncargado__681ed372-775d-4c8c-ad2e-dec6a32d3890.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(Encargado:string/TEXT); text_1(ID:string/TEXT) | requeridas=['text', 'text_1']
+CONEXIONES: shared_sharepointonline-1->sharepointonline(Embedded); shared_sendmail->sendmail(Embedded)
+- Get_item [OpenApiConnection:GetItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@triggerBody()?['text_1']"}
+- Update_item [OpenApiConnection:PatchItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Get_item')?['body/ID']", "item/Encargado_OPPS/Id": "@triggerBody()?['text']"}
+- Get_item_Supervisor [OpenApiConnection:GetItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item')?['body/Supervisor_OPPS_x003a__x0020_Ema/Id']"}
+- Get_item_EncargadoOPPS [OpenApiConnection:GetItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item')?['body/Encargado_OPPS_x003a__x0020_Emai/Id']"}
+- Get_item_EncargadoINI [OpenApiConnection:GetItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item')?['body/Encargado_INI_x003a__x0020_Email/Id']"}
+- Update_item_1 [OpenApiConnection:PatchItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Get_item')?['body/ID']", "item/Estado/Value": "En revisión"}
+- Send_an_email_(V2) [OpenApiConnection:SendEmailV3 @shared_sendmail]
+    retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+    correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_Supervisor')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_Supervisor')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica - Encargado Asignado - @{first(\r\n split(\r\n outputs('Get_item')?['body/No'],\r\n '_'\r\n )\r\n)}"}
+    cuerpo(texto): Estimados, Se informa que la planta arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} ha sido creada y usted fue asignado como el especialista encargado de su revisión y seguimiento. Como parte del proceso documental, se han realizado las siguientes asignaciones de responsables: Información General Detalle Nombre de la Planta Arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} Descripción @{outputs('Get_item')?['body/Descripcion']} Fecha de Vencimiento @{outputs('Get_item')?['body/Fecha_vencimiento']} Días Restantes @{outputs('Get_item')?['body/Dias_Faltantes']} Tipo de Revisión @{outputs('Get_item')?['body/ConceptualFinal/Value']} Responsable Asignación Supervisor OPP-S @{outputs('Get_item_Supervisor')?['body/Encargado/Email']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/Email']} La presente notificación tiene como objetivo informar la asignación del colaborador @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email']} como el responsable del proceso de revisión y seguimiento correspondiente. Se le solicita a los responsables asignados dar seguimiento oportuno a las actividades requeridas conforme a los procedimientos establecidos mediante el siguiente link directo a la aplicación OPPS: Acceder a la aplicación OPPS Abrir la aplicación OPP-S Atentamente, Sistema de Gestión OPPS Canal de Panamá
+====================================================================================================
+FLUJO OPPScreateFolderProy | estado Started | modificado 2026-11-23T16:36:59.284731Z | archivo OPPScreateFolderProy__2d9882a8-baf7-4f4b-b873-23247cb1ed29.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(EditCreate:string/TEXT); text_1(Nombre:string/TEXT); text_2(Descripcion:string/TEXT); text_3(SupervisorOPPS:string/TEXT); text_4(EncargadoINI:string/TEXT); text_5(FechaVencimiento:string/TEXT); text_6(DiasFaltantes:string/TEXT); text_7(ConceptualFinal:string/TEXT) | requeridas=['text', 'text_1', 'text_2', 'text_3', 'text_4', 'text_5', 'text_6', 'text_7']
+CONEXIONES: shared_sharepointonline-1->sharepointonline(Embedded); shared_sharepointonline-2->sharepointonline(Invoker); shared_sendmail->sendmail(Embedded)
+- Create_item [OpenApiConnection:PostItem @shared_sharepointonline-2]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "item/No": "@concat(\r\n triggerBody()?['text_1'],\r\n '_',\r\n triggerBody()?['text_7'],\r\n '_',\r\n formatDateTime(\r\n addHours(\r\n utcNow(),\r\n -5\r\n ),\r\n 'dd_MM_yyyy_HH_mm'\r\n )\r\n)", "item/Descripcion": "@triggerBody()?['text_2']", "item/Recibido_OPPS": "@formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyy-MM-dd')", "item/Estado/Value": "Pendiente por asignar especialista", "item/Fecha_vencimiento": "@triggerBody()?['text_5']", "item/Dias_Faltantes": "@triggerBody()?['text_6']", "item/Supervisor_OPPS/Id": "@triggerBody()?['text_3']", "item/Encargado_INI/Id": "@triggerBody()?['text_4']", "item/ConceptualFinal/Value": "@triggerBody()?['text_7']"}
+- Create_new_folder [OpenApiConnection:CreateNewFolder @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "parameters/path": "@concat(triggerBody()?['text_1'],'_',triggerBody()?['text_7'],'_',formatDateTime(utcNow(),'dd_MM_yyyy_HH_mm'))"}
+- Update_file_properties [OpenApiConnection:PatchFileItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@outputs('Create_new_folder')?['body/ID']", "item/ProyID/Id": "@outputs('Create_item')?['body/ID']"}
+- Respond_to_a_Power_App_or_flow [Response]
+    response: {"rutafolder": "@{outputs('Create_new_folder')?['body/{FullPath}']}", "idproy": "@{outputs('Create_item')?['body/ID']}"} schema=["rutafolder", "idproy"]
+- Get_item_Supervisor [OpenApiConnection:GetItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@triggerBody()?['text_3']"}
+- Get_item_EncargadoINI [OpenApiConnection:GetItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@triggerBody()?['text_4']"}
+- Update_item [OpenApiConnection:PatchItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Create_item')?['body/ID']", "item/Seguimiento": "Entregado al Supervisor en OPPS."}
+- Send_an_email_(V2) [OpenApiConnection:SendEmailV3 @shared_sendmail]
+    retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+    correo: {"request/to": "@{outputs('Get_item_EncargadoINI')?['body/Encargado/Email']};@{outputs('Get_item_Supervisor')?['body/Encargado/Email']}", "request/subject": "[ESI] Nueva Planta Arquitectónica Asignada para Revisión - @{triggerBody()?['text_1']}"}
+    cuerpo(texto): Estimados, Se informa que la planta arquitectónica @{triggerBody()?['text_1']} ha sido creada y registrada exitosamente en el sistema para su correspondiente revisión y seguimiento. Como parte del proceso documental, se han realizado las siguientes asignaciones de responsables: Información General Detalle Nombre de la Planta Arquitectónica @{triggerBody()?['text_1']} Descripción @{triggerBody()?['text_2']} Fecha de Vencimiento @{if(empty(outputs('Create_item')?['body/Fecha_vencimiento']), triggerBody()?['text_5'], formatDateTime(outputs('Create_item')?['body/Fecha_vencimiento'], 'dd/MM/yyyy'))} Días Restantes @{triggerBody()?['text_6']} Tipo de Revisión @{triggerBody()?['text_7']} Responsable Asignación Supervisor OPPS @{outputs('Get_item_Supervisor')?['body/Encargado/Email']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/Email']} La presente notificación tiene como objetivo informar formalmente la creación del registro y confirmar la asignación de los responsables involucrados en el proceso de revisión y seguimiento correspondiente. Se solicita a los responsables asignados dar seguimiento oportuno a las actividades requeridas conforme a los procedimientos establecidos mediante el siguiente link directo a la aplicación OPPS: Acceder a la aplicación OPPS Abrir la aplicación OPP-S Atentamente, Sistema de Gestión OPPS Canal de Panamá
+====================================================================================================
+FLUJO OPPScreateMultiples | estado Started | modificado 2026-10-01T18:20:57.9331377Z | archivo OPPScreateMultiples__0e65537a-94c4-408a-a0f2-a03ff27add71.json
+TRIGGER When_a_file_is_created_or_modified_(properties_only): type=OpenApiConnection kind=
+  recurrence: {"frequency": "Minute", "interval": 1}
+  op: GetOnUpdatedFileItems params={"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65"}
+  conditions: [{"expression": "@equals(triggerBody()?['{IsFolder}'], false)"}, {"expression": "@equals(triggerBody()?['AdjuntosPreliminar/Value'], 'Pendiente')"}, {"expression": "@endsWith(toLower(triggerBody()?['{FilenameWithExtension}']), '.pdf')"}]
+  splitOn: @triggerOutputs()?['body/value']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded); shared_adobepdftools->adobepdftools(Embedded)
+- Initialize_variable_rutaExport [InitializeVariable]
+    inputs: {"variables": [{"name": "rutaExport", "type": "string", "value": "@triggerBody()?['{FullPath}']"}]}
+- Initialize_variable_varPdf [InitializeVariable]
+    inputs: {"variables": [{"name": "varPdf", "type": "boolean", "value": false}]}
+- Condition_2 [If]
+    expr: {"and": [{"equals": ["@triggerBody()?['{IsFolder}']", false]}, {"equals": ["@triggerBody()?['AdjuntosPreliminar/Value']", "Pendiente"]}]}
+  - Condition [If]
+      expr: {"and": [{"equals": ["@endsWith(toLower(triggerBody()?['{FilenameWithExtension}']), '.pdf')", true]}]}
+    - Get_file_content [OpenApiConnection:GetFileContent @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "id": "@triggerBody()?['{Identifier}']", "inferContentType": true}
+    - Convert_PDF_to_Image [OpenApiConnection:ExportPDFToImage @shared_adobepdftools]
+        params: {"inputFileName": "@last(\r\n split(\r\n triggerBody()?['{FullPath}'],\r\n '/'\r\n )\r\n)", "targetFormat": "PNG", "InputFile0/body": "@body('Get_file_content')", "x-region-value": "-ue1"}
+    - Create_file [OpenApiConnection:CreateFile @shared_sharepointonline]
+        runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "@substring(triggerBody()?['{FullPath}'], 0, add(lastIndexOf(triggerBody()?['{FullPath}'], '/'), 1))", "name": "@outputs('Convert_PDF_to_Image')?['body/fileName']", "body": "@outputs('Convert_PDF_to_Image')?['body/fileContent']"}
+    - Create_new_folder [OpenApiConnection:CreateNewFolder @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "parameters/path": "@replace(concat('/', substring(triggerBody()?['{FullPath}'], 0, add(lastIndexOf(triggerBody()?['{FullPath}'], '/'), 1)), substring(last(split(triggerBody()?['{FullPath}'], '/')), 0, lastIndexOf(last(split(triggerBody()?['{FullPath}'], '/')), '.')), '/'), '/OPPSrepositorio/', '/')"}
+    - Extract_folder [OpenApiConnection:ExtractFolderV2 @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "source": "@outputs('Create_file')?['body/Path']", "destination": "@outputs('Create_new_folder')?['body/{FullPath}']", "overwrite": true}
+    - Get_files_(properties_only)_2 [OpenApiConnection:GetFileItems @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "folderPath": "@substring(triggerBody()?['{FullPath}'], 0, add(lastIndexOf(triggerBody()?['{FullPath}'], '/'), 1))"}
+    - For_each_2 [Foreach]
+      - Condition_1 [If]
+          expr: {"and": [{"equals": ["@items('For_each_2')?['IsFolder']", "@false"]}]}
+        - Get_file_metadata_using_path [OpenApiConnection:GetFileMetadataByPath @shared_sharepointonline]
+            params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "@items('For_each_2')?['Path']"}
+        - Update_file_properties_4 [OpenApiConnection:PatchFileItem @shared_sharepointonline]
+            params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@outputs('Get_file_metadata_using_path')?['body/ItemId']", "item/NameFilter": "@concat(\r\n substring(items('For_each_2')?['Path'], 0, lastIndexOf(items('For_each_2')?['Path'], '/')),\r\n '/',\r\n substring(outputs('Convert_PDF_to_Image')?['body/fileName'], 0, lastIndexOf(outputs('Convert_PDF_to_Image')?['body/fileName'], '.')),\r\n '_',\r\n last(split(items('For_each_2')?['Path'], '_'))\r\n)"}
+        [else]
+    [else]
+  [else]
+- Delay [Wait]
+    wait: {"interval": {"count": 1, "unit": "Minute"}}
+- Get_files_(properties_only) [OpenApiConnection:GetFileItems @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65"}
+- For_each [Foreach]
+  - Update_file_properties [OpenApiConnection:PatchFileItem @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@items('For_each')?['ID']", "item/ProyID/Id": "@items('For_each')?['ProyID/Value']", "item/editcreate": "create", "item/AdjuntosPreliminar/Value": "Creado"}
+====================================================================================================
+FLUJO OPPScreateSupEncargados | estado Started | modificado 2026-10-27T12:13:53.1951687Z | archivo OPPScreateSupEncargados__0bc40847-9883-422f-9dc3-b3cfaf710088.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(EmailOPPS:string/TEXT); text_1(EmailINI:string/TEXT) | requeridas=['text', 'text_1']
+CONEXIONES: shared_sharepointonline-1->sharepointonline(Embedded)
+- Initialize_variable_existenteOPPS [InitializeVariable]
+    inputs: {"variables": [{"name": "existenteOPPS", "type": "integer"}]}
+- Initialize_variable_existenteINI [InitializeVariable]
+    inputs: {"variables": [{"name": "existenteINI", "type": "integer"}]}
+- Initialize_variable_creadoeditado [InitializeVariable]
+    inputs: {"variables": [{"name": "creadoeditado", "type": "boolean", "value": false}]}
+- Initialize_variable_IDOPPS [InitializeVariable]
+    inputs: {"variables": [{"name": "IDOPPS", "type": "integer"}]}
+- Initialize_variable_IDINI [InitializeVariable]
+    inputs: {"variables": [{"name": "IDINI", "type": "integer"}]}
+- Get_items_OPPS [OpenApiConnection:GetItems @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "$filter": "Email eq '@{triggerBody()?['text']}' and (Seccion eq 'OPPS' or Seccion eq 'INI')", "$top": 1}
+- For_each [Foreach]
+  - Set_variable [SetVariable]
+      inputs: {"name": "existenteOPPS", "value": "@items('For_each')?['ID']"}
+- Condition [If]
+    expr: {"and": [{"greater": ["@length(outputs('Get_items_OPPS')?['body/value'])", 0]}]}
+  - Set_variable_creadoeditado [SetVariable]
+      inputs: {"name": "creadoeditado", "value": false}
+  - For_each_2 [Foreach]
+    - Update_item [OpenApiConnection:PatchItem @shared_sharepointonline-1]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@items('For_each_2')?['ID']", "item/Seccion/Value": "OPPS"}
+  [else]
+  - Set_variable_creadoeditado_1_1_1 [SetVariable]
+      inputs: {"name": "creadoeditado", "value": true}
+  - Create_item_OPPS [OpenApiConnection:PostItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "item/Encargado/Claims": "@concat('i:0#.f|membership|',triggerBody()?['text'])", "item/Seccion/Value": "OPPS", "item/Email": "@triggerBody()?['text']"}
+- Set_variable_IDOPPS [SetVariable]
+    inputs: {"name": "IDOPPS", "value": "@if(\r\n equals(variables('creadoeditado'), false),\r\n variables('existenteOPPS'),\r\n outputs('Create_item_OPPS')?['body/ID']\r\n)"}
+- Get_items_INI [OpenApiConnection:GetItems @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "$filter": "Email eq '@{triggerBody()?['text_1']}' and (Seccion eq 'OPPS' or Seccion eq 'INI')", "$top": 1}
+- For_each_1 [Foreach]
+  - Set_variable_1 [SetVariable]
+      inputs: {"name": "existenteINI", "value": "@items('For_each_1')?['ID']"}
+- Condition_1 [If]
+    expr: {"and": [{"greater": ["@length(outputs('Get_items_INI')?['body/value'])", 0]}]}
+  - For_each_3 [Foreach]
+    - Update_item_1 [OpenApiConnection:PatchItem @shared_sharepointonline-1]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@items('For_each_3')?['ID']", "item/Seccion/Value": "@if(equals(items('For_each_3')?['Seccion']?['Value'], 'OPPS'), 'OPPS', 'INI')"}
+  - Set_variable_creadoeditado_1 [SetVariable]
+      inputs: {"name": "creadoeditado", "value": false}
+  [else]
+  - Set_variable_creadoeditado_1_1 [SetVariable]
+      inputs: {"name": "creadoeditado", "value": true}
+  - Create_item_INI [OpenApiConnection:PostItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "item/Encargado/Claims": "@concat('i:0#.f|membership|',triggerBody()?['text_1'])", "item/Seccion/Value": "INI", "item/Email": "@triggerBody()?['text_1']"}
+- Set_variable_IDINI [SetVariable]
+    inputs: {"name": "IDINI", "value": "@if(\r\n equals(variables('creadoeditado'), false),\r\n variables('existenteINI'),\r\n outputs('Create_item_INI')?['body/ID']\r\n)"}
+- Respond_to_a_Power_App_or_flow_2 [Response]
+    response: {"idoppsini": "@{concat(\r\n string(variables('IDOPPS')),\r\n ',',\r\n string(variables('IDINI'))\r\n)}", "idopps": "@{variables('IDOPPS')}"} schema=["idoppsini", "idopps"]
+====================================================================================================
+FLUJO OPPSdiasFaltantesDiario | estado Started | modificado 2026-11-23T17:17:49.1162416Z | archivo OPPSdiasFaltantesDiario__df55d5f9-6802-471c-b7b1-1bf383b78b62.json
+TRIGGER Recurrencia_diaria: type=Recurrence kind=
+  recurrence: {"frequency": "Day", "interval": 1, "timeZone": "SA Pacific Standard Time", "schedule": {"hours": ["6"], "minutes": [40]}}
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded); shared_sendmail->sendmail(Embedded)
+- Hoy_Panama [Compose]
+    inputs: @convertFromUtc(utcNow(), 'SA Pacific Standard Time', 'yyyy-MM-dd')
+- Obtener_encargados [OpenApiConnection:GetItems @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "$top": 5000}
+- Obtener_proyectos_activos [OpenApiConnection:GetItems @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "$filter": "Estado ne 'Completado'", "$top": 5000}
+- Para_cada_proyecto [Foreach]
+    runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+  - Filtrar_supervisor [Query]
+      inputs: {"from": "@outputs('Obtener_encargados')?['body/value']", "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Supervisor_OPPS']?['Id'])"}
+  - Filtrar_especialista [Query]
+      inputs: {"from": "@outputs('Obtener_encargados')?['body/value']", "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Encargado_OPPS']?['Id'])"}
+  - Filtrar_ini [Query]
+      inputs: {"from": "@outputs('Obtener_encargados')?['body/value']", "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Encargado_INI']?['Id'])"}
+  - Datos_proyecto [Compose]
+      inputs: {"id": "@items('Para_cada_proyecto')?['ID']", "nombre": "@first(split(coalesce(items('Para_cada_proyecto')?['No'], ''), '_'))", "estado": "@coalesce(items('Para_cada_proyecto')?['Estado']?['Value'], '')", "supervisor": "@toLower(trim(coalesce(items('Para_cada_proyecto')?['Supervisor_OPPS_x003a__x0020_Ema']?['Value'], '')))", "supervisorNombre": "@coalesce(first(body('Filtrar_supervisor'))?['Encargado']?['DisplayName'], items('Para_cada_proyecto')?['Supervisor_OPPS_x003a__x0020_Ema']?['Value'], '')", "especialista": "@toLower(trim(coalesce(items('Para_cada_proyecto')?['Encargado_OPPS_x003a__x00...[+577]
+  - Fecha_vencimiento [Compose]
+      inputs: @if(empty(items('Para_cada_proyecto')?['Fecha_vencimiento']), '', substring(items('Para_cada_proyecto')?['Fecha_vencimiento'], 0, 10))
+  - Fecha_inicio [Compose]
+      inputs: @convertFromUtc(items('Para_cada_proyecto')?['Created'], 'SA Pacific Standard Time', 'yyyy-MM-dd')
+  - Dias_transcurridos [Compose]
+      inputs: @div(sub(ticks(concat(outputs('Hoy_Panama'), 'T00:00:00Z')), ticks(concat(outputs('Fecha_inicio'), 'T00:00:00Z'))), 864000000000)
+  - Tiene_fecha_de_vencimiento [If]
+      expr: {"and": [{"not": {"equals": ["@outputs('Fecha_vencimiento')", ""]}}]}
+    - Dias_faltantes [Compose]
+        inputs: @div(sub(ticks(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z')), ticks(concat(outputs('Hoy_Panama'), 'T00:00:00Z'))), 864000000000)
+    - Cambio_desde_la_ultima_ejecucion [If]
+        expr: {"and": [{"not": {"equals": ["@outputs('Datos_proyecto')?['diasGuardados']", "@string(outputs('Dias_faltantes'))"]}}]}
+      - Actualizar_dias_faltantes [OpenApiConnection:PatchItem @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Datos_proyecto')?['id']", "item/Dias_Faltantes": "@{string(outputs('Dias_faltantes'))}"}
+      - Tipo_de_aviso [Compose]
+          inputs: @if(and(lessOrEquals(outputs('Dias_faltantes'), 7), greaterOrEquals(outputs('Dias_faltantes'), 0), or(equals(outputs('Dias_faltantes'), 7), greater(if(empty(outputs('Datos_proyecto')?['diasGuardados']), 0, float(outputs('Datos_proyecto')?['diasGuardados'])), 7), lessOrEquals(outputs('Dias_transcurridos'), 1), equals(outputs('Datos_proyecto')?['diasGuardados'], string(add(outputs('Dias_faltantes'), outputs('Dias_transcurridos')))))), 'semana', if(and(greater(outputs('Dias_transcurridos'), 0), equals(mod(outputs('Dias_transcurridos'), 7), 0)), if(less(outputs('Dias_faltantes'), 0), 'atraso', 'se...[+13]
+      - Corresponde_aviso [If]
+          expr: {"and": [{"not": {"equals": ["@outputs('Tipo_de_aviso')", ""]}}]}
+        - Responsable_siguiente_accion [Compose]
+            inputs: {"clave": "@if(equals(outputs('Datos_proyecto')?['estado'], 'Pendiente por asignar especialista'), 'supervisor', if(or(equals(outputs('Datos_proyecto')?['estado'], 'En revisión'), equals(outputs('Datos_proyecto')?['estado'], 'Comentarios rechazados')), 'especialista', if(startsWith(outputs('Datos_proyecto')?['estado'], 'Pendiente'), 'ini', 'todos')))", "texto": "@if(equals(outputs('Datos_proyecto')?['estado'], 'Pendiente por asignar especialista'), 'el Supervisor OPP-S debe asignar el especialista encargado de la revisión (opción «Asignar especialista»).', if(equals(outputs('Datos_proyecto')?[...[+543]
+        - Destinatarios_principales [Query]
+            inputs: {"from": "@if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'supervisor'), createArray(outputs('Datos_proyecto')?['supervisor']), if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'especialista'), createArray(if(empty(outputs('Datos_proyecto')?['especialista']), outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'])), if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'ini'), createArray(if(empty(outputs('Datos_proyecto')?['ini']), ...[+248]
+        - Destinatarios_en_copia [Query]
+            inputs: {"from": "@union(createArray(outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'], outputs('Datos_proyecto')?['ini']), createArray(outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'], outputs('Datos_proyecto')?['ini']))", "where": "@and(not(empty(item())), not(contains(body('Destinatarios_principales'), item())))"}
+        - Asunto_e_importancia [Compose]
+            inputs: {"titulo": "@if(equals(outputs('Dias_faltantes'), 7), 'Falta una semana para el vencimiento', if(equals(outputs('Dias_faltantes'), 0), 'La fecha de vencimiento es hoy', if(equals(outputs('Dias_faltantes'), 1), 'Falta 1 día para el vencimiento', concat('Faltan ', string(outputs('Dias_faltantes')), ' días para el vencimiento'))))", "asunto": "@concat('[ESI] ', if(equals(outputs('Tipo_de_aviso'), 'semana'), if(equals(outputs('Dias_faltantes'), 7), 'Falta una semana para el vencimiento', if(equals(outputs('Dias_faltantes'), 0), 'La fecha de vencimiento es hoy', if(equals(outputs('Dias_faltantes'),...[+404]
+        - Mensaje_semana [Compose]
+            inputs: <table style="width:100%;border-collapse:collapse;margin:10px 0;"><tbody><tr><td style="background-color:#FFF4CE;border-left:6px solid #C19C00;padding:12px;"><strong>@{outputs('Asunto_e_importancia')?['titulo']}.</strong><br>La planta arquitectónica <strong>@{outputs('Datos_proyecto')?['nombre']}</strong> vence el <strong>@{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')}</strong> y se encuentra en estado <strong>@{outputs('Datos_proyecto')?['estado']}</strong>. Se solicita completar las actividades pendientes antes de esa fecha.</td></tr></tbody></table>
+        - Mensaje_atraso [Compose]
+            inputs: <table style="width:100%;border-collapse:collapse;margin:10px 0;"><tbody><tr><td style="background-color:#FDE7E9;border-left:6px solid #A4262C;padding:12px;"><strong>Recordatorio: planta arquitectónica con atraso.</strong><br>Han transcurrido <strong>@{div(outputs('Dias_transcurridos'), 7)} semana(s)</strong> desde la recepción de la planta arquitectónica <strong>@{outputs('Datos_proyecto')?['nombre']}</strong>. Su fecha de vencimiento fue el <strong>@{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')}</strong> y acumula <strong>@{mul(outputs('Dias_faltantes'), -...[+192]
+        - Mensaje_semanal [Compose]
+            inputs: <table style="width:100%;border-collapse:collapse;margin:10px 0;"><tbody><tr><td style="background-color:#DEECF9;border-left:6px solid #0F6CBD;padding:12px;"><strong>Recordatorio semanal.</strong><br>Ha(n) transcurrido <strong>@{div(outputs('Dias_transcurridos'), 7)} semana(s)</strong> desde la recepción de la planta arquitectónica <strong>@{outputs('Datos_proyecto')?['nombre']}</strong>, que se encuentra en estado <strong>@{outputs('Datos_proyecto')?['estado']}</strong>. @{if(equals(outputs('Dias_faltantes'), 0), '<strong>La fecha de vencimiento es hoy.</strong>', concat('Restan <strong>', st...[+199]
+        - Mensaje_aviso [Compose]
+            inputs: @if(equals(outputs('Tipo_de_aviso'), 'semana'), outputs('Mensaje_semana'), if(equals(outputs('Tipo_de_aviso'), 'atraso'), outputs('Mensaje_atraso'), outputs('Mensaje_semanal')))
+        - Hay_destinatarios [If]
+            expr: {"and": [{"greater": ["@length(body('Destinatarios_principales'))", 0]}]}
+          - Enviar_aviso [OpenApiConnection:SendEmailV3 @shared_sendmail]
+              retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+              correo: {"request/to": "@join(body('Destinatarios_principales'), ';')", "request/cc": "@if(equals(length(body('Destinatarios_en_copia')), 0), '', join(body('Destinatarios_en_copia'), ';'))", "request/subject": "@if(equals(outputs('Asunto_e_importancia')?['importancia'], 'High'), replace(outputs('Asunto_e_importancia')?['asunto'], '[ESI] ', '[ESI] IMPORTANTE - '), outputs('Asunto_e_importancia')?['asunto'])"}
+              cuerpo(texto): Estimados, @{outputs('Mensaje_aviso')} Información General Detalle Nombre de la Planta Arquitectónica @{outputs('Datos_proyecto')?['nombre']} Descripción @{items('Para_cada_proyecto')?['Descripcion']} Estado actual @{outputs('Datos_proyecto')?['estado']} Tipo de Revisión @{items('Para_cada_proyecto')?['ConceptualFinal']?['Value']} Fecha de Recepción @{formatDateTime(concat(outputs('Fecha_inicio'), 'T00:00:00Z'), 'dd/MM/yyyy')} Fecha de Vencimiento @{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')} @{if(less(outputs('Dias_faltantes'), 0), 'Días de Atraso', 'Días Restantes')} @{if(less(outputs('Dias_faltantes'), 0), mul(outputs('Dias_faltantes'), -1), outputs('Dias_faltantes'))} Semanas Transcurridas @{div(outputs('Dias_transcurridos'), 7)} Responsable Asignación Supervisor OPP-S @{if(empty(outputs('Datos_proyecto')?['supervisor']), 'Sin asignar', concat(outputs('Datos_proyecto')?['supervisorNombre'], ' (', outputs('Datos_proyecto')?['supervisor'], ')'))} Especialista Encargado (OPP-S) @{if(empty(outputs('Datos_proyecto')?['especialista']), 'Sin asignar', concat(outputs('Datos_proyecto')?['especialistaNombre'], ' (', outputs('Datos_proyecto')?['especialista'], ')'))} Ingeniero Encargado (INI) @{if(empty(outputs('Datos_proyecto')?['ini']), 'Sin asignar', concat(outputs('Datos_proyecto')?['iniNombre'], ' (', outputs('Datos_proyecto')?['ini'], ')'))} Acción requerida: @{outputs('Responsable_siguiente_accion')?['texto']} Se le solicita dar seguimien...[+207]
+          [else]
+        [else]
+      [else]
+    [else]
+====================================================================================================
+FLUJO OPPSdiasfaltantes | estado Started | modificado 2026-11-23T17:17:56.0375824Z | archivo OPPSdiasfaltantes__1eae07e6-76e4-426c-9f20-7386a00df327.json
+TRIGGER Recurrencia_diaria_650: type=Recurrence kind=
+  recurrence: {"frequency": "Day", "interval": 1, "timeZone": "SA Pacific Standard Time", "schedule": {"hours": ["6"], "minutes": [50]}}
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded); shared_sendmail->sendmail(Embedded)
+- Hoy_Panama [Compose]
+    inputs: @convertFromUtc(utcNow(), 'SA Pacific Standard Time', 'yyyy-MM-dd')
+- Obtener_encargados [OpenApiConnection:GetItems @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "$top": 5000}
+- Obtener_proyectos_activos [OpenApiConnection:GetItems @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "$filter": "Estado ne 'Completado'", "$top": 5000}
+- Para_cada_proyecto [Foreach]
+    runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+  - Filtrar_supervisor [Query]
+      inputs: {"from": "@outputs('Obtener_encargados')?['body/value']", "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Supervisor_OPPS']?['Id'])"}
+  - Filtrar_especialista [Query]
+      inputs: {"from": "@outputs('Obtener_encargados')?['body/value']", "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Encargado_OPPS']?['Id'])"}
+  - Filtrar_ini [Query]
+      inputs: {"from": "@outputs('Obtener_encargados')?['body/value']", "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Encargado_INI']?['Id'])"}
+  - Datos_proyecto [Compose]
+      inputs: {"id": "@items('Para_cada_proyecto')?['ID']", "nombre": "@first(split(coalesce(items('Para_cada_proyecto')?['No'], ''), '_'))", "estado": "@coalesce(items('Para_cada_proyecto')?['Estado']?['Value'], '')", "supervisor": "@toLower(trim(coalesce(items('Para_cada_proyecto')?['Supervisor_OPPS_x003a__x0020_Ema']?['Value'], '')))", "supervisorNombre": "@coalesce(first(body('Filtrar_supervisor'))?['Encargado']?['DisplayName'], items('Para_cada_proyecto')?['Supervisor_OPPS_x003a__x0020_Ema']?['Value'], '')", "especialista": "@toLower(trim(coalesce(items('Para_cada_proyecto')?['Encargado_OPPS_x003a__x00...[+577]
+  - Fecha_vencimiento [Compose]
+      inputs: @if(empty(items('Para_cada_proyecto')?['Fecha_vencimiento']), '', substring(items('Para_cada_proyecto')?['Fecha_vencimiento'], 0, 10))
+  - Tiene_fecha_de_vencimiento [If]
+      expr: {"and": [{"not": {"equals": ["@outputs('Fecha_vencimiento')", ""]}}]}
+    - Dias_faltantes [Compose]
+        inputs: @div(sub(ticks(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z')), ticks(concat(outputs('Hoy_Panama'), 'T00:00:00Z'))), 864000000000)
+    - Cambio_de_dias [If]
+        expr: {"and": [{"not": {"equals": ["@outputs('Datos_proyecto')?['diasGuardados']", "@string(outputs('Dias_faltantes'))"]}}]}
+      - Actualizar_dias_faltantes [OpenApiConnection:PatchItem @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Datos_proyecto')?['id']", "item/Dias_Faltantes": "@{string(outputs('Dias_faltantes'))}"}
+      [else]
+    - Recordatorio_urgente [If] runAfter[Cambio_de_dias:Succeeded,Failed,Skipped]
+        expr: {"and": [{"lessOrEquals": ["@outputs('Dias_faltantes')", 5]}]}
+      - Responsable_siguiente_accion [Compose]
+          inputs: {"clave": "@if(equals(outputs('Datos_proyecto')?['estado'], 'Pendiente por asignar especialista'), 'supervisor', if(or(equals(outputs('Datos_proyecto')?['estado'], 'En revisión'), equals(outputs('Datos_proyecto')?['estado'], 'Comentarios rechazados')), 'especialista', if(startsWith(outputs('Datos_proyecto')?['estado'], 'Pendiente'), 'ini', 'todos')))", "texto": "@if(equals(outputs('Datos_proyecto')?['estado'], 'Pendiente por asignar especialista'), 'el Supervisor OPP-S debe asignar el especialista encargado de la revisión (opción «Asignar especialista»).', if(equals(outputs('Datos_proyecto')?[...[+543]
+      - Destinatarios_principales [Query]
+          inputs: {"from": "@if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'supervisor'), createArray(outputs('Datos_proyecto')?['supervisor']), if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'especialista'), createArray(if(empty(outputs('Datos_proyecto')?['especialista']), outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'])), if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'ini'), createArray(if(empty(outputs('Datos_proyecto')?['ini']), ...[+248]
+      - Destinatarios_en_copia [Query]
+          inputs: {"from": "@union(createArray(outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'], outputs('Datos_proyecto')?['ini']), createArray(outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'], outputs('Datos_proyecto')?['ini']))", "where": "@and(not(empty(item())), not(contains(body('Destinatarios_principales'), item())))"}
+      - Hay_destinatarios [If]
+          expr: {"and": [{"greater": ["@length(body('Destinatarios_principales'))", 0]}]}
+        - Enviar_recordatorio_urgente [OpenApiConnection:SendEmailV3 @shared_sendmail]
+            retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+            correo: {"request/to": "@join(body('Destinatarios_principales'), ';')", "request/cc": "@if(equals(length(body('Destinatarios_en_copia')), 0), '', join(body('Destinatarios_en_copia'), ';'))", "request/subject": "[ESI] URGENTE - @{if(less(outputs('Dias_faltantes'), 0), concat('Planta arquitectónica vencida hace ', string(mul(outputs('Dias_faltantes'), -1)), ' día(s)'), if(equals(outputs('Dias_faltantes'), 0), 'La fecha de vencimiento es hoy', if(equals(outputs('Dias_faltantes'), 1), 'Falta 1 día para el vencimiento', concat('Faltan ', string(outputs('Dias_faltantes')), ' días para el vencimiento'))))} - @{outputs('Datos_proyecto')?['nombre']}"}
+            cuerpo(texto): Estimados, URGENTE: @{if(less(outputs('Dias_faltantes'), 0), concat('Planta arquitectónica vencida hace ', string(mul(outputs('Dias_faltantes'), -1)), ' día(s)'), if(equals(outputs('Dias_faltantes'), 0), 'La fecha de vencimiento es hoy', if(equals(outputs('Dias_faltantes'), 1), 'Falta 1 día para el vencimiento', concat('Faltan ', string(outputs('Dias_faltantes')), ' días para el vencimiento'))))}. La planta arquitectónica @{outputs('Datos_proyecto')?['nombre']} vence el @{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')} y se encuentra en estado @{outputs('Datos_proyecto')?['estado']} . Acción pendiente: @{outputs('Responsable_siguiente_accion')?['texto']} Información General Detalle Nombre de la Planta Arquitectónica @{outputs('Datos_proyecto')?['nombre']} Descripción @{coalesce(items('Para_cada_proyecto')?['Descripcion'], '')} Estado actual @{outputs('Datos_proyecto')?['estado']} Fecha de vencimiento @{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')} Días faltantes @{outputs('Dias_faltantes')} Supervisor OPP-S @{outputs('Datos_proyecto')?['supervisorNombre']} Especialista OPP-S @{if(empty(outputs('Datos_proyecto')?['especialistaNombre']), 'Sin asignar', outputs('Datos_proyecto')?['especialistaNombre'])} Encargado INI @{outputs('Datos_proyecto')?['iniNombre']} Ingrese a la aplicación OPP-S para completar la acción pendiente. Recordatorio automático diario de OPP-S (proyectos con 5 días o menos para el vencimien...[+29]
+        [else]
+      [else]
+    [else]
+====================================================================================================
+FLUJO OPPSdxfASvg | estado Started | modificado 2026-12-01T15:51:16.2724584Z | archivo OPPSdxfASvg__f1e191a5-e399-4ac8-8bef-df92140f7b69.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: file(Archivo:object/FILE) | requeridas=['file']
+CONEXIONES: shared_excelonlinebusiness->excelonlinebusiness(Embedded)
+- Tamano_valido [If]
+    expr: {"lessOrEquals": ["@length(coalesce(triggerBody()?['file']?['contentBytes'], ''))", 6000000]}
+  - Convertir_DXF [OpenApiConnection:RunScriptProd @shared_excelonlinebusiness]
+      retryPolicy: {"type": "exponential", "count": 2, "interval": "PT10S", "minimumInterval": "PT5S", "maximumInterval": "PT30S"}
+      params: {"source": "sites/pancanal.sharepoint.com,958fd4c5-f244-4af4-8724-92c90c061583,d6f2ad4d-5bb3-4c05-a3bf-b7c9e2e819e1", "drive": "b!xdSPlUTy9EqHJJLJDAYVg02t8tazWwVMo7-3yeLoGeEMx9oW7kagRZ3xSV1gxQUW", "file": "016BTY2DEGWSKR7LEIHZBZVWJ3RR2UEYML", "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMG76QGY2CK4U5GIRCOQHPHYDAGJ", "ScriptParameters/dxfBase64": "@triggerBody()?['file']?['contentBytes']"}
+  - Resultado [Compose]
+      inputs: @json(body('Convertir_DXF')?['result'])
+  - Responder [Response]
+      response: {"ok": "@{if(equals(outputs('Resultado')?['ok'], true), 'si', 'no')}", "svg": "@{outputs('Resultado')?['svg']}", "mensaje": "@{outputs('Resultado')?['mensaje']}", "omitidas": "@{outputs('Resultado')?['omitidas']}"} schema=["ok", "svg", "mensaje", "omitidas"]
+  - Responder_error [Response] runAfter[Convertir_DXF:Failed,TimedOut]
+      response: {"ok": "no", "svg": "", "mensaje": "No se pudo convertir el archivo en este momento. Inténtelo de nuevo en unos minutos.", "omitidas": ""} schema=["ok", "svg", "mensaje", "omitidas"]
+  [else]
+  - Responder_muy_grande [Response]
+      response: {"ok": "no", "svg": "", "mensaje": "El DXF es muy grande (más de 4 MB). En AutoCAD, expórtelo con «Seleccionar objetos» y elija solo el símbolo.", "omitidas": ""} schema=["ok", "svg", "mensaje", "omitidas"]
+====================================================================================================
+FLUJO OPPSeliminarProyecto | estado Started | modificado 2026-11-19T17:32:57.9951137Z | archivo OPPSeliminarProyecto__3ef086fd-fef8-4e21-9bf3-d744bae77d7c.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(IDProyecto:string/TEXT) | requeridas=['text']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded)
+- Obtener_proyecto [OpenApiConnection:GetItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@int(triggerBody()?['text'])"}
+- Es_nuevo [If]
+    expr: {"and": [{"equals": ["@outputs('Obtener_proyecto')?['body/Estado/Value']", "Pendiente por asignar especialista"]}, {"equals": ["@empty(outputs('Obtener_proyecto')?['body/Encargado_OPPS'])", true]}, {"equals": ["@length(coalesce(outputs('Obtener_proyecto')?['body/Comentarios'], json('[]')))", 0]}]}
+  - Carpetas_del_proyecto [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items?$select=ID,FileRef&$filter=ProyIDId eq @{int(triggerBody()?['text'])} and FSObjType eq 1&$top=5000", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Para_cada_carpeta [Foreach]
+    - Reciclar_carpeta [OpenApiConnection:HttpRequest @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items(@{items('Para_cada_carpeta')?['ID']})/recycle()", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Archivos_sueltos [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items?$select=ID,FileRef&$filter=ProyIDId eq @{int(triggerBody()?['text'])} and FSObjType eq 0&$top=5000", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Para_cada_archivo [Foreach]
+    - Reciclar_archivo [OpenApiConnection:HttpRequest @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items(@{items('Para_cada_archivo')?['ID']})/recycle()", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Reciclar_proyecto [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{int(triggerBody()?['text'])})/recycle()", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Responder_eliminado [Response]
+      response: {"resultado": "eliminado", "mensaje": "El proyecto y sus archivos se enviaron a la papelera de reciclaje del sitio OPPS."} schema=["resultado", "mensaje"]
+  [else]
+  - Responder_no_nuevo [Response]
+      response: {"resultado": "no", "mensaje": "El proyecto ya no es nuevo (tiene especialista, comentarios o cambió de estado). No se eliminó."} schema=["resultado", "mensaje"]
+- Responder_error [Response] runAfter[Es_nuevo:Failed,TimedOut,Skipped]
+    response: {"resultado": "error", "mensaje": "No se pudo eliminar el proyecto. Intente de nuevo o avise al administrador."} schema=["resultado", "mensaje"]
+====================================================================================================
+FLUJO OPPSfinalizarRevisión | estado Started | modificado 2026-11-23T16:37:20.8772328Z | archivo OPPSfinalizarRevisión__1723d498-bdcf-4ad0-a94c-20ee0e73fa8e.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(ID:string/TEXT) | requeridas=['text']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded); shared_sharepointonline-1->sharepointonline(Embedded); shared_sendmail->sendmail(Embedded)
+- Get_item [OpenApiConnection:GetItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@triggerBody()?['text']"}
+- Inicializar_varInformes [InitializeVariable]
+    inputs: {"variables": [{"name": "varInformes", "type": "array", "value": []}]}
+- Inicializar_varRegTraza [InitializeVariable]
+    inputs: {"variables": [{"name": "varRegTraza", "type": "integer", "value": 0}]}
+- Inicializar_varIdsRonda [InitializeVariable]
+    inputs: {"variables": [{"name": "varIdsRonda", "type": "array", "value": []}]}
+- Comentarios_al_finalizar [Scope]
+  - Proyecto_comentarios_al_finalizar [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{outputs('Get_item')?['body/ID']})?$select=ID,Comentarios/Id&$expand=Comentarios", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Ids_comentarios_al_finalizar [Select]
+      inputs: {"from": "@coalesce(body('Proyecto_comentarios_al_finalizar')?['Comentarios'], json('[]'))", "select": "@int(coalesce(item()?['Id'], 0))"}
+  - Estado_comentarios_al_finalizar [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items?$select=ID,AprobadoRechazado&$top=5000&$filter=ID ge @{min(union(createArray(2147483647), body('Ids_comentarios_al_finalizar')))} and ID le @{max(union(createArray(-1), body('Ids_comentarios_al_finalizar')))}", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Pendientes_al_finalizar [Query]
+      inputs: {"from": "@coalesce(body('Estado_comentarios_al_finalizar')?['value'], json('[]'))", "where": "@and(contains(body('Ids_comentarios_al_finalizar'), item()?['ID']), empty(coalesce(item()?['AprobadoRechazado'], '')))"}
+  - Ids_pendientes_al_finalizar [Select]
+      inputs: {"from": "@body('Pendientes_al_finalizar')", "select": "@int(item()?['ID'])"}
+  - Guardar_varIdsRonda [SetVariable]
+      inputs: {"name": "varIdsRonda", "value": "@body('Ids_pendientes_al_finalizar')"}
+- Condition [If] runAfter[Comentarios_al_finalizar:Succeeded,Failed,Skipped,TimedOut]
+    expr: {"and": [{"equals": ["@outputs('Get_item')?['body/Estado/Value']", "Comentarios rechazados"]}]}
+  - Update_item [OpenApiConnection:PatchItem @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Get_item')?['body/ID']", "item/Devuelto_OPPS": "@formatDateTime(addHours(utcNow(), -5), 'yyyy-MM-dd')", "item/Estado/Value": "Pendiente de aprobación posterior a rechazo"}
+  - Get_item_Supervisor [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item')?['body/Supervisor_OPPS_x003a__x0020_Ema/Id']"}
+  - Get_item_EncargadoOPPS [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item')?['body/Encargado_OPPS_x003a__x0020_Emai/Id']"}
+  - Get_item_EncargadoINI [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item')?['body/Encargado_INI_x003a__x0020_Email/Id']"}
+  - Esperar_informes [Wait]
+      wait: {"interval": {"count": 1, "unit": "Minute"}}
+  - Recopilar_informes [Scope]
+    - Proyecto_comentarios [OpenApiConnection:HttpRequest @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{outputs('Get_item')?['body/ID']})?$select=ID,Comentarios/Id&$expand=Comentarios", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+    - Ids_comentarios [Select]
+        inputs: {"from": "@coalesce(body('Proyecto_comentarios')?['Comentarios'], json('[]'))", "select": "@int(coalesce(item()?['Id'], 0))"}
+    - Comentarios_proyecto [OpenApiConnection:HttpRequest @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items?$select=ID,AprobadoRechazado&$top=5000&$filter=ID ge @{min(union(createArray(2147483647), body('Ids_comentarios')))} and ID le @{max(union(createArray(-1), body('Ids_comentarios')))}", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+    - Comentarios_sin_revisar [Query]
+        inputs: {"from": "@coalesce(body('Comentarios_proyecto')?['value'], json('[]'))", "where": "@and(contains(body('Ids_comentarios'), item()?['ID']), or(contains(variables('varIdsRonda'), item()?['ID']), empty(coalesce(item()?['AprobadoRechazado'], ''))))"}
+    - Para_cada_comentario_sin_revisar [Foreach]
+        runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+      - Adjuntos_del_comentario [OpenApiConnection:GetItemAttachments @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "itemId": "@items('Para_cada_comentario_sin_revisar')?['ID']"}
+      - Informes_del_comentario [Query]
+          inputs: {"from": "@coalesce(body('Adjuntos_del_comentario'), json('[]'))", "where": "@or(startsWith(item()?['DisplayName'], 'Informe edición - '), startsWith(item()?['DisplayName'], 'Informe corrección - '))"}
+      - Para_cada_informe [Foreach]
+          runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+        - Contenido_informe [OpenApiConnection:GetAttachmentContent @shared_sharepointonline]
+            params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "itemId": "@items('Para_cada_comentario_sin_revisar')?['ID']", "attachmentId": "@items('Para_cada_informe')?['Id']"}
+        - Agregar_informe [AppendToArrayVariable]
+            inputs: {"name": "varInformes", "value": {"Name": "@items('Para_cada_informe')?['DisplayName']", "ContentBytes": "@body('Contenido_informe')", "Adjunto": "@concat(items('Para_cada_comentario_sin_revisar')?['ID'], '_', items('Para_cada_informe')?['DisplayName'])", "IdComentario": "@items('Para_cada_comentario_sin_revisar')?['ID']", "Url": "@items('Para_cada_informe')?['AbsoluteUri']"}}
+  - Informes_para_correo [Select] runAfter[Recopilar_informes:Succeeded,Failed,Skipped,TimedOut]
+      inputs: {"from": "@variables('varInformes')", "select": "@concat('<li><a href=\"', replace(coalesce(item()?['Url'], ''), ' ', '%20'), '\">', item()?['Name'], '</a></li>')"}
+  - Send_an_email_(V2) [OpenApiConnection:SendEmailV3 @shared_sendmail]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_Supervisor')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_Supervisor')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica - Espera de aprobación - @{first(\r\n split(\r\n outputs('Get_item')?['body/No'],\r\n '_'\r\n )\r\n)}"}
+      cuerpo(texto): Estimados, Se informa que la planta arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} ha sido revisada y se encuentran todos las ediciones con cada uno de sus comentarios incluídos. Como parte del proceso documental, se detallan las siguientes asignaciones de responsables previas e información general: Información General Detalle Nombre de la Planta Arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} Descripción @{outputs('Get_item')?['body/Descripcion']} Fecha de Vencimiento @{outputs('Get_item')?['body/Fecha_vencimiento']} Días Restantes @{outputs('Get_item')?['body/Dias_Faltantes']} Tipo de Revisión @{outputs('Get_item')?['body/ConceptualFinal/Value']} Responsable Asignación Supervisor OPP-S @{outputs('Get_item_Supervisor')?['body/Encargado/DisplayName']} Especialista OPP-S @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} La presente notificación tiene como objetivo informar formalmente la culminación del proceso de revisión y notificar a todas las partes envolucradas el avance de este proceso. Se le recomienda al colaborador @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} que se dirija al apartado de Comentarios realizados para realizar la debida evalución por parte del especialista y continuar el proceso. Se le solicita a los responsables asignados dar seguimiento oportuno a las actividades requerid...[+338]
+  - Correo_sin_informes [OpenApiConnection:SendEmailV3 @shared_sendmail] runAfter[Send_an_email_(V2):Failed,TimedOut]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_Supervisor')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_Supervisor')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica - Espera de aprobación - @{first(\r\n split(\r\n outputs('Get_item')?['body/No'],\r\n '_'\r\n )\r\n)}"}
+      cuerpo(texto): Estimados, Se informa que la planta arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} ha sido revisada y se encuentran todos las ediciones con cada uno de sus comentarios incluídos. Como parte del proceso documental, se detallan las siguientes asignaciones de responsables previas e información general: Información General Detalle Nombre de la Planta Arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} Descripción @{outputs('Get_item')?['body/Descripcion']} Fecha de Vencimiento @{outputs('Get_item')?['body/Fecha_vencimiento']} Días Restantes @{outputs('Get_item')?['body/Dias_Faltantes']} Tipo de Revisión @{outputs('Get_item')?['body/ConceptualFinal/Value']} Responsable Asignación Supervisor OPP-S @{outputs('Get_item_Supervisor')?['body/Encargado/DisplayName']} Especialista OPP-S @{outputs('Get_item_EncargadoOPPS')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} La presente notificación tiene como objetivo informar formalmente la culminación del proceso de revisión y notificar a todas las partes envolucradas el avance de este proceso. Se le recomienda al colaborador @{outputs('Get_item_EncargadoINI')?['body/Encargado/DisplayName']} que se dirija al apartado de Comentarios realizados para realizar la debida evalución por parte del especialista y continuar el proceso. Se le solicita a los responsables asignados dar seguimiento oportuno a las actividades requerid...[+210]
+  - Hay_informes [If] runAfter[Correo_sin_informes:Succeeded,Failed,Skipped,TimedOut]
+      expr: {"and": [{"greater": ["@length(variables('varInformes'))", 0]}]}
+    - Hasta_registro_trazabilidad [Until]
+        limit: {"count": 20, "timeout": "PT30M"}
+        expr: @greater(variables('varRegTraza'), 0)
+      - Esperar_registro [Wait]
+          wait: {"interval": {"count": 1, "unit": "Minute"}}
+      - Buscar_registro_trazabilidad [OpenApiConnection:HttpRequest @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items?$select=ID,AdjuntosJSON,CantidadAdjuntos&$filter=ProyectoID eq @{outputs('Get_item')?['body/ID']} and Estado eq 'Pendiente de aprobación posterior a rechazo' and Created ge datetime'@{formatDateTime(addMinutes(trigger()?['startTime'], -1), 'yyyy-MM-ddTHH:mm:ssZ')}'&$orderby=ID desc&$top=1", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+      - Guardar_id_registro [SetVariable]
+          inputs: {"name": "varRegTraza", "value": "@if(and(greater(length(coalesce(body('Buscar_registro_trazabilidad')?['value'], json('[]'))), 0), not(empty(first(coalesce(body('Buscar_registro_trazabilidad')?['value'], json('[]')))?['AdjuntosJSON']))), first(body('Buscar_registro_trazabilidad')?['value'])?['ID'], 0)"}
+    - Registro_encontrado [If] runAfter[Hasta_registro_trazabilidad:Succeeded,Failed,TimedOut]
+        expr: {"and": [{"greater": ["@variables('varRegTraza')", 0]}]}
+      - Para_cada_informe_traza [Foreach]
+          runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+        - Adjuntar_informe_traza [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+            params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "OPP-S trazabilidad", "itemId": "@variables('varRegTraza')", "displayName": "@items('Para_cada_informe_traza')?['Adjunto']", "body": "@items('Para_cada_informe_traza')?['ContentBytes']"}
+      - Objetos_informes_traza [Select] runAfter[Para_cada_informe_traza:Succeeded,Failed]
+          inputs: {"from": "@variables('varInformes')", "select": {"Nombre": "@item()?['Name']", "Adjunto": "@item()?['Adjunto']", "Ruta": "", "Extension": "@toLower(last(split(item()?['Name'], '.')))", "Tipo": "Informe corrección", "IdRepositorio": null, "ModificadoRepositorio": "@utcNow()", "IdComentario": "@item()?['IdComentario']", "Comentario": "", "CreadorComentario": "", "UnidadComentario": "", "AprobadoRechazado": "", "ComentarioRechazado": ""}}
+      - Datos_actualizar_trazabilidad [Compose]
+          inputs: {"AdjuntosJSON": "@string(union(json(coalesce(first(body('Buscar_registro_trazabilidad')?['value'])?['AdjuntosJSON'], '[]')), body('Objetos_informes_traza')))", "CantidadAdjuntos": "@add(length(json(coalesce(first(body('Buscar_registro_trazabilidad')?['value'])?['AdjuntosJSON'], '[]'))), length(body('Objetos_informes_traza')))"}
+      - Actualizar_registro_trazabilidad [OpenApiConnection:HttpRequest @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items(@{variables('varRegTraza')})", "parameters/headers": {"Accept": "application/json;odata=nometadata", "Content-Type": "application/json;odata=nometadata", "IF-MATCH": "*", "X-HTTP-Method": "MERGE"}, "parameters/body": "@string(outputs('Datos_actualizar_trazabilidad'))"}
+  [else]
+  - Update_item_1 [OpenApiConnection:PatchItem @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@outputs('Get_item')?['body/ID']", "item/Devuelto_OPPS": "@formatDateTime(addHours(utcNow(), -5), 'yyyy-MM-dd')", "item/Estado/Value": "Pendiente aprobación"}
+  - Get_item_Supervisor_1 [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item_1')?['body/Supervisor_OPPS_x003a__x0020_Ema/Id']"}
+  - Get_item_EncargadoOPPS_1 [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item_1')?['body/Encargado_OPPS_x003a__x0020_Emai/Id']"}
+  - Get_item_EncargadoINI_1 [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@outputs('Update_item_1')?['body/Encargado_INI_x003a__x0020_Email/Id']"}
+  - Esperar_informes_1 [Wait]
+      wait: {"interval": {"count": 1, "unit": "Minute"}}
+  - Recopilar_informes_1 [Scope]
+    - Proyecto_comentarios_1 [OpenApiConnection:HttpRequest @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{outputs('Get_item')?['body/ID']})?$select=ID,Comentarios/Id&$expand=Comentarios", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+    - Ids_comentarios_1 [Select]
+        inputs: {"from": "@coalesce(body('Proyecto_comentarios_1')?['Comentarios'], json('[]'))", "select": "@int(coalesce(item()?['Id'], 0))"}
+    - Comentarios_proyecto_1 [OpenApiConnection:HttpRequest @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items?$select=ID,AprobadoRechazado&$top=5000&$filter=ID ge @{min(union(createArray(2147483647), body('Ids_comentarios_1')))} and ID le @{max(union(createArray(-1), body('Ids_comentarios_1')))}", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+    - Comentarios_sin_revisar_1 [Query]
+        inputs: {"from": "@coalesce(body('Comentarios_proyecto_1')?['value'], json('[]'))", "where": "@and(contains(body('Ids_comentarios_1'), item()?['ID']), or(contains(variables('varIdsRonda'), item()?['ID']), empty(coalesce(item()?['AprobadoRechazado'], ''))))"}
+    - Para_cada_comentario_sin_revisar_1 [Foreach]
+        runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+      - Adjuntos_del_comentario_1 [OpenApiConnection:GetItemAttachments @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "itemId": "@items('Para_cada_comentario_sin_revisar_1')?['ID']"}
+      - Informes_del_comentario_1 [Query]
+          inputs: {"from": "@coalesce(body('Adjuntos_del_comentario_1'), json('[]'))", "where": "@or(startsWith(item()?['DisplayName'], 'Informe edición - '), startsWith(item()?['DisplayName'], 'Informe corrección - '))"}
+      - Para_cada_informe_1 [Foreach]
+          runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+        - Contenido_informe_1 [OpenApiConnection:GetAttachmentContent @shared_sharepointonline]
+            params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "itemId": "@items('Para_cada_comentario_sin_revisar_1')?['ID']", "attachmentId": "@items('Para_cada_informe_1')?['Id']"}
+        - Agregar_informe_1 [AppendToArrayVariable]
+            inputs: {"name": "varInformes", "value": {"Name": "@items('Para_cada_informe_1')?['DisplayName']", "ContentBytes": "@body('Contenido_informe_1')", "Adjunto": "@concat(items('Para_cada_comentario_sin_revisar_1')?['ID'], '_', items('Para_cada_informe_1')?['DisplayName'])", "IdComentario": "@items('Para_cada_comentario_sin_revisar_1')?['ID']", "Url": "@items('Para_cada_informe_1')?['AbsoluteUri']"}}
+  - Informes_para_correo_1 [Select] runAfter[Recopilar_informes_1:Succeeded,Failed,Skipped,TimedOut]
+      inputs: {"from": "@variables('varInformes')", "select": "@concat('<li><a href=\"', replace(coalesce(item()?['Url'], ''), ' ', '%20'), '\">', item()?['Name'], '</a></li>')"}
+  - Send_an_email_(V2)_1 [OpenApiConnection:SendEmailV3 @shared_sendmail]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_Supervisor_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI_1')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_Supervisor_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI_1')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica - Espera de aprobación - @{first(\r\n split(\r\n outputs('Get_item')?['body/No'],\r\n '_'\r\n )\r\n)}"}
+      cuerpo(texto): Estimados, Se informa que la planta arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} ha sido revisada y se encuentran todos las ediciones con cada uno de sus comentarios incluídos luego de la recomendación por parte de @{outputs('Get_item_EncargadoINI_1')?['body/Encargado/DisplayName']} . Como parte del proceso documental, se detallan las siguientes asignaciones de responsables previas e información general: Información General Detalle Nombre de la Planta Arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} Descripción @{outputs('Get_item')?['body/Descripcion']} Fecha de Vencimiento @{outputs('Get_item')?['body/Fecha_vencimiento']} Días Restantes @{outputs('Get_item')?['body/Dias_Faltantes']} Tipo de Revisión @{outputs('Get_item')?['body/ConceptualFinal/Value']} Responsable Asignación Supervisor OPP-S @{outputs('Get_item_Supervisor_1')?['body/Encargado/DisplayName']} Especialista OPP-S @{outputs('Get_item_EncargadoOPPS_1')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI_1')?['body/Encargado/DisplayName']} La presente notificación tiene como objetivo informar formalmente la culminación del proceso de revisión y notificar a todas las partes envolucradas el avance de este proceso. Se le recomienda al colaborador @{outputs('Get_item_EncargadoINI_1')?['body/Encargado/DisplayName']} que se dirija al apartado de Comentarios realizados para realizar la debida evalución por parte del especialista y ...[+459]
+  - Correo_sin_informes_1 [OpenApiConnection:SendEmailV3 @shared_sendmail] runAfter[Send_an_email_(V2)_1:Failed,TimedOut]
+      retryPolicy: {"type": "fixed", "count": 10, "interval": "PT1M"}
+      correo: {"request/to": "@join(\r\n union(\r\n createArray(\r\n outputs('Get_item_Supervisor_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI_1')?['body/Encargado/Email']\r\n ),\r\n createArray(\r\n outputs('Get_item_Supervisor_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoOPPS_1')?['body/Encargado/Email'],\r\n outputs('Get_item_EncargadoINI_1')?['body/Encargado/Email']\r\n )\r\n ),\r\n ';'\r\n)", "request/subject": "[ESI] Planta Arquitectónica - Espera de aprobación - @{first(\r\n split(\r\n outputs('Get_item')?['body/No'],\r\n '_'\r\n )\r\n)}"}
+      cuerpo(texto): Estimados, Se informa que la planta arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} ha sido revisada y se encuentran todos las ediciones con cada uno de sus comentarios incluídos luego de la recomendación por parte de @{outputs('Get_item_EncargadoINI_1')?['body/Encargado/DisplayName']} . Como parte del proceso documental, se detallan las siguientes asignaciones de responsables previas e información general: Información General Detalle Nombre de la Planta Arquitectónica @{first( split( outputs('Get_item')?['body/No'], '_' ) )} Descripción @{outputs('Get_item')?['body/Descripcion']} Fecha de Vencimiento @{outputs('Get_item')?['body/Fecha_vencimiento']} Días Restantes @{outputs('Get_item')?['body/Dias_Faltantes']} Tipo de Revisión @{outputs('Get_item')?['body/ConceptualFinal/Value']} Responsable Asignación Supervisor OPP-S @{outputs('Get_item_Supervisor_1')?['body/Encargado/DisplayName']} Especialista OPP-S @{outputs('Get_item_EncargadoOPPS_1')?['body/Encargado/DisplayName']} Ingeniero Encargado (INI) @{outputs('Get_item_EncargadoINI_1')?['body/Encargado/DisplayName']} La presente notificación tiene como objetivo informar formalmente la culminación del proceso de revisión y notificar a todas las partes envolucradas el avance de este proceso. Se le recomienda al colaborador @{outputs('Get_item_EncargadoINI_1')?['body/Encargado/DisplayName']} que se dirija al apartado de Comentarios realizados para realizar la debida evalución por parte del especialista y ...[+327]
+  - Hay_informes_1 [If] runAfter[Correo_sin_informes_1:Succeeded,Failed,Skipped,TimedOut]
+      expr: {"and": [{"greater": ["@length(variables('varInformes'))", 0]}]}
+    - Hasta_registro_trazabilidad_1 [Until]
+        limit: {"count": 20, "timeout": "PT30M"}
+        expr: @greater(variables('varRegTraza'), 0)
+      - Esperar_registro_1 [Wait]
+          wait: {"interval": {"count": 1, "unit": "Minute"}}
+      - Buscar_registro_trazabilidad_1 [OpenApiConnection:HttpRequest @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items?$select=ID,AdjuntosJSON,CantidadAdjuntos&$filter=ProyectoID eq @{outputs('Get_item')?['body/ID']} and Estado eq 'Pendiente aprobación' and Created ge datetime'@{formatDateTime(addMinutes(trigger()?['startTime'], -1), 'yyyy-MM-ddTHH:mm:ssZ')}'&$orderby=ID desc&$top=1", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+      - Guardar_id_registro_1 [SetVariable]
+          inputs: {"name": "varRegTraza", "value": "@if(and(greater(length(coalesce(body('Buscar_registro_trazabilidad_1')?['value'], json('[]'))), 0), not(empty(first(coalesce(body('Buscar_registro_trazabilidad_1')?['value'], json('[]')))?['AdjuntosJSON']))), first(body('Buscar_registro_trazabilidad_1')?['value'])?['ID'], 0)"}
+    - Registro_encontrado_1 [If] runAfter[Hasta_registro_trazabilidad_1:Succeeded,Failed,TimedOut]
+        expr: {"and": [{"greater": ["@variables('varRegTraza')", 0]}]}
+      - Para_cada_informe_traza_1 [Foreach]
+          runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+        - Adjuntar_informe_traza_1 [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+            params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "OPP-S trazabilidad", "itemId": "@variables('varRegTraza')", "displayName": "@items('Para_cada_informe_traza_1')?['Adjunto']", "body": "@items('Para_cada_informe_traza_1')?['ContentBytes']"}
+      - Objetos_informes_traza_1 [Select] runAfter[Para_cada_informe_traza_1:Succeeded,Failed]
+          inputs: {"from": "@variables('varInformes')", "select": {"Nombre": "@item()?['Name']", "Adjunto": "@item()?['Adjunto']", "Ruta": "", "Extension": "@toLower(last(split(item()?['Name'], '.')))", "Tipo": "Informe edición", "IdRepositorio": null, "ModificadoRepositorio": "@utcNow()", "IdComentario": "@item()?['IdComentario']", "Comentario": "", "CreadorComentario": "", "UnidadComentario": "", "AprobadoRechazado": "", "ComentarioRechazado": ""}}
+      - Datos_actualizar_trazabilidad_1 [Compose]
+          inputs: {"AdjuntosJSON": "@string(union(json(coalesce(first(body('Buscar_registro_trazabilidad_1')?['value'])?['AdjuntosJSON'], '[]')), body('Objetos_informes_traza_1')))", "CantidadAdjuntos": "@add(length(json(coalesce(first(body('Buscar_registro_trazabilidad_1')?['value'])?['AdjuntosJSON'], '[]'))), length(body('Objetos_informes_traza_1')))"}
+      - Actualizar_registro_trazabilidad_1 [OpenApiConnection:HttpRequest @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items(@{variables('varRegTraza')})", "parameters/headers": {"Accept": "application/json;odata=nometadata", "Content-Type": "application/json;odata=nometadata", "IF-MATCH": "*", "X-HTTP-Method": "MERGE"}, "parameters/body": "@string(outputs('Datos_actualizar_trazabilidad_1'))"}
+====================================================================================================
+FLUJO OPPSgetImg | estado Started | modificado 2026-09-25T20:28:26.7088151Z | archivo OPPSgetImg__976dab32-2e2c-48b1-85d8-441f41b5159f.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(FileRuta:string/TEXT) | requeridas=['text']
+CONEXIONES: shared_sharepointonline-1->sharepointonline(Embedded)
+- Get_file_content_using_path [OpenApiConnection:GetFileContentByPath @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "@triggerBody()?['text']", "inferContentType": true}
+- Condition_Image_or_SVG [If]
+    expr: {"and": [{"equals": ["@last(\r\n split(\r\n triggerBody()?['text'],\r\n '.'\r\n )\r\n)", "svg"]}]}
+  - Respond_to_a_Power_App_or_flow_SVG [Response]
+      response: {"imgsvg": "@{outputs('Get_file_content_using_path')?['body']}"} schema=["imgsvg"]
+  [else]
+  - Respond_to_a_Power_App_or_flow_Image [Response]
+      response: {"imgsvg": "@{outputs('Get_file_content_using_path')?['body']['$content']}"} schema=["imgsvg"]
+====================================================================================================
+FLUJO OPPSgetPdf | estado Started | modificado 2026-09-25T20:24:54.7456985Z | archivo OPPSgetPdf__59fb2387-b239-4c2a-9a33-dafffbf355c9.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(PdfRuta:string/TEXT); text_1(Identifier:string/TEXT) | requeridas=['text', 'text_1']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded)
+- Get_file_content_using_path [OpenApiConnection:GetFileContentByPath @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "@triggerBody()?['text']", "inferContentType": true}
+- Compose_CantidadPag [Compose]
+    inputs: @sub(length(split(replace(replace(replace(replace(base64ToString(outputs('Get_file_content_using_path')?['body']['$content']), '/Type /Pages', ''), 'Type/Pages', ''), '/Type /Page', 'TYPE_PAGE'), 'Type/Page', 'TYPE_PAGE'), 'TYPE_PAGE')), 1)
+- Compose_Uri_To_PDF [Compose]
+    inputs: @datauri(base64ToBinary(body('Get_file_content_using_path')?['$content']))
+- Respond_to_a_Power_App_or_flow [Response]
+    response: {"pdf": "@{outputs('Compose_Uri_To_PDF')}", "cantidadpages": "@{outputs('Compose_CantidadPag')}"} schema=["pdf", "cantidadpages"]
+====================================================================================================
+FLUJO OPPSguardadofinal | estado Started | modificado 2026-10-28T17:12:40.8769655Z | archivo OPPSguardadofinal__5ed619dc-754d-4005-bab9-b8b9e181383e.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(DatosJSON:string/TEXT); text_1(comentario:string/TEXT) | requeridas=['text', 'text_1']
+CONEXIONES: shared_sharepointonline-1->sharepointonline(Embedded)
+- Get_file_content_using_path_LogoACP [OpenApiConnection:GetFileContentByPath @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "/Shared Documents/Imágenes/canaldepanama.png", "inferContentType": true}
+- Initialize_variable_varHTML [InitializeVariable]
+    inputs: {"variables": [{"name": "varHTML", "type": "string", "value": "<html>\n<head>\n<meta charset=\"UTF-8\">\n\n<style>\n\nbody{\n font-family: Segoe UI, Arial, sans-serif;\n margin: 40px;\n}\n\n.header{\n text-align: center;\n margin-bottom: 20px;\n border-bottom: 1px solid #d9d9d9;\n padding-bottom: 15px;\n}\n\n.header img{\n width: 80px; \n height: auto;\n margin-bottom: 10px;\n}\n\nh4.titulo-principal{\n color: #003e6b;\n margin-bottom: 5px;\n font-size: 14px;\n font-weight: bold;\n}\n\nh5.titulo-documento{\n color: #333333;\n margin-bottom: 10px;\n font-size: 13px;\n}\n\nsvg{\n width: 350px !i...[+1198]
+- Get_file_content_using_path_LogoACP_1 [OpenApiConnection:GetFileContentByPath @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "/Shared Documents/Imágenes/canaldepanama.png", "inferContentType": true}
+- Initialize_variable_varHTML_1 [InitializeVariable]
+    inputs: {"variables": [{"name": "varHTMLRechazo", "type": "string", "value": "<html>\n<head>\n<meta charset=\"UTF-8\">\n\n<style>\n\nbody{\n font-family: Segoe UI, Arial, sans-serif;\n margin: 40px;\n}\n\n.header{\n text-align: center;\n margin-bottom: 20px;\n border-bottom: 1px solid #d9d9d9;\n padding-bottom: 15px;\n}\n\n.header img{\n width: 80px; \n height: auto;\n margin-bottom: 10px;\n}\n\nh4.titulo-principal{\n color: #003e6b;\n margin-bottom: 5px;\n font-size: 14px;\n font-weight: bold;\n}\n\nh5.titulo-documento{\n color: #333333;\n margin-bottom: 10px;\n font-size: 13px;\n}\n\nsvg{\n width: 3...[+1202]
+- Inicializar_varInicio [InitializeVariable]
+    inputs: {"variables": [{"name": "varInicio", "type": "string", "value": "@{formatDateTime(utcNow(), 'yyyy-MM-ddTHH:mm:ssZ')}"}]}
+- Obtener_proyecto_final [OpenApiConnection:GetItem @shared_sharepointonline-1]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@json(triggerBody()?['text'])?['IDProyecto']"}
+- Condition_AprobadoRechazado [If]
+    expr: {"and": [{"equals": ["@triggerBody()?['text_1']", ""]}]}
+  - Update_item_Completado [OpenApiConnection:PatchItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"IDProyecto\":'\r\n )\r\n ),\r\n ','\r\n )\r\n)", "item/Estado/Value": "Completado"}
+  - Get_item_EncargadoOPPS [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"EmailEncargado\":\"'\r\n )\r\n ),\r\n '\"'\r\n )\r\n)"}
+  - Get_item_EncargadoINI [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"EmailINI\":\"'\r\n )\r\n ),\r\n '\"'\r\n )\r\n)"}
+  - Get_item_SupervisorOPPS [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"EmailSUPOPPS\":\"'\r\n )\r\n ),\r\n '\"'\r\n )\r\n)"}
+  - Parse_JSON [ParseJson]
+  - Create_new_folder_General [OpenApiConnection:CreateNewFolder @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2", "parameters/path": "@split(\r\n first(\r\n skip(\r\n split(\r\n first(\r\n json(triggerBody()?['text'])?['Imagenes']\r\n )?['RutaAbsoluta'],\r\n '/'\r\n ),\r\n 1\r\n )\r\n ),\r\n '/PDF'\r\n)[0]"}
+  - Create_new_folder_Finales [OpenApiConnection:CreateNewFolder @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2", "parameters/path": "@concat(\r\n '/',\r\n last(\r\n split(\r\n outputs('Create_new_folder_General')?['body/{FullPath}'],\r\n '/'\r\n )\r\n ),\r\n '/Adjuntos finales'\r\n)"}
+  - Apply_to_each [Foreach]
+    - Get_file_content_using_path [OpenApiConnection:GetFileContentByPath @shared_sharepointonline-1]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "@items('Apply_to_each')?['RutaAbsoluta']", "inferContentType": true}
+    - Create_file [OpenApiConnection:CreateFile @shared_sharepointonline-1]
+        runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "@outputs('Create_new_folder_Finales')?['body/{FullPath}']", "name": "@items('Apply_to_each')?['Nombre']", "body": "@body('Get_file_content_using_path')"}
+    - Update_file_properties [OpenApiConnection:PatchFileItem @shared_sharepointonline-1]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2", "id": "@outputs('Create_file')?['body/ItemId']", "item/ProyectoId/Id": "@body('Parse_JSON')?['IDProyecto']", "item/EncargadoINI/Id": "@body('Parse_JSON')?['EmailINI']", "item/SupervisorOPPS/Id": "@body('Parse_JSON')?['EmailSUPOPPS']", "item/EncargadoOPPS/Id": "@body('Parse_JSON')?['EmailEncargado']"}
+    - Append_to_string_variable [AppendToStringVariable]
+        inputs: {"name": "varHTML", "value": "<div class='item-completo'>\n\n<h5 class=\"titulo-documento\">\n@{items('Apply_to_each')?['Nombre']}\n</h5>\n\n<div class='documento'>\n\n@{if(endsWith(toLower(items('Apply_to_each')?['Nombre']), '.svg'), base64ToString(body('Get_file_content_using_path')?['$content']), concat('<img style=\"max-width:350px;height:auto;\" src=\"data:', coalesce(body('Get_file_content_using_path')?['$content-type'], 'image/png'), ';base64,', body('Get_file_content_using_path')?['$content'], '\" />'))}\n\n</div>\n\n<div class='comentario@{if(equals(items('Apply_to_each')?['Estado'],'...[+511]
+  - Append_to_string_variable_Final [AppendToStringVariable]
+      inputs: {"name": "varHTML", "value": "</body>\n</html>"}
+  - Create_file_1 [OpenApiConnection:CreateFile @shared_sharepointonline-1]
+      runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "@outputs('Create_new_folder_General')?['body/{FullPath}']", "name": "@{outputs('Obtener_proyecto_final')?['body/No']}_Consolidado_@{formatDateTime(addHours(utcNow(), -5), 'yyyyMMdd_HHmmss')}.html", "body": "@variables('varHTML')"}
+  - Marcar_proyecto_html [OpenApiConnection:PatchFileItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2", "id": "@outputs('Create_file_1')?['body/ItemId']", "item/ProyectoId/Id": "@json(triggerBody()?['text'])?['IDProyecto']"}
+  [else]
+  - Update_item_Rechazado [OpenApiConnection:PatchItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"IDProyecto\":'\r\n )\r\n ),\r\n ','\r\n )\r\n)", "item/Estado/Value": "Comentarios rechazados"}
+  - Get_item_EncargadoOPPS_1 [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"EmailEncargado\":\"'\r\n )\r\n ),\r\n '\"'\r\n )\r\n)"}
+  - Get_item_EncargadoINI_1 [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"EmailINI\":\"'\r\n )\r\n ),\r\n '\"'\r\n )\r\n)"}
+  - Get_item_SupervisorOPPS_1 [OpenApiConnection:GetItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "61031f68-c626-41e3-8141-6981e945fa30", "id": "@first(\r\n split(\r\n last(\r\n split(\r\n triggerBody()?['text'],\r\n '\"EmailSUPOPPS\":\"'\r\n )\r\n ),\r\n '\"'\r\n )\r\n)"}
+  - Parse_JSON_1 [ParseJson]
+  - Apply_to_each_1 [Foreach]
+    - Get_file_content_using_path_1 [OpenApiConnection:GetFileContentByPath @shared_sharepointonline-1]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "@items('Apply_to_each_1')?['RutaAbsoluta']", "inferContentType": true}
+    - Append_to_string_variable_1 [AppendToStringVariable]
+        inputs: {"name": "varHTMLRechazo", "value": "<div class='item-completo'>\n\n<h5 class=\"titulo-documento\">@{items('Apply_to_each_1')?['Nombre']}\n</h5>\n\n<div class='documento'>\n\n@{if(endsWith(toLower(items('Apply_to_each_1')?['Nombre']), '.svg'), base64ToString(body('Get_file_content_using_path_1')?['$content']), concat('<img style=\"max-width:350px;height:auto;\" src=\"data:', coalesce(body('Get_file_content_using_path_1')?['$content-type'], 'image/png'), ';base64,', body('Get_file_content_using_path_1')?['$content'], '\" />'))}\n\n</div>\n\n<div class='comentario@{if(equals(items('Apply_to_each...[+536]
+  - Append_to_string_variable_Final_1 [AppendToStringVariable]
+      inputs: {"name": "varHTMLRechazo", "value": "<div class='comentario rechazado'>\n<strong class='estado-rechazado'>Comentario de Rechazo</strong>\n<br><strong>\n@{triggerBody()?['text_1']}</strong>\n\n</div>\n</body>\n</html>"}
+  - Crear_carpeta_rechazo [OpenApiConnection:CreateNewFolder @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2", "parameters/path": "@split(\r\n first(\r\n skip(\r\n split(\r\n first(\r\n json(triggerBody()?['text'])?['Imagenes']\r\n )?['RutaAbsoluta'],\r\n '/'\r\n ),\r\n 1\r\n )\r\n ),\r\n '/PDF'\r\n)[0]"}
+  - Guardar_html_rechazo [OpenApiConnection:CreateFile @shared_sharepointonline-1]
+      runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "@outputs('Crear_carpeta_rechazo')?['body/{FullPath}']", "name": "@{outputs('Obtener_proyecto_final')?['body/No']}_Rechazo_@{formatDateTime(addHours(utcNow(), -5), 'yyyyMMdd_HHmmss')}.html", "body": "@variables('varHTMLRechazo')"}
+  - Marcar_proyecto_html_R [OpenApiConnection:PatchFileItem @shared_sharepointonline-1]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "3c81d773-0665-4319-a183-aeea95ed40b2", "id": "@outputs('Guardar_html_rechazo')?['body/ItemId']", "item/ProyectoId/Id": "@json(triggerBody()?['text'])?['IDProyecto']"}
+====================================================================================================
+FLUJO OPPSinformeAdjunto | estado Started | modificado 2026-11-19T19:42:41.9420546Z | archivo OPPSinformeAdjunto__fdc1695e-8c22-4661-9328-c76859ba50e1.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(Tipo:string/TEXT); text_1(Destino:string/TEXT); text_2(Proyecto:string/TEXT); file(Informe:object/FILE) | requeridas=['text', 'text_1', 'text_2', 'file']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded)
+- Datos_informe [Compose]
+    inputs: {"tipo": "@toLower(trim(coalesce(triggerBody()?['text'], '')))", "sello": "@formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyyMMdd_HHmm')", "ruta": "@trim(coalesce(triggerBody()?['text_1'], ''))", "selloProyecto": "@formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyyMMdd-HHmmss')"}
+- Obtener_proyecto [OpenApiConnection:GetItem @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@int(trim(coalesce(triggerBody()?['text_2'], '0')))"}
+- Etiqueta [Compose] runAfter[Obtener_proyecto:Succeeded,Failed]
+    inputs: @if(equals(outputs('Datos_informe')?['tipo'], 'revision'), 'revisión', if(equals(coalesce(outputs('Obtener_proyecto')?['body/Estado/Value'], ''), 'Comentarios rechazados'), 'corrección', 'edición'))
+- Adjuntar_al_proyecto [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "itemId": "@int(trim(coalesce(triggerBody()?['text_2'], '0')))", "displayName": "@concat('Informe ', outputs('Etiqueta'), ' ', outputs('Datos_informe')?['selloProyecto'], ' - ', triggerBody()?['file']?['name'])", "body": "@triggerBody()?['file']?['contentBytes']"}
+- Responder_a_la_app [Response] runAfter[Adjuntar_al_proyecto:Succeeded,Failed,Skipped,TimedOut]
+    response: {"resultado": "recibido"} schema=["resultado"]
+- Inicializar_idComentario [InitializeVariable]
+    inputs: {"variables": [{"name": "idComentario", "type": "integer", "value": 0}]}
+- Es_revision [If]
+    expr: {"and": [{"equals": ["@outputs('Datos_informe')?['tipo']", "revision"]}]}
+  - Comentarios_de_la_revision [Query]
+      inputs: {"from": "@split(outputs('Datos_informe')?['ruta'], ',')", "where": "@not(empty(trim(item())))"}
+  - Para_cada_comentario [Foreach]
+    - Agregar_informe_revision [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "itemId": "@int(trim(items('Para_cada_comentario')))", "displayName": "@concat('Informe revisión ', outputs('Datos_informe')?['sello'], ' - ', triggerBody()?['file']?['name'])", "body": "@triggerBody()?['file']?['contentBytes']"}
+  [else]
+  - Partes_ruta [Compose]
+      inputs: {"carpeta": "@concat('/sites/OPPS/', substring(outputs('Datos_informe')?['ruta'], 0, lastIndexOf(outputs('Datos_informe')?['ruta'], '/')))", "archivo": "@toLower(last(split(outputs('Datos_informe')?['ruta'], '/')))"}
+  - Hasta_encontrar_comentario [Until]
+      limit: {"count": 60, "timeout": "PT20M"}
+      expr: @greater(variables('idComentario'), 0)
+    - Esperar_10_segundos [Wait]
+        wait: {"interval": {"count": 10, "unit": "Second"}}
+    - Archivos_de_la_carpeta [OpenApiConnection:HttpRequest @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/GetFolderByServerRelativePath(decodedurl='@{encodeUriComponent(replace(outputs('Partes_ruta')?['carpeta'], '''', ''''''))}')/Files?$select=Name,ListItemAllFields/ComentariosImagenId&$expand=ListItemAllFields", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+    - Archivo_editado [Query] runAfter[Archivos_de_la_carpeta:Succeeded,Failed]
+        inputs: {"from": "@coalesce(body('Archivos_de_la_carpeta')?['value'], json('[]'))", "where": "@and(equals(toLower(item()?['Name']), outputs('Partes_ruta')?['archivo']), greater(coalesce(item()?['ListItemAllFields']?['ComentariosImagenId'], 0), 0))"}
+    - Hay_comentario [If]
+        expr: {"and": [{"greater": ["@length(body('Archivo_editado'))", 0]}]}
+      - Obtener_comentario [OpenApiConnection:HttpRequest @shared_sharepointonline]
+          params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items(@{first(body('Archivo_editado'))?['ListItemAllFields']?['ComentariosImagenId']})?$select=ID,Created", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+      - Es_de_este_envio [If]
+          expr: {"and": [{"greaterOrEquals": ["@ticks(body('Obtener_comentario')?['Created'])", "@ticks(addMinutes(trigger()?['startTime'], -15))"]}]}
+        - Guardar_idComentario [SetVariable]
+            inputs: {"name": "idComentario", "value": "@body('Obtener_comentario')?['ID']"}
+        [else]
+      [else]
+  - Se_encontro_comentario [If]
+      expr: {"and": [{"greater": ["@variables('idComentario')", 0]}]}
+    - Agregar_informe_edicion [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "itemId": "@variables('idComentario')", "displayName": "@concat('Informe ', outputs('Etiqueta'), ' - ', triggerBody()?['file']?['name'])", "body": "@triggerBody()?['file']?['contentBytes']"}
+    [else]
+    - Sin_comentario [Terminate]
+        terminate: {"runStatus": "Failed", "runError": {"code": "SinComentario", "message": "@concat('No se encontró el comentario de la edición ', outputs('Datos_informe')?['ruta'])"}}
+====================================================================================================
+FLUJO OPPSpdf | estado Started | modificado 2026-09-25T20:26:56.761032Z | archivo OPPSpdf__d63c89fb-7e81-4ba7-94f7-aaae5c622e8a.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(nombre:string/TEXT); text_1(img:string/TEXT); text_2(nombre2:string/TEXT); text_3(img2:string/TEXT); text_4(ruta:string/TEXT); text_5(idproyec:string/TEXT); text_6(attachid:string/TEXT); text_7(useremail:string/TEXT); text_8(Comentario:string/TEXT); text_9(unidad:string/TEXT); text_10(pdf:string/TEXT) | requeridas=['text', 'text_1', 'text_2', 'text_3', 'text_4', 'text_5', 'text_6', 'text_7', 'text_8', 'text_9', 'text_10']
+CONEXIONES: shared_sharepointonline-2->sharepointonline(Embedded)
+- Condition_PDF_or_SVG [If]
+    expr: {"and": [{"endsWith": ["@triggerBody()?['text']", ".pdf"]}]}
+  [else]
+  - Condition [If]
+      expr: {"and": [{"greater": ["@length(triggerBody()?['text_3'])", 0]}]}
+    - Create_file_2_1 [OpenApiConnection:CreateFile @shared_sharepointonline-2]
+        runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "/@{triggerBody()?['text_4']}", "name": "@triggerBody()?['text_2']", "body": "@triggerBody()?['text_3']"}
+    - Create_item_1 [OpenApiConnection:PostItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "item/Comentario": "<p class=\"editor-paragraph\">@{triggerBody()?['text_8']}</p>", "item/CreadorComentario/Claims": "@concat(\r\n 'i:0#.f|membership|',\r\n toLower(triggerBody()?['text_7'])\r\n)", "item/UnidadComentario/Value": "@triggerBody()?['text_9']"}
+    - Get_item_1 [OpenApiConnection:GetItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@triggerBody()?['text_5']"}
+    - Update_file_properties [OpenApiConnection:PatchFileItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@outputs('Create_file_2_1')?['body/ItemId']", "item/ProyID/Id": "@triggerBody()?['text_5']", "item/ImgPDF": "IMG", "item/ComentariosImagen/Id": "@outputs('Create_item_1')?['body/ID']"}
+    - Select_1 [Select]
+        inputs: {"from": "@coalesce(outputs('Get_item_1')?['body/Comentarios'], json('[]'))", "select": {"Id": "@item()?['Id']"}}
+    - Compose [Compose]
+        inputs: @union(body('Select_1'), json(concat('[{"Id": ', outputs('Create_item_1')?['body/ID'], '}]')))
+    - Update_item_1 [OpenApiConnection:PatchItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@triggerBody()?['text_5']", "item/Comentarios": "@outputs('Compose')"}
+    [else]
+    - Create_file_2 [OpenApiConnection:CreateFile @shared_sharepointonline-2]
+        runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "/@{triggerBody()?['text_4']}", "name": "@triggerBody()?['text']", "body": "@triggerBody()?['text_1']"}
+    - Create_item [OpenApiConnection:PostItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "c67a28d6-724b-4def-bbcb-8f2803887b0c", "item/Comentario": "<p class=\"editor-paragraph\">@{triggerBody()?['text_8']}</p>", "item/CreadorComentario/Claims": "@concat(\r\n 'i:0#.f|membership|',\r\n toLower(triggerBody()?['text_7'])\r\n)", "item/UnidadComentario/Value": "@triggerBody()?['text_9']"}
+    - Get_item [OpenApiConnection:GetItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@triggerBody()?['text_5']"}
+    - Update_file_properties_1 [OpenApiConnection:PatchFileItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@outputs('Create_file_2')?['body/ItemId']", "item/ProyID/Id": "@triggerBody()?['text_5']", "item/editcreate": "editado", "item/ImgPDF": "IMG", "item/ComentariosImagen/Id": "@outputs('Create_item')?['body/ID']"}
+    - Select [Select]
+        inputs: {"from": "@coalesce(outputs('Get_item')?['body/Comentarios'], json('[]'))", "select": {"Id": "@item()?['Id']"}}
+    - Compose_1 [Compose]
+        inputs: @union(body('Select'), json(concat('[{"Id": ', outputs('Create_item')?['body/ID'], '}]')))
+    - Update_item [OpenApiConnection:PatchItem @shared_sharepointonline-2]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@triggerBody()?['text_5']", "item/Comentarios": "@outputs('Compose_1')"}
+====================================================================================================
+FLUJO OPPSpreCreateMultiples | estado Started | modificado 2026-09-29T13:01:14.0767069Z | archivo OPPSpreCreateMultiples__74f3aac7-d8eb-49aa-9a6d-d12fba3c34fd.json
+TRIGGER manual: type=Request kind=PowerAppV2
+  entradas: text(IDproy:string/TEXT); text_1(RutaFolder:string/TEXT); file(Archivos:object/FILE) | requeridas=['text', 'text_1', 'file']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded)
+- Condition [If]
+    expr: {"and": [{"equals": ["@endsWith(toLower(triggerBody()?['file']?['name']), '.pdf')", true]}]}
+  - Create_file_1_1 [OpenApiConnection:CreateFile @shared_sharepointonline]
+      runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "@triggerBody()?['text_1']", "name": "@triggerBody()?['file']?['name']", "body": "@triggerBody()?['file']?['contentBytes']"}
+  - Update_file_properties_1 [OpenApiConnection:PatchFileItem @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@outputs('Create_file_1_1')?['body/ItemId']", "item/editcreate": "create", "item/ImgPDF": "PDF", "item/AdjuntosPreliminar/Value": "Pendiente"}
+  [else]
+  - Create_file_1 [OpenApiConnection:CreateFile @shared_sharepointonline]
+      runtimeConfiguration: {"contentTransfer": {"transferMode": "Chunked"}}
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "folderPath": "@triggerBody()?['text_1']", "name": "@triggerBody()?['file']?['name']", "body": "@triggerBody()?['file']?['contentBytes']"}
+  - Update_file_properties_2 [OpenApiConnection:PatchFileItem @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@outputs('Create_file_1')?['body/ItemId']", "item/editcreate": "create", "item/ImgPDF": "IMG", "item/AdjuntosPreliminar/Value": "Pendiente"}
+- Get_files_(properties_only) [OpenApiConnection:GetFileItems @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "folderPath": "@triggerBody()?['text_1']"}
+- For_each [Foreach]
+  - Update_file_properties [OpenApiConnection:PatchFileItem @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65", "id": "@items('For_each')?['ID']", "item/ProyID/Id": "@triggerBody()?['text']", "item/editcreate": "create"}
+====================================================================================================
+FLUJO OPPStrazabilidad | estado Started | modificado 2026-10-08T16:48:58.6080379Z | archivo OPPStrazabilidad__ad146232-0cd5-4fb9-8c2d-fac61206cea9.json
+TRIGGER When_an_item_is_created_or_modified: type=OpenApiConnection kind=
+  recurrence: {"frequency": "Minute", "interval": 1}
+  op: GetOnUpdatedItems params={"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa"}
+  splitOn: @triggerOutputs()?['body/value']
+CONEXIONES: shared_sharepointonline->sharepointonline(Embedded)
+- Inicializar_varAdjuntos [InitializeVariable]
+    inputs: {"variables": [{"name": "varAdjuntos", "type": "array", "value": []}]}
+- Obtener_cambios_del_proyecto [OpenApiConnection:GetItemChanges @shared_sharepointonline]
+    params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "be121953-9e1f-452d-b92a-fb760c3d72aa", "id": "@triggerBody()?['ID']", "since": "@triggerOutputs()?['body/{TriggerWindowStartToken}']", "until": "@triggerOutputs()?['body/{TriggerWindowEndToken}']", "includeDrafts": false}
+- Condicion_cambio_de_Estado [If]
+    expr: {"and": [{"or": [{"equals": ["@outputs('Obtener_cambios_del_proyecto')?['body/ColumnHasChanged/Estado']", true]}, {"equals": ["@outputs('Obtener_cambios_del_proyecto')?['body/SinceVersionExisted']", false]}]}, {"not": {"equals": ["@coalesce(triggerBody()?['Estado']?['Value'], '')", ""]}}]}
+  - Condicion_espera_archivos_creacion [If]
+      expr: {"and": [{"equals": ["@triggerBody()?['Estado']?['Value']", "Pendiente por asignar especialista"]}]}
+    - Esperar_carga_de_adjuntos [Wait]
+        wait: {"interval": {"count": 5, "unit": "Minute"}}
+    [else]
+  - Obtener_proyecto [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'be121953-9e1f-452d-b92a-fb760c3d72aa')/items(@{triggerBody()?['ID']})?$select=ID,No,Descripcion,Seguimiento,Dias_Faltantes,Recibido_OPPS,Devuelto_OPPS,Fecha_vencimiento,ConceptualFinal,ComentariosAprobadosRechazados,Supervisor_OPPS/Email,Encargado_OPPS/Email,Encargado_INI/Email,Comentarios/Id&$expand=Supervisor_OPPS,Encargado_OPPS,Encargado_INI,Comentarios", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Normalizar_EncargadosOPPS [Compose]
+      inputs: @if(startsWith(string(coalesce(body('Obtener_proyecto')?['Encargado_OPPS'], json('[]'))), '['), coalesce(body('Obtener_proyecto')?['Encargado_OPPS'], json('[]')), createArray(body('Obtener_proyecto')?['Encargado_OPPS']))
+  - Select_EncargadosOPPS [Select]
+      inputs: {"from": "@outputs('Normalizar_EncargadosOPPS')", "select": "@coalesce(item()?['Email'], '')"}
+  - Normalizar_Comentarios [Compose]
+      inputs: @if(startsWith(string(coalesce(body('Obtener_proyecto')?['Comentarios'], json('[]'))), '['), coalesce(body('Obtener_proyecto')?['Comentarios'], json('[]')), createArray(body('Obtener_proyecto')?['Comentarios']))
+  - Select_IdsComentarios [Select]
+      inputs: {"from": "@outputs('Normalizar_Comentarios')", "select": "@int(coalesce(item()?['Id'], 0))"}
+  - Obtener_comentarios [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'c67a28d6-724b-4def-bbcb-8f2803887b0c')/items?$select=ID,Comentario,AprobadoRechazado,ComentarioRechazado,EstadoAnterior,UnidadComentario,Created,CreadorComentario/EMail,CreadorComentario/Title&$expand=CreadorComentario&$top=5000&$orderby=ID asc&$filter=ID ge @{min(union(createArray(2147483647), body('Select_IdsComentarios')))} and ID le @{max(union(createArray(-1), body('Select_IdsComentarios')))}", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Filtrar_comentarios_proyecto [Query]
+      inputs: {"from": "@coalesce(body('Obtener_comentarios')?['value'], json('[]'))", "where": "@contains(body('Select_IdsComentarios'), item()?['ID'])"}
+  - Select_ComentariosHTML [Select]
+      inputs: {"from": "@body('Filtrar_comentarios_proyecto')", "select": "@concat('<div style=\"border-left:4px solid ', if(equals(item()?['AprobadoRechazado'], 'Rechazar'), '#C00000', if(equals(item()?['AprobadoRechazado'], 'Aprobar'), '#38761D', '#003E6C')), ';padding:6px 10px;margin:0 0 10px 0;background:#F7F9FB;\"><b>', coalesce(item()?['CreadorComentario']?['Title'], ''), '</b> (', coalesce(item()?['UnidadComentario'], ''), ') · ', formatDateTime(addHours(item()?['Created'], -5), 'dd/MM/yyyy HH:mm'), ' ...[+340]
+  - Filtrar_comentarios_rechazados [Query]
+      inputs: {"from": "@body('Filtrar_comentarios_proyecto')", "where": "@equals(item()?['AprobadoRechazado'], 'Rechazar')"}
+  - Select_RechazadosHTML [Select]
+      inputs: {"from": "@body('Filtrar_comentarios_rechazados')", "select": "@concat('<div style=\"border-left:4px solid #C00000;padding:6px 10px;margin:0 0 10px 0;background:#FDF3F3;\"><b>', coalesce(item()?['CreadorComentario']?['Title'], ''), '</b> (', coalesce(item()?['UnidadComentario'], ''), ') · ', formatDateTime(addHours(item()?['Created'], -5), 'dd/MM/yyyy HH:mm'), '<br/>', coalesce(item()?['Comentario'], ''), '<br/><i>Motivo del rechazo:</i> ', coalesce(item()?['ComentarioRechazado'], 'Sin motivo re...[+24]
+  - Obtener_archivos_repositorio [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "GET", "parameters/uri": "_api/web/lists(guid'd0f1b4ee-a9ec-4044-83d3-edec01daae65')/items?$select=ID,FileLeafRef,FileRef,FileDirRef,FSObjType,editcreate,ImgPDF,ComentariosImagenId,Modified&$filter=ProyIDId eq @{triggerBody()?['ID']}&$top=5000", "parameters/headers": {"Accept": "application/json;odata=nometadata"}}
+  - Filtrar_carpeta_proyecto [Query]
+      inputs: {"from": "@coalesce(body('Obtener_archivos_repositorio')?['value'], json('[]'))", "where": "@and(equals(string(item()?['FSObjType']), '1'), endsWith(toLower(coalesce(item()?['FileDirRef'], '')), '/oppsrepositorio'))"}
+  - Ruta_carpeta_proyecto [Compose]
+      inputs: @if(empty(body('Filtrar_carpeta_proyecto')), concat('/sites/OPPS/OPPSrepositorio/', coalesce(body('Obtener_proyecto')?['No'], '')), first(body('Filtrar_carpeta_proyecto'))?['FileRef'])
+  - Filtrar_originales [Query]
+      inputs: {"from": "@coalesce(body('Obtener_archivos_repositorio')?['value'], json('[]'))", "where": "@and(equals(string(item()?['FSObjType']), '0'), equals(toLower(coalesce(item()?['FileDirRef'], '')), toLower(outputs('Ruta_carpeta_proyecto'))), equals(toLower(coalesce(item()?['editcreate'], '')), 'create'), or(equals(toUpper(coalesce(item()?['ImgPDF'], '')), 'IMG'), equals(toUpper(coalesce(item()?['ImgPDF'], '')), 'PDF'), endsWith(toLower(coalesce(item()?['FileLeafRef'], '')), '.pdf')))"}
+  - Filtrar_SVG [Query]
+      inputs: {"from": "@coalesce(body('Obtener_archivos_repositorio')?['value'], json('[]'))", "where": "@and(equals(string(item()?['FSObjType']), '0'), endsWith(toLower(coalesce(item()?['FileLeafRef'], '')), '.svg'))"}
+  - Es_etapa_inicial [Compose]
+      inputs: @or(equals(triggerBody()?['Estado']?['Value'], 'Pendiente por asignar especialista'), equals(triggerBody()?['Estado']?['Value'], 'En revisión'))
+  - Archivos_a_guardar [Compose]
+      inputs: @if(outputs('Es_etapa_inicial'), body('Filtrar_originales'), body('Filtrar_SVG'))
+  - Datos_registro_trazabilidad [Compose]
+      inputs: {"Title": "@coalesce(body('Obtener_proyecto')?['No'], triggerBody()?['No'])", "ProyectoID": "@triggerBody()?['ID']", "Descripcion": "@body('Obtener_proyecto')?['Descripcion']", "Estado": "@triggerBody()?['Estado']?['Value']", "ConceptualFinal": "@body('Obtener_proyecto')?['ConceptualFinal']", "Seguimiento": "@body('Obtener_proyecto')?['Seguimiento']", "SupervisorOPPS": "@body('Obtener_proyecto')?['Supervisor_OPPS']?['Email']", "EncargadoOPPS": "@join(body('Select_EncargadosOPPS'), '; ')", "EncargadoINI": "@body('Obtener_proyecto')?['Encargado_INI']?['Email']", "RecibidoOPPS": "@body('Obtener_p...[+1007]
+  - Crear_registro_trazabilidad [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items", "parameters/headers": {"Accept": "application/json;odata=nometadata", "Content-Type": "application/json;odata=nometadata"}, "parameters/body": "@string(outputs('Datos_registro_trazabilidad'))"}
+  - Para_cada_archivo [Foreach]
+      runtimeConfiguration: {"concurrency": {"repetitions": 1}}
+    - Obtener_contenido_archivo [OpenApiConnection:GetFileContentByPath @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "path": "@substring(items('Para_cada_archivo')?['FileRef'], length('/sites/OPPS'))", "inferContentType": true}
+    - Agregar_adjunto [OpenApiConnection:CreateAttachment @shared_sharepointonline]
+        params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "table": "OPP-S trazabilidad", "itemId": "@outputs('Crear_registro_trazabilidad')?['body/Id']", "displayName": "@concat(items('Para_cada_archivo')?['ID'], '_', items('Para_cada_archivo')?['FileLeafRef'])", "body": "@body('Obtener_contenido_archivo')"}
+    - Filtrar_comentario_archivo [Query]
+        inputs: {"from": "@coalesce(body('Obtener_comentarios')?['value'], json('[]'))", "where": "@equals(item()?['ID'], items('Para_cada_archivo')?['ComentariosImagenId'])"}
+    - Agregar_a_varAdjuntos [AppendToArrayVariable]
+        inputs: {"name": "varAdjuntos", "value": {"Nombre": "@items('Para_cada_archivo')?['FileLeafRef']", "Adjunto": "@concat(items('Para_cada_archivo')?['ID'], '_', items('Para_cada_archivo')?['FileLeafRef'])", "Ruta": "@items('Para_cada_archivo')?['FileRef']", "Extension": "@toLower(last(split(items('Para_cada_archivo')?['FileLeafRef'], '.')))", "Tipo": "@if(endsWith(toLower(items('Para_cada_archivo')?['FileLeafRef']), '.svg'), 'SVG', coalesce(items('Para_cada_archivo')?['ImgPDF'], ''))", "IdRepositorio": "@items('Para_cada_archivo')?['ID']", "ModificadoRepositorio": "@items('Para_cada_archivo')?['Modified...[+589]
+  - Datos_adjuntos_registro [Compose]
+      inputs: {"AdjuntosJSON": "@string(variables('varAdjuntos'))", "CantidadAdjuntos": "@length(variables('varAdjuntos'))"}
+  - Actualizar_adjuntos_registro [OpenApiConnection:HttpRequest @shared_sharepointonline]
+      params: {"dataset": "https://pancanal.sharepoint.com/sites/OPPS", "parameters/method": "POST", "parameters/uri": "_api/web/lists/getbytitle('OPP-S trazabilidad')/items(@{outputs('Crear_registro_trazabilidad')?['body/Id']})", "parameters/headers": {"Accept": "application/json;odata=nometadata", "Content-Type": "application/json;odata=nometadata", "IF-MATCH": "*", "X-HTTP-Method": "MERGE"}, "parameters/body": "@string(outputs('Datos_adjuntos_registro'))"}
+  [else]

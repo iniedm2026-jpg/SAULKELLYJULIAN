@@ -1,0 +1,14 @@
+CountRows(MatchAll("<rect a='1'/></g>", "<(?<t>[a-z/]+)(?<a>[^>]*)>"))
+CountRows(MatchAll("<rect a='1'/></g>", "<(?<t>[a-z\/]+)(?<a>[^>]*)>"))
+CountRows(MatchAll("<rect a='1'/></g>", "<(?<t>/?[a-z]+)(?<a>[^>]*)>"))
+Match(" fill='#FFF'", " fill='(?<v>[^']*)'").v
+Match(" fill='#FFF'", " fill='(?<v>[^\']*)'").v
+Match(" fill='#FFF'", " fill='(?<v>[#0-9A-Za-z.\-]*)'").v
+CountRows(MatchAll("<text a='1'>Hola</text>", "<(?<t>/?[a-z]+)(?<a>[^>]*)>(?:(?<c>[^<]*)</text>)?"))
+CountRows(MatchAll("ab%3Ccd", "%[0-9A-Fa-f]{2}|[^%]+"))
+Match("data:image/svg+xml;utf8,%3Csvg%20w%3D%2712%27", "^data:image/svg\+xml;utf8,%3Csvg%20w%3D%27(?<w>[0-9]+)%27").w
+Match("transform='translate(1.5,-2) rotate(30)'", "transform='translate\((?<x>[-0-9.]+),(?<y>[-0-9.]+)\) rotate\((?<r>[-0-9.]+)\)'").r
+Match("transform='translate(1.5,-2) rotate(30)'", "transform='translate\((?<x>[0-9.\-]+),(?<y>[0-9.\-]+)\) rotate\((?<r>[0-9.\-]+)\)'").r
+Match(" width='12' height='3'", " width='(?<w>[0-9.]+)' height='(?<h>[0-9.]+)'").h
+Match("<svg xmlns='http://www.w3.org/2000/svg' width='5' viewBox='-3 0 1 1'>", "^<svg xmlns='http://www\.w3\.org/2000/svg' width='(?<w>[0-9]+)' viewBox='(?<x>-?[0-9]+) ").x
+Match("<image id='opps-t12' x='1' xlink:href='data:x'/>", "<image id='opps-t(?<tid>[0-9]+)'[^>]*xlink:href='(?<u>[^']*)'").u

@@ -1,0 +1,77 @@
+- scrTrazabilidad [Screen]
+    OnVisible: =Refresh('OPP-S trazabilidad'); Reset(cmbEstadoTraza); Reset(dpFechaTraza);
+  - ctnRaizTraza [GroupContainer@1.5.0/AutoLayout]
+    - ctnHeaderTraza [GroupContainer@1.5.0/AutoLayout]
+      - HeaderTraza [Header@0.0.44]
+    - ctnBarraTraza [GroupContainer@1.5.0/AutoLayout]
+      - btnVolverTraza [Classic/Button@2.2.0]
+          OnSelect: =Set(varProyTraza, Blank()); Navigate(scrInicio, ScreenTransition.None)
+          Text: ="Volver al inicio"
+      - lblResumenTraza [Label@2.5.1]
+          Text: ="Proyecto: " & varProyTraza.No & " | Estado actual: " & varProyTraza.Estado.Value & " | Registros de trazabilidad: " & CountRows(galRegistrosTraza.AllItems)
+      - cmbEstadoTraza [ModernCombobox@1.1.2]
+          Items: =Choices(OPPSproyectos.Estado)
+      - dpFechaTraza [ModernDatePicker@1.0.2]
+      - btnLimpiarTraza [Classic/Button@2.2.0]
+          OnSelect: =Reset(cmbEstadoTraza); Reset(dpFechaTraza); Refresh('OPP-S trazabilidad')
+          Text: ="Limpiar filtros"
+    - ctnCuerpoTraza [GroupContainer@1.5.0/AutoLayout]
+      - ctnListaTraza [GroupContainer@1.5.0/AutoLayout]
+        - lblListaTitTraza [Label@2.5.1]
+            Text: ="Historial de cambios de estado"
+        - galRegistrosTraza [Gallery@2.15.0/BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0]
+            Items: =SortByColumns( Filter( 'OPP-S trazabilidad', ProyectoID = varProyTraza.ID && ( IsBlank(cmbEstadoTraza.Selected.Value) || Estado = cmbEstadoTraza.Selected.Value ) && ( IsBlank(dpFechaTraza.SelectedDate) || FechaCambioTexto = Text(dpFechaTraza.SelectedDate, "yyyy-mm-dd") ) ), "FechaCambio", SortOrder.Descending )
+          - rectSelRegTraza [Rectangle@2.3.0]
+              OnSelect: =Select(Parent)
+              Visible: =ThisItem.IsSelected
+          - lblEstadoRegTraza [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =ThisItem.Estado
+          - lblFechaRegTraza [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: ="Fecha: " & ThisItem.FechaHoraCambioTexto
+          - lblConteoRegTraza [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =Coalesce(ThisItem.CantidadAdjuntos, 0) & " adjuntos · " & Coalesce(ThisItem.CantidadComentarios, 0) & " comentarios" & If( Coalesce(ThisItem.CantidadRechazados, 0) > 0, " · " & ThisItem.CantidadRechazados & " rechazados …[+7]
+          - sepRegTraza [Rectangle@2.3.0]
+        - lblSinRegistrosTraza [Label@2.5.1]
+            Visible: =CountRows(galRegistrosTraza.AllItems) = 0
+            Text: ="No hay registros de trazabilidad para este proyecto con los filtros seleccionados."
+      - ctnDetalleTraza [GroupContainer@1.5.0/AutoLayout]
+          Visible: =!IsBlank(galRegistrosTraza.Selected.ID)
+        - lblDetalleTitTraza [Label@2.5.1]
+            Text: ="Estado: " & galRegistrosTraza.Selected.Estado & " · Registrado el " & galRegistrosTraza.Selected.FechaHoraCambioTexto
+        - htmlDatosTraza [HtmlViewer@2.1.0]
+            HtmlText: =With( {r: galRegistrosTraza.Selected}, "<table style='width:100%;border-collapse:collapse;font-family:Segoe UI;font-size:13px;'>" & Concat( Table( {k: "No. de proyecto", v: r.Title}, {k: "Descripción", v: r.Descripcion} …[+914]
+        - lblInfTitTraza [Label@2.5.1]
+            Text: ="Informe(s) enviado(s) en este paso"
+        - htmlInfTraza [HtmlViewer@2.1.0]
+            HtmlText: =// Informes (edición, corrección o revisión) que el flujo del paso guardó en este registro. With( { jInf: Filter( ForAll( Table(ParseJSON(Coalesce(galRegistrosTraza.Selected.AdjuntosJSON, "[]"))) As r, { Adjunto: Text(r …[+805]
+        - lblAdjTitTraza [Label@2.5.1]
+            Text: ="Adjuntos guardados (" & Coalesce(galRegistrosTraza.Selected.TipoAdjuntos, "—") & "): " & CountRows(galAdjTraza.AllItems) & " · Haga click en un adjunto para abrirlo."
+        - lblSinAdjTraza [Label@2.5.1]
+            Visible: =CountRows(galAdjTraza.AllItems) = 0
+            Text: ="Este registro no tiene adjuntos."
+        - galAdjTraza [Gallery@2.15.0/BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0]
+            OnSelect: =Launch(ThisItem.AbsoluteUri)
+            Items: =With( { jAdj: ForAll( Table(ParseJSON(Coalesce(galRegistrosTraza.Selected.AdjuntosJSON, "[]"))) As r, { Adjunto: Text(r.Value.Adjunto), Nombre: Text(r.Value.Nombre), Tipo: Text(r.Value.Tipo), Comentario: Text(r.Value.Comentario), AprobadoRechazado: Text(r.Value.AprobadoRechazado), ComentarioRechazado: Text(r.Value.ComentarioRechazado) } ) }, AddColumns( Filter( galRegistrosTraza.Selected.Attachments, !StartsWith(LookUp(jAdj, Adjunto = DisplayName).Tipo, "Informe") ), NombreOriginal, Coalesce(LookUp(jAdj, Adjunto = DisplayName).Nombre, DisplayName), Comentario, LookUp(jAdj, Adjunto = DisplayName).Comentario, AprobadoRechazado, LookUp(jAdj, Adjunto = DisplayName).AprobadoRechazado, ComentarioRechazado, LookUp(jAdj, Adjunto = DisplayName).ComentarioRechazado ) )
+          - imgAdjTraza [Image@2.2.3]
+              OnSelect: =Select(Parent)
+              Image: =If( Lower(Last(Split(ThisItem.DisplayName, ".")).Value) = "pdf", pdf, ThisItem.AbsoluteUri )
+          - lblNombreAdjTraza [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =ThisItem.NombreOriginal
+          - lblEstadoAdjTraza [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =Switch( ThisItem.AprobadoRechazado, "Aprobar", "Comentario aprobado", "Rechazar", "Comentario rechazado", "" )
+          - lblComentarioAdjTraza [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =PlainText(Coalesce(ThisItem.Comentario, "")) & If( IsBlank(ThisItem.ComentarioRechazado), "", " | Rechazo: " & PlainText(ThisItem.ComentarioRechazado) )
+        - lblComTitTraza [Label@2.5.1]
+            Text: ="Comentarios (" & Coalesce(galRegistrosTraza.Selected.CantidadComentarios, 0) & ")"
+        - htmlComentariosTraza [HtmlViewer@2.1.0]
+            HtmlText: =Coalesce( galRegistrosTraza.Selected.Comentarios, "<i>Sin comentarios registrados al momento de este cambio de estado.</i>" )
+        - lblRechTitTraza [Label@2.5.1]
+            Text: ="Comentarios rechazados (" & Coalesce(galRegistrosTraza.Selected.CantidadRechazados, 0) & ")"
+        - htmlRechazadosTraza [HtmlViewer@2.1.0]
+            HtmlText: =Coalesce( galRegistrosTraza.Selected.ComentariosRechazados, "<i>Sin comentarios rechazados al momento de este cambio de estado.</i>" )

@@ -1,0 +1,57 @@
+== srcCrear
+  ctnRaizCrear [GroupContainer@1.5.0] 
+    HeaderContainerCrear [GroupContainer@1.5.0] 
+      HeaderCrear [Header@0.0.44] 
+    ctnBarraCrear [GroupContainer@1.5.0] 
+      Icon2 [Classic/Icon@2.5.0] OnSelect: =Navigate(scrInicio); Set(varTimerStart,false); | Icon: =Icon.BackArrow
+      lblTituloCrear [Label@2.5.1] Text: ="Creación de un nuevo proyecto"
+      icoActualizarCrear [Classic/Icon@2.5.0] Visible: =false | OnSelect: =Refresh(OPPSencargados); Refresh(OPPSproyectos); Set(varEditarRechazado,false); Set(varIDproySeleccionado,Blank()); Set(verContainerComentarios,false); Clear(c… | Icon: =Icon.Reload | Tooltip: ="Volver a leer OPPSproyectos y OPPSencargados"
+      btnLimpiarCrear [Classic/Button@2.2.0] Text: ="Limpiar" | OnSelect: =Reset(TextInput1); Reset(TextInput1_1); Reset(ComboBox1); Reset(ComboBox1_1); Reset(ComboBox1_2); Reset(DatePicker1); ResetForm(Form1); NewForm(Form1); Set(gbl… | Tooltip: ="Vaciar el formulario sin guardar"
+      btnGuardarCrear [Classic/Button@2.2.0] Text: ="Crear planta" | OnSelect: =With( { // Días hasta la fecha elegida, calculados al momento (no dependen de OnChange). wDias: DateDiff(Today(), DatePicker1.SelectedDate, TimeUnit.Days) }, I… | Tooltip: ="Crea el elemento en OPPSproyectos con sus adjuntos"
+      Tutorial_1 [Classic/Icon@2.5.0] Icon: =Icon.Information
+    ctnCuerpoCrear [GroupContainer@1.5.0] 
+      Container1 [GroupContainer@1.5.0] Visible: =If(ctnEncargadoCrear.Visible=true,false,true)
+        lblFormTitCrear [Label@2.5.1] Text: ="1. Datos de la planta y documentos adjuntos"
+        TextInput1 [ModernTextInput@1.1.2] 
+        TextInput1_1 [ModernTextInput@1.1.2] 
+        DatePicker1 [ModernDatePicker@1.0.2] 
+        Label1 [Label@2.5.1] Text: =With( {wDias: DateDiff(Today(), DatePicker1.SelectedDate, TimeUnit.Days)}, If( IsBlank(DatePicker1.SelectedDate), "No ha seleccionado una fecha de vencimiento.…
+        lblAyudaFechaCrear [Label@2.5.1] Text: ="Plazo máximo: 3 semanas (21 días); mínimo: 5 días. Elija entre el " & Text(DateAdd(Today(), 5, TimeUnit.Days), "dd/mm/yyyy") & " y el " & Text(DateAdd(Today()…
+        Label1_1 [Label@2.5.1] Text: ="Días faltantes hasta la fecha de vencimiento."
+        Label1_2 [Label@2.5.1] Text: ="Fecha de vencimiento (máximo 3 semanas)."
+        Label1_3 [Label@2.5.1] Text: ="Descripción"
+        Label1_4 [Label@2.5.1] Text: ="Encargado por parte de INI."
+        Label1_5 [Label@2.5.1] Text: ="Supervisor encargado por parte de OPPS."
+        Label1_6 [Label@2.5.1] Text: ="Nombre."
+        lblFormTitCrear_1 [Label@2.5.1] Text: ="2. Vista previa de documentos adjuntos"
+        ComboBox1 [Classic/ComboBox@2.4.0] Items: =AddColumns( Filter( OPPSencargados, Seccion.Value = "OPPS" ), NombreSupervisorOPPS, Encargado.DisplayName )
+        ComboBox1_1 [Classic/ComboBox@2.4.0] Items: =AddColumns( Filter( OPPSencargados, Seccion.Value = "INI" ), NombreEncargadoINI,Encargado.DisplayName )
+        Label1_7 [Label@2.5.1] Text: ="Tipo de diseño."
+        ComboBox1_2 [Classic/ComboBox@2.4.0] Items: =Table( {Value: "Diseño conceptual"}, {Value: "Diseño final ACP"}, {Value: "Diseño final contratista"} )
+        Form1 [Form@2.4.4] 
+          Attachments_DataCard1 [TypedDataCard@1.0.7] 
+            DataCardKey11 [Label@2.5.1] Text: =" Archivos adjuntos"
+            DataCardValue912 [Attachments@2.3.0] Items: =Parent.Default | Tooltip: =Parent.DisplayName
+            ErrorMessage11 [Label@2.5.1] Text: =Parent.Error | Visible: =Parent.DisplayMode=DisplayMode.Edit
+            StarVisible11 [Label@2.5.1] Text: ="*" | Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+        Gallery4 [Gallery@2.15.0] Items: =DataCardValue912.Attachments
+          Image5 [Image@2.2.3] OnSelect: =Select(Parent)
+          Title1 [Label@2.5.1] Text: =ThisItem.Name | OnSelect: =Select(Parent)
+          Rectangle1 [Rectangle@2.3.0] OnSelect: =Select(Parent)
+  Rectangle5_1 [Rectangle@2.3.0] Visible: =crearPlanta
+  ctnEncargadoCrear [GroupContainer@1.5.0] Visible: =crearPlanta
+    lblEncTitCrear [Label@2.5.1] Text: ="1. Supervisor encargado"
+    lblEncAyudaCrear [Label@2.5.1] Text: ="¿Cuál es el usuario principal encargado/responsable de la revisión de esta planta arquitectónica?."
+    cmbPersonaNueva [Classic/ComboBox@2.4.0] Items: =AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), SupervisorOPPS, First( Split(Lower(Mail), "@") ).Value ) | Tooltip: ="Directorio de Office 365"
+    cmbSeccionNueva [Classic/ComboBox@2.4.0] Items: =Choices([@OPPSencargados].Seccion) | Tooltip: ="Sección a la que pertenece"
+    btnCrearEncargado [Classic/Button@2.2.0] Text: ="Crear encargado" | OnSelect: =Set( varIDOPPSINI, OPPScreateSupEncargados.Run( cmbPersonaNueva.Selected.Mail, Lower(User().Email) ) ); Notify("Se ha creado con éxito el Supervisor de OPPS en… | Tooltip: ="Añade la persona a la lista OPPSencargados"
+    lblEncResumenCrear [Label@2.5.1] Text: ="Correo del colaborador elegido: " & Coalesce(Lower(cmbPersonaNueva.Selected.Mail), "ninguno") 
+  Label2 [Label@2.5.1] Text: ="Actualmente no se encuentran archivos adjuntos. Ingrese todos los documentos relacionados a su planta arquitectónica." | Visible: =If(ctnEncargadoCrear.Visible=true,false,If( IsEmpty(Gallery4.AllItems),true),true) | OnSelect: =
+  Timer1 [Timer@2.1.0] Visible: =false
+  Rectangle5 [Rectangle@2.3.0] Visible: =crearOtraPlanta
+  ctnNuevoCrear [GroupContainer@1.5.0] Visible: =crearOtraPlanta
+    lblEncTitCrear_2 [Label@2.5.1] Text: ="1.1. Registrar un nuevo registro."
+    lblEncAyudaCrear_2 [Label@2.5.1] Text: ="Su planta arquitectónica fue añadida con éxito. ¿Desea añadir una nueva planta arquitectónica?"
+    btnCrearNueva [Classic/Button@2.2.0] Text: ="Crear nuevo" | OnSelect: =Set(crearOtraPlanta,false); Set(crearPlanta,true); Set( varRespFolder,Blank()); //Borrar todos los valores del formulario de creación. Set(crearOtraPlanta, fal… | Tooltip: ="Añade la persona a la lista OPPSencargados"
+    btnNoCrearNueva [Classic/Button@2.2.0] Text: ="Volver a la vista general" | OnSelect: =Set(crearOtraPlanta,false); Set( varRespFolder,Blank()); Navigate(scrInicio,ScreenTransition.Fade); Set(crearOtraPlanta, false); Set(crearPlanta, false); // OJ… | Tooltip: ="Añade la persona a la lista OPPSencargados"
+  Label6 [Label@2.5.1] Text: ="Guardando su registro. El supervisor encargado será notificado." | Visible: =verLoading 

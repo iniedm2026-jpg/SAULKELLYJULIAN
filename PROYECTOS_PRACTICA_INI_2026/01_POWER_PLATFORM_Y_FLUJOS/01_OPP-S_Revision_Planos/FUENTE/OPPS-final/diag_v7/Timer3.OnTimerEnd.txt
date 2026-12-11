@@ -1,0 +1,839 @@
+=// 0) Objetos de una edición anterior (28/10). Un SVG guardado por este editor trae dibujados sus trazos del
+//    lápiz, formas, símbolos y leyenda: se recuperan como objetos (se eligen, mueven, cambian y eliminan en
+//    '2. Ajuste fino') y se quitan del fondo, para que no queden pegados ni repetidos. Si algo del dibujo no
+//    se reconoce, esa parte queda como imagen, igual que antes. El lienzo toma el tamaño del archivo.
+Clear(colRecup);
+Set(gblRecupera, false);
+Set(gblRecOk2, false);
+If(
+    gblFondoEsSvg,
+    With(
+        { hd: Match(gblBase64, "^<svg xmlns='http://www\.w3\.org/2000/svg' xmlns:xlink='http://www\.w3\.org/1999/xlink' width='(?<w>[0-9]+)' height='(?<h>[0-9]+)' viewBox='(?<x>-?[0-9]+) (?<y>-?[0-9]+) [0-9]+ [0-9]+'>") },
+        If(
+            !IsBlank(hd),
+            With(
+                {
+                    w0: Value(hd.w, "en-US"),
+                    h0: Value(hd.h, "en-US"),
+                    vx0: Value(hd.x, "en-US"),
+                    vy0: Value(hd.y, "en-US")
+                },
+                // a) Copia en <metadata> (archivos guardados desde el 28/10). Los trazos traen su imagen en el dibujo
+                //    (<image id='opps-t...'>), no en la copia.
+                With(
+                    { a: Find("<!--opps-formas-->", gblBase64), z: Find("<!--/opps-formas-->", gblBase64) },
+                    If(
+                        !IsBlank(a) && !IsBlank(z) && z > a,
+                        With(
+                            { m: Mid(gblBase64, a, z - a) },
+                            With(
+                                { mi: Find("<metadata id='opps-formas'>", m), mk: Find("</metadata>", m) },
+                                With(
+                                    {
+                                        d: IfError(
+                                            ParseJSON(
+                                                If(
+                                                    !IsBlank(mi) && !IsBlank(mk) && mk > mi,
+                                                    Substitute(
+                                                        Substitute(
+                                                            Substitute(
+                                                                Mid(m, mi + Len("<metadata id='opps-formas'>"), mk - mi - Len("<metadata id='opps-formas'>")),
+                                                                "&lt;", "<"
+                                                            ),
+                                                            "&gt;", ">"
+                                                        ),
+                                                        "&amp;", "&"
+                                                    ),
+                                                    "{}"
+                                                )
+                                            ),
+                                            ParseJSON("{}")
+                                        )
+                                    },
+                                    If(
+                                        IfError(Value(d.rw), 0) > 0,
+                                        IfError(
+                                            With(
+                                                {
+                                                    imgs: MatchAll(m, "<image id='opps-t(?<tid>[0-9]+)'[^>]*xlink:href='(?<u>[^']*)'"),
+                                                    fs: Table(d.f)
+                                                },
+                                                Collect(
+                                                    colRecup,
+                                                    ForAll(
+                                                        Sequence(CountRows(fs)),
+                                                        With(
+                                                            { r: Index(fs, ThisRecord.Value).Value, o: ThisRecord.Value },
+                                                            With(
+                                                                { tp: Text(r.Tipo), id: Value(r.Id), cl: Text(r.Color) },
+                                                                {
+                                                                    Clase: Switch(tp, "trazo", 0, "leyenda", 2, 1),
+                                                                    Nivel: 3,
+                                                                    // Desde la copia v2 se dibuja por Id; antes, en el orden de la lista.
+                                                                    Orden: If(IfError(Value(d.v), 1) >= 2, id, o),
+                                                                    Tipo: tp,
+                                                                    X: Value(r.X) - vx0,
+                                                                    Y: Value(r.Y) - vy0,
+                                                                    W: Value(r.W),
+                                                                    H: Value(r.H),
+                                                                    Color: If(tp = "camaraI" && Upper(cl) in ["#00EEFF"], "#D13438", cl),
+                                                                    Grosor: Value(r.Grosor),
+                                                                    Opacidad: Value(r.Opacidad),
+                                                                    Texto: If(tp = "trazo", LookUp(imgs, Value(tid) = id).u, Text(r.Texto)),
+                                                                    Num: Value(r.Num),
+                                                                    Tam: Value(r.Tam),
+                                                                    Ang: Value(r.Ang),
+                                                                    Filas: 0
+                                                                }
+                                                            )
+                                                        )
+                                                    )
+                                                )
+                                            );
+                                            Set(gblVerLeyenda, Coalesce(Boolean(d.ley), true));
+                                            Set(gblLeyEsquina, Coalesce(Text(d.esq), gblLeyEsquina));
+                                            Set(gblLeyTam, Coalesce(Value(d.tam), gblLeyTam));
+                                            Set(gblBase64, Left(gblBase64, a - 1) & Mid(gblBase64, z + Len("<!--/opps-formas-->")));
+                                            Set(gblRecupera, true),
+                                            Clear(colRecup);
+                                            Set(gblRecupera, false)
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                // b) Lo dibujado después de la imagen de fondo (archivos guardados antes del 28/10; trazos de los del 28/10
+                //    por la mañana).
+                With(
+                    { p1: Find("<image ", gblBase64) },
+                    If(
+                        !IsBlank(p1) && EndsWith(gblBase64, "</svg>"),
+                        With(
+                            { p2: Find("'/>", gblBase64, p1) },
+                            If(
+                                !IsBlank(p2),
+                                With(
+                                    { T: Mid(gblBase64, p2 + 3, Len(gblBase64) - p2 - 8), kq: 1, tx: -vx0, ty: -vy0 },
+                                    With(
+                                        { els: MatchAll(T, "<(?<t>/?[a-z]+)(?<a>[^>]*)>(?<c>[^<]*)") },
+                                        With(
+                                            {
+                                                fe: ForAll(
+                                                    Sequence(CountRows(els)),
+                                                    With(
+                                                        { e: Index(els, ThisRecord.Value), i: ThisRecord.Value },
+                                                        { i: i, t: e.t, a: e.a, c: e.c, lg: Len(e.FullMatch), k: Switch(
+                                                            e.t,
+                                                            "image", If(!IsBlank(Find("preserveAspectRatio='none'", e.a)), "img", "?"),
+                                                            "rect", If(
+                                                                !IsBlank(Find(" rx='", e.a)), "rleg",
+                                                                !IsBlank(Find(" fill='none'", e.a)), "rbox",
+                                                                !IsBlank(Find(" stroke='#000000'", e.a)), "rsym",
+                                                                "?"
+                                                            ),
+                                                            "ellipse", "ell",
+                                                            "line", "line",
+                                                            "polygon", If(
+                                                                !IsBlank(Find("scale(", e.a)), "phead",
+                                                                !IsBlank(Find("transform='translate(", e.a)), "ptri",
+                                                                CountRows(Split(Match(e.a, " points='(?<v>[^']*)'").v, " ")) = 10, "pstar",
+                                                                "picon"
+                                                            ),
+                                                            "circle", If(
+                                                                !IsBlank(Find(" fill='none'", e.a)), If(!IsBlank(Find(" stroke='#000000'", e.a)), "cblk", "cring"),
+                                                                !IsBlank(Find(" stroke='#FFFFFF'", e.a)), "cnum",
+                                                                "csym"
+                                                            ),
+                                                            "text", If(!IsBlank(Find("text-anchor='middle'", e.a)), "tmid", "ttxt"),
+                                                            "g", "g",
+                                                            "/g", "/g",
+                                                            "/text", "/text",
+                                                            "?"
+                                                        ) }
+                                                    )
+                                                )
+                                            },
+                                            With(
+                                                { ls: Coalesce(First(Filter(fe, k in ["g", "rleg"])).i, CountRows(fe) + 1) },
+                                                With(
+                                                    {
+                                                        // Filas de la leyenda: el ícono va justo antes del nombre.
+                                                        filasLey: ForAll(
+                                                            Filter(fe, i > ls && k = "ttxt"),
+                                                            With(
+                                                                { ic: Index(fe, ThisRecord.i - 1), nmx: ThisRecord.c },
+                                                                { itag: ic.t, icol: Upper(Match(ic.a, " fill='(?<v>[^']*)'").v), nm: nmx }
+                                                            )
+                                                        )
+                                                    },
+                                                    With(
+                                                        {
+                                                            rs: ForAll(
+                                                                Filter(fe, i < ls),
+                                                                With(
+                                                                    {
+                                                                        e: ThisRecord,
+                                                                        p1: If(ThisRecord.i > 1, Index(fe, ThisRecord.i - 1)),
+                                                                        p2: If(ThisRecord.i > 2, Index(fe, ThisRecord.i - 2)),
+                                                                        n1: If(ThisRecord.i < CountRows(fe), Index(fe, ThisRecord.i + 1)),
+                                                                        n2: If(ThisRecord.i < CountRows(fe) - 1, Index(fe, ThisRecord.i + 2))
+                                                                    },
+                                                                    With(
+                                                                        { tipo: Switch(
+                                                                                e.k,
+                                                                                // Un trazo sin imagen (los guardaba así el editor de septiembre) no se recupera.
+                                                                                "img", If(IsBlank(Match(e.a, " xlink:href='(?<v>[^']*)'").v), "", "trazo"),
+                                                                                "rbox", "rect",
+                                                                                "rsym", If(
+                                                                                    n1.k = "tmid" && n1.c = "B",
+                                                                                    "biometrico",
+                                                                                    With(
+                                                                                        { cc: Upper(Match(e.a, " fill='(?<v>[^']*)'").v) },
+                                                                                        Switch(
+                                                                                            cc,
+                                                                                            "#22B14C", "contacto", "#FFD700", "lector",
+                                                                                            With(
+                                                                                                { ln: LookUp(filasLey, itag = "rect" && icol = cc).nm },
+                                                                                                If(!IsBlank(Find("Contacto", ln)), "contacto", "lector")
+                                                                                            )
+                                                                                        )
+                                                                                    )
+                                                                                ),
+                                                                                "ell", "ellipse",
+                                                                                "line", If(n1.k = "phead", "arrow", "line"),
+                                                                                "phead", If(p1.k = "line", "", "?"),
+                                                                                "ptri", With(
+                                                                                    { cc: Upper(Match(e.a, " fill='(?<v>[^']*)'").v) },
+                                                                                    Switch(
+                                                                                        cc,
+                                                                                        "#00EEFF", "camaraI", "#D13438", "camara",
+                                                                                        With(
+                                                                                            { ln: LookUp(filasLey, itag = "polygon" && icol = cc).nm },
+                                                                                            If(!IsBlank(Find("PTZ", ln)) || !IsBlank(Find("Interior", ln)), "camaraI", "camara")
+                                                                                        )
+                                                                                    )
+                                                                                ),
+                                                                                "pstar", "sirena",
+                                                                                "cnum", If(n1.k = "tmid", "number", "?"),
+                                                                                "cring", If(n1.k = "cblk" && n2.k = "cblk", "presencia", "?"),
+                                                                                "cblk", If(p1.k = "cring" || (p1.k = "cblk" && p2.k = "cring"), "", "?"),
+                                                                                "csym", "teclado",
+                                                                                "tmid", If(p1.k = "cnum" || (p1.k = "rsym" && e.c = "B"), "", "?"),
+                                                                                "ttxt", "text",
+                                                                                "/text", "",
+                                                                                "?"
+                                                                            ) },
+                                                                        Switch(
+                                                                            tipo,
+
+                                                                            "trazo",
+                                                                            { Clase: 0, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: "", Grosor: 0, Opacidad: If(IsBlank(Match(e.a, " opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Match(e.a, " xlink:href='(?<v>[^']*)'").v, Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "rect",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "lector",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US") / 2), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US") / 2), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "contacto",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US") / 2), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US") / 2), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "biometrico",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US") / 2), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US") / 2), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "ellipse",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " rx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " ry='(?<v>[^']*)'").v, "en-US")), W: kq * (2 * Value(Match(e.a, " rx='(?<v>[^']*)'").v, "en-US")), H: kq * (2 * Value(Match(e.a, " ry='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "line",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " x2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " y2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "arrow",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " x2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " y2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "camara",
+                                                                            With(
+                                                                                {
+                                                                                    tr: Match(e.a, "transform='translate\((?<x>[0-9.\-]+),(?<y>[0-9.\-]+)\) rotate\((?<r>[0-9.\-]+)\)'"),
+                                                                                    pts: Split(Match(e.a, " points='(?<v>[^']*)'").v, " ")
+                                                                                },
+                                                                                { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(tr.x, "en-US")), Y: ty + kq * (Value(tr.y, "en-US")), W: kq * (2 * Value(First(Split(Index(pts, 2).Value, ",")).Value, "en-US")), H: kq * (-2 * Value(Last(Split(First(pts).Value, ",")).Value, "en-US")), Color: If(tipo = "camaraI" && Upper(Match(e.a, " fill='(?<v>[^']*)'").v) in ["#00EEFF"], "#D13438", Match(e.a, " fill='(?<v>[^']*)'").v), Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: Value(tr.r, "en-US"), Filas: 0 }
+                                                                            ),
+
+                                                                            "camaraI",
+                                                                            With(
+                                                                                {
+                                                                                    tr: Match(e.a, "transform='translate\((?<x>[0-9.\-]+),(?<y>[0-9.\-]+)\) rotate\((?<r>[0-9.\-]+)\)'"),
+                                                                                    pts: Split(Match(e.a, " points='(?<v>[^']*)'").v, " ")
+                                                                                },
+                                                                                { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(tr.x, "en-US")), Y: ty + kq * (Value(tr.y, "en-US")), W: kq * (2 * Value(First(Split(Index(pts, 2).Value, ",")).Value, "en-US")), H: kq * (-2 * Value(Last(Split(First(pts).Value, ",")).Value, "en-US")), Color: If(tipo = "camaraI" && Upper(Match(e.a, " fill='(?<v>[^']*)'").v) in ["#00EEFF"], "#D13438", Match(e.a, " fill='(?<v>[^']*)'").v), Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: Value(tr.r, "en-US"), Filas: 0 }
+                                                                            ),
+
+                                                                            "sirena",
+                                                                            With(
+                                                                                {
+                                                                                    ps: ForAll(
+                                                                                        Split(Match(e.a, " points='(?<v>[^']*)'").v, " "),
+                                                                                        {
+                                                                                            px: Value(First(Split(ThisRecord.Value, ",")).Value, "en-US"),
+                                                                                            py: Value(Last(Split(ThisRecord.Value, ",")).Value, "en-US")
+                                                                                        }
+                                                                                    )
+                                                                                },
+                                                                                With(
+                                                                                    { mx: Average(ps, px), my: Average(ps, py), p0: First(ps) },
+                                                                                    { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (mx), Y: ty + kq * (my), W: kq * (2 * Sqrt(Power(p0.px - mx, 2) + Power(p0.py - my, 2))), H: kq * (2 * Sqrt(Power(p0.px - mx, 2) + Power(p0.py - my, 2))), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: Mod(Round(Degrees(Atan2(p0.px - mx, p0.py - my)) + 90, 0), 360), Filas: 0 }
+                                                                                )
+                                                                            ),
+
+                                                                            "presencia",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US")), W: kq * (2 * Value(Match(n1.a, " r='(?<v>[^']*)'").v, "en-US")), H: kq * (2 * Value(Match(n1.a, " r='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(n1.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "teclado",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US")), W: kq * (2 * Value(Match(e.a, " r='(?<v>[^']*)'").v, "en-US")), H: kq * (2 * Value(Match(e.a, " r='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                            "number",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US")), W: 0, H: 0, Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: 0, Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: Value(n1.c, "en-US"), Tam: kq * (Value(Match(n1.a, " font-size='(?<v>[^']*)'").v, "en-US")), Ang: 0, Filas: 0 },
+
+                                                                            "text",
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US")), W: 0, H: 0, Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: 0, Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: PlainText(e.c), Num: 0, Tam: kq * (Value(Match(e.a, " font-size='(?<v>[^']*)'").v, "en-US")), Ang: 0, Filas: 0 },
+
+                                                                            { Clase: 1, Nivel: 2, Orden: e.i, Tipo: tipo, X: 0, Y: 0, W: 0, H: 0, Color: "", Grosor: 0, Opacidad: 100, Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 }
+                                                                        )
+                                                                    )
+                                                                )
+                                                            ),
+                                                            lr: First(Filter(fe, i >= ls && k = "rleg")),
+                                                            lgr: LookUp(fe, i = ls && k = "g")
+                                                        },
+                                                        // Todo el texto son elementos conocidos (nada sin reconocer, nada suelto entre ellos).
+                                                        If(
+                                                            Coalesce(Sum(fe, lg), 0) = Len(T) && IsBlank(LookUp(rs, Tipo = "?")),
+                                                            Collect(colRecup, Filter(rs, Tipo <> ""));
+                                                            If(
+                                                                !IsBlank(lr),
+                                                                Collect(
+                                                                    colRecup,
+                                                                    { Clase: If(IsBlank(lgr), 3, 2), Nivel: 2, Orden: lr.i, Tipo: "leyenda", X: tx + kq * Value(Match(lr.a, " x='(?<v>[^']*)'").v, "en-US"), Y: ty + kq * Value(Match(lr.a, " y='(?<v>[^']*)'").v, "en-US"), W: kq * Value(Match(lr.a, " width='(?<v>[^']*)'").v, "en-US"), H: kq * Value(Match(lr.a, " height='(?<v>[^']*)'").v, "en-US"), Color: "", Grosor: 0, Opacidad: If(IsBlank(lgr), 100, If(IsBlank(Match(lgr.a, " opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(lgr.a, " opacity='(?<v>[^']*)'").v, "en-US"), 0))), Texto: "Leyenda", Num: 0, Tam: 0, Ang: 0, Filas: CountRows(filasLey) }
+                                                                )
+                                                            );
+                                                            Set(gblBase64, Left(gblBase64, p2 + 2) & "</svg>");
+                                                            Set(gblRecOk2, true)
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                // c) Archivo editado sobre otro editado: el fondo es el SVG anterior (codificado). Su dibujo se recupera
+                //    también, llevado al lienzo nuevo con la escala y el margen con que se encajó (preserveAspectRatio meet).
+                If(
+                    gblRecOk2,
+                    With(
+                        { p1: Find("<image ", gblBase64) },
+                        If(
+                            !IsBlank(p1),
+                            With(
+                                { p2: Find("'/>", gblBase64, p1), hq: Find("xlink:href='", gblBase64, p1) },
+                                If(
+                                    !IsBlank(p2) && !IsBlank(hq) && hq < p2,
+                                    With(
+                                        {
+                                            caja: Match(Mid(gblBase64, p1, hq - p1), " width='(?<w>[0-9.]+)' height='(?<h>[0-9.]+)'"),
+                                            ie: Mid(gblBase64, hq + 12, p2 - hq - 12)
+                                        },
+                                        With(
+                                            { ih: Match(ie, "^data:image/svg\+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww\.w3\.org%2F2000%2Fsvg%27%20xmlns%3Axlink%3D%27http%3A%2F%2Fwww\.w3\.org%2F1999%2Fxlink%27%20width%3D%27(?<w>[0-9]+)%27%20height%3D%27(?<h>[0-9]+)%27%20viewBox%3D%27(?<x>-?[0-9]+)%20(?<y>-?[0-9]+)%20") },
+                                            If(
+                                                !IsBlank(ih) && !IsBlank(caja) && EndsWith(ie, "%3C%2Fsvg%3E"),
+                                                With(
+                                                    { j1: Find("%3Cimage%20", ie) },
+                                                    With(
+                                                        { j2: If(IsBlank(j1), Blank(), Find("%27%2F%3E", ie, j1)) },
+                                                        If(
+                                                            !IsBlank(j2),
+                                                            With(
+                                                                {
+                                                                    w1: Value(ih.w, "en-US"),
+                                                                    h1: Value(ih.h, "en-US"),
+                                                                    vx1: Value(ih.x, "en-US"),
+                                                                    vy1: Value(ih.y, "en-US"),
+                                                                    cw: Value(caja.w, "en-US"),
+                                                                    ch: Value(caja.h, "en-US"),
+                                                                    T: Concat(
+                    MatchAll(Mid(ie, j2 + 9, Len(ie) - j2 - 20), "%[0-9A-Fa-f]{2}|[^%]+"),
+                    If(
+                        Left(FullMatch, 1) = "%",
+                        Char(
+                            (Find(Upper(Mid(FullMatch, 2, 1)), "0123456789ABCDEF") - 1) * 16 +
+                            Find(Upper(Mid(FullMatch, 3, 1)), "0123456789ABCDEF") - 1
+                        ),
+                        FullMatch
+                    )
+                )
+                                                                },
+                                                                With(
+                                                                    { kq: Min(cw / Max(w1, 1), ch / Max(h1, 1)) },
+                                                                    With(
+                                                                        {
+                                                                            tx: (cw - w1 * kq) / 2 - vx1 * kq - vx0,
+                                                                            ty: (ch - h1 * kq) / 2 - vy1 * kq - vy0
+                                                                        },
+                                                                        With(
+                                                                            { els: MatchAll(T, "<(?<t>/?[a-z]+)(?<a>[^>]*)>(?<c>[^<]*)") },
+                                                                            With(
+                                                                                {
+                                                                                    fe: ForAll(
+                                                                                        Sequence(CountRows(els)),
+                                                                                        With(
+                                                                                            { e: Index(els, ThisRecord.Value), i: ThisRecord.Value },
+                                                                                            { i: i, t: e.t, a: e.a, c: e.c, lg: Len(e.FullMatch), k: Switch(
+                                                                                                e.t,
+                                                                                                "image", If(!IsBlank(Find("preserveAspectRatio='none'", e.a)), "img", "?"),
+                                                                                                "rect", If(
+                                                                                                    !IsBlank(Find(" rx='", e.a)), "rleg",
+                                                                                                    !IsBlank(Find(" fill='none'", e.a)), "rbox",
+                                                                                                    !IsBlank(Find(" stroke='#000000'", e.a)), "rsym",
+                                                                                                    "?"
+                                                                                                ),
+                                                                                                "ellipse", "ell",
+                                                                                                "line", "line",
+                                                                                                "polygon", If(
+                                                                                                    !IsBlank(Find("scale(", e.a)), "phead",
+                                                                                                    !IsBlank(Find("transform='translate(", e.a)), "ptri",
+                                                                                                    CountRows(Split(Match(e.a, " points='(?<v>[^']*)'").v, " ")) = 10, "pstar",
+                                                                                                    "picon"
+                                                                                                ),
+                                                                                                "circle", If(
+                                                                                                    !IsBlank(Find(" fill='none'", e.a)), If(!IsBlank(Find(" stroke='#000000'", e.a)), "cblk", "cring"),
+                                                                                                    !IsBlank(Find(" stroke='#FFFFFF'", e.a)), "cnum",
+                                                                                                    "csym"
+                                                                                                ),
+                                                                                                "text", If(!IsBlank(Find("text-anchor='middle'", e.a)), "tmid", "ttxt"),
+                                                                                                "g", "g",
+                                                                                                "/g", "/g",
+                                                                                                "/text", "/text",
+                                                                                                "?"
+                                                                                            ) }
+                                                                                        )
+                                                                                    )
+                                                                                },
+                                                                                With(
+                                                                                    { ls: Coalesce(First(Filter(fe, k in ["g", "rleg"])).i, CountRows(fe) + 1) },
+                                                                                    With(
+                                                                                        {
+                                                                                            // Filas de la leyenda: el ícono va justo antes del nombre.
+                                                                                            filasLey: ForAll(
+                                                                                                Filter(fe, i > ls && k = "ttxt"),
+                                                                                                With(
+                                                                                                    { ic: Index(fe, ThisRecord.i - 1), nmx: ThisRecord.c },
+                                                                                                    { itag: ic.t, icol: Upper(Match(ic.a, " fill='(?<v>[^']*)'").v), nm: nmx }
+                                                                                                )
+                                                                                            )
+                                                                                        },
+                                                                                        With(
+                                                                                            {
+                                                                                                rs: ForAll(
+                                                                                                    Filter(fe, i < ls),
+                                                                                                    With(
+                                                                                                        {
+                                                                                                            e: ThisRecord,
+                                                                                                            p1: If(ThisRecord.i > 1, Index(fe, ThisRecord.i - 1)),
+                                                                                                            p2: If(ThisRecord.i > 2, Index(fe, ThisRecord.i - 2)),
+                                                                                                            n1: If(ThisRecord.i < CountRows(fe), Index(fe, ThisRecord.i + 1)),
+                                                                                                            n2: If(ThisRecord.i < CountRows(fe) - 1, Index(fe, ThisRecord.i + 2))
+                                                                                                        },
+                                                                                                        With(
+                                                                                                            { tipo: Switch(
+                                                                                                                    e.k,
+                                                                                                                    // Un trazo sin imagen (los guardaba así el editor de septiembre) no se recupera.
+                                                                                                                    "img", If(IsBlank(Match(e.a, " xlink:href='(?<v>[^']*)'").v), "", "trazo"),
+                                                                                                                    "rbox", "rect",
+                                                                                                                    "rsym", If(
+                                                                                                                        n1.k = "tmid" && n1.c = "B",
+                                                                                                                        "biometrico",
+                                                                                                                        With(
+                                                                                                                            { cc: Upper(Match(e.a, " fill='(?<v>[^']*)'").v) },
+                                                                                                                            Switch(
+                                                                                                                                cc,
+                                                                                                                                "#22B14C", "contacto", "#FFD700", "lector",
+                                                                                                                                With(
+                                                                                                                                    { ln: LookUp(filasLey, itag = "rect" && icol = cc).nm },
+                                                                                                                                    If(!IsBlank(Find("Contacto", ln)), "contacto", "lector")
+                                                                                                                                )
+                                                                                                                            )
+                                                                                                                        )
+                                                                                                                    ),
+                                                                                                                    "ell", "ellipse",
+                                                                                                                    "line", If(n1.k = "phead", "arrow", "line"),
+                                                                                                                    "phead", If(p1.k = "line", "", "?"),
+                                                                                                                    "ptri", With(
+                                                                                                                        { cc: Upper(Match(e.a, " fill='(?<v>[^']*)'").v) },
+                                                                                                                        Switch(
+                                                                                                                            cc,
+                                                                                                                            "#00EEFF", "camaraI", "#D13438", "camara",
+                                                                                                                            With(
+                                                                                                                                { ln: LookUp(filasLey, itag = "polygon" && icol = cc).nm },
+                                                                                                                                If(!IsBlank(Find("PTZ", ln)) || !IsBlank(Find("Interior", ln)), "camaraI", "camara")
+                                                                                                                            )
+                                                                                                                        )
+                                                                                                                    ),
+                                                                                                                    "pstar", "sirena",
+                                                                                                                    "cnum", If(n1.k = "tmid", "number", "?"),
+                                                                                                                    "cring", If(n1.k = "cblk" && n2.k = "cblk", "presencia", "?"),
+                                                                                                                    "cblk", If(p1.k = "cring" || (p1.k = "cblk" && p2.k = "cring"), "", "?"),
+                                                                                                                    "csym", "teclado",
+                                                                                                                    "tmid", If(p1.k = "cnum" || (p1.k = "rsym" && e.c = "B"), "", "?"),
+                                                                                                                    "ttxt", "text",
+                                                                                                                    "/text", "",
+                                                                                                                    "?"
+                                                                                                                ) },
+                                                                                                            Switch(
+                                                                                                                tipo,
+
+                                                                                                                "trazo",
+                                                                                                                { Clase: 0, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: "", Grosor: 0, Opacidad: If(IsBlank(Match(e.a, " opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Match(e.a, " xlink:href='(?<v>[^']*)'").v, Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "rect",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "lector",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US") / 2), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US") / 2), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "contacto",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US") / 2), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US") / 2), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "biometrico",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US") / 2), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US") + Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US") / 2), W: kq * (Value(Match(e.a, " width='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " height='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "ellipse",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " rx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " ry='(?<v>[^']*)'").v, "en-US")), W: kq * (2 * Value(Match(e.a, " rx='(?<v>[^']*)'").v, "en-US")), H: kq * (2 * Value(Match(e.a, " ry='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "line",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " x2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " y2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "arrow",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), W: kq * (Value(Match(e.a, " x2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " x1='(?<v>[^']*)'").v, "en-US")), H: kq * (Value(Match(e.a, " y2='(?<v>[^']*)'").v, "en-US") - Value(Match(e.a, " y1='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "camara",
+                                                                                                                With(
+                                                                                                                    {
+                                                                                                                        tr: Match(e.a, "transform='translate\((?<x>[0-9.\-]+),(?<y>[0-9.\-]+)\) rotate\((?<r>[0-9.\-]+)\)'"),
+                                                                                                                        pts: Split(Match(e.a, " points='(?<v>[^']*)'").v, " ")
+                                                                                                                    },
+                                                                                                                    { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(tr.x, "en-US")), Y: ty + kq * (Value(tr.y, "en-US")), W: kq * (2 * Value(First(Split(Index(pts, 2).Value, ",")).Value, "en-US")), H: kq * (-2 * Value(Last(Split(First(pts).Value, ",")).Value, "en-US")), Color: If(tipo = "camaraI" && Upper(Match(e.a, " fill='(?<v>[^']*)'").v) in ["#00EEFF"], "#D13438", Match(e.a, " fill='(?<v>[^']*)'").v), Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: Value(tr.r, "en-US"), Filas: 0 }
+                                                                                                                ),
+
+                                                                                                                "camaraI",
+                                                                                                                With(
+                                                                                                                    {
+                                                                                                                        tr: Match(e.a, "transform='translate\((?<x>[0-9.\-]+),(?<y>[0-9.\-]+)\) rotate\((?<r>[0-9.\-]+)\)'"),
+                                                                                                                        pts: Split(Match(e.a, " points='(?<v>[^']*)'").v, " ")
+                                                                                                                    },
+                                                                                                                    { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(tr.x, "en-US")), Y: ty + kq * (Value(tr.y, "en-US")), W: kq * (2 * Value(First(Split(Index(pts, 2).Value, ",")).Value, "en-US")), H: kq * (-2 * Value(Last(Split(First(pts).Value, ",")).Value, "en-US")), Color: If(tipo = "camaraI" && Upper(Match(e.a, " fill='(?<v>[^']*)'").v) in ["#00EEFF"], "#D13438", Match(e.a, " fill='(?<v>[^']*)'").v), Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: Value(tr.r, "en-US"), Filas: 0 }
+                                                                                                                ),
+
+                                                                                                                "sirena",
+                                                                                                                With(
+                                                                                                                    {
+                                                                                                                        ps: ForAll(
+                                                                                                                            Split(Match(e.a, " points='(?<v>[^']*)'").v, " "),
+                                                                                                                            {
+                                                                                                                                px: Value(First(Split(ThisRecord.Value, ",")).Value, "en-US"),
+                                                                                                                                py: Value(Last(Split(ThisRecord.Value, ",")).Value, "en-US")
+                                                                                                                            }
+                                                                                                                        )
+                                                                                                                    },
+                                                                                                                    With(
+                                                                                                                        { mx: Average(ps, px), my: Average(ps, py), p0: First(ps) },
+                                                                                                                        { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (mx), Y: ty + kq * (my), W: kq * (2 * Sqrt(Power(p0.px - mx, 2) + Power(p0.py - my, 2))), H: kq * (2 * Sqrt(Power(p0.px - mx, 2) + Power(p0.py - my, 2))), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: Mod(Round(Degrees(Atan2(p0.px - mx, p0.py - my)) + 90, 0), 360), Filas: 0 }
+                                                                                                                    )
+                                                                                                                ),
+
+                                                                                                                "presencia",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US")), W: kq * (2 * Value(Match(n1.a, " r='(?<v>[^']*)'").v, "en-US")), H: kq * (2 * Value(Match(n1.a, " r='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " stroke='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(n1.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " stroke-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "teclado",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US")), W: kq * (2 * Value(Match(e.a, " r='(?<v>[^']*)'").v, "en-US")), H: kq * (2 * Value(Match(e.a, " r='(?<v>[^']*)'").v, "en-US")), Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: kq * (Value(Match(e.a, " stroke-width='(?<v>[^']*)'").v, "en-US")), Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: Switch(tipo, "lector", "Lector de acceso (Prox.)", "contacto", "Contacto magnético", "camara", "Cámara fija", "camaraI", "Cámara PTZ", "teclado", "Teclado de alarma", "sirena", "Sirena de Puerta de Emergencia", "presencia", "Sensor de presencia", "biometrico", "Lector biométrico"), Num: 0, Tam: 0, Ang: 0, Filas: 0 },
+
+                                                                                                                "number",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " cx='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " cy='(?<v>[^']*)'").v, "en-US")), W: 0, H: 0, Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: 0, Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: "", Num: Value(n1.c, "en-US"), Tam: kq * (Value(Match(n1.a, " font-size='(?<v>[^']*)'").v, "en-US")), Ang: 0, Filas: 0 },
+
+                                                                                                                "text",
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: tx + kq * (Value(Match(e.a, " x='(?<v>[^']*)'").v, "en-US")), Y: ty + kq * (Value(Match(e.a, " y='(?<v>[^']*)'").v, "en-US")), W: 0, H: 0, Color: Match(e.a, " fill='(?<v>[^']*)'").v, Grosor: 0, Opacidad: If(IsBlank(Match(e.a, " fill-opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(e.a, " fill-opacity='(?<v>[^']*)'").v, "en-US"), 0)), Texto: PlainText(e.c), Num: 0, Tam: kq * (Value(Match(e.a, " font-size='(?<v>[^']*)'").v, "en-US")), Ang: 0, Filas: 0 },
+
+                                                                                                                { Clase: 1, Nivel: 1, Orden: e.i, Tipo: tipo, X: 0, Y: 0, W: 0, H: 0, Color: "", Grosor: 0, Opacidad: 100, Texto: "", Num: 0, Tam: 0, Ang: 0, Filas: 0 }
+                                                                                                            )
+                                                                                                        )
+                                                                                                    )
+                                                                                                ),
+                                                                                                lr: First(Filter(fe, i >= ls && k = "rleg")),
+                                                                                                lgr: LookUp(fe, i = ls && k = "g")
+                                                                                            },
+                                                                                            // Todo el texto son elementos conocidos (nada sin reconocer, nada suelto entre ellos).
+                                                                                            If(
+                                                                                                Coalesce(Sum(fe, lg), 0) = Len(T) && IsBlank(LookUp(rs, Tipo = "?")),
+                                                                                                Collect(colRecup, Filter(rs, Tipo <> ""));
+                                                                                                If(
+                                                                                                    !IsBlank(lr),
+                                                                                                    Collect(
+                                                                                                        colRecup,
+                                                                                                        { Clase: If(IsBlank(lgr), 3, 2), Nivel: 1, Orden: lr.i, Tipo: "leyenda", X: tx + kq * Value(Match(lr.a, " x='(?<v>[^']*)'").v, "en-US"), Y: ty + kq * Value(Match(lr.a, " y='(?<v>[^']*)'").v, "en-US"), W: kq * Value(Match(lr.a, " width='(?<v>[^']*)'").v, "en-US"), H: kq * Value(Match(lr.a, " height='(?<v>[^']*)'").v, "en-US"), Color: "", Grosor: 0, Opacidad: If(IsBlank(lgr), 100, If(IsBlank(Match(lgr.a, " opacity='(?<v>[^']*)'").v), 100, Round(100 * Value(Match(lgr.a, " opacity='(?<v>[^']*)'").v, "en-US"), 0))), Texto: "Leyenda", Num: 0, Tam: 0, Ang: 0, Filas: CountRows(filasLey) }
+                                                                                                    )
+                                                                                                );
+                                                                                                Set(gblBase64, Left(gblBase64, hq + 11) & Left(ie, j2 + 8) & "%3C%2Fsvg%3E" & Mid(gblBase64, p2))
+                                                                                            )
+                                                                                        )
+                                                                                    )
+                                                                                )
+                                                                            )
+                                                                        )
+                                                                    )
+                                                                )
+                                                            )
+                                                        )
+                                                    )
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    )
+                );
+                If(
+                    gblRecupera || CountRows(colRecup) > 0,
+                    Set(gblRecupera, true);
+                    Set(gblLienzoW, w0);
+                    Set(gblLienzoH, h0);
+                    // d) Una sola leyenda: la de la edición más reciente, que crece una fila por cada tipo de símbolo de las
+                    //    anteriores (las otras sobran: sus símbolos quedan en esta).
+                    If(
+                        !IsBlank(LookUp(colRecup, Tipo = "leyenda" && Nivel < 3)) && IsBlank(LookUp(colRecup, Tipo = "leyenda" && Nivel = 3)),
+                        Set(gblVerLeyenda, true)
+                    );
+                    With(
+                        { ley: First(Sort(Filter(colRecup, Tipo = "leyenda"), Nivel, SortOrder.Descending)) },
+                        If(
+                            !IsBlank(ley),
+                            With(
+                                {
+                                    nt: CountRows(Distinct(Filter(colRecup, Tipo in ["lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometrico"]), Tipo)),
+                                    np: If(
+                                        ley.Nivel = 3,
+                                        CountRows(Distinct(Filter(colRecup, Nivel = 3 && Tipo in ["lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometrico"]), Tipo)),
+                                        ley.Filas
+                                    )
+                                },
+                                RemoveIf(colRecup, Tipo = "leyenda" && Nivel <> ley.Nivel);
+                                // Si crece, o si se dibujó antes del 27/10 (sus nombres podían salirse del recuadro), toma el ancho que
+                                // necesitan sus nombres con la letra del alto de sus filas.
+                                If(
+                                    np > 0 && (nt > np || ley.Clase = 3),
+                                    With(
+                                        { fh: ley.H / (np + 0.5) },
+                                        With(
+                                            {
+                                                hl: If(nt > np, Round(fh * (nt + 0.5), 0), ley.H),
+                                                wl: Max(
+                                                    ley.W,
+                                                    With(
+                                                        {
+                                                            fs: Max(Round(fh * 58 / 100, 0), 7),
+                                                            ic: Max(Round(fh * 68 / 100, 0), 8),
+                                                            pd: Max(Round(fh / 4, 0), 3),
+                                                            largo: Max(Filter(colRecup, Tipo in ["lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometrico"]), Len(Texto))
+                                                        },
+                                                        pd * 3 + ic + Round(largo * fs * 56 / 100, 0) + 15
+                                                    )
+                                                )
+                                            },
+                                            // Conserva el borde más cercano al de la imagen y queda dentro de ella.
+                                            With(
+                                                {
+                                                    x2: If(ley.X + ley.W / 2 > w0 / 2, ley.X + ley.W - wl, ley.X),
+                                                    y2: If(ley.Y + ley.H / 2 > h0 / 2, ley.Y + ley.H - hl, ley.Y)
+                                                },
+                                                Patch(
+                                                    colRecup,
+                                                    LookUp(colRecup, Tipo = "leyenda"),
+                                                    {
+                                                        X: Round(Max(0, Min(x2, w0 - wl)), 0),
+                                                        Y: Round(Max(0, Min(y2, h0 - hl)), 0),
+                                                        W: wl,
+                                                        H: hl
+                                                    }
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            )
+                        )
+                    );
+                    // e) Sin recorte, el fondo es la imagen del archivo tal cual: se usa directamente (no se vuelve a envolver).
+                    With(
+                        {
+                            pre: "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='" & w0 &
+                                "' height='" & h0 & "' viewBox='0 0 " & w0 & " " & h0 & "'><rect x='0' y='0' width='" & w0 &
+                                "' height='" & h0 & "' fill='#FFFFFF'/><image x='0' y='0' width='" & w0 & "' height='" & h0 &
+                                "' preserveAspectRatio='xMidYMid meet' xlink:href='"
+                        },
+                        If(
+                            // La primera comilla después del inicio de la imagen es la que la cierra, justo antes de '/></svg>.
+                            vx0 = 0 && vy0 = 0 && StartsWith(gblBase64, pre) && EndsWith(gblBase64, "'/></svg>") &&
+                            Find("'", gblBase64, Len(pre) + 1) = Len(gblBase64) - 8,
+                            Set(gblBase64, Mid(gblBase64, Len(pre) + 1, Len(gblBase64) - Len(pre) - 9));
+                            Set(gblFondoEsSvg, false)
+                        )
+                    )
+                )
+            )
+        )
+    )
+);
+
+// 4) Tamano del lienzo. FIJO, no se detecta nada.
+//    El flujo no puede devolver alto y ancho, y adivinarlos
+//    leyendo el marcado fallaba en cuanto llegaba base64 o un
+//    <svg> sin width/height. Ahora el lienzo mide siempre lo
+//    mismo y es la imagen la que se encaja dentro, con margen
+//    arriba y abajo o a los lados segun su proporcion.
+Set(
+    gblAncho,
+    gblLienzoW
+);
+Set(
+    gblAlto,
+    gblLienzoH
+);
+Set(
+    gblDiagImg,
+    "lienzo fijo " & gblAncho & " x " & gblAlto &
+    " | esSvg " & gblFondoEsSvg &
+    " | bytes " & Len(gblBase64)
+);
+Set(
+    gblRecX,
+    0
+);
+Set(
+    gblRecY,
+    0
+);
+Set(
+    gblRecW,
+    gblAncho
+);
+Set(
+    gblRecH,
+    gblAlto
+);
+Set(gblZoom, 1);
+Set(gblVisX, 0);
+Set(gblVisY, 0);
+Set(gblVisW, gblAncho);
+Set(gblVisH, gblAlto);
+Set(
+    gblTam,
+    Max(
+        Round(
+            gblAlto / 18,
+            0
+        ),
+        12
+    )
+);
+Set(
+    gblGrosor,
+    Max(
+        Round(
+            gblAlto / 200,
+            0
+        ),
+        2
+    )
+);
+Clear(colFormas);
+Clear(colTrazos);
+Clear(colDeshacer);
+Reset(penTrazos_3);
+Set(gblMovArrastre, false);
+Set(gblMovPrevX, -1);
+Set(gblMovPrevY, -1);
+Set(gblMovArmado, false);
+Set(gblRegTam, false);
+Set(gblCorteSerie, true);
+Set(
+    gblSel,
+    0
+);
+Set(
+    gblContador,
+    0
+);
+Set(
+    gblNumero,
+    0
+);
+// Objetos recuperados (paso 0) en el orden en que estaban dibujados: de la edición más antigua a la más nueva y,
+// en cada una, en su orden; la leyenda al final.
+If(
+    gblRecupera,
+    With(
+        { ord: Sort(colRecup, If(Tipo = "leyenda", 1000000000, 0) + Nivel * 1000000 + Orden) },
+        Collect(
+            colFormas,
+            ForAll(
+                Sequence(CountRows(ord)),
+                With(
+                    { r: Index(ord, ThisRecord.Value), n: ThisRecord.Value },
+                    {
+                        Id: n, Tipo: r.Tipo, X: r.X, Y: r.Y, W: r.W, H: r.H, Color: r.Color, Grosor: r.Grosor,
+                        Opacidad: r.Opacidad, Texto: r.Texto, Num: r.Num, Tam: r.Tam, Ang: r.Ang
+                    }
+                )
+            )
+        )
+    );
+    // Los Id y los números nuevos siguen después de los recuperados.
+    Set(gblContador, Coalesce(Max(colFormas, Id), 0));
+    Set(gblNumero, Coalesce(Max(Filter(colFormas, Tipo = "number"), Num), 0))
+);
+Set(
+    gblHayP1,
+    false
+);
+Set(
+    gblPulso,
+    true
+);
+Set(
+    gblPulso,
+    false
+);
+Set(
+    gblEstado,
+    If(
+        IsBlank(gblBase64),
+        "OPPSgetImg no devolvió contenido para " & gblBiblioNombre & ". Revisa la salida imgsvg del flujo.",
+        If(
+            gblFondoEsSvg,
+            "SVG de biblioteca ",
+            "Imagen de biblioteca "
+        ) & gblAncho & " x " & gblAlto & " px. " &
+        If(
+            !gblRecupera,
+            "Ya puedes anotar: elige herramienta y toca el lienzo.",
+            "Se recuperaron " & CountRows(Filter(colFormas, Tipo <> "leyenda")) &
+            " elementos de la edición anterior (trazos, formas y símbolos): elígelos en '2. Ajuste fino' para moverlos, cambiarlos o eliminarlos."
+        )
+    )
+);

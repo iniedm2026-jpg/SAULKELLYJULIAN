@@ -1,0 +1,458 @@
+{
+  "flowId": "df55d5f9-6802-471c-b7b1-1bf383b78b62",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPSdiasFaltantesDiario",
+  "state": "Started",
+  "lastModifiedTime": "2026-11-23T17:17:49.1162416Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrencia_diaria": {
+        "recurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "6"
+            ],
+            "minutes": [
+              40
+            ]
+          }
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Day",
+          "interval": 1,
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "hours": [
+              "6"
+            ],
+            "minutes": [
+              40
+            ]
+          }
+        },
+        "type": "Recurrence",
+        "description": "Todos los días a las 6:00 a. m., hora de Panamá."
+      }
+    },
+    "actions": {
+      "Hoy_Panama": {
+        "runAfter": {},
+        "type": "Compose",
+        "inputs": "@convertFromUtc(utcNow(), 'SA Pacific Standard Time', 'yyyy-MM-dd')"
+      },
+      "Obtener_encargados": {
+        "runAfter": {
+          "Hoy_Panama": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "61031f68-c626-41e3-8141-6981e945fa30",
+            "$top": 5000
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        },
+        "description": "Directorio de participantes (para mostrar sus nombres en el correo)."
+      },
+      "Obtener_proyectos_activos": {
+        "runAfter": {
+          "Obtener_encargados": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+            "$filter": "Estado ne 'Completado'",
+            "$top": 5000
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        },
+        "description": "Proyectos que todavía no están completados."
+      },
+      "Para_cada_proyecto": {
+        "foreach": "@outputs('Obtener_proyectos_activos')?['body/value']",
+        "actions": {
+          "Filtrar_supervisor": {
+            "type": "Query",
+            "inputs": {
+              "from": "@outputs('Obtener_encargados')?['body/value']",
+              "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Supervisor_OPPS']?['Id'])"
+            }
+          },
+          "Filtrar_especialista": {
+            "runAfter": {
+              "Filtrar_supervisor": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@outputs('Obtener_encargados')?['body/value']",
+              "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Encargado_OPPS']?['Id'])"
+            }
+          },
+          "Filtrar_ini": {
+            "runAfter": {
+              "Filtrar_especialista": [
+                "Succeeded"
+              ]
+            },
+            "type": "Query",
+            "inputs": {
+              "from": "@outputs('Obtener_encargados')?['body/value']",
+              "where": "@equals(item()?['ID'], items('Para_cada_proyecto')?['Encargado_INI']?['Id'])"
+            }
+          },
+          "Datos_proyecto": {
+            "runAfter": {
+              "Filtrar_ini": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": {
+              "id": "@items('Para_cada_proyecto')?['ID']",
+              "nombre": "@first(split(coalesce(items('Para_cada_proyecto')?['No'], ''), '_'))",
+              "estado": "@coalesce(items('Para_cada_proyecto')?['Estado']?['Value'], '')",
+              "supervisor": "@toLower(trim(coalesce(items('Para_cada_proyecto')?['Supervisor_OPPS_x003a__x0020_Ema']?['Value'], '')))",
+              "supervisorNombre": "@coalesce(first(body('Filtrar_supervisor'))?['Encargado']?['DisplayName'], items('Para_cada_proyecto')?['Supervisor_OPPS_x003a__x0020_Ema']?['Value'], '')",
+              "especialista": "@toLower(trim(coalesce(items('Para_cada_proyecto')?['Encargado_OPPS_x003a__x0020_Emai']?['Value'], '')))",
+              "especialistaNombre": "@coalesce(first(body('Filtrar_especialista'))?['Encargado']?['DisplayName'], items('Para_cada_proyecto')?['Encargado_OPPS_x003a__x0020_Emai']?['Value'], '')",
+              "ini": "@toLower(trim(coalesce(items('Para_cada_proyecto')?['Encargado_INI_x003a__x0020_Email']?['Value'], '')))",
+              "iniNombre": "@coalesce(first(body('Filtrar_ini'))?['Encargado']?['DisplayName'], items('Para_cada_proyecto')?['Encargado_INI_x003a__x0020_Email']?['Value'], '')",
+              "diasGuardados": "@trim(coalesce(items('Para_cada_proyecto')?['Dias_Faltantes'], ''))"
+            }
+          },
+          "Fecha_vencimiento": {
+            "runAfter": {
+              "Datos_proyecto": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@if(empty(items('Para_cada_proyecto')?['Fecha_vencimiento']), '', substring(items('Para_cada_proyecto')?['Fecha_vencimiento'], 0, 10))"
+          },
+          "Fecha_inicio": {
+            "runAfter": {
+              "Fecha_vencimiento": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@convertFromUtc(items('Para_cada_proyecto')?['Created'], 'SA Pacific Standard Time', 'yyyy-MM-dd')"
+          },
+          "Dias_transcurridos": {
+            "runAfter": {
+              "Fecha_inicio": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@div(sub(ticks(concat(outputs('Hoy_Panama'), 'T00:00:00Z')), ticks(concat(outputs('Fecha_inicio'), 'T00:00:00Z'))), 864000000000)"
+          },
+          "Tiene_fecha_de_vencimiento": {
+            "actions": {
+              "Dias_faltantes": {
+                "type": "Compose",
+                "inputs": "@div(sub(ticks(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z')), ticks(concat(outputs('Hoy_Panama'), 'T00:00:00Z'))), 864000000000)"
+              },
+              "Cambio_desde_la_ultima_ejecucion": {
+                "actions": {
+                  "Actualizar_dias_faltantes": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                        "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+                        "id": "@outputs('Datos_proyecto')?['id']",
+                        "item/Dias_Faltantes": "@{string(outputs('Dias_faltantes'))}"
+                      },
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                        "connectionName": "shared_sharepointonline",
+                        "operationId": "PatchItem"
+                      },
+                      "authentication": "@parameters('$authentication')"
+                    },
+                    "description": "Solo escribe Dias_Faltantes. Nunca toca Estado."
+                  },
+                  "Tipo_de_aviso": {
+                    "runAfter": {
+                      "Actualizar_dias_faltantes": [
+                        "Succeeded"
+                      ]
+                    },
+                    "type": "Compose",
+                    "inputs": "@if(and(lessOrEquals(outputs('Dias_faltantes'), 7), greaterOrEquals(outputs('Dias_faltantes'), 0), or(equals(outputs('Dias_faltantes'), 7), greater(if(empty(outputs('Datos_proyecto')?['diasGuardados']), 0, float(outputs('Datos_proyecto')?['diasGuardados'])), 7), lessOrEquals(outputs('Dias_transcurridos'), 1), equals(outputs('Datos_proyecto')?['diasGuardados'], string(add(outputs('Dias_faltantes'), outputs('Dias_transcurridos')))))), 'semana', if(and(greater(outputs('Dias_transcurridos'), 0), equals(mod(outputs('Dias_transcurridos'), 7), 0)), if(less(outputs('Dias_faltantes'), 0), 'atraso', 'semanal'), ''))"
+                  },
+                  "Corresponde_aviso": {
+                    "actions": {
+                      "Responsable_siguiente_accion": {
+                        "type": "Compose",
+                        "inputs": {
+                          "clave": "@if(equals(outputs('Datos_proyecto')?['estado'], 'Pendiente por asignar especialista'), 'supervisor', if(or(equals(outputs('Datos_proyecto')?['estado'], 'En revisión'), equals(outputs('Datos_proyecto')?['estado'], 'Comentarios rechazados')), 'especialista', if(startsWith(outputs('Datos_proyecto')?['estado'], 'Pendiente'), 'ini', 'todos')))",
+                          "texto": "@if(equals(outputs('Datos_proyecto')?['estado'], 'Pendiente por asignar especialista'), 'el Supervisor OPP-S debe asignar el especialista encargado de la revisión (opción «Asignar especialista»).', if(equals(outputs('Datos_proyecto')?['estado'], 'En revisión'), 'el Especialista OPP-S debe indicar los dispositivos y finalizar la revisión (opción «Finalizar revisión»).', if(equals(outputs('Datos_proyecto')?['estado'], 'Comentarios rechazados'), 'el Especialista OPP-S debe corregir las imágenes rechazadas y reenviarlas a aprobación.', if(startsWith(outputs('Datos_proyecto')?['estado'], 'Pendiente'), 'el Ingeniero Encargado (INI) debe evaluar las imágenes (opción «Aprobar / rechazar»).', 'todos los responsables deben revisar el estado de la planta en la aplicación.'))))"
+                        }
+                      },
+                      "Destinatarios_principales": {
+                        "runAfter": {
+                          "Responsable_siguiente_accion": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Query",
+                        "inputs": {
+                          "from": "@if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'supervisor'), createArray(outputs('Datos_proyecto')?['supervisor']), if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'especialista'), createArray(if(empty(outputs('Datos_proyecto')?['especialista']), outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'])), if(equals(outputs('Responsable_siguiente_accion')?['clave'], 'ini'), createArray(if(empty(outputs('Datos_proyecto')?['ini']), outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['ini'])), createArray(outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'], outputs('Datos_proyecto')?['ini']))))",
+                          "where": "@not(empty(item()))"
+                        },
+                        "description": "Quien debe actuar según el estado (si falta, el Supervisor OPP-S)."
+                      },
+                      "Destinatarios_en_copia": {
+                        "runAfter": {
+                          "Destinatarios_principales": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Query",
+                        "inputs": {
+                          "from": "@union(createArray(outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'], outputs('Datos_proyecto')?['ini']), createArray(outputs('Datos_proyecto')?['supervisor'], outputs('Datos_proyecto')?['especialista'], outputs('Datos_proyecto')?['ini']))",
+                          "where": "@and(not(empty(item())), not(contains(body('Destinatarios_principales'), item())))"
+                        },
+                        "description": "El resto de los participantes, sin repetir a los principales."
+                      },
+                      "Asunto_e_importancia": {
+                        "runAfter": {
+                          "Destinatarios_en_copia": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Compose",
+                        "inputs": {
+                          "titulo": "@if(equals(outputs('Dias_faltantes'), 7), 'Falta una semana para el vencimiento', if(equals(outputs('Dias_faltantes'), 0), 'La fecha de vencimiento es hoy', if(equals(outputs('Dias_faltantes'), 1), 'Falta 1 día para el vencimiento', concat('Faltan ', string(outputs('Dias_faltantes')), ' días para el vencimiento'))))",
+                          "asunto": "@concat('[ESI] ', if(equals(outputs('Tipo_de_aviso'), 'semana'), if(equals(outputs('Dias_faltantes'), 7), 'Falta una semana para el vencimiento', if(equals(outputs('Dias_faltantes'), 0), 'La fecha de vencimiento es hoy', if(equals(outputs('Dias_faltantes'), 1), 'Falta 1 día para el vencimiento', concat('Faltan ', string(outputs('Dias_faltantes')), ' días para el vencimiento')))), if(equals(outputs('Tipo_de_aviso'), 'atraso'), 'Recordatorio: Planta Arquitectónica con atraso', 'Recordatorio semanal de Planta Arquitectónica')), ' - ', outputs('Datos_proyecto')?['nombre'])",
+                          "importancia": "@if(equals(outputs('Tipo_de_aviso'), 'semana'), 'High', 'Normal')"
+                        }
+                      },
+                      "Mensaje_semana": {
+                        "runAfter": {
+                          "Asunto_e_importancia": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Compose",
+                        "inputs": "<table style=\"width:100%;border-collapse:collapse;margin:10px 0;\"><tbody><tr><td style=\"background-color:#FFF4CE;border-left:6px solid #C19C00;padding:12px;\"><strong>@{outputs('Asunto_e_importancia')?['titulo']}.</strong><br>La planta arquitectónica <strong>@{outputs('Datos_proyecto')?['nombre']}</strong> vence el <strong>@{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')}</strong> y se encuentra en estado <strong>@{outputs('Datos_proyecto')?['estado']}</strong>. Se solicita completar las actividades pendientes antes de esa fecha.</td></tr></tbody></table>"
+                      },
+                      "Mensaje_atraso": {
+                        "runAfter": {
+                          "Mensaje_semana": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Compose",
+                        "inputs": "<table style=\"width:100%;border-collapse:collapse;margin:10px 0;\"><tbody><tr><td style=\"background-color:#FDE7E9;border-left:6px solid #A4262C;padding:12px;\"><strong>Recordatorio: planta arquitectónica con atraso.</strong><br>Han transcurrido <strong>@{div(outputs('Dias_transcurridos'), 7)} semana(s)</strong> desde la recepción de la planta arquitectónica <strong>@{outputs('Datos_proyecto')?['nombre']}</strong>. Su fecha de vencimiento fue el <strong>@{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')}</strong> y acumula <strong>@{mul(outputs('Dias_faltantes'), -1)} día(s) de atraso</strong>; sigue en estado <strong>@{outputs('Datos_proyecto')?['estado']}</strong>. Se solicita atender las actividades pendientes a la brevedad.</td></tr></tbody></table>"
+                      },
+                      "Mensaje_semanal": {
+                        "runAfter": {
+                          "Mensaje_atraso": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Compose",
+                        "inputs": "<table style=\"width:100%;border-collapse:collapse;margin:10px 0;\"><tbody><tr><td style=\"background-color:#DEECF9;border-left:6px solid #0F6CBD;padding:12px;\"><strong>Recordatorio semanal.</strong><br>Ha(n) transcurrido <strong>@{div(outputs('Dias_transcurridos'), 7)} semana(s)</strong> desde la recepción de la planta arquitectónica <strong>@{outputs('Datos_proyecto')?['nombre']}</strong>, que se encuentra en estado <strong>@{outputs('Datos_proyecto')?['estado']}</strong>. @{if(equals(outputs('Dias_faltantes'), 0), '<strong>La fecha de vencimiento es hoy.</strong>', concat('Restan <strong>', string(outputs('Dias_faltantes')), ' día(s)</strong> para la fecha de vencimiento (', formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy'), ').'))}</td></tr></tbody></table>"
+                      },
+                      "Mensaje_aviso": {
+                        "runAfter": {
+                          "Mensaje_semanal": [
+                            "Succeeded"
+                          ]
+                        },
+                        "type": "Compose",
+                        "inputs": "@if(equals(outputs('Tipo_de_aviso'), 'semana'), outputs('Mensaje_semana'), if(equals(outputs('Tipo_de_aviso'), 'atraso'), outputs('Mensaje_atraso'), outputs('Mensaje_semanal')))"
+                      },
+                      "Hay_destinatarios": {
+                        "actions": {
+                          "Enviar_aviso": {
+                            "type": "OpenApiConnection",
+                            "inputs": {
+                              "parameters": {
+                                "request/to": "@join(body('Destinatarios_principales'), ';')",
+                                "request/cc": "@if(equals(length(body('Destinatarios_en_copia')), 0), '', join(body('Destinatarios_en_copia'), ';'))",
+                                "request/subject": "@if(equals(outputs('Asunto_e_importancia')?['importancia'], 'High'), replace(outputs('Asunto_e_importancia')?['asunto'], '[ESI] ', '[ESI] IMPORTANTE - '), outputs('Asunto_e_importancia')?['asunto'])",
+                                "request/text": "<p>Estimados,</p>\n\n@{outputs('Mensaje_aviso')}\n\n<table style=\"width:100%;border-collapse:collapse;margin-top:15px;\">\n    <tbody><tr>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Información General</th>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Detalle</th>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Nombre de la Planta Arquitectónica</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{outputs('Datos_proyecto')?['nombre']}</td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Descripción</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{items('Para_cada_proyecto')?['Descripcion']}</td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Estado actual</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{outputs('Datos_proyecto')?['estado']}</strong></td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Tipo de Revisión</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{items('Para_cada_proyecto')?['ConceptualFinal']?['Value']}</td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Fecha de Recepción</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{formatDateTime(concat(outputs('Fecha_inicio'), 'T00:00:00Z'), 'dd/MM/yyyy')}</td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Fecha de Vencimiento</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{formatDateTime(concat(outputs('Fecha_vencimiento'), 'T00:00:00Z'), 'dd/MM/yyyy')}</td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(less(outputs('Dias_faltantes'), 0), 'Días de Atraso', 'Días Restantes')}</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\"><strong>@{if(less(outputs('Dias_faltantes'), 0), mul(outputs('Dias_faltantes'), -1), outputs('Dias_faltantes'))}</strong></td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Semanas Transcurridas</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{div(outputs('Dias_transcurridos'), 7)}</td>\n    </tr>\n</tbody></table>\n\n<br>\n\n<table style=\"width:100%;border-collapse:collapse;\">\n    <tbody><tr>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Responsable</th>\n        <th style=\"background-color:#003e6b;color:#ffffff;padding:10px;border:1px solid #d9d9d9;text-align:left;\">Asignación</th>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Supervisor OPP-S</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(outputs('Datos_proyecto')?['supervisor']), 'Sin asignar', concat(outputs('Datos_proyecto')?['supervisorNombre'], ' (', outputs('Datos_proyecto')?['supervisor'], ')'))}</td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Especialista Encargado (OPP-S)</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(outputs('Datos_proyecto')?['especialista']), 'Sin asignar', concat(outputs('Datos_proyecto')?['especialistaNombre'], ' (', outputs('Datos_proyecto')?['especialista'], ')'))}</td>\n    </tr>\n    <tr>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">Ingeniero Encargado (INI)</td>\n        <td style=\"padding:10px;border:1px solid #d9d9d9;\">@{if(empty(outputs('Datos_proyecto')?['ini']), 'Sin asignar', concat(outputs('Datos_proyecto')?['iniNombre'], ' (', outputs('Datos_proyecto')?['ini'], ')'))}</td>\n    </tr>\n</tbody></table>\n\n<br>\n\n<p>\n<strong>Acción requerida:</strong> @{outputs('Responsable_siguiente_accion')?['texto']}\n</p>\n\n<p>\nSe le solicita dar seguimiento oportuno a las actividades pendientes mediante el siguiente link directo a la aplicación OPP-S: <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/de1315a7-d3c1-4c5d-9a23-28e31de2af5c?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef&amp;hint=2f329e50-62df-4be8-b5a8-5a0b2d672141&amp;sourcetime=1793037381608\" style=\"color:#003e6b; font-weight:bold;\">Acceder a la aplicación OPP-S</a>\n</p>\n\n<table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;margin-top:15px;\">\n    <tbody><tr>\n        <td align=\"center\" bgcolor=\"#003e6b\" style=\"background-color:#003e6b;padding:10px 24px;border:1px solid #d9d9d9;\">\n            <a href=\"https://apps.powerapps.com/play/e/9abd7fc3-6832-e290-b7fb-b9274ab38415/a/de1315a7-d3c1-4c5d-9a23-28e31de2af5c?tenantId=e9d094df-e4a7-405f-aeaf-13ec2fb28cef&amp;hint=2f329e50-62df-4be8-b5a8-5a0b2d672141&amp;sourcetime=1793037381608\" target=\"_blank\" style=\"color:#ffffff;font-weight:bold;text-decoration:none;\">Abrir la aplicación OPP-S</a>\n        </td>\n    </tr>\n</tbody></table>\n\n<br>\n\n<p>\nAtentamente,\n</p>\n\n<p>\n<strong>Sistema de Gestión OPPS</strong><br>\nCanal de Panamá\n</p>"
+                              },
+                              "host": {
+                                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+                                "connectionName": "shared_sendmail",
+                                "operationId": "SendEmailV3"
+                              },
+                              "retryPolicy": {
+                                "type": "fixed",
+                                "count": 10,
+                                "interval": "PT1M"
+                              },
+                              "authentication": "@parameters('$authentication')"
+                            }
+                          }
+                        },
+                        "runAfter": {
+                          "Mensaje_aviso": [
+                            "Succeeded"
+                          ]
+                        },
+                        "else": {
+                          "actions": {}
+                        },
+                        "expression": {
+                          "and": [
+                            {
+                              "greater": [
+                                "@length(body('Destinatarios_principales'))",
+                                0
+                              ]
+                            }
+                          ]
+                        },
+                        "type": "If"
+                      }
+                    },
+                    "runAfter": {
+                      "Tipo_de_aviso": [
+                        "Succeeded"
+                      ]
+                    },
+                    "else": {
+                      "actions": {}
+                    },
+                    "expression": {
+                      "and": [
+                        {
+                          "not": {
+                            "equals": [
+                              "@outputs('Tipo_de_aviso')",
+                              ""
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "type": "If"
+                  }
+                },
+                "runAfter": {
+                  "Dias_faltantes": [
+                    "Succeeded"
+                  ]
+                },
+                "else": {
+                  "actions": {}
+                },
+                "expression": {
+                  "and": [
+                    {
+                      "not": {
+                        "equals": [
+                          "@outputs('Datos_proyecto')?['diasGuardados']",
+                          "@string(outputs('Dias_faltantes'))"
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "type": "If",
+                "description": "Solo se actualiza y se avisa si el valor guardado es distinto: una segunda ejecución el mismo día no repite correos."
+              }
+            },
+            "runAfter": {
+              "Dias_transcurridos": [
+                "Succeeded"
+              ]
+            },
+            "else": {
+              "actions": {}
+            },
+            "expression": {
+              "and": [
+                {
+                  "not": {
+                    "equals": [
+                      "@outputs('Fecha_vencimiento')",
+                      ""
+                    ]
+                  }
+                }
+              ]
+            },
+            "type": "If",
+            "description": "Sin fecha de vencimiento no hay días faltantes que calcular."
+          }
+        },
+        "runAfter": {
+          "Obtener_proyectos_activos": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach",
+        "runtimeConfiguration": {
+          "concurrency": {
+            "repetitions": 1
+          }
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sendmail": {
+      "connectionName": "shared-sendmail-160a2b09-d910-4472-b5d9-472b88617019",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+      "displayName": "Mail",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1828/1.0.1828.4914/sendmail/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sendmail",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

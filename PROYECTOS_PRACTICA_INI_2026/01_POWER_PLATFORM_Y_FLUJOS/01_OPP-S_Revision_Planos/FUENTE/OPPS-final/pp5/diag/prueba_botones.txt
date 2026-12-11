@@ -1,0 +1,194 @@
+
+=== btnConfEnviar_2 SIN informe
+- rechazo:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, carpeta con punto:
+    OPPSpdf.Run(nombre="DAM-QRH-SM Ver 5_img.svg", ruta="OPPSrepositorio/X_Final_28_10_2026_13_40/DAM-QRH-SM Ver 5.2 - SmartMoor Series II/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como DAM-QRH-SM Ver 5.svg"
+- rechazo, mayúsculas distintas:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, doble clic (ya se está enviando):
+    varEdición=true varEditarRechazado=true gblGuardando=true colEditadas=1 gblEstado=""
+- normal, nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- normal, nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=1 gblEstado=""
+- normal, varEditarRechazado en blanco:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=blank gblGuardando=false colEditadas=1 gblEstado=""
+- reemplazar (adjunto), nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- reemplazar (adjunto), varEdición vieja y nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""
+- rechazo, casilla vacía:
+    Notify[Error] Favor de completar/corregir el campo del Nombre del archivo
+    varEdición=true varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""
+
+=== btnConfEnviar_2 CON informe
+- rechazo:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/PA Sist_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, carpeta con punto:
+    OPPSpdf.Run(nombre="DAM-QRH-SM Ver 5_img.svg", ruta="OPPSrepositorio/X_Final_28_10_2026_13_40/DAM-QRH-SM Ver 5.2 - SmartMoor Series II/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/X_Final_28_10_2026_13_40/DAM-QRH-SM Ver 5.2 - SmartMoor Series II/DAM-QRH-SM Ver 5_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como DAM-QRH-SM Ver 5.svg"
+- rechazo, mayúsculas distintas:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/PA Sist_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, doble clic (ya se está enviando):
+    varEdición=true varEditarRechazado=true gblGuardando=true colEditadas=1 gblEstado=""
+- normal, nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/foto_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- normal, nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=1 gblEstado=""
+- normal, varEditarRechazado en blanco:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=blank gblGuardando=false colEditadas=1 gblEstado=""
+- reemplazar (adjunto), nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/foto_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrInicio)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- reemplazar (adjunto), varEdición vieja y nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""
+- rechazo, casilla vacía:
+    Notify[Error] Favor de completar/corregir el campo del Nombre del archivo
+    varEdición=true varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""
+
+=== Button1 SIN informe
+- rechazo:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, carpeta con punto:
+    OPPSpdf.Run(nombre="DAM-QRH-SM Ver 5_img.svg", ruta="OPPSrepositorio/X_Final_28_10_2026_13_40/DAM-QRH-SM Ver 5.2 - SmartMoor Series II/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como DAM-QRH-SM Ver 5.svg"
+- rechazo, mayúsculas distintas:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, doble clic (ya se está enviando):
+    varEdición=true varEditarRechazado=true gblGuardando=true colEditadas=1 gblEstado=""
+- normal, nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- normal, nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=1 gblEstado=""
+- normal, varEditarRechazado en blanco:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=blank gblGuardando=false colEditadas=1 gblEstado=""
+- reemplazar (adjunto), nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- reemplazar (adjunto), varEdición vieja y nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""
+- rechazo, casilla vacía:
+    Notify[Error] Favor de completar/corregir el campo del Nombre del archivo
+    varEdición=true varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""
+
+=== Button1 CON informe
+- rechazo:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/PA Sist_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, carpeta con punto:
+    OPPSpdf.Run(nombre="DAM-QRH-SM Ver 5_img.svg", ruta="OPPSrepositorio/X_Final_28_10_2026_13_40/DAM-QRH-SM Ver 5.2 - SmartMoor Series II/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/X_Final_28_10_2026_13_40/DAM-QRH-SM Ver 5.2 - SmartMoor Series II/DAM-QRH-SM Ver 5_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como DAM-QRH-SM Ver 5.svg"
+- rechazo, mayúsculas distintas:
+    OPPSpdf.Run(nombre="PA Sist_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/PA Sist_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=true varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como PA Sist_img.svg"
+- rechazo, doble clic (ya se está enviando):
+    varEdición=true varEditarRechazado=true gblGuardando=true colEditadas=1 gblEstado=""
+- normal, nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/foto_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- normal, nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=1 gblEstado=""
+- normal, varEditarRechazado en blanco:
+    Notify[Error] Ya existe un archivo con el nombre «foto_img.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=blank gblGuardando=false colEditadas=1 gblEstado=""
+- reemplazar (adjunto), nombre nuevo:
+    OPPSpdf.Run(nombre="foto_img.svg", ruta="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/", nombre2="", proy=156, attach=1739, email=usuario@pancanal.com, pdf="")
+    OPPSinformeAdjunto.Run(tipo="edicion", destino="OPPSrepositorio/QQQ_Conceptual_28_10_2026_19_15/foto_img.svg", proy=156, archivo="Informe técnico.pdf" blob:informe)
+    Notify[Success] Archivo editado creado en la carpeta asociada.
+    Navigate(scrEditorPdf)
+    Reset(attInformeEdicion_2)
+    varEdición=false varEditarRechazado=false gblGuardando=false colEditadas=0 gblEstado="Enviadas 1 imagen(es) a OPPSpdf como foto.svg"
+- reemplazar (adjunto), varEdición vieja y nombre que ya existe:
+    Notify[Error] Ya existe un archivo con el nombre «foto.svg» en la carpeta de destino. Debe cambiar el nombre antes de continuar.
+    varEdición=false varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""
+- rechazo, casilla vacía:
+    Notify[Error] Favor de completar/corregir el campo del Nombre del archivo
+    varEdición=true varEditarRechazado=true gblGuardando=false colEditadas=1 gblEstado=""

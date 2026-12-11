@@ -1,0 +1,24 @@
+@OPPSrepositorio=Table({ID:1,'Full Path':"OPPSrepositorio/P7",ProyID:{Id:7,Value:"7"}},{ID:2,'Full Path':"OPPSrepositorio/P7/plano.pdf",ProyID:{Id:7,Value:"7"}})
+@varIDproySeleccionado=7
+@varAdjOPPSRuta="OPPSrepositorio/P7"
+@colAdjOPPSExist=Filter(OPPSrepositorio, false)
+@varAdjOPPSVueltas=0
+@varTmrAdjOPPS=true
+@colAdjOPPS=Table({Original:"plano.pdf",Contenido:"",Ext:"pdf",Nuevo:"plano_Adjuntado_OPPS.pdf"},{Original:"foto.jpg",Contenido:"",Ext:"jpg",Nuevo:"foto_Adjuntado_OPPS.jpg"})
+  true; Set(varAdjOPPSVueltas, varAdjOPPSVueltas + 1); ClearCollect(colAdjOPPSExist, Filter(OPPSrepositorio, ProyID.Id = varIDproySeleccionado)); If(     varAdjOPPSVueltas >= 6 ||     IsEmpty(         Filter(             colAdjOPPS,             IsBlank(LookUp(colAdjOPPSExist, Lower('Full Path') = Lower(varAdjOPPSRuta & "/" & Nuevo)))         )     ),     Set(varTmrAdjOPPS, false) ); "todavía no aparece => vuelta " & varAdjOPPSVueltas & ", sigue=" & varTmrAdjOPPS
+@OPPSrepositorio=Table({ID:1,'Full Path':"OPPSrepositorio/P7",ProyID:{Id:7,Value:"7"}},{ID:2,'Full Path':"OPPSrepositorio/P7/plano_Adjuntado_OPPS.pdf",ProyID:{Id:7,Value:"7"}},{ID:3,'Full Path':"OPPSrepositorio/P7/foto_Adjuntado_OPPS.jpg",ProyID:{Id:7,Value:"7"}})
+@varIDproySeleccionado=7
+@varAdjOPPSRuta="OPPSrepositorio/P7"
+@colAdjOPPSExist=Filter(OPPSrepositorio, false)
+@varAdjOPPSVueltas=0
+@varTmrAdjOPPS=true
+@colAdjOPPS=Table({Original:"plano.pdf",Contenido:"",Ext:"pdf",Nuevo:"plano_Adjuntado_OPPS.pdf"},{Original:"foto.jpg",Contenido:"",Ext:"jpg",Nuevo:"foto_Adjuntado_OPPS.jpg"})
+  true; Set(varAdjOPPSVueltas, varAdjOPPSVueltas + 1); ClearCollect(colAdjOPPSExist, Filter(OPPSrepositorio, ProyID.Id = varIDproySeleccionado)); If(     varAdjOPPSVueltas >= 6 ||     IsEmpty(         Filter(             colAdjOPPS,             IsBlank(LookUp(colAdjOPPSExist, Lower('Full Path') = Lower(varAdjOPPSRuta & "/" & Nuevo)))         )     ),     Set(varTmrAdjOPPS, false) ); "ya aparecen => vuelta " & varAdjOPPSVueltas & ", sigue=" & varTmrAdjOPPS
+@OPPSrepositorio=Table({ID:1,'Full Path':"OPPSrepositorio/P7",ProyID:{Id:7,Value:"7"}})
+@varIDproySeleccionado=7
+@varAdjOPPSRuta="OPPSrepositorio/P7"
+@colAdjOPPSExist=Filter(OPPSrepositorio, false)
+@varAdjOPPSVueltas=5
+@varTmrAdjOPPS=true
+@colAdjOPPS=Table({Original:"plano.pdf",Contenido:"",Ext:"pdf",Nuevo:"plano_Adjuntado_OPPS.pdf"},{Original:"foto.jpg",Contenido:"",Ext:"jpg",Nuevo:"foto_Adjuntado_OPPS.jpg"})
+  true; Set(varAdjOPPSVueltas, varAdjOPPSVueltas + 1); ClearCollect(colAdjOPPSExist, Filter(OPPSrepositorio, ProyID.Id = varIDproySeleccionado)); If(     varAdjOPPSVueltas >= 6 ||     IsEmpty(         Filter(             colAdjOPPS,             IsBlank(LookUp(colAdjOPPSExist, Lower('Full Path') = Lower(varAdjOPPSRuta & "/" & Nuevo)))         )     ),     Set(varTmrAdjOPPS, false) ); "sexta vuelta sin aparecer => vuelta " & varAdjOPPSVueltas & ", sigue=" & varTmrAdjOPPS

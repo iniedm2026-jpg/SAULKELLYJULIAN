@@ -1,0 +1,136 @@
+{
+  "flowId": "59fb2387-b239-4c2a-9a33-dafffbf355c9",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPSgetPdf",
+  "state": "Started",
+  "lastModifiedTime": "2026-09-25T20:24:54.7456985Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "Pdf file path.",
+                "title": "PdfRuta",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_1": {
+                "description": "Identifier del PDF.",
+                "title": "Identifier",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "required": [
+              "text",
+              "text_1"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Get_file_content_using_path": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "path": "@triggerBody()?['text']",
+            "inferContentType": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetFileContentByPath"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Compose_Uri_To_PDF": {
+        "runAfter": {
+          "Compose_CantidadPag": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@datauri(base64ToBinary(body('Get_file_content_using_path')?['$content']))"
+      },
+      "Respond_to_a_Power_App_or_flow": {
+        "runAfter": {
+          "Compose_Uri_To_PDF": [
+            "Succeeded"
+          ]
+        },
+        "type": "Response",
+        "kind": "PowerApp",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "pdf": {
+                "title": "pdf",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "cantidadpages": {
+                "title": "cantidadpages",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "additionalProperties": {}
+          },
+          "statusCode": 200,
+          "body": {
+            "pdf": "@{outputs('Compose_Uri_To_PDF')}",
+            "cantidadpages": "@{outputs('Compose_CantidadPag')}"
+          }
+        }
+      },
+      "Compose_CantidadPag": {
+        "runAfter": {
+          "Get_file_content_using_path": [
+            "Succeeded"
+          ]
+        },
+        "type": "Compose",
+        "inputs": "@sub(length(split(replace(replace(replace(replace(base64ToString(outputs('Get_file_content_using_path')?['body']['$content']), '/Type /Pages', ''), 'Type/Pages', ''), '/Type /Page', 'TYPE_PAGE'), 'Type/Page', 'TYPE_PAGE'), 'TYPE_PAGE')), 1)"
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

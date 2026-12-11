@@ -1,0 +1,246 @@
+{
+  "flowId": "74f3aac7-d8eb-49aa-9a6d-d12fba3c34fd",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPSpreCreateMultiples",
+  "state": "Started",
+  "lastModifiedTime": "2026-09-29T13:01:14.0767069Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "Please enter your input",
+                "title": "IDproy",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_1": {
+                "description": "Please enter your input",
+                "title": "RutaFolder",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "file": {
+                "description": "Please select file or image",
+                "title": "Archivos",
+                "type": "object",
+                "properties": {
+                  "contentBytes": {
+                    "type": "string",
+                    "format": "byte"
+                  },
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "x-ms-content-hint": "FILE",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "required": [
+              "text",
+              "text_1",
+              "file"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Condition": {
+        "actions": {
+          "Create_file_1_1": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "folderPath": "@triggerBody()?['text_1']",
+                "name": "@triggerBody()?['file']?['name']",
+                "body": "@triggerBody()?['file']?['contentBytes']"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "CreateFile"
+              },
+              "authentication": "@parameters('$authentication')"
+            },
+            "runtimeConfiguration": {
+              "contentTransfer": {
+                "transferMode": "Chunked"
+              }
+            }
+          },
+          "Update_file_properties_1": {
+            "runAfter": {
+              "Create_file_1_1": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65",
+                "id": "@outputs('Create_file_1_1')?['body/ItemId']",
+                "item/editcreate": "create",
+                "item/ImgPDF": "PDF",
+                "item/AdjuntosPreliminar/Value": "Pendiente"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "PatchFileItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {},
+        "else": {
+          "actions": {
+            "Create_file_1": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "folderPath": "@triggerBody()?['text_1']",
+                  "name": "@triggerBody()?['file']?['name']",
+                  "body": "@triggerBody()?['file']?['contentBytes']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "CreateFile"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            },
+            "Update_file_properties_2": {
+              "runAfter": {
+                "Create_file_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65",
+                  "id": "@outputs('Create_file_1')?['body/ItemId']",
+                  "item/editcreate": "create",
+                  "item/ImgPDF": "IMG",
+                  "item/AdjuntosPreliminar/Value": "Pendiente"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline",
+                  "operationId": "PatchFileItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@endsWith(toLower(triggerBody()?['file']?['name']), '.pdf')",
+                true
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Get_files_(properties_only)": {
+        "runAfter": {
+          "Condition": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65",
+            "folderPath": "@triggerBody()?['text_1']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetFileItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "For_each": {
+        "foreach": "@outputs('Get_files_(properties_only)')?['body/value']",
+        "actions": {
+          "Update_file_properties": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "d0f1b4ee-a9ec-4044-83d3-edec01daae65",
+                "id": "@items('For_each')?['ID']",
+                "item/ProyID/Id": "@triggerBody()?['text']",
+                "item/editcreate": "create"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline",
+                "operationId": "PatchFileItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Get_files_(properties_only)": [
+            "Succeeded"
+          ]
+        },
+        "type": "Foreach"
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

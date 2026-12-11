@@ -1,0 +1,15 @@
+OPPScreateFolderProy | Send_an_email_(V2) | [ESI] Nueva Planta Arquitectónica Asignada para Revisión - @{triggerBody()?['tex | enlaces reemplazados: 1 (de1315a7-d3c1-4c5d-9a23-28e31de2af5c) | botón: true | colores corregidos: 1 | tabla reparada: false
+OPPScreateFolderProy | Get_files_(properties_only) | folderPath -> @outputs('Create_new_folder')?['body/{Name}']
+OPPScreateFolderProy | Create_item | item/Recibido_OPPS -> @formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyy-MM-dd')
+OPPScreateFolderProy | Send_an_email_(V2) | emailMessage/Body (Fecha de Vencimiento) -> @{if(empty(outputs('Create_item')?['body/Fecha_vencimiento']), triggerBody()?['text_5'], formatDateTime(outputs('Create_item')?['body/Fecha_vencimiento'], 'dd/MM/yyyy'))}
+OPPScreateEncargado | Send_an_email_(V2) | [ESI] Planta Arquitectónica - Encargado Asignado - @{first(
+    split(
+        | enlaces reemplazados: 1 (8d040485-3075-4618-801c-4051101cc207) | botón: true | colores corregidos: 1 | tabla reparada: false
+OPPSfinalizarRevisión | Condition/Send_an_email_(V2) | [ESI] Planta Arquitectónica - Espera de aprobación - @{first(
+    split(
+      | enlaces reemplazados: 1 (de1315a7-d3c1-4c5d-9a23-28e31de2af5c) | botón: true | colores corregidos: 1 | tabla reparada: false
+OPPSfinalizarRevisión | Condition(no)/Send_an_email_(V2)_1 | [ESI] Planta Arquitectónica - Espera de aprobación - @{first(
+    split(
+      | enlaces reemplazados: 1 (8d040485-3075-4618-801c-4051101cc207) | botón: true | colores corregidos: 1 | tabla reparada: true
+OPPSconsolidadoPDF | Condicion_tipo_correo/Enviar_correo_rechazo | [ESI] Planta Arquitectónica Rechazada - @{outputs('Obtener_proyecto')?['body/No' | enlaces reemplazados: 1 (de1315a7-d3c1-4c5d-9a23-28e31de2af5c) | botón: true | colores corregidos: 0 | tabla reparada: false
+OPPSconsolidadoPDF | Condicion_tipo_correo(no)/Enviar_correo_consolidado | [ESI] Planta Arquitectónica Completada - @{outputs('Obtener_proyecto')?['body/No | enlaces reemplazados: 1 (de1315a7-d3c1-4c5d-9a23-28e31de2af5c) | botón: true | colores corregidos: 0 | tabla reparada: false

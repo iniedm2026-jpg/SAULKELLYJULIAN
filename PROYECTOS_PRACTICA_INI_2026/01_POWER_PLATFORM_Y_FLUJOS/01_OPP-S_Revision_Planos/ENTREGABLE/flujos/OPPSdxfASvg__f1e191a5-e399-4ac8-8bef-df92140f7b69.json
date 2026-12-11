@@ -1,0 +1,262 @@
+{
+  "flowId": "f1e191a5-e399-4ac8-8bef-df92140f7b69",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPSdxfASvg",
+  "state": "Started",
+  "lastModifiedTime": "2026-12-01T15:51:16.2724584Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "file": {
+                "title": "Archivo",
+                "type": "object",
+                "x-ms-dynamically-added": true,
+                "description": "Archivo DXF exportado de AutoCAD",
+                "x-ms-content-hint": "FILE",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "contentBytes": {
+                    "type": "string",
+                    "format": "byte"
+                  }
+                }
+              }
+            },
+            "required": [
+              "file"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Tamano_valido": {
+        "actions": {
+          "Convertir_DXF": {
+            "runAfter": {},
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "source": "sites/pancanal.sharepoint.com,958fd4c5-f244-4af4-8724-92c90c061583,d6f2ad4d-5bb3-4c05-a3bf-b7c9e2e819e1",
+                "drive": "b!xdSPlUTy9EqHJJLJDAYVg02t8tazWwVMo7-3yeLoGeEMx9oW7kagRZ3xSV1gxQUW",
+                "file": "016BTY2DEGWSKR7LEIHZBZVWJ3RR2UEYML",
+                "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMG76QGY2CK4U5GIRCOQHPHYDAGJ",
+                "ScriptParameters/dxfBase64": "@triggerBody()?['file']?['contentBytes']"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+                "connectionName": "shared_excelonlinebusiness",
+                "operationId": "RunScriptProd"
+              },
+              "retryPolicy": {
+                "type": "exponential",
+                "count": 2,
+                "interval": "PT10S",
+                "minimumInterval": "PT5S",
+                "maximumInterval": "PT30S"
+              },
+              "authentication": "@parameters('$authentication')"
+            },
+            "description": "Office Script DxfASvg (OneDrive de la cuenta de los flujos OPP-S) sobre /Plantillas/OPPSzip.xlsx del sitio OPPS."
+          },
+          "Resultado": {
+            "runAfter": {
+              "Convertir_DXF": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@json(body('Convertir_DXF')?['result'])"
+          },
+          "Responder": {
+            "runAfter": {
+              "Resultado": [
+                "Succeeded"
+              ]
+            },
+            "type": "Response",
+            "kind": "PowerApp",
+            "inputs": {
+              "statusCode": 200,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ok": {
+                    "title": "ok",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  },
+                  "svg": {
+                    "title": "svg",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  },
+                  "mensaje": {
+                    "title": "mensaje",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  },
+                  "omitidas": {
+                    "title": "omitidas",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "body": {
+                "ok": "@{if(equals(outputs('Resultado')?['ok'], true), 'si', 'no')}",
+                "svg": "@{outputs('Resultado')?['svg']}",
+                "mensaje": "@{outputs('Resultado')?['mensaje']}",
+                "omitidas": "@{outputs('Resultado')?['omitidas']}"
+              }
+            }
+          },
+          "Responder_error": {
+            "runAfter": {
+              "Convertir_DXF": [
+                "Failed",
+                "TimedOut"
+              ]
+            },
+            "type": "Response",
+            "kind": "PowerApp",
+            "inputs": {
+              "statusCode": 200,
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ok": {
+                    "title": "ok",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  },
+                  "svg": {
+                    "title": "svg",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  },
+                  "mensaje": {
+                    "title": "mensaje",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  },
+                  "omitidas": {
+                    "title": "omitidas",
+                    "type": "string",
+                    "x-ms-content-hint": "TEXT",
+                    "x-ms-dynamically-added": true
+                  }
+                },
+                "additionalProperties": {}
+              },
+              "body": {
+                "ok": "no",
+                "svg": "",
+                "mensaje": "No se pudo convertir el archivo en este momento. Inténtelo de nuevo en unos minutos.",
+                "omitidas": ""
+              }
+            }
+          }
+        },
+        "runAfter": {},
+        "else": {
+          "actions": {
+            "Responder_muy_grande": {
+              "runAfter": {},
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "title": "ok",
+                      "type": "string",
+                      "x-ms-content-hint": "TEXT",
+                      "x-ms-dynamically-added": true
+                    },
+                    "svg": {
+                      "title": "svg",
+                      "type": "string",
+                      "x-ms-content-hint": "TEXT",
+                      "x-ms-dynamically-added": true
+                    },
+                    "mensaje": {
+                      "title": "mensaje",
+                      "type": "string",
+                      "x-ms-content-hint": "TEXT",
+                      "x-ms-dynamically-added": true
+                    },
+                    "omitidas": {
+                      "title": "omitidas",
+                      "type": "string",
+                      "x-ms-content-hint": "TEXT",
+                      "x-ms-dynamically-added": true
+                    }
+                  },
+                  "additionalProperties": {}
+                },
+                "body": {
+                  "ok": "no",
+                  "svg": "",
+                  "mensaje": "El DXF es muy grande (más de 4 MB). En AutoCAD, expórtelo con «Seleccionar objetos» y elija solo el símbolo.",
+                  "omitidas": ""
+                }
+              }
+            }
+          }
+        },
+        "expression": {
+          "lessOrEquals": [
+            "@length(coalesce(triggerBody()?['file']?['contentBytes'], ''))",
+            6000000
+          ]
+        },
+        "type": "If",
+        "description": "La acción «Ejecutar script» admite hasta 5 MB; un símbolo exportado con «Seleccionar objetos» pesa mucho menos."
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_excelonlinebusiness": {
+      "connectionName": "df0114f64b134220b68d852d0c62100b",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "displayName": "Excel Online (Business)",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+      "brandColor": "#107C41",
+      "tier": "Standard",
+      "apiName": "excelonlinebusiness",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+import fs from "node:fs";
+import { leerZip } from "../scripts/zip.mjs";
+const a = leerZip(fs.readFileSync(process.argv[2]));
+const k = Object.keys(a).find(x => x.endsWith("DataSources.json"));
+const ds = JSON.parse(a[k].toString("utf8")).DataSources;
+const t = ds.find(d => d.Name === process.argv[3]);
+const td = JSON.parse(t.TableDefinition);
+const p = td.Schema?.items?.properties || td.schema?.items?.properties || td.items?.properties || {};
+console.log(Object.keys(td).join(","), "| campos:", Object.keys(p).length);
+for (const [n, v] of Object.entries(p)) if (!/^(\{|OData|_)/.test(n)) console.log(n.padEnd(34), (v.type || "") + (v.format ? "/" + v.format : ""), v["x-ms-permission"] || "", v.title || "", v["x-ms-capabilities"] ? "" : "");

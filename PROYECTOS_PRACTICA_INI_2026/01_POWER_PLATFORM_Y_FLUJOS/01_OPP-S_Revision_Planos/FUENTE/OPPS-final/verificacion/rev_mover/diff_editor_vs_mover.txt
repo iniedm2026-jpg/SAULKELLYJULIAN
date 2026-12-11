@@ -1,0 +1,918 @@
+--- borradores/scrEditorImagenFinal_2.pa.yaml	2026-10-26 17:33:15.208316600 -0500
++++ verificacion/rev_mover/mover_desrenombrado.pa.yaml	2026-10-26 17:42:29.142662000 -0500
+@@ -12,123 +12,146 @@
+       Fill: =RGBA(245, 245, 245, 1)
+       LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+       OnVisible: |-
+-        =Set(inicioTimer,false);
++        =// Copia del editor con la herramienta Mover. Se abre desde el editor normal (botón
++        // 'Mover símbolos') y conserva la imagen, las formas, el recorte y el zoom, que son
++        // variables y colecciones globales. Si llega sin imagen, la carga como el editor normal.
++        Set(varAviso, false);
++        // ---- Herramienta Mover ----
++        // gblMovArrastre: una regla se movió y su posición aún no se confirma.
++        // gblMovPrevX / gblMovPrevY: valor de las reglas en el tic anterior de tmrMover_mv.
++        // gblPulsoMov: pulso que reinicia solo las reglas.
++        Set(gblMovArrastre, false);
++        Set(gblMovPrevX, -1);
++        Set(gblMovPrevY, -1);
++        Set(gblPulsoMov, false);
+         If(
+-            InicioTimerEdicionGuardado = true,
+-            Set(inicioTimer, true)
+-        );
++            !IsBlank(gblBase64),
++            Set(gblHerramienta, "mover");
++            Set(gblHayP1, false);
++            Set(
++                gblEstado,
++                "Mover: toca un símbolo para elegirlo y luego un lugar vacío para llevarlo allí, o arrastra los círculos de las reglas (abajo y a la derecha)."
++            ),
++            // Sin imagen: misma carga que el editor normal.
++            Set(inicioTimer,false);
++            If(
++                InicioTimerEdicionGuardado = true,
++                Set(inicioTimer, true)
++            );
+ 
+-        Set(varAviso,false);
++            Set(varAviso,false);
+ 
+ 
+ 
+-        // Lienzo de trabajo. La ruta PDF trae paginas verticales: con el
+-        // lienzo 4:3 la pagina cabia (preserveAspectRatio='xMidYMid meet'),
+-        // pero quedaba como una franja estrecha centrada, con margenes
+-        // blancos enormes a los lados que la rejilla cubria igual.
+-        If(
+-            Lower(PDForIMG) = "pdf",
+-            Set(gblLienzoW, 1224); Set(gblLienzoH, 1584),
+-            Set(gblLienzoW, 1600); Set(gblLienzoH, 1200)
+-        );
+-        Set(gblAncho, gblLienzoW);
+-        Set(gblAlto, gblLienzoH);
+-        Set(gblRecX, 0);
+-        Set(gblRecY, 0);
+-        Set(gblRecW, gblLienzoW);
+-        Set(gblRecH, gblLienzoH);
+-        // ---- Zoom de solo vista ----
+-        // gblVis* es la ventana que se VE en pantalla, siempre dentro del
+-        // recorte gblRec*. Con gblZoom = 1 coincide con el recorte y todo
+-        // funciona igual que antes. El archivo final usa siempre gblRec*
+-        // (lblSvg_3), asi que el zoom nunca modifica la imagen.
+-        Set(gblZoom, 1);
+-        Set(gblVisX, 0);
+-        Set(gblVisY, 0);
+-        Set(gblVisW, gblLienzoW);
+-        Set(gblVisH, gblLienzoH);
+-        Set(gblCelda, 20);
+-        Set(gblCW, 20);
+-        Set(gblCH, 20);
+-        Set(gblVerRejilla, false);
+-        Set(gblDiag, "Toca una celda para medir la rejilla.");
+-        Set(gblDiagImg, "");
+-        Set(gblBase64, "");
+-        Set(gblNombre, "imagen");
+-        Set(gblBiblioUrl, "");
+-        Set(gblBiblioNombre, "");
+-        Set(gblBiblioMime, "image/png");
+-        Set(gblConfirmar, false);
+-        Set(gblRutaDestino, "");
+-        Set(gblCarpetaActual, "");
+-        Set(gblBiblioId, "");
+-        Set(gblHerramienta, "rect");
+-        Set(gblColor, "#D13438");
+-        Set(gblGrosor, 8);
+-        Set(gblOpacidad, 100);
+-        Set(gblTam, 56);
+-        Set(gblSel, 0);
+-        Set(gblContador, 0);
+-        Set(gblNumero, 0);
+-        Set(gblHayP1, false);
+-        Set(gblP1X, 0);
+-        Set(gblP1Y, 0);
+-        // Celda del primer toque. Las formas de area se construyen con las
+-        // esquinas exteriores del bloque que va de esta celda a la del
+-        // segundo toque, no con los centros de ambas.
+-        Set(gblP1Col, 0);
+-        Set(gblP1Fil, 0);
+-        Set(gblFondoLienzo, "#FFFFFF");
+-        Set(gblPulso, false);
+-        // gblFondoEsSvg indica como hay que pintar el fondo del lienzo:
+-        //   false -> gblBase64 es un data URI  -> se usa <image xlink:href='...'>
+-        //   true  -> gblBase64 es marcado <svg> -> se anida tal cual dentro del SVG
+-        // Es la unica pieza que faltaba para que las anotaciones se vean
+-        // encima de las imagenes que llegan de la biblioteca OPPS.
+-        Set(gblFondoEsSvg, false);
+-        Set(gblBiblioRaw, "");
+-        // ---- Simbolos y leyenda ----
+-        // gblSimNombre / gblSimColor guardan el simbolo elegido en galSimbolos_3.
+-        // El nombre se copia a la columna Texto de la forma: la leyenda lo lee de
+-        // ahi, asi que no hay que repetir la lista de nombres en dos sitios.
+-        Set(gblSimNombre, "");
+-        Set(gblSimColor, "#FFD700");
+-        Set(gblVerLeyenda, true);
+-        Set(gblLeyEsquina, "ID");
+-        Set(gblLeyTam, 100);
+-        Set(gblEstado, "Cargando la imagen del proyecto...");
+-        ClearCollect(
+-            colFormas,
+-            {
+-                Id: 0,
+-                Tipo: "",
+-                X: 0,
+-                Y: 0,
+-                W: 0,
+-                H: 0,
+-                Color: "",
+-                Grosor: 0,
+-                Opacidad: 0,
+-                Texto: "",
+-                Num: 0,
+-                Tam: 0,
+-                Ang: 0
+-            }
+-        );
+-        Clear(colFormas);
+-        // RX/RY/RW/RH = ventana de recorte vigente cuando se capturo el
+-        // trazo. El PenInput cubre solo la parte visible del lienzo, asi que
+-        // un trazo hay que repintarlo en esa misma caja y no sobre el lienzo
+-        // entero: si no, con recorte activo sale desplazado y estirado.
+-        ClearCollect(colTrazos, { Id: 0, Uri: "", RX: 0, RY: 0, RW: 0, RH: 0 });
+-        Clear(colTrazos);
+-        If(
+-            IsEmpty(colEditadas),
++            // Lienzo de trabajo. La ruta PDF trae paginas verticales: con el
++            // lienzo 4:3 la pagina cabia (preserveAspectRatio='xMidYMid meet'),
++            // pero quedaba como una franja estrecha centrada, con margenes
++            // blancos enormes a los lados que la rejilla cubria igual.
++            If(
++                Lower(PDForIMG) = "pdf",
++                Set(gblLienzoW, 1224); Set(gblLienzoH, 1584),
++                Set(gblLienzoW, 1600); Set(gblLienzoH, 1200)
++            );
++            Set(gblAncho, gblLienzoW);
++            Set(gblAlto, gblLienzoH);
++            Set(gblRecX, 0);
++            Set(gblRecY, 0);
++            Set(gblRecW, gblLienzoW);
++            Set(gblRecH, gblLienzoH);
++            // ---- Zoom de solo vista ----
++            // gblVis* es la ventana que se VE en pantalla, siempre dentro del
++            // recorte gblRec*. Con gblZoom = 1 coincide con el recorte y todo
++            // funciona igual que antes. El archivo final usa siempre gblRec*
++            // (lblSvg_3), asi que el zoom nunca modifica la imagen.
++            Set(gblZoom, 1);
++            Set(gblVisX, 0);
++            Set(gblVisY, 0);
++            Set(gblVisW, gblLienzoW);
++            Set(gblVisH, gblLienzoH);
++            Set(gblCelda, 20);
++            Set(gblCW, 20);
++            Set(gblCH, 20);
++            Set(gblVerRejilla, false);
++            Set(gblDiag, "Toca una celda para medir la rejilla.");
++            Set(gblDiagImg, "");
++            Set(gblBase64, "");
++            Set(gblNombre, "imagen");
++            Set(gblBiblioUrl, "");
++            Set(gblBiblioNombre, "");
++            Set(gblBiblioMime, "image/png");
++            Set(gblConfirmar, false);
++            Set(gblRutaDestino, "");
++            Set(gblCarpetaActual, "");
++            Set(gblBiblioId, "");
++            Set(gblHerramienta, "rect");
++            Set(gblColor, "#D13438");
++            Set(gblGrosor, 8);
++            Set(gblOpacidad, 100);
++            Set(gblTam, 56);
++            Set(gblSel, 0);
++            Set(gblContador, 0);
++            Set(gblNumero, 0);
++            Set(gblHayP1, false);
++            Set(gblP1X, 0);
++            Set(gblP1Y, 0);
++            // Celda del primer toque. Las formas de area se construyen con las
++            // esquinas exteriores del bloque que va de esta celda a la del
++            // segundo toque, no con los centros de ambas.
++            Set(gblP1Col, 0);
++            Set(gblP1Fil, 0);
++            Set(gblFondoLienzo, "#FFFFFF");
++            Set(gblPulso, false);
++            // gblFondoEsSvg indica como hay que pintar el fondo del lienzo:
++            //   false -> gblBase64 es un data URI  -> se usa <image xlink:href='...'>
++            //   true  -> gblBase64 es marcado <svg> -> se anida tal cual dentro del SVG
++            // Es la unica pieza que faltaba para que las anotaciones se vean
++            // encima de las imagenes que llegan de la biblioteca OPPS.
++            Set(gblFondoEsSvg, false);
++            Set(gblBiblioRaw, "");
++            // ---- Simbolos y leyenda ----
++            // gblSimNombre / gblSimColor guardan el simbolo elegido en galSimbolos_3.
++            // El nombre se copia a la columna Texto de la forma: la leyenda lo lee de
++            // ahi, asi que no hay que repetir la lista de nombres en dos sitios.
++            Set(gblSimNombre, "");
++            Set(gblSimColor, "#FFD700");
++            Set(gblVerLeyenda, true);
++            Set(gblLeyEsquina, "ID");
++            Set(gblLeyTam, 100);
++            Set(gblEstado, "Cargando la imagen del proyecto...");
+             ClearCollect(
+-                colEditadas,
+-                { Nombre: "", Uri: "", Svg: "", Formas: "", Cuando: Now() }
++                colFormas,
++                {
++                    Id: 0,
++                    Tipo: "",
++                    X: 0,
++                    Y: 0,
++                    W: 0,
++                    H: 0,
++                    Color: "",
++                    Grosor: 0,
++                    Opacidad: 0,
++                    Texto: "",
++                    Num: 0,
++                    Tam: 0,
++                    Ang: 0
++                }
++            );
++            Clear(colFormas);
++            // RX/RY/RW/RH = ventana de recorte vigente cuando se capturo el
++            // trazo. El PenInput cubre solo la parte visible del lienzo, asi que
++            // un trazo hay que repintarlo en esa misma caja y no sobre el lienzo
++            // entero: si no, con recorte activo sale desplazado y estirado.
++            ClearCollect(colTrazos, { Id: 0, Uri: "", RX: 0, RY: 0, RW: 0, RH: 0 });
++            Clear(colTrazos);
++            If(
++                IsEmpty(colEditadas),
++                ClearCollect(
++                    colEditadas,
++                    { Nombre: "", Uri: "", Svg: "", Formas: "", Cuando: Now() }
++                );
++                Clear(colEditadas)
+             );
+-            Clear(colEditadas)
++            Set(varTimerRecargarIMG, true)
+         )
+     Children:
+       - ctnRaiz_3:
+@@ -173,7 +196,7 @@
+                         Fill: |
+                           =RGBA(0,60,109,1)
+                         Logo: =logoblue
+-                        Title: ="Editor de Imágenes - OPPS"
++                        Title: ="Editor de Imágenes - OPPS (con herramienta Mover)"
+             - ctnCuerpo_3:
+                 Control: GroupContainer@1.5.0
+                 Variant: AutoLayout
+@@ -283,7 +306,29 @@
+                               LayoutMinHeight: =230
+                               LayoutMinWidth: =120
+                               OnSelect: |-
+-                                =Set(gblSel, ThisItem.Id);
++                                =// Confirma la posición de las reglas que todavía no se haya confirmado.
++                                With(
++                                    {
++                                        f0: LookUp(colFormas, Id = gblSel),
++                                        vx0: Round(sldRegX_mv.Value, 0),
++                                        vy0: Round(-sldRegY_mv.Value, 0)
++                                    },
++                                    With(
++                                        {
++                                            ox0: If(f0.Tipo in ["rect", "ellipse", "line", "arrow"], f0.W / 2, 0),
++                                            oy0: If(f0.Tipo in ["rect", "ellipse", "line", "arrow"], f0.H / 2, 0)
++                                        },
++                                        If(
++                                            gblMovArrastre && sldRegX_mv.Visible && !IsBlank(f0) &&
++                                            (vx0 <> Round(f0.X + ox0, 0) || vy0 <> Round(f0.Y + oy0, 0)),
++                                            Patch(colFormas, f0, { X: vx0 - ox0, Y: vy0 - oy0 })
++                                        )
++                                    )
++                                );
++                                Set(gblSel, ThisItem.Id);
++                                Set(gblMovArrastre, false);
++                                Set(gblMovPrevX, -1);
++                                Set(gblMovPrevY, -1);
+                                 Set(gblPulso, true);
+                                 Set(gblPulso, false)
+                               TemplatePadding: =2
+@@ -331,7 +376,7 @@
+                             Control: Classic/Slider@2.1.0
+                             Properties:
+                               Default: =LookUp(colFormas, Id = gblSel, X)
+-                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
++                              DisplayMode: =If(gblSel > 0 && gblHerramienta <> "mover", DisplayMode.Edit, DisplayMode.Disabled)
+                               Height: =26
+                               Max: =gblAncho
+                               OnChange: |-
+@@ -365,7 +410,7 @@
+                             Control: Classic/Slider@2.1.0
+                             Properties:
+                               Default: =LookUp(colFormas, Id = gblSel, Y)
+-                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
++                              DisplayMode: =If(gblSel > 0 && gblHerramienta <> "mover", DisplayMode.Edit, DisplayMode.Disabled)
+                               Height: =26
+                               Max: =gblAlto
+                               OnChange: |-
+@@ -395,7 +440,7 @@
+                             Control: Classic/Slider@2.1.0
+                             Properties:
+                               Default: =LookUp(colFormas, Id = gblSel, W)
+-                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
++                              DisplayMode: =If(gblSel > 0 && gblHerramienta <> "mover", DisplayMode.Edit, DisplayMode.Disabled)
+                               Height: =26
+                               Max: =gblAncho
+                               Min: =-gblAncho
+@@ -426,7 +471,7 @@
+                             Control: Classic/Slider@2.1.0
+                             Properties:
+                               Default: =LookUp(colFormas, Id = gblSel, H)
+-                              DisplayMode: =If(gblSel > 0, DisplayMode.Edit, DisplayMode.Disabled)
++                              DisplayMode: =If(gblSel > 0 && gblHerramienta <> "mover", DisplayMode.Edit, DisplayMode.Disabled)
+                               Height: =26
+                               Max: =gblAlto
+                               Min: =-gblAlto
+@@ -683,12 +728,75 @@
+                                       )
+                                     ImagePosition: =ImagePosition.Fill
+                                     Width: |-
+-                                      =Min(
+-                                          Parent.Width,
+-                                          Parent.Height * gblRecW / Max(gblRecH, 1)
++                                      =// Margen fijo para las reglas de Mover: 12 px arriba y a la izquierda,
++                                      // 36 px abajo y a la derecha. Es fijo para que la rejilla no se vuelva
++                                      // a medir al entrar o salir de Mover.
++                                      Min(
++                                          Parent.Width - 48,
++                                          (Parent.Height - 48) * gblRecW / Max(gblRecH, 1)
+                                       )
+-                                    X: =(Parent.Width - Self.Width) / 2
+-                                    Y: =(Parent.Height - Self.Height) / 2
++                                    X: =12 + (Parent.Width - 48 - Self.Width) / 2
++                                    Y: =12 + (Parent.Height - 48 - Self.Height) / 2
++                              - shpGuiaV_mv:
++                                  Control: Rectangle@2.3.0
++                                  Properties:
++                                    Fill: =RGBA(0, 229, 255, 0.85)
++                                    Height: =imgLienzo_3.Height
++                                    Visible: =sldRegX_mv.Visible
++                                    Width: =1
++                                    X: =imgLienzo_3.X + (sldRegX_mv.Value - gblVisX) * imgLienzo_3.Width / Max(gblVisW, 1)
++                                    Y: =imgLienzo_3.Y
++                              - shpGuiaH_mv:
++                                  Control: Rectangle@2.3.0
++                                  Properties:
++                                    Fill: =RGBA(0, 229, 255, 0.85)
++                                    Height: =1
++                                    Visible: =sldRegX_mv.Visible
++                                    Width: =imgLienzo_3.Width
++                                    X: =imgLienzo_3.X
++                                    Y: =imgLienzo_3.Y + (-sldRegY_mv.Value - gblVisY) * imgLienzo_3.Height / Max(gblVisH, 1)
++                              - shpMarco_mv:
++                                  Control: Rectangle@2.3.0
++                                  Properties:
++                                    BorderColor: =RGBA(0, 229, 255, 1)
++                                    BorderStyle: =BorderStyle.Dashed
++                                    BorderThickness: =2
++                                    Fill: =RGBA(0, 229, 255, 0.18)
++                                    Height: |-
++                                      =Max(
++                                          With(
++                                              { f: LookUp(colFormas, Id = gblSel) },
++                                              If(f.Tipo in ["text", "number"], f.Tam, Abs(f.H))
++                                          ) * imgLienzo_3.Height / Max(gblVisH, 1),
++                                          14
++                                      )
++                                    Visible: =sldRegX_mv.Visible
++                                    Width: |-
++                                      =Max(
++                                          With(
++                                              { f: LookUp(colFormas, Id = gblSel) },
++                                              If(f.Tipo in ["text", "number"], f.Tam, Abs(f.W))
++                                          ) * imgLienzo_3.Width / Max(gblVisW, 1),
++                                          14
++                                      )
++                                    X: =imgLienzo_3.X + (sldRegX_mv.Value - gblVisX) * imgLienzo_3.Width / Max(gblVisW, 1) - Self.Width / 2
++                                    Y: =imgLienzo_3.Y + (-sldRegY_mv.Value - gblVisY) * imgLienzo_3.Height / Max(gblVisH, 1) - Self.Height / 2
++                              - lblCoord_mv:
++                                  Control: Label@2.5.1
++                                  Properties:
++                                    Color: =RGBA(255, 255, 255, 1)
++                                    Fill: =RGBA(0, 62, 108, 0.80)
++                                    Font: =Font.'Segoe UI'
++                                    Height: =22
++                                    PaddingLeft: =6
++                                    Size: =9
++                                    Text: |-
++                                      ="X " & Round(sldRegX_mv.Value, 0) & "  ·  Y " & Round(-sldRegY_mv.Value, 0) &
++                                      If(gblMovArrastre, "  (sin confirmar)", "")
++                                    Visible: =sldRegX_mv.Visible
++                                    Width: =190
++                                    X: =imgLienzo_3.X + 4
++                                    Y: =imgLienzo_3.Y + 4
+                               - galFilas_3:
+                                   Control: Gallery@2.15.0
+                                   Variant: BrowseLayout_Vertical_TwoTextOneImageVariant_ver5.0
+@@ -802,6 +910,82 @@
+                                                       Switch(
+                                                       true,
+ 
++                                                      // Mover: un toque sobre una forma la elige; un toque en un lugar vacío lleva allí
++                                                      // la forma elegida. Va primero para que nunca fije un "primer punto".
++                                                      gblHerramienta = "mover",
++                                                      With(
++                                                          {
++                                                              tol: gblVisW / nc / 2,
++                                                              cajas: ["rect", "ellipse", "line", "arrow"],
++                                                              f0: LookUp(colFormas, Id = gblSel),
++                                                              vx0: Round(sldRegX_mv.Value, 0),
++                                                              vy0: Round(-sldRegY_mv.Value, 0)
++                                                          },
++                                                          // a) Si una regla quedó sin confirmar, se confirma primero.
++                                                          If(
++                                                              gblMovArrastre && sldRegX_mv.Visible && !IsBlank(f0) &&
++                                                              (vx0 <> Round(f0.X + If(f0.Tipo in cajas, f0.W / 2, 0), 0) ||
++                                                               vy0 <> Round(f0.Y + If(f0.Tipo in cajas, f0.H / 2, 0), 0)),
++                                                              Patch(
++                                                                  colFormas,
++                                                                  f0,
++                                                                  {
++                                                                      X: vx0 - If(f0.Tipo in cajas, f0.W / 2, 0),
++                                                                      Y: vy0 - If(f0.Tipo in cajas, f0.H / 2, 0)
++                                                                  }
++                                                              )
++                                                          );
++                                                          Set(gblMovArrastre, false);
++                                                          With(
++                                                              {
++                                                                  // b) Forma bajo el toque: la ÚLTIMA de colFormas que contiene el punto
++                                                                  //    (es la que se dibuja encima). Tolerancia: media celda.
++                                                                  toque: Last(
++                                                                      Filter(
++                                                                          colFormas,
++                                                                          If(
++                                                                              ThisRecord.Tipo in cajas,
++                                                                              px >= Min(ThisRecord.X, ThisRecord.X + ThisRecord.W) - tol &&
++                                                                              px <= Max(ThisRecord.X, ThisRecord.X + ThisRecord.W) + tol &&
++                                                                              py >= Min(ThisRecord.Y, ThisRecord.Y + ThisRecord.H) - tol &&
++                                                                              py <= Max(ThisRecord.Y, ThisRecord.Y + ThisRecord.H) + tol,
++                                                                              ThisRecord.Tipo in ["text", "number"],
++                                                                              Abs(ThisRecord.X - px) <= ThisRecord.Tam + tol &&
++                                                                              Abs(ThisRecord.Y - py) <= ThisRecord.Tam / 2 + tol,
++                                                                              // Símbolos: X, Y = centro; W x H = tamaño.
++                                                                              Abs(ThisRecord.X - px) <= Abs(ThisRecord.W) / 2 + tol &&
++                                                                              Abs(ThisRecord.Y - py) <= Abs(ThisRecord.H) / 2 + tol
++                                                                          )
++                                                                      )
++                                                                  ),
++                                                                  sel: LookUp(colFormas, Id = gblSel)
++                                                              },
++                                                              If(
++                                                                  // c) Toque sobre una forma: se elige.
++                                                                  !IsBlank(toque),
++                                                                  Set(gblSel, toque.Id);
++                                                                  Set(gblEstado, "Forma " & toque.Id & " elegida. Toca un lugar vacío para llevarla allí o arrastra las reglas."),
++                                                                  // d) Toque en un lugar vacío con una forma elegida: se lleva allí.
++                                                                  !IsBlank(sel),
++                                                                  Patch(
++                                                                      colFormas,
++                                                                      sel,
++                                                                      {
++                                                                          X: Round(px - If(sel.Tipo in cajas, sel.W / 2, 0), 0),
++                                                                          Y: Round(py - If(sel.Tipo in cajas, sel.H / 2, 0), 0)
++                                                                      }
++                                                                  );
++                                                                  Set(gblEstado, "Forma " & sel.Id & " movida."),
++                                                                  // e) Nada elegido todavía.
++                                                                  Set(gblEstado, "Toca primero el símbolo que quieres mover.")
++                                                              )
++                                                          );
++                                                          Set(gblMovPrevX, -1);
++                                                          Set(gblMovPrevY, -1);
++                                                          Set(gblPulso, true);
++                                                          Set(gblPulso, false)
++                                                      ),
++
+                                                       gblHerramienta = "text",
+                                                       Set(gblContador, gblContador + 1);
+                                                       Collect(
+@@ -1007,6 +1191,80 @@
+                                     Visible: =IsBlank(gblBase64)
+                                     Width: =Parent.Width
+                                     Y: =(Parent.Height - Self.Height) / 2
++                              - sldRegX_mv:
++                                  Control: Classic/Slider@2.1.0
++                                  Properties:
++                                    AccessibleLabel: ="Posición horizontal del símbolo elegido"
++                                    Default: |-
++                                      =With(
++                                          { f: LookUp(colFormas, Id = gblSel) },
++                                          Round(f.X + If(f.Tipo in ["rect", "ellipse", "line", "arrow"], f.W / 2, 0), 0)
++                                      )
++                                    HandleActiveFill: =RGBA(0, 120, 212, 1)
++                                    HandleFill: =RGBA(0, 229, 255, 1)
++                                    HandleHoverFill: =RGBA(0, 120, 212, 1)
++                                    HandleSize: =22
++                                    Height: =28
++                                    Layout: =Layout.Horizontal
++                                    Max: =Round(gblVisX + gblVisW, 0)
++                                    Min: =Round(gblVisX, 0)
++                                    OnChange: =If(gblHerramienta = "mover", Set(gblMovArrastre, true))
++                                    RailFill: =RGBA(210, 210, 210, 1)
++                                    RailHoverFill: =RGBA(190, 190, 190, 1)
++                                    Reset: =gblPulso || gblPulsoMov
++                                    ShowValue: =false
++                                    Tooltip: ="Arrastra el círculo para mover el símbolo a la izquierda o a la derecha"
++                                    ValueFill: =RGBA(210, 210, 210, 1)
++                                    ValueHoverFill: =RGBA(190, 190, 190, 1)
++                                    Visible: |-
++                                      =gblHerramienta = "mover" && gblSel > 0 &&
++                                      // Solo si el centro de la forma está dentro de la vista: si no, el deslizador
++                                      // recortaría el valor y una confirmación llevaría la forma al borde.
++                                      With(
++                                          { f: LookUp(colFormas, Id = gblSel) },
++                                          With(
++                                              {
++                                                  ax: f.X + If(f.Tipo in ["rect", "ellipse", "line", "arrow"], f.W / 2, 0),
++                                                  ay: f.Y + If(f.Tipo in ["rect", "ellipse", "line", "arrow"], f.H / 2, 0)
++                                              },
++                                              ax >= gblVisX && ax <= gblVisX + gblVisW &&
++                                              ay >= gblVisY && ay <= gblVisY + gblVisH
++                                          )
++                                      )
++                                    Width: =imgLienzo_3.Width + 22
++                                    X: =imgLienzo_3.X - 11
++                                    Y: =imgLienzo_3.Y + imgLienzo_3.Height + 6
++                              - sldRegY_mv:
++                                  Control: Classic/Slider@2.1.0
++                                  Properties:
++                                    AccessibleLabel: ="Posición vertical del símbolo elegido"
++                                    Default: |-
++                                      =// Valor NEGATIVO de la Y: el deslizador vertical crece hacia arriba
++                                      // y la Y de la imagen crece hacia abajo.
++                                      -1 * With(
++                                          { f: LookUp(colFormas, Id = gblSel) },
++                                          Round(f.Y + If(f.Tipo in ["rect", "ellipse", "line", "arrow"], f.H / 2, 0), 0)
++                                      )
++                                    HandleActiveFill: =RGBA(0, 120, 212, 1)
++                                    HandleFill: =RGBA(0, 229, 255, 1)
++                                    HandleHoverFill: =RGBA(0, 120, 212, 1)
++                                    HandleSize: =22
++                                    Height: =imgLienzo_3.Height + 22
++                                    Layout: =Layout.Vertical
++                                    Max: =-Round(gblVisY, 0)
++                                    Min: =-Round(gblVisY + gblVisH, 0)
++                                    OnChange: =If(gblHerramienta = "mover", Set(gblMovArrastre, true))
++                                    RailFill: =RGBA(210, 210, 210, 1)
++                                    RailHoverFill: =RGBA(190, 190, 190, 1)
++                                    Reset: =gblPulso || gblPulsoMov
++                                    ShowValue: =false
++                                    Tooltip: ="Arrastra el círculo para mover el símbolo hacia arriba o hacia abajo"
++                                    ValueFill: =RGBA(210, 210, 210, 1)
++                                    ValueHoverFill: =RGBA(190, 190, 190, 1)
++                                    Visible: =sldRegX_mv.Visible
++                                    Width: =28
++                                    X: =imgLienzo_3.X + imgLienzo_3.Width + 6
++                                    Y: =imgLienzo_3.Y - 11
+                         - ctnZoom_3:
+                             Control: GroupContainer@1.5.0
+                             Variant: AutoLayout
+@@ -1033,7 +1291,7 @@
+                                   Properties:
+                                     BorderColor: =RGBA(0, 62, 108, 1)
+                                     Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
++                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64) && !(gblMovArrastre && sldRegX_mv.Visible), DisplayMode.Edit, DisplayMode.Disabled)
+                                     Fill: =RGBA(255, 255, 255, 1)
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+@@ -1096,7 +1354,7 @@
+                                   Properties:
+                                     BorderColor: =RGBA(0, 62, 108, 1)
+                                     Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(IsBlank(gblBase64) || gblZoom >= 8, DisplayMode.Disabled, DisplayMode.Edit)
++                                    DisplayMode: =If(IsBlank(gblBase64) || gblZoom >= 8 || (gblMovArrastre && sldRegX_mv.Visible), DisplayMode.Disabled, DisplayMode.Edit)
+                                     Fill: =RGBA(255, 255, 255, 1)
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+@@ -1159,7 +1417,7 @@
+                                   Properties:
+                                     BorderColor: =RGBA(0, 62, 108, 1)
+                                     Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
++                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64) && !(gblMovArrastre && sldRegX_mv.Visible), DisplayMode.Edit, DisplayMode.Disabled)
+                                     Fill: =RGBA(255, 255, 255, 1)
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+@@ -1222,7 +1480,7 @@
+                                   Properties:
+                                     BorderColor: =RGBA(0, 62, 108, 1)
+                                     Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
++                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64) && !(gblMovArrastre && sldRegX_mv.Visible), DisplayMode.Edit, DisplayMode.Disabled)
+                                     Fill: =RGBA(255, 255, 255, 1)
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+@@ -1262,7 +1520,7 @@
+                                   Properties:
+                                     BorderColor: =RGBA(0, 62, 108, 1)
+                                     Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
++                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64) && !(gblMovArrastre && sldRegX_mv.Visible), DisplayMode.Edit, DisplayMode.Disabled)
+                                     Fill: =RGBA(255, 255, 255, 1)
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+@@ -1302,7 +1560,7 @@
+                                   Properties:
+                                     BorderColor: =RGBA(0, 62, 108, 1)
+                                     Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
++                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64) && !(gblMovArrastre && sldRegX_mv.Visible), DisplayMode.Edit, DisplayMode.Disabled)
+                                     Fill: =RGBA(255, 255, 255, 1)
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+@@ -1342,7 +1600,7 @@
+                                   Properties:
+                                     BorderColor: =RGBA(0, 62, 108, 1)
+                                     Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
++                                    DisplayMode: =If(gblZoom > 1 && !IsBlank(gblBase64) && !(gblMovArrastre && sldRegX_mv.Visible), DisplayMode.Edit, DisplayMode.Disabled)
+                                     Fill: =RGBA(255, 255, 255, 1)
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+@@ -1388,62 +1646,13 @@
+                                     Size: =9
+                                     Text: |-
+                                       =If(
++                                          // Con Mover se muestran sus indicaciones y el resultado de cada toque.
++                                          gblHerramienta = "mover",
++                                          gblEstado,
+                                           gblZoom > 1,
+                                           "Vista ampliada: solo cambia lo que ves; la imagen guardada no se modifica.",
+                                           "Para ampliar una zona: botón + o herramienta 'Zoom (ver)'."
+                                       )
+-                              - btnAbrirMover_3:
+-                                  Control: Classic/Button@2.2.0
+-                                  Properties:
+-                                    BorderColor: =RGBA(0, 62, 108, 1)
+-                                    Color: =RGBA(0, 62, 108, 1)
+-                                    DisplayMode: =If(IsBlank(gblBase64), DisplayMode.Disabled, DisplayMode.Edit)
+-                                    Fill: =RGBA(255, 255, 255, 1)
+-                                    Font: =Font.'Segoe UI'
+-                                    Height: =34
+-                                    OnSelect: |-
+-                                      =// Abre la copia del editor con la herramienta Mover. La imagen, las formas, el
+-                                      // recorte y el zoom son variables y colecciones globales: la copia los conserva.
+-                                      // Antes se fijan los trazos del lápiz que todavía no se hayan fijado.
+-                                      If(
+-                                          gblHerramienta = "pen",
+-                                          Collect(
+-                                              colTrazos,
+-                                              {
+-                                                  Id: CountRows(colTrazos) + 1,
+-                                                  Uri: With(
+-                                                      { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+-                                                      Mid(j, 2, Len(j) - 2)
+-                                                  ),
+-                                                  RX: gblVisX, RY: gblVisY,
+-                                                  RW: gblVisW, RH: gblVisH
+-                                              }
+-                                          );
+-                                          Reset(penTrazos_3)
+-                                      );
+-                                      Set(gblHayP1, false);
+-                                      Navigate(
+-                                          scrEditorImagenMover,
+-                                          ScreenTransition.None,
+-                                          {
+-                                              varDisplayName: varDisplayName,
+-                                              varProyIDeditado: varProyIDeditado,
+-                                              varIdentifier: varIdentifier,
+-                                              PDForIMG: PDForIMG,
+-                                              PDFIdentifier: PDFIdentifier,
+-                                              rutaPdfPrev: rutaPdfPrev
+-                                          }
+-                                      )
+-                                    RadiusBottomLeft: =6
+-                                    RadiusBottomRight: =6
+-                                    RadiusTopLeft: =6
+-                                    RadiusTopRight: =6
+-                                    Size: =11
+-                                    Text: |-
+-                                      ="Mover símbolos ▸"
+-                                    Tooltip: |-
+-                                      ="Abre una copia del editor con la herramienta Mover. Conserva la imagen, las formas, el recorte y el zoom."
+-                                    Width: =150
+                         - lblDiag_3:
+                             Control: Label@2.5.1
+                             Properties:
+@@ -1632,7 +1841,9 @@
+                                     Color: =RGBA(0, 62, 108, 1)
+                                     DisplayMode: |-
+                                       =If(
+-                                          IsBlank(gblBase64) || CountRows(colEditadas) >= 1,
++                                          IsBlank(gblBase64) || CountRows(colEditadas) >= 1 ||
++                                          // Hay una posición de las reglas sin confirmar (dura menos de 1 s).
++                                          (gblMovArrastre && sldRegX_mv.Visible),
+                                           DisplayMode.Disabled,
+                                           DisplayMode.Edit
+                                       )
+@@ -1765,7 +1976,7 @@
+                             Properties:
+                               BorderColor: =RGBA(0, 0, 0, 0)
+                               FillPortions: =0
+-                              Height: =124
++                              Height: =162
+                               Items: |-
+                                 =Table(
+                                     { Cod: "rect",    Nom: "Rectángulo" },
+@@ -1776,7 +1987,8 @@
+                                     { Cod: "number",  Nom: "Número" },
+                                     { Cod: "crop",    Nom: "Recortar" },
+                                     { Cod: "pen",     Nom: "Lápiz" },
+-                                    { Cod: "zoom",    Nom: "Zoom (ver)" }
++                                    { Cod: "zoom",    Nom: "Zoom (ver)" },
++                                    { Cod: "mover",   Nom: "Mover" }
+                                 )
+                               ShowScrollbar: =false
+                               TemplatePadding: =3
+@@ -1792,21 +2004,27 @@
+                                     Font: =Font.'Segoe UI'
+                                     Height: =34
+                                     OnSelect: |-
+-                                      =Set(gblHerramienta, ThisItem.Cod);
+-                                      Set(gblHayP1, false);
+-                                      Set(
+-                                          gblEstado,
+-                                          Switch(
+-                                              ThisItem.Cod,
+-                                              "text",   "Escribe el texto abajo y toca donde colocarlo.",
+-                                              "number", "Toca donde poner el siguiente numero.",
+-                                              "crop",   "Toca dos esquinas para recortar.",
+-                                              "zoom",   "Toca dos esquinas de la zona a ampliar. Solo cambia la vista; la imagen no se modifica.",
+-                                              "pen",    "Dibuja a mano y pulsa 'Fijar trazos'.",
+-                                              "Toca dos puntos, inicio y fin de la forma."
++                                      =// Confirma la posición de las reglas que todavía no se haya confirmado.
++                                      With(
++                                          {
++                                              f0: LookUp(colFormas, Id = gblSel),
++                                              vx0: Round(sldRegX_mv.Value, 0),
++                                              vy0: Round(-sldRegY_mv.Value, 0)
++                                          },
++                                          With(
++                                              {
++                                                  ox0: If(f0.Tipo in ["rect", "ellipse", "line", "arrow"], f0.W / 2, 0),
++                                                  oy0: If(f0.Tipo in ["rect", "ellipse", "line", "arrow"], f0.H / 2, 0)
++                                              },
++                                              If(
++                                                  gblMovArrastre && sldRegX_mv.Visible && !IsBlank(f0) &&
++                                                  (vx0 <> Round(f0.X + ox0, 0) || vy0 <> Round(f0.Y + oy0, 0)),
++                                                  Patch(colFormas, f0, { X: vx0 - ox0, Y: vy0 - oy0 })
++                                              )
+                                           )
+                                       );
+-                                      If(gblHerramienta <> "pen",
++                                      // Trazos del lápiz pendientes: se fijan al cambiar a otra herramienta (como en el editor normal).
++                                      If(ThisItem.Cod <> "pen",
+                                       Collect(
+                                           colTrazos,
+                                           {
+@@ -1819,8 +2037,28 @@
+                                               RW: gblVisW, RH: gblVisH
+                                           }
+                                       );
+-                                      Reset(penTrazos_3);
+-                                      Set(gblEstado, "Trazos fijados como capa."))
++                                      Reset(penTrazos_3));
++                                      Set(gblHerramienta, ThisItem.Cod);
++                                      Set(gblHayP1, false);
++                                      Set(
++                                          gblEstado,
++                                          Switch(
++                                              ThisItem.Cod,
++                                              "text",   "Escribe el texto abajo y toca donde colocarlo.",
++                                              "number", "Toca donde poner el siguiente numero.",
++                                              "crop",   "Toca dos esquinas para recortar.",
++                                              "zoom",   "Toca dos esquinas de la zona a ampliar. Solo cambia la vista; la imagen no se modifica.",
++                                              "pen",    "Dibuja a mano y pulsa 'Fijar trazos'.",
++                                              "mover",  "Mover: toca un símbolo para elegirlo y luego un lugar vacío para llevarlo allí, o arrastra los círculos de las reglas (abajo y a la derecha).",
++                                              "Toca dos puntos, inicio y fin de la forma."
++                                          )
++                                      );
++                                      // Reglas sincronizadas con la forma elegida y sin arrastre pendiente.
++                                      Set(gblMovArrastre, false);
++                                      Set(gblMovPrevX, -1);
++                                      Set(gblMovPrevY, -1);
++                                      Set(gblPulsoMov, true);
++                                      Set(gblPulsoMov, false)
+                                     RadiusBottomLeft: =6
+                                     RadiusBottomRight: =6
+                                     RadiusTopLeft: =6
+@@ -2034,14 +2272,39 @@
+                                     }
+                                 )
+                               OnSelect: |-
+-                                =Set(gblHerramienta, ThisItem.Cod);
++                                =// Confirma la posición de las reglas que todavía no se haya confirmado.
++                                With(
++                                    {
++                                        f0: LookUp(colFormas, Id = gblSel),
++                                        vx0: Round(sldRegX_mv.Value, 0),
++                                        vy0: Round(-sldRegY_mv.Value, 0)
++                                    },
++                                    With(
++                                        {
++                                            ox0: If(f0.Tipo in ["rect", "ellipse", "line", "arrow"], f0.W / 2, 0),
++                                            oy0: If(f0.Tipo in ["rect", "ellipse", "line", "arrow"], f0.H / 2, 0)
++                                        },
++                                        If(
++                                            gblMovArrastre && sldRegX_mv.Visible && !IsBlank(f0) &&
++                                            (vx0 <> Round(f0.X + ox0, 0) || vy0 <> Round(f0.Y + oy0, 0)),
++                                            Patch(colFormas, f0, { X: vx0 - ox0, Y: vy0 - oy0 })
++                                        )
++                                    )
++                                );
++                                Set(gblHerramienta, ThisItem.Cod);
+                                 Set(gblSimNombre, ThisItem.Nom);
+                                 Set(gblSimColor, ThisItem.Col);
+                                 Set(gblHayP1, false);
+                                 Set(
+                                     gblEstado,
+                                     "Toca una celda para colocar: " & ThisItem.Nom
+-                                )
++                                );
++                                // Reglas sincronizadas con la forma elegida y sin arrastre pendiente.
++                                Set(gblMovArrastre, false);
++                                Set(gblMovPrevX, -1);
++                                Set(gblMovPrevY, -1);
++                                Set(gblPulsoMov, true);
++                                Set(gblPulsoMov, false)
+                               TemplatePadding: =2
+                               TemplateSize: =46
+                               Width: =Parent.Width-200
+@@ -3398,6 +3661,7 @@
+       - Timer3:
+           Control: Timer@2.1.0
+           Properties:
++            AutoPause: =true
+             BorderColor: =RGBA(0, 120, 212, 1)
+             BorderStyle: =BorderStyle.None
+             Color: =RGBA(255, 255, 255, 1)
+@@ -3529,6 +3793,7 @@
+       - Timer5:
+           Control: Timer@2.1.0
+           Properties:
++            AutoPause: =true
+             BorderColor: =RGBA(0, 120, 212, 1)
+             BorderStyle: =BorderStyle.None
+             Color: =RGBA(255, 255, 255, 1)
+@@ -3564,6 +3829,48 @@
+             Visible: =false
+             X: =40
+             Y: =40
++      - tmrMover_mv:
++          Control: Timer@2.1.0
++          Properties:
++            AutoPause: =true
++            AutoStart: =false
++            Duration: =500
++            OnTimerEnd: |-
++              =// Cada 500 ms: si la regla sigue moviéndose solo recuerda el valor; cuando lleva
++              // 500 ms quieta, confirma la posición en colFormas (el SVG se recompone una vez).
++              With(
++                  {
++                      f: LookUp(colFormas, Id = gblSel),
++                      vx: Round(sldRegX_mv.Value, 0),
++                      vy: Round(-sldRegY_mv.Value, 0)
++                  },
++                  With(
++                      {
++                          ox: If(f.Tipo in ["rect", "ellipse", "line", "arrow"], f.W / 2, 0),
++                          oy: If(f.Tipo in ["rect", "ellipse", "line", "arrow"], f.H / 2, 0)
++                      },
++                      If(
++                          // 1) La regla todavía se mueve: se recuerda el valor y se espera otro tic.
++                          vx <> gblMovPrevX || vy <> gblMovPrevY,
++                          Set(gblMovPrevX, vx);
++                          Set(gblMovPrevY, vy),
++
++                          // 2) Quieta 500 ms, movida por el usuario y distinta de lo guardado: se confirma.
++                          gblMovArrastre && !IsBlank(f) &&
++                          (vx <> Round(f.X + ox, 0) || vy <> Round(f.Y + oy, 0)),
++                          Patch(colFormas, f, { X: vx - ox, Y: vy - oy });
++                          Set(gblMovArrastre, false);
++                          Set(gblEstado, "Posición confirmada: X " & vx & ", Y " & vy & "."),
++
++                          // 3) Nada que confirmar (por ejemplo, OnChange disparado por un Reset).
++                          gblMovArrastre,
++                          Set(gblMovArrastre, false)
++                      )
++                  )
++              )
++            Repeat: =true
++            Start: =sldRegX_mv.Visible && !IsBlank(gblBase64)
++            Visible: =false
+       - Label10:
+           Control: Label@2.5.1
+           Properties:

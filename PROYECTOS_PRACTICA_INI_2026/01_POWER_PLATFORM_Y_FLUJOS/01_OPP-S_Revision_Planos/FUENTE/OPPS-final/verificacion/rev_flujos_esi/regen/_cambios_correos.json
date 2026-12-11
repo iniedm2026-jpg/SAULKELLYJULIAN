@@ -1,0 +1,122 @@
+[
+  {
+    "flujo": "OPPScreateFolderProy",
+    "archivo": "OPPScreateFolderProy__2d9882a8-baf7-4f4b-b873-23247cb1ed29.json",
+    "correos": [
+      {
+        "accion": "Send_an_email_(V2)",
+        "asuntoAntes": "[OPPS] Nueva Planta Arquitectónica Asignada para Revisión - @{triggerBody()?['te",
+        "asuntoDespues": "[ESI] Nueva Planta Arquitectónica Asignada para Revisión - @{triggerBody()?['tex",
+        "enlacesReemplazados": 1,
+        "enlacesAntes": [
+          "de1315a7-d3c1-4c5d-9a23-28e31de2af5c"
+        ],
+        "parrafoAgregado": false,
+        "botonAgregado": true,
+        "coloresCorregidos": 1,
+        "tablaReparada": false
+      },
+      {
+        "accion": "Get_files_(properties_only)",
+        "campo": "folderPath",
+        "antes": "@concat(\n    triggerBody()?['text_1'],\n    '_',\n    triggerBody()?['text_7'],\n    '_',\n    formatDateTime(\n        addHours(\n            utcNow(),\n            -5\n        ),\n        'dd_MM_yyyy_HH_mm'\n    )\n)",
+        "despues": "@outputs('Create_new_folder')?['body/{Name}']"
+      },
+      {
+        "accion": "Create_item",
+        "campo": "item/Recibido_OPPS",
+        "antes": "@formatDateTime(\r\n    utcNow(),\r\n    'yyyy-MM-dd'\r\n)",
+        "despues": "@formatDateTime(convertFromUtc(utcNow(), 'SA Pacific Standard Time'), 'yyyy-MM-dd')"
+      },
+      {
+        "accion": "Send_an_email_(V2)",
+        "campo": "emailMessage/Body (Fecha de Vencimiento)",
+        "antes": "@{triggerBody()?['text_5']}",
+        "despues": "@{if(empty(outputs('Create_item')?['body/Fecha_vencimiento']), triggerBody()?['text_5'], formatDateTime(outputs('Create_item')?['body/Fecha_vencimiento'], 'dd/MM/yyyy'))}"
+      }
+    ]
+  },
+  {
+    "flujo": "OPPScreateEncargado",
+    "archivo": "OPPScreateEncargado__681ed372-775d-4c8c-ad2e-dec6a32d3890.json",
+    "correos": [
+      {
+        "accion": "Send_an_email_(V2)",
+        "asuntoAntes": "[OPPS] Planta Arquitectónica - Encargado Asignado - @{first(\r\n    split(\r\n      ",
+        "asuntoDespues": "[ESI] Planta Arquitectónica - Encargado Asignado - @{first(\r\n    split(\r\n       ",
+        "enlacesReemplazados": 1,
+        "enlacesAntes": [
+          "8d040485-3075-4618-801c-4051101cc207"
+        ],
+        "parrafoAgregado": false,
+        "botonAgregado": true,
+        "coloresCorregidos": 1,
+        "tablaReparada": false
+      }
+    ]
+  },
+  {
+    "flujo": "OPPSfinalizarRevisión",
+    "archivo": "OPPSfinalizarRevisión__1723d498-bdcf-4ad0-a94c-20ee0e73fa8e.json",
+    "correos": [
+      {
+        "accion": "Condition/Send_an_email_(V2)",
+        "asuntoAntes": "[OPPS] Planta Arquitectónica - Espera de aprobación - @{first(\r\n    split(\r\n    ",
+        "asuntoDespues": "[ESI] Planta Arquitectónica - Espera de aprobación - @{first(\r\n    split(\r\n     ",
+        "enlacesReemplazados": 1,
+        "enlacesAntes": [
+          "de1315a7-d3c1-4c5d-9a23-28e31de2af5c"
+        ],
+        "parrafoAgregado": false,
+        "botonAgregado": true,
+        "coloresCorregidos": 1,
+        "tablaReparada": false
+      },
+      {
+        "accion": "Condition(no)/Send_an_email_(V2)_1",
+        "asuntoAntes": "[OPPS] Planta Arquitectónica - Espera de aprobación - @{first(\r\n    split(\r\n    ",
+        "asuntoDespues": "[ESI] Planta Arquitectónica - Espera de aprobación - @{first(\r\n    split(\r\n     ",
+        "enlacesReemplazados": 1,
+        "enlacesAntes": [
+          "8d040485-3075-4618-801c-4051101cc207"
+        ],
+        "parrafoAgregado": false,
+        "botonAgregado": true,
+        "coloresCorregidos": 1,
+        "tablaReparada": true
+      }
+    ]
+  },
+  {
+    "flujo": "OPPSconsolidadoPDF",
+    "archivo": "OPPSconsolidadoPDF__620d373f-4f78-4880-94f1-d8001e3dda4f.json",
+    "correos": [
+      {
+        "accion": "Condicion_tipo_correo/Enviar_correo_rechazo",
+        "asuntoAntes": "[OPPS] Planta Arquitectónica Rechazada - @{outputs('Obtener_proyecto')?['body/No",
+        "asuntoDespues": "[ESI] Planta Arquitectónica Rechazada - @{outputs('Obtener_proyecto')?['body/No'",
+        "enlacesReemplazados": 1,
+        "enlacesAntes": [
+          "de1315a7-d3c1-4c5d-9a23-28e31de2af5c"
+        ],
+        "parrafoAgregado": false,
+        "botonAgregado": true,
+        "coloresCorregidos": 0,
+        "tablaReparada": false
+      },
+      {
+        "accion": "Condicion_tipo_correo(no)/Enviar_correo_consolidado",
+        "asuntoAntes": "[OPPS] Planta Arquitectónica Completada - @{outputs('Obtener_proyecto')?['body/N",
+        "asuntoDespues": "[ESI] Planta Arquitectónica Completada - @{outputs('Obtener_proyecto')?['body/No",
+        "enlacesReemplazados": 1,
+        "enlacesAntes": [
+          "de1315a7-d3c1-4c5d-9a23-28e31de2af5c"
+        ],
+        "parrafoAgregado": false,
+        "botonAgregado": true,
+        "coloresCorregidos": 0,
+        "tablaReparada": false
+      }
+    ]
+  }
+]

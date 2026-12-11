@@ -1,0 +1,238 @@
+﻿== Controles solo en A: []
+== Controles solo en B: ['lblAyudaFechaCrear']
+
+######## ComboBox1_1.SearchFields
+--- 
++++ 
+@@ -1 +1 @@
+-=["ComplianceAssetId"]
++=["NombreEncargadoINI"]
+
+######## DatePicker1.DefaultDate
+  (nuevo)
+=DateAdd(Today(), 21, TimeUnit.Days)
+
+######## DatePicker1.EndDate
+  (nuevo)
+=DateAdd(Today(), 21, TimeUnit.Days)
+
+######## DatePicker1.OnChange
+--- 
++++ 
+@@ -8,12 +8,13 @@
+ );
+ 
++// Respaldo de StartDate/EndDate: avisa si la fecha queda fuera de 5 a 21 días.
+ If(
+-    varDiasFaltantes < 5,
++    !IsBlank(DatePicker1.SelectedDate) &&
++    (varDiasFaltantes < 5 || varDiasFaltantes > 21),
+     Set(
+         varErrorFecha,
+-        "La fecha de vencimiento debe ser mayor a 5 días a partir de hoy."
++        "La fecha de vencimiento debe estar entre 5 y 21 días (máximo 3 semanas) a partir de hoy."
+     );
+-    Reset(DatePicker1);
+-    Set(varDiasFaltantes, Blank()),
++    Notify(varErrorFecha, NotificationType.Error),
+     Set(varErrorFecha, Blank())
+ )
+
+######## DatePicker1.StartDate
+  (nuevo)
+=DateAdd(Today(), 5, TimeUnit.Days)
+
+######## Label1.Color
+--- 
++++ 
+@@ -1 +1,8 @@
+-=RGBA(184, 0, 0, 1)
++=With(
++    {wDias: DateDiff(Today(), DatePicker1.SelectedDate, TimeUnit.Days)},
++    If(
++        IsBlank(DatePicker1.SelectedDate) || wDias < 5 || wDias > 21,
++        RGBA(184, 0, 0, 1),
++        RGBA(0, 62, 108, 1)
++    )
++)
+
+######## Label1.Text
+--- 
++++ 
+@@ -1,17 +1,14 @@
+-=If(
+-    !IsBlank(varErrorFecha),
+-    varErrorFecha & " Fecha mínima permitida: " &
+-    Text(
+-        DateAdd(
+-            Today(),
+-            5,
+-            TimeUnit.Days
+-        ),
+-        "dd/mm/yyyy"
+-    ),
++=With(
++    {wDias: DateDiff(Today(), DatePicker1.SelectedDate, TimeUnit.Days)},
+     If(
+-        IsBlank(varDiasFaltantes),
++        IsBlank(DatePicker1.SelectedDate),
+         "No ha seleccionado una fecha de vencimiento.",
+-        varDiasFaltantes
++        wDias < 5,
++        "La fecha de vencimiento debe ser al menos 5 días a partir de hoy. Fecha mínima permitida: " &
++        Text(DateAdd(Today(), 5, TimeUnit.Days), "dd/mm/yyyy"),
++        wDias > 21,
++        "La fecha de vencimiento no puede superar 3 semanas (21 días). Fecha máxima permitida: " &
++        Text(DateAdd(Today(), 21, TimeUnit.Days), "dd/mm/yyyy"),
++        wDias & " días"
+     )
+ )
+
+######## Label1_2.Text
+--- 
++++ 
+@@ -1 +1 @@
+-="Fecha de vencimiento."
++="Fecha de vencimiento (máximo 3 semanas)."
+
+######## btnGuardarCrear.OnSelect
+--- 
++++ 
+@@ -1,39 +1,55 @@
+-=If(
+-    IsBlank(TextInput1.Text) ||
+-    IsBlank(TextInput1_1.Text) ||
+-    IsBlank(ComboBox1.Selected) ||
+-    IsBlank(ComboBox1_1.Selected) ||
+-    IsBlank(DatePicker1.SelectedDate) ||
+-    IsBlank(ComboBox1_2.Selected) ||
+-    CountRows(DataCardValue912.Attachments) = 0,
++=With(
++    {
++        // Días hasta la fecha elegida, calculados al momento (no dependen de OnChange).
++        wDias: DateDiff(Today(), DatePicker1.SelectedDate, TimeUnit.Days)
++    },
++    If(
++        IsBlank(TextInput1.Text) ||
++        IsBlank(TextInput1_1.Text) ||
++        IsBlank(ComboBox1.Selected) ||
++        IsBlank(ComboBox1_1.Selected) ||
++        IsBlank(DatePicker1.SelectedDate) ||
++        IsBlank(ComboBox1_2.Selected) ||
++        CountRows(DataCardValue912.Attachments) = 0,
+ 
+-    Notify(
+-        "Debe completar todos los campos requeridos antes de continuar.",
+-        NotificationType.Error
+-    ),
++        Notify(
++            "Debe completar todos los campos requeridos antes de continuar.",
++            NotificationType.Error
++        ),
+ 
+-    Set(
+-        varRespFolder,
+-        OPPScreateFolderProy.Run(
+-            "new",
+-            TextInput1.Text,
+-            TextInput1_1.Text,
+-            ComboBox1.Selected.ID,
+-            ComboBox1_1.Selected.ID,
+-            Text(DatePicker1.SelectedDate),
+-            Text(varDiasFaltantes),
+-            ComboBox1_2.Selected.Value
+-        )
+-    );
++        // Plazo permitido: de 5 a 21 días (máximo 3 semanas).
++        wDias < 5 || wDias > 21,
+ 
+-    Set(varRutaFolder, varRespFolder.rutafolder);
+-    Set(varIDProy, Value(varRespFolder.idproy));
++        Notify(
++            "La fecha de vencimiento debe estar entre 5 y 21 días (máximo 3 semanas). Elija una fecha entre el " &
++            Text(DateAdd(Today(), 5, TimeUnit.Days), "dd/mm/yyyy") & " y el " &
++            Text(DateAdd(Today(), 21, TimeUnit.Days), "dd/mm/yyyy") & ".",
++            NotificationType.Error
++        ),
+ 
+-    Set(varTimerStart, false);
+-    Set(varTimerStart, true);
++        Set(varDiasFaltantes, wDias);
+ 
+-    Set(verLoading,true);
+-    
+-    
++        Set(
++            varRespFolder,
++            OPPScreateFolderProy.Run(
++                "new",
++                TextInput1.Text,
++                TextInput1_1.Text,
++                ComboBox1.Selected.ID,
++                ComboBox1_1.Selected.ID,
++                // Fecha ISO: SharePoint la interpreta igual sin importar el idioma del usuario.
++                Text(DatePicker1.SelectedDate, "yyyy-mm-dd"),
++                Text(wDias),
++                ComboBox1_2.Selected.Value
++            )
++        );
+ 
++        Set(varRutaFolder, varRespFolder.rutafolder);
++        Set(varIDProy, Value(varRespFolder.idproy));
++
++        Set(varTimerStart, false);
++        Set(varTimerStart, true);
++
++        Set(verLoading, true)
++    )
+ )
+
+######## lblAyudaFechaCrear.BorderColor
+  (nuevo)
+=RGBA(0, 0, 0, 0)
+
+######## lblAyudaFechaCrear.Color
+  (nuevo)
+=RGBA(96, 94, 92, 1)
+
+######## lblAyudaFechaCrear.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## lblAyudaFechaCrear.Italic
+  (nuevo)
+=true
+
+######## lblAyudaFechaCrear.LayoutGridColumnEnd
+  (nuevo)
+=14
+
+######## lblAyudaFechaCrear.LayoutGridColumnStart
+  (nuevo)
+=1
+
+######## lblAyudaFechaCrear.LayoutGridRowEnd
+  (nuevo)
+=17
+
+######## lblAyudaFechaCrear.LayoutGridRowStart
+  (nuevo)
+=16
+
+######## lblAyudaFechaCrear.PaddingBottom
+  (nuevo)
+=0
+
+######## lblAyudaFechaCrear.PaddingTop
+  (nuevo)
+=0
+
+######## lblAyudaFechaCrear.Size
+  (nuevo)
+=10
+
+######## lblAyudaFechaCrear.Text
+  (nuevo)
+="Plazo máximo: 3 semanas (21 días); mínimo: 5 días. Elija entre el " &
+Text(DateAdd(Today(), 5, TimeUnit.Days), "dd/mm/yyyy") & " y el " &
+Text(DateAdd(Today(), 21, TimeUnit.Days), "dd/mm/yyyy") & "."

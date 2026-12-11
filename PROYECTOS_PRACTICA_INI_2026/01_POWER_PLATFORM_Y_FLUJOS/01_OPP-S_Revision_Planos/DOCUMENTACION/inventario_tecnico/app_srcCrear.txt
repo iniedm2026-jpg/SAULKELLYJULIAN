@@ -1,0 +1,142 @@
+- srcCrear [Screen]
+    OnVisible: = NewForm(Form1); Set(gblLookupSup, {Id: 0, Value: ""}); Set(gblLookupOpps, {Id: 0, Value: ""}); Set(gblLookupIni, {Id: 0, Value: ""}); Set(gblEncargadoLookup, {Id: 0, Value: ""}); // Especialista OPP-S opcional: cada planta nueva empieza sin especialista elegido. Set(varIDEspCrear, Blank()); Reset(cmbEspecialistaNueva); Set( gblEstadoCrear, "Rellena los datos, adjunta los archivos y pulsa Crear planta." ); Refresh(OPPSencargados); Refresh(OPPSproyectos)
+  - ctnRaizCrear [GroupContainer@1.5.0/AutoLayout]
+    - HeaderContainerCrear [GroupContainer@1.5.0/AutoLayout]
+      - HeaderCrear [Header@0.0.44]
+    - ctnBarraCrear [GroupContainer@1.5.0/AutoLayout]
+      - Icon2 [Classic/Icon@2.5.0]
+          OnSelect: =Navigate(scrInicio); Set(varTimerStart,false);
+      - lblTituloCrear [Label@2.5.1]
+          Text: ="Creación de un nuevo proyecto"
+      - icoActualizarCrear [Classic/Icon@2.5.0]
+          OnSelect: =Refresh(OPPSencargados); Refresh(OPPSproyectos); Set(varEditarRechazado,false); Set(varIDproySeleccionado,Blank()); Set(verContainerComentarios,false); Clear(colRevision); Set(varIDproySeleccionado,Blank()); Set(varLimpiarCombo,!varLimpiarCombo); Set(gblEstadoCrear, "Listas actualizadas desde SharePoint."); Set(varTimerStart,false); Set(crearOtraPlanta, false); Set(crearPlanta, false); // OJO: Lo cambié a false. En tu código original estaba en "true", lo que abría el popup de "1. Supervisor encargado" sin querer. // 1. Limpiar las variables del flujo anterior (ESTO SOLUCIONA TU PROBLEMA) Set(varRespFolder, Blank()); Set(varIDProy, Blank()); Set(varRutaFolder, Blank()); // 2. Asegurar que el temporizador se apague Set(varTimerStart, false); Set(verLoading,false); // 3. Borrar todos los valores del formulario de creación Reset(TextInput1); Reset(TextInput1_1); Reset(ComboBox1); Reset(ComboBox1_1); Reset(cmbEspecialistaCrear); Reset(ComboBox1_2); Reset(DatePicker1); ResetForm(Form1); NewForm(Form1); Reset(Gallery2);
+          Visible: =false
+      - btnLimpiarCrear [Classic/Button@2.2.0]
+          OnSelect: =Reset(TextInput1); Reset(TextInput1_1); Reset(ComboBox1); Reset(ComboBox1_1); Reset(cmbEspecialistaCrear); Reset(ComboBox1_2); Reset(DatePicker1); ResetForm(Form1); NewForm(Form1); Set(gblLookupSup, {Id: 0, Value: ""}); Set(gblLookupOpps, {Id: 0, Value: ""}); Set(gblLookupIni, {Id: 0, Value: ""}); Set(gblEstadoCrear, "Formulario en blanco.")
+          Text: ="Limpiar"
+      - btnGuardarCrear [Classic/Button@2.2.0]
+          OnSelect: =With( { // Días hasta la fecha elegida, calculados al momento (no dependen de OnChange). wDias: DateDiff(Today(), DatePicker1.SelectedDate, TimeUnit.Days) }, If( IsBlank(TextInput1.Text) || IsBlank(TextInput1_1.Text) || IsBlank(ComboBox1.Selected) || IsBlank(ComboBox1_1.Selected) || IsBlank(DatePicker1.SelectedDate) || IsBlank(ComboBox1_2.Selected) || CountRows(DataCardValue912.Attachments) = 0, Notify( "Debe completar todos los campos requeridos antes de continuar.", NotificationType.Error ), // Plazo permitido: de 5 a 21 días (máximo 3 semanas). wDias < 5 || wDias > 21, Notify( "La fecha de vencimiento debe estar entre 5 y 21 días (máximo 3 semanas). Elija una fecha entre el " & Text(DateAdd(Today(), 5, TimeUnit.Days), "dd/mm/yyyy") & " y el " & Text(DateAdd(Today(), 21, TimeUnit.Days), "dd/mm/yyyy") & ".", NotificationType.Error ), Set(varDiasFaltantes, wDias); Set( varRespFolder, OPPScreateFolderProy.Run( "new", TextInput1.Text, TextInput1_1.Text, ComboBox1.Selected.ID, ComboBox1_1.Selected.ID, // Fecha ISO: SharePoint la interpreta igual sin importar el idioma del usuario. Text(DatePicker1.SelectedDate, "yyyy-mm-dd"), Text(wDias), ComboBox1_2.Selected.Value ) ); Set(varRutaFolder, varRespFolder.rutafolder); Set(varIDProy, Value(varRespFolder.idproy)); Set(varTimerStart, false); Set(varTimerStart, true); Set(verLoading, true) ) )
+          DisplayMode: =//If(IsBlank(TextInput1.Text)||IsBlank(TextInput1_1.Text)||IsBlank(ComboBox1.Selected)||IsBlank(ComboBox1_1.Selected)||IsBlank(DatePicker1.SelectedDate)||IsBlank(ComboBox1_2.Selected)||CountRows(DataCardValue912.Attachm …[+46]
+          Text: ="Crear planta"
+      - Tutorial_1 [Classic/Icon@2.5.0]
+          OnSelect: =Launch("https://pancanal.sharepoint.com/sites/OPPS/Shared%20Documents/Manual_usuario_OPP-S.pdf#page=9")
+    - ctnCuerpoCrear [GroupContainer@1.5.0/AutoLayout]
+      - Container1 [GroupContainer@1.5.0/GridLayout]
+          Visible: =If(ctnEncargadoCrear.Visible=true,false,true)
+        - lblFormTitCrear [Label@2.5.1]
+            Text: ="1. Datos de la planta y documentos adjuntos"
+        - TextInput1 [ModernTextInput@1.1.2]
+        - TextInput1_1 [ModernTextInput@1.1.2]
+        - DatePicker1 [ModernDatePicker@1.0.2]
+            OnChange: =Set( varDiasFaltantes, DateDiff( Today(), DatePicker1.SelectedDate, TimeUnit.Days ) ); // Respaldo de StartDate/EndDate: avisa si la fecha queda fuera de 5 a 21 días. If( !IsBlank(DatePicker1.SelectedDate) && (varDiasFaltantes < 5 || varDiasFaltantes > 28), Set( varErrorFecha, "La fecha de vencimiento debe estar entre 5 y 28 días (máximo 4 semanas) a partir de hoy." ); Notify(varErrorFecha, NotificationType.Error), Set(varErrorFecha, Blank()) )
+        - Label1 [Label@2.5.1]
+            Text: =With( {wDias: DateDiff(Today(), DatePicker1.SelectedDate, TimeUnit.Days)}, If( IsBlank(DatePicker1.SelectedDate), "No ha seleccionado una fecha de vencimiento.", wDias < 5, "La fecha de vencimiento debe ser al menos 5 d …[+284]
+        - lblAyudaFechaCrear [Label@2.5.1]
+            Text: ="Plazo máximo: 3 semanas (21 días); mínimo: 5 días. Elija entre el " & Text(DateAdd(Today(), 5, TimeUnit.Days), "dd/mm/yyyy") & " y el " & Text(DateAdd(Today(), 21, TimeUnit.Days), "dd/mm/yyyy") & "."
+        - Label1_1 [Label@2.5.1]
+            Text: ="Días faltantes hasta la fecha de vencimiento."
+        - Label1_2 [Label@2.5.1]
+            Text: ="Fecha de vencimiento (máximo 3 semanas)."
+        - Label1_3 [Label@2.5.1]
+            Text: ="Descripción"
+        - Label1_4 [Label@2.5.1]
+            Text: ="Encargado por parte de INI."
+        - Label1_5 [Label@2.5.1]
+            Text: ="Supervisor encargado por parte de OPPS."
+        - Label1_6 [Label@2.5.1]
+            Text: ="Nombre."
+        - lblFormTitCrear_1 [Label@2.5.1]
+            Text: ="2. Vista previa de documentos adjuntos"
+        - ComboBox1 [Classic/ComboBox@2.4.0]
+            Items: =AddColumns( Filter( OPPSencargados, Seccion.Value = "OPPS" ), NombreSupervisorOPPS, Encargado.DisplayName )
+        - lblEspecialistaCrear [Label@2.5.1]
+            Text: ="Especialista por parte de OPPS (opcional)."
+        - cmbEspecialistaCrear [Classic/ComboBox@2.4.0]
+            Items: =AddColumns( Filter( OPPSencargados, Seccion.Value = "OPPS" ), NombreEspecialistaOPPS, Encargado.DisplayName )
+        - icoQuitarEspCrear [Classic/Icon@2.5.0]
+            OnSelect: =Set(varIDEspCrear, Blank()); Reset(cmbEspecialistaNueva); Reset(cmbEspecialistaCrear)
+            Visible: =!IsBlank(cmbEspecialistaCrear.Selected.ID)
+        - ComboBox1_1 [Classic/ComboBox@2.4.0]
+            Items: =AddColumns( Filter( OPPSencargados, Seccion.Value = "INI" ), NombreEncargadoINI,Encargado.DisplayName )
+        - Label1_7 [Label@2.5.1]
+            Text: ="Tipo de diseño."
+        - ComboBox1_2 [Classic/ComboBox@2.4.0]
+            Items: =Table( {Value: "Diseño conceptual"}, {Value: "Diseño final ACP"}, {Value: "Diseño final contratista"} )
+        - Form1 [Form@2.4.4/Classic]
+            DataSource: =OPPSproyectos
+          - Attachments_DataCard1 [TypedDataCard@1.0.7/ClassicAttachmentsEdit]
+              Default: =ThisItem.Attachments
+            - DataCardKey11 [Label@2.5.1]
+                Text: =" Archivos adjuntos"
+            - DataCardValue912 [Attachments@2.3.0]
+                Items: =Parent.Default
+                DisplayMode: =Parent.DisplayMode
+                MaxAttachments: =15
+            - ErrorMessage11 [Label@2.5.1]
+                Visible: =Parent.DisplayMode=DisplayMode.Edit
+                Text: =Parent.Error
+            - StarVisible11 [Label@2.5.1]
+                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                Text: ="*"
+        - Gallery4 [Gallery@2.15.0/BrowseLayout_Horizontal_TwoTextOneImageVariant_ver5.0]
+            Items: =DataCardValue912.Attachments
+          - Image5 [Image@2.2.3]
+              OnSelect: =Select(Parent)
+              Image: =If( EndsWith(Lower(ThisItem.Name), ".pdf"), pdf, ThisItem.Value )
+          - Title1 [Label@2.5.1]
+              OnSelect: =Select(Parent)
+              Text: =ThisItem.Name
+          - Rectangle1 [Rectangle@2.3.0]
+              OnSelect: =Select(Parent)
+  - Rectangle5_1 [Rectangle@2.3.0]
+      Visible: =crearPlanta
+  - ctnEncargadoCrear [GroupContainer@1.5.0/AutoLayout]
+      Visible: =crearPlanta
+    - lblEncTitCrear [Label@2.5.1]
+        Text: ="1. Supervisor y especialista encargados"
+    - lblEncAyudaCrear [Label@2.5.1]
+        Text: ="¿Cuál es el usuario principal encargado/responsable de la revisión de esta planta arquitectónica?."
+    - cmbPersonaNueva [Classic/ComboBox@2.4.0]
+        Items: =AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), SupervisorOPPS, First( Split(Lower(Mail), "@") ).Value )
+    - cmbSeccionNueva [Classic/ComboBox@2.4.0]
+        Items: =Choices([@OPPSencargados].Seccion)
+        DisplayMode: =DisplayMode.View
+    - lblEspTitCrear [Label@2.5.1]
+        Text: ="Especialista de OPPS (opcional)"
+    - lblEspAyudaCrear [Label@2.5.1]
+        Text: ="Si ya sabe quién hará la revisión, selecciónelo y el supervisor no tendrá que asignarlo. Si lo deja vacío, el supervisor lo asignará más adelante."
+    - cmbEspecialistaNueva [Classic/ComboBox@2.4.0]
+        Items: =AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), EspecialistaOPPS, First( Split(Lower(Mail), "@") ).Value )
+    - btnCrearEncargado [Classic/Button@2.2.0]
+        OnSelect: =Set( varIDOPPSINI, OPPScreateSupEncargados.Run( cmbPersonaNueva.Selected.Mail, Lower(User().Email) ) ); // Especialista opcional: se registra en OPPSencargados igual que en "Asignar especialista". If( IsBlank(cmbEspecialistaNueva.Selected.Mail), Set(varIDEspCrear, Blank()), Set( varIDEspCrear, Value( OPPScreateSupEncargados.Run( cmbEspecialistaNueva.Selected.Mail, Lower(User().Email) ).idopps ) ) ); Notify( If( IsBlank(varIDEspCrear), "Se ha creado con éxito el Supervisor de OPPS encargado", "Se han registrado con éxito el supervisor y el especialista de OPPS encargados" ), NotificationType.Success ); Set(crearPlanta,false); Set(crearOtraPlanta, false); Set(crearPlanta, false); // OJO: Lo cambié a false. En tu código original estaba en "true", lo que abría el popup de "1. Supervisor encargado" sin querer. // 1. Limpiar las variables del flujo anterior (ESTO SOLUCIONA TU PROBLEMA) Set(varRespFolder, Blank()); Set(varIDProy, Blank()); Set(varRutaFolder, Blank()); // 2. Asegurar que el temporizador se apague Set(varTimerStart, false); // 3. Borrar todos los valores del formulario de creación Reset(TextInput1); Reset(TextInput1_1); Reset(ComboBox1); Reset(ComboBox1_1); Reset(cmbEspecialistaCrear); Reset(ComboBox1_2); Reset(DatePicker1); ResetForm(Form1); NewForm(Form1);
+        DisplayMode: =If(IsBlank(cmbPersonaNueva.Selected.Mail), DisplayMode.Disabled, DisplayMode.Edit)
+        Text: ="Crear encargado"
+    - lblEncResumenCrear [Label@2.5.1]
+        Text: ="Supervisor: " & Coalesce(Lower(cmbPersonaNueva.Selected.Mail), "ninguno") & " · Especialista: " & Coalesce(Lower(cmbEspecialistaNueva.Selected.Mail), "ninguno (lo asignará el supervisor)")
+  - Label2 [Label@2.5.1]
+      OnSelect: =
+      Visible: =If(ctnEncargadoCrear.Visible=true,false,If( IsEmpty(Gallery4.AllItems),true),true)
+      Text: ="Actualmente no se encuentran archivos adjuntos. Ingrese todos los documentos relacionados a su planta arquitectónica."
+  - Timer1 [Timer@2.1.0]
+      OnTimerStart: =Set(verLoading,true); 
+      OnTimerEnd: =ForAll( DataCardValue912.Attachments, OPPSpreCreateMultiples.Run( varIDProy , varRutaFolder, { name: ThisRecord.Name, contentBytes: ThisRecord.Value } ) ); // Especialista elegido al crear: OPPScreateEncargado (el mismo de "Asignar especialista") lo guarda en el // proyecto, lo pasa a "En revisión" y envía el correo al supervisor, al especialista y al encargado INI. If( !IsBlank(cmbEspecialistaCrear.Selected.ID) && !IsBlank(varIDProy), OPPScreateEncargado.Run( Text(cmbEspecialistaCrear.Selected.ID), Text(varIDProy) ) ); Notify( If( IsBlank(cmbEspecialistaCrear.Selected.ID), "Se ha registrado con éxito su planta arquitectónica.", "Se ha registrado con éxito su planta arquitectónica y quedó asignada al especialista." ), NotificationType.Success ); Set(crearOtraPlanta,true); Set(varIDProy, Blank()); Set(varRutaFolder, Blank()); Set(varRespFolder, Blank()); Set(varTimerStart, false); Set(verLoading,false); 
+      Duration: =4000
+      Start: =varTimerStart
+      Visible: =false
+  - Rectangle5 [Rectangle@2.3.0]
+      Visible: =crearOtraPlanta
+  - ctnNuevoCrear [GroupContainer@1.5.0/AutoLayout]
+      Visible: =crearOtraPlanta
+    - lblEncTitCrear_2 [Label@2.5.1]
+        Text: ="1.1. Registrar un nuevo registro."
+    - lblEncAyudaCrear_2 [Label@2.5.1]
+        Text: ="Su planta arquitectónica fue añadida con éxito. ¿Desea añadir una nueva planta arquitectónica?"
+    - btnCrearNueva [Classic/Button@2.2.0]
+        OnSelect: =Set(crearOtraPlanta,false); Set(crearPlanta,true); Set( varRespFolder,Blank()); //Borrar todos los valores del formulario de creación. Set(crearOtraPlanta, false); Set(crearPlanta, true); Set(varIDEspCrear, Blank()); Reset(cmbEspecialistaNueva); // 1. Limpiar las variables del flujo anterior Set(varRespFolder, Blank()); Set(varIDProy, Blank()); Set(varRutaFolder, Blank()); // 2. Asegurar que el temporizador se apague Set(varTimerStart, false); // 3. Borrar todos los valores del formulario de creación Reset(TextInput1); Reset(TextInput1_1); Reset(ComboBox1); Reset(ComboBox1_1); Reset(cmbEspecialistaCrear); Reset(ComboBox1_2); Reset(DatePicker1); ResetForm(Form1); NewForm(Form1); Set(varIDProy, Blank()); Set(varRutaFolder, Blank()); Set(varRespFolder, Blank()); Set(varTimerStart, false);
+        Text: ="Crear nuevo"
+    - btnNoCrearNueva [Classic/Button@2.2.0]
+        OnSelect: =Set(crearOtraPlanta,false); Set( varRespFolder,Blank()); Navigate(scrInicio,ScreenTransition.Fade); Set(varIDEspCrear, Blank()); Set(crearOtraPlanta, false); Set(crearPlanta, false); // OJO: Lo cambié a false. En tu código original estaba en "true", lo que abría el popup de "1. Supervisor encargado" sin querer. // 1. Limpiar las variables del flujo anterior (ESTO SOLUCIONA TU PROBLEMA) Set(varRespFolder, Blank()); Set(varIDProy, Blank()); Set(varRutaFolder, Blank()); // 2. Asegurar que el temporizador se apague Set(varTimerStart, false); // 3. Borrar todos los valores del formulario de creación Reset(TextInput1); Reset(TextInput1_1); Reset(ComboBox1); Reset(ComboBox1_1); Reset(cmbEspecialistaCrear); Reset(ComboBox1_2); Reset(DatePicker1); ResetForm(Form1); NewForm(Form1); Set(varIDProy, Blank()); Set(varRutaFolder, Blank()); Set(varRespFolder, Blank()); Set(varTimerStart, false);
+        Text: ="Volver a la vista general"
+  - Label6 [Label@2.5.1]
+      Visible: =verLoading 
+      Text: =If( IsBlank(cmbEspecialistaCrear.Selected.ID), "Guardando su registro. El supervisor encargado será notificado.", "Guardando su registro. El supervisor y el especialista serán notificados." )

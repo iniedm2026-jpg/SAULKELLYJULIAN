@@ -1,0 +1,16 @@
+import { loadToken, tokenRequest } from "file:///C:/Users/FABLAB/mcp-servers/power-automate/lib.mjs";
+const t = loadToken();
+const tok = (await tokenRequest(t.tenant_id, { grant_type: "refresh_token", refresh_token: t.refresh_token, scope: "https://service.powerapps.com//.default" })).access_token;
+const env = "9abd7fc3-6832-e290-b7fb-b9274ab38415", id = "de1315a7-d3c1-4c5d-9a23-28e31de2af5c";
+const get = async u => (await fetch(u, { headers: { Authorization: `Bearer ${tok}` } })).json();
+const v = await get(`https://api.powerapps.com/providers/Microsoft.PowerApps/apps/${id}/versions?api-version=2016-11-01&$filter=environment eq '${env}'`);
+const x = v.value[0];
+const ad = x.properties.appDefinition;
+console.log(typeof ad, Object.keys(ad || {}).join(","));
+const p = ad?.properties || ad;
+console.log("claves props:", Object.keys(p || {}).join(","));
+console.log("documentUri:", JSON.stringify(p?.appUris?.documentUri || p?.documentUri || "").slice(0, 200));
+console.log("lifeCycle/published:", p?.lifeCycleId, p?.lastPublishTime, p?.isPublished, p?.publishedVersion);
+const a = await get(`https://api.powerapps.com/providers/Microsoft.PowerApps/apps/${id}?api-version=2016-11-01&$filter=environment eq '${env}'`);
+console.log("app keys:", Object.keys(a.properties).join(","));
+console.log("app documentUri:", JSON.stringify(a.properties.appUris?.documentUri).slice(0, 160), "| lifeCycleId:", a.properties.lifeCycleId, "| appPlayUri:", a.properties.appPlayUri);

@@ -1,0 +1,89 @@
+=// SVG compuesto = fondo + trazos + formas + rejilla + leyenda.
+// Esta es la capa que hace visibles las ediciones:
+// debe apuntar SIEMPRE a lblSvg_3.Text, nunca a gblBase64.
+//
+// Se reemplaza solo la cabecera <svg ...> para que el viewBox
+// muestre la ventana gblVis* (zoom de solo vista; sin zoom es
+// el recorte). Encima van las ayudas de pantalla: la cruz del
+// primer punto y la cuadrícula. El archivo final sigue saliendo
+// de lblSvg_3.Text, sin zoom y sin esas ayudas.
+If(
+    IsBlank(gblBase64),
+    "",
+    "data:image/svg+xml;utf8," &
+    EncodeUrl(
+            "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' " &
+            "width='" & Round(gblVisW, 0) & "' height='" & Round(gblVisH, 0) &
+            "' viewBox='" & Round(gblVisX, 0) & " " & Round(gblVisY, 0) & " " &
+            Round(gblVisW, 0) & " " & Round(gblVisH, 0) & "'>" &
+            // Contenido de siempre, sin su etiqueta de cierre </svg>.
+            With(
+                { t: lblSvg_3.Text, a: Find(">", lblSvg_3.Text) },
+                Mid(t, a + 1, Len(t) - a - 6)
+            ) &
+            // Trazo del lápiz elegido: se resalta en cian para ver qué tinta es (uno vacío no resalta nada).
+            With(
+                { tz: LookUp(colFormas, Id = gblSel && Tipo = "trazo") },
+                If(
+                    IsBlank(tz) || IsBlank(tz.Texto),
+                    "",
+                    "<filter id='opps-sel' x='-0.02' y='-0.02' width='1.04' height='1.04'><feFlood flood-color='#00E5FF'/>" &
+                    "<feComposite in2='SourceAlpha' operator='in'/><feMorphology operator='dilate' radius='" &
+                    Max(Round(gblVisW / 500, 0), 1) & "'/></filter>" &
+                    "<image x='" & Round(Min(tz.X, tz.X + tz.W), 0) & "' y='" & Round(Min(tz.Y, tz.Y + tz.H), 0) &
+                    "' width='" & Round(Abs(tz.W), 0) & "' height='" & Round(Abs(tz.H), 0) &
+                    "' preserveAspectRatio='none' opacity='0.8' filter='url(#opps-sel)' xlink:href='" & tz.Texto & "'/>"
+                )
+            ) &
+            // Cruz del primer punto, proporcional a la vista.
+            If(
+                !gblHayP1,
+                "",
+                With(
+                    {
+                        mx: Round(gblP1X, 0),
+                        my: Round(gblP1Y, 0),
+                        mr: Max(Round(Max(gblVisW, gblVisH) / 60, 0), 1),
+                        mg: Max(Round(Max(gblVisW, gblVisH) / 400, 0), 1)
+                    },
+                    "<circle cx='" & mx & "' cy='" & my & "' r='" & mr &
+                    "' fill='none' stroke='#00E5FF' stroke-width='" & mg & "'/>" &
+                    "<line x1='" & (mx - mr) & "' y1='" & my & "' x2='" & (mx + mr) &
+                    "' y2='" & my & "' stroke='#00E5FF' stroke-width='" & mg & "'/>" &
+                    "<line x1='" & mx & "' y1='" & (my - mr) & "' x2='" & mx &
+                    "' y2='" & (my + mr) & "' stroke='#00E5FF' stroke-width='" & mg & "'/>"
+                )
+            ) &
+            // Rejilla alineada con las celdas que se tocan (ventana visible).
+            If(
+                !gblVerRejilla,
+                "",
+                With(
+                    {
+                        nc: Max(RoundDown(Self.Width / gblCelda, 0), 1),
+                        nf: Max(RoundDown(Self.Height / gblCelda, 0), 1),
+                        gl: Max(Round(gblVisW / Max(Self.Width, 1), 0), 1)
+                    },
+                    Concat(
+                        Sequence(nc + 1, 0),
+                        "<line x1='" & Round(gblVisX + Value * gblVisW / nc, 0) &
+                        "' y1='" & Round(gblVisY, 0) &
+                        "' x2='" & Round(gblVisX + Value * gblVisW / nc, 0) &
+                        "' y2='" & Round(gblVisY + gblVisH, 0) &
+                        "' stroke='#00E5FF' stroke-opacity='0.45' stroke-width='" & gl & "'/>",
+                        ""
+                    ) &
+                    Concat(
+                        Sequence(nf + 1, 0),
+                        "<line x1='" & Round(gblVisX, 0) &
+                        "' y1='" & Round(gblVisY + Value * gblVisH / nf, 0) &
+                        "' x2='" & Round(gblVisX + gblVisW, 0) &
+                        "' y2='" & Round(gblVisY + Value * gblVisH / nf, 0) &
+                        "' stroke='#00E5FF' stroke-opacity='0.45' stroke-width='" & gl & "'/>",
+                        ""
+                    )
+                )
+            ) &
+            "</svg>"
+    )
+)

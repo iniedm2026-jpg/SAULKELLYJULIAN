@@ -1,0 +1,79 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+App:
+  Properties:
+    OnStart: |-
+      =Set(verContainerAttchments,false);
+      Set(verContainerComentarios,false);
+      Set(gblCelda, 20);
+
+      Set(verRotation,270);
+      Set(timerSCRInicio,false);
+      Set(timerSCRInicio,true);
+      // Roles del usuario según OPPSencargados. Un mismo correo puede tener varias filas
+      // (por ejemplo OPPS y Admin), por eso cada rol se consulta por separado.
+      Set(
+          varEsAdmin,
+          !IsBlank(
+              LookUp(
+                  OPPSencargados,
+                  Email = Lower(User().Email) && Seccion.Value = "Admin",
+                  ID
+              )
+          )
+      );
+      Set(
+          varEsOPPS,
+          !IsBlank(
+              LookUp(
+                  OPPSencargados,
+                  Email = Lower(User().Email) && Seccion.Value = "OPPS",
+                  ID
+              )
+          )
+      );
+      // Solo INI ve el botón "Crear nuevo proyecto" (btnActualizarInicio_2.Visible = varEsINI).
+      Set(
+          varEsINI,
+          !IsBlank(
+              LookUp(
+                  OPPSencargados,
+                  Email = Lower(User().Email) && Seccion.Value = "INI",
+                  ID
+              )
+          )
+      );
+      //búsqueda de la unidad del usuario.
+      // Si el usuario también es Admin, su unidad de trabajo es OPPS o INI: la fila Admin no
+      // debe quitarle sus acciones. Para quien no es Admin es la misma consulta de siempre.
+      Set(
+          varUserUnidad,
+          If(
+              varEsAdmin,
+              Coalesce(
+                  If(varEsOPPS, "OPPS"),
+                  LookUp(
+                      OPPSencargados,
+                      Email = Lower(User().Email) && Seccion.Value = "INI",
+                      Seccion.Value
+                  ),
+                  "Admin"
+              ),
+              LookUp(
+                  OPPSencargados,
+                  Email = Lower(User().Email),
+                  Seccion.Value
+              )
+          )
+      );
+
+
+
+      Clear(colRevision);
+    Theme: =PowerAppsTheme

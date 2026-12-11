@@ -1,0 +1,10 @@
+import { conectarFirefox } from "./bidi.mjs";
+const b = await conectarFirefox();
+const r = await b.evalPag(`(() => { const e = [...document.querySelectorAll('[data-test-id], div[role=button], .table')].find(x => /est-kreyes@pancanal.com/i.test(x.textContent) && x.getBoundingClientRect().height < 120); if (!e) return null; const k = e.getBoundingClientRect(); return {x:k.x+k.width/2, y:k.y+k.height/2}; })()`);
+console.log("cuenta:", JSON.stringify(r));
+if (r) await b.clicXY(r.x, r.y);
+await new Promise(s => setTimeout(s, 12000));
+const c = await b.arbol();
+console.log(c.map(x => x.url.slice(0, 90) + " | hijos " + (x.children || []).length).join("\n"));
+await b.captura("capturas/_estado_ff.png");
+await b.cerrar();

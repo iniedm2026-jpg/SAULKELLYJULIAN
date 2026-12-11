@@ -1,0 +1,78 @@
+diff -u OPPS-final/app_actual/20261201T160949Z/Src/scrInicio.pa.yaml RepoGitHub_descargas/OPPS/app/20261201T210542Z/Src/scrInicio.pa.yaml
+--- OPPS-final/app_actual/20261201T160949Z/Src/scrInicio.pa.yaml	2026-12-01 11:33:43.529865500 -0500
++++ RepoGitHub_descargas/OPPS/app/20261201T210542Z/Src/scrInicio.pa.yaml	2026-12-11 12:14:10.861550900 -0500
+@@ -239,6 +239,8 @@
+                           Refresh(OPPScomentarios);
+                           Refresh(OPPScomentarios_1);
+                           Refresh(OPPSrepositorio);
++                          Refresh('OPP-S trazabilidad');
++                          Refresh(OPPSsimbolos);
+                           Reset(Gallery2);
+                           Reset(Gallery5_1);
+                           Reset(Gallery5);
+diff -u OPPS-final/app_actual/20261201T160949Z/Src/scrSimbolos.pa.yaml RepoGitHub_descargas/OPPS/app/20261201T210542Z/Src/scrSimbolos.pa.yaml
+--- OPPS-final/app_actual/20261201T160949Z/Src/scrSimbolos.pa.yaml	2026-12-01 11:33:43.530867000 -0500
++++ RepoGitHub_descargas/OPPS/app/20261201T210542Z/Src/scrSimbolos.pa.yaml	2026-12-11 12:14:10.862549200 -0500
+@@ -368,6 +368,26 @@
+                         Size: =11
+                         Text: ="Nuevo símbolo oficial (SVG)"
+                         Width: =230
++                  - Tutorial_3:
++                      Control: Classic/Icon@2.5.0
++                      Properties:
++                        AlignInContainer: =AlignInContainer.Stretch
++                        BorderColor: =RGBA(0, 0, 0, 0)
++                        Color: =RGBA(128, 128, 128, 1)
++                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
++                        DisabledColor: =RGBA(225, 223, 221, 1)
++                        DisabledFill: =RGBA(0, 0, 0, 0)
++                        FocusedBorderThickness: =4
++                        HoverBorderColor: =RGBA(0, 0, 0, 0)
++                        HoverColor: =RGBA(16, 110, 190, 1)
++                        HoverFill: =RGBA(0, 0, 0, 0)
++                        Icon: =Icon.Information
++                        LayoutMinHeight: =16
++                        LayoutMinWidth: =16
++                        OnSelect: =Launch("https://pancanal.sharepoint.com/sites/OPPS/Shared%20Documents/Manual_usuario_OPP-S.pdf#page=29")
++                        PressedBorderColor: =RGBA(0, 0, 0, 0)
++                        PressedColor: =RGBA(16, 110, 190, 1)
++                        PressedFill: =RGBA(0, 0, 0, 0)
+             - ctnCuerpoSim:
+                 Control: GroupContainer@1.5.0
+                 Variant: AutoLayout
+@@ -1626,15 +1646,19 @@
+                               Size: =15
+                               Text: |-
+                                 =If(gblOfiEdId = 0, "Nuevo símbolo oficial", "Editar: " & gblOfiNomEd)
+-                        - lblOfiAyuda:
+-                            Control: Label@2.5.1
++                        - HtmlText4:
++                            Control: HtmlViewer@2.1.0
+                             Properties:
+-                              Color: =RGBA(50, 49, 48, 1)
++                              DisabledBorderColor: =RGBA(161, 159, 157, 1)
+                               Font: =Font.'Segoe UI'
+-                              Height: =84
+-                              Size: =10
+-                              Text: |-
+-                                ="Cargue el archivo .dxf exportado de AutoCAD (Guardar como › «AutoCAD 2018 DXF», con «Seleccionar objetos» marcado en Herramientas › Opciones › Opciones DXF, y elija solo el símbolo) o el archivo .svg del símbolo (o pegue su código). Se ajusta solo, igual que los símbolos estándar: queda en blanco y negro, con el grosor y el halo blanco del editor, y se ve desde 2 px. Un .svg debe estar en negro sobre blanco, sin imágenes incrustadas, y exportado como «SVG simple» (Inkscape) o con «atributos de presentación» (Illustrator)."
++                              Height: =70
++                              HtmlText: |-
++                                ="Cargue el archivo .dxf exportado de AutoCAD<br>
++                                (Guardar como › «Seleccionar objetos» › Marque el tipo de archivo «AutoCAD 2018 DXF» › Herramientas/Tools › Opciones › Opciones DXF, y elija la casilla de Formato en «ASCII»).
++                                Para más información haga click <a href='https://pancanal.sharepoint.com/sites/OPPS/Shared%20Documents/Manual_usuario_OPP-S.pdf#page=32' style='color:red;font-weight:bold;text-decoration:underline;' target='_blank'>aquí</a>"
++                              LayoutMinHeight: =16
++                              LayoutMinWidth: =16
++                              Size: =11
+                         - ctnFilaOfiNombre:
+                             Control: GroupContainer@1.5.0
+                             Variant: AutoLayout
+@@ -1762,7 +1786,7 @@
+                                                 Font: =Font.'Segoe UI'
+                                                 FontWeight: =FontWeight.Semibold
+                                                 Height: =24
+-                                                Text: =" Archivo .dxf o .svg"
++                                                Text: =" Archivo .dxf"
+                                                 Width: =Parent.Width - 60
+                                                 Wrap: =false
+                                                 Y: =2

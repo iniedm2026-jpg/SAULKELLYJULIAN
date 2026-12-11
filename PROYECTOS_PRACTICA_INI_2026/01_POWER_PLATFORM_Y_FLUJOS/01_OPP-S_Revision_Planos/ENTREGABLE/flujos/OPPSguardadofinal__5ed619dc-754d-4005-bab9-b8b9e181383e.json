@@ -1,0 +1,802 @@
+{
+  "flowId": "5ed619dc-754d-4005-bab9-b8b9e181383e",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "OPPSguardadofinal",
+  "state": "Started",
+  "lastModifiedTime": "2026-10-28T17:12:40.8769655Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "manual": {
+        "type": "Request",
+        "kind": "PowerAppV2",
+        "inputs": {
+          "schema": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "description": "DatosJSON",
+                "title": "DatosJSON",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              },
+              "text_1": {
+                "description": "Comentarios.",
+                "title": "comentario",
+                "type": "string",
+                "x-ms-content-hint": "TEXT",
+                "x-ms-dynamically-added": true
+              }
+            },
+            "required": [
+              "text",
+              "text_1"
+            ]
+          }
+        }
+      }
+    },
+    "actions": {
+      "Condition_AprobadoRechazado": {
+        "actions": {
+          "Update_item_Completado": {
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+                "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"IDProyecto\":'\r\n            )\r\n        ),\r\n        ','\r\n    )\r\n)",
+                "item/Estado/Value": "Completado"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "PatchItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Get_item_EncargadoOPPS": {
+            "runAfter": {
+              "Update_item_Completado": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"EmailEncargado\":\"'\r\n            )\r\n        ),\r\n        '\"'\r\n    )\r\n)"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "GetItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Get_item_EncargadoINI": {
+            "runAfter": {
+              "Get_item_EncargadoOPPS": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"EmailINI\":\"'\r\n            )\r\n        ),\r\n        '\"'\r\n    )\r\n)"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "GetItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Get_item_SupervisorOPPS": {
+            "runAfter": {
+              "Get_item_EncargadoINI": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"EmailSUPOPPS\":\"'\r\n            )\r\n        ),\r\n        '\"'\r\n    )\r\n)"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "GetItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Parse_JSON": {
+            "runAfter": {
+              "Get_item_SupervisorOPPS": [
+                "Succeeded"
+              ]
+            },
+            "type": "ParseJson",
+            "inputs": {
+              "content": "@triggerBody()?['text']",
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "EmailEncargado": {
+                    "type": "string"
+                  },
+                  "EmailINI": {
+                    "type": "string"
+                  },
+                  "EmailSUPOPPS": {
+                    "type": "string"
+                  },
+                  "IDProyecto": {
+                    "type": "integer"
+                  },
+                  "Imagenes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "Comentario": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "Estado": {
+                          "type": "string"
+                        },
+                        "Nombre": {
+                          "type": "string"
+                        },
+                        "RutaAbsoluta": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "Estado",
+                        "Nombre",
+                        "RutaAbsoluta"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "EmailEncargado",
+                  "EmailINI",
+                  "EmailSUPOPPS",
+                  "IDProyecto",
+                  "Imagenes"
+                ]
+              }
+            }
+          },
+          "Create_new_folder_General": {
+            "runAfter": {
+              "Parse_JSON": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "3c81d773-0665-4319-a183-aeea95ed40b2",
+                "parameters/path": "@split(\r\n    first(\r\n        skip(\r\n            split(\r\n                first(\r\n                    json(triggerBody()?['text'])?['Imagenes']\r\n                )?['RutaAbsoluta'],\r\n                '/'\r\n            ),\r\n            1\r\n        )\r\n    ),\r\n    '/PDF'\r\n)[0]"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "CreateNewFolder"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Create_new_folder_Finales": {
+            "runAfter": {
+              "Create_new_folder_General": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "3c81d773-0665-4319-a183-aeea95ed40b2",
+                "parameters/path": "@concat(\r\n    '/',\r\n    last(\r\n        split(\r\n            outputs('Create_new_folder_General')?['body/{FullPath}'],\r\n            '/'\r\n        )\r\n    ),\r\n    '/Adjuntos finales'\r\n)"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "CreateNewFolder"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Apply_to_each": {
+            "foreach": "@body('Parse_JSON')?['Imagenes']",
+            "actions": {
+              "Get_file_content_using_path": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "path": "@items('Apply_to_each')?['RutaAbsoluta']",
+                    "inferContentType": true
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline-1",
+                    "operationId": "GetFileContentByPath"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Create_file": {
+                "runAfter": {
+                  "Get_file_content_using_path": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "folderPath": "@outputs('Create_new_folder_Finales')?['body/{FullPath}']",
+                    "name": "@items('Apply_to_each')?['Nombre']",
+                    "body": "@body('Get_file_content_using_path')"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline-1",
+                    "operationId": "CreateFile"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                },
+                "runtimeConfiguration": {
+                  "contentTransfer": {
+                    "transferMode": "Chunked"
+                  }
+                }
+              },
+              "Append_to_string_variable": {
+                "runAfter": {
+                  "Update_file_properties": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "AppendToStringVariable",
+                "inputs": {
+                  "name": "varHTML",
+                  "value": "<div class='item-completo'>\n\n<h5 class=\"titulo-documento\">\n@{items('Apply_to_each')?['Nombre']}\n</h5>\n\n<div class='documento'>\n\n@{if(endsWith(toLower(items('Apply_to_each')?['Nombre']), '.svg'), base64ToString(body('Get_file_content_using_path')?['$content']), concat('<img style=\"max-width:350px;height:auto;\" src=\"data:', coalesce(body('Get_file_content_using_path')?['$content-type'], 'image/png'), ';base64,', body('Get_file_content_using_path')?['$content'], '\" />'))}\n\n</div>\n\n<div class='comentario@{if(equals(items('Apply_to_each')?['Estado'],'Rechazar'), ' rechazado', '')}'>\n\n<strong>Estado:</strong>\n<span class='@{if(equals(items('Apply_to_each')?['Estado'],'Rechazar'), 'estado-rechazado', '')}'>@{if(\n    equals(items('Apply_to_each')?['Estado'],'Aprobar'),\n    'Aprobado',\n    if(\n        equals(items('Apply_to_each')?['Estado'],'Rechazar'),\n        'Rechazado',\n        items('Apply_to_each')?['Estado']\n    )\n)}</span>\n<br><br>\n\n<strong>Comentario:</strong>\n\n<br>\n\n@{items('Apply_to_each')?['Comentario']}\n\n</div>\n\n</div>\n\n<div class='separador'></div>"
+                }
+              },
+              "Update_file_properties": {
+                "runAfter": {
+                  "Create_file": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                    "table": "3c81d773-0665-4319-a183-aeea95ed40b2",
+                    "id": "@outputs('Create_file')?['body/ItemId']",
+                    "item/ProyectoId/Id": "@body('Parse_JSON')?['IDProyecto']",
+                    "item/EncargadoINI/Id": "@body('Parse_JSON')?['EmailINI']",
+                    "item/SupervisorOPPS/Id": "@body('Parse_JSON')?['EmailSUPOPPS']",
+                    "item/EncargadoOPPS/Id": "@body('Parse_JSON')?['EmailEncargado']"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                    "connectionName": "shared_sharepointonline-1",
+                    "operationId": "PatchFileItem"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              }
+            },
+            "runAfter": {
+              "Create_new_folder_Finales": [
+                "Succeeded"
+              ]
+            },
+            "type": "Foreach"
+          },
+          "Append_to_string_variable_Final": {
+            "runAfter": {
+              "Apply_to_each": [
+                "Succeeded"
+              ]
+            },
+            "type": "AppendToStringVariable",
+            "inputs": {
+              "name": "varHTML",
+              "value": "</body>\n</html>"
+            }
+          },
+          "Create_file_1": {
+            "runAfter": {
+              "Append_to_string_variable_Final": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "folderPath": "@outputs('Create_new_folder_General')?['body/{FullPath}']",
+                "name": "@{outputs('Obtener_proyecto_final')?['body/No']}_Consolidado_@{formatDateTime(addHours(utcNow(), -5), 'yyyyMMdd_HHmmss')}.html",
+                "body": "@variables('varHTML')"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "CreateFile"
+              },
+              "authentication": "@parameters('$authentication')"
+            },
+            "runtimeConfiguration": {
+              "contentTransfer": {
+                "transferMode": "Chunked"
+              }
+            }
+          },
+          "Marcar_proyecto_html": {
+            "runAfter": {
+              "Create_file_1": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                "table": "3c81d773-0665-4319-a183-aeea95ed40b2",
+                "id": "@outputs('Create_file_1')?['body/ItemId']",
+                "item/ProyectoId/Id": "@json(triggerBody()?['text'])?['IDProyecto']"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                "connectionName": "shared_sharepointonline-1",
+                "operationId": "PatchFileItem"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          }
+        },
+        "runAfter": {
+          "Obtener_proyecto_final": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {
+            "Update_item_Rechazado": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+                  "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"IDProyecto\":'\r\n            )\r\n        ),\r\n        ','\r\n    )\r\n)",
+                  "item/Estado/Value": "Comentarios rechazados"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "PatchItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Get_item_EncargadoOPPS_1": {
+              "runAfter": {
+                "Update_item_Rechazado": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                  "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"EmailEncargado\":\"'\r\n            )\r\n        ),\r\n        '\"'\r\n    )\r\n)"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "GetItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Get_item_EncargadoINI_1": {
+              "runAfter": {
+                "Get_item_EncargadoOPPS_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                  "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"EmailINI\":\"'\r\n            )\r\n        ),\r\n        '\"'\r\n    )\r\n)"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "GetItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Get_item_SupervisorOPPS_1": {
+              "runAfter": {
+                "Get_item_EncargadoINI_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "61031f68-c626-41e3-8141-6981e945fa30",
+                  "id": "@first(\r\n    split(\r\n        last(\r\n            split(\r\n                triggerBody()?['text'],\r\n                '\"EmailSUPOPPS\":\"'\r\n            )\r\n        ),\r\n        '\"'\r\n    )\r\n)"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "GetItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Parse_JSON_1": {
+              "runAfter": {
+                "Get_item_SupervisorOPPS_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "ParseJson",
+              "inputs": {
+                "content": "@triggerBody()?['text']",
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "EmailEncargado": {
+                      "type": "string"
+                    },
+                    "EmailINI": {
+                      "type": "string"
+                    },
+                    "EmailSUPOPPS": {
+                      "type": "string"
+                    },
+                    "IDProyecto": {
+                      "type": "integer"
+                    },
+                    "Imagenes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "Comentario": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "Estado": {
+                            "type": "string"
+                          },
+                          "Nombre": {
+                            "type": "string"
+                          },
+                          "RutaAbsoluta": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "Estado",
+                          "Nombre",
+                          "RutaAbsoluta"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "EmailEncargado",
+                    "EmailINI",
+                    "EmailSUPOPPS",
+                    "IDProyecto",
+                    "Imagenes"
+                  ]
+                }
+              }
+            },
+            "Apply_to_each_1": {
+              "foreach": "@body('Parse_JSON_1')?['Imagenes']",
+              "actions": {
+                "Get_file_content_using_path_1": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                      "path": "@items('Apply_to_each_1')?['RutaAbsoluta']",
+                      "inferContentType": true
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                      "connectionName": "shared_sharepointonline-1",
+                      "operationId": "GetFileContentByPath"
+                    },
+                    "authentication": "@parameters('$authentication')"
+                  }
+                },
+                "Append_to_string_variable_1": {
+                  "runAfter": {
+                    "Get_file_content_using_path_1": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "AppendToStringVariable",
+                  "inputs": {
+                    "name": "varHTMLRechazo",
+                    "value": "<div class='item-completo'>\n\n<h5 class=\"titulo-documento\">@{items('Apply_to_each_1')?['Nombre']}\n</h5>\n\n<div class='documento'>\n\n@{if(endsWith(toLower(items('Apply_to_each_1')?['Nombre']), '.svg'), base64ToString(body('Get_file_content_using_path_1')?['$content']), concat('<img style=\"max-width:350px;height:auto;\" src=\"data:', coalesce(body('Get_file_content_using_path_1')?['$content-type'], 'image/png'), ';base64,', body('Get_file_content_using_path_1')?['$content'], '\" />'))}\n\n</div>\n\n<div class='comentario@{if(equals(items('Apply_to_each_1')?['Estado'],'Rechazar'), ' rechazado', '')}'>\n\n<strong>Estado:</strong>\n<span class='@{if(equals(items('Apply_to_each_1')?['Estado'],'Rechazar'), 'estado-rechazado', '')}'>@{if(\n    equals(items('Apply_to_each_1')?['Estado'],'Aprobar'),\n    'Aprobado',\n    if(\n        equals(items('Apply_to_each_1')?['Estado'],'Rechazar'),\n        'Rechazado',\n        items('Apply_to_each_1')?['Estado']\n    )\n)}</span>\n<br><br>\n\n<strong>Comentario:</strong>\n\n<br>\n@{items('Apply_to_each_1')?['Comentario']}\n\n</div>\n\n</div>\n\n<div class='separador'></div>"
+                  }
+                }
+              },
+              "runAfter": {
+                "Parse_JSON_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach"
+            },
+            "Append_to_string_variable_Final_1": {
+              "runAfter": {
+                "Apply_to_each_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "AppendToStringVariable",
+              "inputs": {
+                "name": "varHTMLRechazo",
+                "value": "<div class='comentario rechazado'>\n<strong class='estado-rechazado'>Comentario de Rechazo</strong>\n<br><strong>\n@{triggerBody()?['text_1']}</strong>\n\n</div>\n</body>\n</html>"
+              }
+            },
+            "Crear_carpeta_rechazo": {
+              "runAfter": {
+                "Append_to_string_variable_Final_1": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "3c81d773-0665-4319-a183-aeea95ed40b2",
+                  "parameters/path": "@split(\r\n    first(\r\n        skip(\r\n            split(\r\n                first(\r\n                    json(triggerBody()?['text'])?['Imagenes']\r\n                )?['RutaAbsoluta'],\r\n                '/'\r\n            ),\r\n            1\r\n        )\r\n    ),\r\n    '/PDF'\r\n)[0]"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "CreateNewFolder"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            },
+            "Guardar_html_rechazo": {
+              "runAfter": {
+                "Crear_carpeta_rechazo": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "folderPath": "@outputs('Crear_carpeta_rechazo')?['body/{FullPath}']",
+                  "name": "@{outputs('Obtener_proyecto_final')?['body/No']}_Rechazo_@{formatDateTime(addHours(utcNow(), -5), 'yyyyMMdd_HHmmss')}.html",
+                  "body": "@variables('varHTMLRechazo')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "CreateFile"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runtimeConfiguration": {
+                "contentTransfer": {
+                  "transferMode": "Chunked"
+                }
+              }
+            },
+            "Marcar_proyecto_html_R": {
+              "runAfter": {
+                "Guardar_html_rechazo": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+                  "table": "3c81d773-0665-4319-a183-aeea95ed40b2",
+                  "id": "@outputs('Guardar_html_rechazo')?['body/ItemId']",
+                  "item/ProyectoId/Id": "@json(triggerBody()?['text'])?['IDProyecto']"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+                  "connectionName": "shared_sharepointonline-1",
+                  "operationId": "PatchFileItem"
+                },
+                "authentication": "@parameters('$authentication')"
+              }
+            }
+          }
+        },
+        "expression": {
+          "and": [
+            {
+              "equals": [
+                "@triggerBody()?['text_1']",
+                ""
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Get_file_content_using_path_LogoACP": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "path": "/Shared Documents/Imágenes/canaldepanama.png",
+            "inferContentType": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetFileContentByPath"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Initialize_variable_varHTML": {
+        "runAfter": {
+          "Get_file_content_using_path_LogoACP": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varHTML",
+              "type": "string",
+              "value": "<html>\n<head>\n<meta charset=\"UTF-8\">\n\n<style>\n\nbody{\n    font-family: Segoe UI, Arial, sans-serif;\n    margin: 40px;\n}\n\n.header{\n    text-align: center;\n    margin-bottom: 20px;\n    border-bottom: 1px solid #d9d9d9;\n    padding-bottom: 15px;\n}\n\n.header img{\n    width: 80px; \n    height: auto;\n    margin-bottom: 10px;\n}\n\nh4.titulo-principal{\n    color: #003e6b;\n    margin-bottom: 5px;\n    font-size: 14px;\n    font-weight: bold;\n}\n\nh5.titulo-documento{\n    color: #333333;\n    margin-bottom: 10px;\n    font-size: 13px;\n}\n\nsvg{\n    width: 350px !important;\n    max-width: 100%;\n    height: auto;\n}\n\n.comentario{\n    border-left: 4px solid #003e6b;\n    background: #f9f9f9;\n    padding: 12px;\n    margin-top: 10px;\n    margin-bottom: 25px;\n    font-size: 12px;\n}\n\n/* Documento rechazado: el cuadro y su estado en rojo oscuro. */\n.comentario.rechazado{\n    border-left-color: #A4262C;\n}\n\n.estado-rechazado{\n    color: #A4262C;\n    font-weight: bold;\n}\n\n.documento {\n    background: #ffffff;\n    border: 1px solid #e2e2e2;\n    padding: 20px;\n    margin-top: 15px;\n    margin-bottom: 15px;\n    display: inline-block;\n    min-width: 450px;\n}\n\n.separador{\n    page-break-after: always;\n    margin-bottom: 30px;\n    border-bottom: 1px dashed #ccc;\n}\n\n.item-completo {\n    page-break-inside: avoid;\n    break-inside: avoid;\n    display: block;\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div class='header'>\n\n<img src=\"data:image/png;base64,@{body('Get_file_content_using_path_LogoACP')?['$content']}\" alt=\"Logo\" />\n\n<h4 class=\"titulo-principal\">\nConsolidación de documentos y sus comentarios asociados - @{split(\n    first(\n        skip(\n            split(\n                first(\n                    json(triggerBody()?['text'])?['Imagenes']\n                )?['RutaAbsoluta'],\n                '/'\n            ),\n            1\n        )\n    ),\n    '/PDF'\n)[0]}\n</h4>\n\n</div>"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varHTML_1": {
+        "runAfter": {
+          "Get_file_content_using_path_LogoACP_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varHTMLRechazo",
+              "type": "string",
+              "value": "<html>\n<head>\n<meta charset=\"UTF-8\">\n\n<style>\n\nbody{\n    font-family: Segoe UI, Arial, sans-serif;\n    margin: 40px;\n}\n\n.header{\n    text-align: center;\n    margin-bottom: 20px;\n    border-bottom: 1px solid #d9d9d9;\n    padding-bottom: 15px;\n}\n\n.header img{\n    width: 80px; \n    height: auto;\n    margin-bottom: 10px;\n}\n\nh4.titulo-principal{\n    color: #003e6b;\n    margin-bottom: 5px;\n    font-size: 14px;\n    font-weight: bold;\n}\n\nh5.titulo-documento{\n    color: #333333;\n    margin-bottom: 10px;\n    font-size: 13px;\n}\n\nsvg{\n    width: 350px !important;\n    max-width: 100%;\n    height: auto;\n}\n\n.comentario{\n    border-left: 4px solid #003e6b;\n    background: #f9f9f9;\n    padding: 12px;\n    margin-top: 10px;\n    margin-bottom: 25px;\n    font-size: 12px;\n}\n\n/* Documento rechazado: el cuadro y su estado en rojo oscuro. */\n.comentario.rechazado{\n    border-left-color: #A4262C;\n}\n\n.estado-rechazado{\n    color: #A4262C;\n    font-weight: bold;\n}\n\n.documento {\n    background: #ffffff;\n    border: 1px solid #e2e2e2;\n    padding: 20px;\n    margin-top: 15px;\n    margin-bottom: 15px;\n    display: inline-block;\n    min-width: 450px;\n}\n\n.separador{\n    page-break-after: always;\n    margin-bottom: 30px;\n    border-bottom: 1px dashed #ccc;\n}\n\n.item-completo {\n    page-break-inside: avoid;\n    break-inside: avoid;\n    display: block;\n}\n\n</style>\n\n</head>\n\n<body>\n\n<div class='header'>\n\n<img src=\"data:image/png;base64,@{body('Get_file_content_using_path_LogoACP_1')?['$content']}\" alt=\"Logo\" />\n\n<h4 class=\"titulo-principal\">\nDocumentos y sus comentarios asociados - Rechazado - @{split(\n    first(\n        skip(\n            split(\n                first(\n                    json(triggerBody()?['text'])?['Imagenes']\n                )?['RutaAbsoluta'],\n                '/'\n            ),\n            1\n        )\n    ),\n    '/PDF'\n)[0]}\n</h4>\n\n</div>"
+            }
+          ]
+        }
+      },
+      "Get_file_content_using_path_LogoACP_1": {
+        "runAfter": {
+          "Initialize_variable_varHTML": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "path": "/Shared Documents/Imágenes/canaldepanama.png",
+            "inferContentType": true
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetFileContentByPath"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Inicializar_varInicio": {
+        "runAfter": {
+          "Initialize_variable_varHTML_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varInicio",
+              "type": "string",
+              "value": "@{formatDateTime(utcNow(), 'yyyy-MM-ddTHH:mm:ssZ')}"
+            }
+          ]
+        }
+      },
+      "Obtener_proyecto_final": {
+        "runAfter": {
+          "Inicializar_varInicio": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/OPPS",
+            "table": "be121953-9e1f-452d-b92a-fb760c3d72aa",
+            "id": "@json(triggerBody()?['text'])?['IDProyecto']"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline-1",
+            "operationId": "GetItem"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline-1": {
+      "connectionName": "shared-sharepointonl-3538674a-4124-4dcf-ac56-75fb35460c0e",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

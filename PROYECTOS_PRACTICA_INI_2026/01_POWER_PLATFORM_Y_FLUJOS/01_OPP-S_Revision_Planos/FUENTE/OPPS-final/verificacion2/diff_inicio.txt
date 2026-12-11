@@ -1,0 +1,274 @@
+﻿== Controles solo en A: []
+== Controles solo en B: ['cmbPersonaAdminInicio']
+
+######## Gallery2.Items
+--- 
++++ 
+@@ -2,5 +2,15 @@
+     Filter(
+         OPPSproyectos,
+-        (
++        If(
++            varEsAdmin && !IsBlank(varPersonaAdmin.Correo),
++            // Vista Admin (cmbPersonaAdminInicio): proyectos donde la persona elegida es
++            // supervisor OPP-S, especialista OPP-S, encargado INI o creador.
++            // "(Todas las personas)" (Correo = "*") muestra todos los proyectos.
++            varPersonaAdmin.Correo = "*" ||
++            Lower('Supervisor_OPPS: Email'.Value) = varPersonaAdmin.Correo ||
++            Lower('Encargado_OPPS: Email'.Value) = varPersonaAdmin.Correo ||
++            Lower('Encargado_INI: Email'.Value) = varPersonaAdmin.Correo ||
++            Lower('Created By'.Email) = varPersonaAdmin.Correo,
++            // Resto de usuarios (y Admin con "(Mis proyectos)"): filtro de siempre.
+             Lower('Encargado_INI: Email'.Value) = Lower(User().Email) ||
+             Lower('Supervisor_OPPS: Email'.Value) = Lower(User().Email) ||
+@@ -18,5 +28,8 @@
+             )
+     ),
+-    Dias_Faltantes,
++    // Primero las plantas activas y, entre ellas, las que vencen antes.
++    // (Dias_Faltantes es texto: al ordenarlo, "9" quedaba después de "52").
++    If(Estado.Value = "Completado", 1000000, 0) +
++    If(IsBlank(Fecha_vencimiento), 999999, DateDiff(Date(2000, 1, 1), Fecha_vencimiento, TimeUnit.Days)),
+     SortOrder.Ascending
+ )
+
+######## btnActualizarInicio_2.Visible
+  (nuevo)
+=// Solo integrantes de OPPS (Seccion OPPS en OPPSencargados).
+varEsOPPS
+
+######## cmbPersonaAdminInicio.AccessibleLabel
+  (nuevo)
+="Filtrar proyectos por persona (solo Admin)"
+
+######## cmbPersonaAdminInicio.DefaultSelectedItems
+  (nuevo)
+=If(
+    IsBlank(varPersonaAdmin.Correo),
+    Filter(colPersonasAdmin, IsBlank(Correo)),
+    Filter(colPersonasAdmin, Correo = varPersonaAdmin.Correo)
+)
+
+######## cmbPersonaAdminInicio.InputTextPlaceholder
+  (nuevo)
+="Ver proyectos de... (Admin)"
+
+######## cmbPersonaAdminInicio.IsSearchable
+  (nuevo)
+=true
+
+######## cmbPersonaAdminInicio.ItemDisplayText
+  (nuevo)
+=ThisItem.Nombre &
+If(
+    IsBlank(ThisItem.Correo) || ThisItem.Correo = "*",
+    "",
+    " (" & ThisItem.Correo & ")"
+)
+
+######## cmbPersonaAdminInicio.Items
+  (nuevo)
+=colPersonasAdmin
+
+######## cmbPersonaAdminInicio.LayoutMinHeight
+  (nuevo)
+=16
+
+######## cmbPersonaAdminInicio.LayoutMinWidth
+  (nuevo)
+=16
+
+######## cmbPersonaAdminInicio.OnChange
+  (nuevo)
+=// La elección se guarda: la galería y el encabezado leen varPersonaAdmin.
+Set(varPersonaAdmin, Self.Selected)
+
+######## cmbPersonaAdminInicio.SelectMultiple
+  (nuevo)
+=false
+
+######## cmbPersonaAdminInicio.Visible
+  (nuevo)
+=// Solo para usuarios con Seccion Admin en OPPSencargados.
+varEsAdmin
+
+######## cmbPersonaAdminInicio.Width
+  (nuevo)
+=260
+
+######## lblEstadoInicio_1.Text
+--- 
++++ 
+@@ -1,37 +1,53 @@
+-="Bienvenido(a) " & User().FullName & " "&" "&" "&" "&" "&" "&
+-" | Plantas asignadas: " &
+-CountRows(
+-    Filter(
+-        OPPSproyectos,
+-        (
+-            User().Email = 'Supervisor_OPPS: Email'.Value ||
+-            User().Email in 'Encargado_OPPS: Email'.Value ||
+-            User().Email = 'Encargado_INI: Email'.Value
+-        ) &&
+-        Estado.Value <> "Completado"
+-    )
+-) &" "&" "&" "&" "&" "&
+-" | Plantas próximas a vencer: " &
+-CountRows(
+-    Filter(
+-        OPPSproyectos,
+-        (
+-            User().Email = 'Supervisor_OPPS: Email'.Value ||
+-            User().Email in 'Encargado_OPPS: Email'.Value ||
+-            User().Email = 'Encargado_INI: Email'.Value
+-        ) &&
+-        Estado.Value = "Próximo a vencer"
+-    )
+-) &" "&" "&" "&" "&" "&
+-" | Plantas vencidas: " &
+-CountRows(
+-    Filter(
+-        OPPSproyectos,
+-        (
+-            User().Email = 'Supervisor_OPPS: Email'.Value ||
+-            User().Email in 'Encargado_OPPS: Email'.Value ||
+-            User().Email = 'Encargado_INI: Email'.Value
+-        ) &&
+-        Estado.Value = "Vencido"
++=With(
++    {
++        // Vista Admin: el usuario es Admin y eligió una persona (o "(Todas las personas)")
++        // en cmbPersonaAdminInicio. Para los demás usuarios siempre es false.
++        vistaAdmin: varEsAdmin && !IsBlank(varPersonaAdmin.Correo),
++        correo: Lower(User().Email)
++    },
++    With(
++        {
++            // Plantas no completadas de la persona que se está viendo.
++            activas: Filter(
++                OPPSproyectos,
++                If(
++                    vistaAdmin,
++                    varPersonaAdmin.Correo = "*" ||
++                    Lower('Supervisor_OPPS: Email'.Value) = varPersonaAdmin.Correo ||
++                    Lower('Encargado_OPPS: Email'.Value) = varPersonaAdmin.Correo ||
++                    Lower('Encargado_INI: Email'.Value) = varPersonaAdmin.Correo ||
++                    Lower('Created By'.Email) = varPersonaAdmin.Correo,
++                    Lower('Supervisor_OPPS: Email'.Value) = correo ||
++                    correo in Lower('Encargado_OPPS: Email'.Value) ||
++                    Lower('Encargado_INI: Email'.Value) = correo
++                ) &&
++                Estado.Value <> "Completado"
++            )
++        },
++        If(
++            vistaAdmin,
++            "Vista Admin: " & varPersonaAdmin.Nombre,
++            "Bienvenido(a) " & User().FullName
++        ) & " "&" "&" "&" "&" "&" "&
++        " | Plantas asignadas: " & CountRows(activas) &" "&" "&" "&" "&" "&
++        // Próximas a vencer: vencen hoy o dentro de los próximos 7 días.
++        " | Plantas próximas a vencer: " &
++        CountRows(
++            Filter(
++                activas,
++                !IsBlank(Fecha_vencimiento) &&
++                DateDiff(Today(), Fecha_vencimiento, TimeUnit.Days) >= 0 &&
++                DateDiff(Today(), Fecha_vencimiento, TimeUnit.Days) <= 7
++            )
++        ) &" "&" "&" "&" "&" "&
++        // Vencidas: la fecha de vencimiento ya pasó.
++        " | Plantas vencidas: " &
++        CountRows(
++            Filter(
++                activas,
++                !IsBlank(Fecha_vencimiento) &&
++                DateDiff(Today(), Fecha_vencimiento, TimeUnit.Days) < 0
++            )
++        )
+     )
+ )
+
+######## scrInicio.OnVisible
+--- 
++++ 
+@@ -2,2 +2,79 @@
+ Set(timerSCRInicio,false);
+ Set(timerSCRInicio,true);
++// Roles del usuario según OPPSencargados. Un mismo correo puede tener varias filas
++// (por ejemplo OPPS y Admin), por eso cada rol se consulta por separado.
++Set(
++    varEsAdmin,
++    !IsBlank(
++        LookUp(
++            OPPSencargados,
++            Email = Lower(User().Email) && Seccion.Value = "Admin",
++            ID
++        )
++    )
++);
++Set(
++    varEsOPPS,
++    !IsBlank(
++        LookUp(
++            OPPSencargados,
++            Email = Lower(User().Email) && Seccion.Value = "OPPS",
++            ID
++        )
++    )
++);
++// Filtro de Admin (cmbPersonaAdminInicio): personas que crearon un proyecto o participan
++// en alguno como supervisor OPP-S, especialista OPP-S o encargado INI. Solo para Admin.
++If(
++    varEsAdmin,
++    ClearCollect(
++        colPersonasAdmin,
++        {Correo: "", Nombre: "(Mis proyectos)"},
++        {Correo: "*", Nombre: "(Todas las personas)"}
++    );
++    Collect(
++        colPersonasAdmin,
++        Sort(
++            ForAll(
++                Filter(
++                    Distinct(
++                        Ungroup(
++                            ForAll(
++                                OPPSproyectos As p,
++                                {
++                                    Personas: Table(
++                                        {Correo: Lower(p.'Supervisor_OPPS: Email'.Value)},
++                                        {Correo: Lower(p.'Encargado_OPPS: Email'.Value)},
++                                        {Correo: Lower(p.'Encargado_INI: Email'.Value)},
++                                        {Correo: Lower(p.'Created By'.Email)}
++                                    )
++                                }
++                            ),
++                            Personas
++                        ),
++                        Correo
++                    ),
++                    !IsBlank(Value)
++                ) As c,
++                {
++                    Correo: c.Value,
++                    Nombre: Coalesce(
++                        LookUp(OPPSencargados, Email = c.Value, Encargado.DisplayName),
++                        LookUp(OPPSproyectos, 'Created By'.Email = c.Value, 'Created By'.DisplayName),
++                        c.Value
++                    )
++                }
++            ),
++            Nombre,
++            SortOrder.Ascending
++        )
++    );
++    // Si la persona elegida ya no aparece en ningún proyecto, se vuelve a "(Mis proyectos)".
++    If(
++        !IsBlank(varPersonaAdmin.Correo) &&
++        IsBlank(LookUp(colPersonasAdmin, Correo = varPersonaAdmin.Correo, Correo)),
++        Set(varPersonaAdmin, Blank())
++    ),
++    // Quien no es Admin nunca queda con un filtro de Admin activo.
++    Set(varPersonaAdmin, Blank())
++)

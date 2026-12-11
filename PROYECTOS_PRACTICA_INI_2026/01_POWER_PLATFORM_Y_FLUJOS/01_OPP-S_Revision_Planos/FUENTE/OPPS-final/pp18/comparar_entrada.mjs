@@ -1,0 +1,12 @@
+import fs from "node:fs";
+import { getAccessToken } from "file:///C:/Users/FABLAB/mcp-servers/power-automate/lib.mjs";
+const { main } = await import("./_DxfASvg_node.ts");
+const B = "https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple/environments/9abd7fc3-6832-e290-b7fb-b9274ab38415/flows/f1e191a5-e399-4ac8-8bef-df92140f7b69";
+const tok = await getAccessToken();
+const a = await (await fetch(`${B}/runs/${process.argv[2]}/actions/Convertir_DXF?api-version=2016-11-01`, { headers: { Authorization: `Bearer ${tok}` } })).json();
+const v = (await (await fetch(a.properties.inputsLink.uri)).json()).parameters["ScriptParameters/dxfBase64"];
+const local = fs.readFileSync(process.argv[3]);
+const remoto = Buffer.from(v, "base64");
+console.log("bytes app:", remoto.length, "| local:", local.length, "| iguales:", Buffer.compare(remoto, local) === 0);
+fs.writeFileSync("entrada_app.b64", v);
+console.log("script local con la entrada de la app:", main(null, v).slice(0, 140));

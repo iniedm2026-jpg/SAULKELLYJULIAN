@@ -1,0 +1,480 @@
+=If(
+    IsBlank(gblBase64),
+    "",
+    "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' " &
+    "width='" & Round(gblRecW, 0) & "' height='" & Round(gblRecH, 0) &
+    "' viewBox='" & Round(gblRecX, 0) & " " & Round(gblRecY, 0) & " " &
+    Round(gblRecW, 0) & " " & Round(gblRecH, 0) & "'>" &
+
+    If(
+        gblFondoLienzo = "none",
+        "",
+        "<rect x='" & Round(gblRecX, 0) & "' y='" & Round(gblRecY, 0) &
+        "' width='" & Round(gblRecW, 0) & "' height='" & Round(gblRecH, 0) &
+        "' fill='" & gblFondoLienzo & "'/>"
+    ) &
+
+    // ======================== FONDO ========================
+    // Un unico camino para svg, png y jpg: siempre una capa
+    // <image> que ocupa la caja COMPLETA del lienzo y se encaja
+    // dentro con preserveAspectRatio='xMidYMid meet'. Lo que
+    // sobra queda como margen (arriba y abajo, o a los lados)
+    // del color de gblFondoLienzo, que se pinto justo antes.
+    //
+    // Antes el marcado <svg> de la biblioteca se anidaba tal
+    // cual como primera capa. Un <svg> dentro de otro decide su
+    // tamano con sus propios atributos width/height, o con su
+    // ausencia, y cada motor lo resuelve a su manera: el visor
+    // del editor lo pintaba de una forma y el que genera el
+    // archivo final de otra. Las formas coincidian al dibujar y
+    // salian corridas en el resultado. Metido en <image> el
+    // encaje esta definido igual en todos los motores, y ya no
+    // hace falta adivinar el tamano original del archivo.
+    //
+    // El marcado <svg> se pasa como data URI codificado. Sin
+    // EncodeUrl romperia el atributo xlink:href (ese era el
+    // motivo por el que se habia optado por anidarlo).
+    "<image x='0' y='0' width='" & Round(gblAncho, 0) &
+    "' height='" & Round(gblAlto, 0) &
+    "' preserveAspectRatio='xMidYMid meet' xlink:href='" &
+    If(
+        gblFondoEsSvg,
+        "data:image/svg+xml;utf8," & EncodeUrl(gblBase64),
+        gblBase64
+    ) &
+    "'/>" &
+
+    // La cruz del primer punto y la cuadrícula son ayudas de pantalla: las dibuja
+    // imgLienzo_3 y no van en el archivo guardado.
+
+    Concat(
+        colTrazos,
+        // Cada trazo se repinta en la ventana que estaba activa
+        // al capturarlo. Los trazos antiguos (sin RW/RH) caen al
+        // lienzo completo, que es donde se tomaron.
+        With(
+            {
+                tx: If(ThisRecord.RW > 0, ThisRecord.RX, 0),
+                ty: If(ThisRecord.RW > 0, ThisRecord.RY, 0),
+                tw: If(ThisRecord.RW > 0, ThisRecord.RW, gblAncho),
+                th: If(ThisRecord.RH > 0, ThisRecord.RH, gblAlto),
+                u:  ThisRecord.Uri
+            },
+            "<image x='" & Round(tx, 0) & "' y='" & Round(ty, 0) &
+            "' width='" & Round(tw, 0) & "' height='" & Round(th, 0) &
+            "' preserveAspectRatio='none' xlink:href='" & u & "'/>"
+        ),
+        ""
+    ) &
+
+    // ================== FORMAS (se pueden volver a editar) ==================
+    // Formas, símbolos y leyenda van entre dos marcas: al abrir el archivo otra vez, Timer3 los quita del
+    // fondo y los recupera de la copia en <metadata> como objetos.
+    "<!--opps-formas-->" &
+
+    Concat(
+        Sort(colFormas, Id),
+        With(
+            {
+                tp: ThisRecord.Tipo,
+                idf: ThisRecord.Id,
+                tx: ThisRecord.Texto,
+                nu: ThisRecord.Num,
+                col: ThisRecord.Color,
+                x1: Round(ThisRecord.X, 0),
+                y1: Round(ThisRecord.Y, 0),
+                x2: Round(ThisRecord.X + ThisRecord.W, 0),
+                y2: Round(ThisRecord.Y + ThisRecord.H, 0),
+                rx: Round(Min(ThisRecord.X, ThisRecord.X + ThisRecord.W), 0),
+                ry: Round(Min(ThisRecord.Y, ThisRecord.Y + ThisRecord.H), 0),
+                rw: Round(Abs(ThisRecord.W), 0),
+                rh: Round(Abs(ThisRecord.H), 0),
+                cx: Round(ThisRecord.X + ThisRecord.W / 2, 0),
+                cy: Round(ThisRecord.Y + ThisRecord.H / 2, 0),
+                ax: Round(Abs(ThisRecord.W) / 2, 0),
+                ay: Round(Abs(ThisRecord.H) / 2, 0),
+                gr: Round(ThisRecord.Grosor, 0),
+                tm: Round(ThisRecord.Tam, 0),
+                rn: Round(ThisRecord.Tam / 1.6, 0),
+                ang: Round(Degrees(Atan2(ThisRecord.W, ThisRecord.H)), 0),
+                esc: Round(Max(ThisRecord.Grosor, 2) / 2, 0),
+                // --- valores para los simbolos (X e Y son su centro) ---
+                s: Round(Max(Abs(ThisRecord.W), 4), 0),
+                sh: Round(Max(Abs(ThisRecord.H), 4), 0),
+                rot: Round(Coalesce(ThisRecord.Ang, 0), 0),
+                bw: Max(Round(Max(Abs(ThisRecord.W), 8) / 12, 0), 1),
+                op: If(
+                    ThisRecord.Opacidad >= 100,
+                    "1",
+                    "0." & Right("00" & Round(ThisRecord.Opacidad, 0), 2)
+                )
+            },
+            Switch(
+                tp,
+
+                // Trazo del lápiz.
+                "trazo",
+                If(
+                    IsBlank(tx),
+                    "",
+                    If(
+                        IsBlank(col),
+                        "",
+                        "<filter id='opps-f" & Mid(col, 2) & "' x='0' y='0' width='1' height='1'><feFlood flood-color='" & col &
+                        "'/><feComposite in2='SourceAlpha' operator='in'/></filter>"
+                    ) &
+                    "<image id='opps-t" & idf & "' x='" & rx & "' y='" & ry & "' width='" & rw & "' height='" & rh &
+                    "' preserveAspectRatio='none'" &
+                    If(op = "1", "", " opacity='" & op & "'") &
+                    If(IsBlank(col), "", " filter='url(#opps-f" & Mid(col, 2) & ")'") &
+                    " xlink:href='" & tx & "'/>"
+                ),
+
+                "rect",
+                "<rect x='" & rx & "' y='" & ry & "' width='" & rw & "' height='" & rh &
+                "' fill='none' stroke='" & col & "' stroke-width='" & gr &
+                "' stroke-opacity='" & op & "'/>",
+
+                "ellipse",
+                "<ellipse cx='" & cx & "' cy='" & cy & "' rx='" & ax & "' ry='" & ay &
+                "' fill='none' stroke='" & col & "' stroke-width='" & gr &
+                "' stroke-opacity='" & op & "'/>",
+
+                "line",
+                "<line x1='" & x1 & "' y1='" & y1 & "' x2='" & x2 & "' y2='" & y2 &
+                "' stroke='" & col & "' stroke-width='" & gr &
+                "' stroke-linecap='round' stroke-opacity='" & op & "'/>",
+
+                "arrow",
+                "<line x1='" & x1 & "' y1='" & y1 & "' x2='" & x2 & "' y2='" & y2 &
+                "' stroke='" & col & "' stroke-width='" & gr &
+                "' stroke-linecap='round' stroke-opacity='" & op & "'/>" &
+                "<polygon points='0,-3 6,0 0,3' fill='" & col &
+                "' fill-opacity='" & op & "' transform='translate(" & x2 & "," & y2 &
+                ") rotate(" & ang & ") scale(" & esc & ")'/>",
+
+                "text",
+                "<text x='" & x1 & "' y='" & y1 &
+                "' font-family='Segoe UI, Arial, sans-serif' font-size='" & tm &
+                "' font-weight='bold' fill='" & col & "' fill-opacity='" & op &
+                "' dominant-baseline='central'>" & EncodeHTML(tx) & "</text>",
+
+                "number",
+                "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & rn & "' fill='" & col &
+                "' fill-opacity='" & op & "' stroke='#FFFFFF' stroke-width='3'/>" &
+                "<text x='" & x1 & "' y='" & y1 &
+                "' font-family='Segoe UI, Arial, sans-serif' font-size='" & tm &
+                "' font-weight='bold' fill='#FFFFFF' text-anchor='middle'" &
+                " dominant-baseline='central'>" & nu & "</text>",
+
+                // ---------------- Simbolos ----------------
+                // Todos se dibujan centrados en (X, Y) y con el borde negro
+                // proporcional al tamano, para que se vean igual de bien
+                // en una celda de rejilla que agrandados.
+
+                "lector",
+                "<rect x='" & Round(ThisRecord.x1 - s / 2, 0) &
+                "' y='" & Round(ThisRecord.y1 - sh / 2, 0) &
+                "' width='" & s & "' height='" & sh &
+                "' fill='" & col & "' fill-opacity='" & op &
+                "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                "contacto",
+                "<rect x='" & Round(ThisRecord.x1 - s / 2, 0) &
+                "' y='" & Round(ThisRecord.y1 - sh / 2, 0) &
+                "' width='" & s & "' height='" & sh &
+                "' fill='" & col & "' fill-opacity='" & op &
+                "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                "camara",
+                "<polygon points='0," & Round(-sh / 2, 0) & " " &
+                Round(s / 2, 0) & "," & Round(sh / 2, 0) & " " &
+                Round(-s / 2, 0) & "," & Round(sh / 2, 0) &
+                "' fill='" & col & "' fill-opacity='" & op &
+                "' stroke='#000000' stroke-width='" & bw &
+                "' transform='translate(" & x1 & "," & y1 &
+                ") rotate(" & rot & ")'/>",
+
+                // Cámara PTZ: círculo como el teclado de alarma (rojo: Col en galSimbolos_3).
+                "camaraI",
+                "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & Round(s / 2, 0) &
+                "' fill='" & col & "' fill-opacity='" & op &
+                "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                "teclado",
+                "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & Round(s / 2, 0) &
+                "' fill='" & col & "' fill-opacity='" & op &
+                "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                "sirena",
+                // Estrella de 5 puntas: 10 vertices alternando radio
+                // exterior (s/2) e interior (19 % de s).
+                "<polygon points='" &
+                Concat(
+                    Sequence(10, 0),
+                    With(
+                        {
+                            a: Radians(-90 + ThisRecord.Value * 36 + rot),
+                            rr: If(
+                                Mod(ThisRecord.Value, 2) = 0,
+                                s / 2,
+                                s * 19 / 100
+                            )
+                        },
+                        Round(x1 + rr * Cos(a), 0) & "," &
+                        Round(y1 + rr * Sin(a), 0)
+                    ),
+                    " "
+                ) &
+                "' fill='" & col & "' fill-opacity='" & op &
+                "' stroke='#000000' stroke-width='" & bw & "'/>",
+
+                "presencia",
+                // Anillo: el centro queda transparente porque el color
+                // se pinta como TRAZO de un circulo intermedio, no como
+                // relleno. Los dos bordes negros son otros dos circulos.
+                With(
+                    { ro: Round(s / 2, 0), ri: Round(s / 4, 0) },
+                    "<circle cx='" & x1 & "' cy='" & y1 &
+                    "' r='" & Round((ro + ri) / 2, 0) &
+                    "' fill='none' stroke='" & col &
+                    "' stroke-opacity='" & op &
+                    "' stroke-width='" & Max(ro - ri, 1) & "'/>" &
+                    "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & ro &
+                    "' fill='none' stroke='#000000' stroke-width='" & bw & "'/>" &
+                    "<circle cx='" & x1 & "' cy='" & y1 & "' r='" & ri &
+                    "' fill='none' stroke='#000000' stroke-width='" & bw & "'/>"
+                ),
+
+                // Lector biometrico: cuadrado rosado con una B negra al centro.
+                "biometrico",
+                "<rect x='" & Round(x1 - s / 2, 0) &
+                "' y='" & Round(y1 - sh / 2, 0) &
+                "' width='" & s & "' height='" & sh &
+                "' fill='" & col & "' fill-opacity='" & op &
+                "' stroke='#000000' stroke-width='" & bw & "'/>" &
+                "<text x='" & x1 & "' y='" & y1 &
+                "' font-family='Segoe UI, Arial, sans-serif' font-size='" &
+                Max(Round(Min(s, sh) * 70 / 100, 0), 4) &
+                "' font-weight='bold' fill='#000000' text-anchor='middle'" &
+                " dominant-baseline='central'>B</text>",
+
+                ""
+            )
+        ),
+        ""
+    ) &
+
+    // ======================= LEYENDA =======================
+    // La leyenda es un objeto de colFormas (Tipo "leyenda"): X, Y es su esquina superior izquierda y
+    // W x H su tamaño. Se mueve y cambia de tamaño como cualquier forma (reglas, toques, 'Ajuste fino'),
+    // nace con el primer símbolo y crece una fila con cada tipo de símbolo nuevo. Su opacidad es la de
+    // la forma.
+    With(
+        { ley: LookUp(colFormas, Tipo = "leyenda") },
+        If(
+            !gblVerLeyenda || IsBlank(ley),
+            "",
+            With(
+                {
+                    sim: Distinct(Filter(colFormas, Tipo in ["lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometrico"]), Tipo),
+                    lx: Round(ley.X, 0),
+                    ly: Round(ley.Y, 0),
+                    lw: Max(Round(ley.W, 0), 1),
+                    lh: Max(Round(ley.H, 0), 1)
+                },
+                If(
+                    CountRows(sim) = 0,
+                    "",
+                    With(
+                        {
+                            n: CountRows(sim),
+                            bl: Max(Round(gblRecW / 900, 0), 1),
+                            largo: Max(Filter(colFormas, Tipo in ["lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometrico"]), Len(Texto))
+                        },
+                        // Alto de cada fila: el alto de la leyenda se reparte entre las filas y el margen (un cuarto
+                        // de fila arriba y otro abajo).
+                        With(
+                            { fh: lh / (n + 0.5) },
+                            With(
+                                {
+                                    pd: Max(Round(fh / 4, 0), 1),
+                                    ic: Max(Round(fh * 68 / 100, 0), 4)
+                                },
+                                With(
+                                    {
+                                        // Letra: la que cabe por alto; si la leyenda es angosta, la que cabe a lo ancho.
+                                        fs: Max(Round(Min(fh * 58 / 100, (lw - 15 - pd * 3 - ic) / Max(largo * 56 / 100, 1)), 0), 4)
+                                    },
+                                    "<g opacity='" & If(ley.Opacidad >= 100, "1", "0." & Right("00" & Round(ley.Opacidad, 0), 2)) & "'>" &
+                                    "<rect x='" & lx & "' y='" & ly & "' width='" & lw & "' height='" & lh &
+                                    "' rx='" & pd & "' fill='#FFFFFF' fill-opacity='0.60'" &
+                                    " stroke='#000000' stroke-width='" & (bl + 2) & "'/>" &
+                                    Concat(
+                                        Sequence(n, 0),
+                                        With(
+                                            {
+                                                cod: Index(sim, ThisRecord.Value + 1).Value,
+                                                iy: ly + pd + Round(ThisRecord.Value * fh + fh / 2, 0),
+                                                icx: lx + pd + Round(ic / 2, 0),
+                                                h: Round(ic / 2, 0),
+                                                b: Max(Round(ic / 12, 0), 1)
+                                            },
+                                            With(
+                                                {
+                                                    cc: LookUp(colFormas, Tipo = cod, Color),
+                                                    nm: LookUp(colFormas, Tipo = cod, Texto)
+                                                },
+                                                Switch(
+                                                    cod,
+
+                                                    "lector",
+                                                    "<rect x='" & (icx - h) &
+                                                    "' y='" & (iy - h) &
+                                                    "' width='" & (h * 2) &
+                                                    "' height='" & (h * 2) &
+                                                    "' fill='" & cc &
+                                                    "' stroke='#000000' stroke-width='" &
+                                                    b & "'/>",
+
+                                                    "contacto",
+                                                    "<rect x='" & (icx - h) &
+                                                    "' y='" & (iy - h) &
+                                                    "' width='" & (h * 2) &
+                                                    "' height='" & (h * 2) &
+                                                    "' fill='" & cc &
+                                                    "' stroke='#000000' stroke-width='" &
+                                                    b & "'/>",
+
+                                                    "camara",
+                                                    "<polygon points='" & icx & "," &
+                                                    (iy - h) & " " & (icx + h) & "," &
+                                                    (iy + h) & " " & (icx - h) & "," &
+                                                    (iy + h) & "' fill='" & cc &
+                                                    "' stroke='#000000' stroke-width='" &
+                                                    b & "'/>",
+
+                                                    "camaraI",
+                                                    "<circle cx='" & icx & "' cy='" & iy &
+                                                    "' r='" & h & "' fill='" & cc &
+                                                    "' stroke='#000000' stroke-width='" &
+                                                    b & "'/>",
+
+                                                    "teclado",
+                                                    "<circle cx='" & icx & "' cy='" & iy &
+                                                    "' r='" & h & "' fill='" & cc &
+                                                    "' stroke='#000000' stroke-width='" &
+                                                    b & "'/>",
+
+                                                    "sirena",
+                                                    "<polygon points='" &
+                                                    Concat(
+                                                        Sequence(10, 0),
+                                                        With(
+                                                            {
+                                                                a: Radians(
+                                                                    -90 +
+                                                                    ThisRecord.Value * 36
+                                                                ),
+                                                                rr: If(
+                                                                    Mod(ThisRecord.Value, 2) = 0,
+                                                                    h,
+                                                                    h * 38 / 100
+                                                                )
+                                                            },
+                                                            Round(icx + rr * Cos(a), 0) &
+                                                            "," &
+                                                            Round(iy + rr * Sin(a), 0)
+                                                        ),
+                                                        " "
+                                                    ) & "' fill='" & cc &
+                                                    "' stroke='#000000' stroke-width='" &
+                                                    b & "'/>",
+
+                                                    "presencia",
+                                                    "<circle cx='" & icx & "' cy='" & iy &
+                                                    "' r='" & Round(h * 3 / 4, 0) &
+                                                    "' fill='none' stroke='" & cc &
+                                                    "' stroke-width='" &
+                                                    Max(Round(h / 2, 0), 1) & "'/>" &
+                                                    "<circle cx='" & icx & "' cy='" & iy &
+                                                    "' r='" & h &
+                                                    "' fill='none' stroke='#000000' stroke-width='" &
+                                                    b & "'/>" &
+                                                    "<circle cx='" & icx & "' cy='" & iy &
+                                                    "' r='" & Round(h / 2, 0) &
+                                                    "' fill='none' stroke='#000000' stroke-width='" &
+                                                    b & "'/>",
+
+                                                    "biometrico",
+                                                    "<rect x='" & (icx - h) &
+                                                    "' y='" & (iy - h) &
+                                                    "' width='" & (h * 2) &
+                                                    "' height='" & (h * 2) &
+                                                    "' fill='" & cc &
+                                                    "' stroke='#000000' stroke-width='" &
+                                                    b & "'/>" &
+                                                    "<text x='" & icx & "' y='" & iy &
+                                                    "' font-family='Segoe UI, Arial, sans-serif' font-size='" &
+                                                    Max(Round(h * 14 / 10, 0), 6) &
+                                                    "' font-weight='bold' fill='#000000' text-anchor='middle'" &
+                                                    " dominant-baseline='central'>B</text>",
+
+                                                    ""
+                                                ) &
+                                                "<text x='" & (lx + pd * 2 + ic) & "' y='" & iy &
+                                                "' font-family='Segoe UI, Arial, sans-serif' font-size='" & fs &
+                                                "' fill='#000000' dominant-baseline='central'>" & EncodeHTML(nm) & "</text>"
+                                            )
+                                        ),
+                                        ""
+                                    ) &
+                                    "</g>"
+                                )
+                            )
+                        )
+                    )
+                )
+            )
+        )
+    ) &
+
+    // Copia de las formas para volver a editarlas (Timer3 la lee al abrir el archivo). rx, ry: esquina del
+    // encuadre, que en el lienzo nuevo pasa a ser 0, 0. Los trazos no repiten aquí su imagen (va en su <image>).
+    "<metadata id='opps-formas'>" &
+    Substitute(
+        Substitute(
+            Substitute(
+                JSON(
+                    {
+                        v: 2,
+                        rx: Round(gblRecX, 0),
+                        ry: Round(gblRecY, 0),
+                        rw: Round(gblRecW, 0),
+                        rh: Round(gblRecH, 0),
+                        ley: gblVerLeyenda,
+                        esq: gblLeyEsquina,
+                        tam: gblLeyTam,
+                        f: ForAll(
+                            colFormas,
+                            {
+                                Id: ThisRecord.Id, Tipo: ThisRecord.Tipo, X: ThisRecord.X, Y: ThisRecord.Y,
+                                W: ThisRecord.W, H: ThisRecord.H, Color: ThisRecord.Color, Grosor: ThisRecord.Grosor,
+                                Opacidad: ThisRecord.Opacidad,
+                                Texto: If(ThisRecord.Tipo = "trazo", "", ThisRecord.Texto),
+                                Num: ThisRecord.Num, Tam: ThisRecord.Tam, Ang: ThisRecord.Ang
+                            }
+                        )
+                    },
+                    JSONFormat.Compact
+                ),
+                "&", "&amp;"
+            ),
+            "<", "&lt;"
+        ),
+        ">", "&gt;"
+    ) &
+    "</metadata><!--/opps-formas-->" &
+
+    "</svg>"
+)

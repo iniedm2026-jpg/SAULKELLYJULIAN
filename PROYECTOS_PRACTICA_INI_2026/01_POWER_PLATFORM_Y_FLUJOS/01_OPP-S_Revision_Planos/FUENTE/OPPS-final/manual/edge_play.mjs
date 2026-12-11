@@ -1,0 +1,10 @@
+import { conectarEdge } from "./cdp.mjs";
+const b = await conectarEdge();
+await b.clicXY(1756, 69);
+await new Promise(s => setTimeout(s, 6000));
+await b.captura("capturas/_estado_edge.png");
+const r = await b.send("Runtime.evaluate", { returnByValue: true, expression: `document.querySelectorAll('[data-control-name]').length` });
+console.log("controles en página:", r.result.value);
+const { targetInfos } = await b.send("Target.getTargets");
+console.log(targetInfos.filter(t => t.type === "iframe").map(t => t.url.slice(0, 110)).join("\n"));
+b.cerrar();

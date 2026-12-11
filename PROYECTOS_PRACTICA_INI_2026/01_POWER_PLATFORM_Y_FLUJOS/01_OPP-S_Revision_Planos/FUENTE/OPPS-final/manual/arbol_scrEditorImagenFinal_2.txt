@@ -1,0 +1,137 @@
+== scrEditorImagenFinal_2
+  ctnRaiz_3 [GroupContainer@1.5.0] 
+    HeaderContainer1_5 [GroupContainer@1.5.0] 
+      Header2_5 [Header@0.0.44] 
+      Tutorial_2 [Classic/Icon@2.5.0] Icon: =Icon.Information
+    ctnCuerpo_3 [GroupContainer@1.5.0] 
+      ctnOrigen_3 [GroupContainer@1.5.0] 
+        lblEditadasTit_3 [Label@2.5.1] Text: ="Editadas en esta sesión (" & CountRows(colEditadas) & ")"
+        galEditadas_3 [Gallery@2.15.0] 
+          imgEditada_3 [Image@2.2.3] 
+          lblNombreEditada_3 [Label@2.5.1] Text: =ThisItem.Nombre
+          icoQuitarEditada_3 [Classic/Icon@2.5.0] Icon: =Icon.Cancel | Tooltip: ="Quitar de la lista"
+        lblFormasTit_3 [Label@2.5.1] Text: ="2. Ajuste fino (" & CountRows(Filter(colFormas, Tipo <> "leyenda")) & " formas)"
+        galFormas_3 [Gallery@2.15.0] 
+          lblForma_3 [Label@2.5.1] Text: =ThisItem.Id & ". " & // Nombre legible: los símbolos guardan su nombre en Texto. Switch( ThisItem.Tipo, "rect", "Rectángulo", "ellipse", "Elipse", "line", "Lín…
+          icoBorrarForma_3 [Classic/Icon@2.5.0] Visible: =ThisItem.Tipo <> "leyenda" | Icon: =Icon.Trash
+        ctnBorrarSel_3 [GroupContainer@1.5.0] Visible: =gblSel > 0 && !IsBlank(LookUp(colFormas, Id = gblSel)) && LookUp(colFormas, Id = gblSel, Tipo) <> "leyenda"
+          icoBorrarSel_3 [Classic/Icon@2.5.0] Icon: =Icon.Trash | Tooltip: ="Eliminar la forma elegida"
+          lblBorrarSel_3 [Label@2.5.1] Text: =With( { f: LookUp(colFormas, Id = gblSel) }, "Eliminar " & f.Id & ". " & Switch(f.Tipo, "rect", "Rectángulo", "ellipse", "Elipse", "line", "Línea", "arrow", "F…
+        lblAjusteX_2 [Label@2.5.1] Text: ="Posición X: " & If(gblSel > 0, Text(Round(sldX_3.Value, 0)), "-")
+        sldX_3 [Classic/Slider@2.1.0] 
+        lblAjusteY_2 [Label@2.5.1] Text: ="Posición Y: " & If(gblSel > 0, Text(Round(sldY_3.Value, 0)), "-")
+        sldY_3 [Classic/Slider@2.1.0] 
+        lblAjusteW_2 [Label@2.5.1] Text: ="Ancho / desp. X: " & If(gblSel > 0, Text(Round(sldW_3.Value, 0)), "-")
+        sldW_3 [Classic/Slider@2.1.0] 
+        lblAjusteH_2 [Label@2.5.1] Text: ="Alto / desp. Y: " & If(gblSel > 0, Text(Round(sldH_3.Value, 0)), "-")
+        sldH_3 [Classic/Slider@2.1.0] 
+        lblSimTam_3 [Label@2.5.1] Text: ="Tamaño del símbolo (px)" & If(LookUp(colFormas, Id = gblSel, Tipo) in ["lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometric…
+        ctnSimTam_3 [GroupContainer@1.5.0] 
+          btnSimTamMenos_3 [Classic/Button@2.2.0] Text: ="▼" | Tooltip: ="Achica el símbolo 5 px"
+          txtSimTam_3 [Classic/TextInput@2.3.2] HintText: ="px" | Tooltip: ="Escribe el tamaño en px y presiona Enter"
+          btnSimTamMas_3 [Classic/Button@2.2.0] Text: ="▲" | Tooltip: ="Agranda el símbolo 5 px"
+        lblRotacion_3 [Label@2.5.1] Text: ="Rotación: " & If(gblSel > 0, Text(Round(sldRot_3.Value, 0)) & " grados", "-")
+        sldRot_3 [Classic/Slider@2.1.0] Tooltip: ="Gira el triángulo de cámara y la estrella de sirena."
+      ctnLienzoWrap_3 [GroupContainer@1.5.0] 
+        ctnLienzo_3 [GroupContainer@1.5.0] 
+          imgFoto_3 [Image@2.2.3] Visible: =!IsBlank(gblBase64) && gblRecX = 0 && gblRecY = 0 && gblRecW = gblAncho && gblRecH = gblAlto && gblZoom <= 1
+          imgLienzo_3 [Image@2.2.3] 
+          imgFantasma_3 [Image@2.2.3] Visible: =// Hay un movimiento (o un cambio de tamaño) pendiente: las reglas no están donde la forma guardada. sldRegX_3.Visible && With( { f: LookUp(colFormas, Id = gbl…
+          shpMarco_3 [Rectangle@2.3.0] Visible: =// Marca la forma elegida (y la sigue mientras se arrastran las reglas). sldRegX_3.Visible
+          shpGuiaV_3 [Rectangle@2.3.0] Visible: =imgFantasma_3.Visible
+          shpGuiaH_3 [Rectangle@2.3.0] Visible: =imgFantasma_3.Visible
+          lblCoord_3 [Label@2.5.1] Text: =With( { f: LookUp(colFormas, Id = gblSel), vx: Round(sldRegX_3.Value, 0), vy: Round(-sldRegY_3.Value, 0) }, With( { // Anclaje que siguen las reglas: para move… | Visible: =imgFantasma_3.Visible
+          galFilas_3 [Gallery@2.15.0] Visible: =gblHerramienta <> "pen"
+            galCeldas_3 [Gallery@2.15.0] 
+              btnCelda_3 [Classic/Button@2.2.0] Text: =""
+          penTrazos_3 [PenInput@2.3.0] Visible: =gblHerramienta = "pen" && !IsBlank(gblBase64)
+          lblSinImagen_3 [Label@2.5.1] Text: ="La imagen del proyecto está siendo procesada." & Char(10) & "Por favor, espere mientras finaliza la carga." | Visible: =IsBlank(gblBase64)
+          sldRegX_3 [Classic/Slider@2.1.0] Visible: =// Las reglas aparecen al agregar una forma o al elegirla (menos con el lápiz), si su punto de // anclaje está dentro de la vista (se compara redondeado, igual… | Tooltip: =With( { f: LookUp(colFormas, Id = gblSel) }, If((gblRegTam && f.Tipo in ["rect", "ellipse", "line", "arrow", "leyenda", "trazo"]), "Arrastra el círculo para ca…
+          sldRegY_3 [Classic/Slider@2.1.0] Visible: =sldRegX_3.Visible | Tooltip: =With( { f: LookUp(colFormas, Id = gblSel) }, If((gblRegTam && f.Tipo in ["rect", "ellipse", "line", "arrow", "leyenda", "trazo"]), "Arrastra el círculo para ca…
+          btnRegModo_3 [Classic/Button@2.2.0] Text: ="⤡" | Visible: =!IsBlank(gblBase64) && gblHerramienta <> "pen" && LookUp(colFormas, Id = gblSel, Tipo) in ["rect", "ellipse", "line", "arrow", "leyenda", "trazo"] | Tooltip: =If(gblRegTam, "Tamaño: los círculos cambian el ancho y el alto. Toca para volver a mover.", "Cambiar el tamaño con los círculos (ancho abajo, alto a la derecha…
+        ctnZoom_3 [GroupContainer@1.5.0] 
+          lblZoom_3 [Label@2.5.1] Text: ="Zoom: " & Round(gblZoom * 100, 0) & " %"
+          btnZoomMenos_3 [Classic/Button@2.2.0] Text: ="−" | Tooltip: ="Alejar (solo cambia la vista)"
+          btnZoomMas_3 [Classic/Button@2.2.0] Text: ="+" | Tooltip: ="Acercar (solo cambia la vista; la imagen no se modifica)"
+          btnZoom100_3 [Classic/Button@2.2.0] Text: ="100 %" | Tooltip: ="Volver a ver la imagen completa"
+          btnPanIzq_3 [Classic/Button@2.2.0] Text: ="◀" | Tooltip: ="Mover la vista a la izquierda"
+          btnPanArr_3 [Classic/Button@2.2.0] Text: ="▲" | Tooltip: ="Mover la vista hacia arriba"
+          btnPanAba_3 [Classic/Button@2.2.0] Text: ="▼" | Tooltip: ="Mover la vista hacia abajo"
+          btnPanDer_3 [Classic/Button@2.2.0] Text: ="▶" | Tooltip: ="Mover la vista a la derecha"
+          lblZoomAyuda_3 [Label@2.5.1] Text: =If( gblZoom > 1, "Vista ampliada: solo cambia lo que ves; la imagen guardada no se modifica.", "Para ampliar una zona: botón + o herramienta 'Zoom (ver)'." )
+        lblDiag_3 [Label@2.5.1] Text: =// Geometria en vivo del lienzo + lo que dejo la carga de // la imagen. Sirve para comprobar de un vistazo si el // recorte y el tamano detectado son coherente… | Visible: =gblVerRejilla
+        ctnAcciones_3 [GroupContainer@1.5.0] 
+          btnInicioImg_3 [Classic/Button@2.2.0] Text: ="< Pantalla de Inicio" | Tooltip: ="Regresar a la pantalla principal"
+          btnDeshacer_3 [Classic/Button@2.2.0] Text: ="Deshacer"
+          btnLimpiar_3 [Classic/Button@2.2.0] Text: ="Borrar todo"
+          btnFijarTrazos_3 [Classic/Button@2.2.0] Text: ="Fijar trazos"
+          btnGuardarEdicion_3 [Classic/Button@2.2.0] Text: ="Guardar edición (" & CountRows(colEditadas) & "/1)"
+          btnEnviarPdf_3 [Classic/Button@2.2.0] Text: ="Enviar a OPPSpdf"
+      ctnHerramientas_3 [GroupContainer@1.5.0] 
+        lblHerrTit_3 [Label@2.5.1] Text: ="1. Herramientas de edición"
+        txtTexto_3 [Classic/TextInput@2.3.2] Visible: =If(gblHerramienta="text" || galFormas_3.Selected.Tipo ="text",true,false) | HintText: ="Texto a colocar sobre la imagen" | Tooltip: ="Ingrese el texto."
+        galHerramientas_3 [Gallery@2.15.0] 
+          btnHerramienta_3 [Classic/Button@2.2.0] Text: =ThisItem.Nom
+        lblEstado_3 [Label@2.5.1] Text: =gblEstado
+        lblColorTit_3 [Label@2.5.1] Text: ="Color"
+        galColores_3 [Gallery@2.15.0] 
+          rectColor_3 [Rectangle@2.3.0] 
+        lblGrosor_3 [Label@2.5.1] Text: ="Grosor de línea: " & gblGrosor
+        sldGrosor_3 [Classic/Slider@2.1.0] 
+        lblOpacidad_3 [Label@2.5.1] Text: ="Opacidad: " & gblOpacidad & " %"
+        sldOpacidad_3 [Classic/Slider@2.1.0] 
+        lblTamano_3 [Label@2.5.1] Text: ="Tamaño del texto y numeración: " & gblTam
+        sldTam_3 [Classic/Slider@2.1.0] 
+        lblSimbolosTit_3 [Label@2.5.1] Text: ="Símbolos"
+        galSimbolos_3 [Gallery@2.15.0] 
+          rectSelSim_3 [Rectangle@2.3.0] 
+          imgSimIcono_3 [Image@2.2.3] 
+          lblSimNom_3 [Label@2.5.1] Text: =ThisItem.Nom
+        lblLeyendaTit_3 [Label@2.5.1] Text: ="Leyenda (" & CountRows( Distinct( Filter( colFormas, Tipo in [ "lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometrico" ] ), …
+        btnVerLeyenda_3 [Classic/Button@2.2.0] Text: =If(gblVerLeyenda, "Leyenda visible", "Leyenda oculta") | Tooltip: ="La leyenda se dibuja dentro del SVG, así que viaja con la imagen al guardarla."
+        galLeyEsquina_3 [Gallery@2.15.0] 
+          btnLeyEsquina_3 [Classic/Button@2.2.0] Text: =ThisItem.Nom
+        galLeyTam_3 [Gallery@2.15.0] 
+          btnLeyTam_3 [Classic/Button@2.2.0] Text: =ThisItem.Nom
+        galLeyAccion_3 [Gallery@2.15.0] 
+          btnLeyAccion_3 [Classic/Button@2.2.0] Text: =ThisItem.Nom | Tooltip: =If(ThisItem.Cod = "tam", "Elige la leyenda y cambia su tamaño con los círculos: ancho abajo, alto a la derecha", "Elige la leyenda para moverla con los círculo…
+        lblRejilla_3 [Label@2.5.1] Text: =// Estaba comentada y apuntaba a imgLienzo_1, que no existe // en esta pantalla (el control se llama imgLienzo_2). With( { nc: Max(RoundDown(imgLienzo_3.Width … | Visible: =gblVerRejilla
+        galPrecision_3 [Gallery@2.15.0] 
+          btnPrecision_3 [Classic/Button@2.2.0] Text: =ThisItem.Nom
+        btnVerRejilla_3 [Classic/Button@2.2.0] Text: ="Ver cuadrícula" | Tooltip: ="Dibuja la rejilla sobre la imagen para comprobar que coincide con los toques"
+  ctnConfirmar_2 [GroupContainer@1.5.0] Visible: =gblConfirmar
+    ctnConfCard_2 [GroupContainer@1.5.0] Visible: =gblConfirmar
+      lblConfTit_2 [Label@2.5.1] Text: ="Confirmar la creación de " & If(CountRows(colEditadas)<2,"una imagen ", CountRows(colEditadas) & " imágenes "," imagen")
+      lblRutaSel_2 [Label@2.5.1] Text: ="Destino: " & Left( imgFullPath, Len(imgFullPath) - Len(Last(Split(imgFullPath, "/")).Value) ) & With( { n: Trim(txtNombreDestino_2.Text) }, If( IsBlank(n), gb…
+      lblConfNombre_2 [Label@2.5.1] Text: ="Nombre del archivo (sin extensión)"
+      txtNombreDestino_2 [Classic/TextInput@2.3.2] HintText: ="Nombre del archivo sin: ""."" ni ""/""."
+      lblConfFinal_2 [Label@2.5.1] Text: ="Se enviará como: " & With( { n: Trim(txtNombreDestino_2.Text) }, If( IsBlank(n), gblNombre, If(EndsWith(Lower(n), ".svg"), Left(n, Len(n) - 4), n) ) ) & // El…
+      lblConfTit_4 [Label@2.5.1] Text: ="Comentario de edición"
+      RichTextEditor1 [RichTextEditor@2.7.1] 
+      ctnInformeEdicion_2 [GroupContainer@1.5.0] 
+        lblInformeEdicion_2 [Label@2.5.1] Text: ="Informe (opcional):"
+        attInformeEdicion_2 [Attachments@2.3.0] Tooltip: ="Informe que acompaña al comentario de esta edición."
+      ctnConfBotones_2 [GroupContainer@1.5.0] 
+        btnConfCancelar_2 [Classic/Button@2.2.0] Text: ="Cancelar"
+        btnConfEnviar_2 [Classic/Button@2.2.0] Text: ="Enviar"
+        Button1 [Classic/Button@2.2.0] Text: ="Editar otra pág y enviar" | Visible: =If(Lower(Label4_4.Text)="pdf", true , false )
+  lblSvg_3 [Label@2.5.1] Text: =If( IsBlank(gblBase64), "", "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' " & "width='" & Round(gblRecW, 0) & "' height='… | Visible: =false
+  Prueba de ruta_1 [Label@2.5.1] Text: =gblBiblioId //gblBiblioUrl | Visible: =//true false 
+  Label4 [Label@2.5.1] Text: =gblBiblioId | Visible: =false
+  Label4_2 [Label@2.5.1] Text: =varDisplayName | Visible: =false
+  ctnAvisoCreacion [GroupContainer@1.5.0] Visible: =varAviso
+    ctnConfCard_3 [GroupContainer@1.5.0] Visible: =gblConfirmar
+      lblConfTit_3 [Label@2.5.1] Text: ="AVISO. Usted está a punto de añadir nuevamente la misma edición."
+      lblRutaSel_3 [Label@2.5.1] Text: ="Usted está a punto de añadir nuevamente la misma edición. ¿Desea continuar y añadir la misma edición?"
+      lblConfNombre_3 [Label@2.5.1] Text: ="Nombre del archivo (sin extensión)"
+      txtNombreDestino_3 [Classic/TextInput@2.3.2] HintText: ="Nombre del archivo sin: ""."" ni ""/""."
+      lblConfFinal_3 [Label@2.5.1] Text: ="Se enviará como: " & With( { n: Trim(txtNombreDestino_3.Text) }, If( IsBlank(n), gblNombre, If(EndsWith(Lower(n), ".svg"), Left(n, Len(n) - 4), n) ) ) & ".svg…
+      ctnConfBotones_3 [GroupContainer@1.5.0] 
+        btnConfCancelar_3 [Classic/Button@2.2.0] Text: ="Cancelar"
+        btnConfEnviar_3 [Classic/Button@2.2.0] Text: ="Confirmar y enviar"
+  Label4_3 [Label@2.5.1] Text: =PDFIdentifier | Visible: =false
+  Label4_4 [Label@2.5.1] Text: =PDForIMG | Visible: =false
+  Timer3 [Timer@2.1.0] Visible: =false
+  Timer5 [Timer@2.1.0] Visible: =false
+  tmrMover_3 [Timer@2.1.0] Visible: =false
+  Label10 [Label@2.5.1] Text: =rutaPdfPrev | Visible: =false

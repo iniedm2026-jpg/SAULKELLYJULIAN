@@ -1,0 +1,1312 @@
+﻿== Controles solo en A: []
+== Controles solo en B: ['btnAbrirMover_3', 'btnPanAba_3', 'btnPanArr_3', 'btnPanDer_3', 'btnPanIzq_3', 'btnZoom100_3', 'btnZoomMas_3', 'btnZoomMenos_3', 'ctnZoom_3', 'lblZoomAyuda_3', 'lblZoom_3']
+
+######## Timer3.OnTimerEnd
+--- 
++++ 
+@@ -36,4 +36,9 @@
+     gblAlto
+ );
++Set(gblZoom, 1);
++Set(gblVisX, 0);
++Set(gblVisY, 0);
++Set(gblVisW, gblAncho);
++Set(gblVisH, gblAlto);
+ Set(
+     gblTam,
+
+######## btnAbrirMover_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnAbrirMover_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnAbrirMover_3.DisplayMode
+  (nuevo)
+=If(IsBlank(gblBase64), DisplayMode.Disabled, DisplayMode.Edit)
+
+######## btnAbrirMover_3.Fill
+  (nuevo)
+=RGBA(232, 244, 252, 1)
+
+######## btnAbrirMover_3.FillPortions
+  (nuevo)
+=0
+
+######## btnAbrirMover_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnAbrirMover_3.FontWeight
+  (nuevo)
+=FontWeight.Semibold
+
+######## btnAbrirMover_3.Height
+  (nuevo)
+=34
+
+######## btnAbrirMover_3.HoverFill
+  (nuevo)
+=RGBA(205, 230, 247, 1)
+
+######## btnAbrirMover_3.OnSelect
+  (nuevo)
+=// Abre la copia del editor con la herramienta Mover. La imagen, las formas, el
+// recorte y el zoom son variables y colecciones globales: la copia los conserva.
+// Antes se fijan los trazos del lápiz que todavía no se hayan fijado.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+Set(gblHayP1, false);
+Navigate(
+    scrEditorImagenMover,
+    ScreenTransition.None,
+    {
+        varDisplayName: varDisplayName,
+        varProyIDeditado: varProyIDeditado,
+        varIdentifier: varIdentifier,
+        PDForIMG: PDForIMG,
+        PDFIdentifier: PDFIdentifier,
+        rutaPdfPrev: rutaPdfPrev
+    }
+)
+
+######## btnAbrirMover_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnAbrirMover_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnAbrirMover_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnAbrirMover_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnAbrirMover_3.Size
+  (nuevo)
+=10
+
+######## btnAbrirMover_3.Text
+  (nuevo)
+="Mover símbolos con el mouse ▸"
+
+######## btnAbrirMover_3.Tooltip
+  (nuevo)
+="Abre una copia del editor con la herramienta Mover. Conserva la imagen, las formas, el recorte y el zoom."
+
+######## btnCelda_3.OnSelect
+--- 
++++ 
+@@ -25,6 +25,8 @@
+             // texto, numero, simbolo, y los extremos
+             // de una linea o una flecha.
+-            px: gblRecX + (col + 0.5) * gblRecW / nc,
+-            py: gblRecY + (fil + 0.5) * gblRecH / nf,
++            // Con zoom, la rejilla cubre solo la ventana
++            // visible (gblVis*). Con zoom 1x gblVis* = gblRec*.
++            px: gblVisX + (col + 0.5) * gblVisW / nc,
++            py: gblVisY + (fil + 0.5) * gblVisH / nf,
+ 
+             // Esquinas EXTERIORES del bloque de celdas
+@@ -42,12 +44,12 @@
+             // en la misma diagonal: ese era el
+             // corrimiento hacia abajo y a la derecha.
+-            sx1: gblRecX +
+-                 Min(gblP1Col, col) * gblRecW / nc,
+-            sx2: gblRecX +
+-                 (Max(gblP1Col, col) + 1) * gblRecW / nc,
+-            sy1: gblRecY +
+-                 Min(gblP1Fil, fil) * gblRecH / nf,
+-            sy2: gblRecY +
+-                 (Max(gblP1Fil, fil) + 1) * gblRecH / nf
++            sx1: gblVisX +
++                 Min(gblP1Col, col) * gblVisW / nc,
++            sx2: gblVisX +
++                 (Max(gblP1Col, col) + 1) * gblVisW / nc,
++            sy1: gblVisY +
++                 Min(gblP1Fil, fil) * gblVisH / nf,
++            sy2: gblVisY +
++                 (Max(gblP1Fil, fil) + 1) * gblVisH / nf
+         },
+     Switch(
+@@ -93,5 +95,5 @@
+     gblHerramienta in [
+         "lector", "contacto", "camara", "camaraI",
+-        "teclado", "sirena", "presencia"
++        "teclado", "sirena", "presencia", "biometrico"
+     ],
+     Set(gblContador, gblContador + 1);
+@@ -102,4 +104,5 @@
+             Tipo: gblHerramienta,
+             X: px, Y: py,
++            // Tamano de una celda a zoom 1x (no cambia con el zoom).
+             W: Round(gblRecW / nc, 0),
+             H: Round(gblRecH / nf, 0),
+@@ -134,6 +137,45 @@
+     Set(gblRecW, Max(sx2 - sx1, 80));
+     Set(gblRecH, Max(sy2 - sy1, 80));
++    // El recorte cambia el encuadre: la vista vuelve a 1x.
++    Set(gblZoom, 1);
++    Set(gblVisX, gblRecX);
++    Set(gblVisY, gblRecY);
++    Set(gblVisW, gblRecW);
++    Set(gblVisH, gblRecH);
+     Set(gblHayP1, false);
+     Set(gblEstado, "Recorte aplicado. 'Borrar todo' lo deshace."),
++
++    // Zoom a una zona (herramienta 'Zoom (ver)'): SOLO cambia lo
++    // que se ve. No toca gblRec*, colFormas ni el archivo final.
++    gblHerramienta = "zoom",
++    With(
++        {
++            z: Min(Max(Min(gblRecW / Max(sx2 - sx1, 1), gblRecH / Max(sy2 - sy1, 1)), 1), 8),
++            cxz: (sx1 + sx2) / 2,
++            cyz: (sy1 + sy2) / 2
++        },
++        If(
++            z <= 1,
++            Set(gblZoom, 1);
++            Set(gblVisX, gblRecX);
++            Set(gblVisY, gblRecY);
++            Set(gblVisW, gblRecW);
++            Set(gblVisH, gblRecH),
++            With(
++                { wz: gblRecW / z, hz: gblRecH / z },
++                Set(gblZoom, z);
++                Set(gblVisW, Round(wz, 0));
++                Set(gblVisH, Round(hz, 0));
++                Set(gblVisX, Round(Max(gblRecX, Min(cxz - wz / 2, gblRecX + gblRecW - wz)), 0));
++                Set(gblVisY, Round(Max(gblRecY, Min(cyz - hz / 2, gblRecY + gblRecH - hz)), 0))
++            )
++        )
++    );
++    Set(gblHayP1, false);
++    Set(
++        gblEstado,
++        "Zoom " & Round(gblZoom * 100, 0) &
++        " % (solo vista; la imagen no se modifica). Usa '100 %' para volver."
++    ),
+ 
+     true,
+
+######## btnDeshacer_3.OnSelect
+--- 
++++ 
+@@ -7,6 +7,6 @@
+             Mid(j, 2, Len(j) - 2)
+         ),
+-        RX: gblRecX, RY: gblRecY,
+-        RW: gblRecW, RH: gblRecH
++        RX: gblVisX, RY: gblVisY,
++        RW: gblVisW, RH: gblVisH
+     }
+ );
+
+######## btnFijarTrazos_3.OnSelect
+--- 
++++ 
+@@ -7,6 +7,6 @@
+             Mid(j, 2, Len(j) - 2)
+         ),
+-        RX: gblRecX, RY: gblRecY,
+-        RW: gblRecW, RH: gblRecH
++        RX: gblVisX, RY: gblVisY,
++        RW: gblVisW, RH: gblVisH
+     }
+ );
+
+######## btnGuardarEdicion_3.OnSelect
+--- 
++++ 
+@@ -8,6 +8,6 @@
+             Mid(j, 2, Len(j) - 2)
+         ),
+-        RX: gblRecX, RY: gblRecY,
+-        RW: gblRecW, RH: gblRecH
++        RX: gblVisX, RY: gblVisY,
++        RW: gblVisW, RH: gblVisH
+     }
+ );
+@@ -26,5 +26,6 @@
+ Text(Second(Now()), "00") &
+ ".svg",
+-        Uri: imgLienzo_3.Image,
++        // Imagen completa, sin el zoom de pantalla.
++        Uri: "data:image/svg+xml;utf8," & EncodeUrl(lblSvg_3.Text),
+         Svg: lblSvg_3.Text,
+         Formas: JSON(colFormas, JSONFormat.Compact),
+
+######## btnHerramienta_3.OnSelect
+--- 
++++ 
+@@ -8,4 +8,5 @@
+         "number", "Toca donde poner el siguiente numero.",
+         "crop",   "Toca dos esquinas para recortar.",
++        "zoom",   "Toca dos esquinas de la zona a ampliar. Solo cambia la vista; la imagen no se modifica.",
+         "pen",    "Dibuja a mano y pulsa 'Fijar trazos'.",
+         "Toca dos puntos, inicio y fin de la forma."
+@@ -21,6 +22,6 @@
+             Mid(j, 2, Len(j) - 2)
+         ),
+-        RX: gblRecX, RY: gblRecY,
+-        RW: gblRecW, RH: gblRecH
++        RX: gblVisX, RY: gblVisY,
++        RW: gblVisW, RH: gblVisH
+     }
+ );
+
+######## btnLimpiar_3.OnSelect
+--- 
++++ 
+@@ -9,3 +9,8 @@
+ Set(gblRecW, gblAncho);
+ Set(gblRecH, gblAlto);
+-Set(gblEstado, "Lienzo limpio y recorte deshecho.")
++Set(gblZoom, 1);
++Set(gblVisX, 0);
++Set(gblVisY, 0);
++Set(gblVisW, gblAncho);
++Set(gblVisH, gblAlto);
++Set(gblEstado, "Lienzo limpio, recorte y zoom deshechos.")
+
+######## btnPanAba_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanAba_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanAba_3.DisplayMode
+  (nuevo)
+=If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
+
+######## btnPanAba_3.Fill
+  (nuevo)
+=RGBA(255, 255, 255, 1)
+
+######## btnPanAba_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnPanAba_3.Height
+  (nuevo)
+=34
+
+######## btnPanAba_3.OnSelect
+  (nuevo)
+=// Si hay trazos del lápiz sin fijar, se fijan en la vista actual antes
+// de moverla; si no, quedarían desplazados respecto a la imagen.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+Set(gblVisY, Round(Max(gblRecY, Min(gblVisY + gblVisH / 4, gblRecY + gblRecH - gblVisH)), 0));
+Set(gblHayP1, false)
+
+######## btnPanAba_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnPanAba_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnPanAba_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnPanAba_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnPanAba_3.Size
+  (nuevo)
+=11
+
+######## btnPanAba_3.Text
+  (nuevo)
+="▼"
+
+######## btnPanAba_3.Tooltip
+  (nuevo)
+="Mover la vista hacia abajo"
+
+######## btnPanAba_3.Width
+  (nuevo)
+=40
+
+######## btnPanArr_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanArr_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanArr_3.DisplayMode
+  (nuevo)
+=If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
+
+######## btnPanArr_3.Fill
+  (nuevo)
+=RGBA(255, 255, 255, 1)
+
+######## btnPanArr_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnPanArr_3.Height
+  (nuevo)
+=34
+
+######## btnPanArr_3.OnSelect
+  (nuevo)
+=// Si hay trazos del lápiz sin fijar, se fijan en la vista actual antes
+// de moverla; si no, quedarían desplazados respecto a la imagen.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+Set(gblVisY, Round(Max(gblRecY, Min(gblVisY - gblVisH / 4, gblRecY + gblRecH - gblVisH)), 0));
+Set(gblHayP1, false)
+
+######## btnPanArr_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnPanArr_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnPanArr_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnPanArr_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnPanArr_3.Size
+  (nuevo)
+=11
+
+######## btnPanArr_3.Text
+  (nuevo)
+="▲"
+
+######## btnPanArr_3.Tooltip
+  (nuevo)
+="Mover la vista hacia arriba"
+
+######## btnPanArr_3.Width
+  (nuevo)
+=40
+
+######## btnPanDer_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanDer_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanDer_3.DisplayMode
+  (nuevo)
+=If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
+
+######## btnPanDer_3.Fill
+  (nuevo)
+=RGBA(255, 255, 255, 1)
+
+######## btnPanDer_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnPanDer_3.Height
+  (nuevo)
+=34
+
+######## btnPanDer_3.OnSelect
+  (nuevo)
+=// Si hay trazos del lápiz sin fijar, se fijan en la vista actual antes
+// de moverla; si no, quedarían desplazados respecto a la imagen.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+Set(gblVisX, Round(Max(gblRecX, Min(gblVisX + gblVisW / 4, gblRecX + gblRecW - gblVisW)), 0));
+Set(gblHayP1, false)
+
+######## btnPanDer_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnPanDer_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnPanDer_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnPanDer_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnPanDer_3.Size
+  (nuevo)
+=11
+
+######## btnPanDer_3.Text
+  (nuevo)
+="▶"
+
+######## btnPanDer_3.Tooltip
+  (nuevo)
+="Mover la vista a la derecha"
+
+######## btnPanDer_3.Width
+  (nuevo)
+=40
+
+######## btnPanIzq_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanIzq_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnPanIzq_3.DisplayMode
+  (nuevo)
+=If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
+
+######## btnPanIzq_3.Fill
+  (nuevo)
+=RGBA(255, 255, 255, 1)
+
+######## btnPanIzq_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnPanIzq_3.Height
+  (nuevo)
+=34
+
+######## btnPanIzq_3.OnSelect
+  (nuevo)
+=// Si hay trazos del lápiz sin fijar, se fijan en la vista actual antes
+// de moverla; si no, quedarían desplazados respecto a la imagen.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+Set(gblVisX, Round(Max(gblRecX, Min(gblVisX - gblVisW / 4, gblRecX + gblRecW - gblVisW)), 0));
+Set(gblHayP1, false)
+
+######## btnPanIzq_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnPanIzq_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnPanIzq_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnPanIzq_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnPanIzq_3.Size
+  (nuevo)
+=11
+
+######## btnPanIzq_3.Text
+  (nuevo)
+="◀"
+
+######## btnPanIzq_3.Tooltip
+  (nuevo)
+="Mover la vista a la izquierda"
+
+######## btnPanIzq_3.Width
+  (nuevo)
+=40
+
+######## btnZoom100_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnZoom100_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnZoom100_3.DisplayMode
+  (nuevo)
+=If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
+
+######## btnZoom100_3.Fill
+  (nuevo)
+=RGBA(255, 255, 255, 1)
+
+######## btnZoom100_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnZoom100_3.Height
+  (nuevo)
+=34
+
+######## btnZoom100_3.OnSelect
+  (nuevo)
+=// Si hay trazos del lápiz sin fijar, se fijan en la vista actual antes
+// de moverla; si no, quedarían desplazados respecto a la imagen.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+With(
+    {
+        z: 1,
+        cxz: gblVisX + gblVisW / 2,
+        cyz: gblVisY + gblVisH / 2
+    },
+    If(
+        z <= 1,
+        Set(gblZoom, 1);
+        Set(gblVisX, gblRecX);
+        Set(gblVisY, gblRecY);
+        Set(gblVisW, gblRecW);
+        Set(gblVisH, gblRecH),
+        With(
+            { wz: gblRecW / z, hz: gblRecH / z },
+            Set(gblZoom, z);
+            Set(gblVisW, Round(wz, 0));
+            Set(gblVisH, Round(hz, 0));
+            Set(gblVisX, Round(Max(gblRecX, Min(cxz - wz / 2, gblRecX + gblRecW - wz)), 0));
+            Set(gblVisY, Round(Max(gblRecY, Min(cyz - hz / 2, gblRecY + gblRecH - hz)), 0))
+        )
+    )
+);
+Set(gblHayP1, false);
+Set(gblEstado, "Vista completa (100 %).")
+
+######## btnZoom100_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnZoom100_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnZoom100_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnZoom100_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnZoom100_3.Size
+  (nuevo)
+=11
+
+######## btnZoom100_3.Text
+  (nuevo)
+="100 %"
+
+######## btnZoom100_3.Tooltip
+  (nuevo)
+="Volver a ver la imagen completa"
+
+######## btnZoom100_3.Width
+  (nuevo)
+=70
+
+######## btnZoomMas_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnZoomMas_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnZoomMas_3.DisplayMode
+  (nuevo)
+=If(IsBlank(gblBase64) || gblZoom >= 8, DisplayMode.Disabled, DisplayMode.Edit)
+
+######## btnZoomMas_3.Fill
+  (nuevo)
+=RGBA(255, 255, 255, 1)
+
+######## btnZoomMas_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnZoomMas_3.Height
+  (nuevo)
+=34
+
+######## btnZoomMas_3.OnSelect
+  (nuevo)
+=// Si hay trazos del lápiz sin fijar, se fijan en la vista actual antes
+// de moverla; si no, quedarían desplazados respecto a la imagen.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+With(
+    {
+        z: Min(gblZoom * 1.5, 8),
+        cxz: gblVisX + gblVisW / 2,
+        cyz: gblVisY + gblVisH / 2
+    },
+    If(
+        z <= 1,
+        Set(gblZoom, 1);
+        Set(gblVisX, gblRecX);
+        Set(gblVisY, gblRecY);
+        Set(gblVisW, gblRecW);
+        Set(gblVisH, gblRecH),
+        With(
+            { wz: gblRecW / z, hz: gblRecH / z },
+            Set(gblZoom, z);
+            Set(gblVisW, Round(wz, 0));
+            Set(gblVisH, Round(hz, 0));
+            Set(gblVisX, Round(Max(gblRecX, Min(cxz - wz / 2, gblRecX + gblRecW - wz)), 0));
+            Set(gblVisY, Round(Max(gblRecY, Min(cyz - hz / 2, gblRecY + gblRecH - hz)), 0))
+        )
+    )
+);
+Set(gblHayP1, false);
+Set(gblEstado, "Zoom " & Round(gblZoom * 100, 0) & " % (solo vista; la imagen no se modifica).")
+
+######## btnZoomMas_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnZoomMas_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnZoomMas_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnZoomMas_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnZoomMas_3.Size
+  (nuevo)
+=11
+
+######## btnZoomMas_3.Text
+  (nuevo)
+="+"
+
+######## btnZoomMas_3.Tooltip
+  (nuevo)
+="Acercar (solo cambia la vista; la imagen no se modifica)"
+
+######## btnZoomMas_3.Width
+  (nuevo)
+=40
+
+######## btnZoomMenos_3.BorderColor
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnZoomMenos_3.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## btnZoomMenos_3.DisplayMode
+  (nuevo)
+=If(gblZoom > 1 && !IsBlank(gblBase64), DisplayMode.Edit, DisplayMode.Disabled)
+
+######## btnZoomMenos_3.Fill
+  (nuevo)
+=RGBA(255, 255, 255, 1)
+
+######## btnZoomMenos_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## btnZoomMenos_3.Height
+  (nuevo)
+=34
+
+######## btnZoomMenos_3.OnSelect
+  (nuevo)
+=// Si hay trazos del lápiz sin fijar, se fijan en la vista actual antes
+// de moverla; si no, quedarían desplazados respecto a la imagen.
+If(
+    gblHerramienta = "pen",
+    Collect(
+        colTrazos,
+        {
+            Id: CountRows(colTrazos) + 1,
+            Uri: With(
+                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
+                Mid(j, 2, Len(j) - 2)
+            ),
+            RX: gblVisX, RY: gblVisY,
+            RW: gblVisW, RH: gblVisH
+        }
+    );
+    Reset(penTrazos_3)
+);
+With(
+    {
+        z: gblZoom / 1.5,
+        cxz: gblVisX + gblVisW / 2,
+        cyz: gblVisY + gblVisH / 2
+    },
+    If(
+        z <= 1,
+        Set(gblZoom, 1);
+        Set(gblVisX, gblRecX);
+        Set(gblVisY, gblRecY);
+        Set(gblVisW, gblRecW);
+        Set(gblVisH, gblRecH),
+        With(
+            { wz: gblRecW / z, hz: gblRecH / z },
+            Set(gblZoom, z);
+            Set(gblVisW, Round(wz, 0));
+            Set(gblVisH, Round(hz, 0));
+            Set(gblVisX, Round(Max(gblRecX, Min(cxz - wz / 2, gblRecX + gblRecW - wz)), 0));
+            Set(gblVisY, Round(Max(gblRecY, Min(cyz - hz / 2, gblRecY + gblRecH - hz)), 0))
+        )
+    )
+);
+Set(gblHayP1, false);
+Set(gblEstado, "Zoom " & Round(gblZoom * 100, 0) & " % (solo vista).")
+
+######## btnZoomMenos_3.RadiusBottomLeft
+  (nuevo)
+=6
+
+######## btnZoomMenos_3.RadiusBottomRight
+  (nuevo)
+=6
+
+######## btnZoomMenos_3.RadiusTopLeft
+  (nuevo)
+=6
+
+######## btnZoomMenos_3.RadiusTopRight
+  (nuevo)
+=6
+
+######## btnZoomMenos_3.Size
+  (nuevo)
+=11
+
+######## btnZoomMenos_3.Text
+  (nuevo)
+="−"
+
+######## btnZoomMenos_3.Tooltip
+  (nuevo)
+="Alejar (solo cambia la vista)"
+
+######## btnZoomMenos_3.Width
+  (nuevo)
+=40
+
+######## ctnZoom_3.FillPortions
+  (nuevo)
+=0
+
+######## ctnZoom_3.Height
+  (nuevo)
+=40
+
+######## ctnZoom_3.LayoutAlignItems
+  (nuevo)
+=LayoutAlignItems.Center
+
+######## ctnZoom_3.LayoutDirection
+  (nuevo)
+=LayoutDirection.Horizontal
+
+######## ctnZoom_3.LayoutGap
+  (nuevo)
+=6
+
+######## galHerramientas_3.Items
+--- 
++++ 
+@@ -7,4 +7,5 @@
+     { Cod: "number",  Nom: "Número" },
+     { Cod: "crop",    Nom: "Recortar" },
+-    { Cod: "pen",     Nom: "Lápiz" }
++    { Cod: "pen",     Nom: "Lápiz" },
++    { Cod: "zoom",    Nom: "Zoom (ver)" }
+ )
+
+######## galSimbolos_3.Height
+--- 
++++ 
+@@ -1 +1 @@
+-=296
++=392
+
+######## galSimbolos_3.Items
+--- 
++++ 
+@@ -20,5 +20,5 @@
+     {
+         Cod: "camara",
+-        Nom: "Cámara fija - Exterior",
++        Nom: "Cámara fija",
+         Col: "#D13438",
+         Icono: "<polygon points='22,8 36,34 8,34' fill='#D13438' stroke='#000000' stroke-width='2'/>"
+@@ -26,5 +26,5 @@
+     {
+         Cod: "camaraI",
+-        Nom: "Cámara fija - Interior",
++        Nom: "Cámara PTZ",
+         Col: "#00eeff",
+         Icono: "<polygon points='22,8 36,34 8,34' fill='#00eeff' stroke='#000000' stroke-width='2'/>"
+@@ -47,4 +47,10 @@
+         Col: "#FFFFFF",
+         Icono: "<circle cx='22' cy='22' r='12' fill='none' stroke='#FFFFFF' stroke-width='7'/><circle cx='22' cy='22' r='15' fill='none' stroke='#000000' stroke-width='2'/><circle cx='22' cy='22' r='8' fill='none' stroke='#000000' stroke-width='2'/>"
++    },
++    {
++        Cod: "biometrico",
++        Nom: "Lector biométrico",
++        Col: "#FF69B4",
++        Icono: "<rect x='7' y='7' width='30' height='30' fill='#FF69B4' stroke='#000000' stroke-width='2'/><text x='22' y='23' font-family='Segoe UI, Arial, sans-serif' font-size='20' font-weight='bold' fill='#000000' text-anchor='middle' dominant-baseline='central'>B</text>"
+     }
+ )
+
+######## galSimbolos_3.OnSelect
+--- 
++++ 
+@@ -1,3 +1,21 @@
+-=Set(gblHerramienta, ThisItem.Cod);
++=// Si se viene del lápiz, la tinta sin fijar se fija ahora con la vista actual: si quedara
++// pendiente, un zoom posterior la desplazaría al fijarla con otra vista.
++If(
++    gblHerramienta = "pen",
++    Collect(
++        colTrazos,
++        {
++            Id: CountRows(colTrazos) + 1,
++            Uri: With(
++                { j: JSON(penTrazos_3.Image, JSONFormat.IncludeBinaryData) },
++                Mid(j, 2, Len(j) - 2)
++            ),
++            RX: gblVisX, RY: gblVisY,
++            RW: gblVisW, RH: gblVisH
++        }
++    );
++    Reset(penTrazos_3)
++);
++Set(gblHerramienta, ThisItem.Cod);
+ Set(gblSimNombre, ThisItem.Nom);
+ Set(gblSimColor, ThisItem.Col);
+
+######## imgFoto_3.Visible
+--- 
++++ 
+@@ -1,3 +1,4 @@
+ =!IsBlank(gblBase64) &&
+ gblRecX = 0 && gblRecY = 0 &&
+-gblRecW = gblAncho && gblRecH = gblAlto
++gblRecW = gblAncho && gblRecH = gblAlto &&
++gblZoom <= 1
+
+######## imgLienzo_3.Image
+--- 
++++ 
+@@ -2,7 +2,77 @@
+ // Esta es la capa que hace visibles las ediciones:
+ // debe apuntar SIEMPRE a lblSvg_3.Text, nunca a gblBase64.
++//
++// Zoom de solo vista: con gblZoom > 1 se reemplaza solo la
++// cabecera <svg ...> para que el viewBox muestre la ventana
++// gblVis*. El contenido es el mismo y el archivo final sigue
++// saliendo de lblSvg_3.Text, sin zoom.
+ If(
+     IsBlank(gblBase64),
+     "",
+-    "data:image/svg+xml;utf8," & EncodeUrl(lblSvg_3.Text)
++    "data:image/svg+xml;utf8," &
++    EncodeUrl(
++        If(
++            gblZoom <= 1,
++            lblSvg_3.Text,
++            "<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' " &
++            "width='" & Round(gblVisW, 0) & "' height='" & Round(gblVisH, 0) &
++            "' viewBox='" & Round(gblVisX, 0) & " " & Round(gblVisY, 0) & " " &
++            Round(gblVisW, 0) & " " & Round(gblVisH, 0) & "'>" &
++            // Contenido de siempre, sin su etiqueta de cierre </svg>.
++            With(
++                { t: lblSvg_3.Text, a: Find(">", lblSvg_3.Text) },
++                Mid(t, a + 1, Len(t) - a - 6)
++            ) &
++            // Cruz del primer punto, proporcional a la vista.
++            If(
++                !gblHayP1,
++                "",
++                With(
++                    {
++                        mx: Round(gblP1X, 0),
++                        my: Round(gblP1Y, 0),
++                        mr: Max(Round(Max(gblVisW, gblVisH) / 60, 0), 1),
++                        mg: Max(Round(Max(gblVisW, gblVisH) / 400, 0), 1)
++                    },
++                    "<circle cx='" & mx & "' cy='" & my & "' r='" & mr &
++                    "' fill='none' stroke='#00E5FF' stroke-width='" & mg & "'/>" &
++                    "<line x1='" & (mx - mr) & "' y1='" & my & "' x2='" & (mx + mr) &
++                    "' y2='" & my & "' stroke='#00E5FF' stroke-width='" & mg & "'/>" &
++                    "<line x1='" & mx & "' y1='" & (my - mr) & "' x2='" & mx &
++                    "' y2='" & (my + mr) & "' stroke='#00E5FF' stroke-width='" & mg & "'/>"
++                )
++            ) &
++            // Rejilla alineada con las celdas que se tocan (ventana visible).
++            If(
++                !gblVerRejilla,
++                "",
++                With(
++                    {
++                        nc: Max(RoundDown(Self.Width / gblCelda, 0), 1),
++                        nf: Max(RoundDown(Self.Height / gblCelda, 0), 1),
++                        gl: Max(Round(gblVisW / Max(Self.Width, 1), 0), 1)
++                    },
++                    Concat(
++                        Sequence(nc + 1, 0),
++                        "<line x1='" & Round(gblVisX + Value * gblVisW / nc, 0) &
++                        "' y1='" & Round(gblVisY, 0) &
++                        "' x2='" & Round(gblVisX + Value * gblVisW / nc, 0) &
++                        "' y2='" & Round(gblVisY + gblVisH, 0) &
++                        "' stroke='#00E5FF' stroke-opacity='0.45' stroke-width='" & gl & "'/>",
++                        ""
++                    ) &
++                    Concat(
++                        Sequence(nf + 1, 0),
++                        "<line x1='" & Round(gblVisX, 0) &
++                        "' y1='" & Round(gblVisY + Value * gblVisH / nf, 0) &
++                        "' x2='" & Round(gblVisX + gblVisW, 0) &
++                        "' y2='" & Round(gblVisY + Value * gblVisH / nf, 0) &
++                        "' stroke='#00E5FF' stroke-opacity='0.45' stroke-width='" & gl & "'/>",
++                        ""
++                    )
++                )
++            ) &
++            "</svg>"
++        )
++    )
+ )
+
+######## lblDiag_3.Text
+--- 
++++ 
+@@ -4,4 +4,7 @@
+ "rec " & Round(gblRecX, 0) & "," & Round(gblRecY, 0) &
+ "  " & Round(gblRecW, 0) & "x" & Round(gblRecH, 0) &
++"  | vista " & Round(gblVisX, 0) & "," & Round(gblVisY, 0) &
++"  " & Round(gblVisW, 0) & "x" & Round(gblVisH, 0) &
++" (" & Round(gblZoom * 100, 0) & " %)" &
+ "  | lienzo " & Round(imgLienzo_3.Width, 0) & "x" &
+ Round(imgLienzo_3.Height, 0) & Char(10) &
+
+######## lblLeyendaTit_3.Text
+--- 
++++ 
+@@ -6,5 +6,5 @@
+             Tipo in [
+                 "lector", "contacto", "camara", "camaraI",
+-                "teclado", "sirena", "presencia"
++                "teclado", "sirena", "presencia", "biometrico"
+             ]
+         ),
+
+######## lblSvg_3.Text
+--- 
++++ 
+@@ -45,6 +45,8 @@
+     "'/>" &
+ 
++    // Con zoom, la cruz y la rejilla las dibuja imgLienzo_3 sobre la vista
++    // ampliada: asi el archivo final no depende del zoom.
+     If(
+-        !gblHayP1,
++        !gblHayP1 || gblZoom > 1,
+         "",
+         With(
+@@ -244,4 +246,17 @@
+                 ),
+ 
++                // Lector biometrico: cuadrado rosado con una B negra al centro.
++                "biometrico",
++                "<rect x='" & Round(x1 - s / 2, 0) &
++                "' y='" & Round(y1 - sh / 2, 0) &
++                "' width='" & s & "' height='" & sh &
++                "' fill='" & col & "' fill-opacity='" & op &
++                "' stroke='#000000' stroke-width='" & bw & "'/>" &
++                "<text x='" & x1 & "' y='" & y1 &
++                "' font-family='Segoe UI, Arial, sans-serif' font-size='" &
++                Max(Round(Min(s, sh) * 70 / 100, 0), 4) &
++                "' font-weight='bold' fill='#000000' text-anchor='middle'" &
++                " dominant-baseline='central'>B</text>",
++
+                 ""
+             )
+@@ -251,5 +266,5 @@
+ 
+     If(
+-        !gblVerRejilla,
++        !gblVerRejilla || gblZoom > 1,
+         "",
+         With(
+@@ -297,5 +312,5 @@
+                         Tipo in [
+                             "lector", "contacto", "camara", "camaraI",
+-                            "teclado", "sirena", "presencia"
++                            "teclado", "sirena", "presencia", "biometrico"
+                         ]
+                     ),
+@@ -319,9 +334,9 @@
+                             lh: n * fh + pd * 2,
+                             largo: Max(
+-                                sim,
++                                sim As s,
+                                 Len(
+                                     LookUp(
+                                         colFormas,
+-                                        Tipo = ThisRecord.Tipo,
++                                        Tipo = s.Value,
+                                         Texto
+                                     )
+@@ -464,4 +479,18 @@
+                                                 b & "'/>",
+ 
++                                                "biometrico",
++                                                "<rect x='" & (icx - h) &
++                                                "' y='" & (iy - h) &
++                                                "' width='" & (h * 2) &
++                                                "' height='" & (h * 2) &
++                                                "' fill='" & cc &
++                                                "' stroke='#000000' stroke-width='" &
++                                                b & "'/>" &
++                                                "<text x='" & icx & "' y='" & iy &
++                                                "' font-family='Segoe UI, Arial, sans-serif' font-size='" &
++                                                Max(Round(h * 14 / 10, 0), 6) &
++                                                "' font-weight='bold' fill='#000000' text-anchor='middle'" &
++                                                " dominant-baseline='central'>B</text>",
++
+                                                 ""
+                                             ) &
+
+######## lblZoomAyuda_3.Color
+  (nuevo)
+=RGBA(96, 94, 92, 1)
+
+######## lblZoomAyuda_3.FillPortions
+  (nuevo)
+=1
+
+######## lblZoomAyuda_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## lblZoomAyuda_3.Height
+  (nuevo)
+=34
+
+######## lblZoomAyuda_3.LayoutMinWidth
+  (nuevo)
+=120
+
+######## lblZoomAyuda_3.Size
+  (nuevo)
+=9
+
+######## lblZoomAyuda_3.Text
+  (nuevo)
+=If(
+    gblZoom > 1,
+    "Vista ampliada: solo cambia lo que ves; la imagen guardada no se modifica.",
+    "Para ampliar una zona: botón + o herramienta 'Zoom (ver)'."
+)
+
+######## lblZoom_3.Color
+  (nuevo)
+=RGBA(0, 48, 84, 1)
+
+######## lblZoom_3.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## lblZoom_3.FontWeight
+  (nuevo)
+=FontWeight.Semibold
+
+######## lblZoom_3.Height
+  (nuevo)
+=34
+
+######## lblZoom_3.Size
+  (nuevo)
+=11
+
+######## lblZoom_3.Text
+  (nuevo)
+="Zoom: " & Round(gblZoom * 100, 0) & " %"
+
+######## lblZoom_3.Width
+  (nuevo)
+=100
+
+######## penTrazos_3.Size
+--- 
++++ 
+@@ -1 +1 @@
+-=gblGrosor
++=gblGrosor * Max(Coalesce(gblZoom, 1), 1)
+
+######## scrEditorImagenFinal_2.OnVisible
+--- 
++++ 
+@@ -24,4 +24,14 @@
+ Set(gblRecW, gblLienzoW);
+ Set(gblRecH, gblLienzoH);
++// ---- Zoom de solo vista ----
++// gblVis* es la ventana que se VE en pantalla, siempre dentro del
++// recorte gblRec*. Con gblZoom = 1 coincide con el recorte y todo
++// funciona igual que antes. El archivo final usa siempre gblRec*
++// (lblSvg_3), asi que el zoom nunca modifica la imagen.
++Set(gblZoom, 1);
++Set(gblVisX, 0);
++Set(gblVisY, 0);
++Set(gblVisW, gblLienzoW);
++Set(gblVisH, gblLienzoH);
+ Set(gblCelda, 20);
+ Set(gblCW, 20);
+
+######## sldSimTam_3.DisplayMode
+--- 
++++ 
+@@ -11,5 +11,5 @@
+     LookUp(colFormas, Id = gblSel, Tipo) in [
+         "lector", "contacto", "camara", "camaraI",
+-        "teclado", "sirena", "presencia"
++        "teclado", "sirena", "presencia", "biometrico"
+     ],
+     DisplayMode.Edit,
+
+######## sldSimTam_3.OnChange
+--- 
++++ 
+@@ -11,6 +11,9 @@
+     LookUp(colFormas, Id = gblSel, Tipo) in [
+         "lector", "contacto", "camara", "camaraI",
+-        "teclado", "sirena", "presencia"
+-    ],
++        "teclado", "sirena", "presencia", "biometrico"
++    ] &&
++    // Solo si el valor cambió de verdad (el Reset por gblPulso
++    // también dispara OnChange).
++    sldSimTam_3.Value <> Abs(LookUp(colFormas, Id = gblSel, W)),
+     Patch(
+         colFormas,

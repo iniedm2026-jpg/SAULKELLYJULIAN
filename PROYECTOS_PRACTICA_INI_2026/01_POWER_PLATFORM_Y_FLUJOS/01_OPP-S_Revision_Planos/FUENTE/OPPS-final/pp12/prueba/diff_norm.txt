@@ -1,0 +1,231 @@
+< // gblSimNombre / gblSimColor guardan el simbolo elegido en galSimbolos_3 (lista colSimbolos).
+> // gblSimNombre / gblSimColor guardan el simbolo elegido en galSimbolos_3 (lista colSimbolos, por carpetas).
+< // ---- Catálogo de símbolos: lista OPPSsimbolos (se crea y edita en la pantalla scrSimbolos) ----
+< // Cod   = tipo que se guarda en colFormas.Tipo. Los 8 de siempre conservan su código (lector, contacto, ...). Los
+< //         creados o editados en scrSimbolos usan "s|forma|letra|color de letra|marca": el código describe el dibujo,
+< //         así un archivo ya editado se sigue viendo igual aunque después el símbolo cambie, se desactive o se borre.
+< // Nom   = texto de la leyenda (se copia a colFormas.Texto). Col = color de relleno.
+< // Icono = dibujo para la miniatura de galSimbolos_3, en un lienzo de 44 x 44. El dibujo sobre la imagen y el de la
+< //         leyenda se generan en lblSvg_3.
+< // colSimBase = los 8 de siempre: se usan si la lista no se puede leer o está vacía.
+> // ---- Catálogo de símbolos (galSimbolos_3, por carpetas) ----
+> // colSimEst: símbolos estándar. CodE = tipo en colFormas.Tipo; Dib = plantilla de 100 x 100 (la dibujan lblSvg_3 e
+> // imgFantasma_3 en blanco y negro con contorno blanco). colSimFilas: los estándar y, en "Otros símbolos", los de scrSimbolos
+> // (sin los 8 de siempre, reemplazados por los estándar; lo ya colocado con ellos se ve igual). colSimbolos: carpetas
+> // (EsCat) y símbolos. gblSimAbiertas: carpetas abiertas ("|Alarma|Video|").
+> Set(gblSimAbiertas, "|");
+< colSimBase,
+> colSimEst,
+< {
+< Cod: "lector",
+< Nom: "Lector de acceso (Prox.)",
+< Col: "#FFD700",
+< Icono: "<rect x='7' y='7' width='30' height='30' fill='#FFD700' stroke='#000000' stroke-width='2'/>"
+< },
+< {
+< Cod: "contacto",
+< Nom: "Contacto magnético",
+< Col: "#22B14C",
+< Icono: "<rect x='7' y='7' width='30' height='30' fill='#22B14C' stroke='#000000' stroke-width='2'/>"
+< },
+< {
+< Cod: "camara",
+< Nom: "Cámara fija",
+< Col: "#D13438",
+< Icono: "<polygon points='22,8 36,34 8,34' fill='#D13438' stroke='#000000' stroke-width='2'/>"
+< },
+< {
+< Cod: "camaraI",
+< Nom: "Cámara PTZ",
+< Col: "#D13438",
+< Icono: "<circle cx='22' cy='22' r='13' fill='#D13438' stroke='#000000' stroke-width='2'/>"
+< },
+< {
+< Cod: "teclado",
+< Nom: "Teclado de alarma",
+< Col: "#0078D4",
+< Icono: "<circle cx='22' cy='22' r='13' fill='#0078D4' stroke='#000000' stroke-width='2'/>"
+< },
+< {
+< Cod: "sirena",
+< Nom: "Sirena de Puerta de Emergencia",
+< Col: "#8B2FC9",
+< Icono: "<polygon points='22,6 26,17 37,17 28,24 31,35 22,29 13,35 16,24 7,17 18,17' fill='#8B2FC9' stroke='#000000' stroke-width='2'/>"
+< },
+< {
+< Cod: "presencia",
+< Nom: "Sensor de presencia",
+< Col: "#FFFFFF",
+< Icono: "<circle cx='22' cy='22' r='12' fill='none' stroke='#FFFFFF' stroke-width='7'/><circle cx='22' cy='22' r='15' fill='none' stroke='#000000' stroke-width='2'/><cir
+< },
+< {
+< Cod: "biometrico",
+< Nom: "Lector biométrico",
+< Col: "#FF69B4",
+< Icono: "<rect x='7' y='7' width='30' height='30' fill='#FF69B4' stroke='#000000' stroke-width='2'/><text x='22' y='23' font-family='Segoe UI, Arial, sans-serif' font-si
+< }
+> { CodE: "s|e:lectorTarjeta||#000000|e", Cat: "Control de acceso", Nom: "Lector de tarjeta", Dib: "<rect x='-50' y='-50' width='100' height='100'/><path d='M-38 0H40' fi
+> { CodE: "s|e:lectorBio||#000000|e", Cat: "Control de acceso", Nom: "Lector biométrico", Dib: "<rect x='-50' y='-50' width='100' height='100'/><path d='M-39 2H-30L-15 2
+> { CodE: "s|e:cerradura||#000000|e", Cat: "Control de acceso", Nom: "Cerradura electrónica", Dib: "<rect x='-50' y='-50' width='100' height='100'/><g stroke-width='{n}'
+> { CodE: "s|e:pulsador||#000000|e", Cat: "Control de acceso", Nom: "Pulsador", Dib: "<rect x='-50' y='-50' width='100' height='100'/><circle r='25' fill='{k}' stroke-wid
+> { CodE: "s|e:estrobo||#000000|e", Cat: "Control de acceso", Nom: "Luz estroboscópica", Dib: "<path d='M0-25V-50M0 25V50M-25 0H-50M25 0H50M18-18L34-34M-18-18L-34-34M18 
+> { CodE: "s|e:torniquete||#000000|e", Cat: "Control de acceso", Nom: "Torniquete", Dib: "<path d='M-26-43A50 50 0 0 0-26 43M25-44A50 50 0 0 1 25 44M11-48L0 2-48 14M0 2L3
+> { CodE: "s|e:camIntercom||#000000|e", Cat: "Control de acceso", Nom: "Cámara con intercomunicador", Dib: "<rect x='-40' y='-50' width='80' height='100'/><g stroke-widt
+> { CodE: "s|e:barrera||#000000|e", Cat: "Control de acceso", Nom: "Barrera vehicular", Dib: "<rect x='-50' y='-18' width='45' height='43'/><rect x='-28' y='-25' width='7
+> { CodE: "s|e:lazoVehicular||#000000|e", Cat: "Control de acceso", Nom: "Detector de lazo vehicular", Dib: "<path d='M-50-33H50V34H-39V-23H-50'/><path d='M-6 37V-23H-11L
+> { CodE: "s|e:dispSalida||#000000|e", Cat: "Control de acceso", Nom: "Dispositivo de salida", Dib: "<rect x='-37' y='-13' width='87' height='26'/><rect x='-50' y='-4' wi
+> { CodE: "s|e:contactoVentana||#000000|e", Cat: "Alarma", Nom: "Sensor de contacto de ventana", Dib: "<path d='M0-50L50 0 0 50-50 0Z'/><path d='M0-50L50 0H-50Z' fill='{k
+> { CodE: "s|e:vibracion||#000000|e", Cat: "Alarma", Nom: "Sensor de vibración / impacto", Dib: "<path d='M0-50L50 0 0 50-50 0Z'/><path d='M0-50L50 0H-50Z' fill='{k}'/><
+> { CodE: "s|e:roturaVidrio||#000000|e", Cat: "Alarma", Nom: "Detector de rotura de vidrio", Dib: "<path d='M0-50L50 0 0 50-50 0Z'/><path d='M0-50L50 0H-50Z' fill='{k}'/>
+> { CodE: "s|e:contactoPuerta||#000000|e", Cat: "Alarma", Nom: "Sensor de contacto de puerta", Dib: "<path d='M0-50L50 0 0 50-50 0Z'/><path d='M0-50L50 0H-50Z' fill='{k}'
+> { CodE: "s|e:sirena||#000000|e", Cat: "Alarma", Nom: "Sirena / bocina", Dib: "<path d='M-50-9H-41L3-30V30L-41 9H-50Z'/><path d='M8-14Q20 0 8 14M22-23Q44 0 22 23M36-30Q6
+> { CodE: "s|e:dualTec||#000000|e", Cat: "Alarma", Nom: "Dispositivo de tecnología dual", Dib: "<path d='M0-50L50 0 0 50-50 0Z'/><path d='M0-50L50 0 0 50Z' fill='{k}'/>"
+> { CodE: "s|e:contactoSuperficie||#000000|e", Cat: "Alarma", Nom: "Contacto de superficie", Dib: "<path d='M0-50L50 0 0 50-50 0Z'/><path d='M0-50L50 0H-50Z' fill='{k}'/>
+> { CodE: "s|e:teclado||#000000|e", Cat: "Alarma", Nom: "Teclado de alarma", Dib: "<rect x='-50' y='-50' width='100' height='100'/><path d='M-17-50V50M17-50V50M-50-17H50M
+> { CodE: "s|e:panico||#000000|e", Cat: "Alarma", Nom: "Botón de pánico", Dib: "<circle r='50'/><g fill='{k}' stroke-width='{n}'><path d='M-6-33H6L3 13H-3Z'/><circle cy
+> { CodE: "s|e:infrarrojo||#000000|e", Cat: "Alarma", Nom: "Detector infrarrojo", Dib: "<g stroke-width='{n}'><path d='M-21 11V-45Q-21-50-16-50H16Q21-50 21-45V11'/><rect 
+> { CodE: "s|e:cctv||#000000|e", Cat: "Video", Nom: "Cámara CCTV", Dib: "<rect x='-50' y='-20' width='66' height='40' rx='7'/><path d='M16 0L50-20V20Z'/>" },
+> { CodE: "s|e:ptz||#000000|e", Cat: "Video", Nom: "Cámara PTZ", Dib: "<circle r='50'/><g stroke-width='{n}'><rect x='-40' y='-16' width='52' height='32' rx='5.5'/><path
+< colSimbolos,
+< If(
+< IsEmpty(colSimLista),
+< colSimBase,
+> colSimFilas,
+< SortByColumns(
+< Filter(colSimLista, Estado <> "Inactivo"),
+> Sequence(CountRows(colSimEst)) As i,
+> With(
+> { se: Index(colSimEst, i.Value) },
+> {
+> EsCat: false,
+> Cat: se.Cat,
+> Ord: Switch(se.Cat, "Control de acceso", 1, "Alarma", 2, 3) * 1000 + i.Value,
+> Cod: se.CodE,
+> Nom: se.Nom,
+> Col: "#000000",
+> Icono: With({ zd: se.Dib, zm: Min(28, 28) }, With({ zp: Max(Min(1, zm * 8 / 100), Round(zm / 25, 0)), zn: Max(Min(1, zm * 5 / 100), Round(zm / 25, 0)) }, With({ zq: 100
+> "<g transform='translate(" & Text(Round(20 - 28 / 2, 0) + 28 / 2, "0.0", "en-US") & "," & Text(Round(22 - 28 / 2, 0) + 28 / 2, "0.0", "en-US") & ") rotate(" & 0 & ") sc
+> "<g fill='#FFFFFF' stroke='#FFFFFF' stroke-width='" & Text(zw + zu, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#FFFFFF"), "{t}", Text(zu, "0.
+> "<g fill='#FFFFFF' stroke='#000000' stroke-width='" & Text(zw, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#000000"), "{t}", "0"), "{n}", Text
+> ))))
+> }
+> )
+> ),
+> With(
+> {
+> lst: SortByColumns(
+> Filter(colSimLista, Estado <> "Inactivo" && !(Codigo in ["lector", "contacto", "camara", "camaraI", "teclado", "sirena", "presencia", "biometrico"])),
+< ) As sl,
+> )
+> },
+> ForAll(
+> Sequence(CountRows(lst)) As i,
+> With(
+> { sl: Index(lst, i.Value) },
+< sb: LookUp(colSimBase, Cod = sl.Codigo),
+> EsCat: false,
+> Cat: "Otros símbolos",
+> Ord: 4 * 1000 + i.Value,
+< Nom: Coalesce(sl.Title, sb.Nom, "Símbolo"),
+< Col: Coalesce(sl.Color, sb.Col, "#FFD700"),
+< Icono: If(
+< IsBlank(sb.Cod),
+< With({ zf: Last(FirstN(Split(cd, "|"), 2)).Value, zl: Last(FirstN(Split(cd, "|"), 3)).Value, zk: Coalesce(Last(FirstN(Split(cd, "|"), 4)).Value, "#000000"), zx: 22, zy:
+> Nom: Coalesce(sl.Title, "Símbolo"),
+> Col: Coalesce(sl.Color, "#FFD700"),
+> Icono: With({ zf: Last(FirstN(Split(cd, "|"), 2)).Value, zl: Last(FirstN(Split(cd, "|"), 3)).Value, zk: Coalesce(Last(FirstN(Split(cd, "|"), 4)).Value, "#000000"), zx: 
+< ),
+< // Uno de los 8 de siempre: su miniatura, con el color de la lista.
+< Substitute(sb.Icono, sb.Col, Coalesce(sl.Color, sb.Col))
+> )
+> );
+> ClearCollect(
+> colSimbolos,
+> ForAll(
+> Filter(Table({ c: "Control de acceso", n: 1 }, { c: "Alarma", n: 2 }, { c: "Video", n: 3 }, { c: "Otros símbolos", n: 4 }), c in colSimFilas.Cat),
+> { EsCat: true, Cat: c, Ord: n * 1000, Cod: "", Nom: c, Col: "", Icono: "" }
+> ),
+> colSimFilas
+> 
+< // triángulo, rombo, pentágono, hexágono o estrella).
+> // triángulo, rombo, pentágono, hexágono o estrella, y los estándar con dirección:
+> // barrera, detector de lazo, sirena, detector infrarrojo y cámara CCTV).
+< (LookUp(colFormas, Id = gblSel, Tipo) in ["camara", "sirena"] || (StartsWith(LookUp(colFormas, Id = gblSel, Tipo), "s|") && Last(FirstN(Split(LookUp(colFormas, Id = gbl
+> (LookUp(colFormas, Id = gblSel, Tipo) in ["camara", "sirena"] || (StartsWith(LookUp(colFormas, Id = gblSel, Tipo), "s|") && Last(FirstN(Split(LookUp(colFormas, Id = gbl
+< (LookUp(colFormas, Id = gblSel, Tipo) in ["camara", "sirena"] || (StartsWith(LookUp(colFormas, Id = gblSel, Tipo), "s|") && Last(FirstN(Split(LookUp(colFormas, Id = gbl
+> (LookUp(colFormas, Id = gblSel, Tipo) in ["camara", "sirena"] || (StartsWith(LookUp(colFormas, Id = gblSel, Tipo), "s|") && Last(FirstN(Split(LookUp(colFormas, Id = gbl
+< // Símbolos creados en scrSimbolos (código "s|forma|letra|color de letra|marca").
+> // Símbolos estándar ("s|e:clave||#000000|e", plantillas de colSimEst, en blanco y negro con contorno
+> // blanco) y símbolos creados en scrSimbolos ("s|forma|letra|color de letra|marca").
+> StartsWith(cod, "s|e:"),
+> With({ zd: LookUp(colSimEst, CodE = cod, Dib), zm: Min(h * 2, h * 2) }, With({ zp: Max(Min(1, zm * 8 / 100), Round(zm / 25, 0)), zn: Max(Min(1, zm * 5 / 100), Round(zm 
+> "<g transform='translate(" & Text(Round(icx - h * 2 / 2, 0) + h * 2 / 2, "0.0", "en-US") & "," & Text(Round(iy - h * 2 / 2, 0) + h * 2 / 2, "0.0", "en-US") & ") rotate(
+> "<g fill='#FFFFFF' stroke='#FFFFFF' stroke-width='" & Text(zw + zu, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#FFFFFF"), "{t}", Text(zu, "0.
+> "<g fill='#FFFFFF' stroke='#000000' stroke-width='" & Text(zw, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#000000"), "{t}", "0"), "{n}", Text
+> )))),
+< // Símbolos creados en scrSimbolos (código "s|forma|letra|color de letra|marca").
+> // Símbolos estándar ("s|e:clave||#000000|e", plantillas de colSimEst, en blanco y negro con contorno
+> // blanco) y símbolos creados en scrSimbolos ("s|forma|letra|color de letra|marca").
+> StartsWith(tp, "s|e:"),
+> With({ zd: LookUp(colSimEst, CodE = tp, Dib), zm: Min(s, sh) }, With({ zp: Max(Min(1, zm * 8 / 100), Round(zm / 25, 0)), zn: Max(Min(1, zm * 5 / 100), Round(zm / 25, 0)
+> "<g transform='translate(" & Text(Round(x1 - s / 2, 0) + s / 2, "0.0", "en-US") & "," & Text(Round(y1 - sh / 2, 0) + sh / 2, "0.0", "en-US") & ") rotate(" & rot & ") sc
+> "<g fill='#FFFFFF' stroke='#FFFFFF' stroke-width='" & Text(zw + zu, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#FFFFFF"), "{t}", Text(zu, "0.
+> "<g fill='#FFFFFF' stroke='#000000' stroke-width='" & Text(zw, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#000000"), "{t}", "0"), "{n}", Text
+> )))),
+< =// colSimbolos (Cod, Nom, Col, Icono) se arma en OnVisible con la lista OPPSsimbolos.
+< colSimbolos
+> =// colSimbolos se arma en OnVisible: carpetas (EsCat) y símbolos (Cod, Nom, Col, Icono, Cat). De cada
+> // carpeta se ven sus símbolos solo si está abierta (gblSimAbiertas).
+> SortByColumns(
+> Filter(colSimbolos, EsCat || ("|" & Cat & "|") in gblSimAbiertas),
+> "Ord", SortOrder.Ascending
+> )
+< =// Si quedó un movimiento (o un cambio de tamaño) de las reglas sin confirmar, se aplica ahora.
+> =If(
+> // Carpeta: solo se abre o se cierra.
+> ThisItem.EsCat,
+> Set(gblSimAbiertas, If(("|" & ThisItem.Cat & "|") in gblSimAbiertas, Substitute(gblSimAbiertas, "|" & ThisItem.Cat & "|", "|"), gblSimAbiertas & ThisItem.Cat & "|")),
+> // Símbolo: se elige para colocarlo.
+> // Si quedó un movimiento (o un cambio de tamaño) de las reglas sin confirmar, se aplica ahora.
+> )
+> Visible: =!ThisItem.EsCat
+> Visible: =!ThisItem.EsCat
+> Visible: =!ThisItem.EsCat
+> - lblSimCarpeta_3:
+> Control: Label@2.5.1
+> Properties:
+> Color: =RGBA(0, 48, 84, 1)
+> Fill: =RGBA(232, 239, 246, 1)
+> Font: =Font.'Segoe UI'
+> FontWeight: =FontWeight.Semibold
+> Height: =Parent.TemplateHeight - 6
+> OnSelect: |-
+> =// Abre o cierra la carpeta.
+> Set(gblSimAbiertas, If(("|" & ThisItem.Cat & "|") in gblSimAbiertas, Substitute(gblSimAbiertas, "|" & ThisItem.Cat & "|", "|"), gblSimAbiertas & ThisItem.Cat & "|"))
+> PaddingLeft: =10
+> Size: =11
+> Text: |-
+> =If(("|" & ThisItem.Cat & "|") in gblSimAbiertas, "▼   ", "▶   ") & ThisItem.Nom & " (" &
+> CountRows(Filter(colSimbolos, !EsCat && Cat = ThisItem.Cat)) & ")"
+> Tooltip: ="Mostrar u ocultar los símbolos de esta carpeta"
+> Visible: =ThisItem.EsCat
+> Width: =Parent.TemplateWidth
+> Y: =3
+< // Símbolos creados en scrSimbolos (código "s|forma|letra|color de letra|marca").
+> // Símbolos estándar ("s|e:clave||#000000|e", plantillas de colSimEst, en blanco y negro con contorno
+> // blanco) y símbolos creados en scrSimbolos ("s|forma|letra|color de letra|marca").
+> StartsWith(tp, "s|e:"),
+> With({ zd: LookUp(colSimEst, CodE = tp, Dib), zm: Min(s, sh) }, With({ zp: Max(Min(1, zm * 8 / 100), Round(zm / 25, 0)), zn: Max(Min(1, zm * 5 / 100), Round(zm / 25, 0)
+> "<g transform='translate(" & Text(Round(x1 - s / 2, 0) + s / 2, "0.0", "en-US") & "," & Text(Round(y1 - sh / 2, 0) + sh / 2, "0.0", "en-US") & ") rotate(" & rot & ") sc
+> "<g fill='#FFFFFF' stroke='#FFFFFF' stroke-width='" & Text(zw + zu, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#FFFFFF"), "{t}", Text(zu, "0.
+> "<g fill='#FFFFFF' stroke='#000000' stroke-width='" & Text(zw, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#000000"), "{t}", "0"), "{n}", Text
+> )))),
+< // Símbolos creados en scrSimbolos (código "s|forma|letra|color de letra|marca").
+> // Símbolos estándar ("s|e:clave||#000000|e", plantillas de colSimEst, en blanco y negro con contorno
+> // blanco) y símbolos creados en scrSimbolos ("s|forma|letra|color de letra|marca").
+> StartsWith(cod, "s|e:"),
+> With({ zd: LookUp(colSimEst, CodE = cod, Dib), zm: Min(h * 2, h * 2) }, With({ zp: Max(Min(1, zm * 8 / 100), Round(zm / 25, 0)), zn: Max(Min(1, zm * 5 / 100), Round(zm 
+> "<g transform='translate(" & Text(Round(icx - h * 2 / 2, 0) + h * 2 / 2, "0.0", "en-US") & "," & Text(Round(iy - h * 2 / 2, 0) + h * 2 / 2, "0.0", "en-US") & ") rotate(
+> "<g fill='#FFFFFF' stroke='#FFFFFF' stroke-width='" & Text(zw + zu, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#FFFFFF"), "{t}", Text(zu, "0.
+> "<g fill='#FFFFFF' stroke='#000000' stroke-width='" & Text(zw, "0.0", "en-US") & "'>" & Substitute(Substitute(Substitute(zd, "{k}", "#000000"), "{t}", "0"), "{n}", Text
+> )))),

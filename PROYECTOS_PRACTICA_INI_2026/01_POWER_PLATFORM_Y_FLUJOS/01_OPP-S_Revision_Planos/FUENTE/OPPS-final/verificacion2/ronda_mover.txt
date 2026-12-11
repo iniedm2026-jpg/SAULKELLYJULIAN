@@ -1,0 +1,184 @@
+﻿== Controles solo en A: []
+== Controles solo en B: ['lblAyudaMover_mv']
+
+######## btnCelda_mv3.OnSelect
+--- 
++++ 
+@@ -84,21 +84,62 @@
+         With(
+             {
+-                // b) Forma bajo el toque: la ÚLTIMA de colFormas que contiene el punto
+-                //    (es la que se dibuja encima). Tolerancia: media celda.
+-                toque: Last(
+-                    Filter(
+-                        colFormas,
+-                        If(
+-                            ThisRecord.Tipo in cajas,
+-                            px >= Min(ThisRecord.X, ThisRecord.X + ThisRecord.W) - tol &&
+-                            px <= Max(ThisRecord.X, ThisRecord.X + ThisRecord.W) + tol &&
+-                            py >= Min(ThisRecord.Y, ThisRecord.Y + ThisRecord.H) - tol &&
+-                            py <= Max(ThisRecord.Y, ThisRecord.Y + ThisRecord.H) + tol,
+-                            ThisRecord.Tipo in ["text", "number"],
+-                            Abs(ThisRecord.X - px) <= ThisRecord.Tam + tol &&
+-                            Abs(ThisRecord.Y - py) <= ThisRecord.Tam / 2 + tol,
+-                            // Símbolos: X, Y = centro; W x H = tamaño.
+-                            Abs(ThisRecord.X - px) <= Abs(ThisRecord.W) / 2 + tol &&
+-                            Abs(ThisRecord.Y - py) <= Abs(ThisRecord.H) / 2 + tol
++                // b) Forma bajo el toque. Tolerancia: media celda.
++                toque: With(
++                    {
++                        // 1) Símbolos, textos y números (se ven rellenos) tienen prioridad: la ÚLTIMA
++                        //    de colFormas que contiene el punto es la que se dibuja encima.
++                        s: Last(
++                            Filter(
++                                colFormas,
++                                !(ThisRecord.Tipo in cajas) &&
++                                If(
++                                    ThisRecord.Tipo in ["text", "number"],
++                                    Abs(ThisRecord.X - px) <= ThisRecord.Tam + tol &&
++                                    Abs(ThisRecord.Y - py) <= ThisRecord.Tam / 2 + tol,
++                                    // Símbolos: X, Y = centro; W x H = tamaño.
++                                    Abs(ThisRecord.X - px) <= Abs(ThisRecord.W) / 2 + tol &&
++                                    Abs(ThisRecord.Y - py) <= Abs(ThisRecord.H) / 2 + tol
++                                )
++                            )
++                        )
++                    },
++                    If(
++                        !IsBlank(s),
++                        s,
++                        // 2) Rectángulo y elipse son huecos y línea/flecha es un segmento: solo cuenta
++                        //    un toque cerca del trazo, no el interior de la caja.
++                        Last(
++                            Filter(
++                                colFormas,
++                                ThisRecord.Tipo in cajas &&
++                                With(
++                                    {
++                                        fx: ThisRecord.X, fy: ThisRecord.Y,
++                                        fw: ThisRecord.W, fh: ThisRecord.H,
++                                        ft: ThisRecord.Tipo,
++                                        m: tol + ThisRecord.Grosor / 2
++                                    },
++                                    Switch(
++                                        ft,
++                                        "rect",
++                                        px >= Min(fx, fx + fw) - m && px <= Max(fx, fx + fw) + m &&
++                                        py >= Min(fy, fy + fh) - m && py <= Max(fy, fy + fh) + m &&
++                                        !(px > Min(fx, fx + fw) + m && px < Max(fx, fx + fw) - m &&
++                                          py > Min(fy, fy + fh) + m && py < Max(fy, fy + fh) - m),
++                                        "ellipse",
++                                        Abs(
++                                            Sqrt(
++                                                Power((px - fx - fw / 2) / Max(Abs(fw) / 2, 1), 2) +
++                                                Power((py - fy - fh / 2) / Max(Abs(fh) / 2, 1), 2)
++                                            ) - 1
++                                        ) * Max(Min(Abs(fw), Abs(fh)) / 2, 1) <= m,
++                                        // Línea y flecha: distancia del punto al segmento.
++                                        With(
++                                            { t: Max(0, Min(1, ((px - fx) * fw + (py - fy) * fh) / Max(fw * fw + fh * fh, 1))) },
++                                            Sqrt(Power(px - fx - t * fw, 2) + Power(py - fy - t * fh, 2)) <= m
++                                        )
++                                    )
++                                )
++                            )
+                         )
+                     )
+
+######## galSimbolos_mv3.OnSelect
+--- 
++++ 
+@@ -18,4 +18,22 @@
+     )
+ );
++// Si se viene del lápiz, la tinta sin fijar se fija ahora con la vista actual: si quedara
++// pendiente, un zoom posterior la desplazaría al fijarla con otra vista.
++If(
++    gblHerramienta = "pen",
++    Collect(
++        colTrazos,
++        {
++            Id: CountRows(colTrazos) + 1,
++            Uri: With(
++                { j: JSON(penTrazos_mv3.Image, JSONFormat.IncludeBinaryData) },
++                Mid(j, 2, Len(j) - 2)
++            ),
++            RX: gblVisX, RY: gblVisY,
++            RW: gblVisW, RH: gblVisH
++        }
++    );
++    Reset(penTrazos_mv3)
++);
+ Set(gblHerramienta, ThisItem.Cod);
+ Set(gblSimNombre, ThisItem.Nom);
+
+######## lblAyudaMover_mv.AutoHeight
+  (nuevo)
+=true
+
+######## lblAyudaMover_mv.Color
+  (nuevo)
+=RGBA(0, 62, 108, 1)
+
+######## lblAyudaMover_mv.Fill
+  (nuevo)
+=RGBA(232, 244, 252, 1)
+
+######## lblAyudaMover_mv.FillPortions
+  (nuevo)
+=0
+
+######## lblAyudaMover_mv.Font
+  (nuevo)
+=Font.'Segoe UI'
+
+######## lblAyudaMover_mv.PaddingBottom
+  (nuevo)
+=6
+
+######## lblAyudaMover_mv.PaddingLeft
+  (nuevo)
+=8
+
+######## lblAyudaMover_mv.PaddingRight
+  (nuevo)
+=8
+
+######## lblAyudaMover_mv.PaddingTop
+  (nuevo)
+=6
+
+######## lblAyudaMover_mv.Size
+  (nuevo)
+=10
+
+######## lblAyudaMover_mv.Text
+  (nuevo)
+=gblEstado
+
+######## lblAyudaMover_mv.Visible
+  (nuevo)
+=gblHerramienta = "mover"
+
+######## lblZoomAyuda_mv3.Text
+--- 
++++ 
+@@ -1,6 +1,3 @@
+ =If(
+-    // Con Mover se muestran sus indicaciones y el resultado de cada toque.
+-    gblHerramienta = "mover",
+-    gblEstado,
+     gblZoom > 1,
+     "Vista ampliada: solo cambia lo que ves; la imagen guardada no se modifica.",
+
+######## scrEditorImagenMover.OnVisible
+--- 
++++ 
+@@ -15,4 +15,7 @@
+     Set(gblHerramienta, "mover");
+     Set(gblHayP1, false);
++    // El lápiz de esta copia conserva su dibujo entre visitas: se limpia al entrar
++    // (la tinta del editor normal ya se fijó antes de abrir la copia).
++    Reset(penTrazos_mv3);
+     Set(
+         gblEstado,

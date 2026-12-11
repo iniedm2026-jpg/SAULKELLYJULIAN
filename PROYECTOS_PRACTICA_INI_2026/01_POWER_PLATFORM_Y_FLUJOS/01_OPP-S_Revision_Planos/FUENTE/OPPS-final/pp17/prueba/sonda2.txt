@@ -1,0 +1,8 @@
+Value(First(MatchAll("1.5", "[0-9.]+")).FullMatch, "en-US")
+Coalesce(Value(First(MatchAll("1.5", "[0-9.]+")).FullMatch, "en-US"), 0)
+Coalesce(Value("1.5", "en-US"), 0)
+Coalesce(Value(Blank(), "en-US"), 0)
+First(MatchAll("1.5", "[0-9.]+")).FullMatch
+With({r: {AX: "1.5"}}, Value(First(MatchAll(r.AX, "[0-9.]+")).FullMatch, "en-US"))
+With({r: {AX: "1.5"}}, Coalesce(Value(First(MatchAll(r.AX, "[0-9.]+")).FullMatch, "en-US"), 0))
+Coalesce(1.5, 0)

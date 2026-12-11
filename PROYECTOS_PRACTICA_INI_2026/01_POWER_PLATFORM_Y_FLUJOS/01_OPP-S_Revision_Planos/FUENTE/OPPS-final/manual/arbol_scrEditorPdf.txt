@@ -1,0 +1,31 @@
+== scrEditorPdf
+  ctnRaizPdf_3 [GroupContainer@1.5.0] 
+    HeaderContainerPdf_3 [GroupContainer@1.5.0] 
+      HeaderPdf_3 [Header@0.0.44] 
+    ctnCuerpoPdf_3 [GroupContainer@1.5.0] 
+      ctnLienzoWrapPdf_3 [GroupContainer@1.5.0] 
+        ctnNavPag_3 [GroupContainer@1.5.0] 
+          btnPagAnt_3 [Classic/Button@2.2.0] Text: ="< pág Anterior" | OnSelect: =Set( pagPdf, Max(PdfViewer_3.CurrentPage - 1, 1) )
+          ctnBuscadorPag_3 [GroupContainer@1.5.0] 
+            Label9 [Label@2.5.1] Text: ="Búsqueda mediante texto."
+            txtBuscarTexto_3 [Classic/TextInput@2.3.2] HintText: ="Búsqueda por texto."
+            Icon4 [Classic/Icon@2.5.0] OnSelect: =Set(FindPrev,false); Set(FindPrev,true); | Icon: =Icon.ChevronUp
+            Icon5 [Classic/Icon@2.5.0] OnSelect: =Set(FindNext,false); Set(FindNext,true); | Icon: =Icon.ChevronDown
+            lblPrefijoPag_3 [Label@2.5.1] Text: ="Página "
+            txtBuscarPag_3 [Classic/TextInput@2.3.2] Tooltip: ="Escribe la página y presiona Enter"
+            lblSufijoPag_3 [Label@2.5.1] Text: =" de " & gblPdfPaginas
+            Container5 [GroupContainer@1.5.0] 
+              Icon3 [Classic/Icon@2.5.0] OnSelect: =Set(pdfZoom,pdfZoom+10) | Icon: =Icon.ZoomIn
+              Icon1 [Classic/Icon@2.5.0] OnSelect: =Set(pdfZoom,pdfZoom-10) | Icon: =Icon.ZoomOut
+              Label8 [Label@2.5.1] Text: ="Zoom"
+          btnPagSig_3 [Classic/Button@2.2.0] Text: ="Siguiente pág >" | OnSelect: =Set( pagPdf, Min(PdfViewer_3.CurrentPage + 1, Max(gblPdfPaginas, 1)) )
+        ctnEspacioLienzo_3 [GroupContainer@1.5.0] 
+          lblSinPdf_3 [Label@2.5.1] Text: ="Cargando documento PDF. Por favor, permanezca en esta pantalla mientras finaliza el proceso." | Visible: =IsBlank(gblPdfDoc)
+        ctnAccionesPdf_3 [GroupContainer@1.5.0] 
+          btnInicioPdf_3 [Classic/Button@2.2.0] Text: ="< Pantalla de Inicio" | OnSelect: =Navigate(scrInicio,ScreenTransition.Fade); Set(varEditarRechazado,false); Set(gblPdfDoc,Blank()); Set(pdfZoom,0); Refresh(OPPSproyectos); Reset(Gallery5); Rese…
+          btnEditarPagina_3 [Classic/Button@2.2.0] Text: ="Editar esta página (" & If(PdfViewer_3.CurrentPage= 0,1,PdfViewer_3.CurrentPage) & ")" | OnSelect: =Set(gblPdfIdEdit, LabelIdentifier.Text); Set(InicioTimerEdicionGuardado,true); Set(gblPdfPagEdit, If(PdfViewer_3.CurrentPage= 0,1,PdfViewer_3.CurrentPage)); Se… | Tooltip: ="Abre la página actual en el editor de anotaciones"
+  PdfViewer_3 [PDFViewer@2.5.0] Visible: =!IsBlank(gblPdfDoc)
+  Timer6 [Timer@2.1.0] Visible: =false
+  Label5 [Label@2.5.1] Text: =varDisplayNamePDF | Visible: =false
+  LabelIdentifier [Label@2.5.1] Text: =varIdGetPDF | Visible: =false
+  Timer2 [Timer@2.1.0] Visible: =false

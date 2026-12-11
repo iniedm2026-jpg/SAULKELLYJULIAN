@@ -1,0 +1,13 @@
+﻿== Controles solo en A: []
+== Controles solo en B: []
+
+######## Gallery2.Items
+--- 
++++ 
+@@ -31,5 +31,5 @@
+     // (Dias_Faltantes es texto: al ordenarlo, "9" quedaba después de "52").
+     If(Estado.Value = "Completado", 1000000, 0) +
+-    Coalesce(DateDiff(Date(2000, 1, 1), Fecha_vencimiento, TimeUnit.Days), 999999),
++    If(IsBlank(Fecha_vencimiento), 999999, DateDiff(Date(2000, 1, 1), Fecha_vencimiento, TimeUnit.Days)),
+     SortOrder.Ascending
+ )

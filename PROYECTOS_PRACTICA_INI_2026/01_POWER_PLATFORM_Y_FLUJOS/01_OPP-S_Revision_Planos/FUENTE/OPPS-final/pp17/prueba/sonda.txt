@@ -1,0 +1,10 @@
+Concat(MatchAll("<rect x=""1"" y='2'/>", "(?<a>[A-Za-z_:][A-Za-z0-9_:.\-]*)\s*=\s*(""(?<v>[^""]*)""|'(?<w>[^']*)')"), a & "=" & Coalesce(v, w) & ";")
+Match("</tspan >", "^<(?<c>\/?)(?<n>[A-Za-z][A-Za-z0-9:._\-]*)").n & "|" & Match("</tspan >", "^<(?<c>\/?)(?<n>[A-Za-z][A-Za-z0-9:._\-]*)").c
+Value("1e-3", "en-US") & "|" & Value("-.5", "en-US") & "|" & Value("+2.5", "en-US") & "|" & Text(Round(-0.004, 2), "0.##", "en-US") & "|" & Text(12.5, "0.##", "en-US") & "|" & Text(-3, "0.##", "en-US")
+Concat(MatchAll("M1.5.5-2e-3,4", "[\-+]?[0-9.]+[eE][\-+]?[0-9]+|[\-+]?[0-9]+\.?[0-9]*|[\-+]?\.[0-9]+"), FullMatch, " ")
+CountRows(MatchAll("<a><b/>txt</a>", "<[^>]+>|[^<]+")) & "|" & Concat(MatchAll("<a><b/>txt</a>", "<[^>]+>|[^<]+"), FullMatch, "#")
+IsMatch("<defs id='x'>  <style>", "<defs[^>]*[^\/]>\s*<[^\/]", MatchOptions.Contains) & "|" & IsMatch("<defs id='x' />", "<defs[^>]*[^\/]>\s*<[^\/]", MatchOptions.Contains)
+Concat(MatchAll("translate(-10,-20) rotate(30 5 5)", "(?<f>matrix|translate|scale|rotate|skewX|skewY)\s*\((?<a>[^)]*)\)"), f & ":" & a, "|")
+Concat(MatchAll("M 29.6,30 A 9.6,9.6 0 0 1 20,39.6 9.6,9.6 0 0 1 10.4,30 Z", "[MmZzLlHhVvCcSsQqTtAa][^MmZzLlHhVvCcSsQqTtAa]*"), "[" & FullMatch & "]")
+Concat(MatchAll(" 9.6,9.6 0 0 1 20,39.6 1 1 0 011 5 5", "(?<rx>[\-+]?[0-9]+\.?[0-9]*|[\-+]?\.[0-9]+)[\s,]*(?<ry>[\-+]?[0-9]+\.?[0-9]*|[\-+]?\.[0-9]+)[\s,]*(?<ro>[\-+]?[0-9]+\.?[0-9]*|[\-+]?\.[0-9]+)[\s,]*(?<fa>[01])[\s,]*(?<fs>[01])[\s,]*(?<x>[\-+]?[0-9]+\.?[0-9]*|[\-+]?\.[0-9]+)[\s,]*(?<y>[\-+]?[0-9]+\.?[0-9]*|[\-+]?\.[0-9]+)"), rx & "/" & ry & "/" & ro & "/" & fa & fs & "/" & x & "," & y, " | ")
+Text(ParseJSON("""aá–b""")) & "|" & Find("B", "AB") & "|" & Mod(-7, 3)

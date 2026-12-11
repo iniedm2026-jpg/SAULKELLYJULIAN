@@ -1,0 +1,4 @@
+@colA=Table({a:1,b:"x"},{a:2,b:"y"})
+@colL=Table({a:1,b:"x"},{a:2,b:"y"})
+Collect(colA, Filter(Table({a:3},{a:1}), !(a in Filter(colL, true).a))); Concat(colA, a & b, ",")
+ClearCollect(colA, Filter(colL, a > 1)); Collect(colA, Filter(Table({a:3},{a:1}), !(a in Filter(colL, a > 1).a))); Concat(SortByColumns(colA, "a", SortOrder.Ascending), a & b, ",")

@@ -1,0 +1,124 @@
+== scrInicio
+  ctnRaizInicio_1 [GroupContainer@1.5.0] 
+    HeaderContainerInicio_1 [GroupContainer@1.5.0] 
+      HeaderInicio_1 [Header@0.0.44] 
+    ctnPieInicio_1 [GroupContainer@1.5.0] 
+      lblEstadoInicio_1 [Label@2.5.1] Text: =With( { // Vista Admin: el usuario es Admin y eligió una persona (o "(Todas las personas)") // en cmbPersonaAdminInicio. Para los demás usuarios siempre es fal…
+      btnActualizarInicio_1 [Classic/Button@2.2.0] Text: ="Actualizar biblioteca OPP-S" | OnSelect: =Refresh(OPPSproyectos); Refresh(OPPSencargados); Refresh(OPPScomentarios); Refresh(OPPScomentarios_1); Refresh(OPPSrepositorio); Reset(Gallery2); Reset(Gallery…
+      btnActualizarInicio_2 [Classic/Button@2.2.0] Text: ="Crear nuevo proyecto" | Visible: =If( varEsINI, true, IsBlank( LookUp( OPPSencargados, Email = Lower(User().Email) ) ) ) | OnSelect: =Refresh(OPPSproyectos); Set(crearOtraPlanta,false); Set(crearPlanta,true); Set(AgregarEncargado,false); Set(VerPlanta,false); Set(varProyectoApp,0); Navigate(s…
+      Combobox2 [ModernCombobox@1.1.2] Items: =Choices(OPPSproyectos.Estado) 
+      Combobox2_1 [ModernCombobox@1.1.2] Items: =ForAll( Sequence(25, 2026, 1), {Value: Text(Value)} )
+      Tutorial [Classic/Icon@2.5.0] Icon: =Icon.Information
+      cmbPersonaAdminInicio [ModernCombobox@1.1.2] Visible: =// Solo para usuarios con Seccion Admin en OPPSencargados. varEsAdmin | Items: =colPersonasAdmin
+    Container2 [GroupContainer@1.5.0] 
+      Container3 [GroupContainer@1.5.0] 
+        Gallery2 [Gallery@2.15.0] Items: =Sort( Filter( OPPSproyectos, If( varEsAdmin && !IsBlank(varPersonaAdmin.Correo), // Vista Admin (cmbPersonaAdminInicio): proyectos donde la persona elegida es …
+          Rectangle3 [Rectangle@2.3.0] Visible: =ThisItem.IsSelected | OnSelect: =Select(Parent)
+          ctnTarjetaInicio [GroupContainer@1.5.0] 
+            Container8 [GroupContainer@1.5.0] 
+              Image2 [Image@2.2.3] 
+              Button6 [Classic/Button@2.2.0] Text: ="Ver en Sharepoint" | OnSelect: =Launch("https://pancanal.sharepoint.com/sites/OPPS/Lists/OPPSproyectos1/DispForm.aspx?ID=" & ThisItem.ID)
+            ctnColProyectoInicio [GroupContainer@1.5.0] 
+              Title2 [Label@2.5.1] Text: =ThisItem.No | Tooltip: =ThisItem.No
+              lblTipoInicio [Label@2.5.1] Text: =Coalesce(ThisItem.ConceptualFinal.Value, "Sin tipo")
+              Subtitle3_1 [Label@2.5.1] Text: =Coalesce(ThisItem.Descripcion, "Sin descripción.") | Tooltip: =ThisItem.Descripcion
+              ctnAvisoInicio [GroupContainer@1.5.0] 
+                Image3 [Image@2.2.3] Visible: =IsBlank(ThisItem.Encargado_OPPS.Value) || CountRows(ThisItem.Comentarios) = 0 || ThisItem.ComentariosAprobadosRechazados.Value = "Rechazados" | Tooltip: =Label7.Text
+                Label7 [Label@2.5.1] Text: =Switch( true, IsBlank(ThisItem.Encargado_OPPS.Value), "Sin especialista OPP-S asignado.", ThisItem.ComentariosAprobadosRechazados.Value = "Rechazados", CountRo…
+            ctnColResponsablesInicio [GroupContainer@1.5.0] 
+              lblResponsablesTitInicio [Label@2.5.1] Text: ="RESPONSABLES"
+              Subtitle3_2 [Label@2.5.1] Text: ="Supervisor OPP-S" & Char(10) & Coalesce(ThisItem.'Supervisor_OPPS: Email'.Value, "No asignado")
+              Subtitle3_7 [Label@2.5.1] Text: ="Especialista OPP-S" & Char(10) & Coalesce(ThisItem.'Encargado_OPPS: Email'.Value, "No asignado")
+              Subtitle3_5 [Label@2.5.1] Text: ="Encargado INI" & Char(10) & Coalesce(ThisItem.'Encargado_INI: Email'.Value, "No asignado")
+            ctnColFechasInicio [GroupContainer@1.5.0] 
+              lblFechasTitInicio [Label@2.5.1] Text: ="FECHAS"
+              Subtitle3_11 [Label@2.5.1] Text: ="Recibido OPP-S: " & Coalesce(Text(ThisItem.Recibido_OPPS, "dd/mm/yyyy"), "—")
+              Subtitle3_12 [Label@2.5.1] Text: ="Devuelto a INI: " & Coalesce(Text(ThisItem.Devuelto_OPPS, "dd/mm/yyyy"), "—")
+              Subtitle3_13 [Label@2.5.1] Text: ="Vencimiento: " & Coalesce(Text(ThisItem.Fecha_vencimiento, "dd/mm/yyyy"), "—")
+              Subtitle3_14 [Label@2.5.1] Text: ="Creado: " & Text( DateAdd(ThisItem.Created, -5, TimeUnit.Hours), "dd/mm/yyyy hh:mm" )
+              Subtitle3_10 [Label@2.5.1] Text: ="Días faltantes: " & Coalesce(ThisItem.Dias_Faltantes, "—") | Visible: =ThisItem.Estado.Value <> "Completado"
+              Progress1_1 [ModernProgressBar@1.0.0] Visible: =ThisItem.Estado.Value <> "Completado"
+            ctnColEstadoInicio [GroupContainer@1.5.0] 
+              Subtitle3_3 [Label@2.5.1] Text: ="ESTADO"
+              Subtitle3_4 [Label@2.5.1] Text: =ThisItem.Estado.Value | Tooltip: =ThisItem.Estado.Value
+              ctnFilaAcciones1Inicio [GroupContainer@1.5.0] 
+                btnAccion1Inicio [Classic/Button@2.2.0] Text: =With( {codigo: First(Split(lblAccionesInicio.Text, "|")).Value}, Switch( codigo, "ASIGNAR", "Asignar especialista", "FINALIZAR", If( ThisItem.Estado.Value = "C… | Visible: =!IsBlank(First(Split(lblAccionesInicio.Text, "|")).Value) | OnSelect: =With( {codigo: First(Split(lblAccionesInicio.Text, "|")).Value}, Switch( codigo, "ASIGNAR", Reset(Gallery5_1); Set(varIDproySeleccionado, ThisItem.ID); Set(ver… | Tooltip: =If( Self.DisplayMode = DisplayMode.Disabled, "Debe subir al menos una revisión (.svg) antes de finalizar.", Self.Text )
+                btnAccion2Inicio [Classic/Button@2.2.0] Text: =Switch( Last(Split(lblAccionesInicio.Text, "|")).Value, "FINALIZAR", "Reenviar a aprobación", "COMENTARIOS", "Ver comentarios", "" ) | Visible: =!IsBlank(Last(Split(lblAccionesInicio.Text, "|")).Value) | OnSelect: =With( {codigo: Last(Split(lblAccionesInicio.Text, "|")).Value}, Switch( codigo, "FINALIZAR", Reset(Gallery5_1); Set(varIDproySeleccionado, ThisItem.ID); OPPSfi… | Tooltip: =If( Self.DisplayMode = DisplayMode.Disabled, "Debe subir al menos una revisión (.svg) antes de reenviar a aprobación.", Self.Text )
+                lblSinAccionInicio [Label@2.5.1] Text: ="Sin acciones pendientes para su unidad." | Visible: =!btnAccion1Inicio.Visible && !btnEliminarInicio.Visible
+                btnEliminarInicio [Classic/Button@2.2.0] Text: ="Eliminar proyecto" | Visible: =// Solo proyectos nuevos (sin especialista OPP-S ni comentarios), para su Encargado INI o un Admin. ThisItem.Estado.Value = "Pendiente por asignar especialista… | OnSelect: =// Proyecto nuevo: abre el cuadro de confirmación (ctnConfirmarEliminar); la eliminación se confirma allí. Set(varEliminarProy, {ID: ThisItem.ID, No: ThisItem.… | Tooltip: ="Eliminar este proyecto nuevo"
+              ctnFilaAcciones2Inicio [GroupContainer@1.5.0] 
+                btnAdjuntosInicio [Classic/Button@2.2.0] Text: =If( varUserUnidad = "OPPS" && ( ThisItem.Estado.Value = "En revisión" || ThisItem.Estado.Value = "Comentarios rechazados" ), "Editar adjuntos", "Ver adjuntos" … | OnSelect: =Set(varAttch, ThisItem.Attachments); Set(varIDproySeleccionado, ThisItem.ID); Set(varIdentifierProySeleccionado, ThisItem.Identifier); Set(verContainerAttchmen… | Tooltip: ="Ver los archivos asociados al proyecto"
+                btnTrazabilidadInicio [Classic/Button@2.2.0] Text: ="Ver trazabilidad" | OnSelect: =Set(varProyTraza, ThisItem); Navigate(scrTrazabilidad, ScreenTransition.None) | Tooltip: ="Ver el historial de cambios de estado del proyecto"
+          lblAccionesInicio [Label@2.5.1] Text: =With( { est: ThisItem.Estado.Value, hayCom: CountRows(ThisItem.Comentarios) > 0, conEsp: !IsBlank(ThisItem.Encargado_OPPS.Value), enAprob: ThisItem.Estado.Valu… | Visible: =false
+          Separator3 [Rectangle@2.3.0] 
+  Rectangle5_2 [Rectangle@2.3.0] Visible: =verContainerAttchments
+  RectangleComentarios [Rectangle@2.3.0] Visible: =verContainerComentarios
+  RectangleConfirmarFinalizar [Rectangle@2.3.0] Visible: =varFinalizarOPPS
+  Timer4 [Timer@2.1.0] Visible: =false
+  Rectangle5_3 [Rectangle@2.3.0] Visible: =verAgregarEncargado
+  ctnComentarios [GroupContainer@1.5.0] Visible: =verContainerComentarios && !varFinalizarOPPS
+    Container7_1 [GroupContainer@1.5.0] 
+      Gallery5_1 [Gallery@2.15.0] Items: =Filter( OPPSrepositorio, ProyID.Value = Text(varIDproySeleccionado) && !IsBlank(ComentariosImagen) )
+        Image4_1 [Image@2.2.3] OnSelect: =Select(Parent); Launch(ThisItem.'Link to item');
+        HtmlText1 [HtmlViewer@2.1.0] 
+        Rectangle4_1 [Rectangle@2.3.0] OnSelect: =Select(Parent)
+        Button2_6 [Classic/Button@2.2.0] Text: =If(varEditarRechazado=true && varProyEstado="Comentarios rechazados","Modificar","Ver") | OnSelect: =Set(varImgWithComentario,ThisItem.ID); If(varEditarRechazado=true && varProyEstado="Comentarios rechazados" , Set(verCtnReemplazo,true); Set(varIdentifierReemp…
+        Combobox3 [ModernCombobox@1.1.2] Items: =//Table( {Value: "Aprobar"}, {Value: "Rechazar"} ) Choices(OPPScomentarios.AprobadoRechazado)
+        Title4_3 [Label@2.5.1] Text: =ThisItem.'File name with extension' //ThisItem.'Full Path' | OnSelect: =Select(Parent)
+        Label14 [Label@2.5.1] Text: =If( varProyEstado in [ "Pendiente de aprobación posterior a rechazo", "Pendiente a aprobación posterior a rechazo", "Pendiente de nueva aprobación posterior a … | Visible: =//If(varUserUnidad="OPPS",true,false) true | OnSelect: =Select(Parent)
+        lblRevisionListo [Label@2.5.1] Text: =// Listo: ya aprobado en la revisión anterior, o evaluado ahora en el combo If( Coalesce( LookUp( OPPScomentarios_1, ID = ThisItem.ComentariosImagen.Id, Aproba… | Visible: =false
+      Label3_1 [Label@2.5.1] Text: ="Comentarios Adjuntos (" & CountRows( Filter( OPPSrepositorio, ProyID.Value = Text(varIDproySeleccionado) && !IsBlank(ComentariosImagen) ) ) & ")"
+      Icon7_1 [Classic/Icon@2.5.0] OnSelect: =Set(verContainerComentarios,false); Clear(colRevision); Clear(colImagenesAExportar); Set(varIDproySeleccionado,Blank()); Set(varLimpiarCombo,!varLimpiarCombo);… | Icon: =Icon.Cancel
+      Button3 [Classic/Button@2.2.0] Text: =If( CountRows(Gallery5_1.AllItems) > 0 && IsEmpty( Filter( Gallery5_1.AllItems As G, Coalesce(G.Combobox3.Selected.Value, "") <> "Aprobar" ) ), "Consolidar doc… | OnSelect: =If( !IsEmpty( Filter( Gallery5_1.AllItems As G, IsBlank(G.Combobox3.Selected.Value) ) ), Notify( "Seleccione Aprobar o Rechazar en todos los comentarios antes …
+      Label11 [Label@2.5.1] Text: =If( varUserUnidad = "INI" && varProyEstado in [ "Pendiente de aprobación posterior a rechazo", "Pendiente a aprobación posterior a rechazo", "Pendiente de nuev…
+  Container6 [GroupContainer@1.5.0] Visible: =verContainerAttchments
+    Container7 [GroupContainer@1.5.0] 
+      Label3 [Label@2.5.1] Text: ="Archivos Adjuntos (" & CountRows(Gallery5.AllItems) & ")"
+      Icon7 [Classic/Icon@2.5.0] OnSelect: =Set(verContainerAttchments,false); Set(varDisplayMode,Blank()); Set(varResetImage, false); | Icon: =Icon.Cancel
+      Combobox1 [ModernCombobox@1.1.2] Items: =["Imagen","PDF"]
+      Gallery5 [Gallery@2.15.0] Items: =Switch( Combobox1.Selected.Value, "Imagen", Filter( OPPSrepositorio, ProyID.Value = varIDproySeleccionado && ( editcreate = "editado" || editcreate = "create" …
+        Image4 [Image@2.2.3] OnSelect: =Select(Parent)
+        Title4 [Label@2.5.1] Text: =ThisItem.'File name with extension' | OnSelect: =Select(Parent)
+        Rectangle4 [Rectangle@2.3.0] OnSelect: =Select(Parent)
+        Button2 [Classic/Button@2.2.0] Text: ="Editar" | OnSelect: =Set(timerSCRInicio,false); If( Lower( Last( Split( ThisItem.'Full Path', "." ) ).Value ) in ["png", "jpg", "jpeg", "svg"], Set(InicioTimerEdicionGuardado, true… | Tooltip: =If( Self.DisplayMode = DisplayMode.Disabled, "No disponible: el proyecto está pendiente de aprobación por INI.", "Editar el archivo" )
+        Button2_1 [Classic/Button@2.2.0] Text: ="Ver" | OnSelect: =Launch(ThisItem.'Link to item'); //Set(gblBiblioId,Blank());
+        Title4_1 [Label@2.5.1] Text: = | OnSelect: =Select(Parent)
+  ctnEncargadoCrear_1 [GroupContainer@1.5.0] Visible: =verAgregarEncargado
+    Container4 [GroupContainer@1.5.0] 
+      Icon7_3 [Classic/Icon@2.5.0] OnSelect: =Set(verAgregarEncargado,false); | Icon: =Icon.Cancel
+      lblEncTitCrear_1 [Label@2.5.1] Text: ="Especialista encargado por parte de OPPS."
+      lblEncAyudaCrear_1 [Label@2.5.1] Text: ="¿Cuál es el usuario especialista encargado/responsable de la revisión de esta planta arquitectónica?."
+      cmbPersonaNueva_1 [Classic/ComboBox@2.4.0] Items: =AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), EspecialistaOPPS, First( Split(Lower(Mail), "@") ).Value ) | Tooltip: ="Directorio de Office 365"
+      cmbSeccionNueva_1 [Classic/ComboBox@2.4.0] Items: =Choices([@OPPSencargados].Seccion) | Tooltip: ="Sección a la que pertenece"
+      btnCrearEncargado_1 [Classic/Button@2.2.0] Text: ="Crear encargado" | OnSelect: =Set( varIDOPPSINIencargado, OPPScreateSupEncargados.Run( cmbPersonaNueva_1.Selected.Mail, Lower(User().Email) ).idopps ); Notify("Se ha añadido con éxito al es… | Tooltip: ="Añade la persona a la lista OPPSencargados"
+      lblEncResumenCrear_1 [Label@2.5.1] Text: ="Correo del colaborador elegido: " & Coalesce(Lower(cmbPersonaNueva_1.Selected.Mail), "ninguno") 
+  ctnConfirmarFinalizar [GroupContainer@1.5.0] Visible: =varFinalizarOPPS
+    Container9 [GroupContainer@1.5.0] 
+      HtmlText3 [HtmlViewer@2.1.0] 
+      lblInformeRevision [Label@2.5.1] Text: ="Informe de revisión (opcional):"
+      attInformeRevision [Attachments@2.3.0] Tooltip: ="Informe que acompaña a los comentarios de esta revisión (queda con cada comentario evaluado)."
+      Container10 [GroupContainer@1.5.0] 
+        Label12 [Label@2.5.1] Text: =If( varHayRechazo, "Notificar observaciones", "Consolidación y publicación automática de la documentación." ) 
+        Icon7_2 [Classic/Icon@2.5.0] OnSelect: =Set(varFinalizarOPPS,false); | Icon: =Icon.Cancel
+      Button3_1 [Classic/Button@2.2.0] Text: ="Enviar y guardar" | OnSelect: = Set(varErrorGuardado, false); IfError( ForAll( Filter(colImagenesAExportar, !IsBlank(IDComentario)) As Img, Patch( OPPScomentarios, LookUp(OPPScomentarios, ID…
+      RichTextEditor2 [RichTextEditor@2.7.1] Visible: =varHayRechazo && !IsEmpty(Gallery3.AllItems)
+      Gallery3 [Gallery@2.15.0] Visible: =varHayRechazo && !IsEmpty(Self.AllItems) | Items: =// Solo la siguiente rechazada que aún no tiene motivo FirstN( Filter( colImagenesAExportar, Estado = "Rechazar" && IsBlank(ComentarioRechazado) ), 1 )
+        Image6 [Image@2.2.3] OnSelect: =Select(Parent); Launch( "https://pancanal.sharepoint.com/sites/OPPS/" & ThisItem.RutaAbsoluta ) | Tooltip: ="Haga click para visualizar."
+        Title5 [Label@2.5.1] Text: =ThisItem.Nombre | OnSelect: =Select(Parent)
+      Button4 [Classic/Button@2.2.0] Text: =If( CountIf(colImagenesAExportar, Estado = "Rechazar" && IsBlank(ComentarioRechazado)) > 1, "Guardar y siguiente", "Guardar motivo" ) | Visible: =varHayRechazo && !IsEmpty(Gallery3.AllItems) | OnSelect: =// Guarda el motivo en la imagen que se está mostrando With( { actual: First( Filter( colImagenesAExportar, Estado = "Rechazar" && IsBlank(ComentarioRechazado)…
+      lblPendientesMotivo [Label@2.5.1] Text: =With( { total: CountIf(colImagenesAExportar, Estado = "Rechazar"), faltan: CountIf(colImagenesAExportar, Estado = "Rechazar" && IsBlank(ComentarioRechazado)) }… | Visible: =varHayRechazo
+      lblMotivosCompletos [Label@2.5.1] Text: ="Todas las imágenes rechazadas tienen su comentario de rechazo. Pulse Enviar y guardar para notificar." | Visible: =varHayRechazo && IsEmpty(Gallery3.AllItems)
+  ctnConfirmarReemplazo [GroupContainer@1.5.0] Visible: =verCtnReemplazo //true 
+    Container11 [GroupContainer@1.5.0] 
+      Icon7_4 [Classic/Icon@2.5.0] OnSelect: =Set(verCtnReemplazo,false); | Icon: =Icon.Cancel
+      Label13 [Label@2.5.1] Text: ="Reemplazo del adjunto seleccionado"
+      Button5 [Classic/Button@2.2.0] Text: ="Reemplazar" | Visible: =false //true | OnSelect: =RemoveIf( OPPScomentarios, ID = Value( LookUp( OPPSrepositorio, ID = varIDimgReemplazo, ComentariosImagen.Value ) ) ); RemoveIf( OPPSrepositorio, ID = varIDimg…
+      HtmlText2 [HtmlViewer@2.1.0] 
+      Button5_1 [Classic/Button@2.2.0] Text: ="Editar" | OnSelect: =Set(verCtnReemplazo,false);  Set(varEdición,true);  Set(InicioTimerEdicionGuardado, true);  Set(varTimerRecargarIMG, true); Navigate( scrEditorImagenFi…
+  RectangleConfirmarEliminar [Rectangle@2.3.0] Visible: =verCtnEliminar
+  ctnConfirmarEliminar [GroupContainer@1.5.0] Visible: =verCtnEliminar
+    lblTitEliminar [Label@2.5.1] Text: ="Eliminar proyecto"
+    icoCerrarEliminar [Classic/Icon@2.5.0] OnSelect: =Set(verCtnEliminar, false); Set(varEliminarProy, Blank()) | Icon: =Icon.Cancel | Tooltip: ="Cancelar"
+    lblMsgEliminar [Label@2.5.1] Text: ="¿Seguro que desea eliminar el proyecto " & First(Split(varEliminarProy.No, "_")).Value & If(IsBlank(varEliminarProy.Descripcion), "", " (" & varEliminarProy.D…
+    btnCancelarEliminar [Classic/Button@2.2.0] Text: ="Cancelar" | OnSelect: =Set(verCtnEliminar, false); Set(varEliminarProy, Blank())
+    btnConfirmarEliminar [Classic/Button@2.2.0] Text: =If(varEliminando, "Eliminando…", "Eliminar") | OnSelect: =// Proyecto nuevo: OPPSeliminarProyecto vuelve a revisar que siga nuevo y lo envía, con su carpeta del // repositorio, a la papelera de reciclaje. Set(varElimi…
