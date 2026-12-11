@@ -1,0 +1,17 @@
+Verificación del ZIP de entrega - 2026-11-26 (actualizada tras corregir la hélice y la altura de los escapes)
+Archivo: CERRO_PANDO_3D.zip (carpeta completa CERRO_PANDO_3D/, sin cachés __pycache__)
+1. zipfile.testzip(): sin errores (CRC correctos); sin entradas duplicadas.
+2. Extracción completa en una carpeta temporal distinta del proyecto: todos los archivos, ninguno vacío.
+3. .blend maestro: texturas y referencias empaquetadas, 0 rutas absolutas, 0 tipografías guardadas.
+4. Regeneración del modelo desde la copia extraída con
+   blender -b --factory-startup --python CERRO_PANDO_3D/Scripts/generar_cerro_pando.py -- --sin-lod
+   -> FIN OK; eslora 28.900 m, manga 13.4997 m sobre defensas, calado 6.18 m, puntal 5.17 m;
+   GLB y FBX reimportados con proa en +X; hélices de 2.800 m en la punta de pala.
+5. Modelo maestro frente a la versión anterior: 40 de 44 objetos idénticos vértice a vértice; cambian solo
+   las dos hélices (palas tipo Ka, D 2.800 m exacto) y las dos chimeneas (boca ~1 m más baja, según la foto
+   de la ficha ACP 2026 con cámara calibrada).
+6. STL de impresión (Export/Impresion_3D, 1:200, versión simplificada, con y sin nombre; los de Sin_nombre
+   también en OBJ), regenerados y releídos desde el archivo: un solo cuerpo, sin cavidades, cada arista en
+   exactamente dos triángulos con orientación coherente, sin triángulos degenerados (ver *_verificacion.json).
+7. Blender/Cerro_Pando_Master.stl (cm) y la exportación a escala real (Scripts/exportar_escala_real.py):
+   cotas medidas en Documentacion/verificacion_escala_real.json.
