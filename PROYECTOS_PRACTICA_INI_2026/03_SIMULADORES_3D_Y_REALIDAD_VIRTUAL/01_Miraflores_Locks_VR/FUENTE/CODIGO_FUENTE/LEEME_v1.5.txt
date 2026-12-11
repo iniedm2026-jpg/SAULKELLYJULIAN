@@ -1,0 +1,64 @@
+MIRAFLORES LOCKS SIMULATOR · Versión 1.5
+=========================================
+
+CÓMO ABRIRLA (WINDOWS 10/11)
+  1. Extraiga el ZIP en cualquier carpeta.
+  2. Haga doble clic en INICIAR_MIRAFLORES_LOCKS.bat (abre MIRAFLORES_LOCKS.html en Edge o Chrome).
+     Si no abre, arrastre MIRAFLORES_LOCKS.html a una ventana de Edge o Chrome.
+  - No necesita instalación, servidor ni Internet. Requisitos: Edge o Chrome actualizados y una tarjeta gráfica con
+    WebGL 2.
+  - La resolución y la calidad gráfica son las mismas de la 5.0: no se redujo nada (ver Documentacion\PRUEBAS_v1_5.md).
+
+NOVEDADES DE LA 1.5 (detalle, medidas y fuentes en CAMBIOS_v1.5.md)
+  - Puente de las Américas corregido:
+      * eje real sobre el canal;
+      * arco de celosía profunda por encima del tablero, con péndolas;
+      * "rodillas" sobre pilas de concreto, brazos de anclaje y accesos en celosía;
+      * acero gris oscuro, como en la foto de referencia.
+  - Esclusas de Miraflores, centro:
+      * la caseta de control está 10 m más al norte (su alero norte junto a las bisagras de M1, como en el satélite);
+      * el muro central junto a la caseta tiene las tapas de registro, gabinetes, equipos bajos y manchas del concreto
+        ubicados según la imagen satelital.
+  - Accesos PE-3 (muro este) y PC-4 (muro central) a las galerías de servicio, caminables:
+      * casetas de escalera blancas y azules con losa de borde amarillo;
+      * escalera con pasamanos amarillo;
+      * vestíbulo con puerta de malla y letreros;
+      * galería con tuberías, bandeja de cables, fluorescentes y nichos con maquinaria.
+    Cómo llegar: PE-3 está en el muro lateral este, frente al Centro de Visitantes, unos 30 m al norte de la caseta de
+    control. PC-4 está en el muro central, a unos 15 m al norte de la caseta. Baje la escalera caminando (W) y cruce la
+    puerta de malla del vestíbulo. Los tramos modelados terminan en puertas de malla cerradas.
+
+CONTROLES (sin cambios)
+  WASD moverse · Shift correr · Espacio saltar · C cámara (1.ª / 3.ª persona) · F cámara libre · R punto seguro
+  E interactuar · G compuertas · V vista aérea · M mapa completo · N orientación del minimapa · H ocultar interfaz
+
+PRUEBAS (node 18+; abren Edge sin ventana)
+  node pruebas\prueba_galerias.mjs MIRAFLORES_LOCKS.html          -> NUEVA: recorrido por PE-3 y PC-4 (20/60/144 FPS)
+  node pruebas\prueba_e2e.mjs                                      -> funcional completa
+  node pruebas\prueba_inicio.mjs 1920 1080 Capturas_v1.5\inicio    -> carga, menú y transiciones
+  node pruebas\prueba_fisica.mjs MIRAFLORES_LOCKS.html             -> física del personaje
+  node pruebas\prueba_vida.mjs MIRAFLORES_LOCKS.html 10            -> simulación autónoma
+  node pruebas\prueba_audio.mjs MIRAFLORES_LOCKS.html              -> sonido
+  node pruebas\prueba_naturaleza.mjs MIRAFLORES_LOCKS.html         -> rocas y árboles
+  node pruebas\prueba_resoluciones.mjs MIRAFLORES_LOCKS.html Capturas_v1.5\resoluciones   -> interfaz en 4 resoluciones
+  node pruebas\diagnostico.mjs MIRAFLORES_LOCKS.html salida.json   -> diagnóstico de todo el mapa
+  Resultados de esta entrega: Documentacion\pruebas_v1_5\ y Documentacion\PRUEBAS_v1_5.md
+  node herramientas\construir.mjs                                  -> vuelve a compilar MIRAFLORES_LOCKS.html
+
+DOCUMENTOS
+  CAMBIOS_v1.5.md                      cambios, causas, mediciones, soluciones y limitaciones
+  Documentacion\PRUEBAS_v1_5.md        las 14 pruebas obligatorias (PASS / FAIL / NO EJECUTADA) y la batería completa
+  Documentacion\BITACORA_v1_5.md       bitácora
+  Capturas_v1.5\                       láminas: puente, muro central, accesos y galerías; capturas de pruebas
+
+VERSIONES ANTERIORES
+  La 5.0 sigue intacta en ..\MIRAFLORES_JUEGO_V5.0 y en ..\MIRAFLORES_LOCKS_SIMULATOR_V5_0.zip.
+  Esta carpeta tiene historial git; la etiqueta base-v5.0 marca el punto de partida.
+
+ATRIBUCIONES Y AVISOS
+  Calles, edificios, agua y costa: © OpenStreetMap contributors (ODbL 1.0).
+  Relieve: AWS Terrain Tiles (SRTM, GEBCO y otras fuentes abiertas).
+  Las imágenes, fotos 360 y el video del paquete del usuario se usaron solo como guía; no se incluyen en el juego.
+  Las galerías y sus letreros son una ambientación: no reproducen numeración de equipos, teléfonos, procedimientos ni
+  planos técnicos reales. Buques, remolcadores, nombres y distintivos del personal son ficticios.
+  Las operaciones son una demostración visual, no procedimientos reales del Canal.

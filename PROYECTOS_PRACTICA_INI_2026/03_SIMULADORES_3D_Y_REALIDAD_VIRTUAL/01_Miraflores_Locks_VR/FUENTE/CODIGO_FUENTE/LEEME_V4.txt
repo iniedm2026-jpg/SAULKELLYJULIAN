@@ -1,0 +1,72 @@
+MIRAFLORES LOCKS · Simulador Interactivo 3D | Canal de Panamá · Versión 4.1
+=============================================================================
+
+NOVEDADES DE LA 4.1 (pantalla de carga y menú)
+  - Pantalla de carga y menú principal implementados a partir de las dos imágenes aprobadas.
+  - La barra de carga muestra el avance real de cada fase.
+  - El menú se muestra sobre el escenario 3D en vivo.
+  - Al elegir una opción, la misma cámara viaja sin cortes hasta el recorrido o el modo elegido.
+  Detalle en CAMBIOS_V4_1.md y pruebas en Documentacion\PRUEBAS_V4_1.md.
+  Teclado en el menú: flechas o W/S para elegir, Enter o Espacio para aceptar.
+  La versión 4.0 sigue completa en ..\MIRAFLORES_JUEGO_V4.zip.
+  Las capas de las imágenes aprobadas se regeneran con python herramientas\preparar_interfaz.py.
+  La prueba de la carga, el menú y las transiciones se ejecuta con node pruebas\prueba_inicio.mjs.
+
+QUÉ ES LA V4
+  La V3 con la geografía corregida: se comparó por sectores con la imagen satelital del 2025-06-30, que es la más
+  reciente disponible (Esri Wayback no tiene ninguna posterior), con OpenStreetMap y con documentos técnicos.
+  Principales correcciones:
+    - Vertedero con la orientación real (en la V3 estaba espejado) y su sección real según USACE (1965):
+      cimacio, 8 vanos de 45 pies y compuertas de izaje vertical. Poza de disipación con su forma real.
+    - Viaducto del antiguo Puente Giratorio de Miraflores (el cruce curvo al sur, junto a las esclusas
+      inferiores). El tramo giratorio sobre las esclusas se desmanteló desde 2018 y no se dibuja.
+    - Puentes de calle con estructura real (tablero, pretiles, pilas), por los que se puede caminar.
+    - Calle del dique de Cocolí, lagunas del humedal oeste, patios de grava, techos rojos al sureste y
+      fachadas a escala.
+  La calidad gráfica, las compuertas, las locomotoras y los tránsitos son los de la V3.
+  Detalle de cada diferencia y su fuente en CAMBIOS_V4.md. La V3 sigue intacta en ..\MIRAFLORES_JUEGO_V3.
+
+CÓMO ABRIRLA (WINDOWS 10/11)
+  1. Extraiga el ZIP en cualquier carpeta.
+  2. Haga doble clic en INICIAR_MIRAFLORES_LOCKS.bat. Se abre MIRAFLORES_LOCKS.html en Microsoft Edge o Google Chrome.
+     Si el .bat no abre nada, arrastre MIRAFLORES_LOCKS.html a una ventana de Edge o Chrome.
+  - No necesita instalación, servidor ni Internet. El HTML es autocontenido (1,0 MB).
+  - Requisitos reales: Edge o Chrome actualizados y una tarjeta gráfica con WebGL 2.
+  - Medido en este PC (Quadro RTX 4000, Core i7-9700): de 144 a 457 FPS sin límite de cuadros y 60 FPS estables con
+    sincronización vertical, en los 4 niveles de calidad (Documentacion\RENDIMIENTO_V4.md). No se probó en otros
+    equipos. En gráficos integrados use la calidad Media o Baja.
+  - La carga tarda unos 10 s. F11: pantalla completa. Esc: menú de pausa.
+
+NOVEDADES AL JUGAR
+  - Vistas de referencia (menú): se agregan "Vertedero desde la poza de disipación" y "Viaducto del antiguo puente
+    giratorio". La "Planta cenital" sirve para comparar con el satélite.
+  - El recorrido guiado pasa por el viaducto.
+  - Se puede caminar sobre el viaducto y los puentes. Tecla E en el mirador del Centro de Visitantes, como antes.
+
+VALIDACIÓN (en esta carpeta, con Node.js 18 o superior)
+  npm run build                                   -> regenera MIRAFLORES_LOCKS.html
+  npm test                                        -> prueba funcional completa (Documentacion\RESULTADOS_PRUEBAS.txt)
+  node pruebas\cenital_sectores.mjs MIRAFLORES_LOCKS.html Capturas_V4\sectores\v4 v4
+                                                  -> vistas cenitales por sector (pruebas\sectores.json)
+  python herramientas\comparar_planta.py --sat <carpeta_satelite> --juego Capturas_V4\sectores\v4 --sufijo v4
+         --marcas herramientas\marcas_v4.json --salida Capturas_V4\comparacion
+                                                  -> láminas satélite / juego / mezcla / bordes
+                                                     (requiere los mosaicos satelitales de referencia, que no se distribuyen)
+  set ML_UNCAP=1 & node pruebas\rendimiento.mjs   -> FPS por calidad sin límite de 60 Hz
+  node pruebas\grabar_recorrido.mjs               -> graba el recorrido guiado (Capturas_V4\recorrido_V4.webm)
+
+DÓNDE ESTÁ CADA COSA
+  CAMBIOS_V4.md ..................... diferencias encontradas, correcciones, aproximaciones y pendientes
+  Documentacion\REFERENCIAS_V4.md ... fuentes con fechas de captura y de publicación, y fuentes no consultadas
+  Documentacion\PRUEBAS_V4.md ....... verificación final
+  Documentacion\RENDIMIENTO_V4.md ... mediciones de la V4 (y RENDIMIENTO_V3_misma_sesion.md para comparar)
+  Capturas_V4\comparacion\ .......... CMP_*: satélite vs. juego por sector · AD_*: V3 / V4 / satélite (P0 = planta completa)
+  Capturas_V4\antes_despues\ ........ LAMINA_*: V3 y V4 con la misma cámara en perspectiva
+  Capturas_V4\recorrido_V4.webm ..... recorrido guiado grabado (67 s)
+  Capturas_V4\e2e\ .................. capturas de la prueba automática
+
+ATRIBUCIONES
+  Calles, edificios, agua y puentes: © OpenStreetMap contributors (ODbL 1.0). Relieve: AWS Terrain Tiles.
+  Las láminas de comparación incluyen recortes de Esri World Imagery (Vantor/Maxar WorldView-2, 2025-06-30) solo
+  como referencia de medición; no las redistribuya.
+  Logotipo: Autoridad del Canal de Panamá, sin modificar. Demostración visual independiente de los sistemas reales del Canal.

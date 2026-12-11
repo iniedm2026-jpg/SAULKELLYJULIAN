@@ -1,0 +1,68 @@
+MIRAFLORES LOCKS SIMULATOR · Versión 4.3 (Miraflores viva · Cocolí con remolcadores · física real)
+====================================================================================================
+
+CÓMO ABRIRLA (WINDOWS 10/11)
+  1. Extraiga el ZIP en cualquier carpeta.
+  2. Haga doble clic en INICIAR_MIRAFLORES_LOCKS.bat (abre MIRAFLORES_LOCKS.html en Edge o Chrome).
+     Si no abre, arrastre MIRAFLORES_LOCKS.html a una ventana de Edge o Chrome.
+  - No necesita instalación, servidor ni Internet. Requisitos: Edge o Chrome actualizados y una tarjeta gráfica con
+    WebGL 2.
+  - Medido en este PC (Quadro RTX 4000):
+      * 60 FPS con sincronización vertical en los 4 niveles de calidad;
+      * sin límite de cuadros: 134-250 FPS según la vista y la calidad (Documentacion\RENDIMIENTO_V4_3.md).
+
+NOVEDADES DE LA 4.3 (detalle en CAMBIOS_V4_3.md)
+  - El canal funciona solo desde que carga el juego, mientras usted camina:
+      * Miraflores: dos vías con buques de varios tipos y 4 locomotoras por vía; compuertas y agua coordinadas;
+        buques en espera fondeados.
+      * Cocolí: neopanamax con dos remolcadores y compuertas rodantes; las tinas suben y bajan.
+      * Visitantes y personal (NPC).
+  - Compuertas:
+      * sin la rueda antigua: cilindro hidráulico con vástago y soporte sobre la hoja;
+      * pasarela con rampita amarilla sobre placas pintadas.
+  - Caseta de control: puertas en arco abiertas hacia el pasaje; escaleras azules en ambos extremos hasta el balcón,
+    que ahora es caminable.
+  - Mirador de anillos del Centro de Visitantes reconstruido según las fotos del 06-10-2026.
+  - Calles continuas e integradas al terreno.
+  - Árboles con detalle según la cámara (ya no hay «árboles-roca») y rocas con reglas de colocación.
+  - Física: las lomas, los muros y los árboles detienen al personaje; resbala en taludes y hay rescate automático.
+  - Sonido 3D por eventos, sin el pájaro repetitivo, con volumen por categoría.
+  - El menú ya no muestra «Vistas de referencia».
+
+CONTROLES NUEVOS
+  F  Cámara libre de inspección (independiente; el personaje no se mueve). F de nuevo vuelve al personaje.
+  R  Volver al último punto seguro.
+  G  Panel de compuertas. Por vía, «Tomar control manual» / «Volver a automático»; la otra vía y Cocolí siguen solas.
+  Menú > Tránsito de ejemplo: pide el siguiente tránsito de una vía y la cámara sigue a ese buque.
+  Configuración gráfica: volumen general y por categoría.
+
+PRUEBAS (node 18+; abren Edge sin ventana)
+  node pruebas\prueba_e2e.mjs                                    -> funcional completa (Documentacion\RESULTADOS_PRUEBAS.txt)
+  node pruebas\prueba_inicio.mjs 1920 1080 Capturas_V4_3\inicio  -> carga, menú y transiciones
+  node pruebas\prueba_fisica.mjs MIRAFLORES_LOCKS.html           -> muros, lomas, escaleras, rampita, 20/60/144 FPS
+  node pruebas\prueba_vida.mjs MIRAFLORES_LOCKS.html 45          -> simulación autónoma (45 min simulados)
+  node pruebas\prueba_audio.mjs MIRAFLORES_LOCKS.html            -> sin pájaro, atenuación y saturación
+  node pruebas\prueba_naturaleza.mjs MIRAFLORES_LOCKS.html       -> barrido de rocas y árboles
+  Resultados de esta entrega: Documentacion\pruebas_v4_3\ y Documentacion\PRUEBAS_V4_3.md
+
+DOCUMENTOS
+  CAMBIOS_V4_3.md                      cambios, fuentes y pendientes
+  Documentacion\PRUEBAS_V4_3.md        matriz de aceptación del paquete (UI-01 ... QA-02)
+  Documentacion\BITACORA_V4_3.md       bitácora (plantilla 11 del paquete)
+  Documentacion\REFERENCIAS_V4_3.md    referencias con fecha
+  Documentacion\audio_licenses.csv     procedencia y licencia de cada sonido
+  Documentacion\RENDIMIENTO_V4_3.md    rendimiento de la 4.3
+  Documentacion\RENDIMIENTO_V4_2_misma_sesion.md   rendimiento de la 4.2 medido en la misma sesión
+  Capturas_V4_3\antes_despues\         4.2 y 4.3 con la misma cámara, por hallazgo
+  Capturas_V4_3\foto_vs_juego\         fotos reales vs. juego
+  Capturas_V4_3\calles\                vistas cenitales de calles, antes y después
+
+VERSIONES ANTERIORES
+  La 4.2 sigue intacta en ..\MIRAFLORES_JUEGO_V4.2 y en ..\MIRAFLORES_LOCKS_SIMULATOR_V4.2.zip.
+  Esta carpeta tiene historial git con un commit por etapa; la etiqueta base-v4.2 marca el punto de partida.
+
+ATRIBUCIONES Y AVISOS
+  Calles, edificios y agua: © OpenStreetMap contributors (ODbL 1.0).
+  Las fotos del paquete del usuario se usaron solo para comparar; no se incluyen en el juego como texturas.
+  Los sonidos son síntesis original (recreaciones), no grabaciones del Canal.
+  Los buques y nombres son ficticios. Las operaciones son una demostración visual, no procedimientos reales del Canal.

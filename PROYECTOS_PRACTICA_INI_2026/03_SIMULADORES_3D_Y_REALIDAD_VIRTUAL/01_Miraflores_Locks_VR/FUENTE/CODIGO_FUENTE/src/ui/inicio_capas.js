@@ -1,0 +1,2 @@
+// Generado por herramientas/preparar_interfaz.py: tamaño de las imágenes aprobadas y cajas [x0, y0, x1, y1] de cada capa (px).
+export const CAPAS = {"carga": {"w": 1672, "h": 941, "capas": {"logo": [684, 66, 995, 248], "titulo": [416, 262, 1246, 338], "emblema": [447, 336, 1204, 386], "subtitulo": [505, 385, 1152, 421]}}, "menu": {"w": 1672, "h": 941, "capas": {"cabecera": [66, 22, 738, 270]}}};

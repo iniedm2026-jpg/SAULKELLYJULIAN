@@ -1,0 +1,56 @@
+MIRAFLORES LOCKS · Simulador Interactivo 3D | Canal de Panamá · Versión 2.0
+=============================================================================
+
+QUÉ ES LA V2
+  Es la misma V1 (mismo motor, materiales, agua, cielo, vegetación, menús, controles y cámaras) con las
+  cinco correcciones pedidas, compuertas mejoradas y detalles confirmados con las fotos reales del
+  2026-10-06. Detalle completo en CAMBIOS_V2.md.
+  La V1 sigue intacta en ..\MIRAFLORES_JUEGO_V1.
+
+CÓMO ABRIRLA EN WINDOWS 10/11
+  1. Doble clic en INICIAR_MIRAFLORES_LOCKS.bat (en esta carpeta, MIRAFLORES_JUEGO_V2).
+     Abre MIRAFLORES_LOCKS.html en Microsoft Edge (o Google Chrome) en una ventana de aplicación.
+  2. Si el .bat no abre nada: arrastre MIRAFLORES_LOCKS.html a una ventana de Edge o Chrome.
+  - No necesita instalación, servidor ni Internet. El HTML es autocontenido y se puede copiar a otro PC.
+  - La carga tarda unos 9-10 s, porque el mundo se genera al abrir.
+  - F11: pantalla completa. Esc: menú de pausa.
+  - Requisitos: Edge o Chrome actualizados y tarjeta gráfica con WebGL 2.
+
+MENÚ, CONTROLES, COMPUERTAS Y TRÁNSITO
+  Igual que en la V1 (ver LEEME.txt). Diferencias que se notan al jugar:
+  - Bordes de las cámaras: ya no hay barandal visible, como en las fotos reales. Una barrera invisible
+    en el canto evita caídas accidentales; sigue habiendo acceso a las pasarelas de las hojas cerradas.
+  - Hojas de compuerta: desde el coronamiento se baja a la pasarela por tres escalones (sin saltar).
+    La pasarela es gris, elevada sobre la bandeja de la hoja, con barandas amarillas a ambos lados.
+  - Caseta de control: se puede atravesar a pie por el pasaje de la vía central (entre sus dos arcos).
+  - Centro de Visitantes: tecla E en la entrada sur (planta baja) para subir a la terraza-mirador
+    superior, y E en la terraza para bajar. El recorrido guiado termina en esa terraza.
+
+RECONSTRUIR DESDE EL CÓDIGO (Node.js; ya está instalado en este PC)
+  Abrir una terminal en esta carpeta (MIRAFLORES_JUEGO_V2) y ejecutar:
+    npm ci                                (solo si falta node_modules; en este PC ya está copiado)
+    npm run build                         (o: node herramientas\construir.mjs) → regenera MIRAFLORES_LOCKS.html
+    npm test                              (o: node pruebas\prueba_e2e.mjs)     → prueba funcional completa
+                                           resultado en Documentacion\RESULTADOS_PRUEBAS.txt
+    node pruebas\comparar.mjs <HTML> <carpeta> <prefijo> [vistas]
+                                          → capturas desde los ángulos de las 5 capturas de errores
+                                            (vistas definidas en pruebas\vistas_errores.mjs)
+
+DÓNDE ESTÁ CADA COSA
+  MIRAFLORES_LOCKS.html ........... el juego V2 (único archivo necesario para jugar)
+  INICIAR_MIRAFLORES_LOCKS.bat .... iniciador para Windows
+  CAMBIOS_V2.md ................... qué se cambió, dónde y por qué; fotos usadas; estimaciones; pendientes
+  LEEME_V2.txt .................... este archivo
+  LEEME.txt ....................... instrucciones de la V1 (siguen válidas para menús y controles)
+  src\ ............................ código fuente modular (three.js 0.170 + esbuild 0.24)
+  herramientas\construir.mjs ...... compilador del HTML autocontenido
+  pruebas\ ........................ prueba e2e, comparador antes/después y capturas
+  Documentacion\ .................. RESULTADOS_PRUEBAS.txt (V2), PRUEBAS_V2.md (lista de verificación),
+                                    DIMENSIONES_Y_FUENTES.md (con anexo V2) e informe de la etapa 1
+  Capturas_V2\antes_despues\ ...... los 5 errores: V1 (antes) y V2 (después) desde el mismo ángulo
+  Capturas_V2\compuertas\ ......... compuertas cerradas y abiertas
+  Capturas_V2\fotos_comparables\ .. vistas de la V2 equivalentes a fotos reales
+  Capturas_V2\e2e\ ................ capturas tomadas durante la prueba automática
+  Capturas_V2\vistas_generales\ ... las mismas 17 vistas que se usaron para la V1 (Capturas\v1_*), ahora en V2
+  herramientas\lamina_antes_despues.py  une cada par antes/después en una lámina (Python con Pillow)
+  Capturas\ ....................... capturas de la V1 (referencia)

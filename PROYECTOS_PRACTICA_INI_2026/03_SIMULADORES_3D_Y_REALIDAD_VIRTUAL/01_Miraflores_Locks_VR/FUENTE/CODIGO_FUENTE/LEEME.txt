@@ -1,0 +1,87 @@
+NOTA V2: este es el LEEME de la V1 (solo se agregó esta nota). Para la V2 lea primero LEEME_V2.txt y CAMBIOS_V2.md.
+(En la V2 las hojas se cruzan bajando 3 escalones; los bordes de las cámaras ya no tienen barandal visible.)
+
+MIRAFLORES LOCKS · Simulador Interactivo 3D | Canal de Panamá · Versión 1.0 (Etapa 1)
+==================================================================================
+
+CÓMO ABRIRLO EN WINDOWS
+  Doble clic en INICIAR_MIRAFLORES_LOCKS.bat
+  (o arrastre MIRAFLORES_LOCKS.html a Microsoft Edge o Google Chrome).
+
+  - Es un único archivo HTML autocontenido: no necesita instalación, servidor ni Internet.
+    Se puede copiar solo a otro PC con Windows 10/11.
+  - El iniciador lo abre en una ventana de aplicación sin barras del navegador. F11: pantalla completa.
+  - La carga tarda unos 8-10 s: el mundo (texturas, terreno, vegetación) se genera al abrir.
+  - Requisitos: Edge o Chrome actualizados y una tarjeta gráfica con WebGL 2.
+    Probado con NVIDIA Quadro RTX 4000: 60 FPS en calidad Alto a 1600×900.
+
+MENÚ PRINCIPAL
+  Iniciar recorrido ........ Recorrido cinematográfico guiado con rótulos (Esc lo salta); termina a pie
+                             en el mirador del Centro de Visitantes.
+  Exploración libre ........ A pie, en tercera persona, sobre el muro este (C cambia a primera persona).
+  Vista aérea .............. Cámara libre para sobrevolar, girar y acercarse.
+  🚢 Tránsito de ejemplo ... Aparece un buque de demostración y cruza una vía (ver abajo).
+  Configuración gráfica .... Bajo / Medio / Alto / Ultra, resolución, sombras, reflejos, posproceso,
+                             vegetación, hora del día, campo de visión, FPS, volumen y pantalla completa.
+  Controles ................ Lista de teclas; cada acción se puede reasignar ("Cambiar").
+  Salir
+
+CONTROLES (personalizables en Controles)
+  W A S D ......... desplazarse            Ratón ........ mirar (haga clic en la escena para capturarlo)
+  Shift ........... movimiento rápido      Espacio ...... saltar / ascender en vuelo
+  Ctrl ............ descender en vuelo     F ............ activar o desactivar vuelo
+  C ............... primera / tercera persona
+  V ............... vista aérea            G ............ panel de compuertas
+  E ............... interactuar (compuertas, edificios, ascensor del Centro de Visitantes)
+  H ............... ocultar / mostrar la interfaz
+  Esc ............. menú de pausa
+  Vista aérea: arrastrar = girar · clic derecho = desplazar · rueda = acercar · WASD = mover ·
+               Espacio/Ctrl = subir/bajar · clic sobre un elemento = ficha de información.
+
+COMPUERTAS Y NIVELES (demostración visual segura, separada de cualquier sistema real)
+  - Seleccione una compuerta (E a pie, clic en vista aérea, o el panel G).
+  - "Abrir/Cerrar": las hojas giran sobre su quicio; la rueda maestra y la biela se mueven con ellas.
+  - Enclavamiento: solo abre si el agua está al mismo nivel a ambos lados.
+  - "Igualar": el agua pasa por las alcantarillas, por gravedad, hasta igualar los niveles
+    (el agua se agita durante el llenado). No se permiten operaciones que desborden una cámara.
+  - No opera una compuerta si hay una persona sobre su pasarela.
+  - Velocidad de la demostración: ×1 (tiempo real aprox.) a ×40. "Reiniciar operaciones" vuelve al inicio.
+  - Las hojas cerradas tienen pasarela: se puede cruzar la vía caminando sobre ellas
+    (desde el coronamiento se baja 1 m; para volver, saltar con Espacio).
+
+TRÁNSITO DE EJEMPLO
+  Elija la vía (Este u Oeste), el sentido (subida Pacífico→Lago o bajada Lago→Pacífico) y la cámara.
+  El buque (portacontenedores genérico tipo Panamax, 250 m) se aproxima, cuatro locomotoras lo remolcan
+  con cables, y las compuertas y niveles se coordinan por etapas, que se muestran en la barra inferior:
+  ⏸ Pausar / ▶ Continuar · ↺ Reiniciar · ■ Detener · 🎥 Seguir buque · velocidad.
+  Al terminar o al detenerlo, el buque desaparece y se restablece el escenario principal.
+
+CONTENIDO DE LA CARPETA
+  MIRAFLORES_LOCKS.html ............ el juego (único archivo necesario para jugar)
+  INICIAR_MIRAFLORES_LOCKS.bat ..... iniciador para Windows
+  LEEME.txt ........................ este archivo
+  src\ ............................. código fuente editable (módulos JavaScript, ver abajo)
+  herramientas\construir.mjs ....... genera MIRAFLORES_LOCKS.html a partir de src\
+  pruebas\ ......................... pruebas automáticas (navegador sin ventana) y capturas
+  Documentacion\ ................... informe de la etapa 1, dimensiones y fuentes, resultados de pruebas
+  Capturas\ ........................ imágenes de verificación
+  package.json / node_modules\ ..... dependencias de construcción (three.js 0.170, esbuild)
+
+MODIFICAR Y RECONSTRUIR (requiere Node.js, ya instalado en este PC)
+  cd MIRAFLORES_JUEGO_V1
+  npm install                    (solo la primera vez en otro PC)
+  node herramientas\construir.mjs            → regenera MIRAFLORES_LOCKS.html
+  node pruebas\prueba_e2e.mjs                → prueba funcional completa (Documentacion\RESULTADOS_PRUEBAS.txt)
+  node pruebas\capturas.mjs v1               → capturas en Capturas\
+
+  Dimensiones y posiciones: src\core\config.js (cada dato indica su fuente).
+  Estructura de src\:
+    core\     config (geometría), settings (calidad y teclas), input, events, noise
+    world\    terrain, locks (muros, nichos, vías, barandales), gates (hojas y maquinaria), water, sky,
+              buildings, roads, vegetation, locomotive, ship, textures, materials, geom
+    sim\      operations (niveles, enclavamientos), transit (tránsito de ejemplo), collision
+    player\   player (1ª/3ª persona, vuelo), character, cameras (aérea, recorridos)
+    render\   renderer (sombras, posproceso), audio (ambiente sintetizado)
+    ui\       interfaz en español y estilos
+
+Este simulador es una demostración visual. No representa procedimientos operativos reales del Canal.

@@ -1,0 +1,44 @@
+MIRAFLORES LOCKS SIMULATOR · Versión 4.2 (Miraflores · Cocolí · Corozal Oeste)
+================================================================================
+
+CÓMO ABRIRLA (WINDOWS 10/11)
+  1. Extraiga el ZIP en cualquier carpeta.
+  2. Haga doble clic en INICIAR_MIRAFLORES_LOCKS.bat (abre MIRAFLORES_LOCKS.html en Edge o Chrome).
+     Si no abre, arrastre MIRAFLORES_LOCKS.html a una ventana de Edge o Chrome.
+  - No necesita instalación, servidor ni Internet.
+  - Requisitos: Edge o Chrome actualizados y una tarjeta gráfica con WebGL 2.
+  - Medido en este PC (Quadro RTX 4000): 60 FPS estables con sincronización vertical en los 4 niveles de calidad.
+    No se probó en otros equipos.
+
+NOVEDADES DE LA 4.2 (detalle en CAMBIOS_V4_2.md)
+  - Cocolí: las tres cámaras con agua y muros, 8 compuertas rodantes con sus nichos y las 9 tinas de reutilización.
+    Sin locomotoras: funciona con remolcadores.
+  - Corozal Oeste: el Edificio 721 de la ACP, con la huella de OpenStreetMap y los techos que muestra el satélite,
+    y los edificios y calles de su entorno.
+  - Cauce al Pacífico: sus orillas siguen la imagen satelital. Antes, el agua cubría tierra firme al este.
+  - Miraflores:
+      * caseta de control y mulas corregidas según fotos de dominio público de 2025-2026;
+      * inventario de 25 estructuras con su estado de verificación (Documentacion\INVENTARIO_V4_2.md).
+
+HERRAMIENTAS NUEVAS
+  python herramientas\inventario.py          -> inventario de estructuras (Markdown y JSON)
+  python herramientas\comparar_foto.py <foto> <captura> <salida> [--antes captura] -> lámina foto vs. juego
+  node pruebas\capturar_vistas.mjs MIRAFLORES_LOCKS.html <carpeta> <prefijo> <vista...>
+      (vistas de pruebas\vistas_v42.mjs; por ejemplo caseta_foto2026, cocoli_aerea, corozal_721)
+
+DOCUMENTOS
+  CAMBIOS_V4_2.md, Documentacion\INVENTARIO_V4_2.md, Documentacion\REFERENCIAS_V4_2.md,
+  Documentacion\PRUEBAS_V4_2.md, Documentacion\RENDIMIENTO_V4_2.md
+  Capturas_V4_2\antes_despues\LAMINA_*.jpg ... 4.1 y 4.2 con la misma cámara
+  Capturas_V4_2\comparacion\ .............. satélite vs. juego por sector (CMP_) y 4.1 / 4.2 / satélite (AD_)
+  Capturas_V4_2\foto_vs_juego\ ............ fotos de dominio público vs. juego
+
+VERSIONES ANTERIORES
+  La 4.1 sigue intacta en ..\MIRAFLORES_JUEGO_V4 y en ..\MIRAFLORES_JUEGO_V4.1.zip.
+  Esta carpeta tiene historial git con un commit por etapa.
+
+ATRIBUCIONES
+  Calles, edificios y agua: © OpenStreetMap contributors (ODbL 1.0).
+  Las láminas de comparación incluyen recortes de Esri World Imagery solo como referencia; no los redistribuya.
+  Fotos de referencia de dominio público: recursos\referencias_dp\LEEME.txt.
+  Demostración visual independiente de los sistemas reales del Canal.

@@ -1,0 +1,63 @@
+MIRAFLORES LOCKS SIMULATOR v1.6 - INSTRUCCIONES DE EJECUCION
+=============================================================
+
+1. JUGAR
+--------
+Opcion A (recomendada): abrir la carpeta JUEGO y hacer doble clic en INICIAR_MIRAFLORES_LOCKS.bat
+  - Abre MIRAFLORES_LOCKS.html en Chrome o Edge (WebGL2).
+Opcion B: abrir JUEGO/MIRAFLORES_LOCKS.html directamente con Chrome o Edge.
+
+El juego es un unico archivo HTML (37,5 MB) que trae dentro los modelos GLB, las texturas y los sonidos.
+No necesita servidor ni conexion a internet. La primera carga tarda algo mas que en la 1.5, porque descomprime
+el entorno de exploracion y el nicho PC-4 y prepara sus sondas de reflejo.
+
+Requisitos: Windows 10/11, Chrome o Edge actualizados, GPU con WebGL2. Recomendado: 8 GB de RAM y GPU con 4 GB
+de memoria de video o mas. Las texturas de alta resolucion del entorno y del nicho se cargan en la GPU solo cerca de
+ellos: medido, ~1,3 GB de VRAM en el mundo y ~2,2-2,4 GB en el nicho y dentro del entorno de exploracion.
+No abra varias copias del juego a la vez en GPUs de 8 GB o menos.
+
+2. CONTROLES (sin cambios respecto de la 1.5; la tecla E ahora tambien abre y cierra las puertas metalicas)
+---------------------------------------------------------------------------------------------------------
+  WASD moverse - Shift correr - Espacio saltar - Raton mirar - C camara (1.a / 3.a persona) - F camara libre
+  R punto seguro - E interactuar (puertas, ascensor del mirador, fichas) - G compuertas - V vista aerea
+  M mapa completo - N orientacion del minimapa - H ocultar interfaz - Esc pausa / menu
+
+3. NOVEDADES PARA RECORRER
+--------------------------
+  - ENTORNO DE EXPLORACION (ficticio): bajar por la caseta PE-3 (muro este), abrir la puerta metalica del
+    vestibulo con E y cruzar la esclusa. Para volver, cruzar de nuevo la esclusa de la sala de acceso A-01.
+  - NICHO PC-4: bajar por la caseta PC-4 (muro central), abrir la puerta metalica del vestibulo con E, seguir la
+    galeria hacia el sur hasta el final y subir el peldano. Alli estan el actuador de la compuerta, la zapata del
+    munon, el mamparo de acero, el grupo motor-deposito y el gabinete (todo representado de forma artistica).
+  - Las puertas solo muestran "E - Abrir puerta" / "E - Cerrar puerta" cuando el jugador esta cerca y mirandolas.
+
+4. RECONSTRUIR DESDE EL CODIGO FUENTE (opcional)
+------------------------------------------------
+  Requiere Node.js 18 o superior.
+    cd CODIGO_FUENTE
+    npm install            (solo si falta node_modules)
+    node herramientas/construir.mjs
+  Copia los GLB de MODELOS_EXPORTADOS y los WAV de SONIDOS a recursos/v16 y genera CODIGO_FUENTE/MIRAFLORES_LOCKS.html.
+
+5. ABRIR Y REGENERAR LOS MODELOS DE BLENDER (opcional)
+------------------------------------------------------
+  Requiere Blender 5.0. Los archivos .blend de BLENDER/ enlazan las texturas de TEXTURAS/ con rutas relativas:
+  conserve la estructura de carpetas de la entrega.
+    - *_editable.blend ... version de trabajo (modificadores vivos, colecciones 01..09, camaras de validacion)
+    - *_optimizado.blend . version unida, con segundo UV y mapa de luz (la que se exporta a GLB)
+  Regenerar (desde MIRAFLORES_LOCKS_V1_6/BLENDER):
+    blender -b --factory-startup -P scripts/tex_bake.py
+    blender -b --factory-startup -P scripts/entorno_exploracion.py
+    blender -b entorno_exploracion_editable.blend --factory-startup -P scripts/entorno_optimizar.py -- 256 4096
+    blender -b --factory-startup -P scripts/nicho_pc4.py
+    blender -b nicho_pc4_editable.blend --factory-startup -P scripts/nicho_optimizar.py -- 256 2048
+    blender -b --factory-startup -P scripts/verificar_blends.py
+  Luego reconstruir el juego (punto 4).
+
+6. PRUEBAS AUTOMATICAS (opcional; abren Edge o Chrome sin ventana)
+-----------------------------------------------------------
+  Desde CODIGO_FUENTE (primero "node herramientas/construir.mjs": en el ZIP la copia jugable va solo en JUEGO/):
+    node pruebas/prueba_v16.mjs MIRAFLORES_LOCKS.html
+    node pruebas/prueba_galerias.mjs MIRAFLORES_LOCKS.html
+    node pruebas/prueba_e2e.mjs
+  Los resultados de la entrega estan en DOCUMENTACION/PRUEBAS_V1_6.md.

@@ -1,0 +1,79 @@
+MIRAFLORES LOCKS SIMULATOR · Versión 5.0 (Pacific Living World)
+=================================================================
+
+CÓMO ABRIRLA (WINDOWS 10/11)
+  1. Extraiga el ZIP en cualquier carpeta.
+  2. Haga doble clic en INICIAR_MIRAFLORES_LOCKS.bat (abre MIRAFLORES_LOCKS.html en Edge o Chrome).
+     Si no abre, arrastre MIRAFLORES_LOCKS.html a una ventana de Edge o Chrome.
+  - No necesita instalación, servidor ni Internet. Requisitos: Edge o Chrome actualizados y una tarjeta gráfica con
+    WebGL 2.
+  - La resolución y la calidad gráfica son las mismas de la 4.3: no se redujo nada (ver Documentacion\PRUEBAS_V5_0.md,
+    GFX-01).
+
+NOVEDADES DE LA 5.0 (detalle en CAMBIOS_V5_0.md)
+  - Cocolí reconstruido en concreto sólido:
+      * nichos inundados con baranda, compuertas rodantes dentro de ellos;
+      * terreno que ya no corta las estructuras.
+  - Sin tierra dentro del agua; edificios sobre plataformas niveladas con zócalo (sin fachadas enterradas).
+  - Remolcador, superestructura de los buques y locomotora rehechos según las referencias del paquete.
+  - Sector Pacífico:
+      * el canal sigue por Balboa hasta el Puente de las Américas y la bahía;
+      * puerto con grúas, ciudad y buques fondeados;
+      * los buques de Miraflores y Cocolí llegan y salen por ese canal.
+  - Mundo vivo:
+      * vehículos por las calles y el puente, que se detienen ante usted;
+      * aves en vuelo;
+      * viento en la vegetación;
+      * visitantes que se sientan en las bancas;
+      * personal con ropa de trabajo y distintivos ficticios.
+  - Minimapa GPS abajo a la derecha y mapa completo.
+  - Sonido en cuatro categorías: ambiente, efectos, voces y música (música original en el menú). Cantos de aves
+    ocasionales y variados (no el pájaro repetitivo).
+  - Transiciones más suaves y opción «Reducir movimiento de cámara».
+
+CONTROLES NUEVOS
+  M        Mapa completo: arrastrar para moverse, rueda para acercar, clic en un destino para marcarlo.
+  N        Minimapa con el norte arriba o con el rumbo arriba.
+  + / −    Acercar o alejar el minimapa (también con los botones junto al minimapa).
+  H        Ocultar o mostrar la interfaz (incluye el minimapa).
+  Configuración gráfica:
+      * minimapa visible u oculto, tamaño y orientación;
+      * reducir movimiento de cámara;
+      * volumen general, de ambiente, de efectos, de voces y de música.
+  Sin cambios: WASD, Shift, Espacio, C, F (cámara libre), R (punto seguro), E, G (compuertas), V (vista aérea).
+
+PRUEBAS (node 18+; abren Edge sin ventana)
+  node pruebas\prueba_e2e.mjs                                      -> funcional completa
+  node pruebas\prueba_inicio.mjs 1920 1080 Capturas_V5_0\inicio    -> carga, menú y transiciones
+  node pruebas\prueba_fisica.mjs MIRAFLORES_LOCKS.html             -> física del personaje
+  node pruebas\prueba_vida.mjs MIRAFLORES_LOCKS.html 45            -> simulación autónoma (45 min simulados)
+  node pruebas\prueba_audio.mjs MIRAFLORES_LOCKS.html              -> sonido
+  node pruebas\prueba_naturaleza.mjs MIRAFLORES_LOCKS.html         -> rocas y árboles
+  node pruebas\diagnostico.mjs MIRAFLORES_LOCKS.html salida.json   -> diagnóstico de todo el mapa
+  node pruebas\prueba_v5.mjs MIRAFLORES_LOCKS.html 10 salida.json  -> 10 min reales del mundo autónomo + caminata +
+                                                                      tráfico + minimapa
+  Resultados de esta entrega: Documentacion\pruebas_v5_0\ y Documentacion\PRUEBAS_V5_0.md
+
+DATOS DEL SECTOR PACÍFICO
+  herramientas\descargar_pacifico.py   descarga el relieve y el extracto OSM (no incluido en el ZIP por tamaño)
+  herramientas\datos_pacifico.py       genera src\world\data\pacifico.js (incluido)
+  node herramientas\construir.mjs      vuelve a compilar MIRAFLORES_LOCKS.html
+
+DOCUMENTOS
+  CAMBIOS_V5_0.md                      cambios, causas, soluciones y pendientes
+  Documentacion\PRUEBAS_V5_0.md        matriz de aceptación (PASS / FAIL / NO EJECUTADA)
+  Documentacion\BITACORA_V5_0.md       bitácora
+  Documentacion\REFERENCIAS_V5_0.md    referencias, fuentes y licencias
+  Documentacion\audio_licenses.csv     procedencia de cada sonido (todo síntesis propia)
+  Capturas_V5_0\antes_despues\         V4.3 y V5.0 con la misma cámara, por captura del paquete
+
+VERSIONES ANTERIORES
+  La 4.3 sigue intacta en ..\MIRAFLORES_JUEGO_V4.3 y en ..\MIRAFLORES_LOCKS_SIMULATOR_V4.3.zip.
+  Esta carpeta tiene historial git; la etiqueta base-v4.3 marca el punto de partida.
+
+ATRIBUCIONES Y AVISOS
+  Calles, edificios, agua y costa: © OpenStreetMap contributors (ODbL 1.0).
+  Relieve: AWS Terrain Tiles (SRTM, GEBCO y otras fuentes abiertas).
+  Las imágenes del paquete del usuario se usaron solo como guía; no se incluyen en el juego.
+  Buques, remolcadores, nombres y distintivos del personal son ficticios.
+  Las operaciones son una demostración visual, no procedimientos reales del Canal.

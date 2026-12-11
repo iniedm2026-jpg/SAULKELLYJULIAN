@@ -1,0 +1,78 @@
+MIRAFLORES LOCKS · Simulador Interactivo 3D | Canal de Panamá · Versión 3.0
+=============================================================================
+
+QUÉ ES LA V3
+  La V2 corregida con mediciones reales del sitio:
+    - imagen satelital del 2025-06-30;
+    - OpenStreetMap;
+    - relieve;
+    - fotos oficiales de 2023-2025.
+  Cambios principales:
+    - compuertas, muros y caseta en su posición medida;
+    - Centro de Visitantes en su lugar real;
+    - nuevos IMAX, escalinata, carpas y mirador de anillos;
+    - vertedero al este y río Cárdenas;
+    - canal de acceso de Cocolí y lagunas;
+    - calles, estacionamientos y edificios del entorno;
+    - vegetación según la cobertura real;
+    - sol calculado para Panamá;
+    - mapeo tonal neutro;
+    - logotipo original del Canal.
+  Detalle en CAMBIOS_V3.md; fuentes y fechas en Documentacion\REFERENCIAS_V3.md.
+  La V2 sigue intacta en ..\MIRAFLORES_JUEGO_V2.
+
+CÓMO ABRIRLA (WINDOWS 10/11)
+  1. Extraiga el ZIP en cualquier carpeta.
+  2. Doble clic en INICIAR_MIRAFLORES_LOCKS.bat: abre MIRAFLORES_LOCKS.html en Microsoft Edge o Google Chrome.
+     Si el .bat no abre nada, arrastre MIRAFLORES_LOCKS.html a una ventana de Edge o Chrome.
+  - No necesita instalación, servidor ni Internet. El HTML es autocontenido (1,0 MB).
+  - Requisitos reales: Edge o Chrome actualizados y una tarjeta gráfica con WebGL 2.
+  - Medido en este PC (Quadro RTX 4000, Core i7-9700): 148 a 445 FPS sin límite y 60 FPS estables con
+    sincronización vertical, en los 4 niveles de calidad (Documentacion\RENDIMIENTO_V3.md).
+    En equipos con gráficos integrados use la calidad Media o Baja. No se probó en otros equipos.
+  - La carga tarda unos 9 s: el mundo se genera al abrir. Cada etapa se anota en la consola (F12).
+  - F11: pantalla completa. Esc: menú de pausa.
+
+NOVEDADES AL JUGAR
+  - Menú "Vistas de referencia": 9 cámaras situadas como las fotografías de referencia (suyas de 2026, la galería
+    oficial de 2023 y la ACP de 2024 y 2025) y una planta cenital para compararla con el satélite. Cada vista indica
+    su referencia.
+  - El recorrido guiado pasa también por el IMAX, el vertedero y el lago con el canal de Cocolí, y termina en el
+    mirador del Centro de Visitantes (tecla E para subir y bajar).
+  - La caseta de control ahora mide 34 m. Se atraviesa a pie por el pasaje de la vía central.
+  - Compuertas, enclavamientos, locomotoras y tránsitos funcionan igual que en la V2. La simulación avanza a paso fijo,
+    a la misma velocidad aunque cambien los FPS.
+
+RECONSTRUIR DESDE EL CÓDIGO (Node.js 18 o superior)
+  En esta carpeta:
+    npm ci                                (solo si falta node_modules; el ZIP ya lo incluye)
+    npm run build                         -> regenera MIRAFLORES_LOCKS.html
+    npm test                              -> prueba funcional completa (Documentacion\RESULTADOS_PRUEBAS.txt)
+    node pruebas\rendimiento.mjs          -> FPS por calidad (con ML_UNCAP=1, sin el límite de 60 Hz)
+    node pruebas\capturar_vistas.mjs <HTML> <carpeta> <prefijo> [vistas]   -> capturas con cámaras fijas
+    node pruebas\grabar_recorrido.mjs     -> graba el recorrido guiado en WebM
+  Datos del sitio: python herramientas\datos_sitio.py <carpeta_satelite> (Python 3 con numpy y Pillow).
+    Necesita el mosaico satelital de referencia, que no se distribuye; los datos ya generados están en
+    src\world\data\sitio.js.
+
+DÓNDE ESTÁ CADA COSA
+  MIRAFLORES_LOCKS.html ............ el juego (único archivo necesario para jugar)
+  INICIAR_MIRAFLORES_LOCKS.bat ..... iniciador para Windows
+  CAMBIOS_V3.md .................... diferencias con la realidad, qué se cambió, qué sigue aproximado
+  Documentacion\REFERENCIAS_V3.md .. fuentes, fechas de captura y licencias
+  Documentacion\INFORME_INVESTIGACION_V3.md  datos oficiales con nivel de confianza
+  Documentacion\PRUEBAS_V3.md ...... lista de verificación con resultados
+  Documentacion\RESULTADOS_PRUEBAS.txt  salida de la prueba automática
+  Documentacion\RENDIMIENTO_V3.md .. mediciones de rendimiento
+  Capturas_V3\antes_despues\ ....... V2 y V3 con la misma cámara (LAMINA_*.jpg)
+  Capturas_V3\planta\ .............. planta V2, satélite y V3 en el mismo marco
+  Capturas_V3\recorrido_V3.webm .... recorrido guiado grabado del juego (62 s, sin los rótulos HTML)
+  Capturas_V3\e2e\ ................. capturas de la prueba automática
+  src\ ............................. código fuente (three.js 0.170 + esbuild 0.24)
+  herramientas\ .................... compilador, generador de datos del sitio y fuentes abiertas (OSM y relieve)
+
+ATRIBUCIONES
+  Datos de calles, edificios y agua: © OpenStreetMap contributors (ODbL 1.0).
+  Relieve: AWS Terrain Tiles (SRTM y otras fuentes abiertas).
+  Logotipo: Autoridad del Canal de Panamá, usado sin modificar.
+  Demostración visual independiente de los sistemas reales del Canal.
