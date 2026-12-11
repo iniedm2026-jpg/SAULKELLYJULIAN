@@ -1,0 +1,1779 @@
+{
+ "status": "PROPUESTA - resultado automatico; requiere revision del rol competente",
+ "assembly": "PasamanoMoves Assem BP V5",
+ "method": "cinematica analitica plana (interseccion de circunferencias) impulsada por la longitud del cilindro",
+ "master_parameter": {
+  "master_parameter": "mechanism[\"extension\"] (0 = retraido / pasamanos abajo, 1 = extendido / arriba)",
+  "cylinder_extension_min": 0.04255,
+  "cylinder_extension_max": 0.6879,
+  "cylinder_length_min_cm": 48.72066745637971,
+  "cylinder_length_max_cm": 60.19499045637971,
+  "stroke_used_cm": 11.474323000000005,
+  "e_model": 0.7055212959190419,
+  "note": "Tope inferior (FINAL2): barandal retraido A RAS DE PISO, parte superior del tubo al nivel de la rejilla (cilindro 0.0425). El primer contacto rigido con la estructura aparece antes (cilindro 0.0999); las interferencias de ese tramo se listan en limits_bvh.ras_de_piso. Tope superior: primer contacto rigido (BVH, penetracion >= 3 mm).",
+  "lower_stop": "ras_de_piso"
+ },
+ "cylinder": {
+  "catalog": "Hydraulic Cylinders_2.50CDB2HDKU34Ax7.000 _Series 2HD_Parker Hannifin Corp., Cylinder Division__8A6F4_1F07EDF2:1",
+  "bore_in": 2.5,
+  "stroke_in": 7.0,
+  "stroke_cm": 17.78,
+  "pin_to_pin_model_cm": 56.81604668913337,
+  "pin_to_pin_min_cm": 47.964128456379704,
+  "pin_to_pin_max_cm": 65.74412845637971,
+  "extension_in_model": 0.49785816832135366,
+  "barrel_inner_cap_s_cm": 8.591723982688386,
+  "barrel_inner_head_s_cm": 30.16871372920218,
+  "piston_deduced_cm": 3.7969897465137947,
+  "rod_inner_end_s_cm": 17.443642215442054,
+  "source": "carrera: nombre de catalogo Parker incluido en el ensamblaje (x7.000); posicion: geometria de camisa y vastago (deduccion documentada)"
+ },
+ "limits": {
+  "lower": {
+   "type": "contact",
+   "extension": 0.097858,
+   "pairs": [
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_003",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:3",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x800_001",
+      "inventorName": "17750 TUBO 6X4X800:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "triangle_pairs": 45,
+     "penetration_cm": 1.57
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_002",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:2",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x30_002",
+      "inventorName": "17750 TUBO 6X4X30):2",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "triangle_pairs": 70,
+     "penetration_cm": 0.58
+    }
+   ]
+  },
+  "upper": {
+   "type": "contact",
+   "extension": 0.689858,
+   "pairs": [
+    {
+     "a": {
+      "object": "17750_horquilla_de_contrapeso_001",
+      "inventorName": "17750 HORQUILLA DE CONTRAPESO:1",
+      "type": "Contrapeso",
+      "collection": "ARMS",
+      "kinBody": "CW_104"
+     },
+     "b": {
+      "object": "miter_gate_001",
+      "inventorName": "Miter Gate:1",
+      "type": "Compuerta Miter (estructura)",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "triangle_pairs": 43,
+     "penetration_cm": 0.31
+    }
+   ]
+  },
+  "ras_de_piso": {
+   "type": "ras_de_piso",
+   "extension": 0.04255,
+   "rail_top_above_grid_m": 1e-05,
+   "rail_top_above_grid_at_contact_stop_m": 0.1877,
+   "rail": "TUBO INOX 4X2X20 BP1:1",
+   "grid": "GRID BP:1",
+   "contact_stop_extension": 0.0999,
+   "interferences": [
+    {
+     "a": {
+      "object": "17750_tubo_inox_4x2x20_bp1_mir1_001",
+      "inventorName": "17750 TUBO INOX 4X2X20 BP1_MIR1:1",
+      "type": "Barandal (pasamanos)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "aisc_l_2_x_2_x_3_8_354_331_001",
+      "inventorName": "AISC L 2 x 2 x 3/8 - 354.331:2",
+      "type": "Angulo estructural",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 15.26,
+     "triangle_pairs": 86,
+     "from_extension": 0.06645
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_007",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:7",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_tubo_conector_5x3x16_001",
+      "inventorName": "17750 TUBO CONECTOR  5X3X16:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 6.92,
+     "triangle_pairs": 169,
+     "from_extension": 0.09034
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_003",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:3",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_tubo_conector_5x3x16_002",
+      "inventorName": "17750 TUBO CONECTOR  5X3X16:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 6.38,
+     "triangle_pairs": 167,
+     "from_extension": 0.09034
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_007",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:7",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x800_002",
+      "inventorName": "17750 TUBO 6X4X800:2",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 5.59,
+     "triangle_pairs": 164,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_005",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:5",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_L"
+     },
+     "b": {
+      "object": "aisc_l_2_x_2_x_3_8_354_331_002",
+      "inventorName": "AISC L 2 x 2 x 3/8 - 354.331:3",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 5.11,
+     "triangle_pairs": 40,
+     "from_extension": 0.08556
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_003",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:3",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x800_001",
+      "inventorName": "17750 TUBO 6X4X800:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 4.78,
+     "triangle_pairs": 174,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_004",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:4",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_L"
+     },
+     "b": {
+      "object": "17750_tubo_conector_5x3x16_004",
+      "inventorName": "17750 TUBO CONECTOR  5X3X16:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 1.27,
+     "triangle_pairs": 173,
+     "from_extension": 0.09034
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_009",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:9",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_R"
+     },
+     "b": {
+      "object": "17750_tubo_conector_5x3x16_003",
+      "inventorName": "17750 TUBO CONECTOR  5X3X16:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 1.27,
+     "triangle_pairs": 171,
+     "from_extension": 0.09034
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_004",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:4",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_soporte_de_pasamanos_002",
+      "inventorName": "17750 SOPORTE DE PASAMANOS:4",
+      "type": "Base de pasamanos",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.85,
+     "triangle_pairs": 132,
+     "from_extension": 0.04733
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_004",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:4",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_pasador_24_in_cpy_002",
+      "inventorName": "17750 Pasador 24 in_CPY:1",
+      "type": "Pasador estructural",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.8,
+     "triangle_pairs": 202,
+     "from_extension": 0.04255
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_003",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:3",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_soporte_de_pasamanos_002",
+      "inventorName": "17750 SOPORTE DE PASAMANOS:4",
+      "type": "Base de pasamanos",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.76,
+     "triangle_pairs": 144,
+     "from_extension": 0.04733
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_002",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:2",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x30_002",
+      "inventorName": "17750 TUBO 6X4X30):2",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.76,
+     "triangle_pairs": 168,
+     "from_extension": 0.0999
+    },
+    {
+     "a": {
+      "object": "17750_acople_001",
+      "inventorName": "17750 ACOPLE:1",
+      "type": "Acople de barandal",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_pasador_24_in_cpy_002",
+      "inventorName": "17750 Pasador 24 in_CPY:1",
+      "type": "Pasador estructural",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.75,
+     "triangle_pairs": 145,
+     "from_extension": 0.05689
+    },
+    {
+     "a": {
+      "object": "17750_acople_mir1_001",
+      "inventorName": "17750 ACOPLE_MIR1:1",
+      "type": "Acople de barandal",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_pasador_24_in_cpy_002",
+      "inventorName": "17750 Pasador 24 in_CPY:1",
+      "type": "Pasador estructural",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.75,
+     "triangle_pairs": 62,
+     "from_extension": 0.05211
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_006",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:6",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x30_001",
+      "inventorName": "17750 TUBO 6X4X30):1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.7,
+     "triangle_pairs": 166,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_001",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:1",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_L"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x30_002",
+      "inventorName": "17750 TUBO 6X4X30):2",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.67,
+     "triangle_pairs": 164,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_010",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:10",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x30_001",
+      "inventorName": "17750 TUBO 6X4X30):1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.66,
+     "triangle_pairs": 169,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_005",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:5",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_L"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x30_bp3_002",
+      "inventorName": "17750 TUBO 6X4X30) BP3:2",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.64,
+     "triangle_pairs": 168,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_009",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:9",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_R"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x800_002",
+      "inventorName": "17750 TUBO 6X4X800:2",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.64,
+     "triangle_pairs": 171,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "17750_acople_mir1_001",
+      "inventorName": "17750 ACOPLE_MIR1:1",
+      "type": "Acople de barandal",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "90492a210_hairpin_cotter_pins_cpy_002",
+      "inventorName": "90492A210_Hairpin Cotter Pins_CPY:1",
+      "type": "Pasador de seguridad",
+      "collection": "FASTENERS",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.63,
+     "triangle_pairs": 163,
+     "from_extension": 0.07122
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_004",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:4",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_L"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x800_001",
+      "inventorName": "17750 TUBO 6X4X800:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.63,
+     "triangle_pairs": 172,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "94748a917_knob_grip_push_button_quick_re_008",
+      "inventorName": "94748A917_Knob-Grip Push-Button Quick-Release Pin:8",
+      "type": "Pin de liberacion rapida (brazo)",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_R"
+     },
+     "b": {
+      "object": "17750_tubo_6x4x30_bp3_001",
+      "inventorName": "17750 TUBO 6X4X30) BP3:1",
+      "type": "Marco de soporte",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.63,
+     "triangle_pairs": 176,
+     "from_extension": 0.09512
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_023",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:3",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_soporte_de_pasamanos_003",
+      "inventorName": "17750 SOPORTE DE PASAMANOS:5",
+      "type": "Base de pasamanos",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.58,
+     "triangle_pairs": 123,
+     "from_extension": 0.04733
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_024",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:4",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_soporte_de_pasamanos_003",
+      "inventorName": "17750 SOPORTE DE PASAMANOS:5",
+      "type": "Base de pasamanos",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.58,
+     "triangle_pairs": 125,
+     "from_extension": 0.04733
+    },
+    {
+     "a": {
+      "object": "17750_telescopio_uhmw_bp_mir1_001",
+      "inventorName": "17750 TELESCOPIO UHMW BP_MIR1:1",
+      "type": "Telescopio UHMW",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_R"
+     },
+     "b": {
+      "object": "90492a210_hairpin_cotter_pins_003",
+      "inventorName": "90492A210_Hairpin Cotter Pins:1",
+      "type": "Eslabon central",
+      "collection": "LINKAGES",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.5,
+     "triangle_pairs": 50,
+     "from_extension": 0.04733
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_024",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:4",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "90492a210_hairpin_cotter_pins_cpy_002",
+      "inventorName": "90492A210_Hairpin Cotter Pins_CPY:1",
+      "type": "Pasador de seguridad",
+      "collection": "FASTENERS",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.28,
+     "triangle_pairs": 340,
+     "from_extension": 0.04255
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_024",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:4",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "17750_pasador_24_in_cpy_002",
+      "inventorName": "17750 Pasador 24 in_CPY:1",
+      "type": "Pasador estructural",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.17,
+     "triangle_pairs": 152,
+     "from_extension": 0.04255
+    },
+    {
+     "a": {
+      "object": "17750_acople_mir1_004",
+      "inventorName": "17750 ACOPLE_MIR1:4",
+      "type": "Acople de barandal",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_R"
+     },
+     "b": {
+      "object": "90492a210_hairpin_cotter_pins_003",
+      "inventorName": "90492A210_Hairpin Cotter Pins:1",
+      "type": "Eslabon central",
+      "collection": "LINKAGES",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.15,
+     "triangle_pairs": 35,
+     "from_extension": 0.04733
+    },
+    {
+     "a": {
+      "object": "17750_telescopio_uhmw_bp_mir1_001",
+      "inventorName": "17750 TELESCOPIO UHMW BP_MIR1:1",
+      "type": "Telescopio UHMW",
+      "collection": "HANDRAIL",
+      "kinBody": "SEG_B_R"
+     },
+     "b": {
+      "object": "17750_pasador_24_in_001",
+      "inventorName": "17750 Pasador 24 in:1",
+      "type": "Pasador estructural",
+      "collection": "FRAME",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.15,
+     "triangle_pairs": 45,
+     "from_extension": 0.04733
+    },
+    {
+     "a": {
+      "object": "92384a138_super_corrosion_resistant_lock_023",
+      "inventorName": "92384A138_Super-Corrosion-Resistant Locking Quick-Release Pin:3",
+      "type": "Pin de liberacion rapida",
+      "collection": "FASTENERS",
+      "kinBody": "SEG_A_R"
+     },
+     "b": {
+      "object": "90492a210_hairpin_cotter_pins_cpy_002",
+      "inventorName": "90492A210_Hairpin Cotter Pins_CPY:1",
+      "type": "Pasador de seguridad",
+      "collection": "FASTENERS",
+      "kinBody": "FIXED"
+     },
+     "max_penetration_cm": 0.06,
+     "triangle_pairs": 141,
+     "from_extension": 0.04255
+    },
+    {
+     "a": {
+      "object": "17750_chumacera_3_003",
+      "inventorName": "17750 CHUMACERA 3:1",
+      "type": "Biela secundaria",
+      "collection": "LINKAGES",
+      "kinBody": "SHAFT2"
+     },
+     "b": {
+      "object": "17750_horquilla_de_eslabon_tubular_002",
+      "inventorName": "17750 HORQUILLA DE ESLABON TUBULAR:1",
+      "type": "Eslabon central",
+      "collection": "LINKAGES",
+      "kinBody": "LINK"
+     },
+     "max_penetration_cm": 0.0,
+     "triangle_pairs": 4,
+     "from_extension": 0.04255
+    },
+    {
+     "a": {
+      "object": "17750_horquilla_de_eslabon_tubular_002",
+      "inventorName": "17750 HORQUILLA DE ESLABON TUBULAR:1",
+      "type": "Eslabon central",
+      "collection": "LINKAGES",
+      "kinBody": "LINK"
+     },
+     "b": {
+      "object": "hex_bolt_inch_1_2_13_unc_3_019",
+      "inventorName": "Hex Bolt - Inch 1/2-13 UNC - 3:3",
+      "type": "Tornillo",
+      "collection": "FASTENERS",
+      "kinBody": "SHAFT2"
+     },
+     "max_penetration_cm": 0.0,
+     "triangle_pairs": 10,
+     "from_extension": 0.04733
+    }
+   ]
+  }
+ },
+ "checks": [
+  "NaN",
+  "rotaciones imposibles (>120 grados)",
+  "saltos (>15 grados entre pasos de 0.05)",
+  "singularidades (sin interseccion de circunferencias)",
+  "desconexiones (distancia entre ambos lados de cada articulacion > 1.5 cm)"
+ ],
+ "sweep": [
+  {
+   "extension": 0.0,
+   "cylinder_extension": 0.0425,
+   "nan": false,
+   "L_cm": 48.721,
+   "arm1_delta_deg": -42.214,
+   "arm2_delta_deg": 41.991,
+   "cylinder_angle_deg": 8.002,
+   "rod_slide_cm": -8.095,
+   "impossible_rotation": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.726,
+    "P2 eslabon-biela2": 0.726,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.806,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.421,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.05,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.2,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.653,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.734,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.806,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.16,
+    "243": 0.16
+   },
+   "telescope_slide_cm": {
+    "10": 79.908,
+    "243": 80.074
+   },
+   "link_residual_cm": 1.452,
+   "aux_arm_pin_residual_cm": 0.73
+  },
+  {
+   "extension": 0.05,
+   "cylinder_extension": 0.0748,
+   "nan": false,
+   "L_cm": 49.294,
+   "arm1_delta_deg": -37.222,
+   "arm2_delta_deg": 37.01,
+   "cylinder_angle_deg": 6.61,
+   "rod_slide_cm": -7.522,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 4.992,
+   "jump_arm2_deg": 4.981,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.676,
+    "P2 eslabon-biela2": 0.676,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.727,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.359,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.049,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.169,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.574,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.651,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.727,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.1451,
+    "243": 0.1451
+   },
+   "telescope_slide_cm": {
+    "10": 77.339,
+    "243": 77.486
+   },
+   "link_residual_cm": 1.352,
+   "aux_arm_pin_residual_cm": 0.654
+  },
+  {
+   "extension": 0.1,
+   "cylinder_extension": 0.1071,
+   "nan": false,
+   "L_cm": 49.868,
+   "arm1_delta_deg": -33.079,
+   "arm2_delta_deg": 32.877,
+   "cylinder_angle_deg": 5.529,
+   "rod_slide_cm": -6.948,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 4.143,
+   "jump_arm2_deg": 4.133,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.629,
+    "P2 eslabon-biela2": 0.629,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.657,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.31,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.048,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.145,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.508,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.581,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.657,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.1316,
+    "243": 0.1316
+   },
+   "telescope_slide_cm": {
+    "10": 73.708,
+    "243": 73.84
+   },
+   "link_residual_cm": 1.257,
+   "aux_arm_pin_residual_cm": 0.597
+  },
+  {
+   "extension": 0.15,
+   "cylinder_extension": 0.1394,
+   "nan": false,
+   "L_cm": 50.442,
+   "arm1_delta_deg": -29.429,
+   "arm2_delta_deg": 29.238,
+   "cylinder_angle_deg": 4.64,
+   "rod_slide_cm": -6.374,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 3.65,
+   "jump_arm2_deg": 3.639,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.582,
+    "P2 eslabon-biela2": 0.582,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.592,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.268,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.046,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.125,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.449,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.518,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.592,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.1191,
+    "243": 0.1191
+   },
+   "telescope_slide_cm": {
+    "10": 69.401,
+    "243": 69.519
+   },
+   "link_residual_cm": 1.163,
+   "aux_arm_pin_residual_cm": 0.542
+  },
+  {
+   "extension": 0.2,
+   "cylinder_extension": 0.1716,
+   "nan": false,
+   "L_cm": 51.016,
+   "arm1_delta_deg": -26.108,
+   "arm2_delta_deg": 25.929,
+   "cylinder_angle_deg": 3.887,
+   "rod_slide_cm": -5.801,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 3.321,
+   "jump_arm2_deg": 3.309,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.534,
+    "P2 eslabon-biela2": 0.534,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.531,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.231,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.043,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.107,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.396,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.459,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.534,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.1071,
+    "243": 0.1071
+   },
+   "telescope_slide_cm": {
+    "10": 64.612,
+    "243": 64.716
+   },
+   "link_residual_cm": 1.069,
+   "aux_arm_pin_residual_cm": 0.49
+  },
+  {
+   "extension": 0.25,
+   "cylinder_extension": 0.2039,
+   "nan": false,
+   "L_cm": 51.589,
+   "arm1_delta_deg": -23.023,
+   "arm2_delta_deg": 22.857,
+   "cylinder_angle_deg": 3.238,
+   "rod_slide_cm": -5.227,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 3.085,
+   "jump_arm2_deg": 3.072,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.486,
+    "P2 eslabon-biela2": 0.486,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.473,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.198,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.041,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.091,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.347,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.405,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.486,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0956,
+    "243": 0.0956
+   },
+   "telescope_slide_cm": {
+    "10": 59.409,
+    "243": 59.501
+   },
+   "link_residual_cm": 0.973,
+   "aux_arm_pin_residual_cm": 0.438
+  },
+  {
+   "extension": 0.3,
+   "cylinder_extension": 0.2362,
+   "nan": false,
+   "L_cm": 52.163,
+   "arm1_delta_deg": -20.118,
+   "arm2_delta_deg": 19.965,
+   "cylinder_angle_deg": 2.672,
+   "rod_slide_cm": -4.653,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.905,
+   "jump_arm2_deg": 2.892,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.438,
+    "P2 eslabon-biela2": 0.438,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.417,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.168,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.037,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.077,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.301,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.353,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.438,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0843,
+    "243": 0.0843
+   },
+   "telescope_slide_cm": {
+    "10": 53.869,
+    "243": 53.95
+   },
+   "link_residual_cm": 0.875,
+   "aux_arm_pin_residual_cm": 0.388
+  },
+  {
+   "extension": 0.35,
+   "cylinder_extension": 0.2684,
+   "nan": false,
+   "L_cm": 52.737,
+   "arm1_delta_deg": -17.353,
+   "arm2_delta_deg": 17.214,
+   "cylinder_angle_deg": 2.175,
+   "rod_slide_cm": -4.079,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.765,
+   "jump_arm2_deg": 2.751,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.388,
+    "P2 eslabon-biela2": 0.388,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.362,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.141,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.034,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.065,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.257,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.304,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.388,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0734,
+    "243": 0.0734
+   },
+   "telescope_slide_cm": {
+    "10": 48.055,
+    "243": 48.124
+   },
+   "link_residual_cm": 0.775,
+   "aux_arm_pin_residual_cm": 0.339
+  },
+  {
+   "extension": 0.4,
+   "cylinder_extension": 0.3007,
+   "nan": false,
+   "L_cm": 53.31,
+   "arm1_delta_deg": -14.701,
+   "arm2_delta_deg": 14.577,
+   "cylinder_angle_deg": 1.737,
+   "rod_slide_cm": -3.506,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.652,
+   "jump_arm2_deg": 2.637,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.337,
+    "P2 eslabon-biela2": 0.337,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.309,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.116,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.03,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.053,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.216,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.257,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.337,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0627,
+    "243": 0.0627
+   },
+   "telescope_slide_cm": {
+    "10": 41.958,
+    "243": 42.017
+   },
+   "link_residual_cm": 0.673,
+   "aux_arm_pin_residual_cm": 0.29
+  },
+  {
+   "extension": 0.45,
+   "cylinder_extension": 0.333,
+   "nan": false,
+   "L_cm": 53.884,
+   "arm1_delta_deg": -12.14,
+   "arm2_delta_deg": 12.033,
+   "cylinder_angle_deg": 1.351,
+   "rod_slide_cm": -2.932,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.561,
+   "jump_arm2_deg": 2.544,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.284,
+    "P2 eslabon-biela2": 0.284,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.256,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.093,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.026,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.043,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.177,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.211,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.284,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0521,
+    "243": 0.0521
+   },
+   "telescope_slide_cm": {
+    "10": 35.619,
+    "243": 35.668
+   },
+   "link_residual_cm": 0.568,
+   "aux_arm_pin_residual_cm": 0.242
+  },
+  {
+   "extension": 0.5,
+   "cylinder_extension": 0.3652,
+   "nan": false,
+   "L_cm": 54.458,
+   "arm1_delta_deg": -9.655,
+   "arm2_delta_deg": 9.565,
+   "cylinder_angle_deg": 1.01,
+   "rod_slide_cm": -2.358,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.485,
+   "jump_arm2_deg": 2.468,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.231,
+    "P2 eslabon-biela2": 0.231,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.205,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.072,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.021,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.033,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.139,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.167,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.231,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0417,
+    "243": 0.0417
+   },
+   "telescope_slide_cm": {
+    "10": 29.076,
+    "243": 29.115
+   },
+   "link_residual_cm": 0.462,
+   "aux_arm_pin_residual_cm": 0.194
+  },
+  {
+   "extension": 0.55,
+   "cylinder_extension": 0.3975,
+   "nan": false,
+   "L_cm": 55.032,
+   "arm1_delta_deg": -7.233,
+   "arm2_delta_deg": 7.162,
+   "cylinder_angle_deg": 0.71,
+   "rod_slide_cm": -1.785,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.422,
+   "jump_arm2_deg": 2.403,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.176,
+    "P2 eslabon-biela2": 0.176,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.154,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.052,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.016,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.024,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.103,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.125,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.176,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0314,
+    "243": 0.0314
+   },
+   "telescope_slide_cm": {
+    "10": 22.301,
+    "243": 22.33
+   },
+   "link_residual_cm": 0.353,
+   "aux_arm_pin_residual_cm": 0.146
+  },
+  {
+   "extension": 0.6,
+   "cylinder_extension": 0.4298,
+   "nan": false,
+   "L_cm": 55.605,
+   "arm1_delta_deg": -4.864,
+   "arm2_delta_deg": 4.814,
+   "cylinder_angle_deg": 0.447,
+   "rod_slide_cm": -1.211,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.369,
+   "jump_arm2_deg": 2.348,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.121,
+    "P2 eslabon-biela2": 0.121,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.104,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.034,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.011,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.016,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.069,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.084,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.121,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0212,
+    "243": 0.0212
+   },
+   "telescope_slide_cm": {
+    "10": 15.324,
+    "243": 15.344
+   },
+   "link_residual_cm": 0.241,
+   "aux_arm_pin_residual_cm": 0.099
+  },
+  {
+   "extension": 0.65,
+   "cylinder_extension": 0.462,
+   "nan": false,
+   "L_cm": 56.179,
+   "arm1_delta_deg": -2.539,
+   "arm2_delta_deg": 2.511,
+   "cylinder_angle_deg": 0.218,
+   "rod_slide_cm": -0.637,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.325,
+   "jump_arm2_deg": 2.303,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.064,
+    "P2 eslabon-biela2": 0.064,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.054,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.017,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.006,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.008,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.036,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.043,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.064,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0111,
+    "243": 0.0111
+   },
+   "telescope_slide_cm": {
+    "10": 8.177,
+    "243": 8.187
+   },
+   "link_residual_cm": 0.128,
+   "aux_arm_pin_residual_cm": 0.052
+  },
+  {
+   "extension": 0.7,
+   "cylinder_extension": 0.4943,
+   "nan": false,
+   "L_cm": 56.753,
+   "arm1_delta_deg": -0.251,
+   "arm2_delta_deg": 0.248,
+   "cylinder_angle_deg": 0.02,
+   "rod_slide_cm": -0.063,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.288,
+   "jump_arm2_deg": 2.263,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.006,
+    "P2 eslabon-biela2": 0.006,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.005,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.002,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.001,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.001,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.003,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.004,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.006,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": -0.0011,
+    "243": 0.0011
+   },
+   "telescope_slide_cm": {
+    "10": 0.821,
+    "243": 0.822
+   },
+   "link_residual_cm": 0.013,
+   "aux_arm_pin_residual_cm": 0.005
+  },
+  {
+   "extension": 0.75,
+   "cylinder_extension": 0.5266,
+   "nan": false,
+   "L_cm": 57.326,
+   "arm1_delta_deg": 2.007,
+   "arm2_delta_deg": -1.982,
+   "cylinder_angle_deg": -0.149,
+   "rod_slide_cm": 0.51,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.258,
+   "jump_arm2_deg": 2.23,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.052,
+    "P2 eslabon-biela2": 0.052,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.043,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.013,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.005,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.006,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.027,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.034,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.052,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": 0.0088,
+    "243": -0.0088
+   },
+   "telescope_slide_cm": {
+    "10": -6.715,
+    "243": -6.722
+   },
+   "link_residual_cm": -0.104,
+   "aux_arm_pin_residual_cm": 0.042
+  },
+  {
+   "extension": 0.8,
+   "cylinder_extension": 0.5588,
+   "nan": false,
+   "L_cm": 57.9,
+   "arm1_delta_deg": 4.239,
+   "arm2_delta_deg": -4.184,
+   "cylinder_angle_deg": -0.29,
+   "rod_slide_cm": 1.084,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.232,
+   "jump_arm2_deg": 2.202,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.112,
+    "P2 eslabon-biela2": 0.112,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.091,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.026,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.011,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.012,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.057,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.071,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.112,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": 0.0186,
+    "243": -0.0186
+   },
+   "telescope_slide_cm": {
+    "10": -14.402,
+    "243": -14.418
+   },
+   "link_residual_cm": -0.223,
+   "aux_arm_pin_residual_cm": 0.088
+  },
+  {
+   "extension": 0.85,
+   "cylinder_extension": 0.5911,
+   "nan": false,
+   "L_cm": 58.474,
+   "arm1_delta_deg": 6.45,
+   "arm2_delta_deg": -6.362,
+   "cylinder_angle_deg": -0.405,
+   "rod_slide_cm": 1.658,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.211,
+   "jump_arm2_deg": 2.178,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.172,
+    "P2 eslabon-biela2": 0.172,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.139,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.038,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.017,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.018,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.086,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.107,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.172,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": 0.0284,
+    "243": -0.0284
+   },
+   "telescope_slide_cm": {
+    "10": -22.284,
+    "243": -22.308
+   },
+   "link_residual_cm": -0.343,
+   "aux_arm_pin_residual_cm": 0.134
+  },
+  {
+   "extension": 0.9,
+   "cylinder_extension": 0.6234,
+   "nan": false,
+   "L_cm": 59.048,
+   "arm1_delta_deg": 8.645,
+   "arm2_delta_deg": -8.519,
+   "cylinder_angle_deg": -0.497,
+   "rod_slide_cm": 2.232,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.195,
+   "jump_arm2_deg": 2.157,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.232,
+    "P2 eslabon-biela2": 0.232,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.187,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.049,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.024,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.024,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.114,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.142,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.232,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": 0.0381,
+    "243": -0.0381
+   },
+   "telescope_slide_cm": {
+    "10": -30.333,
+    "243": -30.365
+   },
+   "link_residual_cm": -0.465,
+   "aux_arm_pin_residual_cm": 0.181
+  },
+  {
+   "extension": 0.95,
+   "cylinder_extension": 0.6556,
+   "nan": false,
+   "L_cm": 59.621,
+   "arm1_delta_deg": 10.827,
+   "arm2_delta_deg": -10.66,
+   "cylinder_angle_deg": -0.564,
+   "rod_slide_cm": 2.805,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.182,
+   "jump_arm2_deg": 2.141,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.293,
+    "P2 eslabon-biela2": 0.293,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.234,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.059,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.03,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.029,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.14,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.177,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.293,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": 0.0478,
+    "243": -0.0478
+   },
+   "telescope_slide_cm": {
+    "10": -38.519,
+    "243": -38.56
+   },
+   "link_residual_cm": -0.587,
+   "aux_arm_pin_residual_cm": 0.227
+  },
+  {
+   "extension": 1.0,
+   "cylinder_extension": 0.6879,
+   "nan": false,
+   "L_cm": 60.195,
+   "arm1_delta_deg": 13.001,
+   "arm2_delta_deg": -12.786,
+   "cylinder_angle_deg": -0.61,
+   "rod_slide_cm": 3.379,
+   "impossible_rotation": false,
+   "jump_arm1_deg": 2.174,
+   "jump_arm2_deg": 2.126,
+   "jump": false,
+   "joint_gap_cm": {
+    "A cilindro-apoyo": 0.0,
+    "B vastago-biela": 0.0,
+    "P1 eslabon-biela1": 0.355,
+    "P2 eslabon-biela2": 0.355,
+    "O1 eje1-estructura": 0.0,
+    "O2 eje2-estructura": 0.0,
+    "cabeza brazo principal SEG_A_L": 0.0,
+    "cabeza brazo principal SEG_B_L": 0.0,
+    "cabeza brazo principal SEG_A_R": 0.0,
+    "cabeza brazo principal SEG_B_R": 0.0,
+    "cabeza brazo auxiliar OA1/SEG_A_L": 0.281,
+    "cabeza brazo auxiliar OA1/SEG_A_R": 0.068,
+    "cabeza brazo auxiliar OA2/SEG_A_L": 0.037,
+    "cabeza brazo auxiliar OA2/SEG_A_R": 0.034,
+    "cabeza brazo auxiliar OA3/SEG_B_L": 0.166,
+    "cabeza brazo auxiliar OA3/SEG_B_R": 0.21,
+    "contrapeso CW_104": 0.0,
+    "contrapeso CW_105": 0.0,
+    "contrapeso CW_106": 0.0,
+    "contrapeso CW_107": 0.0,
+    "contrapeso CW_279": 0.0
+   },
+   "max_joint_gap_cm": 0.355,
+   "disconnected": false,
+   "valid": true,
+   "telescope_dy_cm": {
+    "10": 0.0573,
+    "243": -0.0573
+   },
+   "telescope_slide_cm": {
+    "10": -46.891,
+    "243": -46.939
+   },
+   "link_residual_cm": -0.71,
+   "aux_arm_pin_residual_cm": 0.273
+  }
+ ],
+ "all_valid": true,
+ "notes": [
+  "Manivelas del cuadrilatero con radios distintos en el modelo (16.10 cm y 19.14 cm, relacion 0.84): con el eslabon rigido el eje 2 giraria menos que el eje 1 y los tramos del barandal se desfasarian hasta 10 cm, lo que la guia del telescopio no permite. v2: la guia pasador-ranura gobierna el eje 2 (telescope_dy_cm = 0, telescopio rigido) y el desajuste queda como holgura del eslabon/tensor (link_residual_cm, repartida entre sus dos pasadores). HALLAZGO DE DISENO: validar con el responsable (manivelas iguales o ajuste del tensor).",
+  "Residuo en los pines de los brazos auxiliares por paralelogramos no exactos en el modelo (aux_arm_pin_residual_cm)."
+ ]
+}

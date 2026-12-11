@@ -1,0 +1,102 @@
+SIMULADOR DEL PASAMANOS - NUEVA VERSION (5.1): RECORRIDO DE LAS INSTALACIONES
+Uso interno ACP.
+
+CONTENIDO
+  PASAMANOS_NUEVA_VERSION.html          Simulador completo en un solo archivo (modelo, instalaciones, fotos y guia).
+  referencias\                          Videos de la visita (se reproducen desde el simulador, panel Referencias).
+  INICIAR_PASAMANOS_NUEVA_VERSION.bat   Abre el simulador en el PC con doble clic.
+  PASAMANOS_NUEVA_VERSION.apk           App para Meta Quest 3 (version 5.1.2).
+  INSTALAR_EN_QUEST.bat                 Instala o actualiza la app en el visor por cable USB.
+  platform-tools\                       adb oficial de Google, usado por el instalador.
+  Capturas\                             Capturas de las zonas del recorrido.
+  MANIFIESTO.json                       Tamano y huella SHA-256 de cada archivo de la entrega.
+  fuente\                               Codigo, herramientas y pruebas para reproducir la entrega.
+
+
+NOVEDADES
+  Version 5.1
+  - Desarme por niveles (1, 2 y 3) y retirada de piezas a mano en modo DESARME: se retira el entorno (cielo,
+    agua, muros, instalaciones y la otra hoja) y la compuerta con el pasamanos queda sobre fondo blanco.
+    Al ARMAR, cuando todas las piezas vuelven a su sitio, se restablecen el fondo y el entorno.
+  - Lineas rojas punteadas: cada pieza que se movio se une con el punto exacto donde encaja en la pieza que la
+    recibe (marcado con un punto rojo), aunque esa pieza tambien se haya movido; nunca apuntan al aire.
+  - Las lineas van por grupos: la tornilleria que sale de una misma cara de una pieza (p. ej. 4 tornillos) es una
+    sola linea; un bloque que se mueve entero, otra; una pieza que se mueve sola, la suya.
+  - Opcion LINEAS: TODAS o SOLO SELECCIONADAS (PC: panel Desarmado por niveles; gafas: menu INSPECCION).
+    En SOLO SELECCIONADAS, cada clic (o gatillo) en una pieza anade o quita la linea de su grupo; en una pieza
+    fija se ven las lineas de lo que encaja en ella. LIMPIAR quita todas.
+
+  Version 5.0
+  - Recorrido continuo: plataforma de acceso, cruce sobre las compuertas, isla central con la casa de control,
+    escalera de servicio, galeria bajo la isla, sala hidraulica (gabinete MG 113 con el estado real del pasamanos y
+    unidad hidraulica) y sala de control y comunicaciones (racks).
+  - Camara paralela al otro lado de la isla, con su par de hojas moviendose con el mismo mecanismo.
+  - Destinos del recorrido: barra superior en el PC y pestana RECORRIDO en el menu de las gafas.
+  - Vista general con la opcion "Ver salas bajo la plataforma" (corte de la losa, la casa y los techos).
+  - Panel Referencias con las fotos y videos de la visita por zona.
+  - Boton "Entrar en VR" en la pantalla principal.
+  - Se retiro la opcion Aislar (PC y gafas). Se mantienen inspeccionar con la mano, desarme, rayos X, corte,
+    camaras, maqueta en realidad mixta y el resto de opciones de la version anterior.
+  - Rendimiento en el visor: solo se dibuja lo que puede verse (bajo la isla no se dibuja el exterior), las hojas
+    lejanas usan una version simplificada que sigue al mecanismo y las instalaciones van agrupadas en pocas mallas.
+
+
+1. PC
+  - Doble clic en INICIAR_PASAMANOS_NUEVA_VERSION.bat. Funciona desde cualquier carpeta, incluso con espacios o
+    acentos en la ruta. Mantenga juntos el HTML y la carpeta referencias.
+  - Requisitos: Windows 10 u 11 con Microsoft Edge (incluido en Windows) o Google Chrome, y tarjeta grafica con
+    WebGL 2. No necesita instalacion, servidor ni Internet.
+  - Para usar otro navegador: variable de entorno PASAMANOS_BROWSER con la ruta de su ejecutable.
+  - Si el navegador no abre el archivo: arrastre PASAMANOS_NUEVA_VERSION.html a una ventana de Edge o Chrome.
+
+
+2. REALIDAD VIRTUAL (WebXR)
+  A. Meta Quest 3 sin PC (recomendada para la presentacion)
+     1. El visor necesita el modo desarrollador (lo autoriza TI). Conecte el Quest al PC con cable USB-C de datos.
+     2. Doble clic en INSTALAR_EN_QUEST.bat y acepte "Permitir depuracion USB" dentro del visor.
+     3. En el visor: Biblioteca > Fuentes desconocidas > "Simulador Pasamanos".
+     4. La app abre el simulador en el Navegador del Quest (servidor interno en el propio visor, direccion local
+        segura). Cuando termine de cargar, pulse "Recorrer con las gafas (VR)" o "Entrar en VR".
+     Si ya tenia instalada una version anterior, se actualiza encima (misma firma).
+
+  B. Quest Link / Air Link desde el PC
+     Active Quest Link o Air Link (app Meta Quest Link en el PC, con Meta como runtime OpenXR), abra el
+     simulador con INICIAR_PASAMANOS_NUEVA_VERSION.bat y pulse "Entrar en VR".
+
+  C. No admitido: abrir el HTML del PC desde el Navegador del Quest por la red (http://IP-del-PC). Esa
+     direccion no es un contexto seguro y el navegador no ofrece WebXR. Use la opcion A o B.
+
+
+3. CONTROLES
+  PC (recorrido): W A S D o flechas caminar - Shift correr - clic en la escena para mirar con el raton -
+      Esc liberar el raton. Barra superior: Primera persona / Vista general y destinos 01 a 06.
+      Panel Pasamanos (abajo a la izquierda): extender, retraer, parar, automatico y velocidad.
+      "Inspeccionar mecanismo" abre las herramientas completas (camaras, vistas, modos de trabajo, desarme,
+      aprendizaje y ficha de piezas); "Volver al recorrido" regresa.
+  Meta Quest (mandos):
+      Stick izquierdo: caminar; con locomocion "teletransporte", empuje hacia delante, apunte y suelte.
+      Stick derecho: girar.  Gatillo: seleccionar o pulsar.  Boton lateral: agarrar (inspeccion con la mano).
+      X: menu (pestanas RECORRIDO, MECANISMO, INSPECCION, VISTA, ENTORNO y SISTEMA).  Y: cambiar modo.
+      A: saltar.  B: agacharse.  Manos: pellizcar = seleccionar o agarrar.
+      RECORRIDO lleva directamente a cada punto: acceso, compuertas, escalera, galeria, sala hidraulica y control.
+
+
+4. PROBLEMAS FRECUENTES
+  - Pantalla en blanco o lenta: use Edge o Chrome actualizados y calidad Ligera (boton de ajustes).
+  - No aparece el boton "Entrar en VR" en el PC: Quest Link no esta activo o el navegador no tiene WebXR.
+  - El instalador no encuentra el visor: cable de datos, modo desarrollador y aviso de depuracion aceptado.
+    Si el visor esta gestionado por TI, la instalacion la hace TI con el mismo archivo .apk.
+  - En el visor va lento: en el menu de las gafas, SISTEMA > calidad BAJO.
+  - Los videos de referencia no se reproducen en el PC: compruebe que la carpeta referencias esta junto al HTML.
+
+
+5. REPRODUCIR LA ENTREGA (carpeta fuente)
+  Requisitos ya incluidos en fuente\tools: Node (dependencias en fuente\06_web\node_modules), JDK 17 y SDK de
+  Android portables. Desde fuente\:
+    cd 06_web  y  npm run build                                                  (web)
+    node tools\generar_encajes.mjs  y luego npm run build   (solo si cambia el modelo: encajes del desarme)
+    node tools\build_single_html.mjs 06_web\dist ..\PASAMANOS_NUEVA_VERSION.html   (HTML unico + referencias)
+    powershell -ExecutionPolicy Bypass -File tools\android\build_apk.ps1 -Out ..\PASAMANOS_NUEVA_VERSION.apk -KeyDir <carpeta de la clave>
+  La clave de firma no se incluye en la entrega: las actualizaciones deben firmarse siempre con la misma clave
+  del proyecto. Pruebas automaticas en fuente\07_tests (node 07_tests\<prueba>.mjs <url del simulador>);
+  las pruebas de esta version son nueva_version_e2e.mjs y desarme_fondo_e2e.mjs.

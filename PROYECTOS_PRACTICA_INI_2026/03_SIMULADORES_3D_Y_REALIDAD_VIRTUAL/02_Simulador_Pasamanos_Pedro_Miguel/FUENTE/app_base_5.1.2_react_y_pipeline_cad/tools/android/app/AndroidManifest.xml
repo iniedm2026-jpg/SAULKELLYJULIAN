@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App del simulador del pasamanos para Meta Quest: servidor local (localhost) + Navegador del visor (WebXR). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="local.pasamanos.simulador"
+    android:versionCode="10"
+    android:versionName="5.1.2">
+
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="32" />
+
+    <!-- necesario para abrir el socket del servidor local (solo 127.0.0.1) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <queries>
+        <package android:name="com.oculus.browser" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="http" />
+        </intent>
+    </queries>
+
+    <!-- la app es un panel 2D que abre el Navegador del visor; la RV/RM (WebXR -> OpenXR) la ofrece el navegador -->
+    <uses-feature android:name="android.hardware.vr.headtracking" android:required="false" />
+    <!-- sin pantalla tactil (visor): evita el requisito implicito "faketouch" -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.faketouch" android:required="false" />
+
+    <application
+        android:label="Simulador Pasamanos"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false">
+        <!-- visores Meta Quest compatibles (sin codigo nativo: independiente de la arquitectura, arm64 en Quest 3) -->
+        <meta-data android:name="com.oculus.supportedDevices" android:value="quest2|quest3|quest3s|questpro" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name=".ServerService"
+            android:exported="false" />
+    </application>
+</manifest>

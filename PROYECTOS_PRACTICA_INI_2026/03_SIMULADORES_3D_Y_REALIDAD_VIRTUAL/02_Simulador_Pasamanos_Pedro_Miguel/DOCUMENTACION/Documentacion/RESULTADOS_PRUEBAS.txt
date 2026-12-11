@@ -1,0 +1,254 @@
+Resultados de las pruebas automáticas · 2026-10-21T20:32:21.805Z
+HTML probado: file:///D:/PMPM_trabajo/PASAMANOS_PEDRO_MIGUEL/PASAMANOS_PEDRO_MIGUEL.html
+Entorno: Chrome/Edge sin ventana en un PC con Windows. No incluye pruebas en un visor Meta Quest físico.
+
+=== Modo pasamanos: inicio, CAD completo, secuencia, bloqueos, desarme, alojamiento y cambios de modo (pasamanos_e2e.mjs) · CORRECTA · 100 s
+OK   Abre directamente en el pasamanos (sin menú inicial ni diálogo que tape)
+OK   Sin barcos, locomotoras, puente ni Miraflores en el inicio
+OK   La cámara encuadra el mecanismo principal · centro en pantalla 0.01,0.04 · 8/8 esquinas de su caja visibles
+OK   Controles iniciales del pasamanos: mover, pausa, vistas, piezas, desarmar, plano y esclusas completas
+OK   Sin controles de operación de esclusas en el modo pasamanos
+OK   El mecanismo principal se dibuja con su CAD completo · 1513 mallas · 1025 piezas · 1.643.207 triángulos · 0 ocultas
+OK   Todas las piezas del catálogo están enlazadas al modelo · 1025/1025
+OK   La escalera conserva toda su geometría CAD · 1.066.682 de 1.066.682 triángulos
+OK   «Bajar pasamanos»: aviso, escalera y pasamanos en ese orden · aviso → escaleras → pasamanos → recogido
+OK   Pasamanos abajo con la luz encendida y las hojas cerradas · Pasamanos abajo y escalera guardada · la compuerta puede abrir
+OK   «Pausar» detiene el pasamanos donde está · posición 0.024
+OK   «Continuar» y «Subir pasamanos»: pasamanos, escalera y luz apagada, en ese orden · pasamanos → escaleras → habilitado
+OK   Con el paso desplegado las compuertas no abren y se explica el motivo · Primero recoja la escalera
+OK   El mando técnico «Retraer» respeta el bloqueo (exige aviso y escalera recogida)
+OK   «Desarmar» separa las piezas del mecanismo principal · desplazamiento máximo 3.29 m
+OK   Las otras hojas no se desarman ni se deforman
+OK   La operación queda en pausa durante el desarme
+OK   «Armar» devuelve cada pieza a su posición exacta
+OK   Con la hoja abierta, el mecanismo y la escalera guardada quedan dentro del nicho · 363298 puntos revisados · 0 fuera
+OK   Con las hojas abiertas el pasamanos no puede subir
+OK   Tres cambios de modo de ida y vuelta sin estados incoherentes
+OK   Modo pasamanos: solo las hojas MG 57 y MG 56; en «Ver esclusas completas», todas · pasamanos: MG56,MG57 (cilindros 2, escalera CAD en MG 57 sí y 1 réplica) · esclusas: 24 hojas (cilindros 24, escaleras 24) · de vuelta: MG56,MG57
+OK   Sin errores de JavaScript ni WebGL
+OK   Sin peticiones a Internet
+
+24/24 comprobaciones correctas
+
+=== Plano incluido y vínculos de las piezas con el PDF (plano_e2e.mjs) · CORRECTA · 55 s
+OK   El PDF original está incrustado (sin descargas)
+OK   Se pulsa con el ratón sobre un tornillo del modelo · hex_cap_1_2x4_1_2_unc_022 → 6C TORNILLO DE CABEZA HEXAGONAL
+OK   Clic sobre la pieza: queda seleccionada y la ficha muestra nombre y código · 6C · TORNILLO DE CABEZA HEXAGONAL
+OK   La ficha ofrece «Ver en plano»
+OK   Abre el visor en la hoja correcta · hoja M-0009 (página 9)
+OK   Centra el punto de la pieza en el visor · desvío 19, 19 px
+OK   Amplía la zona (escala ≥ 3× la de hoja completa) · escala 3.60 px/pt
+OK   pdf.js lee el código de la pieza dentro del resaltado · 6C
+OK   El resaltado está sobre la llamada
+OK   Tras ampliar y desplazar el resaltado sigue sobre la llamada · 0.09 px
+OK   Tras cambiar el tamaño del visor el resaltado sigue sobre la llamada · 0.09 px
+OK   Las demás ubicaciones de la pieza también se señalan · lista en la página 9
+OK   «Volver al modelo» conserva la pieza seleccionada y la cámara
+OK   Una pieza sin número propio remite a su conjunto y lo explica · conjunto 8
+OK   Verificación cruzada: el texto de pdf.js coincide en todas las ubicaciones · 315/315
+OK   Todos los códigos del catálogo tienen ubicación en el plano · 108/108 · 100 con llamada y línea guía
+OK   Sin errores de JavaScript
+OK   Sin peticiones a Internet
+
+18/18 comprobaciones correctas
+
+=== Esclusas completas: barcos en espera, un tránsito a la vez y tránsitos completos (transitos_e2e.mjs) · CORRECTA · 277 s
+OK   Inicio en el modo pasamanos sin barcos
+OK   «Ver esclusas completas» abre el modo esclusas
+OK   Portacontenedores asignado a la vía este, esperando en el extremo superior · popa a 535 m, proa a 250 m (barrido de G1 hasta 36 m, morro del muro guía 230 m)
+OK   Crucero asignado a la vía oeste, esperando en el extremo inferior · proa a -590 m (barrido de G6 desde -364 m, morro -564 m)
+OK   Los barcos esperan fuera de las cámaras
+OK   Mangas compatibles con las cámaras · semimanga 15.2 m / 16 m · semiancho de cámara 16.62 m
+OK   Separación entre las vías mayor que la manga · 51.2 m entre ejes
+OK   Estado sencillo «Barco esperando»
+OK   portacontenedores: «Iniciar tránsito» arranca el tránsito
+OK   portacontenedores: el otro barco no puede iniciar mientras tanto
+OK   portacontenedores: tránsito completo · 508 muestras · 133 s · fin true · terminado true · x -1142.5 / salida -1142.5
+OK   portacontenedores: nunca se solapa con una compuerta que no esté abierta del todo · 0 muestras con solape
+OK   portacontenedores: sin escalones de agua bajo el casco · tolerancia 6 cm
+OK   portacontenedores: flota al nivel del agua
+OK   portacontenedores: sigue su vía sin invadir la otra
+OK   portacontenedores: ninguna hoja se mueve con el casco en su barrido
+OK   portacontenedores: el otro barco permanece quieto fuera de las cámaras (en espera o ya terminado)
+OK   portacontenedores: sin saltos visibles de posición
+OK   portacontenedores: pasos peatonales restablecidos al terminar
+OK   portacontenedores: estados en lenguaje sencillo · Preparando el paso · Abriendo compuertas · Entrando · Cerrando compuertas · Nivelando agua · Saliendo · Restableciendo el paso · Tránsito terminado
+OK   Tras el primer tránsito se puede iniciar el segundo
+OK   El barco que ya cruzó no puede repetir sin reiniciar
+OK   crucero: «Iniciar tránsito» arranca el tránsito
+OK   crucero: el otro barco no puede iniciar mientras tanto
+OK   crucero: tránsito completo · 430 muestras · 113 s · fin true · terminado true · x 742.5 / salida 742.5
+OK   crucero: nunca se solapa con una compuerta que no esté abierta del todo · 0 muestras con solape
+OK   crucero: sin escalones de agua bajo el casco · tolerancia 6 cm
+OK   crucero: flota al nivel del agua
+OK   crucero: sigue su vía sin invadir la otra
+OK   crucero: ninguna hoja se mueve con el casco en su barrido
+OK   crucero: el otro barco permanece quieto fuera de las cámaras (en espera o ya terminado)
+OK   crucero: sin saltos visibles de posición
+OK   crucero: pasos peatonales restablecidos al terminar
+OK   crucero: estados en lenguaje sencillo · Preparando el paso · Abriendo compuertas · Entrando · Cerrando compuertas · Nivelando agua · Saliendo · Restableciendo el paso · Tránsito terminado
+OK   «Reiniciar» recoloca los dos barcos en espera
+OK   «Pausar» detiene la operación
+OK   «Continuar» la reanuda
+OK   «Volver al pasamanos» regresa al mecanismo y deja las esclusas en reposo
+OK   Sin errores de JavaScript ni WebGL
+
+39/39 comprobaciones correctas
+
+=== Coherencia física: pasamanos a ras de piso, escalera y barandales, labio, cilindros, fondo del nicho, réplicas, recorrido a pie y plano (fisica_e2e.mjs) · CORRECTA · 787 s
+OK   Pasamanos abajo a ras de la rejilla (parte superior del tubo) · tubo a 0.083 m (arriba 1.12 m)
+OK   Escalera: ensamblaje completo del CAD (Ensamble de Escalera y Barra de Baranda) · 125 piezas, 303 ocurrencias, 1.066.682 triángulos, 15 grupos móviles
+OK   Escalera desplegada: el descanso se apoya en el coronamiento con sus esquinas de amortiguador · amortiguadores a 1.504 m (corona 1.474 m más el remate del borde); apoyan en el macizo 9 de 13 puntos (corto 8, largo 1); el resto sobresale de la cara del muro o queda sobre el borde de la muesca
+OK   Escalera desplegada: la plataforma del pie a la altura de la pasarela · plataforma a 0.113 m (pasarela a 0,105 m)
+OK   Escalera recogiéndose: el carro del pie rueda por la base (altura constante) hacia la plataforma · recorre 1.35 m a -0.046 m de altura
+OK   Escalera recogiéndose: sin interferencias nuevas con la hoja, la pasarela, el coronamiento ni entre sus piezas (10 posiciones) · columna 90°, cilindro +357 mm; contactos documentados con ME_aisc_l_2_x_2_x_3_8_354_331_002, ME_aisc_l_2_x_2_x_3_8_354_331_002_1, ME_17750_tubo_6x4x20_008, ME_17750_tubo_6x4x20_008_1
+OK   Coronamiento macizo: solo la muesca de la arista por la que baja el tramo · muesca de 0.045 m² dentro del labio
+OK   Hoja abriéndose: escalera recogida, barandas y postes plegados y pasamanos bajo el labio del nicho · 780533 puntos, máximo 0.46 m, labio a 1.05 m
+OK   Cilindros: uno por hoja (24), muñón dentro del muro detrás del fondo del nicho · muñón a 5.65 m detrás del fondo del nicho
+OK   Cilindros: carrera entre cerrada y abierta (iguales en los muros exteriores; en el muro central, separados a lo largo del muro) · exteriores 5.21 m; muro central 5.02 y 5.37 m
+OK   Cilindros: la camisa, con su cabeza, queda dentro del muro (solo sale el vástago) · cabeza a 0.20 m o más detrás del fondo del nicho (hoja cerrada)
+OK   Cilindros: el vástago termina en el ojo del CAD de la hoja · desvío 0.2 cm respecto al pasador del ojo
+OK   Cilindros: sin choques en la apertura (MG 57) · cerrada, 1/4, media, 3/4 y abierta
+OK   Fondo del nicho opaco con la abertura del cilindro (muro oeste e isla central) · {"MG57":{"pared":195,"abert":12,"pasa":0},"MG56":{"pared":191,"abert":16,"pasa":0}}
+OK   Réplicas: mecanismo con el detalle completo de cerca (sin cajas de pocos triángulos) · 1239 k triángulos por réplica (CAD 1079 k)
+OK   Réplicas: escalera del CAD por grupos con el mismo movimiento · 15/15 grupos
+OK   Recorrido (esclusas): el borde del muro de cámara impide caer al agua · -80.00,1.47,-17.23 | 60.00,1.45,-17.23
+OK   Recorrido (esclusas): la escalera se baja por sus peldaños hasta la pasarela · fin w=7.53 y=0.10
+OK   Recorrido (esclusas): la escalera se sube hasta el coronamiento · fin w=-1.32 y=1.47
+OK   Recorrido (esclusas): los costados de la pasarela y de la escalera no se atraviesan · s=0.27 y=0.10 | s=-0.11 y=0.10 | s=0.36 y=0.78
+OK   Recorrido (pasamanos): el borde del muro de cámara impide caer al agua · -80.00,1.47,-17.23 | 60.00,1.45,-17.23
+OK   Recorrido (pasamanos): la escalera se baja por sus peldaños hasta la pasarela · fin w=7.46 y=0.10
+OK   Recorrido (pasamanos): la escalera se sube hasta el coronamiento · fin w=-1.32 y=1.47
+OK   Recorrido (pasamanos): los costados de la pasarela y de la escalera no se atraviesan · s=0.27 y=0.10 | s=0.02 y=0.10 | s=0.33 y=0.90
+OK   Plano: dibuja la hoja aunque se amplíe sin parar · 3.9 s después del último giro de la rueda
+OK   Plano: cambia de hoja y la dibuja · 14 hojas en la lista
+OK   Sin errores de JavaScript
+
+27/27 comprobaciones correctas
+
+=== Regresión de funciones existentes, entorno y rendimiento (regresion_e2e.mjs) · CORRECTA · 100 s
+OK  Carga completa · 10.5 s hasta el modelo
+OK  Invitación al tutorial en el primer uso, sin bloquear la vista
+OK  Recorrido: ir a acceso · zona acceso, cámara first
+OK  Recorrido: ir a exclusa · zona exclusa, cámara first
+OK  Recorrido: ir a escalera · zona escalera, cámara first
+OK  Recorrido: ir a galeria · zona galeria, cámara first
+OK  Recorrido: ir a hidraulica · zona hidraulica, cámara first
+OK  Recorrido: ir a electronica · zona electronica, cámara first
+OK  Vista de salas bajo la plataforma oculta la casa de control
+OK  Casa de control visible al volver
+OK  Cámara first
+OK  Cámara second
+OK  Cámara third
+OK  Cámara free
+OK  Cámara inspection
+OK  Vistas de cámara predefinidas · GENERAL, PASAMANOS, CILINDRO
+OK  Enclavamiento: el pasamanos no baja con el paso desplegado · Primero active el aviso luminoso de retirada del paso
+OK  Extender · posición 0.053
+OK  Parar
+OK  Retraer
+OK  Automático
+OK  Velocidad
+OK  Desarme nivel 1
+OK  Desarme nivel 2
+OK  Desarme nivel 3
+OK  Fondo blanco del desarme oculta el entorno nuevo
+OK  Separación del desarme · suma de desplazamientos 188.5 m → 376.9 m con 2×
+OK  Armado exacto tras desarmar · máx 0.0e+0 m
+OK  Inspeccionar pieza seleccionada
+OK  Devolver pieza
+OK  Ocultar pieza no cambia el mecanismo
+OK  El mecanismo funciona con piezas ocultas
+OK  Con el entorno oculto el pasamanos se sigue dibujando · 334 llamadas de dibujo
+OK  Ocultar entorno conserva el pasamanos y su estado
+OK  Ocultar entorno no cambia compuertas, pasos ni agua
+OK  Mostrar todo recupera el entorno
+OK  En el modo esclusas se ven el puente, Miraflores y los barcos
+OK  Ocultar edificio individualmente
+OK  Ocultar puente individualmente
+OK  Ocultar barco individualmente
+OK  Ocultar locomotoras individualmente
+OK  Ocultar agua individualmente
+OK  Ocultar secundarios individualmente
+OK  Sin peticiones a Internet
+OK  Solo se abre el propio HTML (ningún otro archivo)
+OK  Fotos y videos de «Referencias» y cuadros de la galería dentro del HTML · 15 videos y 73 fotos de 88, 3/3 cuadros
+OK  Consola sin errores
+Rendimiento modo pasamanos (vista inicial, Chrome en este PC): {"fps":60,"llamadas":826,"triangulos":3050900,"programas":49,"texturas":108}
+Rendimiento modo esclusas (vista general, Chrome en este PC): {"fps":60,"llamadas":316,"triangulos":2899884,"programas":68,"texturas":132}
+Rendimiento 5.1.2 (vista general del recorrido): {"fps":60,"llamadas":70,"triangulos":376990,"programas":34,"texturas":101} · carga 14.9 s
+RESULTADO: 47 comprobaciones correctas
+
+=== Piezas y líneas (ejemplos obligatorios) (piezas_lineas_e2e.mjs) · CORRECTA · 51 s
+OK  Catálogo enlazado al modelo · 41 entradas de primer nivel
+OK  Al entrar al desarme: vista limpia con líneas de la selección
+OK  1. «35B. Tubo conector»: se ven sus líneas · 8 líneas, todas del 35B
+OK  2. «35. Marco de soporte corto»: líneas de todo el conjunto · 58 líneas
+OK  Conjunto + subpieza seleccionados: sin líneas duplicadas
+OK  Modo «Líneas del conjunto» con 35B: líneas del 35 completo
+OK  3. Dos tipos de piezas: se ven ambos grupos · 10 líneas: 8 del 35B y 2 del 33
+OK  4. Una instancia: solo esa instancia · 1 línea(s) del pin 30 · 6/40
+OK  5. «Todas las líneas»: todas las del desarme actual · 599 líneas
+OK  6. «Sin líneas»: desaparecen sin modificar el desarme
+OK  7. «Limpiar selección»: sin resaltado y sin líneas del modo selección
+OK  8. Pieza elegida en el modelo: se actualizan árbol y ficha · G-COMPUERTA · —COMPUERTA DE INGLETE (parte superior, referencia)
+OK  9. Pieza elegida en el árbol: se resalta en el modelo · 191 mallas resaltadas del 24
+OK  Ocultar etiquetas no oculta piezas
+OK  Etiquetas con nombre de la selección
+OK  Los extremos de las líneas siguen a las piezas al cambiar la separación
+OK  Armado correcto después de desarmar
+OK  Sin líneas con el mecanismo armado
+OK  Consola sin errores
+RESULTADO: 19 comprobaciones correctas
+
+=== Tutorial completo con una persona nueva (simulada) (tutorial_e2e.mjs) · CORRECTA · 138 s
+OK   1  ¿Qué es este simulador?  (1.2 s)
+OK   2  La barra de acciones  (1.2 s)
+OK   3  La ayuda siempre a mano  (1.1 s)
+OK   4  Mirar alrededor  (3.2 s)
+OK   5  Acercarse y alejarse  (2.7 s)
+OK   6  Cambiar de vista  (2.3 s)
+OK   7  Si te desorientas  (3.0 s)
+OK   8  Cómo funciona  (2.0 s)
+OK   9  Bájalo  (1.9 s)
+OK  10  Pausa  (1.9 s)
+OK  11  Súbelo otra vez  (18.2 s)
+OK  12  Controles técnicos  (1.9 s)
+OK  13  Selecciona una pieza  (3.4 s)
+OK  14  Su ficha  (1.2 s)
+OK  15  Ver en plano  (1.9 s)
+OK  16  Vuelve al modelo  (3.3 s)
+OK  17  Busca una pieza  (3.0 s)
+OK  18  Enfoca la selección  (1.9 s)
+OK  19  Desarma el mecanismo  (2.3 s)
+OK  20  Los tres niveles  (2.7 s)
+OK  21  Las líneas de montaje  (2.7 s)
+OK  22  Ocultar no es desarmar  (2.6 s)
+OK  23  Vuelve a mostrarla  (1.9 s)
+OK  24  Vuelve a armar  (4.9 s)
+OK  25  Abre las esclusas completas  (2.4 s)
+OK  26  Dónde está cada barco  (2.7 s)
+OK  27  Elige un barco e inicia el tránsito  (2.2 s)
+OK  28  Un tránsito a la vez  (2.6 s)
+OK  29  Cambia la vista  (2.3 s)
+OK  30  Vuelve al pasamanos  (3.4 s)
+OK  31  1 · Encuentra una pieza  (4.4 s)
+OK  32  2 · Míralo en el plano  (2.6 s)
+OK  33  3 · Desarma  (2.3 s)
+OK  34  4 · Arma de nuevo  (6.1 s)
+OK  35  5 · Baja el pasamanos  (3.2 s)
+OK  36  ¡Práctica completada!  (0.2 s)
+Estado al terminar: {"activo":false,"desarme":0,"ocultas":0,"resaltado":"none","tarjetaOculta":true,"completados":["A","B","C","D","E","F","H"],"aviso":"Tutorial terminado. Para volver a abrir la ayuda pulsa «Ayuda» en la barra inferior.","operacionInicial":true}
+RESULTADO: tutorial completado y aplicación en estado utilizable
+
+=== Menú de las gafas (simulado en PC) (vr_menu_simulado.mjs) · CORRECTA · 21 s
+vr_menu_inspeccion: contenido hasta y=913 de 1060 · 12 botones nuevos
+vr_menu_entorno: contenido hasta y=872 de 1060 · 12 botones nuevos
+vr_menu_operacion: contenido hasta y=872 de 1060 · 12 botones nuevos
+vr_menu_esclusas: contenido hasta y=940 de 1060 · 15 botones nuevos
+vr_menu_ayuda: contenido hasta y=777 de 1060 · 8 botones nuevos
+vr_menu_tutorial: contenido hasta y=696 de 1060 · 5 botones nuevos
+{"modoAntes":"selected","modoDespues":"all","lineasTodas":"ok","modo":"all","ocultarEntorno":"ok","oculto":true,"mostrarTodo":"ok","visible":true,"bajar":"ok","retirando":true,"pausaPas":"ok","pausadoPas":true,"aEsclusas":"ok","modoEsclusas":true,"crucero":"ok","viaO":true,"transito":"ok","auto":true,"otro":"ok","sigueO":true,"pausa":"ok","pausado":true,"reiniciado":true,"volver":"ok","modoPasamanos":true,"iniciar":"ok","tutorialActivo":true,"siguiente":"ok","paso":1,"salir":"ok","tutorialTrasSalir":false}
+RESULTADO: menú de las gafas (simulado) correcto
+
+TOTAL: todas las pruebas correctas

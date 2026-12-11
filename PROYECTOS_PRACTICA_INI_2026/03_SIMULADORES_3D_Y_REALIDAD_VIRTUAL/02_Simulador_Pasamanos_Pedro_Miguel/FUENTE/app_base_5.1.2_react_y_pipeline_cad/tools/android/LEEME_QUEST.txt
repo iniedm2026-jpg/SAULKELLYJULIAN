@@ -1,0 +1,44 @@
+SIMULADOR DEL PASAMANOS - APP PARA META QUEST
+Uso interno ACP - PROPUESTA sujeta a validación.
+
+CONTENIDO DE ESTA CARPETA
+  Simulador.apk (o SimuladorPasamanos_Quest.apk)   La app v2. Lleva dentro el simulador completo y funciona sin PC ni Internet.
+  INSTALAR_EN_QUEST.bat          Instalador de doble clic (usa adb por cable USB).
+  platform-tools\                adb oficial de Google (Android SDK Platform-Tools 37.0.1).
+
+ANTES DE EMPEZAR (una sola vez)
+  - El visor necesita el MODO DESARROLLADOR, que exige una cuenta u organización de desarrollador de Meta.
+    Activarlo en un visor de la ACP lo decide y autoriza TI/Ciberseguridad.
+  - Si el visor está gestionado (Meta Horizon Managed Solutions), la instalación la hace TI desde su
+    consola con este mismo .apk.
+  - Para activarlo: app Meta Horizon del teléfono > Dispositivos > el visor > Configuración del visor >
+    Modo desarrollador (la ruta puede variar según la versión de la app de Meta).
+
+INSTALAR
+  1. Conecta el Quest al PC con un cable USB-C de datos.
+  2. Doble clic en INSTALAR_EN_QUEST.bat.
+  3. En el visor acepta "Permitir depuración USB" (marca "Permitir siempre desde este equipo").
+  4. Cuando diga LISTO, desconecta el cable.
+
+USAR
+  - En el visor: Biblioteca > filtro "Fuentes desconocidas" > "Simulador Pasamanos".
+  - La app arranca un servidor local interno (solo accesible desde el propio visor) y abre el
+    simulador en el Navegador del Quest.
+  - Cuando cargue la máquina, pulsa 🥽 VR / MR: aparece la pantalla de INICIO (escaneo del entorno, calidad,
+    altura, mano dominante, locomoción, passthrough) y luego INICIAR SIMULACIÓN.
+  - Si el Navegador pide permiso para realidad mixta / datos espaciales, acéptalo (passthrough, planos, anclas).
+  - Mandos: X menú · stick izquierdo caminar · stick derecho girar · gatillo seleccionar ·
+    botón lateral agarrar · girar la muñeca desenrosca · A saltar · B agacharse · Y cambiar modo.
+    Con las manos: pellizcar = seleccionar / agarrar.
+  - Si va lento, pon CALIDAD BAJA antes de pulsar VR. La calidad por defecto en el visor es MEDIA.
+  - Al terminar, abre la app y pulsa DETENER SERVIDOR (o déjalo: no consume red).
+
+ACTUALIZAR
+  - Vuelve a ejecutar INSTALAR_EN_QUEST.bat con el .apk nuevo. Las actualizaciones deben estar firmadas
+    con la misma clave del proyecto (tools\android\pasamanos_quest.jks). Guarda esa clave y su contraseña
+    en un lugar seguro y no las compartas.
+
+DESINSTALAR
+  - En el visor: Biblioteca > Fuentes desconocidas > "..." en la app > Desinstalar.
+  - O desde el PC: platform-tools\adb.exe uninstall local.pasamanos.simulador
+

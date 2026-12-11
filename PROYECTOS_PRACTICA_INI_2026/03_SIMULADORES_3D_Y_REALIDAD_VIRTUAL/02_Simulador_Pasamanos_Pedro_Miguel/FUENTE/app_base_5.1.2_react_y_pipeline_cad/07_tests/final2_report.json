@@ -1,0 +1,425 @@
+{
+ "started": "2026-10-06T22:22:17.258Z",
+ "checks": [
+  {
+   "name": "arranque: hoja original, esclusa y segunda hoja listas",
+   "ok": true,
+   "detail": {
+    "s": 15.86
+   }
+  },
+  {
+   "name": "plano de encuentro medido en la placa de apoyo miter del CAD",
+   "ok": true,
+   "detail": "Miter End Bearing Plate:19"
+  },
+  {
+   "name": "ángulo de cada hoja respecto a la transversal = 26,60° ± 0,05 (pendiente 1:2 de la placa)",
+   "ok": true,
+   "detail": 26.598
+  },
+  {
+   "name": "ancho de la cámara entre muros (derivado del modelo) 30–36 m",
+   "ok": true,
+   "detail": 33.24
+  },
+  {
+   "name": "segunda hoja: todas las mallas de la original (ninguna pieza perdida)",
+   "ok": true,
+   "detail": {
+    "original": 1504,
+    "segunda": 1504
+   }
+  },
+  {
+   "name": "segunda hoja: mismos triángulos que la original",
+   "ok": true,
+   "detail": {
+    "original": 2459775,
+    "segunda": 2459775
+   }
+  },
+  {
+   "name": "segunda hoja: matrices propias (la simetría va en los vértices) y BVH de colisión",
+   "ok": true,
+   "detail": {
+    "combinadas": 88,
+    "negativas": 0
+   }
+  },
+  {
+   "name": "segunda hoja = simétrica exacta de la original en 0–100 %, sincronizada por la app (< 0,01 mm)",
+   "ok": true,
+   "detail": {
+    "worst_m": 3.973605926116015e-15,
+    "puntos": 483,
+    "involution_m": 1.9860273225978185e-15
+   }
+  },
+  {
+   "name": "barandal retraído A RAS DE PISO (parte superior del tubo al nivel de la rejilla, 0 a +2 mm)",
+   "ok": true,
+   "detail": 0.0001
+  },
+  {
+   "name": "barandal extendido sin cambios respecto a la v2 (1,038 m)",
+   "ok": true,
+   "detail": 1.038
+  },
+  {
+   "name": "tope inferior = ras de piso; interferencias del tramo extra registradas en kinematics.json",
+   "ok": true,
+   "detail": {
+    "e": 0.04255,
+    "n": 32,
+    "top": [
+     [
+      "17750 TUBO INOX 4X2X20 BP1_MIR1:1",
+      "AISC L 2 x 2 x 3/8 - 354.331:2",
+      15.26
+     ],
+     [
+      "94748A917_Knob-Grip Push-Button Quick-Release Pin:7",
+      "17750 TUBO CONECTOR  5X3X16:1",
+      6.92
+     ],
+     [
+      "94748A917_Knob-Grip Push-Button Quick-Release Pin:3",
+      "17750 TUBO CONECTOR  5X3X16:1",
+      6.38
+     ],
+     [
+      "94748A917_Knob-Grip Push-Button Quick-Release Pin:7",
+      "17750 TUBO 6X4X800:2",
+      5.59
+     ],
+     [
+      "94748A917_Knob-Grip Push-Button Quick-Release Pin:5",
+      "AISC L 2 x 2 x 3/8 - 354.331:3",
+      5.11
+     ],
+     [
+      "94748A917_Knob-Grip Push-Button Quick-Release Pin:3",
+      "17750 TUBO 6X4X800:1",
+      4.78
+     ]
+    ]
+   }
+  },
+  {
+   "name": "ESQUINA: los barandales interior y exterior no se cruzan en todo el recorrido (ida y vuelta)",
+   "ok": true,
+   "detail": {
+    "separacionMinima_m": 0.05
+   }
+  },
+  {
+   "name": "ESQUINA: interior y exterior equidistantes del eje en cada posicion (diferencia <= 1 cm)",
+   "ok": true,
+   "detail": {
+    "diferenciaMaxima_m": 0.0036,
+    "ajuste": {
+     "holguraAlEje_m": 0.025,
+     "separacionEntreHojas_m": 0.05,
+     "tubos": [
+      {
+       "lado": "interior",
+       "pieza": "17750 TUBO INOX  MITER UP 4X2 BP TEST_MIR1:1",
+       "verticesMovidos": 304,
+       "cambioLargo_m": -0.0913,
+       "ejeAntes_m": -0.0567
+      },
+      {
+       "lado": "exterior",
+       "pieza": "17750 TUBO INOX  MITER UP 4X2 BP TEST:2",
+       "verticesMovidos": 304,
+       "cambioLargo_m": 0.3397,
+       "ejeAntes_m": 0.3287
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ESQUINA: separacion final con el barandal extendido = 5 cm en ambos lados",
+   "ok": true,
+   "detail": {
+    "e": 1,
+    "interior": 0.05,
+    "exterior": 0.05
+   }
+  },
+  {
+   "name": "se cruza a pie de la pasarela de una hoja a la otra por el encuentro miter (sin caídas, de pie sobre la pasarela: rejilla 0,08 m o travesaño del marco 0,03 m)",
+   "ok": true,
+   "detail": {
+    "distanciaAlDestino": 0.03,
+    "yFinal": 0.085,
+    "yMinMarcha": 0.085,
+    "vidas": 3
+   }
+  },
+  {
+   "name": "apoyo de la pasarela simétrico entre hojas (≥ 99 % de puntos a ≤ 5 mm; el resto, bordes de huecos de la rejilla)",
+   "ok": true,
+   "detail": {
+    "puntos": 910,
+    "iguales": 909,
+    "fraccion": 0.9989010989010989
+   }
+  },
+  {
+   "name": "rendimiento: caminar sobre la segunda hoja cuesta lo mismo que sobre la original (mediana ≤ 1,3× y ≤ 25 ms)",
+   "ok": true,
+   "detail": {
+    "original": {
+     "mediana_ms": 16.6,
+     "p95_ms": 17.8,
+     "fotogramas": 150
+    },
+    "segunda": {
+     "mediana_ms": 16.6,
+     "p95_ms": 17.8,
+     "fotogramas": 151
+    }
+   }
+  },
+  {
+   "name": "caer al agua de la esclusa cuesta una vida (rectángulo en el marco de la cámara)",
+   "ok": true,
+   "detail": {
+    "lives": 2,
+    "falls": 1
+   }
+  },
+  {
+   "name": "botones de vista ESCLUSA y HOJA 2",
+   "ok": true
+  },
+  {
+   "name": "interfaz limpia: sin leyendas de IA ni marcadores {{ }}",
+   "ok": true
+  },
+  {
+   "name": "0 errores de página",
+   "ok": true,
+   "detail": []
+  }
+ ],
+ "errors": [],
+ "screenshots": [
+  "final2_barandal_ras_de_piso.png",
+  "final2_cruce_hojas.png",
+  "final2_vista_esclusa.png",
+  "final2_vista_hoja2.png",
+  "final2_vista_esclusa_extendido.png"
+ ],
+ "lock": {
+  "src": "Miter End Bearing Plate:19",
+  "ang": 26.598133036330324,
+  "width": 33.235180282091,
+  "n": [
+   0.44772995188654546,
+   0,
+   -0.8941688264436821
+  ],
+  "d": 8.993407642158145
+ },
+ "twin": {
+  "stats": {
+   "sourceMeshes": 1504,
+   "mergedMeshes": 88,
+   "triangles": 2459775,
+   "ms": 4339
+  },
+  "trisA": 2459775,
+  "meshesA": 1504,
+  "negDet": 0,
+  "merged": 88,
+  "bvh": true
+ },
+ "railHeight": {
+  "retraido": 0.00008083294705021893,
+  "extendido": 1.0380306406370987,
+  "modelo": 0.8578167000197177
+ },
+ "flush": {
+  "e": 0.04255,
+  "n": 32,
+  "top": [
+   [
+    "17750 TUBO INOX 4X2X20 BP1_MIR1:1",
+    "AISC L 2 x 2 x 3/8 - 354.331:2",
+    15.26
+   ],
+   [
+    "94748A917_Knob-Grip Push-Button Quick-Release Pin:7",
+    "17750 TUBO CONECTOR  5X3X16:1",
+    6.92
+   ],
+   [
+    "94748A917_Knob-Grip Push-Button Quick-Release Pin:3",
+    "17750 TUBO CONECTOR  5X3X16:1",
+    6.38
+   ],
+   [
+    "94748A917_Knob-Grip Push-Button Quick-Release Pin:7",
+    "17750 TUBO 6X4X800:2",
+    5.59
+   ],
+   [
+    "94748A917_Knob-Grip Push-Button Quick-Release Pin:5",
+    "AISC L 2 x 2 x 3/8 - 354.331:3",
+    5.11
+   ],
+   [
+    "94748A917_Knob-Grip Push-Button Quick-Release Pin:3",
+    "17750 TUBO 6X4X800:1",
+    4.78
+   ]
+  ]
+ },
+ "corner": {
+  "rows": [
+   {
+    "e": 0,
+    "interior": 1.199,
+    "exterior": 1.1954
+   },
+   {
+    "e": 0.1,
+    "interior": 1.1419,
+    "exterior": 1.1391
+   },
+   {
+    "e": 0.25,
+    "interior": 1.012,
+    "exterior": 1.0101
+   },
+   {
+    "e": 0.4,
+    "interior": 0.8541,
+    "exterior": 0.8528
+   },
+   {
+    "e": 0.5,
+    "interior": 0.7376,
+    "exterior": 0.7366
+   },
+   {
+    "e": 0.6,
+    "interior": 0.6134,
+    "exterior": 0.6127
+   },
+   {
+    "e": 0.75,
+    "interior": 0.4142,
+    "exterior": 0.4138
+   },
+   {
+    "e": 0.9,
+    "interior": 0.2003,
+    "exterior": 0.2002
+   },
+   {
+    "e": 0.95,
+    "interior": 0.1259,
+    "exterior": 0.1259
+   },
+   {
+    "e": 1,
+    "interior": 0.05,
+    "exterior": 0.05
+   },
+   {
+    "e": 0.75,
+    "interior": 0.4142,
+    "exterior": 0.4138
+   },
+   {
+    "e": 0.5,
+    "interior": 0.7376,
+    "exterior": 0.7366
+   },
+   {
+    "e": 0.25,
+    "interior": 1.012,
+    "exterior": 1.0101
+   },
+   {
+    "e": 0,
+    "interior": 1.199,
+    "exterior": 1.1954
+   }
+  ],
+  "ajuste": {
+   "holguraAlEje_m": 0.025,
+   "separacionEntreHojas_m": 0.05,
+   "tubos": [
+    {
+     "lado": "interior",
+     "pieza": "17750 TUBO INOX  MITER UP 4X2 BP TEST_MIR1:1",
+     "verticesMovidos": 304,
+     "cambioLargo_m": -0.0913,
+     "ejeAntes_m": -0.0567
+    },
+    {
+     "lado": "exterior",
+     "pieza": "17750 TUBO INOX  MITER UP 4X2 BP TEST:2",
+     "verticesMovidos": 304,
+     "cambioLargo_m": 0.3397,
+     "ejeAntes_m": 0.3287
+    }
+   ]
+  }
+ },
+ "walk": {
+  "plan": {
+   "A": [
+    0,
+    0.1,
+    -7.9
+   ],
+   "M": [
+    0,
+    0.1,
+    -9.95
+   ],
+   "B": [
+    3.2490819541341693,
+    0.1,
+    -12.48879483203232
+   ]
+  },
+  "end": {
+   "p": [
+    3.2706011098969316,
+    0.08499635756015778,
+    -12.50589589032308
+   ],
+   "g": true,
+   "lives": 3,
+   "falls": 0
+  },
+  "minY": 0.08499635756015778,
+  "maxY": 0.1,
+  "steps": 18
+ },
+ "perf": {
+  "original": {
+   "mediana_ms": 16.6,
+   "p95_ms": 17.8,
+   "fotogramas": 150
+  },
+  "segunda": {
+   "mediana_ms": 16.6,
+   "p95_ms": 17.8,
+   "fotogramas": 151
+  }
+ },
+ "finished": "2026-10-06T22:22:59.215Z",
+ "summary": {
+  "ok": 21,
+  "fail": 0
+ }
+}

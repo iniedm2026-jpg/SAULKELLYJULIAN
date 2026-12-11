@@ -1,0 +1,141 @@
+SIMULADOR DEL PASAMANOS 5.8.3 · ESCLUSAS DE PEDRO MIGUEL
+FUENTES CONSULTADAS
+Uso interno ACP. Fuentes en Internet consultadas el 15 de octubre de 2026; material de corrección recibido el 16 de
+octubre de 2026 (5.7.0), el 20 de octubre de 2026 (5.7.1, 5.7.2 y 5.8.0) y el 21 de octubre de 2026
+(5.8.1, 5.8.2 y 5.8.3).
+
+
+1. MATERIAL LOCAL (INCLUIDO O DE LA ENTREGA ANTERIOR)
+
+  Plano 5184-0002-M-(0001-0014) «Pasamanos con contrapeso · Compuerta de inglete · Esclusas Panamax» (14 hojas, PDF
+  vectorial de Autodesk Inventor 2023). Origen: carpeta «Plano de piezas» de la versión 5.1.2. Se incluye en
+  fuente\plano y dentro de la aplicación. Es la fuente de los códigos, nombres y ubicaciones de las piezas.
+
+  Plano «Ubicación de la maquinaria», hoja «ESCLUSAS DE PEDRO MIGUEL»: disposición de las dos vías, la isla central y los
+  12 conjuntos de compuertas (MG 50 a MG 73). Usado desde la 5.3; no se modificó la disposición.
+
+  Análisis de límites incluido en la cinemática del modelo original (data/kinematics.json, «limits_bvh»): tope de
+  diseño «ras de piso» (cilindro 0,04255), primer contacto (0,0999, barandal a 0,19 m sobre la rejilla) e
+  interferencias del modelo a ras de piso.
+
+  Videos de referencia (fuente\recursos\referencias, incluidos en el HTML; los usados para la escalera y el pasamanos):
+    pm54_video_3.mp4  «VIDEO DE COMO BAJA LAS ESCALERAS, PASAMANOS Y ABREN COMPUERTAS» (24,6 s)
+    pm54_video_4.mp4  «Video de como sube el pasamanos y luego las escaleras» (24,2 s)
+    pm54_video_1.mp4  «piston que abre la compuerta» (7,8 s)
+    pm54_video_5.mp4  «video de como van las locomotoras» (51,2 s)
+  Vistas pm54_modelo_1 a pm54_modelo_11 (esclusas y crucero). Ver RELACION_REFERENCIAS.txt.
+
+  Modelo CAD del mecanismo incluido en el simulador original 5.1.2 (fuente\base\PASAMANOS_BASE_5.1.2.html, sin
+  modificar). En él está el ojo del vástago de la hoja («ASM rod eye»), al que se une el cilindro desde la 5.7.0.
+
+  Carpeta de corrección entregada para la 5.7.0 (imágenesCorreción, en la carpeta de la entrega anterior):
+    Encaje pistón.png y Muro central vacío.png   capturas de la 5.6.0 con lo que había que corregir (unión del
+                                                 vástago, fondo del nicho que se veía a través).
+    Salida del nicho del pistón.jpg              el cilindro sale de una cámara bajo el coronamiento, con un borde de
+                                                 acero sobre la abertura.
+    Unión piston compuerta.jpg                   el vástago llega a la hoja por el lado de la bisagra, junto al pie de
+                                                 la escalera.
+    Escalera retraída.jpg, pasamanos retraído.jpg, Pasamanos retraído otro ángulo.jpg, Escalaera retraída 1.JPG y
+    Escalera retraída 2.JPG                      escalera recogida sobre la hoja, con los pasamanos plegados planos.
+    VID-20261016-WA0005.mp4                      solo los primeros 15 s: la escalera baja girando sobre su pie con los
+                                                 pasamanos plegándose y después se pliega el pasamanos de la pasarela.
+    BarandalEscalera.JPG                         el archivo llegó vacío (0 bytes); no se pudo ver.
+
+  Carpeta de corrección entregada para la 5.7.1 (NuevasCorreciones, en la carpeta de la entrega):
+    barandal.png y arriba.png                    en rojo, los barandales del pie abatidos de lado («alas»); en azul,
+                                                 tendidos hacia la pasarela a lo largo de la plataforma.
+    relleno.png                                  la abertura del coronamiento junto a la escalera debe quedar maciza.
+    logo del canal.png                           logotipo del Canal de Panamá para la torre de control (incluido en
+                                                 fuente\recursos y en la aplicación).
+
+  Carpeta de corrección entregada para la 5.7.2 (Correciones2, en la carpeta de la entrega):
+    1.png y 2.png                                en rojo, los barandales del pie plegados hacia dentro y altos; en
+                                                 azul, tendidos bajos sobre el borde exterior de la plataforma.
+    tapar.png                                    el hueco del coronamiento junto al descanso de la escalera debe
+                                                 quedar tapado.
+
+  Carpeta de la escalera entregada para la 5.8.0 (Escalera, en la carpeta de la entrega; «Pack and Go» de Inventor
+  del 20 de octubre de 2026, versión de archivos M.17.00 = Inventor 2013):
+    Ensamble de Escalera_MIR.iam y sus           escalera con su mecanismo: base, columna («Brazo Principal») sobre el
+    subensamblajes y piezas (.iam, .ipt)         eje elevador, cilindro, tramo soldado con descanso y esquinas de
+                                                 amortiguador, carro del pie (eje del balancín y ruedas), plataforma y
+                                                 pedestal de abordaje, postes articulados, sincronizadoras, barandas,
+                                                 guías y chumaceras. Se usaron su geometría (B-rep de cada pieza) y
+                                                 las matrices de las ocurrencias; las cotas de los ejes se midieron
+                                                 en los taladros. Las restricciones de Inventor no se pudieron leer.
+    Barra de Baranda.iam                         barra que une las palancas de los postes del pie (no está en el
+                                                 ensamblaje raíz; se colocó entre los ojos de esas palancas).
+    Design Data, Templates, archivos .idw/.dwg   bibliotecas y plantillas de Inventor: no se usaron.
+
+  Carpeta de corrección entregada para la 5.8.1 (CorrecionesEscaleraPistón, en la carpeta de la entrega 5.8.0):
+    alinear escalera.png                         la plataforma del pie, alineada con la pasarela.
+    Esconder cremallera.png                      la cabeza del cilindro de la compuerta, dentro del muro.
+    hacer que la escalera baje.png               la escalera recogida, más baja.
+    error de renderización.png                   escalera de las réplicas con barandas doradas y manchas.
+
+
+2. FUENTES EN INTERNET (DISPOSICIÓN DE PEDRO MIGUEL Y SU ENTORNO)
+
+  Coordenadas de compuertas, cámaras y Puente Centenario (OpenStreetMap):
+    https://nominatim.openstreetmap.org/search?q=Pedro+Miguel+Locks&format=json
+    https://api.openstreetmap.org/api/0.6/map.json?bbox=-79.64,8.985,-79.58,9.04
+    https://api.openstreetmap.org/api/0.6/relation/11382235/full.json   (cámara noreste de Pedro Miguel)
+    https://api.openstreetmap.org/api/0.6/relation/11711879/full.json   (cámara suroeste de Pedro Miguel)
+  Autoridad del Canal de Panamá:
+    https://pancanal.com/en/design-of-the-locks/
+    https://pancanal.com/wp-content/uploads/2016/05/a-27-2016-Rev.pdf   (denominación «East lane» / «West lane»)
+    https://pancanal.com/wp-content/uploads/2013/10/a-28-2013.pdf
+    https://pancanal.com/?p=10835
+    https://pancanal.com/lago-gatun-sigue-por-debajo-de-nivel-esperado-a-pesar-de-las-recientes-lluvias/
+  Otras:
+    https://en.wikipedia.org/wiki/Panama_Canal_locks
+    https://en.wikipedia.org/wiki/Panama_Canal
+    https://en.wikipedia.org/wiki/Miraflores_(Panama)
+    https://en.wikipedia.org/wiki/Centennial_Bridge,_Panama
+    https://www.wikidata.org/wiki/Q2388548 · https://www.wikidata.org/wiki/Q747908 · https://www.wikidata.org/wiki/Q6872559
+    https://rmg.co.uk/collections/objects/rmgc-object-1158278 · https://rmg.co.uk/collections/objects/rmgc-object-1158148
+    https://www.gutenberg.org/ebooks/34124   (Mills, 1913)
+    https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks
+    https://www.panamaamerica.com.pa/economia/puente-centenario-tambien-recibira-rehabilitacion-integral-1215755
+    https://www.bridgeinfo.broer.no/bridge/index.php?ID=197
+    https://www.laestrella.com.pa/economia/pedro-miguel-entranas-FJLE227714
+    https://www.britannica.com/place/Miraflores-Lake (solo fragmentos; la página no abrió)
+  Accionamiento hidráulico de las compuertas (consultado para la 5.6.0):
+    https://powermotiontech.com/technologies/cylinders-actuators/article/21884348/unlocking-the-canals-potential
+      (cilindros unidos directamente a las hojas; muñón fijado a un anillo cardánico y este a soportes de montaje;
+      diámetro interior 15,7 in, vástago 9,5 in, carrera de unos 18 ft; artículo de 2005)
+    https://pancanal.com/en/modernization-and-improvement-of-the-panama-canal/ (conversión de la maquinaria de las
+      compuertas al sistema hidráulico)
+    https://coms.events/pianc-panama/data/full_papers/full_paper_290.pdf (PIANC; solo el resumen del buscador: el
+      cilindro de conexión directa se apoya por muñón y anillo cardánico en el hueco de maquinaria y el vástago se une
+      a la hoja con una horquilla de rótula; la página completa no abrió)
+
+
+3. DATOS USADOS Y CÓMO SE USARON
+
+  Orientación: el eje de las cámaras de Pedro Miguel va a 131,8–132,1° (del extremo superior, noroeste, al inferior,
+  sureste), calculado con las coordenadas de OSM. En la aplicación, el extremo superior (+x del marco local) apunta a
+  312° y la vía este (+z) a 42°; la brújula usa esos valores. La vía este es la cámara del noreste (avisos de la ACP y
+  límite provincial que sigue el eje del canal; no se encontró un plano de la ACP que lo diga de forma explícita).
+
+  Posiciones regionales (plano tangente local con referencia en el vértice de la compuerta superior de la vía oeste):
+    Compuertas superiores de Miraflores: unos 2 600–2 640 m aguas abajo de las compuertas inferiores exteriores de
+    Pedro Miguel (rumbo 134,4°). Compuertas intermedias y inferiores de Miraflores según OSM.
+    Puente Centenario: tablero de 1 049–1 052 m (OSM), cruce con el canal a unos 2 760 m de las compuertas superiores de
+    Pedro Miguel (rumbo 303°, aguas arriba). Vanos 200 + 420 + 200 m, torres de 184 m, gálibo de 80 m.
+    Contraste: las mismas coordenadas sitúan las compuertas de Pedro Miguel a menos de 6 m de las posiciones del modelo
+    (vía este a 51 m de la oeste; compuertas inferiores exteriores a −356 m frente a −351 m del modelo).
+
+  Niveles: lago Gatún / Corte Culebra unos 26 m; lago Miraflores unos 16,5 m (Wikipedia; Britannica da 16 m; no se
+  encontró una cifra oficial de la ACP); Pacífico 0 m. Desnivel de Pedro Miguel 9,4–9,5 m (Wikipedia; otras fuentes dan
+  9 m). Miraflores: dos escalones.
+
+  Cilindros de las hojas: se tomaron los diámetros y el tipo de unión (conexión directa, muñón con anillo cardánico)
+  de la fuente anterior. Desde la 5.7.0 el vástago se une al ojo del CAD de la hoja y el muñón va dentro del muro,
+  como en las fotos de corrección; su posición no se encontró para Pedro Miguel y se calculó para que el vástago entre
+  por el lado abierto del soporte del ojo sin choques. La carrera resultante es de 5,23 m (la fuente indica unos 18 ft,
+  5,49 m).
+
+  Datos no encontrados (se aproximan y se indica en la aplicación y en CAMBIOS_PRUEBAS_LIMITACIONES.txt): posición exacta
+  de las torres del Puente Centenario, altura de cada hoja de Pedro Miguel, longitud oficial de los muros guía, plano de
+  la escalera de la hoja (5807-418, citado en el ítem 38 del plano 5184-0002).

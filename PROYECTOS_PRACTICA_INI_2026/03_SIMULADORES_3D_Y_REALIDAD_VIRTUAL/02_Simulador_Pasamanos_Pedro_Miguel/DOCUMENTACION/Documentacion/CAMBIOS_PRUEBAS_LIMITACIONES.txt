@@ -1,0 +1,767 @@
+SIMULADOR DEL PASAMANOS · ESCLUSAS DE PEDRO MIGUEL · VERSIÓN 5.8.2
+CAMBIOS, PRUEBAS Y LIMITACIONES
+Uso interno ACP. La 5.8.2 cambia el aspecto del agua y hace que la escalera recogida baje más. Lo demás no cambia. La
+5.8.1 y las versiones anteriores se conservan al final como historial.
+
+
+A. QUÉ SE PIDIÓ
+
+  - Cambiar el color del agua para que parezca agua, sin tocar nada más.
+  - Que la escalera baje más.
+
+
+B. CAMBIOS DE LA 5.8.2
+
+  - El agua (cámaras, nichos, corte Culebra y lago Miraflores) pasa del gris verdoso mate (#415345) a un azul verdoso
+    profundo (#17505a) con la superficie pulida (rugosidad 0,22 → 0,10), reflejo del cielo del entorno de la escena
+    (intensidad 0,7 y capa de barniz 0,25) y un oleaje fino algo más marcado (escala de normales 0,11 → 0,35). Es el
+    mismo material para toda el agua; no cambia ninguna geometría ni el nivel del agua.
+  - La escalera se recoge hasta 90° de giro de la columna (antes 72°; cilindro +357 mm): el tramo queda casi tendido,
+    a unos 5° sobre la hoja, y todo pasa bajo el labio del nicho al abrirse la hoja. Es el giro con menos contactos
+    con el modelo de la hoja, cuyas piezas cruzan la zona de la escalera: el tramo descansa sobre el angular de 2" de
+    la pasarela; la columna y el tramo rozan (1 a 2 cm) la traviesa 6 x 4 del pasamanos (ítem 35A) y el forro de la
+    hoja, y con el pasamanos abajo la baranda roza un contrapeso. Durante la recogida, entre unos 72° y 88°, la
+    columna pasa por esa traviesa.
+
+
+C. PRUEBAS DE LA 5.8.2 (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  fisica_e2e.mjs · 27/27: la recogida llega a 90° de giro de la columna (cilindro +357 mm) sin interferencias nuevas
+    salvo los contactos documentados con el angular de 2" de la pasarela y la traviesa 6 x 4 del pasamanos, que la
+    prueba admite con un margen de 120 vóxeles y nombra; hoja abriéndose sin que nada entre en el labio; el resto de
+    comprobaciones (escalera, cilindros, fondo del nicho, réplicas, recorrido a pie, plano) siguen correctas.
+  pasamanos_e2e.mjs · 24/24 · plano_e2e.mjs · 18/18 · transitos_e2e.mjs · 39/39 · regresion_e2e.mjs · 45/45
+  piezas_lineas_e2e.mjs · 19/19 · tutorial_e2e.mjs · completo · vr_menu_simulado.mjs · correcto
+  Rendimiento en este PC (Chrome): modo pasamanos 60 fps, 826 llamadas, 3,1 millones de triángulos; modo esclusas
+    60 fps, 316 llamadas, 2,9 millones.
+  La batería completa salió correcta a la primera.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt): APK 5.8.2 (código 20, firma original), carga en 16,0 s.
+  Ninguna de estas pruebas se hizo en un visor Meta Quest físico.
+
+
+D. LIMITACIONES Y APROXIMACIONES DE LA 5.8.2
+
+  - No se ha probado en un visor Meta Quest físico; el tono del agua puede verse algo distinto en las gafas.
+  - Escalera recogida: contactos con el modelo de la hoja descritos en B; la prueba física los admite con un margen
+    de 120 vóxeles de 1 cm y los nombra.
+  - Lo demás, como en la 5.8.1 (historial).
+
+
+E. DATOS QUE CONVIENE CONFIRMAR
+  - Si la traviesa 6 x 4 del pasamanos y el angular de 2" de la pasarela cruzan en la realidad la zona de la escalera.
+  - Los datos pendientes de la 5.8.1 y de las versiones anteriores (historial).
+
+
+HISTORIAL · VERSIÓN 5.8.1
+
+A. QUÉ SE PIDIÓ CORREGIR DE LA 5.8.0
+
+  - Alinear la escalera con la pasarela («alinear escalera.png»).
+  - Esconder la cabeza del cilindro de la compuerta («cremallera») dentro del muro («Esconder cremallera.png»).
+  - Que la escalera recogida baje un poco más, lo más posible manteniendo la lógica («hacer que la escalera baje.png»).
+  - Error de renderización de la escalera en «Ver esclusas completas» («error de renderización.png»).
+
+
+B. CAMBIOS DE LA 5.8.1
+
+  B.1 Alineación de la escalera
+    - La plataforma del pie quedaba 7,5 cm desplazada de lado respecto a la chapa de la pasarela removible (0,75 m
+      frente a 0,73 m de ancho). La escalera entera se desplazó 7,45 cm: ahora la plataforma y la pasarela están
+      centradas (s de -0,24 a 0,51 m frente a -0,23 a 0,50 m).
+    - El descanso sigue apoyado en el coronamiento con sus esquinas de amortiguador; la muesca de la arista se volvió
+      a medir para la nueva posición (0,06 m²) y el recorrido a pie se ajustó.
+    - Entre el extremo de la plataforma y la chapa de la pasarela siguen quedando 10 cm. Acercar la escalera esos 10 cm
+      hacia la pasarela haría que, al recogerse, la columna atravesara la traviesa 6 x 4 del pasamanos (ítem 35A) antes
+      del giro que necesita la hoja para pasar bajo el labio del nicho (ver B.3).
+  B.2 Cilindros de las compuertas
+    - El muñón de cada cilindro pasa de 4,5 m a 5,65 m detrás del fondo del nicho: la camisa, con su cabeza y su corona
+      de pernos, queda entera dentro del muro (al menos 13 cm detrás del paramento en toda la apertura) y por la
+      abertura solo sale el vástago. La cámara del muñón se amplía con el mismo criterio.
+    - En el muro central, los cilindros de las dos vías se separan 1,3 m a lo largo del muro (0,65 m cada uno) para que
+      sus camisas no se crucen. Carrera: 5,21 m en los muros exteriores y 5,02 m y 5,37 m en el muro central (antes
+      5,23 m en todas).
+  B.3 Escalera recogida
+    - Se volvió a medir el recorrido con la nueva posición: la hoja necesita al menos 70° de giro de la columna para
+      que la baranda pase bajo el labio del nicho, y desde unos 72° la columna empieza a tocar la traviesa 6 x 4 del
+      pasamanos (ítem 35A, al nivel de la cubierta, de lado a lado de la zona de la escalera); con más giro la atraviesa,
+      y ya tendida (92° a 96°) el tramo entra en los angulares de la pasarela y en el forro de la hoja. La escalera se
+      sigue recogiendo hasta 72°, el mayor giro posible sin interpenetraciones con este modelo de la hoja.
+  B.4 Escalera de las réplicas (MG 56 y «Ver esclusas completas»)
+    - Se dibujaba con un único material metálico: las barandas salían doradas y la estructura casi blanca. Ahora cada
+      grupo se separa por material con el mismo acabado que la escalera del CAD (pintura amarilla mate y acero
+      galvanizado).
+    - La simplificación por agrupación de vértices ya no funde caras de distinta orientación: se conservan las aristas
+      vivas y desaparecen los puntos y manchas de los tubos.
+
+
+C. PRUEBAS DE LA 5.8.1 (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  fisica_e2e.mjs · 27/27
+    Escalera completa, descanso apoyado en el coronamiento, plataforma a la altura de la pasarela y centrada con ella,
+    carro del pie, recogida sin interferencias nuevas en 10 posiciones (los pares articulados, con un margen de 160
+    vóxeles en el pasador), muesca de 0,045 m²; hoja abriéndose sin que nada entre en el labio. Cilindros: muñón a
+    5,65 m detrás del fondo del nicho; camisa con su cabeza dentro del muro (0,20 m detrás del paramento como mínimo
+    con la hoja cerrada); carrera de 5,21 m en los muros exteriores y de 5,02 y 5,37 m en el muro central; vástago en el
+    ojo del CAD; sin choques en la apertura; fondo del nicho opaco. Recorrido a pie en los dos modos.
+  pasamanos_e2e.mjs · 24/24 · plano_e2e.mjs · 18/18 · transitos_e2e.mjs · 39/39 · regresion_e2e.mjs · 45/45
+  piezas_lineas_e2e.mjs · 19/19 · tutorial_e2e.mjs · completo · vr_menu_simulado.mjs · correcto
+  Rendimiento en este PC (Chrome): modo pasamanos 60 fps, 826 llamadas, 3,1 millones de triángulos; modo esclusas
+    60 fps, 316 llamadas, 2,9 millones (las escaleras de las réplicas conservan sus aristas).
+  Antes de la batería, la prueba física se ajustó a los cambios: carrera de los cilindros según su muro, camisa
+    dentro del muro, margen de los pares articulados y límite inferior de la muesca. La batería completa salió
+    correcta a la primera. La prueba de la APK se repitió porque en la primera ejecución la prueba del tutorial no
+    llegó a arrancar.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt): APK 5.8.1 (código 19, firma original), carga en 20,8 s.
+  Ninguna de estas pruebas se hizo en un visor Meta Quest físico.
+
+
+D. LIMITACIONES Y APROXIMACIONES DE LA 5.8.1
+
+  - No se ha probado en un visor Meta Quest físico.
+  - La escalera recogida queda a 72° de giro de la columna (tramo a unos 14° sobre la hoja): con el modelo de la hoja
+    no puede bajar más sin atravesar la traviesa 6 x 4 del pasamanos.
+  - Entre la plataforma del pie y la pasarela quedan 10 cm (ver B.1).
+  - En el muro central, los cilindros de las dos vías tienen carreras distintas (5,02 y 5,37 m) por la separación que
+    necesitan sus camisas.
+  - Lo demás, como en la 5.8.0 (historial).
+
+
+E. DATOS QUE CONVIENE CONFIRMAR
+  - Si la traviesa 6 x 4 del pasamanos y el angular de 2" de la pasarela cruzan en la realidad la zona de la escalera
+    o se interrumpen allí; si se interrumpen, la escalera puede recogerse casi tendida y acercarse a la pasarela.
+  - Posición real del muñón de los cilindros en el muro central y su carrera.
+  - Los datos pendientes de la 5.8.0 y de las versiones anteriores (historial).
+
+
+HISTORIAL · VERSIÓN 5.8.0
+
+A. QUÉ SE PIDIÓ
+
+  - Hacer todas las piezas de la escalera de la carpeta Escalera, colocarlas y que se muevan de forma correcta.
+  - Al bajar el pasamanos se recoge primero la escalera y después baja el pasamanos; al subirlo, sube primero el
+    pasamanos y la escalera se despliega al final.
+
+
+B. CAMBIOS DE LA 5.8.0
+
+  B.1 Escalera del CAD
+    - Ensamblaje «Ensamble de Escalera_MIR» (Inventor 2013) con sus 55 ocurrencias de primer nivel, subensamblajes,
+      patrones y tornillería: 303 ocurrencias de 125 piezas, 1 066 682 triángulos. La geometría es el B-rep de cada
+      pieza teselado cara a cara (0,4 mm de flecha); las posiciones son las matrices de las ocurrencias del propio
+      ensamblaje. No se dibujó ninguna pieza a mano.
+    - La «Barra de Baranda» (otro ensamblaje de la carpeta, que no está en el ensamblaje raíz) se colocó entre los ojos
+      de las palancas delantera y trasera, que es la unión que esas palancas necesitan. Una «Sincronizadora corta» que
+      el ensamblaje raíz tiene suelta bajo la base, sin unir a nada, no se dibuja.
+    - Colores: acero galvanizado en la estructura, amarillo en postes, barandas y guías, y el color del CAD en las
+      piezas que lo traen (cilindro, chumaceras, bujes).
+  B.2 Colocación
+    - El descanso superior se apoya en el coronamiento con sus esquinas de amortiguador (sobre el remate del borde) y
+      su borde cortado queda paralelo a la cara del muro. Para la hoja MG 57 eso exige el ensamblaje reflejado: las
+      piezas «_MIR» encajan tal cual en su gemela MG 56, que las réplicas dibujan reflejada.
+    - Así colocada, la plataforma del pie queda a la altura de la pasarela (0,11 m frente a 0,105 m).
+    - El coronamiento queda macizo bajo el descanso. Solo lleva una muesca de 0,06 m² en la arista del muro, por
+      donde bajan el tramo y un poste superior (medida con vóxeles de 1 cm a lo largo de toda la recogida). La tapa
+      abatible y la abertura de la 5.7.2 ya no hacen falta y se quitaron.
+  B.3 Mecanismo (un grado de libertad; ejes medidos en los taladros del CAD)
+    - El cilindro de la base empuja la palanca 21 del eje elevador y la columna («Brazo Principal») gira sobre ese eje.
+    - El tramo va articulado en lo alto de la columna (eje de pivote 27). Su pie es un carro: el eje del balancín, con
+      sus ruedas, rueda por los angulares de la base, bajo la plataforma.
+    - Al recogerse, la columna se abate hacia el pie: el descanso se levanta de su apoyo y sale hacia la hoja, el pie
+      rueda 1,24 m hacia la plataforma y el tramo baja. La plataforma, que gira sobre el eje del pedestal de abordaje,
+      se levanta apoyada en el tramo mientras este pasa debajo.
+    - Los postes del pie giran con el eje elevador (palanca delantera, barra de baranda y palanca trasera) y los del
+      tramo con la columna (sincronizadoras y palanca 8): todos se pliegan hacia la plataforma. La baranda inclinada
+      va sujeta en lo alto del poste del tramo y desliza por la guía articulada del poste del pie; el pasamanos
+      horizontal desliza dentro del tubo de la guía horizontal.
+    - El cilindro sale a velocidad constante (arranque y parada suaves) y la escalera se despliega con el movimiento
+      inverso.
+  B.4 Recogida y secuencia
+    - La escalera se recoge hasta 72° de giro de la columna (cilindro +294 mm). Con ese giro, todo lo que va sobre la
+      hoja pasa bajo el labio del nicho al abrirse la hoja (con 70° la baranda inclinada aún lo tocaría). El CAD
+      permitiría seguir hasta tender el tramo (unos 96°), pero en esta hoja, desde unos 74°, la columna alcanzaría el
+      tubo 6 x 4 del pasamanos y, desde unos 86°, los pasamanos horizontales bajarían sobre la chapa de la pasarela.
+    - La secuencia ya era la pedida y se mantiene. Al bajar el pasamanos: aviso, escalera recogida y pasamanos abajo.
+      Al subirlo: pasamanos arriba, escalera desplegada y aviso apagado.
+    - Recorrido a pie: descanso, nueve peldaños y plataforma con las alturas de la escalera nueva.
+  B.5 Fuente
+    - fuente\recursos\escalera_cad.bin (5,1 MB) y fuente\herramientas\escalera_cad: conversión reproducible del
+      ensamblaje de Inventor con FreeCAD 1.1.3 e InventorLoader (no hace falta Inventor) y cinemática de referencia.
+
+
+C. PRUEBAS DE LA 5.8.0 (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  fisica_e2e.mjs · 26/26 (sección de la escalera reescrita)
+    Escalera del CAD completa (125 piezas, 303 ocurrencias, 1 066 682 triángulos, 15 grupos móviles); descanso
+    apoyado en el coronamiento con sus esquinas de amortiguador (a 1,504 m, sobre el remate del borde); plataforma a
+    0,113 m (pasarela a 0,105 m); el carro del pie rueda 1,24 m por la base a altura constante; en 10 posiciones de la
+    recogida, ninguna interferencia nueva con la hoja, la pasarela, el coronamiento ni entre las piezas de la escalera
+    (vóxeles de 1 cm; los pares articulados o encajados, con su margen); coronamiento macizo salvo la muesca de
+    0,064 m²; hoja abriéndose con la escalera recogida, barandas y postes plegados y pasamanos: nada entra en el labio
+    (máximo 0,98 m; labio a 1,05 m). Recorrido a pie por el descanso, los nueve peldaños y la plataforma en los dos
+    modos. Las demás comprobaciones (cilindros, fondo del nicho, réplicas, plano) siguen correctas.
+  pasamanos_e2e.mjs · 24/24: escalera con todos sus triángulos; «Bajar pasamanos»: aviso → escalera → pasamanos;
+    «Subir pasamanos»: pasamanos → escalera → luz apagada; en el modo pasamanos, MG 57 con la escalera del CAD y MG 56
+    con su réplica; en «Ver esclusas completas», las 24 hojas con su escalera.
+  plano_e2e.mjs · 18/18 · transitos_e2e.mjs · 39/39 · regresion_e2e.mjs · 45/45 · piezas_lineas_e2e.mjs · 19/19
+  tutorial_e2e.mjs · completo · vr_menu_simulado.mjs · correcto
+  Rendimiento en este PC (Chrome): modo pasamanos 60 fps, 819 llamadas, 3,0 millones de triángulos; modo esclusas
+    60 fps, 302 llamadas, 2,1 millones.
+  En la primera batería fallaron tres pruebas: la comprobación de las tapas del coronamiento, que ya no existen
+    (se cambió por la de las escaleras de cada hoja); un arranque de Chrome, y un salto de posición del crucero. Con
+    las 303 piezas de la escalera como mallas sueltas, el modo pasamanos bajaba a 50 fps. Se unieron por grupo y
+    material y la cinemática pasó a resolverse con una tabla, y se repitió toda la batería. En la repetición, la
+    prueba de tránsitos leyó el barco un fotograma antes de que quedara marcado como terminado: se corrigió esa espera
+    en la prueba y se repitió aparte con el mismo HTML. La prueba física también se repitió aparte, con el mismo
+    HTML, para corregir el texto de la comprobación del apoyo del descanso.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt): APK 5.8.0 (código 18, firma original), carga en 15,3 s.
+  Ninguna de estas pruebas se hizo en un visor Meta Quest físico.
+
+
+D. LIMITACIONES Y APROXIMACIONES DE LA 5.8.0
+
+  - No se ha probado en un visor Meta Quest físico.
+  - Las restricciones de Inventor del ensamblaje (2013) no se pudieron leer. La cinemática se dedujo de la geometría:
+    ejes en los taladros, ruedas del carro sobre los angulares de la base, guías y tubos telescópicos. El ensamblaje
+    está en la posición desplegada (descanso horizontal).
+  - Entre el CAD de la escalera y el de la hoja hay diferencias que no se pueden resolver sin los planos de montaje:
+      - con el descanso apoyado en el coronamiento, la base de la escalera queda entre 4 y 14 cm dentro de la parte
+        superior de la hoja («Upper Jaw») y de dos refuerzos;
+      - un angular de 2" de la pasarela de la hoja cruza la zona de la escalera a nivel de la cubierta: la plataforma
+        apoya en él y la columna lo roza con la escalera recogida.
+  - La barra de baranda, que no está en el ensamblaje raíz, roza unos 2 cm el costado del cilindro en toda su
+    carrera.
+  - La plataforma del pie se levanta (hasta unos 16°) apoyada en el tramo mientras el carro pasa bajo ella; es lo que
+    impone la geometría del CAD.
+  - La escalera recogida queda a 72° de giro de la columna (tramo a unos 14° sobre la hoja), no tendida del todo.
+  - Las réplicas usan la misma escalera simplificada por agrupación de vértices de 0,6 cm (4 cm a distancia).
+  - El ítem 38 del catálogo de piezas sigue enlazado a la escalera como un solo conjunto; al seleccionar una pieza de
+    la escalera se muestra ese conjunto.
+
+
+E. DATOS QUE CONVIENE CONFIRMAR
+  - Posición de montaje de la escalera en la hoja: altura de la base respecto a la estructura superior de la hoja y
+    cómo se interrumpe la pasarela en la zona de la escalera.
+  - Si el descanso se apoya sobre el coronamiento con sus esquinas de amortiguador (como se ha colocado) o queda
+    enrasado en un rebaje.
+  - Giro con que se guarda la escalera en la realidad y si queda tendida del todo.
+  - Recorrido real de la barra de baranda junto al cilindro y si la plataforma se levanta al recogerse.
+  - Los datos pendientes de las versiones anteriores (historial).
+
+
+HISTORIAL · VERSIÓN 5.7.2
+
+A. QUÉ SE PIDIÓ CORREGIR DE LA 5.7.1
+
+  - Barandales del pie: plegados quedaban hacia dentro de la plataforma y altos (0,24 a 0,39 m); deben quedar tendidos y
+    bajos sobre el borde exterior de la plataforma.
+  - Coronamiento: alrededor del descanso desplegado quedaba un hueco (la abertura que necesita el descanso para salir al
+    recogerse); debe quedar tapado.
+  - Modo pasamanos: se veían también las hojas MG 52 y MG 53 y los cilindros de todas las hojas; deben verse solo MG 57 y
+    MG 56. En «Ver esclusas completas», todas.
+
+
+B. CAMBIOS DE LA 5.7.2
+
+  B.1 Barandales del pie
+    - Se pliegan en su propio plano (paralelogramo, 90°), sin el sesgo hacia dentro de la 5.7.1, sobre la bisagra al pie
+      del poste (0,12 m, a ras de la cajera), y quedan tendidos a lo largo del borde de la plataforma. En la segunda
+      mitad del giro, el tubo del barandal se aparta 10 cm del poste hacia dentro de la plataforma y sube 6,5 cm, de
+      modo que queda tendido junto al poste, apoyado sobre el piso de la plataforma (entre 0,11 y 0,30 m de altura), y
+      no encima del poste.
+    - En el lado en que la abrazadera inferior viene soldada al poste, el brazo de la abrazadera (el acople del
+      pasamanos de la escalera) se va con el pasamanos y el anillo se queda en el poste, como ya ocurría con la
+      abrazadera suelta del otro lado.
+    - Los pasamanos de la escalera se pliegan 92° (antes 94°) para que su extremo no toque los barandales tendidos.
+  B.2 Tapa junto al descanso
+    - Chapa de acero de 3 cm con la forma exacta del hueco que queda alrededor del descanso desplegado (huella del
+      descanso medida sobre el CAD, con 3 cm de holgura). Con la escalera desplegada cierra el coronamiento.
+    - Al empezar la recogida (primer 12 %, antes de que se muevan los pasamanos) se abate 180° sobre una bisagra en el
+      borde de la abertura del lado de la bisagra de la hoja y queda tendida sobre el coronamiento; al desplegarse la
+      escalera vuelve a cerrar cuando el descanso ya está en su sitio.
+  B.3 Modo pasamanos
+    - Solo se dibujan la hoja MG 57 (CAD completo), su gemela MG 56 y sus cilindros. En «Ver esclusas completas» se
+      dibujan las 24 hojas, con sus pasamanos, escaleras, tapas y cilindros.
+
+
+C. PRUEBAS DE LA 5.7.2 (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  fisica_e2e.mjs · 30/30 (ampliada)
+    Nuevas o modificadas: barandales del pie tendidos a lo largo del borde de la plataforma (w de 4,66 a 6,42 m, s de
+    −0,26 a 0,49 m, 0,29 m de altura máxima), sin tocar su poste, el pasamanos ni el piso en 10 posiciones de la
+    recogida; tapa junto al descanso: cierra el hueco con la escalera desplegada y se abre sin tocar ninguna pieza de la
+    escalera en 21 posiciones; abertura del coronamiento de 0,65 m² dentro del labio. Hoja abriéndose: nada de la
+    escalera recogida ni del mecanismo entra en el labio (máximo 0,97 m; labio a 1,05 m). Las demás comprobaciones
+    (cilindros, fondo del nicho, réplicas, recorrido a pie, plano) siguen correctas.
+    En una primera ejecución fallaron dos comprobaciones: el barandal del pie quedaba tendido sobre su propio poste y
+    la tapa rozaba el borde del descanso. Se corrigieron (el tubo se aparta del poste y la holgura de la tapa pasó de 1
+    a 3 cm) y se repitió toda la batería con el HTML definitivo.
+  pasamanos_e2e.mjs · 24/24 (ampliada): en el modo pasamanos solo se dibujan MG 57 y MG 56 (2 cilindros, 2 tapas); en
+    «Ver esclusas completas», las 24 hojas (24 cilindros, 24 tapas); al volver, otra vez solo MG 57 y MG 56.
+  plano_e2e.mjs · 18/18 · transitos_e2e.mjs · 39/39 · regresion_e2e.mjs · 45/45 · piezas_lineas_e2e.mjs · 19/19
+  tutorial_e2e.mjs · completo · vr_menu_simulado.mjs · correcto
+  Rendimiento en este PC (Chrome): modo pasamanos 60 fps, 829 llamadas, 3,3 millones de triángulos; modo esclusas
+    60 fps, 296 llamadas, 2,4 millones.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt): APK 5.7.2 (código 17, firma original), carga en 18,2 s.
+  Ninguna de estas pruebas se hizo en un visor Meta Quest físico.
+
+
+D. LIMITACIONES Y APROXIMACIONES DE LA 5.7.2
+
+  - No se ha probado en un visor Meta Quest físico.
+  - Barandales del pie y tapa del descanso: en el CAD no tienen mecanismo; el plegado y la tapa abatible son soluciones
+    sin interferencias, no cotas de diseño.
+  - Con la escalera recogida, la tapa queda abierta sobre el coronamiento y la abertura queda dentro de la zona cerrada
+    por la barrera del paso.
+  - Cilindro, escalera recogida a unos 12° y réplicas cercanas: igual que en la 5.7.0 (historial).
+
+
+E. DATOS QUE CONVIENE CONFIRMAR
+  - Cómo se pliegan en la realidad los barandales del pie de la escalera y cómo se cubre el coronamiento junto al
+    descanso.
+  - Los datos pendientes de las versiones anteriores (historial).
+
+
+HISTORIAL · VERSIÓN 5.7.1
+
+A. QUÉ SE ENCONTRÓ AL REVISAR LA 5.7.0 (COMPROBADO CON MEDICIONES, NO SOLO A LA VISTA)
+
+  - Barandales del pie: al recogerse la escalera se abatían de lado, hacia fuera, y quedaban como alas. Deben quedar
+    tendidos hacia la pasarela, a lo largo de la plataforma, como los barandales del pasamanos.
+  - Abertura del coronamiento: era un rectángulo alineado con los ejes de la esclusa, mientras que la escalera va en
+    diagonal; por eso se veía hueca a los lados del descanso.
+  - Al medir la recogida en posiciones intermedias, y no solo al final, el extremo bajo del pasamanos del tramo quedaba
+    unos 5 cm dentro de la chapa de la plataforma y tocaba los barandales abatidos. Los pasamanos pasaban además por
+    remates del coronamiento del modelo original (la franja amarilla del borde) que seguían sobre la abertura.
+  - Las losas grises del descanso de la escalera del modelo original seguían dibujándose sobre el descanso del CAD y
+    quedaban en el camino del descanso al recogerse.
+
+
+B. CAMBIOS DE LA 5.7.1
+
+  B.1 Barandales del pie
+    - Poste y barandal horizontal se pliegan hacia la pasarela como un paralelogramo (84°), igual que los barandales del
+      pasamanos, sobre una bisagra a 0,20 m, justo encima de la cajera del poste. Quedan tendidos sobre la plataforma,
+      a unos 0,2 a 0,4 m, un poco por dentro del pasamanos del tramo (la bisagra tiene 10° de sesgo).
+    - La funda inclinada que baja hasta la abrazadera inferior del poste es el extremo del pasamanos del tramo y ahora
+      se mueve con él; también la abrazadera, en el lado en que el CAD la trae como pieza aparte.
+  B.2 Pasamanos del tramo
+    - Se pliegan 40° antes de que baje el tramo y el resto, hasta 94°, mientras baja, de modo que su extremo inferior
+      queda siempre sobre la plataforma.
+  B.3 Coronamiento junto a la escalera
+    - La abertura sigue la forma del paso de la escalera: envolvente, medida sobre el CAD, de todo lo que la escalera
+      ocupa en el espesor del coronamiento al desplegarse y al recogerse, con 3 cm de holgura. El resto es macizo.
+    - Sobre la abertura se recortan los remates del coronamiento del modelo original. Las losas grises de su descanso
+      dejan de dibujarse y siguen siendo superficie transitable.
+  B.4 Torre de control
+    - El logotipo de la fachada es ahora el del Canal de Panamá entregado (fuente\recursos\logo_canal_de_panama.png),
+      en lugar del dibujado.
+
+
+C. PRUEBAS DE LA 5.7.1 (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  fisica_e2e.mjs · 29/29 (ampliada)
+    Nuevas: en 10 posiciones intermedias de la recogida, ningún pasamanos, poste ni barandal toca el entorno ni se
+    tocan entre sí; barandales del pie plegados hacia la pasarela (w de 4,57 a 6,33 m, s de −0,22 a 0,45 m, 0,39 m de
+    altura máxima); abertura del coronamiento de 0,65 m² dentro del labio, con la forma del paso de la escalera. Hoja
+    abriéndose: nada de la escalera recogida ni del mecanismo entra en el labio (máximo 0,94 m; labio a 1,05 m). Las
+    demás comprobaciones (cilindros, fondo del nicho, réplicas, recorrido a pie, plano) siguen correctas.
+    En la primera ejecución fallaron dos límites de la propia prueba, fijados para el abatimiento lateral de la 5.7.0
+    (barandales del pie a 0,35 m y pasamanos a 0,9 m como máximo; medidos 0,39 m y 0,95 m). Se ajustaron a 0,45 m y
+    1,0 m, por debajo del labio, y la prueba se repitió con el mismo HTML.
+  pasamanos_e2e.mjs · 23/23 · plano_e2e.mjs · 18/18 · transitos_e2e.mjs · 39/39 · regresion_e2e.mjs · 45/45
+  piezas_lineas_e2e.mjs · 19/19 · tutorial_e2e.mjs · completo · vr_menu_simulado.mjs · correcto
+  Rendimiento en este PC (Chrome): modo pasamanos 60 fps, 873 llamadas, 5,9 millones de triángulos; modo esclusas
+    60 fps, 294 llamadas, 2,4 millones.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt): APK 5.7.1 (código 16, firma original), carga en 19,5 s.
+  Ninguna de estas pruebas se hizo en un visor Meta Quest físico.
+
+
+D. LIMITACIONES Y APROXIMACIONES DE LA 5.7.1
+
+  - No se ha probado en un visor Meta Quest físico.
+  - Barandales del pie: en el CAD no tienen mecanismo de plegado; el paralelogramo con bisagra sobre la cajera es una
+    solución sin interferencias, no una cota de diseño.
+  - La abertura del coronamiento conserva el espacio que barre el descanso al salir: queda una ranura delante del
+    descanso desplegado, dentro de la zona cerrada por la barrera cuando la escalera está recogida.
+  - Cilindro, escalera recogida a unos 12° y réplicas cercanas: igual que en la 5.7.0 (sección D del historial).
+
+
+E. DATOS QUE CONVIENE CONFIRMAR
+  - Cómo se pliegan en la realidad los barandales del pie de la escalera.
+  - Los datos pendientes de la 5.7.0 y de las versiones anteriores (historial).
+
+
+HISTORIAL · VERSIÓN 5.7.0
+
+A. QUÉ SE ENCONTRÓ AL REVISAR LA 5.6.0 (COMPROBADO CON MEDICIONES, NO SOLO A LA VISTA)
+
+  - Fondo del nicho: detrás de los nichos de la isla central el muro original es hueco; con 3,2 m de nicho el fondo
+    quedaba abierto y se veía a través del muro. En el muro oeste el fondo era el propio paramento.
+  - Cilindro: el muñón iba en una ménsula adosada por fuera al fondo del nicho y el vástago terminaba en un pedestal
+    añadido sobre la viga de la hoja. No se usaba el ojo del vástago que trae el CAD de la hoja («rod eye»: pasador
+    vertical con su rodamiento a 5,674 m de la bisagra, junto al pie de la escalera). Llevado a ese ojo, el trazado
+    anterior chocaba con la hoja abierta contra el soporte del ojo y contra la horquilla y los pernos de un contrapeso
+    del pasamanos.
+  - Escalera: al recogerse, el descanso (enrasado con el coronamiento) atravesaba el labio de concreto durante el giro;
+    las pruebas de la 5.6 solo revisaban la escalera desplegada, la recogida y la apertura de la hoja. Los pasamanos se
+    plegaban hacia lo alto y asomaban por encima del descanso.
+  - Barandal del pie (el más próximo a la escalera): en el CAD el poste y el barandal horizontal son rígidos entre sí,
+    pero se movían como un paralelogramo; sus abrazaderas y tubos quedaban sueltos y el barandal quedaba de pie a 55°.
+
+
+B. CAMBIOS DE LA 5.7.0
+
+  B.1 Fondo de los nichos y cámara del cilindro
+    - Paramento de concreto opaco, con la textura de los muros, en el fondo y en los extremos de los 24 nichos, desde
+      el fondo de la cámara hasta el coronamiento o el tablero de la vía.
+    - Abertura por la que sale el cilindro, con ángulos de acero en el dintel y en el alféizar. Detrás, la cámara del
+      muñón, excavada en el muro (también en los muros prolongados) y revestida de concreto.
+  B.2 Cilindro de cada hoja
+    - Muñón dentro del muro, 4,5 m detrás del fondo del nicho y 5,08 m aguas arriba de la bisagra, con anillo
+      cardánico y pasadores verticales en cajas de rodamiento ancladas al techo y al piso de la cámara. Está 0,2 m por
+      encima del ojo: el cilindro baja menos de 2° hacia la hoja (lo absorben el anillo cardánico y la rótula del ojo)
+      y su cabeza pasa sobre la viga de la hoja abierta.
+    - Vástago (9,5 in) unido al ojo del CAD de la hoja, donde gira sobre su pasador vertical. Se retiraron el pedestal
+      amarillo de la viga y la ménsula exterior del nicho.
+    - Camisa de 0,50 m (diámetro interior 15,7 in), tapa trasera, brida de la cabeza con su corona de pernos y
+      prensaestopas.
+    - La posición del muñón se eligió para que el vástago entre siempre por el lado abierto del soporte del ojo y para
+      que nada choque en toda la apertura: 11,82 m entre pasadores con la hoja cerrada y 6,59 m abierta (carrera
+      5,23 m).
+  B.3 Escalera y barandales (recogida girando sobre el pie, como en el video; pasamanos plegados planos)
+    - Barandales del pie: se sueltan y se abaten de lado, hacia fuera, sobre una bisagra al pie de cada poste, hasta
+      quedar tendidos (86°). Poste y barandal se mueven juntos, sin separarse.
+    - Pasamanos del tramo: se pliegan hacia el pie (106°) y quedan sobre los largueros, sin asomar por el descanso y
+      por debajo de 0,9 m, de modo que pasan bajo el labio del nicho al abrirse la hoja.
+    - Tramo: gira sobre su articulación del pie hasta apoyarse en el bastidor de la pasarela (19°). El descanso sale del
+      coronamiento por la abertura de la escalera, ampliada hacia la bisagra (desde 0,45 m en lugar de 1,40 m).
+    - Orden: barandales del pie, pasamanos y tramo. Las 23 réplicas usan los mismos movimientos; su escalera se
+      simplifica ahora con celdas de 0,6 cm (antes 1,5 cm), de modo que los tubos de los pasamanos conservan su forma
+      también en el modo esclusas.
+
+
+C. PRUEBAS DE LA 5.7.0 (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  fisica_e2e.mjs · 26/26 (ampliada)
+    Pasamanos abajo con la parte superior del tubo a 0,083 m. Escalera recogida (tramo a 19°): sin interpenetraciones
+    nuevas entre sus 11 grupos ni con la hoja, el bastidor, la maquinaria o el muro (vóxeles de 1 cm). Durante la
+    recogida, en 25 posiciones, ninguna pieza de la escalera entra en el labio del nicho: el descanso sale por la
+    abertura del coronamiento. Escalera recogida: barandales del pie tendidos a 0,30 m y pasamanos plegados a 0,82 m
+    como máximo. Hoja abriéndose: 789 951 puntos de la escalera recogida, los barandales abatidos y el mecanismo con el
+    pasamanos abajo, ninguno dentro del labio (máximo 0,82 m; labio a 1,05 m). Cilindros: 24, con el muñón 4,50 m
+    detrás del fondo del nicho; la misma carrera (5,23 m) en las 24 hojas; el extremo del vástago a 0,2 cm del pasador
+    del ojo del CAD; sin choques del cilindro de MG 57 cerrada, a 1/4, a media apertura, a 3/4 y abierta. Fondo del
+    nicho de MG 57 (muro oeste) y MG 56 (isla central): 195 rayos contra la pared opaca, 12 por la abertura del
+    cilindro y ninguno que la atraviese. Réplicas con 1 263 000 triángulos de cerca (CAD 1 079 000; incluye la escalera
+    con celdas de 0,6 cm) y la escalera del CAD en sus 11 grupos. Recorrido a pie en los dos modos, plano y sin errores
+    de JavaScript, como en la 5.6.0.
+  pasamanos_e2e.mjs · 23/23 · plano_e2e.mjs · 18/18 · transitos_e2e.mjs · 39/39 · regresion_e2e.mjs · 45/45
+  piezas_lineas_e2e.mjs · 19/19 · tutorial_e2e.mjs · completo · vr_menu_simulado.mjs · correcto
+  Rendimiento en este PC (Chrome): modo pasamanos 60 fps, 877 llamadas, 5,9 millones de triángulos; modo esclusas
+    60 fps, 298 llamadas, 2,4 millones; 5.1.2: 60 fps, 70 llamadas, 0,38 millones.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt): contenido real de la APK 5.7.0 (código 15, firma original)
+    servido por el mismo servidor local del visor; sobre esa dirección: regresión, modo pasamanos, plano, piezas y
+    tutorial (carga en 19,0 s).
+  Ninguna de estas pruebas se hizo en un visor Meta Quest físico.
+
+
+D. LIMITACIONES Y APROXIMACIONES DE LA 5.7.0
+
+  - No se ha probado en un visor Meta Quest físico.
+  - Cilindro: del CAD solo procede el ojo de la hoja. La posición del muñón, la cámara, sus soportes y la abertura se
+    reconstruyeron con las fotos de corrección (salida bajo el coronamiento y unión en la hoja) y con la ausencia de
+    choques. La carrera resultante (5,23 m) es menor que los cerca de 18 ft (5,49 m) del artículo de 2005 consultado.
+  - Escalera recogida: queda inclinada unos 12°, apoyada en el bastidor de la pasarela del CAD, que pasa bajo ella. En
+    las fotos de referencia queda casi horizontal; para eso su articulación del pie tendría que estar a la altura de la
+    pasarela (en el CAD está unos 0,4 m más abajo).
+  - Barandales del pie: en el CAD no tienen mecanismo (son rígidos con su poste y llevan pasadores de liberación
+    rápida). El abatimiento lateral es una solución sin interferencias, no una cota de diseño.
+  - La abertura del coronamiento en la escalera (de 0,45 a 4,6 m de la bisagra) es mayor que el descanso. Con la
+    escalera recogida queda un hueco en el coronamiento, dentro de la zona cerrada por la barrera del paso.
+  - Las réplicas cercanas dibujan unos 1,26 millones de triángulos cada una (1,15 millones en la 5.6.0) por la escalera
+    más fina; en un visor autónomo, si el modo esclusas va lento cerca de las compuertas, bajar la calidad.
+  - Pasamanos a ras de piso y barreras invisibles del recorrido: igual que en la 5.6.0 (sección D del historial).
+
+
+E. DATOS QUE CONVIENE CONFIRMAR
+  - Posición real del muñón de los cilindros de Pedro Miguel (cámara en el muro y profundidad) y su carrera.
+  - Mecanismo real de la escalera: eje de giro, ángulo final y si la escalera recogida queda horizontal (plano
+    5807-418).
+  - Cómo se recogen en la realidad los barandales del pie: se abaten, se retiran o se pliegan.
+  - Forma y tamaño de la abertura del coronamiento en la escalera.
+  - Los datos pendientes de la 5.6.0 y de la 5.5.0 (historial).
+
+
+HISTORIAL · VERSIÓN 5.6.0
+
+A. QUÉ SE ENCONTRÓ AL REVISAR LA 5.5.0 (COMPROBADO CON MEDICIONES, NO SOLO A LA VISTA)
+
+  - Escalera recogida: el componente del CAD de cada costado une el larguero (canal bajo los peldaños) con el tubo del
+    pasamanos; la 5.5 lo movía entero, de modo que los largueros salían del tramo, los peldaños quedaban sueltos y los
+    tubos caían sobre la huella. Al guardarse (28,5°) el tramo atravesaba la chapa de la hoja, el bastidor y tubos de
+    la maquinaria; el apoyo central quedaba dentro del tramo y los barandales del pie bajaban por debajo de la
+    plataforma.
+  - El labio de concreto sobre el nicho (estimación de la 5.3) lo atravesaban el tramo desplegado y la escalera
+    recogida al abrir la hoja.
+  - Pasamanos: con el tope de la 5.3 (cilindro 0,103) el tubo quedaba unos 20 cm sobre la rejilla.
+  - Cilindros de las hojas: tubos de 3,7 a 4,2 m sin anclaje ni unión a la hoja.
+  - Réplicas: algunas piezas grandes del mecanismo usaban un nivel de detalle de 20 triángulos (de 34 092) incluso de
+    cerca, y la escalera de las réplicas era de cajas.
+  - Parte sumergida de las hojas: caja plana con rayas pintadas, sin entramado, poste de quicio ni poste de busco.
+  - Recorrido a pie: el motor de la aplicación descarta como colisión las mallas ocultas, así que barreras y superficies
+    invisibles añadidas no actuaban; desde la pasarela de la hoja (modo esclusas) y desde el muro lejos de la compuerta
+    se caía al agua; el peldañeado invisible de la escalera no coincidía con los peldaños del CAD (hasta 0,5 m).
+  - Plano: sí cargaba, pero el primer dibujo de cada hoja tarda de 3 a 5 s y el visor cancelaba el dibujo en curso con
+    cada movimiento de la rueda, de modo que al ampliar parecía no cargar nunca.
+
+
+B. CAMBIOS DE LA 5.6.0
+
+  B.1 Escalera de la hoja
+    - Los largueros se separan del tubo por altura sobre la línea de peldaños y se mueven con el tramo; no se pierde
+      ningún triángulo del CAD (1 327 549).
+    - Pasamanos del tramo: paralelogramo que se pliega 57° hacia lo alto del tramo, con la articulación en la orejeta
+      (12 cm sobre el pie del poste); el tubo queda sobre su larguero, a un costado de la huella.
+    - Tramo: gira sobre la articulación del pie (en el rebaje, a 3,71 m de la bisagra y 0,32 m bajo la cubierta) hasta
+      apoyarse; 19° es el mayor giro sin tocar la chapa de la hoja. El apoyo central se abate 56° y queda debajo.
+    - Barandales de la plataforma del pie: los postes salen de sus cajeras por una bisagra sobre la plataforma y se
+      abaten 55° (paralelogramo); quedan por debajo del labio.
+    - Todos los ángulos se eligieron midiendo interpenetraciones con vóxeles de 1 cm contra el tramo, el bastidor, la
+      hoja, la maquinaria y el muro.
+  B.2 Labio del nicho
+    - Cara inferior a 1,05 m (antes 0,45 m) y hueco por donde baja la escalera; el rellano apoya en el coronamiento.
+      Comprobado: al abrir la hoja, la escalera recogida, los barandales abatidos y el pasamanos pasan por debajo.
+  B.3 Pasamanos a ras de piso
+    - Tope inferior de diseño del modelo (cilindro 0,04255): la parte superior del tubo queda al nivel de la rejilla
+      (0,083 m en coordenadas de la escena, frente a 0,28 m en la 5.5).
+  B.4 Cilindros hidráulicos de las hojas (uno por hoja)
+    - Según la fuente consultada: cilindro de conexión directa, muñón con anillo cardánico en soportes del hueco de
+      maquinaria y vástago unido a la hoja; diámetro interior 15,7 in, vástago 9,5 in, carrera de unos 18 ft (5,49 m).
+    - Ménsula anclada al fondo del nicho con brazos y pasadores del anillo cardánico; pedestal con horquilla de pasador
+      vertical sobre la viga superior de la hoja, por detrás de la pasarela. Recogido 7,1 m con la hoja abierta y
+      12,6 m con la hoja cerrada; sin choques con la hoja, la pasarela, la escalera ni el nicho en toda la apertura.
+  B.5 Réplicas y hojas
+    - Las 23 réplicas usan la geometría completa del CAD de cerca (el detalle reducido solo a distancia) y la escalera
+      del CAD por grupos rígidos con el mismo movimiento, simplificada por agrupación de vértices de 1,5 cm.
+    - Parte sumergida: vigas horizontales y diafragmas a la vista por aguas abajo, poste de quicio redondo con su
+      pivote inferior y poste de busco.
+  B.6 Recorrido a pie
+    - Las superficies y barreras invisibles se marcan para que el motor las tenga en cuenta.
+    - Borde continuo en los cuatro paramentos de las cámaras, interrumpido solo donde baja cada escalera.
+    - Superficies de cada hoja: rellano, los nueve peldaños con las alturas medidas sobre el CAD, plataforma del pie y
+      pasarela, con costados en la escalera y en la pasarela; activas solo con el paso habilitado.
+  B.7 Visor del plano
+    - Las 14 hojas se preparan en segundo plano unos segundos después de abrir la aplicación (no en el visor Quest).
+    - El dibujo en curso ya no se cancela: si la vista cambia, al terminar se muestra y se encarga otro; cada hoja
+      guarda su última imagen para mostrarla al instante; aviso «Dibujando la hoja…» mientras tanto.
+
+
+C. PRUEBAS DE LA 5.6.0 (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  fisica_e2e.mjs · 22/22 (nueva)
+    Pasamanos abajo con la parte superior del tubo a 0,083 m (a ras de la rejilla). Escalera recogida (19°): sin
+    interpenetraciones nuevas entre sus 11 grupos, apoyo bajo el tramo sin atravesarlo y sin atravesar la hoja, el
+    bastidor, la maquinaria ni el muro (vóxeles de 1 cm); escalera desplegada sin atravesar el labio. Hoja abriéndose:
+    789 951 puntos de la escalera recogida, los barandales abatidos y el mecanismo con el pasamanos abajo, ninguno dentro
+    del labio (máximo 0,95 m; labio a 1,05 m). Cilindros: 24, muñón a menos de 0,6 m del fondo del nicho, carrera de
+    5,49 m en las 24 hojas y sin choques del cilindro de MG 57 cerrada, a media apertura y abierta. Réplicas con
+    1 148 000 triángulos de cerca (CAD 1 079 000) y la escalera del CAD en sus 11 grupos. Recorrido a pie con el motor de
+    colisiones de la aplicación, en los dos modos: el borde del muro impide caer a la cámara, la escalera se baja y se
+    sube por sus peldaños y los costados de la pasarela y de la escalera no se atraviesan. Plano: termina de dibujar
+    3,4 s después de 25 giros seguidos de la rueda y cambia de hoja; sin errores de JavaScript.
+  pasamanos_e2e.mjs · 23/23 · plano_e2e.mjs · 18/18 (315/315 vínculos) · transitos_e2e.mjs · 39/39
+  regresion_e2e.mjs · 45/45 · piezas_lineas_e2e.mjs · 19/19 · tutorial_e2e.mjs · completo · vr_menu_simulado.mjs · correcto
+  Rendimiento en este PC (Chrome): modo pasamanos 60 fps, 875 llamadas, 5,5 millones de triángulos (incluye las
+    réplicas cercanas con su detalle completo); modo esclusas 60 fps, 296 llamadas, 2,3 millones; 5.1.2: 60 fps, 70
+    llamadas, 0,38 millones.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt): contenido real de la APK 5.6.0 (código 14, firma original) servido por
+    el mismo servidor local del visor; sobre esa dirección: regresión, modo pasamanos, plano, piezas y tutorial.
+  Ninguna de estas pruebas se hizo en un visor Meta Quest físico.
+
+
+D. LIMITACIONES Y APROXIMACIONES DE LA 5.6.0
+
+  - No se ha probado en un visor Meta Quest físico.
+  - Pasamanos a ras de piso: el propio análisis de límites del modelo original registra, en esa posición, solapes ocultos
+    dentro de piezas del bastidor (el tubo del barandal con un ángulo AISC L 2x2x3/8 diagonal del piso y algunos
+    pasadores de liberación rápida dentro de tubos del marco); el primer contacto rígido del modelo es con el barandal
+    a 0,19 m. Por fuera no se ve ninguna pieza atravesada. Corregirlo exige revisar esas piezas en el CAD.
+  - Escalera: sin el plano 5807-418, los ejes y ángulos (pie a 3,71 / −0,32 m, giro 19°, pliegue 57°, apoyo 56°,
+    barandales del pie 55°) se dedujeron de los videos y de la ausencia de interpenetraciones; no son cotas de diseño.
+    Queda un contacto de 1 cm entre el tramo recogido y un ángulo de la maquinaria sobre el que se apoya.
+  - Labio del nicho, nicho, hueco de la escalera, ménsulas y pedestales de los cilindros y entramado de la parte
+    sumergida son reconstrucciones aproximadas: no se encontraron planos de Pedro Miguel con esas cotas.
+  - Cilindros: carrera, diámetros y tipo de unión de un artículo técnico de 2005 sobre la modernización; la posición del
+    muñón y del punto de la hoja se calcularon.
+  - Las réplicas cercanas dibujan más triángulos que en la 5.5 (unos 1,15 millones cada una); en un visor autónomo,
+    si el modo esclusas va lento cerca de las compuertas, bajar la calidad (SISTEMA > BAJO).
+  - El recorrido a pie usa barreras invisibles en el borde de las cámaras y en los costados de la pasarela.
+
+
+E. DATOS QUE CONVIENE CONFIRMAR
+  - Eje, ángulo y secuencia reales de recogida de la escalera y de sus barandales (plano 5807-418).
+  - Si en la instalación real el barandal retraído queda a ras de la rejilla y cómo se resuelven en el diseño los
+    solapes del modelo en esa posición (ángulo AISC L diagonal y pasadores de liberación rápida).
+  - Posición de los cilindros de Pedro Miguel (muñón y punto de unión en la hoja) y si la carrera de 18 ft aplica.
+  - Cota de la cara inferior del coronamiento sobre el nicho junto a la bisagra.
+  - Los datos pendientes de la 5.5.0 (sección 5 del historial).
+
+
+HISTORIAL · VERSIÓN 5.5.0
+
+1. QUÉ SE ENCONTRÓ AL REVISAR LA 5.4.0 (COMPROBADO, NO TOMADO DE SUS INFORMES)
+
+  - Al abrir: recorrido en primera persona sobre el muro con los barcos dentro de las cámaras, un diálogo de primer
+    uso que tapaba la escena y muchas barras y botones a la vez. El mecanismo no estaba encuadrado.
+  - Fuera del modo de herramientas, la hoja principal MG 57 se dibujaba con la geometría simplificada de las réplicas;
+    el CAD completo solo aparecía al abrir «Inspeccionar mecanismo».
+  - Escalera de la hoja: la 5.4 había sustituido la geometría CAD original (13 mallas, 1 327 549 triángulos) por una
+    escalera hecha con cajas y tubos (616 triángulos).
+  - Barcos: crucero en la vía este y portacontenedores en la oeste; «Reiniciar» los dejaba dentro de las cámaras.
+  - Puente Centenario a 520 m y a media escala (está a unos 2,8 km); Miraflores no estaba representado.
+  - Panel «Operación» con decenas de botones por conjunto (G1–G6) en primer plano.
+  - La construcción dependía de un HTML 5.1.2 situado fuera de la carpeta entregada.
+  - El plano PDF de piezas no estaba en la carpeta (se tomó el original de la carpeta «Plano de piezas» de la 5.1.2).
+  - La APK 5.4 se firmó con una clave nueva y otro paquete (no actualizaba la app instalada). La clave original del
+    proyecto sí está disponible en este equipo y se usó para la 5.5.0.
+
+
+2. CAMBIOS
+
+  2.1 Dos experiencias separadas en la misma aplicación
+    - MODO PASAMANOS (inicio): se abre directamente en el mecanismo MG 57 con su CAD completo, cámara de inspección
+      encuadrada sobre la hoja entera (brazos, bielas, contrapesos, cilindro, barandal y escalera), sin barcos,
+      locomotoras, puente ni Miraflores y sin las réplicas lejanas. Barra: Bajar / Subir pasamanos, Pausar, Vistas,
+      Piezas, Desarmar / Armar, Ver en plano y Ver esclusas completas. Los controles originales (extender, retraer,
+      parar, automático, velocidad, demostración, modos de trabajo, desarmado por niveles, visualización) siguen en
+      «Controles técnicos», plegados por defecto. La invitación al tutorial es una tarjeta pequeña que no bloquea.
+    - MODO ESCLUSAS («Ver esclusas completas»): vista del conjunto con los barcos en espera, Miraflores y el puente;
+      barra con Elegir barco, Iniciar tránsito, Pausar / Continuar, Reiniciar, Vista y Volver al pasamanos; estado en
+      lenguaje sencillo; el mando manual por conjunto queda en «Avanzado» (panel plegado).
+    - Al cambiar de modo se cierran los paneles del otro, la cámara se recoloca y la operación queda coherente: al
+      entrar en esclusas el mecanismo se vuelve a armar si estaba desarmado y los barcos quedan en espera; al volver al
+      pasamanos, si había un tránsito en curso, las esclusas vuelven al estado inicial (se avisa en pantalla).
+    - Brújula discreta con el norte real en los dos modos.
+
+  2.2 Plano PDF incluido y «Ver en plano»
+    - El PDF original 5184-0002-M-(0001-0014) va dentro del HTML junto con pdf.js 6.3.289 y su worker: funciona sin
+      Internet y sin servidor (también en la APK).
+    - Vínculos: plano\extraer_vinculos.py lee el texto vectorial del PDF y localiza, para cada código del catálogo, sus
+      llamadas (número en un globo, con la línea guía seguida hasta el punto que señala), los rótulos de sus vistas de
+      detalle («24D. ESPACIADOR DEL CILINDRO…») y su fila en la lista de partes. Resultado: 108 códigos y 315
+      ubicaciones, 100 códigos con llamada y línea guía. Coordenadas normalizadas respecto a la página.
+    - Se descartan automáticamente los rótulos y filas cuyo nombre no coincide con el del catálogo (13 casos: notas
+      generales numeradas y discrepancias del propio plano, p. ej. el rótulo «35G. LÁMINA UHMW 10 X 2» frente a la
+      lista de partes, que asigna 35G = ÁNGULO).
+    - «Ver en plano» abre la hoja correcta, centra y amplía la llamada, resalta el globo, la línea guía y el punto
+      señalado (o el rótulo / la fila) y muestra las demás ubicaciones de la pieza. Si una pieza no tiene número propio
+      en el plano se explica y se señala su conjunto; si el ítem agrupa varias piezas iguales se indica la cantidad.
+    - Verificación: hojas de comprobación visual de las 315 ubicaciones (VERIFICACION_PLANO\verif_00 a verif_13.png y
+      VINCULOS_PLANO.csv) y verificación cruzada automática con el texto que lee pdf.js (315/315).
+
+  2.3 Escalera de la hoja con su geometría CAD original
+    - Se recuperó el CAD completo de la escalera (1 327 549 triángulos, sin perder ninguno). Sus 13 mallas venían
+      agrupadas por material; se separaron por componentes conexos en grupos rígidos: tramo (largueros, nueve peldaños,
+      rellano superior), apoyo bajo el tramo, postes de los barandales, pasamanos y plataforma del pie.
+    - Movimiento según los videos de referencia: al retirar el paso los barandales se pliegan (paralelogramo) y el
+      tramo baja girando sobre su pie hasta quedar casi horizontal sobre la hoja; al restituir, después de subir el
+      pasamanos, el tramo se levanta y los barandales suben. Ya no se levanta por encima del muro (5.3) ni se sustituye
+      por una caja (5.4). Las 23 réplicas usan una escalera ligera con las mismas cotas y el mismo movimiento.
+
+  2.4 Barcos y tránsito
+    - Portacontenedores: vía este, espera en el extremo superior (noroeste, lado del Puente Centenario), con la proa a
+      20 m del extremo del muro guía; baja. Crucero: vía oeste, espera en el extremo inferior (sureste, hacia
+      Miraflores), con la proa a 26 m del extremo del muro guía; sube. Ambos fuera de las cámaras, de los muros guía y
+      del barrido de las compuertas (comprobado en las pruebas).
+    - Un solo tránsito activo a la vez: el otro barco no puede iniciar (botón desactivado con el motivo). Es una regla
+      del simulador. Al terminar, el barco queda pasada la salida («Tránsito terminado»); «Reiniciar» recoloca la
+      escena y lo comunica.
+    - Cada cámara empieza al nivel del extremo por el que llega su barco; la secuencia guiada prepara el paso, nivela el
+      agua, abre, hace entrar al barco, cierra, nivela, abre, lo hace salir y restituye los pasos.
+
+  2.5 Entorno regional (referencias visuales, detalle reducido)
+    - Posiciones con coordenadas de OpenStreetMap llevadas a un plano tangente alineado con el eje real (rumbo 312°
+      hacia aguas arriba): Puente Centenario a unos 2,76 km aguas arriba (tablero de 1 052 m, vanos 200 + 420 + 200 m,
+      torres de 184 m, gálibo de 80 m); compuertas superiores de Miraflores a unos 2,6 km aguas abajo, con sus dos
+      escalones (cámaras a nivel del lago y a nivel intermedio) y el canal hacia el Pacífico más abajo.
+    - Lago Miraflores y Corte Culebra ampliados hasta esas referencias, terreno y colinas aproximados, rótulos
+      discretos (Esclusas de Miraflores, Lago Miraflores, Puente Centenario, Corte Culebra) solo en el modo esclusas.
+    - Vistas «Hacia Miraflores» y «Hacia el Puente Centenario».
+
+  2.6 Construcción mantenible
+    - La base 5.1.2 viaja en fuente\base; el plano en fuente\plano; pdf.js en fuente\vendor. No hace falta ninguna
+      carpeta externa ni Internet para reconstruir el HTML.
+    - APK 5.5.0 (código 13) con el paquete original local.pasamanos.simulador y la clave original del proyecto (no se
+      incluye en la entrega).
+
+
+3. PRUEBAS (PC, Chrome sin ventana; resultados completos en RESULTADOS_PRUEBAS.txt)
+
+  pasamanos_e2e.mjs · 23/23
+    Inicio directo en el pasamanos sin diálogo bloqueante; sin barcos, locomotoras, puente ni Miraflores; mecanismo
+    encuadrado; botones del pasamanos visibles y ninguno de las esclusas. CAD completo (1 525 mallas, 1 025 piezas,
+    ninguna oculta; las 1 025 piezas del catálogo enlazadas) y escalera con sus 1 327 549 triángulos originales.
+    «Bajar pasamanos»: aviso → escalera → pasamanos; «Pausar» lo detiene; «Subir»: pasamanos → escalera → luz apagada.
+    Con el paso puesto las compuertas no abren (con el motivo) y el mando técnico «Retraer» respeta el bloqueo.
+    «Desarmar» solo separa la principal (las réplicas no cambian) y pausa la operación; «Armar» devuelve cada pieza a
+    su sitio exacto. Hoja abierta con la escalera guardada: 377 527 puntos del mecanismo revisados, 0 fuera del nicho.
+    Tres cambios de modo de ida y vuelta sin estados incoherentes. Sin errores ni peticiones a Internet.
+  plano_e2e.mjs · 18/18
+    PDF incrustado; clic real del ratón sobre un tornillo del modelo (6C · TORNILLO DE CABEZA HEXAGONAL) → ficha →
+    «Ver en plano» → hoja M-0009, llamada centrada y ampliada, pdf.js lee «6C» dentro del resaltado; el resaltado
+    sigue sobre la llamada tras ampliar con la rueda, desplazar y cambiar el tamaño de la ventana (desvío 0,09 px);
+    las otras ubicaciones de la pieza también se señalan; «Volver al modelo» conserva la selección y la cámara; una
+    pieza sin número propio remite a su conjunto. Verificación cruzada de las 315 ubicaciones con pdf.js: 315/315.
+  transitos_e2e.mjs · 39/39
+    Barcos asignados y en espera fuera de cámaras, muros guía y barridos; un solo tránsito a la vez (el otro barco no
+    puede iniciar y su botón queda desactivado); tránsito completo del portacontenedores (vía este, bajada) y del
+    crucero (vía oeste, subida) sin solaparse nunca con una compuerta que no esté abierta del todo, sin escalones de
+    agua bajo el casco, flotando al nivel del agua, sin salir de su vía, sin hojas en movimiento con el casco en su
+    barrido, con el otro barco quieto y sin saltos de posición; estados en lenguaje sencillo; Pausar / Continuar,
+    Reiniciar y Volver al pasamanos con un tránsito en curso.
+  regresion_e2e.mjs · 45/45
+    Recorrido y zonas, cámaras, vistas, mecanismo (extender, parar, retraer, automático, velocidad) con su bloqueo,
+    desarme por niveles, separación, armado exacto, inspección de una pieza, ocultar piezas y entorno sin alterar el
+    estado, sin Internet, consola sin errores y rendimiento.
+  piezas_lineas_e2e.mjs · 19/19 · tutorial_e2e.mjs · 36 pasos completados con clics, arrastres y rueda reales
+  vr_menu_simulado.mjs · menú de las gafas simulado en el PC: líneas, entorno, bajar pasamanos, pausa, esclusas
+    completas, elegir barco, iniciar tránsito, bloqueo del segundo barco, reinicio, vuelta al pasamanos y tutorial.
+  apk_e2e.mjs · 15/15 (RESULTADOS_PRUEBAS_APK.txt)
+    Contenido real de la APK servido por el mismo servidor local del visor: HTML idéntico al de la entrega, 15 videos
+    por partes, carga completa, botón VR, plano PDF abierto sin Internet, guía, sin peticiones externas ni errores, y
+    sobre esa dirección: regresión 45/45, modo pasamanos 23/23, plano 18/18, piezas 19/19 y tutorial completo.
+
+
+4. LIMITACIONES Y APROXIMACIONES
+
+  - No se ha probado en un visor Meta Quest físico. El menú de las gafas se probó simulado en el PC y la APK se probó
+    sirviendo su contenido real con el mismo servidor local del visor.
+  - Escalera: el plano propio de la escalera (5807-418) no está en la entrega. El orden y el tipo de movimiento salen
+    de los videos; el giro con que se guarda el tramo (28,5°, huella casi horizontal), los ejes de giro y el pliegue de
+    los barandales son aproximaciones. Junto al pie, los largueros entran en el rebaje de la plataforma.
+  - El nicho de la hoja, su labio de coronamiento y las separaciones entre conjuntos son estimaciones de la 5.3.
+  - Miraflores, el puente, el terreno, las colinas y las orillas son reconstrucciones simplificadas; la posición de las
+    torres del puente supone el vano principal centrado sobre el canal (no hay coordenadas publicadas).
+  - Niveles: lago Gatún 26 m y lago Miraflores 16,5 m según fuentes públicas (no se encontró la cifra oficial de la
+    ACP para el lago Miraflores); el nivel intermedio de Miraflores se tomó a mitad de escalón.
+  - La vía este como cámara del noreste se deduce de fuentes públicas y avisos de la ACP; no se encontró un plano de la
+    ACP que lo diga expresamente.
+  - En el modo esclusas la hoja MG 57 se dibuja con la geometría de las réplicas (detalle reducido); el CAD completo es
+    el del modo pasamanos.
+  - Las 24 hojas usan el mismo conjunto superior (pasamanos, escalera y mecanismo de la hoja MG 57, plano M-0002 para
+    Pedro Miguel y Gatún); no se modelaron diferencias de altura entre las hojas superiores e inferiores más allá de la
+    profundidad de las chapas sumergidas (5.4).
+  - El plano se consulta en el PC o en el Navegador del visor fuera de la realidad virtual; dentro de la sesión VR no
+    se muestra el visor del PDF.
+  - Rendimiento medido en este PC (Chrome): modo pasamanos 60 fps con 869 llamadas de dibujo y 3,7 millones de
+    triángulos (el CAD completo de la escalera y del mecanismo); modo esclusas 60 fps con 291 llamadas y 1,5 millones;
+    la 5.1.2 en su vista general: 60 fps, 70 llamadas y 0,38 millones. En un visor autónomo el modo pasamanos es la
+    carga más alta; si va lento, bajar la calidad (SISTEMA > BAJO). No medido en un Quest físico.
+  - La regla de un solo tránsito es del simulador, no una afirmación sobre la operación real del Canal.
+
+
+5. DATOS QUE CONVIENE CONFIRMAR
+  - Ángulo y eje reales con que se guarda la escalera de la hoja (plano 5807-418).
+  - Que la vía este de Pedro Miguel corresponde a la cámara del noreste.
+  - Nivel de referencia del lago Miraflores y del nivel intermedio de Miraflores.
+  - Posición de las torres del Puente Centenario respecto al eje del canal.

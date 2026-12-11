@@ -1,0 +1,104 @@
+FUENTE DE LA VERSIÓN 5.8.4 · CÓMO SE CONSTRUYE Y SE PRUEBA
+
+PUNTO DE PARTIDA
+  El simulador original (5.1.2) es un único HTML autocontenido (React + three.js compilados, con el modelo CAD, los
+  datos y las fotos en base64). La 5.8.4 se construye de forma reproducible a partir de ese HTML, que viaja con la
+  fuente en base\PASAMANOS_BASE_5.1.2.html y no se modifica (SHA-256
+  38621356febabfb06999e666001b57b529bc3b32800ee182024c60214b1afb04). La construcción ya no depende de ninguna carpeta
+  externa:
+    1. parches puntuales y verificados sobre el script de la aplicación (cada uno debe coincidir exactamente una vez):
+       25 de la 5.2 (parches\parches.mjs), 31 de la 5.3 (parches\parches53.mjs) y 4 de la 5.4 (parches\parches54.mjs);
+    2. extensiones legibles en JavaScript y CSS (extensiones\) que usan los puntos de enganche de los parches y la API
+       interna de la aplicación (window.__sim);
+    3. recursos incrustados: catálogo de piezas, plano PDF original, pdf.js con su worker y vínculos pieza → plano;
+       guía de uso actualizada, tope inferior del cilindro en la cinemática (el de diseño, barandal a ras de piso) y
+       logotipo del Canal de Panamá para la torre de control (recursos\logo_canal_de_panama.png) y CAD de la escalera
+       con su mecanismo (recursos\escalera_cad.bin, generado con herramientas\escalera_cad); fotos y videos de la
+       galería «Referencias» (recursos\referencias), con la misma forma que los recursos de la base: el HTML que sale
+       no depende de ningún otro archivo.
+
+REQUISITOS
+  Node 18 o superior (probado con Node 26). Chrome o Edge para las pruebas. Sin Internet.
+  Para regenerar los vínculos del plano: Python 3 con PyMuPDF (fitz) y Pillow.
+  Para la grabación: ffmpeg (PATH o PM_FFMPEG) y Python con Pillow (PM_PYTHON).
+  Para la APK: JDK 17 y SDK de Android portables (carpeta con jdk-17* y sdk\) y la clave del proyecto (NO incluida).
+
+PASOS (desde esta carpeta)
+  python -I plano\extraer_vinculos.py "plano\5184-0002-M-(0001-0014).pdf" catalogo\catalogo_piezas.json plano\vinculos_plano.json
+  python -I plano\hojas_verificacion.py "plano\5184-0002-M-(0001-0014).pdf" plano\vinculos_plano.json ..\Documentacion\VERIFICACION_PLANO
+  node herramientas\construir.mjs                    (genera ..\PASAMANOS_PEDRO_MIGUEL.html)
+  node pruebas\ejecutar_todas.mjs                    (resultado en ..\Documentacion\RESULTADOS_PRUEBAS.txt)
+  node pruebas\capturas.mjs                          (capturas en ..\Capturas)
+  node pruebas\grabar_secuencia.mjs                  (grabación de un tránsito)
+  powershell -ExecutionPolicy Bypass -File android\construir_apk.ps1 -Herramientas <carpeta> -KeyDir <carpeta>
+  node pruebas\apk_e2e.mjs <carpeta de herramientas>
+  node herramientas\manifiesto.mjs                   (..\MANIFIESTO.json)
+
+ESTRUCTURA
+  base\PASAMANOS_BASE_5.1.2.html  Simulador original (entrada de la construcción, sin modificar).
+  plano\                          Plano PDF original 5184-0002-M-(0001-0014), extractor de vínculos, vínculos (JSON)
+                                  y generador de las hojas de verificación.
+  recursos\                       Logotipo del Canal de Panamá (fachada de la torre de control), escalera del CAD
+                                  (escalera_cad.bin: 125 piezas, 303 ocurrencias, mallas del B-rep de Inventor) y
+                                  referencias\ (26 fotos y videos de la galería, originales; se incrustan en el HTML).
+  vendor\pdfjs\                   pdf.js 6.3.289 (Mozilla, licencia Apache-2.0) sin modificar.
+  catalogo\                       Listas de partes del plano, correspondencias con el modelo y catálogo generado.
+  parches\                        Parches del bundle (5.2, 5.3, 5.4) y actualización de la guía embebida.
+  herramientas\                   construir.mjs, manifiesto.mjs, cdp.mjs (cliente DevTools para las pruebas),
+                                  camshot.mjs, extraer.mjs, formatear.cjs; escalera_cad\ (conversión del ensamblaje
+                                  de la escalera de Inventor a escalera_cad.bin, ver su LEEME.txt).
+  extensiones\
+    pm-base.js          Base común: enganches, eventos, preferencias, catálogo, utilidades, iconos.
+    pm-disposicion.js   Disposición del plano «ESCLUSAS DE PEDRO MIGUEL» (2 vías × 6 conjuntos, MG 50–73), nichos,
+                        cámara del muñón de cada cilindro dentro del muro, acceso subterráneo y consola.
+    pm-escaleras.js     Escalera de la hoja MG 57 con el CAD de la carpeta Escalera (ensamblaje reflejado para esta
+                        hoja) en 15 grupos móviles y su cinemática: cilindro, columna sobre el eje elevador, tramo
+                        articulado en la columna con el pie rodando por la base, plataforma apoyada en el tramo,
+                        postes del pie (barra de baranda) y del tramo (sincronizadoras), baranda que desliza por su
+                        guía y pasamanos horizontal telescópico; recogida sin interpenetraciones.
+    pm-replicas.js      Las otras 23 hojas con la geometría completa del CAD (detalle reducido solo a distancia), la
+                        escalera del CAD simplificada, el entramado de la parte sumergida, los cilindros hidráulicos
+                        (muñón dentro del muro, vástago en el ojo del CAD) y las superficies del recorrido a pie.
+    pm-operacion.js     Estado central, enclavamientos, secuencia guiada, agua por zonas, barcos, espera y un solo
+                        tránsito a la vez.
+    pm-entorno.js       Muros, torre de control, edificios, colinas y visibilidad por modo (foco en el pasamanos).
+    pm-compuertas.js    Hojas, balizas, rótulos, tapas de los nichos (labio macizo con la muesca de la arista por la
+                        que baja el tramo de la escalera; el descanso se apoya encima), fondo y
+                        extremos opacos de los nichos con la abertura y la cámara del cilindro, borde de los muros de
+                        cámara para el recorrido a pie y agua por zonas.
+    pm-crucero.js       Crucero (vía oeste), portacontenedores (vía este), locomotoras, vías y cables.
+    pm-region.js        Entorno regional: Corte Culebra con el Puente Centenario, lago y esclusas de Miraflores,
+                        terreno lejano, rótulos y rumbo geográfico (coordenadas de OpenStreetMap).
+    pm-camara.js        Velocidad de la cámara libre, restablecer vista y enfocar mecanismo.
+    pm-piezas.js        Catálogo enlazado al modelo, selección, modos de líneas, visibilidad, etiquetas.
+    pm-plano.js         Visor del plano PDF (pdf.js incrustado, hojas preparadas en segundo plano, dibujo sin
+                        cancelaciones) y «Ver en plano» con resaltado en coordenadas normalizadas.
+    pm-ui.js            Barras de los dos modos, paneles (Piezas, Ayuda, Entorno, Avanzado), ficha, brújula.
+    pm-modos.js         Modos «pasamanos» (inicio, solo las hojas MG 57 y MG 56) y «esclusas» (las 24 hojas): cámara,
+                        visibilidad, estado coherente al cambiar.
+    pm-tutorial.js      Tutorial por módulos A–F y práctica (PC y gafas), invitación de primer uso no bloqueante.
+    pm-vr.js            Pestañas del menú de las gafas (INSPECCIÓN, ENTORNO con modos y tránsito, AYUDA).
+    pm-referencias54.js Referencias de la 5.4 en la galería.
+    pm.css              Estilos.
+  pruebas\
+    pasamanos_e2e.mjs   Inicio enfocado sin barcos, CAD completo, secuencia, bloqueos, desarme solo de la principal,
+                        alojamiento en el nicho y cambios de modo.
+    plano_e2e.mjs       Clic sobre un tornillo → «Ver en plano» → hoja, centrado, ampliación y resaltado; resaltado
+                        estable al ampliar y al cambiar el tamaño; verificación cruzada de los 315 vínculos con pdf.js.
+    transitos_e2e.mjs   Barcos en espera fuera de cámaras y barridos, un solo tránsito, tránsitos completos sin cruzar
+                        compuertas cerradas, sin escalones de agua bajo el casco, flotación y vías.
+    fisica_e2e.mjs      Pasamanos a ras de piso, escalera del CAD (descanso apoyado en el coronamiento, plataforma a la
+                        altura de la pasarela, carro del pie, recogida sin interpenetraciones con vóxeles de 1 cm,
+                        coronamiento macizo salvo la muesca), paso bajo el labio al abrir la hoja, cilindros (muñón en el muro, vástago en el ojo del CAD, sin choques), fondo del
+                        nicho opaco, réplicas, recorrido a pie con el motor de colisiones de la aplicación y plano.
+    regresion_e2e.mjs   Funciones existentes (recorrido, cámaras, mecanismo, desarme, inspección, entorno), sin
+                        conexión, solo el propio HTML (fotos, videos y cuadros abiertos desde dentro, con
+                        referencias_incluidas.mjs), consola y rendimiento de los dos modos frente a la 5.1.2.
+    piezas_lineas_e2e.mjs, tutorial_e2e.mjs, vr_menu_simulado.mjs, apk_e2e.mjs, capturas.mjs, grabar_secuencia.mjs,
+    ejecutar_todas.mjs.
+  android\                        App del visor (servidor local 127.0.0.1:8765 que abre el Navegador del visor),
+                                  paquete local.pasamanos.simulador, versión 5.8.4 (código 22); construir_apk.ps1.
+
+CLAVE DE FIRMA DE LA APK
+  La APK se firma con la clave original del proyecto (pasamanos_quest.jks y pasamanos_quest.pass), que NO forma parte
+  de la entrega. Debe usarse siempre la misma clave: con otra, el visor no actualiza la app instalada.

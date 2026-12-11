@@ -1,0 +1,32 @@
+ESCALERA DEL CAD · CÓMO SE GENERA fuente\recursos\escalera_cad.bin
+Uso interno ACP.
+
+Origen: carpeta Escalera de la entrega (ensamblaje de Inventor 2013 «Ensamble de Escalera_MIR.iam», con sus
+subensamblajes y piezas, y «Barra de Baranda.iam», que no está en el ensamblaje raíz). Autodesk Inventor no está
+instalado: la geometría se lee del B-rep de cada pieza y las posiciones, del propio ensamblaje.
+
+Requisitos (no se incluyen en la entrega)
+  - FreeCAD 1.1.3 portable (freecadcmd.exe) con el complemento InventorLoader (lector de archivos de Inventor).
+    En la estación de trabajo están en D:\project_pasamanos\tools.
+  - Python 3.12 con numpy.
+
+Pasos
+  1. Copiar los .ipt y .iam de la carpeta Escalera\Escalera a <trabajo>\orig.
+  2. Variables de entorno: ESCALERA_TRABAJO=<trabajo>, FREECADCMD=<ruta de freecadcmd.exe>,
+     INVENTORLOADER=<carpeta de InventorLoader>.
+  3. py convertir.py
+       Para cada .iam, fc_ensamblaje.py lee el navegador (nombre y número de cada ocurrencia, incluidas las de los
+       patrones) y la matriz de cada ocurrencia del segmento AmRx (centímetros). Para cada .ipt, fc_pieza.py convierte
+       el B-rep ACIS a STEP, corrige las curvas B-spline racionales que InventorLoader escribe con dos parámetros de
+       más (el lector STEP de OpenCASCADE se cae con ellas), lo lee con OpenCASCADE y lo tesela cara a cara (0,4 mm de
+       flecha), de modo que las aristas vivas se conservan. Resultado: escena.json, escena_barra.json y mallas\.
+  4. py empaquetar.py <fuente>\recursos\escalera_cad.bin
+       Agrupa las ocurrencias por grupo cinemático (grupos.py), coloca la barra de baranda entre los ojos de las
+       palancas delantera y trasera, deja fuera una sincronizadora suelta que el ensamblaje raíz tiene bajo la base y
+       guarda cada pieza con posiciones de 16 bits (0,06 mm de resolución en la pieza más larga).
+
+Cinemática
+  cinematica.py es la referencia en Python de la cinemática que usa la aplicación (extensiones\pm-escaleras.js):
+  ejes medidos en los taladros del CAD, un grado de libertad (giro de la columna sobre el eje elevador), pie del tramo
+  rodando por la base, cuadriláteros de los postes del pie (barra de baranda) y del tramo (sincronizadoras), baranda
+  deslizando por su guía y pasamanos horizontal telescópico.
