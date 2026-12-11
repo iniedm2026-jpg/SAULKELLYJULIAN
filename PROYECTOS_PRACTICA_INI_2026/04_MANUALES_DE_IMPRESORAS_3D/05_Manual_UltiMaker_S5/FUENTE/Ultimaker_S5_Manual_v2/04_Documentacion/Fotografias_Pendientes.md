@@ -1,0 +1,26 @@
+# Fotografías pendientes del laboratorio
+
+Manual UltiMaker S5 · v1.0 · generado el 2026-12-03.
+
+Cada fila corresponde a un espacio reservado en el manual (código **FP-nn**). Al tomar la foto, guárdela en `03_Recursos_Visuales/Fotografias/Laboratorio/` con el nombre `FP-nn.jpg` y siga la `Guia_Actualizacion.md` para sustituir el espacio reservado.
+
+| Código | Apartado | Qué fotografiar | Encuadre | Componente | Debe verse | Momento |
+|---|---|---|---|---|---|---|
+| FP-01 | 3.3 Panel posterior y conexiones | panel posterior completo de su S5 y primeros planos del interruptor de encendido, la toma Ethernet, la toma NFC y de los dos alimentadores con su número visible. | una foto general a 1 m y cuatro detalles a 20–30 cm, con luz frontal y sin bobinas que tapen los alimentadores. |  |  |  |
+| FP-02 | 3.3 Panel posterior y conexiones | un print core AA 0.4 y uno BB 0.4 sobre la mesa, mostrando la etiqueta de tipo y la palanca negra; un tercer plano de los contactos traseros (sin tocarlos). | fondo blanco, cámara a 15 cm, enfoque en la etiqueta. |  |  |  |
+| FP-03 | 6.1 Menús principales | pantalla principal, pantalla de Configuración con los dos print cores y materiales, y pantalla Preferencias → Mantenimiento de su impresora. | foto frontal de la pantalla a 20 cm, sin reflejos (apague la luz del techo si hace falta). |  |  |  |
+| FP-04 | 6.4 Diferencias entre versiones de firmware | pantalla principal, Configuración (con los dos print cores y materiales), Preferencias → Mantenimiento y Acerca de esta impresora en la S5 del laboratorio. | foto frontal de la pantalla, sin reflejos, a 30 cm. | Pantalla táctil | texto legible de cada menú | durante el uso normal |
+| FP-05 | 7.1 Cargar, descargar y cambiar material | el filamento entrando por abajo en el alimentador 2 y visible en el tubo Bowden, y la bobina 1 en la guía de material sobre el soporte. | desde atrás y a un lado, a 40 cm, con la palanca del alimentador visible. |  |  |  |
+| FP-06 | 7.6 Guía visual de diagnóstico | un trozo de filamento mordido por el alimentador junto a uno sano, y la zona inferior del alimentador con polvo de plástico. | fondo blanco, a 15 cm, con regla para escala. | Filamento / alimentador | muescas del moleteado sobre el filamento | cuando ocurra el problema (antes de limpiar) |
+| FP-07 | 8.1 Función, partes y versiones | los dos alimentadores vistos desde atrás, con su número visible, la palanca abajo y el indicador de tensión. | foto frontal al panel posterior a 30 cm, sin bobinas que tapen. | Alimentadores 1 y 2 | número de cada alimentador, palanca, indicador | impresora apagada |
+| FP-08 | 8.3 Limpieza del alimentador (procedimiento oficial) | el alimentador abierto con la rueda moleteada y el eje del sensor de flujo visibles, antes y después de limpiar; y la posición del anillo inferior. | desde atrás, a 15 cm, con luz de linterna. |  |  |  |
+| FP-09 | 8.5 Alimentador que no empuja el filamento | el alimentador 1 o 2 visto desde atrás con la palanca abajo y el indicador de tensión en la marca central; y un tramo de filamento mordido real junto a uno sano. | primer plano a 15 cm; el filamento, sobre fondo blanco. |  |  |  |
+| FP-10 | 9.3 Limpiar, revisar y volver a montar | el acoplamiento superior del alimentador con el clip negro colocado y el del cabezal con el clip blanco. | dos primeros planos, a 10 cm. |  |  |  |
+| FP-11 | 10.1 Tipos de print core | las etiquetas de tipo de los print cores del taller (AA 0.4, BB 0.4 y, si los hay, AA 0.25/0.8 o CC) y la caja o funda donde se guardan. | primer plano de la cara lateral de cada print core, con la etiqueta legible. |  |  |  |
+| FP-12 | 10.6 Limpieza interior: hot pull y cold pull | tres puntas de filamento tras los tirones: con mucho material carbonizado, casi limpia y limpia en forma de cono. | macro sobre fondo blanco, las tres en fila. |  |  |  |
+| FP-13 | 11.2 Nivelación manual | la tarjeta de calibración entre la tobera y el vidrio durante el ajuste fino, y las ruedas de ajuste bajo la placa. | desde delante a la altura de la placa, puertas abiertas, con luz lateral. |  |  |  |
+| FP-14 | 11.4 Calibración XY | la placa de vidrio con la cuadrícula XY impresa colocada sobre la hoja de calibración. | desde arriba, perpendicular, con los números de la hoja legibles. |  |  |  |
+| FP-15 | 11.7 Comprobar la primera capa | tres primeras capas reales de su taller: una correcta, una con la tobera alta y una con la tobera baja (puede provocar las dos últimas a propósito con un ajuste de prueba y deshacerlo después). | desde arriba, a 15 cm, con luz rasante para ver el relieve de las líneas. |  |  |  |
+| FP-16 | 15.2 Placa de vidrio y abrazaderas | la mano abriendo una abrazadera delantera y el vidrio deslizándose hacia delante. | desde delante y algo elevado, puertas abiertas. |  |  |  |
+| FP-17 | 15.2 Placa de vidrio y abrazaderas | el vidrio en el fregadero con la esponja, y secándose con el paño de microfibra. | dos fotos sencillas desde arriba. |  |  |  |
+| FP-18 | 18.2 Biblioteca de defectos | ejemplos reales de su taller de cada defecto de la tabla (al menos adherencia, hilos, subextrusión y desplazamiento de capas). | pieza sobre fondo neutro, a 20 cm, con una regla para dar escala. |  |  |  |

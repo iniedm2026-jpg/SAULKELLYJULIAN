@@ -1,0 +1,872 @@
+[
+ {
+  "id": "extrusion",
+  "t": "No sale material o sale poco",
+  "icon": "drop",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Sale algo de material por la tobera al cargar o al imprimir?",
+    "opts": [
+     {
+      "t": "No sale nada",
+      "go": "b"
+     },
+     {
+      "t": "Sale poco, a tirones o con huecos",
+      "go": "c"
+     }
+    ]
+   },
+   "b": {
+    "q": "Con el print core caliente, ¿avanza el filamento si lo empuja a mano por el alimentador (palanca arriba)?",
+    "opts": [
+     {
+      "t": "No avanza: está bloqueado",
+      "go": "f1"
+     },
+     {
+      "t": "Avanza pero no sale por la tobera",
+      "go": "f1"
+     },
+     {
+      "t": "Avanza y sale: el alimentador no empuja",
+      "go": "f2"
+     }
+    ]
+   },
+   "c": {
+    "q": "¿Hay chasquidos en el alimentador o el filamento tiene muescas?",
+    "opts": [
+     {
+      "t": "Sí",
+      "go": "f2"
+     },
+     {
+      "t": "No",
+      "go": "d"
+     }
+    ]
+   },
+   "d": {
+    "q": "¿El material es sensible a la humedad (PVA, Nylon, TPU) o lleva tiempo fuera de su bolsa?",
+    "opts": [
+     {
+      "t": "Sí",
+      "go": "f3"
+     },
+     {
+      "t": "No",
+      "go": "e"
+     }
+    ]
+   },
+   "e": {
+    "q": "¿Cuándo se limpiaron por última vez los tubos Bowden?",
+    "opts": [
+     {
+      "t": "Hace más de un mes o no se sabe",
+      "go": "f4"
+     },
+     {
+      "t": "Recientemente",
+      "go": "f5"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Print core obstruido",
+    "accion": "Haga la limpieza interior (hot pull y cold pull) con filamento de limpieza.",
+    "ref": "10.6",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Problema de alimentación",
+    "accion": "Siga el diagnóstico del alimentador en orden: tensión, limpieza, tubo, print core.",
+    "ref": "8.5",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Material húmedo",
+    "accion": "Seque el material y compruébelo con una bobina seca antes de cambiar ajustes.",
+    "ref": "14.6",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Rozamiento en el tubo Bowden",
+    "accion": "Limpie y revise los tubos Bowden; sustitúyalos si están rayados.",
+    "ref": "9.3",
+    "nivel": "Operador"
+   },
+   "f5": {
+    "fin": "Obstrucción parcial o ajustes",
+    "accion": "Limpie el print core y vuelva a imprimir con el perfil oficial del material.",
+    "ref": "10.6",
+    "nivel": "Operador"
+   }
+  }
+ },
+ {
+  "id": "alimentadores",
+  "t": "Alimentadores",
+  "icon": "gear",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Qué observa?",
+    "opts": [
+     {
+      "t": "El filamento está mordido o aplastado",
+      "go": "b"
+     },
+     {
+      "t": "El alimentador hace clic sin avanzar",
+      "go": "c"
+     },
+     {
+      "t": "La pantalla muestra ER43 o ER35",
+      "go": "f4"
+     },
+     {
+      "t": "El tubo se sale del alimentador",
+      "go": "f5"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿El indicador de tensión está en el centro?",
+    "opts": [
+     {
+      "t": "No",
+      "go": "f1"
+     },
+     {
+      "t": "Sí",
+      "go": "f2"
+     }
+    ]
+   },
+   "c": {
+    "q": "Retire el tubo del cabezal y empuje filamento a mano por él. ¿Hay resistencia?",
+    "opts": [
+     {
+      "t": "Sí, el tubo roza",
+      "go": "f3"
+     },
+     {
+      "t": "No, pasa libre",
+      "go": "f6"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Tensión incorrecta",
+    "accion": "Detenga, descargue, corte la parte dañada, limpie el alimentador y centre el indicador de tensión.",
+    "ref": "8.2",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Partículas u obstrucción aguas abajo",
+    "accion": "Limpie el alimentador, el tubo Bowden y el print core (en ese orden).",
+    "ref": "8.3",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Tubo Bowden con rozamiento",
+    "accion": "Limpie el tubo; si sigue rozando, sustitúyalo.",
+    "ref": "9.3",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Error del sensor de flujo",
+    "accion": "Reinicie, actualice el firmware y revise el cable del sensor (técnico).",
+    "ref": "20.2",
+    "nivel": "Técnico"
+   },
+   "f5": {
+    "fin": "Tubo sin sujeción",
+    "accion": "Coloque el clip; si el tubo tiene holgura > 0,5 mm con el clip puesto, sustitúyalo.",
+    "ref": "9.2",
+    "nivel": "Operador"
+   },
+   "f6": {
+    "fin": "Print core obstruido",
+    "accion": "Limpieza interior del print core.",
+    "ref": "10.6",
+    "nivel": "Operador"
+   }
+  }
+ },
+ {
+  "id": "nivelacion",
+  "t": "Nivelación y primera capa",
+  "icon": "target",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Aparece un error de nivelación activa (ER37, ER38 u otro mensaje)?",
+    "opts": [
+     {
+      "t": "Sí",
+      "go": "b"
+     },
+     {
+      "t": "No, pero la primera capa sale mal",
+      "go": "e"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿Están limpias las puntas de las toberas y el vidrio?",
+    "opts": [
+     {
+      "t": "No",
+      "go": "f1"
+     },
+     {
+      "t": "Sí",
+      "go": "c"
+     }
+    ]
+   },
+   "c": {
+    "q": "¿Alguien tocó la impresora o la mesa durante la nivelación, o hay máquinas con motores cerca?",
+    "opts": [
+     {
+      "t": "Sí",
+      "go": "f2"
+     },
+     {
+      "t": "No",
+      "go": "d"
+     }
+    ]
+   },
+   "d": {
+    "q": "¿La placa sube y llega a la tobera?",
+    "opts": [
+     {
+      "t": "No llega o vuelve a bajar",
+      "go": "f3"
+     },
+     {
+      "t": "Sí",
+      "go": "f4"
+     }
+    ]
+   },
+   "e": {
+    "q": "¿Cómo es la primera capa?",
+    "opts": [
+     {
+      "t": "Líneas redondas separadas: tobera alta",
+      "go": "f4"
+     },
+     {
+      "t": "Transparente o rayada: tobera baja",
+      "go": "f4"
+     },
+     {
+      "t": "No se pega",
+      "go": "f5"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Suciedad en toberas o vidrio",
+    "accion": "Limpie las toberas (M2) y el vidrio (M1) y repita.",
+    "ref": "10.5",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Perturbación externa",
+    "accion": "No toque la impresora durante la nivelación; aleje fuentes de interferencias.",
+    "ref": "11.1",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Husillo seco o placa desnivelada",
+    "accion": "Limpie y engrase el husillo; si persiste, nivelación manual.",
+    "ref": "15.8",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Placa desnivelada",
+    "accion": "Haga la nivelación manual; si no basta, restablezca la posición de fábrica.",
+    "ref": "11.2",
+    "nivel": "Operador"
+   },
+   "f5": {
+    "fin": "Falta de adherencia",
+    "accion": "Limpie el vidrio, aplique el adhesivo del material y use el perfil oficial con borde.",
+    "ref": "11.7",
+    "nivel": "Operador"
+   }
+  }
+ },
+ {
+  "id": "printcores",
+  "t": "Print cores",
+  "icon": "nozzle",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Cuál es el problema?",
+    "opts": [
+     {
+      "t": "No se reconoce el print core",
+      "go": "f1"
+     },
+     {
+      "t": "El print core 2 no sube o no baja",
+      "go": "b"
+     },
+     {
+      "t": "Error de temperatura (ER28, ER29, ER31)",
+      "go": "c"
+     },
+     {
+      "t": "No sale material",
+      "go": "f4"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿Están las abrazaderas traseras de la placa dobladas hacia arriba?",
+    "opts": [
+     {
+      "t": "Sí",
+      "go": "f2"
+     },
+     {
+      "t": "No",
+      "go": "f3"
+     }
+    ]
+   },
+   "c": {
+    "q": "Intercambie los print cores de ranura. ¿El error sigue al print core?",
+    "opts": [
+     {
+      "t": "Sí",
+      "go": "f5"
+     },
+     {
+      "t": "No, se queda en la ranura",
+      "go": "f6"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Contactos sucios",
+    "accion": "Limpie los contactos traseros con bastoncillo y alcohol isopropílico.",
+    "ref": "10.4",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Abrazadera doblada",
+    "accion": "Retire el vidrio y presione la abrazadera hasta que la parte delantera quede más baja.",
+    "ref": "11.5",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Calibración o movimiento",
+    "accion": "Calibre el interruptor de elevación; revise ejes, correas y poleas.",
+    "ref": "11.5",
+    "nivel": "Técnico"
+   },
+   "f4": {
+    "fin": "Print core obstruido",
+    "accion": "Limpieza interior (hot pull y cold pull).",
+    "ref": "10.6",
+    "nivel": "Operador"
+   },
+   "f5": {
+    "fin": "Print core defectuoso",
+    "accion": "Sustituya el print core.",
+    "ref": "10.7",
+    "nivel": "Operador"
+   },
+   "f6": {
+    "fin": "Ranura o cable del cabezal",
+    "accion": "Revise el cable del cabezal y contacte con soporte.",
+    "ref": "20.2",
+    "nivel": "Servicio técnico"
+   }
+  }
+ },
+ {
+  "id": "calidad",
+  "t": "Calidad de la pieza",
+  "icon": "eye",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Dónde está el defecto?",
+    "opts": [
+     {
+      "t": "En la base o primera capa",
+      "go": "b"
+     },
+     {
+      "t": "En las paredes o superficies",
+      "go": "c"
+     },
+     {
+      "t": "En voladizos o soportes",
+      "go": "f5"
+     },
+     {
+      "t": "Entre los dos materiales",
+      "go": "f6"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿Se despega o se levanta en las esquinas?",
+    "opts": [
+     {
+      "t": "Se despega del todo",
+      "go": "f1"
+     },
+     {
+      "t": "Se levantan las esquinas",
+      "go": "f2"
+     }
+    ]
+   },
+   "c": {
+    "q": "¿Qué aspecto tiene?",
+    "opts": [
+     {
+      "t": "Hilos entre partes",
+      "go": "f3"
+     },
+     {
+      "t": "Huecos, capas finas o puntos",
+      "go": "f4"
+     },
+     {
+      "t": "Escalones: capas desplazadas",
+      "go": "f7"
+     },
+     {
+      "t": "Líneas gruesas periódicas",
+      "go": "f8"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Falta de adherencia",
+    "accion": "Biblioteca de defectos: falta de adherencia.",
+    "ref": "18.2",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Deformación",
+    "accion": "Biblioteca de defectos: deformación (puertas cerradas, adhesivo, borde).",
+    "ref": "18.2",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Hilos",
+    "accion": "Descarte la humedad antes de cambiar la retracción.",
+    "ref": "18.2",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Subextrusión",
+    "accion": "Diagnóstico de extrusión.",
+    "ref": "8.5",
+    "nivel": "Operador"
+   },
+   "f5": {
+    "fin": "Voladizos o soporte",
+    "accion": "Revise el soporte en Cura y el ventilador frontal.",
+    "ref": "18.2",
+    "nivel": "Operador"
+   },
+   "f6": {
+    "fin": "Doble extrusión",
+    "accion": "Calibración XY y comprobación del interruptor de elevación.",
+    "ref": "11.4",
+    "nivel": "Operador"
+   },
+   "f7": {
+    "fin": "Desplazamiento de capas",
+    "accion": "Correas y poleas.",
+    "ref": "15.9",
+    "nivel": "Técnico"
+   },
+   "f8": {
+    "fin": "Bandas en Z",
+    "accion": "Husillo y ejes Z.",
+    "ref": "15.8",
+    "nivel": "Operador"
+   }
+  }
+ },
+ {
+  "id": "movimiento",
+  "t": "Movimiento y ejes",
+  "icon": "move",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Qué ocurre?",
+    "opts": [
+     {
+      "t": "ER32 o la placa no sube/baja",
+      "go": "b"
+     },
+     {
+      "t": "ER33 o el cabezal no llega a su origen",
+      "go": "c"
+     },
+     {
+      "t": "La placa cae de golpe",
+      "go": "f3"
+     },
+     {
+      "t": "Ruido o movimiento brusco del cabezal",
+      "go": "f4"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿Hay objetos, restos o hilos de purga bajo la placa?",
+    "opts": [
+     {
+      "t": "Sí",
+      "go": "f1"
+     },
+     {
+      "t": "No",
+      "go": "f2"
+     }
+    ]
+   },
+   "c": {
+    "q": "Prueba de interruptores de inicio: ¿cambian a «Pressed» al pulsarlos?",
+    "opts": [
+     {
+      "t": "No",
+      "go": "f5"
+     },
+     {
+      "t": "Sí",
+      "go": "f6"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Obstrucción del eje Z",
+    "accion": "Retire los objetos y revise la tapa del interruptor Z.",
+    "ref": "20.3",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Eje Z",
+    "accion": "Siga los pasos de ER32: prueba del interruptor, motor y husillo.",
+    "ref": "20.3",
+    "nivel": "Técnico"
+   },
+   "f3": {
+    "fin": "Husillo seco o sucio",
+    "accion": "Limpie y engrase el husillo.",
+    "ref": "15.8",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Ejes secos o con holgura",
+    "accion": "Aceite en los ejes; comprobación de holgura y poleas.",
+    "ref": "15.7",
+    "nivel": "Operador"
+   },
+   "f5": {
+    "fin": "Interruptor de límite X/Y",
+    "accion": "Interruptor averiado o desconectado: soporte.",
+    "ref": "20.4",
+    "nivel": "Servicio técnico"
+   },
+   "f6": {
+    "fin": "Correas, poleas o motor",
+    "accion": "Tense las correas y apriete las poleas; si persiste, soporte.",
+    "ref": "20.4",
+    "nivel": "Técnico"
+   }
+  }
+ },
+ {
+  "id": "sensores",
+  "t": "Sensores",
+  "icon": "pulse",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Qué sensor da problemas?",
+    "opts": [
+     {
+      "t": "Sensor de flujo (pausas, «material vacío», ER43)",
+      "go": "b"
+     },
+     {
+      "t": "Sensor capacitivo (nivelación)",
+      "go": "f3"
+     },
+     {
+      "t": "Interruptores de límite",
+      "go": "f4"
+     },
+     {
+      "t": "Lector NFC (bobina no detectada)",
+      "go": "f5"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿Queda filamento en la bobina y avanza sin dificultad?",
+    "opts": [
+     {
+      "t": "No queda o está enredado",
+      "go": "f1"
+     },
+     {
+      "t": "Sí",
+      "go": "f2"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Fin de filamento o bobina enredada",
+    "accion": "Cambie o desenrede la bobina.",
+    "ref": "7.1",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Subextrusión real o sensor",
+    "accion": "Revise la extrusión; si aparece ER43, siga sus pasos.",
+    "ref": "8.5",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Sensor capacitivo",
+    "accion": "Limpie toberas y vidrio; prueba del sensor de nivelación en Diagnóstico.",
+    "ref": "15.10",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Interruptores de límite",
+    "accion": "Prueba de interruptores de inicio en Diagnóstico.",
+    "ref": "15.10",
+    "nivel": "Operador"
+   },
+   "f5": {
+    "fin": "Detección NFC",
+    "accion": "Revise el cable NFC, reinicie o seleccione el material a mano.",
+    "ref": "7.2",
+    "nivel": "Operador"
+   }
+  }
+ },
+ {
+  "id": "temperatura",
+  "t": "Temperatura",
+  "icon": "thermo",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Qué error aparece?",
+    "opts": [
+     {
+      "t": "ER28 / ER29 (print core)",
+      "go": "f1"
+     },
+     {
+      "t": "ER31 (calentador del print core)",
+      "go": "b"
+     },
+     {
+      "t": "ER30 (placa)",
+      "go": "f3"
+     },
+     {
+      "t": "ER39 / ER40 (temperatura del archivo)",
+      "go": "f4"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿La temperatura ambiente está entre 15 y 30 °C y la cubierta de tobera está entera?",
+    "opts": [
+     {
+      "t": "No",
+      "go": "f2"
+     },
+     {
+      "t": "Sí",
+      "go": "f1"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Print core",
+    "accion": "Intercambie los print cores de ranura y limpie los contactos; sustituya el print core si el error lo sigue.",
+    "ref": "20.2",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Entorno o cubierta",
+    "accion": "Corrija el ambiente y sustituya la cubierta de tobera si está dañada.",
+    "ref": "15.3",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Placa calefactable",
+    "accion": "Apague y contacte con soporte.",
+    "ref": "20.2",
+    "nivel": "Servicio técnico"
+   },
+   "f4": {
+    "fin": "Archivo de impresión",
+    "accion": "Revise las temperaturas en Cura y vuelva a segmentar para la S5.",
+    "ref": "12.8",
+    "nivel": "Operador"
+   }
+  }
+ },
+ {
+  "id": "conectividad",
+  "t": "Conectividad",
+  "icon": "wifi",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Qué necesita?",
+    "opts": [
+     {
+      "t": "Imprimir por red y no aparece la impresora",
+      "go": "b"
+     },
+     {
+      "t": "Actualizar el firmware y falla",
+      "go": "f3"
+     },
+     {
+      "t": "El archivo USB sale en gris o da ER42",
+      "go": "f4"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿La impresora muestra una dirección IP en Preferencias → Red?",
+    "opts": [
+     {
+      "t": "No",
+      "go": "f1"
+     },
+     {
+      "t": "Sí",
+      "go": "f2"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Sin conexión de red",
+    "accion": "Configure Wi-Fi o Ethernet; para IP estática use la configuración por USB, con autorización de TI.",
+    "ref": "21.2",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Cura no encuentra la impresora",
+    "accion": "Conecte por IP desde Cura o use Digital Factory; el ordenador y la impresora deben estar en la misma red.",
+    "ref": "21.1",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Error de actualización",
+    "accion": "Reinicie y repita; pruebe por USB. Nunca apague durante la actualización.",
+    "ref": "21.5",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Archivo no compatible",
+    "accion": "Segmente el modelo con la UltiMaker S5 seleccionada en Cura.",
+    "ref": "12.2",
+    "nivel": "Operador"
+   }
+  }
+ },
+ {
+  "id": "doble",
+  "t": "Doble extrusión",
+  "icon": "layers",
+  "start": "a",
+  "nodes": {
+   "a": {
+    "q": "¿Qué falla?",
+    "opts": [
+     {
+      "t": "Los dos materiales no quedan alineados",
+      "go": "b"
+     },
+     {
+      "t": "Mezcla de colores o contaminación",
+      "go": "f3"
+     },
+     {
+      "t": "Gotas o hilos del print core inactivo",
+      "go": "f4"
+     },
+     {
+      "t": "El soporte de PVA se despega o no se imprime",
+      "go": "f5"
+     }
+    ]
+   },
+   "b": {
+    "q": "¿Se hizo la calibración XY con esta pareja de print cores?",
+    "opts": [
+     {
+      "t": "No",
+      "go": "f1"
+     },
+     {
+      "t": "Sí",
+      "go": "f2"
+     }
+    ]
+   },
+   "f1": {
+    "fin": "Calibración XY pendiente",
+    "accion": "Haga la calibración XY.",
+    "ref": "11.4",
+    "nivel": "Operador"
+   },
+   "f2": {
+    "fin": "Conmutación del print core 2",
+    "accion": "Calibre el interruptor de elevación y revise las abrazaderas de la placa.",
+    "ref": "11.5",
+    "nivel": "Operador"
+   },
+   "f3": {
+    "fin": "Purga insuficiente",
+    "accion": "Active la torre auxiliar y limpie el print core al cambiar de color contrastado.",
+    "ref": "12.8",
+    "nivel": "Operador"
+   },
+   "f4": {
+    "fin": "Rezumado",
+    "accion": "Active la torre auxiliar o la placa de rezumado; material seco.",
+    "ref": "12.8",
+    "nivel": "Operador"
+   },
+   "f5": {
+    "fin": "PVA húmedo o incompatible",
+    "accion": "Seque el PVA y compruebe la compatibilidad del par de materiales.",
+    "ref": "14.1",
+    "nivel": "Operador"
+   }
+  }
+ }
+]

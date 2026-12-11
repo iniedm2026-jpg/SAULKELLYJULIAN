@@ -1,0 +1,648 @@
+[
+ {
+  "id": "adherencia",
+  "n": "Falta de adherencia a la placa",
+  "cat": "Adherencia",
+  "origen": "oficial",
+  "sintoma": "La primera capa no se pega o la pieza se suelta durante la impresión.",
+  "causas": [
+   "Vidrio sucio o sin el adhesivo indicado para el material.",
+   "Placa desnivelada.",
+   "Ajustes de material o de adherencia incorrectos en Cura."
+  ],
+  "solucion": [
+   "Limpie a fondo el vidrio y vuelva a aplicar el adhesivo o la lámina adhesiva.",
+   "Compruebe que el material y el método de adherencia de Cura son los correctos.",
+   "Imprima con un perfil predeterminado de Cura."
+  ],
+  "prevencion": "Limpieza del vidrio (M1) y adhesivo según la tabla de materiales; nivelación al cambiar de print core.",
+  "ref": "15.2",
+  "fuente": [
+   "Manual de usuario S3/S5 v2.4, cap. 6.3",
+   "https://um-support-files.ultimaker.com/manuals/user-manual/S3-%26-S5/Ultimaker%20S3-S5%20-%20User%20manual%20ENv2.4.pdf"
+  ],
+  "foto": null
+ },
+ {
+  "id": "deformacion",
+  "n": "Deformación (esquinas levantadas)",
+  "cat": "Adherencia",
+  "origen": "oficial",
+  "sintoma": "Las esquinas de la pieza se curvan hacia arriba y se separan de la placa.",
+  "causas": [
+   "El material se contrae al enfriarse; si se contrae demasiado, la pieza se dobla hacia arriba.",
+   "Corrientes de aire; puertas abiertas.",
+   "Adherencia insuficiente."
+  ],
+  "solucion": [
+   "Siga los consejos de falta de adherencia.",
+   "Use **Borde** como tipo de adherencia y cierre las puertas.",
+   "Revise las pautas de diseño (evite esquinas vivas en piezas grandes) y elija un material menos propenso."
+  ],
+  "prevencion": "Puertas cerradas con materiales técnicos; Air Manager si lo hay; borde en piezas grandes.",
+  "ref": "18.2",
+  "fuente": [
+   "Manual de usuario S3/S5 v2.4, cap. 6.3",
+   "https://um-support-files.ultimaker.com/manuals/user-manual/S3-%26-S5/Ultimaker%20S3-S5%20-%20User%20manual%20ENv2.4.pdf"
+  ],
+  "foto": "um.def_deformacion"
+ },
+ {
+  "id": "tobera-baja",
+  "n": "Primera capa aplastada o transparente",
+  "cat": "Adherencia",
+  "origen": "oficial",
+  "sintoma": "La primera capa es muy fina, transparente o rayada; la tobera arrastra material.",
+  "causas": [
+   "Tobera demasiado cerca del vidrio (nivelación manual incorrecta)."
+  ],
+  "solucion": [
+   "Repita la nivelación manual con la tarjeta de calibración.",
+   "Si la tobera ya toca el vidrio al empezar, restablezca la posición de fábrica de la placa."
+  ],
+  "prevencion": "Comprobar la primera capa después de cada nivelación manual.",
+  "ref": "11.7",
+  "fuente": [
+   "S series - Build plate leveling",
+   "https://support.ultimaker.com/s/article/1667411152950"
+  ],
+  "foto": null
+ },
+ {
+  "id": "tobera-alta",
+  "n": "Primera capa con líneas separadas",
+  "cat": "Adherencia",
+  "origen": "oficial",
+  "sintoma": "Las líneas de la primera capa son redondas y no se tocan entre sí.",
+  "causas": [
+   "Tobera demasiado lejos del vidrio."
+  ],
+  "solucion": [
+   "Repita la nivelación manual; la tarjeta debe notar una ligera resistencia.",
+   "Compruebe que la nivelación activa termina sin errores."
+  ],
+  "prevencion": "Nivelación manual al cambiar de print core o tras mover la impresora.",
+  "ref": "11.7",
+  "fuente": [
+   "S series - Build plate leveling",
+   "https://support.ultimaker.com/s/article/1667411152950"
+  ],
+  "foto": null
+ },
+ {
+  "id": "pata-elefante",
+  "n": "Pata de elefante",
+  "cat": "Adherencia",
+  "origen": "lab",
+  "sintoma": "Las primeras capas sobresalen hacia fuera respecto al resto de la pieza.",
+  "causas": [
+   "Tobera demasiado cerca del vidrio.",
+   "Placa demasiado caliente para la geometría."
+  ],
+  "solucion": [
+   "Compruebe la nivelación y la primera capa.",
+   "Si el diseño lo permite, añada un pequeño chaflán en la base del modelo.",
+   "Mantenga la temperatura de la placa del perfil oficial."
+  ],
+  "prevencion": "Chaflán en la base de piezas con tolerancias ajustadas.",
+  "ref": "11.7",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "despegue-medio",
+  "n": "La pieza se suelta a mitad de impresión",
+  "cat": "Adherencia",
+  "origen": "lab",
+  "sintoma": "La pieza se despega o se mueve cuando ya lleva varias capas.",
+  "causas": [
+   "Adherencia insuficiente en piezas altas con base pequeña.",
+   "La tobera choca con zonas deformadas."
+  ],
+  "solucion": [
+   "Use **Borde** o **Balsa**; aumente el **Ancho del borde**.",
+   "Oriente la pieza con una base más ancha.",
+   "Revise si hay deformación previa."
+  ],
+  "prevencion": "Base ancha, borde y vidrio limpio.",
+  "ref": "12.8",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "subextrusion",
+  "n": "Subextrusión",
+  "cat": "Extrusión",
+  "origen": "oficial",
+  "sintoma": "Faltan capas, capas muy finas o capas con puntos y agujeros.",
+  "causas": [
+   "Material de baja calidad (diámetro irregular) o ajustes incorrectos.",
+   "Tensión del alimentador mal ajustada.",
+   "Rozamiento en el tubo Bowden.",
+   "Partículas en el alimentador o en el tubo Bowden.",
+   "Obstrucción parcial del print core."
+  ],
+  "solucion": [
+   "Siga el diagnóstico del alimentador: tensión, limpieza del alimentador, tubo Bowden y print core.",
+   "Use material de calidad con su perfil oficial."
+  ],
+  "prevencion": "Limpieza periódica de alimentadores y tubos; material bien almacenado.",
+  "ref": "8.5",
+  "fuente": [
+   "Manual de usuario S3/S5 v2.4, cap. 6.3",
+   "https://um-support-files.ultimaker.com/manuals/user-manual/S3-%26-S5/Ultimaker%20S3-S5%20-%20User%20manual%20ENv2.4.pdf"
+  ],
+  "foto": "um.def_infraextrusion"
+ },
+ {
+  "id": "filamento-molido",
+  "n": "Filamento mordido o molido",
+  "cat": "Extrusión",
+  "origen": "oficial",
+  "sintoma": "La rueda moleteada aplana o excava el filamento en vez de empujarlo; aparecen virutas en el alimentador.",
+  "causas": [
+   "Tensión del alimentador incorrecta.",
+   "Obstrucción del print core.",
+   "Material húmedo (PVA blando y pegajoso)."
+  ],
+  "solucion": [
+   "Detenga la impresión, descargue el material y corte la parte dañada.",
+   "Abra y limpie el alimentador; limpie el tubo Bowden si hay partículas.",
+   "Haga hot pull y cold pull en el print core.",
+   "Centre el indicador de tensión."
+  ],
+  "prevencion": "El sensor de flujo pausa la impresión si detecta problemas de extrusión: no lo desactive.",
+  "ref": "8.3",
+  "fuente": [
+   "Material is ground down by the feeder",
+   "https://support.ultimaker.com/s/article/1667411553831"
+  ],
+  "foto": null
+ },
+ {
+  "id": "pva-molido",
+  "n": "PVA molido por el alimentador",
+  "cat": "Extrusión",
+  "origen": "oficial",
+  "sintoma": "El PVA se aplasta o se rompe en el alimentador.",
+  "causas": [
+   "Almacenamiento incorrecto (humedad).",
+   "Tubo Bowden recubierto de PVA.",
+   "Print core obstruido."
+  ],
+  "solucion": [
+   "Seque el PVA o sustitúyalo por una bobina bien guardada.",
+   "Limpie el tubo Bowden y séquelo muy bien.",
+   "Limpie el print core con hot pull y cold pull."
+  ],
+  "prevencion": "Guardar el PVA con humedad < 50 %; imprimir con humedad < 55 % y menos de 28 °C.",
+  "ref": "14.6",
+  "fuente": [
+   "Manual de usuario S3/S5 v2.4, cap. 6.3",
+   "https://um-support-files.ultimaker.com/manuals/user-manual/S3-%26-S5/Ultimaker%20S3-S5%20-%20User%20manual%20ENv2.4.pdf"
+  ],
+  "foto": null
+ },
+ {
+  "id": "sobreextrusion",
+  "n": "Sobreextrusión",
+  "cat": "Extrusión",
+  "origen": "lab",
+  "sintoma": "Exceso de material: paredes rugosas, gotas, dimensiones mayores y aristas redondeadas.",
+  "causas": [
+   "Perfil de material incorrecto para el filamento cargado.",
+   "Diámetro del filamento distinto al del perfil."
+  ],
+  "solucion": [
+   "Compruebe que el material seleccionado en Cura y en la impresora coincide con el cargado.",
+   "Use el perfil oficial; con material de terceros, use su perfil del Marketplace."
+  ],
+  "prevencion": "Material identificado por NFC o seleccionado con cuidado.",
+  "ref": "12.4",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "extrusion-se-detiene",
+  "n": "La extrusión se detiene durante la impresión",
+  "cat": "Extrusión",
+  "origen": "oficial",
+  "sintoma": "La impresora pausa con «material vacío» o la pieza deja de crecer a partir de una capa.",
+  "causas": [
+   "Fin del filamento o bobina enredada.",
+   "Subextrusión grave detectada por el sensor de flujo.",
+   "Print core obstruido."
+  ],
+  "solucion": [
+   "Revise la bobina y el recorrido del filamento.",
+   "Siga el diagnóstico de extrusión.",
+   "Limpie el print core."
+  ],
+  "prevencion": "Comprobar que hay material suficiente antes de trabajos largos.",
+  "ref": "8.5",
+  "fuente": [
+   "Material error - Material appears to be empty",
+   "https://support.ultimaker.com/s/article/1667412704163"
+  ],
+  "foto": null
+ },
+ {
+  "id": "burbujas",
+  "n": "Burbujas, chasquidos o superficie rugosa",
+  "cat": "Extrusión",
+  "origen": "oficial",
+  "sintoma": "Se oyen chasquidos al extruir; la superficie tiene burbujas o aspecto lechoso (nailon, PVA).",
+  "causas": [
+   "Humedad en el filamento."
+  ],
+  "solucion": [
+   "Seque el material siguiendo la tabla de secado.",
+   "Haga la prueba comparativa con una bobina seca."
+  ],
+  "prevencion": "Guardar en bolsa resellable con desecante.",
+  "ref": "14.6",
+  "fuente": [
+   "How to dry UltiMaker materials",
+   "https://support.ultimaker.com/s/article/1667412438817"
+  ],
+  "foto": null
+ },
+ {
+  "id": "huecos-superiores",
+  "n": "Huecos en la superficie superior",
+  "cat": "Extrusión",
+  "origen": "lab",
+  "sintoma": "La superficie superior queda abierta o con líneas separadas.",
+  "causas": [
+   "Pocas capas superiores.",
+   "Relleno bajo.",
+   "Subextrusión."
+  ],
+  "solucion": [
+   "Aumente **Capas superiores** o **Grosor superior/inferior**.",
+   "Aumente la **Densidad de relleno**.",
+   "Descarte subextrusión."
+  ],
+  "prevencion": "Al menos el grosor superior del perfil oficial.",
+  "ref": "12.8",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "hilos",
+  "n": "Hilos (stringing)",
+  "cat": "Superficie",
+  "origen": "oficial",
+  "sintoma": "Hilos finos entre partes separadas de la pieza.",
+  "causas": [
+   "Material húmedo (TPU, nailon, PVA).",
+   "Temperatura alta para el material."
+  ],
+  "solucion": [
+   "Seque el material.",
+   "Use el perfil oficial; ajuste la retracción solo después de descartar la humedad."
+  ],
+  "prevencion": "Material seco y perfil oficial.",
+  "ref": "14.6",
+  "fuente": [
+   "How to dry UltiMaker materials",
+   "https://support.ultimaker.com/s/article/1667412438817"
+  ],
+  "foto": null
+ },
+ {
+  "id": "gotas",
+  "n": "Gotas y granos en la superficie",
+  "cat": "Superficie",
+  "origen": "lab",
+  "sintoma": "Pequeños puntos o granos repartidos por las paredes.",
+  "causas": [
+   "Inicio y fin de cada capa repartidos por la pieza.",
+   "Material húmedo."
+  ],
+  "solucion": [
+   "Ajuste la **Alineación de costuras en Z** a una esquina oculta.",
+   "Seque el material."
+  ],
+  "prevencion": "Costura en esquina en piezas visuales.",
+  "ref": "12.8",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "costura",
+  "n": "Costura visible",
+  "cat": "Superficie",
+  "origen": "lab",
+  "sintoma": "Una línea vertical marcada donde empieza cada capa.",
+  "causas": [
+   "Posición de la costura en una cara visible."
+  ],
+  "solucion": [
+   "Ajuste la **Alineación de costuras en Z** para situarla en una esquina o en la parte trasera."
+  ],
+  "prevencion": "Revisar la vista previa antes de imprimir.",
+  "ref": "12.8",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "bandas-z",
+  "n": "Bandas en Z (líneas gruesas periódicas)",
+  "cat": "Superficie",
+  "origen": "oficial",
+  "sintoma": "Líneas horizontales repetidas a intervalos regulares en las paredes.",
+  "causas": [
+   "Husillo seco o sucio.",
+   "Ejes Z secos."
+  ],
+  "solucion": [
+   "Limpie y engrase el husillo; aplique aceite en los ejes Z."
+  ],
+  "prevencion": "Engrase del husillo cada 3 meses o 300–400 h.",
+  "ref": "15.8",
+  "fuente": [
+   "S series - Lubricate the lead screw",
+   "https://support.ultimaker.com/s/article/1667418049689"
+  ],
+  "foto": null
+ },
+ {
+  "id": "ondulaciones",
+  "n": "Ondulaciones junto a esquinas (ringing)",
+  "cat": "Superficie",
+  "origen": "lab",
+  "sintoma": "Ondas que se repiten después de esquinas o agujeros.",
+  "causas": [
+   "Velocidad alta.",
+   "Holgura en ejes o correas flojas."
+  ],
+  "solucion": [
+   "Reduzca la **Velocidad de pared**.",
+   "Compruebe la holgura de los ejes y la tensión de las correas."
+  ],
+  "prevencion": "Mantenimiento trimestral de correas y semestral de holgura.",
+  "ref": "15.9",
+  "fuente": [
+   "Check the tension of the S series short belts",
+   "https://support.ultimaker.com/s/article/1667418002169"
+  ],
+  "foto": null
+ },
+ {
+  "id": "sobrecalentamiento",
+  "n": "Sobrecalentamiento en detalles pequeños",
+  "cat": "Superficie",
+  "origen": "lab",
+  "sintoma": "Puntas y detalles finos deformados o derretidos.",
+  "causas": [
+   "Capas pequeñas sin tiempo para enfriar.",
+   "Ventilador frontal sucio u obstruido."
+  ],
+  "solucion": [
+   "Imprima varias piezas a la vez o añada una pieza auxiliar para dar tiempo de enfriado.",
+   "Limpie el ventilador frontal.",
+   "Use la refrigeración del perfil."
+  ],
+  "prevencion": "Limpieza trimestral del ventilador frontal.",
+  "ref": "15.4",
+  "fuente": [
+   "Clean the S series front print head fan",
+   "https://support.ultimaker.com/s/article/1667418044507"
+  ],
+  "foto": null
+ },
+ {
+  "id": "voladizos",
+  "n": "Voladizos caídos o con mala superficie inferior",
+  "cat": "Superficie",
+  "origen": "lab",
+  "sintoma": "La cara inferior de los voladizos queda colgando o rugosa.",
+  "causas": [
+   "Ángulo de voladizo excesivo sin soporte.",
+   "Refrigeración insuficiente."
+  ],
+  "solucion": [
+   "Active **Generar soporte** o reduzca el **Ángulo de voladizo del soporte**.",
+   "Oriente la pieza para reducir voladizos.",
+   "Revise el ventilador frontal."
+  ],
+  "prevencion": "Revisar la vista previa de Cura antes de imprimir.",
+  "ref": "12.8",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "marcas-tobera",
+  "n": "Marcas de la tobera en la superficie superior",
+  "cat": "Superficie",
+  "origen": "lab",
+  "sintoma": "Rayas o arrastres sobre la cara superior.",
+  "causas": [
+   "Primera capa o placa demasiado alta (tobera arrastra).",
+   "Deformación que levanta la pieza.",
+   "Print core inactivo que no se eleva."
+  ],
+  "solucion": [
+   "Compruebe la nivelación y la deformación.",
+   "En doble extrusión, compruebe que el print core 2 se eleva."
+  ],
+  "prevencion": "Calibración del interruptor de elevación tras cambiar print cores.",
+  "ref": "11.5",
+  "fuente": [
+   "Print cores not switching correctly",
+   "https://support.ultimaker.com/s/article/000002889"
+  ],
+  "foto": null
+ },
+ {
+  "id": "desplazamiento",
+  "n": "Desplazamiento de capas",
+  "cat": "Dimensiones",
+  "origen": "lab",
+  "sintoma": "Escalones: a partir de una capa, la pieza continúa desplazada en X o Y.",
+  "causas": [
+   "Correas o poleas flojas.",
+   "Obstáculo en el recorrido del cabezal.",
+   "Velocidad excesiva."
+  ],
+  "solucion": [
+   "Compruebe la tensión de las correas cortas y el apriete de las poleas.",
+   "Despeje el recorrido del cabezal.",
+   "Use la velocidad del perfil."
+  ],
+  "prevencion": "Revisión trimestral de correas.",
+  "ref": "15.9",
+  "fuente": [
+   "Check the tension of the S series short belts",
+   "https://support.ultimaker.com/s/article/1667418002169"
+  ],
+  "foto": null
+ },
+ {
+  "id": "grietas",
+  "n": "Grietas o separación entre capas",
+  "cat": "Dimensiones",
+  "origen": "lab",
+  "sintoma": "Las capas se separan, sobre todo en piezas altas de ABS, PC o nailon.",
+  "causas": [
+   "Enfriamiento rápido y corrientes de aire.",
+   "Temperatura baja para el material."
+  ],
+  "solucion": [
+   "Cierre las puertas; use el Air Manager si lo tiene.",
+   "Use el perfil oficial del material."
+  ],
+  "prevencion": "Imprimir materiales técnicos con puertas cerradas.",
+  "ref": "14.2",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "dimensiones",
+  "n": "Dimensiones fuera de tolerancia",
+  "cat": "Dimensiones",
+  "origen": "oficial",
+  "sintoma": "La pieza mide distinto del modelo CAD.",
+  "causas": [
+   "Escala o unidades incorrectas al importar.",
+   "Sobreextrusión o pata de elefante.",
+   "Contracción del material."
+  ],
+  "solucion": [
+   "Compruebe la escala en Cura.",
+   "Use perfiles «Engineering» con materiales UltiMaker cuando necesite precisión.",
+   "Compense agujeros y ajustes en el diseño tras medir una pieza de prueba."
+  ],
+  "prevencion": "Con el ecosistema UltiMaker y perfiles Engineering, UltiMaker midió desviaciones de ±0,2 mm en piezas ISO/ASTM 52902.",
+  "ref": "12.5",
+  "fuente": [
+   "What accuracy can be achieved with an UltiMaker S series printer?",
+   "https://support.ultimaker.com/s/article/000002952"
+  ],
+  "foto": null
+ },
+ {
+  "id": "paredes-finas",
+  "n": "Paredes finas o detalles que no se imprimen",
+  "cat": "Dimensiones",
+  "origen": "lab",
+  "sintoma": "Faltan partes finas del modelo en la vista previa o en la pieza.",
+  "causas": [
+   "Detalles más finos que el ancho de línea de la tobera."
+  ],
+  "solucion": [
+   "Revise la **Vista previa** antes de imprimir.",
+   "Use un print core de tobera más pequeña (AA 0.25) para detalles finos o engrose el detalle en el diseño."
+  ],
+  "prevencion": "Elegir la tobera según el detalle mínimo del modelo.",
+  "ref": "10.2",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "soportes",
+  "n": "Soportes caídos o despegados",
+  "cat": "Soporte",
+  "origen": "oficial",
+  "sintoma": "El soporte se cae, se despega de la placa o no llega a la pieza.",
+  "causas": [
+   "Soporte mal adherido.",
+   "PVA húmedo.",
+   "Combinación de materiales no compatible."
+  ],
+  "solucion": [
+   "Seque el PVA.",
+   "Use **Borde** para mejorar la adherencia del soporte.",
+   "Compruebe la compatibilidad del par de materiales."
+  ],
+  "prevencion": "PVA guardado en seco; combinaciones de la tabla de compatibilidad.",
+  "ref": "14.1",
+  "fuente": [
+   "UltiMaker S series - Material compatibility",
+   "https://support.ultimaker.com/s/article/1667410778895"
+  ],
+  "foto": null
+ },
+ {
+  "id": "soporte-dificil",
+  "n": "Soporte difícil de retirar o marcas",
+  "cat": "Soporte",
+  "origen": "lab",
+  "sintoma": "El soporte del mismo material queda muy unido o deja marcas.",
+  "causas": [
+   "Interfaz del soporte demasiado unida a la pieza."
+  ],
+  "solucion": [
+   "Use soporte de PVA o Breakaway en el extrusor 2 para geometrías difíciles.",
+   "Ajuste **Habilitar interfaz del soporte** según la superficie que necesite."
+  ],
+  "prevencion": "Elegir soporte soluble o Breakaway para piezas con superficies críticas.",
+  "ref": "13.4",
+  "fuente": null,
+  "foto": null
+ },
+ {
+  "id": "desalineacion",
+  "n": "Desalineación entre materiales",
+  "cat": "Doble extrusión",
+  "origen": "oficial",
+  "sintoma": "Los dos materiales quedan desplazados entre sí.",
+  "causas": [
+   "Calibración XY no hecha para esta pareja de print cores.",
+   "El print core 2 no conmuta correctamente."
+  ],
+  "solucion": [
+   "Haga la calibración XY.",
+   "Calibre el interruptor de elevación."
+  ],
+  "prevencion": "Calibración XY al instalar un print core nuevo o cambiar de combinación.",
+  "ref": "11.4",
+  "fuente": [
+   "XY calibration on S series printers",
+   "https://support.ultimaker.com/s/article/1667411154180"
+  ],
+  "foto": null
+ },
+ {
+  "id": "contaminacion",
+  "n": "Mezcla de colores o contaminación",
+  "cat": "Doble extrusión",
+  "origen": "lab",
+  "sintoma": "Restos de un color o material en el otro.",
+  "causas": [
+   "Purga insuficiente al cambiar de extrusor.",
+   "Material degradado en el print core."
+  ],
+  "solucion": [
+   "Active la torre auxiliar (**Activar la torre auxiliar**).",
+   "Limpie el print core con hot pull y cold pull."
+  ],
+  "prevencion": "Torre auxiliar en toda impresión de dos materiales.",
+  "ref": "12.11",
+  "fuente": [
+   "Clean the print core: How to perform a hot and cold pull",
+   "https://support.ultimaker.com/s/article/1667411136256"
+  ],
+  "foto": null
+ },
+ {
+  "id": "rezumado",
+  "n": "Rezumado del print core inactivo",
+  "cat": "Doble extrusión",
+  "origen": "lab",
+  "sintoma": "Gotas o hilos del material que no se está imprimiendo.",
+  "causas": [
+   "El print core en espera sigue caliente.",
+   "Material húmedo."
+  ],
+  "solucion": [
+   "Active la torre auxiliar o la placa de rezumado (**Activar placa de rezumado**).",
+   "Seque el material."
+  ],
+  "prevencion": "Material seco y torre auxiliar.",
+  "ref": "12.11",
+  "fuente": null,
+  "foto": null
+ }
+]
