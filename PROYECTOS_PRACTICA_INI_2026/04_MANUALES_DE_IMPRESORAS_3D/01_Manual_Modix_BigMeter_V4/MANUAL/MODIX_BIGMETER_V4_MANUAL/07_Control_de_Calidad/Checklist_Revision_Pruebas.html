@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Checklist de revisión y pruebas · Manual Modix BIG-Meter V4</title><link rel="icon" type="image/png" href="../02_Manual_Interactivo/assets/img/logos/favicon-modix-32.png">
+<style>:root{--brand:#C00000;--brand2:#95151E;--ink:#1B1D21;--muted:#5F6670;--line:#DADDE2;--alt:#F4F4F5;--graphite:#24272B;--ok:#1B7F3B}
+*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#fff;color:var(--ink);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 20px 60px}h1{font-size:1.7rem;margin:14px 0 4px}h2{color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:4px;margin:28px 0 10px;font-size:1.2rem}
+.logos{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}.logos .chip{border:1px solid var(--line);border-radius:6px;padding:3px 7px;display:inline-flex}.logos img{display:block;height:30px;width:auto}.logos .div{border-left:1px solid var(--line);padding-left:14px;font-size:.82rem;color:var(--muted);line-height:1.3}
+.lead{color:var(--muted)}table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:.86rem}th{background:var(--graphite);color:#fff;text-align:left;padding:7px 8px}td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even) td{background:var(--alt)}
+.ok{color:var(--ok);font-weight:700}.tbl-wrap{overflow-x:auto}input[type=checkbox]{width:16px;height:16px;accent-color:var(--ok)}input[type=text]{width:100%;min-width:120px;border:1px solid var(--line);border-radius:5px;padding:3px 6px;font:inherit}
+.foot{margin-top:30px;border-top:1px solid var(--line);padding-top:10px;font-size:.78rem;color:var(--muted)}@media print{input[type=text]{border:none;border-bottom:1px solid #999;border-radius:0}}
+</style></head><body><div class="wrap">
+<div class="logos"><span class="chip"><img src="../02_Manual_Interactivo/assets/img/logos/logo-modix.png" alt="Modix"></span><img src="../02_Manual_Interactivo/assets/img/logos/logo-acp.png" alt="Autoridad del Canal de Panamá"><span class="div"><b>División de Ingeniería</b><br>Material de consulta interna</span></div>
+<h1>Checklist de revisión y pruebas</h1>
+<p class="lead">Manual interactivo Modix BIG-Meter V4, versión 1.0. La parte A resume las pruebas automáticas ya realizadas (detalle en <code>Informe_Control_Calidad.md</code>). La parte B es la revisión manual pendiente: marque cada punto, anote fecha y responsable; los datos se guardan solo en este navegador.</p>
+
+<h2>A. Pruebas realizadas (3 de diciembre de 2026)</h2>
+<div class="tbl-wrap"><table><thead><tr><th>Prueba</th><th>Alcance</th><th>Resultado</th></tr></thead><tbody>
+<tr><td>Validación de datos</td><td>Todos los archivos de <code>data/</code>, modo estricto</td><td class="ok">0 errores</td></tr>
+<tr><td>Rutas a 4 anchos</td><td>162 rutas × 1440, 1024, 768 y 390 px = 648 cargas</td><td class="ok">0 errores JS, 0 imágenes rotas, 0 desbordes</td></tr>
+<tr><td>Pruebas funcionales</td><td>49 comprobaciones a 1440 y a 390 px, más 6 tras recargar</td><td class="ok">Todas correctas</td></tr>
+<tr><td>Botones</td><td>296 controles en 29 vistas</td><td class="ok">0 sin función (10 sin efecto visible, justificados)</td></tr>
+<tr><td>Persistencia, respaldo y restauración</td><td>Calendario, bitácora, datos por verificar, marcadores</td><td class="ok">Correcto</td></tr>
+<tr><td>Datos sensibles</td><td>IP, credenciales, SSID, correos, rutas personales, perfil de navegador</td><td class="ok">Ninguno</td></tr>
+<tr><td>PDF resumido</td><td>41 páginas renderizadas y revisadas</td><td class="ok">Correcto; QR en la portada (decodificado) y enlace «Manual completo en línea» en todas las páginas</td></tr>
+<tr><td>DOCX editable</td><td>Abierto en Word, índice actualizado</td><td class="ok">77 páginas, sin errores</td></tr>
+<tr><td>Avisos retirados</td><td>Portada, recuadro final de inicio y pie de página del manual web</td><td class="ok">Retirados; pie «Manual interactivo Modix BIG-Meter V4 · División de Ingeniería · v1.0»</td></tr>
+<tr><td>Descargas de Modix</td><td>36 macros y ZIP: integridad (SHA-256), vista, filtro y búsqueda</td><td class="ok">Correcto; sin credenciales</td></tr>
+<tr><td>Sin recuadros vacíos</td><td>54 vistas, 339 pasos de guía y 24 defectos</td><td class="ok">Ningún marcador de foto pendiente ni campo vacío</td></tr>
+<tr><td>Imprimibles</td><td>Calendario, listas de operación, formato de bitácora</td><td class="ok">Revisados página a página</td></tr>
+<tr><td>Capturas</td><td>9 vistas × 4 anchos</td><td class="ok">36 capturas en <code>capturas/</code></td></tr>
+</tbody></table></div>
+
+<h2>B. Revisión manual pendiente</h2>
+<div class="tbl-wrap"><table><thead><tr><th style="width:36px">✓</th><th>Revisión</th><th style="width:130px">Fecha</th><th style="width:170px">Responsable</th></tr></thead><tbody id="b"></tbody></table></div>
+<div class="foot">Manual interactivo Modix BIG-Meter V4 · versión 1.0 · División de Ingeniería, Autoridad del Canal de Panamá. Material de consulta interna.</div>
+</div>
+<script>(function(){
+var items=['Abrir el manual en Firefox y comprobar inicio, búsqueda, una guía y la bitácora','Abrir el manual en un celular y una tableta reales (Android o iOS)','Exportar un respaldo JSON y restaurarlo con el selector de archivos del sistema','Imprimir un capítulo desde el navegador (Ctrl+P) y revisar el resultado','Probar el dictado por voz del asistente (opcional; requiere micrófono)','Probar la navegación con teclado y un lector de pantalla','Ejecutar en el equipo cada guía paso a paso (registro en 01_Documentos/08_Revision_Guias_Paso_a_Paso.html)','Confirmar en el equipo los 23 datos «POR VERIFICAR» y anotarlos en el módulo Datos por verificar','Resolver las discrepancias de la cama (potencia y temperatura máxima) con Modix o en el equipo','Tomar las 131 fotografías institucionales pendientes (01_Documentos/03_Checklist_Imagenes.html)','Revisión técnica del contenido por el técnico autorizado','Aprobación de las recomendaciones marcadas ACP por el responsable del área','Confirmar con Modix la autorización de uso de sus imágenes antes de publicar en un sitio público','Comparar las macros descargables con las instaladas en la impresora antes de instalar alguna (técnico autorizado)','Abrir el DOCX en Word, actualizar el índice (F9) y revisar el formato','Tras subir los archivos al repositorio: escanear el QR del PDF con un teléfono y comprobar que abre la versión actualizada del manual'];
+function g(k){try{return localStorage.getItem('mdxdoc.qa.'+k)}catch(e){return null}}function s(k,v){try{localStorage.setItem('mdxdoc.qa.'+k,v)}catch(e){}}
+var tb=document.getElementById('b');items.forEach(function(t,i){var tr=document.createElement('tr');tr.innerHTML='<td><input type="checkbox" data-k="c'+i+'" aria-label="Hecho"></td><td></td><td><input type="text" data-k="f'+i+'" aria-label="Fecha"></td><td><input type="text" data-k="r'+i+'" aria-label="Responsable"></td>';tr.children[1].textContent=(i+1)+'. '+t;tb.appendChild(tr);});
+document.querySelectorAll('[data-k]').forEach(function(c){var k=c.getAttribute('data-k');if(c.type==='checkbox'){c.checked=g(k)==='1';c.addEventListener('change',function(){s(k,c.checked?'1':'0')})}else{c.value=g(k)||'';c.addEventListener('change',function(){s(k,c.value)})}});
+})();</script></body></html>

@@ -1,0 +1,17 @@
+const R = {}; const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+location.hash = '#/descargas'; await dormir(600);
+R.titulo = ($('#main h1') || {}).textContent;
+R.filas = $$('#main tbody tr').length;
+R.enlaces = $$('#main a[download]').length;
+R.menu = !!$('#sidebar a[href="#/descargas"]');
+const zip = $('.head-actions a[download]'); R.zip_href = zip && zip.getAttribute('href');
+const imgs = $$('#main a[download]').map(a => a.getAttribute('href'));
+$('[data-ver]').click(); await dormir(300);
+R.modal_ver = !!$('.modal pre') && $('.modal pre').textContent.length > 20;
+$('.modal [data-close]') && $('.modal [data-close]').click(); await dormir(150);
+const inp = $('#dq'); inp.value = 'pid'; inp.dispatchEvent(new Event('input', { bubbles: true })); await dormir(150); R.filtro_pid = $$('#main tbody tr').length;
+R.busqueda = MDX.search('macro pid e1').slice(0, 3).map(r => r.g + ': ' + r.t);
+R.sin_credenciales = !/Password1|192\.168|M589/.test(JSON.stringify(MDX.descargas));
+location.hash = '#/cap/archivos/macros'; await dormir(500); R.cap_enlace = !!$('#main a[href="#/descargas"]');
+location.hash = '#/descargas?m=' + MDX.descargas[0].id; await dormir(500); R.enlace_directo = !!$('.modal pre');
+return R;
