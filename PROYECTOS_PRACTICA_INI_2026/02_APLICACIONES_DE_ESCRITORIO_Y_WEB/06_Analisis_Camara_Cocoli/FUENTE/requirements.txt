@@ -1,0 +1,18 @@
+# analyze_chamber.py v1.1.0 — dependencias (probado con Python 3.12.10 en Windows 10)
+# Contenido elaborado con apoyo de IA (TD-NCI-013 num. 5.2)
+numpy>=1.26
+pandas>=2.1
+pyarrow>=14          # lectura por bloques del .PTS ASCII (multihilo)
+matplotlib>=3.8      # secciones, mapas, capturas de validación
+opencv-python>=4.8   # componentes conexas y morfología en rejilla (sistema de defensas)
+plotly>=5.20         # visor 3D HTML autocontenido (sin conexión)
+XlsxWriter>=3.1      # PROTRUSIONS_MASTER.xlsx / CLEARANCE_5M.xlsx / FENDER_SYSTEM.xlsx
+openpyxl>=3.1        # verificación de apertura de los XLSX
+PyMuPDF>=1.23        # verificación del PDF y respaldo para generarlo si no hay Microsoft Edge/Chrome
+Pillow>=10           # verificación de apertura de las imágenes PNG
+#
+# Nota: scipy, scikit-learn, open3d, pyvista y trimesh NO son necesarios. En este equipo la descarga
+# desde PyPI estaba bloqueada (TLS no confiable), por lo que KDTree/DBSCAN/RANSAC/regresión robusta,
+# segmentación, triangulación y escritores STL/PLY/OBJ/GLB se implementaron con numpy/opencv con
+# resultados equivalentes. El PDF y la captura de verificación de los HTML usan Microsoft Edge en modo
+# sin cabeza (incluido en Windows).

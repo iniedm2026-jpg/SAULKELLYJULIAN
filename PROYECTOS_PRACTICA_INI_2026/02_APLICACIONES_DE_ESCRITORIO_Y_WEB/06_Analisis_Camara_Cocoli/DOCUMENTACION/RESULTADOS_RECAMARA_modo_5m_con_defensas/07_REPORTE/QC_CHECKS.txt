@@ -1,0 +1,78 @@
+CONTROL DE CALIDAD AUTOMÁTICO
+============================================================
+[OK   ] Separación de planos ideales = 55.000 m (verificada en coordenadas originales)
+        55.000000 m
+[OK   ] Normal de la pared izquierda (inclinación respecto de la vertical)
+        0.0041°; σ robusta del plano 16.0 mm
+[OK   ] Normal de la pared derecha (inclinación respecto de la vertical)
+        0.0058°; σ robusta del plano 19.3 mm
+[OK   ] Paralelismo entre planos de pared (en planta)
+        0.00018° (sin corrección de registro)
+[AVISO] Consistencia del registro entre márgenes en planta (amarre por arista de coronación)
+        INCONSISTENCIA LOCAL NO CORROBORADA: |D| máx = 0.090 m; corroboración cara a cara: discrepancia 73 mm (límite 30 mm); sin corrección
+[AVISO] Consistencia VERTICAL entre cadenas de estaciones (diagnóstico)
+        DESFASE VERTICAL ENTRE CADENAS: δz arista +114 ± 1 mm; δz plataformas +99 mm; δz defensas fijas +97 mm; datum no modificado (efecto en W despreciable: caras casi verticales)
+[OK   ] Sistema de defensas identificado — pared izquierda
+        L-DF01 Z 26.80–27.25 m, relieve 396 mm, 96 % del tramo, huecos ≥ 0.5 m: 0; líneas en la línea de agua: 5; elementos verticales: 54
+[OK   ] Sistema de defensas identificado — pared derecha
+        R-DF01 Z 26.88–27.35 m, relieve 396 mm, 74 % del tramo, huecos ≥ 0.5 m: 2; líneas en la línea de agua: 6; elementos verticales: 53
+[OK   ] Plano de la cara izquierda ajustado sin las defensas (zonas de cara lisa)
+        zonas usadas: Z 20.50–26.80, Z 27.20–27.50; ninguna se superpone con la banda de la defensa fija
+[OK   ] Plano de la cara derecha ajustado sin las defensas (zonas de cara lisa)
+        zonas usadas: Z 20.55–25.90, Z 26.10–26.90, Z 27.30–27.60; ninguna se superpone con la banda de la defensa fija
+[AVISO] Cantidad de puntos por sección (≥ 200 por pared)
+        85 de 87 secciones cumplen; revisar: 0+000, 0+430
+[AVISO] Zonas sin información — pared izquierda
+        celdas con datos 4,794,558; columnas Y sin datos 0.3 %; datos solo entre Z 19.86 y 28.84 m (bajo el agua: NO DATA)
+[OK   ] Densidad — pared izquierda
+        espaciado vecino p50 11.4 mm, p90 20.4 mm
+[OK   ] Outliers — pared izquierda
+        aislados 2,870 (0.030 %); cúmulos desconectados 1673 (9,762 pts)
+[AVISO] Protuberancias cercanas al límite de ruido (SNR < 5) — pared izquierda
+        4675 de 6545 (conservadas y marcadas LOW/MEDIUM)
+[AVISO] Zonas sin información — pared derecha
+        celdas con datos 2,918,802; columnas Y sin datos 0.0 %; datos solo entre Z 20.21 y 28.71 m (bajo el agua: NO DATA)
+[OK   ] Densidad — pared derecha
+        espaciado vecino p50 11.2 mm, p90 18.8 mm
+[OK   ] Outliers — pared derecha
+        aislados 2,877 (0.046 %); cúmulos desconectados 1300 (7,752 pts)
+[AVISO] Protuberancias cercanas al límite de ruido (SNR < 5) — pared derecha
+        3810 de 5659 (conservadas y marcadas LOW/MEDIUM)
+[OK   ] Calidad de malla — wall_left_real.stl
+        4,794,558 vértices, 8,069,865 triángulos, degenerados 0, arista máx. 1.179 m, aristas empinadas sin respaldo omitidas 102,494; no estanca (huecos = NO DATA)
+[OK   ] Calidad de malla — wall_right_real.stl
+        2,918,802 vértices, 4,928,549 triángulos, degenerados 0, arista máx. 1.161 m, aristas empinadas sin respaldo omitidas 63,003; no estanca (huecos = NO DATA)
+[OK   ] Mínimo global validado contra la nube RAW
+        W filtrado 53.530 m vs RAW local 53.530 m; mínimo RAW global 51.816 m (causa: izq. punto aislado (filtrado), der. superficie continua)
+[OK   ] Máxima intrusión izquierda validada contra RAW
+        L-P4548: filtrado 845.8 mm, RAW 845.8 mm
+[OK   ] Máxima intrusión derecha validada contra RAW
+        R-P4611: filtrado 875.7 mm, RAW 875.7 mm
+
+CRITERIOS DE ACEPTACIÓN (sección 43)
+[X] Se leyó correctamente el .PTS.
+[X] Se identificó correctamente la orientación de la recámara.  — Registro entre márgenes: INCONSISTENCIA LOCAL NO CORROBORADA (ver §3).
+[X] Se identificaron ambas paredes.
+[X] Se creó la referencia ideal de 55.000 m.  — Planos ideales a ±27.500 m de la cara de concreto; las defensas se tratan como elementos propios (§6–7).
+[X] Se calcularon desviaciones perpendicularmente a las paredes.
+[X] Se identificaron las protuberancias individuales.
+[X] Todas tienen ID.
+[X] Todas tienen coordenadas XYZ.
+[X] Todas tienen intrusión máxima.
+[X] Se generaron secciones cada 5 m.
+[X] Las protuberancias aparecen marcadas en las secciones.
+[X] Se generaron secciones en puntos críticos adicionales.
+[X] Se calculó la luz real entre paredes.  — Operable (todos los elementos), sin elementos en línea de agua y entre paramentos de concreto (§8).
+[X] Se calculó el ancho mínimo operable.
+[X] Se identificó dónde ocurre ese mínimo.
+[X] Se generó el mapa de desviaciones.
+[X] Se generó el relieve 3D.
+[X] Se generó el modelo ideal.
+[X] Se generó el modelo real.
+[X] Se generó el modelo comparativo.
+[X] Se generaron CSV/XLSX.
+[X] Se validaron los máximos contra la nube RAW.
+[X] Las zonas sin información están indicadas como NO DATA.
+[X] Ninguna superficie importante fue inventada.  — Sin interpolación de huecos; bajo el agua y detrás de las defensas = NO DATA.
+
+Contenido elaborado con apoyo de IA (TD-NCI-013 num. 5.2).

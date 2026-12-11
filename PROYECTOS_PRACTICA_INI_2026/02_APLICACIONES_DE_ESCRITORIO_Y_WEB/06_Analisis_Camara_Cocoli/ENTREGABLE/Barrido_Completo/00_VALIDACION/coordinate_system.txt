@@ -1,0 +1,39 @@
+SISTEMA DE COORDENADAS LOCAL DE LA RECÁMARA
+========================================================================
+Sistema original del archivo (sin modificar): columnas X, Y, Z del .PTS (aquí E, N, Z).
+  Unidades: METROS — demostrado por los datos: la separación medida entre las caras de las dos
+  paredes es ≈ 54.957 unidades, coherente con el ancho nominal de 55 m; la longitud
+  entre compuertas (432.0 unidades) y la cuantización de 0.001 unidades (1 mm) también son coherentes.
+  (c) Interpretación no verificada: las magnitudes (E≈654,869, N≈993,203) son compatibles con WGS84 /
+  UTM 17N; en ese caso el centro del tramo estaría en ≈ 8.98240° N, 79.59120° O (área de las
+  esclusas de Cocolí). {{sistema de referencia y datum vertical del levantamiento · Topografía ACP}}
+
+Marco local final (dextrógiro, X × Y = Z):
+  Y = eje longitudinal de la recámara; +Y hacia el azimut 141.683952° (convención: +Y hacia el sur, como en el croquis con S arriba).
+  X = transversal, +X hacia la pared derecha (azimut 231.683952°). X = 0 en el plano central.
+  Z = elevación ORIGINAL del archivo (no se traslada ni se rota): se conserva el datum.
+  Pared izquierda: X < 0 (margen NE en este levantamiento); pared derecha: X > 0 (margen SO).
+  Plano ideal izquierdo X = −27.500 m; plano ideal derecho X = +27.500 m; separación = 55.000 m.
+  Origen Y = 0 (estación local 0+000): extremo NO del tramo analizado, en E = 654735.22654, N = 993372.66572.
+  Fin del tramo (Y = 432.009 m): E = 655003.07150, N = 993033.71042.
+  La nube no contiene estacionamiento oficial: 0+000 es local. {{estación oficial de referencia · Ingeniería ACP}}
+
+TRANSFORMACIÓN RÍGIDA (puntos sin corrección de registro):
+  φ = -0.902055128685 rad (-51.683951762°) = ángulo matemático (desde +E, antihorario) de +Y
+  E0 = 654735.226541   N0 = 993372.665723
+  X = (E − E0)·sin φ − (N − N0)·cos φ ;  Y = (E − E0)·cos φ + (N − N0)·sin φ ;  Z = Z
+  Inversa: E = E0 + X·sin φ + Y·cos φ ;  N = N0 − X·cos φ + Y·sin φ
+
+CADENA COMPLETA PARA PUNTOS DE PARED (en esta corrida SIN corrección de registro, ver reporte):
+  1) Marco de trabajo W: φw = -0.908443875663 rad, E0w = 654848.291963, N0w = 993228.137052
+  2) Corrección transversal por pared en W: Xw' = Xw + ΔX_pared(Yw) (lineal por tramos):
+     Estado del registro: INCONSISTENCIA LOCAL NO CORROBORADA; no se aplicó corrección (ΔX = 0).
+     Consistencia vertical entre cadenas: DESFASE VERTICAL ENTRE CADENAS (δz arista +114 mm, plataformas +99 mm, defensas +97 mm). Z se conserva tal cual (no se corrige el datum).
+  3) Rígida final en W: α = 0.006388746978 rad, dx = 0.276168, dy = -183.500000
+     X = (Xw' − dx)·cos α + (Yw − dy)·sin α ;  Y = −(Xw' − dx)·sin α + (Yw − dy)·cos α
+  Sin corrección (ΔX = 0) la cadena 1)+3) equivale exactamente a la rígida anterior.
+
+Los datos originales NO se alteran: el .PTS es de solo lectura; la caché binaria original_*.npy
+reproduce el archivo sin pérdida; transformed_*.npy y filtered_* son productos derivados.
+
+Contenido elaborado con apoyo de IA (TD-NCI-013 num. 5.2).

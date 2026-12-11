@@ -1,0 +1,499 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Reporte técnico recámara</title><style>
+    :root{--fg:#111827;--mut:#6b7280;--line:#e5e7eb;--acc:#1d4ed8;--bad:#b91c1c;--ok:#166534;--bg:#ffffff}
+    @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fg:#e5e7eb;--mut:#9ca3af;--line:#374151;--acc:#93c5fd;--bad:#f87171;--ok:#86efac;--bg:#0b1220}}
+    :root[data-theme="dark"]{--fg:#e5e7eb;--mut:#9ca3af;--line:#374151;--acc:#93c5fd;--bad:#f87171;--ok:#86efac;--bg:#0b1220}
+    body{font:13px/1.45 'Segoe UI',Roboto,Arial,sans-serif;color:var(--fg);background:var(--bg);margin:0 auto;max-width:1150px;padding:18px}
+    h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:26px 0 8px;border-bottom:2px solid var(--line);padding-bottom:4px;page-break-after:avoid}
+    h3{font-size:14px;margin:16px 0 6px}table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:11.5px}
+    th,td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}th{background:rgba(29,78,216,.08)}
+    .mut{color:var(--mut)}.box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0}
+    .warn{border-left:5px solid var(--bad)}.okb{border-left:5px solid var(--ok)}
+    pre{white-space:pre-wrap;font:12px/1.35 Consolas,monospace;background:rgba(0,0,0,.03);padding:10px;border-radius:6px}
+    img{max-width:100%;height:auto;border:1px solid var(--line);margin:6px 0}
+    .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+    .kpi div{border:1px solid var(--line);border-radius:8px;padding:8px 10px}.kpi b{display:block;font-size:18px}
+    .pb{page-break-before:always}code{font-size:11.5px}
+    .st-OK{color:var(--ok);font-weight:600}.st-AVISO{color:#b45309;font-weight:600}.st-FALLA{color:var(--bad);font-weight:700}
+    @media print{body{max-width:none;padding:0}a{color:inherit;text-decoration:none}
+      img{max-height:880px;width:auto;max-width:100%;break-inside:avoid;page-break-inside:avoid;display:block;margin:6px auto}
+      table,pre,.box{break-inside:auto}tr{break-inside:avoid}}
+    </style></head><body>
+<h1>Análisis geométrico de la recámara — nube de puntos</h1>
+<div class='mut'>Archivo: <code>D:\coclímedia\cocoli admedina pts.pts</code> · generado 2026-10-01 16:37 · programa <code>analyze_chamber.py</code> v1.3.0</div>
+<div class='box warn'><b>Carácter del documento.</b> Documento de apoyo técnico generado a partir de la nube de puntos. No constituye dictamen, aprobación ni decisión institucional de la ACP; sus resultados deben ser revisados y validados por el rol técnico competente antes de cualquier uso oficial. Uso interno ACP.</div>
+<h2>1. Resumen de resultados</h2><div class='kpi'>
+<div><span class='mut'>Modo de análisis</span><b>BARRIDO COMPLETO (un solo bloque) · SOLO PARED DE CONCRETO (defensas omitidas)</b></div>
+<div><span class='mut'>Ancho nominal (concreto)</span><b>55.000 m</b></div>
+<div><span class='mut'>Longitud analizada</span><b>432.009 m</b></div>
+<div><span class='mut'>Luz de barrido mínima entre paramentos de concreto</span><b>54.758 m · Z 24.89 m</b></div>
+<div><span class='mut'>Mínimo enfrentado entre paramentos (misma Y y Z)</span><b>54.812 m</b></div>
+<div><span class='mut'>Ubicación del mínimo enfrentado</span><b>0+114.288 · Z 24.76 m</b></div>
+<div><span class='mut'>Ancho entre superficies base (mín.)</span><b>54.877 m</b></div>
+<div><span class='mut'>Protuberancias del concreto (izq. / der.)</span><b>6,461 / 5,228</b></div>
+<div><span class='mut'>Puntos omitidos (defensas y adosados)</span><b>1,969,483</b></div>
+<div><span class='mut'>Registro en planta / vertical</span><b>INCONSISTENCIA LOCAL NO CORROBORADA / DESFASE VERTICAL ENTRE CADENAS</b></div>
+</div>
+<div class='box okb'><b>Solo pared de concreto.</b> Por solicitud, se omiten las defensas (defensa fija y defensas/elementos en la línea de agua) y todos los elementos adosados (elementos horizontales y verticales, guías, anclajes y herrajes): las protuberancias, la luz libre y el barrido se calculan SOLO con la cara de concreto (§6). Visor interactivo de todo el barrido, con marcas de estación: <a href='../VISOR_BARRIDO_CONCRETO.html'>VISOR_BARRIDO_CONCRETO.html</a>.</div>
+<pre>RESUMEN GLOBAL — BARRIDO COMPLETO DE LA PARED DE CONCRETO (SIN DEFENSAS)
+============================================================
+ALCANCE:
+Solo la cara de CONCRETO de ambas paredes. Se OMITEN el sistema de defensas (defensa fija, defensas/elementos en
+la línea de agua, elementos horizontales y verticales) y los demás elementos adosados (guías, anclajes, herrajes).
+Toda la recámara se analiza como un solo bloque (barrido completo).
+
+ANCHO NOMINAL DE LA RECÁMARA:
+55.000 m  (entre caras de concreto; planos ideales a ±27.500 m del plano central)
+
+LONGITUD ANALIZADA:
+432.009 m  (0+000 a 0+432.009, entre las estructuras transversales detectadas)
+
+TOTAL DE PROTUBERANCIAS DEL CONCRETO DETECTADAS:
+11689  (salientes 11650, zonas de invasión del paramento 39)
+
+PARED IZQUIERDA:
+6461  (HIGH 106, MEDIUM 660, LOW 5695)
+
+PARED DERECHA:
+5228  (HIGH 189, MEDIUM 676, LOW 4363)
+
+MAYOR PROTUBERANCIA DEL CONCRETO IZQUIERDA:
+ID: L-P1548  (saliente, confianza HIGH; en el inventario completo: L-P1581)
+Intrusión: 0.121 m (121.4 mm); relieve sobre la base 54.9 mm
+X: -27.379 m
+Y: 73.071 m  (estación 0+073.071)
+Z: 24.282 m
+
+MAYOR PROTUBERANCIA DEL CONCRETO DERECHA:
+ID: R-P2083  (saliente, confianza HIGH; en el inventario completo: R-P2158)
+Intrusión: 0.126 m (126.4 mm); relieve sobre la base 38.7 mm
+X: 27.374 m
+Y: 114.694 m  (estación 0+114.694)
+Z: 24.895 m
+
+LUZ DE BARRIDO MÍNIMA ENTRE PAREDES DE CONCRETO (toda la recámara como un solo bloque):
+54.758 m  a Z = 24.888 m  (reducción 241.6 mm respecto a los 55 m)
+= 55 − máx. intrusión de la pared izquierda a esa cota en todo el tramo − máx. de la derecha (pueden estar en Y distintas)
+Izquierda: L-P1548 115.2 mm en Y = 73.349 (0+073.349), Z = 24.877
+Derecha:   R-P2083 126.4 mm en Y = 114.694 (0+114.694), Z = 24.895
+Sensibilidad al desfase vertical entre cadenas (pared derecha desplazada -114 mm en Z): 54.761 m a Z = 24.738 m
+NOTA: Los máximos que definen la luz de barrido son abultamientos AMPLIOS y suaves de la cara: L-P1548 (izq., Y 71.0–73.4 m, área 3.6 m², relieve mediano 27 mm, intrusión máx. 121 mm); R-P2083 (der., intrusión máx. 126 mm, relieve local 39 mm) sobre la zona de invasión del paramento R-P2040 (Y 106.3–119.6 m: la cara completa está adelantada). Pueden ser deformación real del paramento o un desajuste local de registro entre escaneos (la nube fusionada tiene desalineaciones residuales de algunos milímetros a centímetros); verificar en campo o con el registro de estaciones. {{verificación de abultamientos del paramento · Topografía/Ingeniería ACP}}
+
+ANCHO MÍNIMO ENFRENTADO ENTRE PAREDES DE CONCRETO (misma Y y Z):
+54.812 m
+
+UBICACIÓN:
+Y: 114.288 m
+Z: 24.763 m
+X pared izquierda: -27.431 m ; X pared derecha: 27.381 m
+
+ESTACIÓN:
+0+114.288
+
+PROTUBERANCIAS RESPONSABLES:
+Left: L-P2080 (intrusión 0.069 m)
+Right: R-P2083 (intrusión 0.119 m)
+
+REDUCCIÓN RESPECTO A LOS 55 m:
+187.6 mm
+
+ANCHO ENTRE SUPERFICIES BASE DEL CONCRETO (cara modelada a escala ≥ 1 m, sin protuberancias):
+mínimo 54.877 m en 0+114.488 (Z = 25.34); p1 / mediana / p99 = 54.899 / 54.972 / 55.099 m
+
+ELEMENTOS OMITIDOS (no son concreto; detalle en 03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS):
+* Izquierda: 1,144,571 puntos (sistema de defensas 1,094,736; elementos adosados 49,835 en 193 elementos); 986 piezas del inventario completo (defensa fija 5, elemento adosado 833, elemento horizontal 25, elemento vertical 97, línea de agua 26); 424,139 celdas de 2.5 cm con la cara cubierta (NO DATA)
+* Derecha: 824,912 puntos (sistema de defensas 787,117; elementos adosados 37,795 en 209 elementos); 1072 piezas del inventario completo (defensa fija 51, elemento adosado 899, elemento horizontal 3, elemento vertical 99, línea de agua 20); 325,059 celdas de 2.5 cm con la cara cubierta (NO DATA)
+  - Izquierda L-DF01 defensa fija: Z 26.80–27.25 m, relieve mediano 396 mm, 413.9 m (omitida)
+  - Izquierda L-LA01 línea de agua: Z 19.88–20.90 m, relieve mediano 643 mm, 237.3 m (omitida)
+  - Izquierda L-LA02 línea de agua: Z 20.23–20.53 m, relieve mediano 644 mm, 188.6 m (omitida)
+  - Izquierda L-LA03 línea de agua: Z 25.10–26.00 m, relieve mediano 640 mm, 178.5 m (omitida)
+  - Izquierda L-LA04 línea de agua: Z 21.18–21.78 m, relieve mediano 643 mm, 144.4 m (omitida)
+  - Izquierda L-LA05 línea de agua: Z 26.30–26.80 m, relieve mediano 592 mm, 10.9 m (omitida)
+  - Derecha R-DF01 defensa fija: Z 26.88–27.35 m, relieve mediano 396 mm, 319.6 m (omitida)
+  - Derecha R-LA01 línea de agua: Z 25.85–26.28 m, relieve mediano 622 mm, 332.3 m (omitida)
+  - Derecha R-LA02 línea de agua: Z 20.33–20.62 m, relieve mediano 637 mm, 143.7 m (omitida)
+  - Derecha R-LA03 línea de agua: Z 22.35–24.10 m, relieve mediano 620 mm, 128.5 m (omitida)
+  - Derecha R-LA04 línea de agua: Z 26.05–26.28 m, relieve mediano 226 mm, 40.8 m (omitida)
+  - Derecha R-LA05 línea de agua: Z 26.30–26.78 m, relieve mediano 573 mm, 12.4 m (omitida)
+  - Derecha R-LA06 línea de agua: Z 26.78–26.98 m, relieve mediano 307 mm, 10.2 m (omitida)
+
+------------------------------------------------------------
+ADVERTENCIAS Y VALORES DE CONTROL
+* Registro entre márgenes (planta): INCONSISTENCIA LOCAL NO CORROBORADA. |D| máximo = 0.090 m. No se aplicó corrección.
+* Consistencia vertical entre cadenas: DESFASE VERTICAL ENTRE CADENAS — δz ≈ +114 mm. Cotas Z tal cual.
+* Luz de barrido con la nube RAW de concreto (incluye aislados y cúmulos): 51.907 m a Z = 20.338 m (los cúmulos desconectados no son superficie continua).
+* Tolerancia de detección: 3σ local (acotada); σ piso 3.32 mm, σ mediana 5.44 mm.
+* Umbrales de elementos adosados: núcleos ≥ 100 mm, ≥ 150 mm sin condición, bordes conectados ≥ 50 mm (valle de la distribución de relieve).
+* Datos de pared solo sobre la lámina de agua de cada escaneo (límite inferior p50: izq. 20.46 m, der. 25.66 m). Bajo el agua y detrás de las defensas: NO DATA.
+* Visor interactivo: VISOR_BARRIDO_CONCRETO.html (carpeta raíz de resultados).
+
+Documento de apoyo técnico generado a partir de la nube de puntos. No constituye dictamen, aprobación ni decisión institucional de la ACP; sus resultados deben ser revisados y validados por el rol técnico competente antes de cualquier uso oficial. Uso interno ACP.
+Contenido elaborado con apoyo de IA (TD-NCI-013 num. 5.2).
+</pre>
+<h2 class='pb'>2. Datos de entrada, interpretación geométrica y sistema de coordenadas</h2>
+<table><tr><th>Concepto</th><th>Valor</th><th>Fuente</th></tr>
+<tr><td>Puntos (encabezado / leídos)</td><td>282,142,257 / 282,142,257</td><td class='mut'>(a) archivo .PTS</td></tr>
+<tr><td>Filas inválidas</td><td>0</td><td class='mut'>(a)</td></tr>
+<tr><td>Columnas</td><td>x, y, z, intensity, r, g, b, nx, ny, nz</td><td class='mut'>(a) archivo; orden I R G B deducido por correlación</td></tr>
+<tr><td>Rango X (E)</td><td>654579.261 – 655140.767</td><td class='mut'>(a)</td></tr>
+<tr><td>Rango Y (N)</td><td>992940.955 – 993523.815</td><td class='mut'>(a)</td></tr>
+<tr><td>Rango Z</td><td>6.550 – 162.624</td><td class='mut'>(a)</td></tr>
+<tr><td>Unidades</td><td>metros (demostrado: separación cara–cara medida ≈ 54.957 vs 55 m nominal; cuantización 1 mm)</td><td class='mut'>(c) deducción de los datos</td></tr>
+<tr><td>Cuantización de coordenadas</td><td>retícula efectiva de 1 mm por bloque de escaneo (σ≈0.29 mm)</td><td class='mut'>(a)</td></tr>
+<tr><td>Normales del archivo</td><td>cuantizadas (10225 direcciones en 2 M de puntos): solo clasificación gruesa</td><td class='mut'>(a)</td></tr>
+<tr><td>Duplicados exactos XYZ</td><td>71,280 (0.025 %)</td><td class='mut'>(a)</td></tr>
+<tr><td>Puntos aislados (vóxel 0.5 m)</td><td>1,285</td><td class='mut'>(a)</td></tr>
+<tr><td>Densidad en planta p10/p50/p90</td><td>24 / 592 / 12,604 pts/m²</td><td class='mut'>(a)</td></tr>
+<tr><td>Espaciado vecino en caras (p50 izq./der.)</td><td>11.4 / 11.2 mm</td><td class='mut'>(a)</td></tr>
+<tr><td>Sistema de referencia / datum vertical</td><td>{{sistema de referencia y datum vertical · Topografía ACP}}</td><td class='mut'>(c) compatible con WGS84/UTM 17N; sin verificar</td></tr>
+</table>
+<h3>Interpretación geométrica</h3><ul><li>La recámara está <b>inundada</b>: el agua no devuelve retornos; las caras de muro solo se midieron por encima de la lámina de agua y hasta la coronación (plataforma ≈ Z 28.79 m izq. / 28.69 m der.). El límite inferior de los datos varía a lo largo de la recámara y entre paredes (pared izquierda p10–p90 Z 20.11–21.36 m; derecha 20.49–26.16 m) porque el <b>nivel del agua cambió durante el levantamiento</b>. Todo lo que está bajo el agua es <b>NO DATA</b> (no se infiere).</li><li>Cada cara de pared es visible solo desde las estaciones del <b>margen opuesto</b>.</li><li><b>Sistema de defensas</b> (sección 6): pared izquierda L-DF01 a Z 26.80–27.25 m (sobresale ≈ 396 mm de la cara); pared derecha R-DF01 a Z 26.88–27.35 m (sobresale ≈ 396 mm de la cara). Además, elementos continuos a ≈ 634 mm de la cara en la <b>línea de agua</b>, observados a varias cotas (Z 19.88–26.98 m) según el nivel del agua de cada escaneo, a veces inclinados (el nivel cambiaba mientras el escáner giraba): probable defensa o elemento flotante. También 54 / 53 elementos verticales esbeltos (izq./der.), muchos en pares (probables escalas, guías o cadenas). Su función real {{tipo de elemento · Ingeniería/Mantenimiento ACP}}.</li><li>Bajo la plataforma hay un rebaje/moldura corrida (la cara retrocede unos centímetros bajo el borde) y nichos verticales (depresiones), que no invaden la recámara.</li><li>El tramo analizado (432.009 m) está limitado por estructuras transversales detectadas en el interior (compuertas/cabezas); no se extrapola fuera de él.</li></ul>
+<pre>SISTEMA DE COORDENADAS LOCAL DE LA RECÁMARA
+========================================================================
+Sistema original del archivo (sin modificar): columnas X, Y, Z del .PTS (aquí E, N, Z).
+  Unidades: METROS — demostrado por los datos: la separación medida entre las caras de las dos
+  paredes es ≈ 54.957 unidades, coherente con el ancho nominal de 55 m; la longitud
+  entre compuertas (432.0 unidades) y la cuantización de 0.001 unidades (1 mm) también son coherentes.
+  (c) Interpretación no verificada: las magnitudes (E≈654,869, N≈993,203) son compatibles con WGS84 /
+  UTM 17N; en ese caso el centro del tramo estaría en ≈ 8.98240° N, 79.59120° O (área de las
+  esclusas de Cocolí). {{sistema de referencia y datum vertical del levantamiento · Topografía ACP}}
+
+Marco local final (dextrógiro, X × Y = Z):
+  Y = eje longitudinal de la recámara; +Y hacia el azimut 141.683952° (convención: +Y hacia el sur, como en el croquis con S arriba).
+  X = transversal, +X hacia la pared derecha (azimut 231.683952°). X = 0 en el plano central.
+  Z = elevación ORIGINAL del archivo (no se traslada ni se rota): se conserva el datum.
+  Pared izquierda: X &lt; 0 (margen NE en este levantamiento); pared derecha: X &gt; 0 (margen SO).
+  Plano ideal izquierdo X = −27.500 m; plano ideal derecho X = +27.500 m; separación = 55.000 m.
+  Origen Y = 0 (estación local 0+000): extremo NO del tramo analizado, en E = 654735.22654, N = 993372.66572.
+  Fin del tramo (Y = 432.009 m): E = 655003.07150, N = 993033.71042.
+  La nube no contiene estacionamiento oficial: 0+000 es local. {{estación oficial de referencia · Ingeniería ACP}}
+
+TRANSFORMACIÓN RÍGIDA (puntos sin corrección de registro):
+  φ = -0.902055128685 rad (-51.683951762°) = ángulo matemático (desde +E, antihorario) de +Y
+  E0 = 654735.226541   N0 = 993372.665723
+  X = (E − E0)·sin φ − (N − N0)·cos φ ;  Y = (E − E0)·cos φ + (N − N0)·sin φ ;  Z = Z
+  Inversa: E = E0 + X·sin φ + Y·cos φ ;  N = N0 − X·cos φ + Y·sin φ
+
+CADENA COMPLETA PARA PUNTOS DE PARED (en esta corrida SIN corrección de registro, ver reporte):
+  1) Marco de trabajo W: φw = -0.908443875663 rad, E0w = 654848.291963, N0w = 993228.137052
+  2) Corrección transversal por pared en W: Xw&#x27; = Xw + ΔX_pared(Yw) (lineal por tramos):
+     Estado del registro: INCONSISTENCIA LOCAL NO CORROBORADA; no se aplicó corrección (ΔX = 0).
+     Consistencia vertical entre cadenas: DESFASE VERTICAL ENTRE CADENAS (δz arista +114 mm, plataformas +99 mm, defensas +97 mm). Z se conserva tal cual (no se corrige el datum).
+  3) Rígida final en W: α = 0.006388746978 rad, dx = 0.276168, dy = -183.500000
+     X = (Xw&#x27; − dx)·cos α + (Yw − dy)·sin α ;  Y = −(Xw&#x27; − dx)·sin α + (Yw − dy)·cos α
+  Sin corrección (ΔX = 0) la cadena 1)+3) equivale exactamente a la rígida anterior.
+
+Los datos originales NO se alteran: el .PTS es de solo lectura; la caché binaria original_*.npy
+reproduce el archivo sin pérdida; transformed_*.npy y filtered_* son productos derivados.
+
+Contenido elaborado con apoyo de IA (TD-NCI-013 num. 5.2).
+</pre>
+<img src='../05_MAPAS/TOP_VIEW.png' alt='Vista superior'>
+<h2 class='pb'>3. Problemas detectados en los datos y su tratamiento</h2>
+<div class='box okb'><b>Registro en planta: sin corrección.</b> El amarre entre márgenes por la arista de coronación es plano en casi todo el tramo (σ por tramo 7.6 mm) y solo varía cerca de los extremos (|D| máx 90 mm). Un error de registro entre cadenas cambiaría el ancho medido cara a cara en la misma magnitud y signo; el ancho cara a cara NO sigue esa variación (discrepancia mediana 73 mm, límite 30 mm; pendiente -0.15, esperada +1). Se interpreta como geometría local de la coronación junto a las compuertas y <b>no se corrige</b>. Puede forzarse con <code>--registration force</code>.</div>
+<div class='box warn'><b>Consistencia vertical entre cadenas: DESFASE VERTICAL ENTRE CADENAS.</b> Con coronaciones de igual geometría en ambos muros, (plataforma − tope de cara) debería ser igual en las dos paredes. Resultado: izquierda 197 mm, derecha -31 mm ⇒ δz = <b>+114 ± 1 mm</b> (cadena del margen izquierdo respecto de la del derecho). Indicadores independientes: diferencia de plataformas +99 mm; diferencia de cota de las defensas fijas +97 mm. El desfase no es constante a lo largo del tramo (inicio +57 mm, centro +128 mm, final +118 mm; panel 3 de la figura), lo que sugiere además una ligera inclinación relativa entre cadenas. Interpretación (c): desfase vertical de registro entre las dos cadenas de estaciones (o coronaciones asimétricas). <b>No se corrige</b> (no hay control para elegir el datum): las cotas Z de cada pared se reportan tal cual y deben compararse entre paredes con esa reserva. Sobre la luz libre el efecto es despreciable (caras casi verticales: Δd ≈ δz·tan(inclinación) &lt; 0.1 mm); en las defensas fijas solo desplaza la franja de superposición. Las líneas de defensa se emparejan entre paredes corrigiendo esta diferencia. {{control vertical / datum del levantamiento · Topografía ACP}}</div>
+<div class='box'><b>Nivel del agua variable durante el escaneo.</b> Los elementos en la línea de agua aparecen a varias cotas y algunos inclinados a lo largo de Y, y el límite inferior de los datos cambia de un tramo a otro: el nivel de la recámara cambió entre escaneos (y durante algunos). En consecuencia: (1) la parte baja de las paredes solo se midió donde el agua estaba baja en ese momento; (2) la cota de los elementos flotantes no es fija; (3) la luz libre se calcula como se observó y se entrega también sin esos elementos (§8).</div>
+<img src='../00_VALIDACION/REGISTRATION_CHECK.png' alt='Diagnóstico de registro'>
+<h2 class='pb'>4. Filtrado, ruido y tolerancia de detección</h2>
+<table><tr><th>Pared</th><th>Espaciado p10/p50/p90 (mm)</th><th>σ punto a punto (mm)</th><th>σ parches lisos p10/p50/p90 (mm)</th><th>Aislados</th><th>Cúmulos desconectados</th><th>Tolerancia p10/p50/p90 (mm)</th></tr>
+<tr><td>Izquierda</td><td>5.2 / 11.4 / 20.4</td><td>3.50</td><td>4.35 / 5.64 / 59.62</td><td>2,870</td><td>1673 (9,762 pts)</td><td>14.1 / 16.9 / 16.9</td></tr>
+<tr><td>Derecha</td><td>5.1 / 11.2 / 18.8</td><td>3.08</td><td>3.16 / 4.63 / 121.43</td><td>2,877</td><td>1300 (7,752 pts)</td><td>10.4 / 13.9 / 13.9</td></tr>
+</table>
+<ul><li><b>Filtrado no agresivo</b>: solo se excluyen puntos aislados (menos de 2 vecinos en un bloque de 3×3×3 vóxeles de lado 3×espaciado p90) y cúmulos pequeños sin continuidad con la superficie (≤ 30 puntos, ≤ 0.5 m). Todos se conservan en la nube RAW y se comparan con el resultado filtrado.</li><li><b>Tolerancia</b> = 3·σ local, con σ = mediana de la σ robusta de parches de cara lisa de 25 cm en bloques de 2 m × 1 m, acotada entre el piso (p5 = 3.32 mm, ≥ cuantización 0.29 mm) y la σ mediana de cada pared (izq. ±16.9 mm, der. ±13.9 mm). La confianza usa la σ local real.</li><li>Una protuberancia requiere ≥ 4 puntos medidos sobre la tolerancia (soporte espacial): con ruido gaussiano de 3σ la probabilidad de 4 excedencias agrupadas por azar es ≈ 10⁻⁶ por vecindario. Las excedencias aisladas se cuentan como ruido.</li><li>La dispersión de la nube fusionada en parches lisos (5.6 / 4.6 mm) es algo mayor que el ruido de corto alcance punto a punto (3.5 / 3.1 mm): desalineaciones residuales entre escaneos.</li></ul>
+<img src='../05_MAPAS/NOISE_TOLERANCE_MAP.png' alt='Ruido y tolerancia'>
+<h2 class='pb'>5. Planos de pared, plano central e ideal</h2>
+<table><tr><th>Pared</th><th>Plano (marco final) X = a + b·Y + c·(Z−z₀)</th><th>Inclinación vs vertical</th><th>Guiñada</th><th>σ robusta</th><th>Inliers</th><th>Desfase vs ideal (a media longitud)</th><th>Zonas de cara lisa usadas</th></tr>
+<tr><td>Izquierda</td><td>a=-27.4790, b=1.59e-06, c=-7.11e-05, z₀=24.00</td><td>0.0041°</td><td>0.00009°</td><td>16.0 mm</td><td>2,843,170/3,000,000</td><td>21.3 mm (+ = hacia el interior)</td><td>20.50–26.80, 27.20–27.50</td></tr>
+<tr><td>Derecha</td><td>a=27.4790, b=-1.59e-06, c=1.01e-04, z₀=24.00</td><td>0.0058°</td><td>-0.00009°</td><td>19.3 mm</td><td>2,810,667/3,000,000</td><td>21.3 mm (+ = hacia el interior)</td><td>20.55–25.90, 26.10–26.90, 27.30–27.60</td></tr>
+</table>
+<p>El plano de cada pared se ajusta solo con la <b>cara de concreto lisa</b>: elevaciones donde la superficie dominante está a menos de 5 cm de la cara seguida (las bandas de defensa, el rebaje bajo la coronación y los elementos en la línea de agua quedan fuera), con RANSAC + IRLS de Tukey (las protuberancias reciben peso nulo). Plano central: vertical, bisectriz en planta de los dos planos. Planos ideales verticales a ±27.500 m (separación exacta 55.000 m, verificada en coordenadas originales). Ancho entre planos de pared ajustados a media longitud: <b>54.9573 m</b>. Las defensas NO forman parte del modelo ideal del paramento y en este análisis se omiten (solo concreto).</p>
+<h2 class='pb'>6. Elementos omitidos: sistema de defensas y elementos adosados (no son concreto)</h2>
+<p>Se separó, punto por punto, la cara de concreto de todo lo adosado a ella:</p><ol><li><b>Sistema de defensas</b> (identificado abajo): se omiten todos los puntos de sus piezas y, en sus celdas (con una franja de 5 cm), todo punto sobre la tolerancia; en esas celdas solo queda la cara visible.</li><li><b>Elementos adosados</b> que el sistema de defensas no recogió completos (tramos de guías o escaleras interrumpidos por las defensas, sus anclajes sobre la defensa fija, fragmentos y herrajes en los bordes): sobre el relieve restante, núcleos con relieve ≥ 100 mm verticales y esbeltos, con relieve ≥ 150 mm o a ≤ 0.30 m de las defensas; fragmentos de alto relieve junto a ellos; y bordes o herrajes con relieve ≥ 50 mm conectados (≤ 0.30 m) o alineados en Y con un elemento vertical.</li><li>Con los puntos de concreto se recalcularon la rejilla, la superficie base y la detección de protuberancias. Las celdas donde solo había elemento quedan NO DATA (cara cubierta, no visible).</li></ol>
+<table><tr><th>Pared</th><th>Puntos omitidos (defensas / adosados)</th><th>Piezas del inventario completo omitidas</th><th>Elementos adosados (por motivo)</th><th>Celdas con la cara cubierta</th><th>Componentes de alto relieve conservados</th></tr>
+<tr><td>Izquierda</td><td>1,144,571 (1,094,736 / 49,835)</td><td>986: defensa fija 5, elemento adosado 833, elemento horizontal 25, elemento vertical 97, línea de agua 26</td><td>193: alto relieve (≥ 150 mm) 11, borde o herraje conectado a un elemento 121, en la banda de la defensa fija (herraje o respaldo) 2, junto al sistema de defensas 8, vertical esbelto 51</td><td>424,139</td><td>0</td></tr>
+<tr><td>Derecha</td><td>824,912 (787,117 / 37,795)</td><td>1,072: defensa fija 51, elemento adosado 899, elemento horizontal 3, elemento vertical 99, línea de agua 20</td><td>209: alto relieve (≥ 150 mm) 12, borde o herraje conectado a un elemento 113, en la banda de la defensa fija (herraje o respaldo) 41, junto al sistema de defensas 9, vertical esbelto 34</td><td>325,059</td><td>0</td></tr>
+</table>
+<h3>Distribución del relieve fuera de las defensas (celdas de 2.5 cm; justifica los umbrales)</h3><table><tr><th>Relieve (mm)</th><th>5–10</th><th>10–20</th><th>20–30</th><th>30–50</th><th>50–75</th><th>75–100</th><th>100–125</th><th>125–150</th><th>150–200</th><th>200–250</th><th>250–300</th><th>300–400</th><th>400–600</th><th>600–1000</th><th>1000–3000</th></tr><tr><td>Izquierda</td><td>525,685</td><td>442,742</td><td>67,402</td><td>14,502</td><td>5,100</td><td>1,375</td><td>1,842</td><td>3,123</td><td>7,164</td><td>1,313</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Derecha</td><td>267,849</td><td>208,880</td><td>52,219</td><td>15,953</td><td>6,256</td><td>638</td><td>445</td><td>510</td><td>949</td><td>457</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table><p class='mut'>Dos poblaciones: irregularidades del concreto (≈ 10–50 mm) y elementos adosados (≈ 150–250 mm), con el valle en 75–100 mm.</p>
+<p>Detalle de lo omitido (ID del inventario completo, tipo, motivo y ubicación) en <a href='../03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS/ELEMENTOS_OMITIDOS.csv'>ELEMENTOS_OMITIDOS.csv</a> y <a href='../03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS/ELEMENTOS_ADOSADOS.csv'>ELEMENTOS_ADOSADOS.csv</a>; mapas en <code>05_MAPAS/ELEMENTOS_OMITIDOS_DEFENSAS</code>. La identificación del sistema de defensas se conserva a continuación para trazabilidad.</p>
+<p>Identificación con los propios datos (sin dimensiones de diseño). Sobre la rejilla (Y,Z) de cada pared se toman las celdas que sobresalen (d &gt; tolerancia y relieve sobre la base &gt; tolerancia) y se separan por forma: <b>bandas horizontales</b> (perfil de ocupación por fila en bloques de 2 m; espesor ≤ 1.2 m; relieve ≥ 100 mm), <b>elementos verticales esbeltos</b> (≥ 1 m de alto, ≤ 0.4 m de ancho, relieve ≥ 50 mm) y el resto (irregularidades). Las bandas se agrupan en líneas (misma cota ±0.15 m y relieve similar) y se clasifican:</p><ul><li><b>DEFENSA FIJA</b>: cota estable, la cara se ve bajo ella y hay una línea equivalente en la pared opuesta (cotas comparadas corrigiendo el desfase vertical entre cadenas +114 mm).</li><li><b>LÍNEA DE AGUA</b> (probable defensa o elemento flotante): bajo su borde inferior no hay cara observada (límite inferior de datos = superficie del agua) o su cota varía con Y; o, sin contraparte, con la misma sección (relieve) que esas líneas.</li><li><b>ELEMENTO HORIZONTAL</b>: resto de bandas (tipo por confirmar).</li></ul><p>Son <b>interpretaciones (c)</b>: la función real y las dimensiones de diseño deben confirmarse. {{tipo, espesor y cotas de diseño de las defensas · Ingeniería/Mantenimiento ACP}}</p>
+<table><tr><th>Línea</th><th>Pared</th><th>Elemento</th><th>Z (m)</th><th>Relieve mediano / p95</th><th>Intrusión mediana</th><th>Longitud con elemento</th><th>Piezas</th><th>Huecos ≥ 0.5 m</th><th>Motivo</th></tr>
+<tr><td>L-DF01</td><td>Izq.</td><td>DEFENSA FIJA</td><td>26.80–27.25</td><td>396 / 415 mm</td><td>410 mm</td><td>413.9 m (96 %)</td><td>4</td><td>0</td><td class='mut'>cota estable (dispersión 0.05 m), pared observada bajo ella y línea a la misma cota en la pared opuesta (Z 27.12 m; comparación corregida por el desfase vertical entre cadenas +114 mm)</td></tr>
+<tr><td>L-LA01</td><td>Izq.</td><td>LÍNEA DE AGUA</td><td>19.88–20.90</td><td>643 / 677 mm</td><td>662 mm</td><td>237.3 m (55 %)</td><td>1</td><td>—</td><td class='mut'>bajo su borde inferior no hay pared observada en el 100 % de su longitud (límite inferior de datos = superficie del agua); su cota varía a lo largo de Y (pendiente 3.39 mm/m, dispersión p5–p95 0.66 m): sigue el nivel del agua</td></tr>
+<tr><td>L-LA02</td><td>Izq.</td><td>LÍNEA DE AGUA</td><td>20.23–20.53</td><td>644 / 676 mm</td><td>660 mm</td><td>188.6 m (44 %)</td><td>2</td><td>—</td><td class='mut'>bajo su borde inferior no hay pared observada en el 99 % de su longitud (límite inferior de datos = superficie del agua)</td></tr>
+<tr><td>L-LA03</td><td>Izq.</td><td>LÍNEA DE AGUA</td><td>25.10–26.00</td><td>640 / 666 mm</td><td>654 mm</td><td>178.5 m (41 %)</td><td>1</td><td>—</td><td class='mut'>su cota varía a lo largo de Y (pendiente -3.31 mm/m, dispersión p5–p95 0.55 m): sigue el nivel del agua</td></tr>
+<tr><td>L-LA04</td><td>Izq.</td><td>LÍNEA DE AGUA</td><td>21.18–21.78</td><td>643 / 673 mm</td><td>651 mm</td><td>144.4 m (33 %)</td><td>1</td><td>—</td><td class='mut'>su cota varía a lo largo de Y (pendiente 4.19 mm/m, dispersión p5–p95 0.54 m): sigue el nivel del agua</td></tr>
+<tr><td>L-LA05</td><td>Izq.</td><td>LÍNEA DE AGUA</td><td>26.30–26.80</td><td>592 / 606 mm</td><td>606 mm</td><td>10.9 m (3 %)</td><td>1</td><td>—</td><td class='mut'>cota estable sin contraparte en la pared opuesta; relieve 592 mm igual al de los elementos en la línea de agua (634 mm): misma sección, observada a otro nivel del agua</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>DEFENSA FIJA</td><td>26.88–27.35</td><td>396 / 419 mm</td><td>406 mm</td><td>319.6 m (74 %)</td><td>18</td><td>2</td><td class='mut'>cota estable (dispersión 0.16 m), pared observada bajo ella y línea a la misma cota en la pared opuesta (Z 27.03 m; comparación corregida por el desfase vertical entre cadenas +114 mm)</td></tr>
+<tr><td>R-LA01</td><td>Der.</td><td>LÍNEA DE AGUA</td><td>25.85–26.28</td><td>622 / 654 mm</td><td>639 mm</td><td>332.3 m (77 %)</td><td>3</td><td>—</td><td class='mut'>bajo su borde inferior no hay pared observada en el 64 % de su longitud (límite inferior de datos = superficie del agua)</td></tr>
+<tr><td>R-LA02</td><td>Der.</td><td>LÍNEA DE AGUA</td><td>20.33–20.62</td><td>637 / 676 mm</td><td>663 mm</td><td>143.7 m (33 %)</td><td>2</td><td>—</td><td class='mut'>bajo su borde inferior no hay pared observada en el 100 % de su longitud (límite inferior de datos = superficie del agua)</td></tr>
+<tr><td>R-LA03</td><td>Der.</td><td>LÍNEA DE AGUA</td><td>22.35–24.10</td><td>620 / 653 mm</td><td>643 mm</td><td>128.5 m (30 %)</td><td>1</td><td>—</td><td class='mut'>su cota varía a lo largo de Y (pendiente -16.54 mm/m, dispersión p5–p95 1.81 m): sigue el nivel del agua</td></tr>
+<tr><td>R-LA04</td><td>Der.</td><td>LÍNEA DE AGUA</td><td>26.05–26.28</td><td>226 / 578 mm</td><td>243 mm</td><td>40.8 m (9 %)</td><td>35</td><td>—</td><td class='mut'>bajo su borde inferior no hay pared observada en el 53 % de su longitud (límite inferior de datos = superficie del agua)</td></tr>
+<tr><td>R-LA05</td><td>Der.</td><td>LÍNEA DE AGUA</td><td>26.30–26.78</td><td>573 / 582 mm</td><td>589 mm</td><td>12.4 m (3 %)</td><td>1</td><td>—</td><td class='mut'>cota estable sin contraparte en la pared opuesta; relieve 573 mm igual al de los elementos en la línea de agua (634 mm): misma sección, observada a otro nivel del agua</td></tr>
+<tr><td>R-LA06</td><td>Der.</td><td>LÍNEA DE AGUA</td><td>26.78–26.98</td><td>307 / 421 mm</td><td>322 mm</td><td>10.2 m (2 %)</td><td>4</td><td>—</td><td class='mut'>bajo su borde inferior no hay pared observada en el 69 % de su longitud (límite inferior de datos = superficie del agua)</td></tr>
+</table>
+<h3>Anomalías de la defensa fija (para inspección)</h3><p>Tramos donde el frente de la defensa fija <b>sobresale</b> más de 150 mm sobre su relieve típico (posible panel o extremo desplazado, accesorio u objeto adosado) o queda <b>retraído</b> más de 100 mm en al menos 0.5 m (posible desgaste o panel dañado). Lista completa en <a href='../03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS/FENDER_ANOMALIES.csv'>FENDER_ANOMALIES.csv</a>.</p>
+<table><tr><th>Línea</th><th>Pared</th><th>Tipo</th><th>Y (m)</th><th>Estación</th><th>Z</th><th>Relieve extremo</th><th>Δ vs típico</th><th>Longitud</th></tr>
+<tr><td>L-DF01</td><td>Izq.</td><td>sobresale</td><td>212.65–213.00</td><td>0+212.738</td><td>26.94</td><td>831 mm</td><td><b>+435 mm</b></td><td>0.35 m</td></tr>
+<tr><td>L-DF01</td><td>Izq.</td><td>retraído</td><td>429.23–429.88</td><td>0+429.863</td><td>26.94</td><td>28 mm</td><td><b>-368 mm</b></td><td>0.65 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>retraído</td><td>367.73–368.55</td><td>0+368.263</td><td>26.99</td><td>33 mm</td><td><b>-363 mm</b></td><td>0.83 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>retraído</td><td>350.33–350.83</td><td>0+350.588</td><td>27.19</td><td>36 mm</td><td><b>-360 mm</b></td><td>0.50 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>retraído</td><td>186.62–187.30</td><td>0+186.888</td><td>27.19</td><td>37 mm</td><td><b>-358 mm</b></td><td>0.68 m</td></tr>
+<tr><td>L-DF01</td><td>Izq.</td><td>retraído</td><td>208.00–208.60</td><td>0+208.562</td><td>26.96</td><td>38 mm</td><td><b>-357 mm</b></td><td>0.60 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>retraído</td><td>206.75–207.28</td><td>0+206.988</td><td>27.36</td><td>90 mm</td><td><b>-305 mm</b></td><td>0.53 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>retraído</td><td>10.00–10.58</td><td>0+010.013</td><td>26.84</td><td>213 mm</td><td><b>-182 mm</b></td><td>0.58 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>retraído</td><td>10.85–11.53</td><td>0+010.938</td><td>26.81</td><td>217 mm</td><td><b>-179 mm</b></td><td>0.68 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>sobresale</td><td>2.65–2.95</td><td>0+002.663</td><td>26.79</td><td>570 mm</td><td><b>+174 mm</b></td><td>0.30 m</td></tr>
+<tr><td>R-DF01</td><td>Der.</td><td>retraído</td><td>2.20–2.88</td><td>0+002.812</td><td>26.79</td><td>234 mm</td><td><b>-162 mm</b></td><td>0.68 m</td></tr>
+</table>
+<p class='mut'>Se listan las líneas con ≥ 10 m de elemento; otras 24 líneas cortas (fragmentos) están en <a href='../03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS/FENDER_SYSTEM.csv'>FENDER_SYSTEM.csv</a>. Huecos en <a href='../03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS/FENDER_GAPS.csv'>FENDER_GAPS.csv</a>; elementos verticales en <a href='../03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS/VERTICAL_ELEMENTS.csv'>VERTICAL_ELEMENTS.csv</a>; libro <a href='../03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS/FENDER_SYSTEM.xlsx'>FENDER_SYSTEM.xlsx</a>.</p>
+<img src='../05_MAPAS/ELEMENTOS_OMITIDOS_DEFENSAS/FENDER_SYSTEM_LEFT.png' alt='FENDER_LEFT'>
+<img src='../05_MAPAS/ELEMENTOS_OMITIDOS_DEFENSAS/FENDER_SYSTEM_RIGHT.png' alt='FENDER_RIGHT'>
+<h2 class='pb'>7. Desviaciones respecto del plano ideal</h2>
+<p>Área por clase (mediana de cada celda de rejilla; + = hacia el interior). La precisión por punto no permite clasificar individualmente desviaciones menores que la tolerancia local; las clases pequeñas se reportan como áreas (promedio de varios puntos por celda). Solo celdas de CONCRETO: las cubiertas por elementos omitidos quedan NO DATA (la cara no es visible y no se inventa).</p>
+<table><tr><th>Clase (mm)</th><th>Izquierda área m² (%)</th><th>Derecha área m² (%)</th><th>Izquierda puntos (%)</th><th>Derecha puntos (%)</th></tr>
+<tr><td>≤ −100 mm (depresión)</td><td>361.49 (13.2 %)</td><td>302.51 (18.7 %)</td><td>1,462,803 (17.3 %)</td><td>1,109,619 (20.3 %)</td></tr>
+<tr><td>−100 a −50</td><td>114.72 (4.2 %)</td><td>107.32 (6.6 %)</td><td>468,784 (5.5 %)</td><td>388,412 (7.1 %)</td></tr>
+<tr><td>−50 a −25</td><td>36.75 (1.3 %)</td><td>51.00 (3.1 %)</td><td>135,757 (1.6 %)</td><td>197,042 (3.6 %)</td></tr>
+<tr><td>−25 a −10</td><td>75.38 (2.8 %)</td><td>60.58 (3.7 %)</td><td>204,279 (2.4 %)</td><td>238,520 (4.4 %)</td></tr>
+<tr><td>−10 a −5</td><td>63.09 (2.3 %)</td><td>31.66 (2.0 %)</td><td>167,789 (2.0 %)</td><td>113,831 (2.1 %)</td></tr>
+<tr><td>−5 a +5 (≈ ideal)</td><td>241.23 (8.8 %)</td><td>112.48 (6.9 %)</td><td>642,159 (7.6 %)</td><td>374,060 (6.8 %)</td></tr>
+<tr><td>+5 a +10</td><td>196.49 (7.2 %)</td><td>97.36 (6.0 %)</td><td>524,513 (6.2 %)</td><td>306,225 (5.6 %)</td></tr>
+<tr><td>+10 a +25</td><td>814.82 (29.8 %)</td><td>381.28 (23.5 %)</td><td>2,262,943 (26.7 %)</td><td>1,220,460 (22.3 %)</td></tr>
+<tr><td>+25 a +50</td><td>768.98 (28.2 %)</td><td>367.17 (22.6 %)</td><td>2,392,466 (28.2 %)</td><td>1,156,506 (21.1 %)</td></tr>
+<tr><td>+50 a +100</td><td>58.27 (2.1 %)</td><td>107.41 (6.6 %)</td><td>211,247 (2.5 %)</td><td>358,147 (6.5 %)</td></tr>
+<tr><td>+100 a +250</td><td>0.30 (0.0 %)</td><td>2.34 (0.1 %)</td><td>1,323 (0.0 %)</td><td>8,149 (0.1 %)</td></tr>
+<tr><td>+250 a +500</td><td>0.00 (0.0 %)</td><td>0.00 (0.0 %)</td><td>0 (0.0 %)</td><td>0 (0.0 %)</td></tr>
+<tr><td>&gt; +500 mm (invasión)</td><td>0.00 (0.0 %)</td><td>0.00 (0.0 %)</td><td>22 (0.0 %)</td><td>0 (0.0 %)</td></tr>
+</table>
+<img src='../05_MAPAS/DEVIATION_CLASSES.png' alt='DEV_CLASSES'>
+<img src='../05_MAPAS/WALL_LEFT_DEVIATION_MAP.png' alt='DEV_LEFT'>
+<img src='../05_MAPAS/WALL_RIGHT_DEVIATION_MAP.png' alt='DEV_RIGHT'>
+<h2 class='pb'>8. Inventario de protuberancias</h2>
+<p><b>Definición:</b> distancia perpendicular firmada al plano ideal (d &gt; 0 = invasión). <b>Saliente local</b>: puntos con d &gt; tolerancia y relieve (d − base de la pared) &gt; tolerancia; <b>invasión de paramento</b>: tramos donde la propia superficie base está dentro del plano ideal más que la tolerancia. Cada clase de elemento se segmenta por separado; dentro de cada clase dos salientes se separan si el collado entre ellos desciende al menos max(tolerancia, 30 % del menor). Todas las piezas (también las del sistema de defensas) tienen ID, coordenadas e intrusión; la columna <code>Element</code> las distingue. Detalle: <a href='../03_PROTUBERANCIAS/PROTRUSIONS_MASTER.csv'>PROTRUSIONS_MASTER.csv</a> / <a href='../03_PROTUBERANCIAS/PROTRUSIONS_MASTER.xlsx'>.xlsx</a>; cúmulos desconectados: <a href='../03_PROTUBERANCIAS/DETACHED_CLUSTERS.csv'>DETACHED_CLUSTERS.csv</a>.</p>
+<p><b>Solo concreto:</b> la detección se repitió con los puntos de concreto (sin defensas ni elementos adosados) y las protuberancias se numeraron de nuevo (L-P…/R-P… por Y creciente). La columna <code>Full_Inventory_ID</code> da el ID de la misma zona en el inventario completo (con defensas) para trazabilidad.</p>
+<table><tr><th></th><th>Salientes</th><th>Paramento</th><th>HIGH</th><th>MEDIUM</th><th>LOW</th><th>Elementos omitidos (piezas)</th><th>Cúmulos (aparte)</th></tr>
+<tr><td>Izquierda</td><td>6,441</td><td>20</td><td>106</td><td>660</td><td>5,695</td><td>986</td><td>717</td></tr>
+<tr><td>Derecha</td><td>5,209</td><td>19</td><td>189</td><td>676</td><td>4,363</td><td>1,072</td><td>756</td></tr>
+</table>
+<h3>Las 25 mayores protuberancias del concreto — pared izquierda</h3><table><tr><th>ID</th><th>Elemento</th><th>Conf.</th><th>Estación</th><th>Y ini–fin</th><th>Z mín–máx</th><th>Máx. (X, Y, Z)</th><th>Intrusión máx.</th><th>Relieve</th><th>Puntos</th><th>Notas</th></tr>
+<tr><td>L-P1548</td><td>saliente</td><td>HIGH</td><td>0+072.652</td><td>71.03–73.41</td><td>22.61–26.33</td><td>-27.379, 73.071, 24.282</td><td><b>0.121 m</b></td><td>55 mm</td><td>10,196</td><td class='mut'>máximo RAW difiere +585.1 mm (punto aislado excluido por el filtro); colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P1588</td><td>saliente</td><td>HIGH</td><td>0+074.168</td><td>73.55–75.17</td><td>22.95–25.94</td><td>-27.382, 73.879, 24.748</td><td><b>0.118 m</b></td><td>57 mm</td><td>6,837</td><td class='mut'>máximo RAW difiere +593.4 mm (punto aislado excluido por el filtro); colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P1953</td><td>saliente</td><td>HIGH</td><td>0+108.708</td><td>108.65–108.77</td><td>23.37–23.75</td><td>-27.390, 108.728, 23.428</td><td><b>0.110 m</b></td><td>77 mm</td><td>54</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0659</td><td>saliente</td><td>HIGH</td><td>0+028.918</td><td>27.81–29.77</td><td>23.75–25.44</td><td>-27.393, 28.933, 24.584</td><td><b>0.107 m</b></td><td>56 mm</td><td>4,065</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0648</td><td>saliente</td><td>HIGH</td><td>0+028.718</td><td>28.63–28.80</td><td>24.43–24.57</td><td>-27.400, 28.765, 24.457</td><td><b>0.100 m</b></td><td>48 mm</td><td>58</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0641</td><td>saliente</td><td>HIGH</td><td>0+028.576</td><td>28.46–28.69</td><td>24.37–24.57</td><td>-27.400, 28.663, 24.451</td><td><b>0.100 m</b></td><td>48 mm</td><td>93</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0634</td><td>saliente</td><td>HIGH</td><td>0+028.466</td><td>28.25–28.69</td><td>24.33–24.65</td><td>-27.401, 28.519, 24.404</td><td><b>0.099 m</b></td><td>46 mm</td><td>135</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0632</td><td>saliente</td><td>HIGH</td><td>0+028.454</td><td>28.14–28.79</td><td>24.70–25.08</td><td>-27.402, 28.788, 24.773</td><td><b>0.098 m</b></td><td>47 mm</td><td>381</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0640</td><td>saliente</td><td>HIGH</td><td>0+028.564</td><td>28.38–28.72</td><td>24.11–24.37</td><td>-27.402, 28.661, 24.332</td><td><b>0.098 m</b></td><td>46 mm</td><td>113</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0630</td><td>saliente</td><td>MEDIUM</td><td>0+028.438</td><td>28.34–28.52</td><td>24.26–24.37</td><td>-27.405, 28.493, 24.323</td><td><b>0.095 m</b></td><td>42 mm</td><td>27</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0585</td><td>saliente</td><td>MEDIUM</td><td>0+026.904</td><td>26.84–26.96</td><td>24.20–24.40</td><td>-27.406, 26.886, 24.318</td><td><b>0.094 m</b></td><td>43 mm</td><td>20</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0691</td><td>saliente</td><td>HIGH</td><td>0+029.669</td><td>29.52–29.87</td><td>24.03–24.50</td><td>-27.407, 29.572, 24.458</td><td><b>0.093 m</b></td><td>46 mm</td><td>115</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0611</td><td>saliente</td><td>MEDIUM</td><td>0+027.566</td><td>27.43–27.71</td><td>24.28–24.99</td><td>-27.409, 27.576, 24.753</td><td><b>0.091 m</b></td><td>40 mm</td><td>202</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P5516</td><td>saliente</td><td>HIGH</td><td>0+370.598</td><td>369.11–371.67</td><td>21.91–23.45</td><td>-27.410, 370.499, 22.404</td><td><b>0.090 m</b></td><td>50 mm</td><td>3,919</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0661</td><td>saliente</td><td>LOW</td><td>0+029.025</td><td>29.01–29.05</td><td>24.13–24.19</td><td>-27.410, 29.042, 24.194</td><td><b>0.090 m</b></td><td>41 mm</td><td>6</td><td class='mut'></td></tr>
+<tr><td>L-P0628</td><td>saliente</td><td>MEDIUM</td><td>0+028.342</td><td>28.28–28.40</td><td>24.03–24.17</td><td>-27.410, 28.384, 24.080</td><td><b>0.090 m</b></td><td>38 mm</td><td>21</td><td class='mut'></td></tr>
+<tr><td>L-P1952</td><td>saliente</td><td>LOW</td><td>0+108.675</td><td>108.67–108.70</td><td>23.76–23.81</td><td>-27.410, 108.673, 23.756</td><td><b>0.090 m</b></td><td>57 mm</td><td>5</td><td class='mut'></td></tr>
+<tr><td>L-P4338</td><td>saliente</td><td>LOW</td><td>0+287.968</td><td>287.95–288.00</td><td>27.34–27.42</td><td>-27.411, 287.948, 27.341</td><td><b>0.089 m</b></td><td>47 mm</td><td>5</td><td class='mut'></td></tr>
+<tr><td>L-P0621</td><td>saliente</td><td>LOW</td><td>0+028.100</td><td>28.09–28.12</td><td>24.18–24.22</td><td>-27.411, 28.115, 24.184</td><td><b>0.089 m</b></td><td>38 mm</td><td>5</td><td class='mut'></td></tr>
+<tr><td>L-P0619</td><td>saliente</td><td>MEDIUM</td><td>0+028.047</td><td>27.88–28.31</td><td>23.83–24.30</td><td>-27.411, 28.114, 24.065</td><td><b>0.089 m</b></td><td>37 mm</td><td>114</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0706</td><td>saliente</td><td>MEDIUM</td><td>0+029.937</td><td>29.60–30.40</td><td>24.31–25.07</td><td>-27.412, 29.708, 24.622</td><td><b>0.088 m</b></td><td>44 mm</td><td>575</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P4634</td><td>saliente</td><td>MEDIUM</td><td>0+316.855</td><td>315.90–318.05</td><td>22.48–26.52</td><td>-27.412, 316.714, 24.507</td><td><b>0.088 m</b></td><td>44 mm</td><td>4,874</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0824</td><td>saliente</td><td>MEDIUM</td><td>0+036.713</td><td>36.63–36.77</td><td>25.98–26.12</td><td>-27.412, 36.732, 26.069</td><td><b>0.088 m</b></td><td>47 mm</td><td>26</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P4390</td><td>saliente</td><td>LOW</td><td>0+290.583</td><td>290.57–290.62</td><td>27.30–27.40</td><td>-27.413, 290.597, 27.344</td><td><b>0.087 m</b></td><td>46 mm</td><td>6</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>L-P0672</td><td>saliente</td><td>MEDIUM</td><td>0+029.389</td><td>29.23–29.49</td><td>23.97–24.17</td><td>-27.413, 29.305, 24.090</td><td><b>0.087 m</b></td><td>40 mm</td><td>53</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+</table>
+<h3>Las 25 mayores protuberancias del concreto — pared derecha</h3><table><tr><th>ID</th><th>Elemento</th><th>Conf.</th><th>Estación</th><th>Y ini–fin</th><th>Z mín–máx</th><th>Máx. (X, Y, Z)</th><th>Intrusión máx.</th><th>Relieve</th><th>Puntos</th><th>Notas</th></tr>
+<tr><td>R-P2083</td><td>saliente</td><td>HIGH</td><td>0+114.500</td><td>113.63–115.43</td><td>23.44–25.40</td><td>27.374, 114.694, 24.895</td><td><b>0.126 m</b></td><td>39 mm</td><td>3,297</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2082</td><td>saliente</td><td>MEDIUM</td><td>0+114.435</td><td>113.53–115.29</td><td>25.09–26.20</td><td>27.375, 114.442, 25.996</td><td><b>0.125 m</b></td><td>46 mm</td><td>2,545</td><td class='mut'>máximo RAW difiere +548.4 mm (punto aislado excluido por el filtro); colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2085</td><td>saliente</td><td>HIGH</td><td>0+114.691</td><td>114.54–114.82</td><td>25.18–25.70</td><td>27.375, 114.732, 25.699</td><td><b>0.125 m</b></td><td>40 mm</td><td>185</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2074</td><td>saliente</td><td>MEDIUM</td><td>0+113.849</td><td>112.84–114.69</td><td>26.35–26.94</td><td>27.378, 114.337, 26.643</td><td><b>0.122 m</b></td><td>51 mm</td><td>2,109</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2092</td><td>saliente</td><td>MEDIUM</td><td>0+115.045</td><td>114.82–115.60</td><td>23.64–24.40</td><td>27.380, 114.839, 24.319</td><td><b>0.120 m</b></td><td>35 mm</td><td>321</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2093</td><td>saliente</td><td>MEDIUM</td><td>0+115.074</td><td>114.43–115.87</td><td>26.36–26.92</td><td>27.381, 114.458, 26.357</td><td><b>0.119 m</b></td><td>50 mm</td><td>1,230</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2077</td><td>saliente</td><td>LOW</td><td>0+114.100</td><td>114.09–114.12</td><td>26.45–26.49</td><td>27.382, 114.108, 26.450</td><td><b>0.118 m</b></td><td>40 mm</td><td>6</td><td class='mut'></td></tr>
+<tr><td>R-P2040</td><td>paramento</td><td>HIGH</td><td>0+113.192</td><td>106.30–119.57</td><td>20.50–27.60</td><td>27.384, 113.313, 25.378</td><td><b>0.116 m</b></td><td>32 mm</td><td>69,724</td><td class='mut'>máximo RAW difiere +286.1 mm (punto aislado excluido por el filtro); colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2062</td><td>saliente</td><td>MEDIUM</td><td>0+113.535</td><td>113.38–113.67</td><td>25.72–26.19</td><td>27.384, 113.482, 26.006</td><td><b>0.116 m</b></td><td>35 mm</td><td>143</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2076</td><td>saliente</td><td>LOW</td><td>0+113.881</td><td>113.87–113.89</td><td>25.10–25.18</td><td>27.384, 113.894, 25.145</td><td><b>0.116 m</b></td><td>26 mm</td><td>6</td><td class='mut'></td></tr>
+<tr><td>R-P2042</td><td>saliente</td><td>HIGH</td><td>0+113.224</td><td>113.06–113.40</td><td>26.50–26.82</td><td>27.384, 113.347, 26.690</td><td><b>0.116 m</b></td><td>50 mm</td><td>160</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2052</td><td>saliente</td><td>MEDIUM</td><td>0+113.415</td><td>113.28–113.54</td><td>25.33–25.81</td><td>27.384, 113.449, 25.570</td><td><b>0.116 m</b></td><td>29 mm</td><td>46</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P1982</td><td>saliente</td><td>MEDIUM</td><td>0+109.877</td><td>108.79–110.77</td><td>24.56–26.07</td><td>27.385, 109.918, 24.836</td><td><b>0.115 m</b></td><td>35 mm</td><td>3,388</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2047</td><td>saliente</td><td>LOW</td><td>0+113.306</td><td>113.28–113.35</td><td>25.26–25.33</td><td>27.386, 113.312, 25.259</td><td><b>0.114 m</b></td><td>26 mm</td><td>4</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2078</td><td>saliente</td><td>MEDIUM</td><td>0+114.206</td><td>114.11–114.33</td><td>23.65–23.96</td><td>27.386, 114.269, 23.753</td><td><b>0.114 m</b></td><td>34 mm</td><td>32</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2101</td><td>saliente</td><td>HIGH</td><td>0+115.277</td><td>115.08–115.53</td><td>25.36–25.96</td><td>27.387, 115.299, 25.547</td><td><b>0.113 m</b></td><td>42 mm</td><td>305</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2073</td><td>saliente</td><td>MEDIUM</td><td>0+113.758</td><td>113.70–113.81</td><td>25.03–25.27</td><td>27.387, 113.755, 25.113</td><td><b>0.113 m</b></td><td>24 mm</td><td>19</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2049</td><td>saliente</td><td>LOW</td><td>0+113.312</td><td>113.29–113.34</td><td>24.78–24.90</td><td>27.387, 113.304, 24.900</td><td><b>0.113 m</b></td><td>27 mm</td><td>4</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2068</td><td>saliente</td><td>MEDIUM</td><td>0+113.600</td><td>113.54–113.63</td><td>24.64–24.80</td><td>27.387, 113.594, 24.722</td><td><b>0.113 m</b></td><td>25 mm</td><td>12</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2097</td><td>saliente</td><td>LOW</td><td>0+115.142</td><td>115.11–115.19</td><td>24.14–24.21</td><td>27.388, 115.144, 24.136</td><td><b>0.112 m</b></td><td>30 mm</td><td>6</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2048</td><td>saliente</td><td>MEDIUM</td><td>0+113.308</td><td>113.19–113.40</td><td>25.83–26.11</td><td>27.388, 113.335, 26.093</td><td><b>0.112 m</b></td><td>32 mm</td><td>60</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2065</td><td>saliente</td><td>LOW</td><td>0+113.593</td><td>113.55–113.64</td><td>24.25–24.32</td><td>27.389, 113.553, 24.325</td><td><b>0.111 m</b></td><td>26 mm</td><td>6</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2105</td><td>saliente</td><td>LOW</td><td>0+115.300</td><td>115.28–115.32</td><td>26.06–26.11</td><td>27.389, 115.300, 26.072</td><td><b>0.111 m</b></td><td>47 mm</td><td>6</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2070</td><td>saliente</td><td>LOW</td><td>0+113.611</td><td>113.57–113.65</td><td>25.03–25.30</td><td>27.389, 113.610, 25.201</td><td><b>0.111 m</b></td><td>21 mm</td><td>15</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+<tr><td>R-P2066</td><td>saliente</td><td>LOW</td><td>0+113.597</td><td>113.53–113.66</td><td>24.84–24.97</td><td>27.390, 113.584, 24.883</td><td><b>0.110 m</b></td><td>21 mm</td><td>9</td><td class='mut'>colinda con NO DATA: extensión/altura pueden estar truncadas</td></tr>
+</table>
+<img src='../05_MAPAS/LEFT_WALL_PROTRUSIONS.png' alt='PROT_LEFT'>
+<img src='../05_MAPAS/RIGHT_WALL_PROTRUSIONS.png' alt='PROT_RIGHT'>
+<h2 class='pb'>9. Luz libre entre paredes</h2>
+<p>W(Y,Z) = X<sub>der</sub>(Y,Z) − X<sub>izq</sub>(Y,Z) = 55 − d<sub>izq,máx</sub> − d<sub>der,máx</sub>, celda a celda (2.5 cm) con el punto medido más intrusivo de cada pared en la misma Y y Z; sin datos en una pared = NO DATA. En este análisis <b>solo intervienen las caras de concreto</b> (defensas y elementos adosados omitidos):</p>
+<table><tr><th>Variante</th><th>W mínimo</th><th>Estación / Y / Z</th><th>Responsables (izq. · der.)</th><th>Reducción vs 55 m</th></tr>
+<tr><td>Entre paramentos de concreto — mínimo enfrentado (misma Y y Z)</td><td><b>54.812 m</b></td><td>0+114.288 / 114.288 / 24.763</td><td>L-P2080 [SALIENTE] 68.8 mm · R-P2083 [SALIENTE] 118.8 mm</td><td>187.6 mm</td></tr>
+<tr><td>Entre superficies base de los paramentos (cara de concreto modelada a escala ≥ 1 m; no depende de la clasificación de elementos)</td><td><b>54.877 m</b></td><td>0+114.488 / 114.488 / 25.338</td><td>base izq. 32.6 mm · base der. 90.7 mm</td><td>123.3 mm (mediana del ancho 54.972 m)</td></tr>
+</table>
+<table><tr><th>Control</th><th>Valor</th></tr>
+<tr><td>X pared izquierda / derecha en el mínimo enfrentado</td><td>-27.431 / 27.381 m</td></tr>
+<tr><td>Validación RAW local (5×5 celdas)</td><td>54.812 m</td></tr>
+<tr><td>Mínimo RAW global (incluye cúmulos/aislados)</td><td>52.598 m en 0+005.562 — izq.: superficie continua; der.: cúmulo desconectado R-C0011</td></tr>
+<tr><td>Envolvente complementaria (todo el tramo)</td><td>54.758 m a Z 24.89</td></tr>
+<tr><td>Incertidumbre adicional por registro (σ amarre)</td><td>sin corrección de registro</td></tr>
+</table>
+<h3>BARRIDO COMPLETO: toda la recámara como un solo bloque</h3><p>Además del mínimo enfrentado (misma Y y Z), se calcula la <b>luz de barrido</b> de todo el bloque: para cada franja de cota Z, la envolvente de cada pared es el punto medido más intrusivo a <b>cualquier Y</b> del tramo completo, y W<sub>barrido</sub>(Z) = 55 − máx<sub>Y</sub> d<sub>izq</sub>(Z) − máx<sub>Y</sub> d<sub>der</sub>(Z). Es el ancho que limita a un cuerpo rígido que recorre toda la recámara a esa cota; los máximos de cada pared pueden estar en Y distintas (se indican). Detalle por cota en <a href='../04_CLEARANCE/BARRIDO_POR_COTA.csv'>BARRIDO_POR_COTA.csv</a>; fila del bloque en <a href='../04_CLEARANCE/CLEARANCE_BARRIDO_COMPLETO.csv'>CLEARANCE_BARRIDO_COMPLETO.csv</a>.</p>
+<table><tr><th>Variante</th><th>Luz de barrido mínima</th><th>Cota Z</th><th>Máximo izquierdo (ID, elemento, d, Y)</th><th>Máximo derecho (ID, elemento, d, Y)</th><th>Mínimo enfrentado del bloque</th><th>Ancho medio</th></tr>
+<tr><td>Entre paramentos de concreto (sin defensas)</td><td><b>54.758 m</b> (241.6 mm)</td><td>24.888</td><td>L-P1548 [SALIENTE] 115.2 mm · Y 73.349 (0+073.349)</td><td>R-P2083 [SALIENTE] 126.4 mm · Y 114.694 (0+114.694)</td><td>54.812 (Z 24.76, Y 114.29)</td><td>55.099</td></tr>
+</table>
+<div class='box warn'><b>Interpretación del mínimo.</b> Los máximos que definen la luz de barrido son abultamientos AMPLIOS y suaves de la cara: L-P1548 (izq., Y 71.0–73.4 m, área 3.6 m², relieve mediano 27 mm, intrusión máx. 121 mm); R-P2083 (der., intrusión máx. 126 mm, relieve local 39 mm) sobre la zona de invasión del paramento R-P2040 (Y 106.3–119.6 m: la cara completa está adelantada). Pueden ser deformación real del paramento o un desajuste local de registro entre escaneos (la nube fusionada tiene desalineaciones residuales de algunos milímetros a centímetros); verificar en campo o con el registro de estaciones. {{verificación de abultamientos del paramento · Topografía/Ingeniería ACP}}</div>
+<table><tr><th>Control del barrido</th><th>Valor</th></tr><tr><td>Sensibilidad al desfase vertical entre cadenas (pared derecha desplazada -114 mm en Z)</td><td>luz de barrido entre paramentos 54.761 m a Z 24.738 m</td></tr><tr><td>Luz de barrido con la nube RAW (incluye aislados y cúmulos)</td><td>51.907 m a Z 20.338 m</td></tr></table>
+<h3>Protuberancias que definen la envolvente de barrido — pared izquierda (53; 15 mayores)</h3><table><tr><th>ID</th><th>Elemento</th><th>Intrusión en la envolvente</th><th>Y del máximo</th><th>Estación</th><th>Z</th><th>Franjas de cota que define</th></tr>
+<tr><td>L-P1548</td><td>saliente</td><td><b>0.121 m</b></td><td>73.071</td><td>0+073.071</td><td>24.282</td><td>65</td></tr>
+<tr><td>L-P1588</td><td>saliente</td><td><b>0.118 m</b></td><td>73.879</td><td>0+073.879</td><td>24.748</td><td>41</td></tr>
+<tr><td>L-P1953</td><td>saliente</td><td><b>0.110 m</b></td><td>108.728</td><td>0+108.728</td><td>23.428</td><td>4</td></tr>
+<tr><td>L-P5516</td><td>saliente</td><td><b>0.090 m</b></td><td>370.499</td><td>0+370.499</td><td>22.404</td><td>41</td></tr>
+<tr><td>L-P4338</td><td>saliente</td><td><b>0.089 m</b></td><td>287.948</td><td>0+287.948</td><td>27.341</td><td>1</td></tr>
+<tr><td>L-P0824</td><td>saliente</td><td><b>0.088 m</b></td><td>36.732</td><td>0+036.732</td><td>26.069</td><td>3</td></tr>
+<tr><td>L-P1575</td><td>saliente</td><td><b>0.086 m</b></td><td>73.382</td><td>0+073.382</td><td>26.047</td><td>1</td></tr>
+<tr><td>L-P4393</td><td>saliente</td><td><b>0.086 m</b></td><td>291.883</td><td>0+291.883</td><td>27.378</td><td>1</td></tr>
+<tr><td>L-P1807</td><td>saliente</td><td><b>0.084 m</b></td><td>96.735</td><td>0+096.735</td><td>27.290</td><td>4</td></tr>
+<tr><td>L-P4427</td><td>paramento</td><td><b>0.084 m</b></td><td>291.826</td><td>0+291.826</td><td>27.319</td><td>9</td></tr>
+<tr><td>L-P1817</td><td>saliente</td><td><b>0.083 m</b></td><td>97.632</td><td>0+097.632</td><td>27.353</td><td>1</td></tr>
+<tr><td>L-P1803</td><td>saliente</td><td><b>0.083 m</b></td><td>96.330</td><td>0+096.330</td><td>27.432</td><td>1</td></tr>
+<tr><td>L-P0500</td><td>paramento</td><td><b>0.080 m</b></td><td>28.123</td><td>0+028.123</td><td>25.926</td><td>5</td></tr>
+<tr><td>L-P4312</td><td>saliente</td><td><b>0.080 m</b></td><td>284.368</td><td>0+284.368</td><td>26.568</td><td>1</td></tr>
+<tr><td>L-P4556</td><td>saliente</td><td><b>0.079 m</b></td><td>310.617</td><td>0+310.617</td><td>21.137</td><td>26</td></tr>
+</table>
+<h3>Protuberancias que definen la envolvente de barrido — pared derecha (43; 15 mayores)</h3><table><tr><th>ID</th><th>Elemento</th><th>Intrusión en la envolvente</th><th>Y del máximo</th><th>Estación</th><th>Z</th><th>Franjas de cota que define</th></tr>
+<tr><td>R-P2083</td><td>saliente</td><td><b>0.126 m</b></td><td>114.694</td><td>0+114.694</td><td>24.895</td><td>66</td></tr>
+<tr><td>R-P2082</td><td>saliente</td><td><b>0.125 m</b></td><td>114.442</td><td>0+114.442</td><td>25.996</td><td>25</td></tr>
+<tr><td>R-P2085</td><td>saliente</td><td><b>0.125 m</b></td><td>114.732</td><td>0+114.732</td><td>25.699</td><td>8</td></tr>
+<tr><td>R-P2074</td><td>saliente</td><td><b>0.122 m</b></td><td>114.337</td><td>0+114.337</td><td>26.643</td><td>16</td></tr>
+<tr><td>R-P2092</td><td>saliente</td><td><b>0.120 m</b></td><td>114.839</td><td>0+114.839</td><td>24.319</td><td>6</td></tr>
+<tr><td>R-P2093</td><td>saliente</td><td><b>0.119 m</b></td><td>114.458</td><td>0+114.458</td><td>26.357</td><td>6</td></tr>
+<tr><td>R-P2077</td><td>saliente</td><td><b>0.118 m</b></td><td>114.108</td><td>0+114.108</td><td>26.450</td><td>1</td></tr>
+<tr><td>R-P2042</td><td>saliente</td><td><b>0.116 m</b></td><td>113.347</td><td>0+113.347</td><td>26.690</td><td>1</td></tr>
+<tr><td>R-P2052</td><td>saliente</td><td><b>0.116 m</b></td><td>113.449</td><td>0+113.449</td><td>25.570</td><td>1</td></tr>
+<tr><td>R-P2078</td><td>saliente</td><td><b>0.114 m</b></td><td>114.269</td><td>0+114.269</td><td>23.753</td><td>1</td></tr>
+<tr><td>R-P0464</td><td>saliente</td><td><b>0.105 m</b></td><td>17.885</td><td>0+017.885</td><td>27.441</td><td>10</td></tr>
+<tr><td>R-P4344</td><td>saliente</td><td><b>0.104 m</b></td><td>255.127</td><td>0+255.127</td><td>27.386</td><td>1</td></tr>
+<tr><td>R-P1958</td><td>saliente</td><td><b>0.102 m</b></td><td>109.966</td><td>0+109.966</td><td>26.342</td><td>1</td></tr>
+<tr><td>R-P1494</td><td>saliente</td><td><b>0.101 m</b></td><td>75.835</td><td>0+075.835</td><td>21.951</td><td>38</td></tr>
+<tr><td>R-P2088</td><td>saliente</td><td><b>0.099 m</b></td><td>114.694</td><td>0+114.694</td><td>23.276</td><td>12</td></tr>
+</table>
+<img src='../04_CLEARANCE/CLEARANCE_BARRIDO.png' alt='Ancho por tramos o barrido'><img src='../04_CLEARANCE/CLEARANCE_MAP_W.png' alt='Mapa de ancho'>
+<h3>Tabla del bloque completo (un solo tramo: toda la recámara)</h3><table><tr><th>Tramo</th><th>Estaciones</th><th>W prom.</th><th>W mín. entre paramentos</th><th>Y / Z del mínimo</th><th>Izq. (ID, elemento, d)</th><th>Der. (ID, elemento, d)</th><th>Cobertura</th><th>Estado</th><th>Sección crítica</th></tr>
+<tr><td>S001</td><td>0+000–0+432.009</td><td>55.099</td><td><b>54.812</b></td><td>114.29 / 24.76</td><td>L-P2080 saliente 0.069</td><td>R-P2083 saliente 0.119</td><td>48.5 %</td><td>LOW CONFIDENCE</td><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.288m.png'>SECTION_CRITICAL_114.288m.png</a></td></tr>
+</table>
+<h2 class='pb'>10. Sección de barrido completo y secciones críticas</h2>
+<p>Por solicitud, en lugar de secciones cada 5 m se entrega <b>una sección de barrido completo</b>: todos los puntos de CONCRETO filtrados del tramo (0+000 al final) proyectados sobre el plano X–Z, con la envolvente real de cada pared (punto más intrusivo a cualquier Y por franja de cota), la cara típica, los planos ideales, el plano central, la cota de 55.000 m, la luz de barrido mínima y el mínimo enfrentado. Cada protuberancia rotulada indica su Y. Las versiones ampliadas por pared rotulan todas las protuberancias que definen la envolvente. Se conservan las secciones críticas (ventana ±0.10 m) en las Y exactas de los máximos y mínimos. Carpeta <code>02_SECCION_BARRIDO_COMPLETO</code>; índice en <code>SECTIONS_INDEX.csv</code>.</p>
+<img src='../02_SECCION_BARRIDO_COMPLETO/SECTION_BARRIDO_COMPLETO.png' alt='Sección de barrido completo'>
+<p><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_BARRIDO_COMPLETO_ZOOM_IZQUIERDA.png'>SECTION_BARRIDO_COMPLETO_ZOOM_IZQUIERDA.png</a></p>
+<p><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_BARRIDO_COMPLETO_ZOOM_DERECHA.png'>SECTION_BARRIDO_COMPLETO_ZOOM_DERECHA.png</a></p>
+<img src='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.288m.png' alt='Sección del mínimo global'>
+<table><tr><th>Archivo</th><th>Tipo</th><th>Estación</th><th>Pts izq./der.</th><th>Protuberancias izq./der.</th><th>W mín sección</th><th>Motivo / estado</th></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_BARRIDO_COMPLETO.png'>SECTION_BARRIDO_COMPLETO.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_BARRIDO_COMPLETO_ZOOM_IZQUIERDA.png'>ampliada</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_BARRIDO_COMPLETO_ZOOM_DERECHA.png'>ampliada</a></td><td>BARRIDO</td><td>0+000 a 0+432.009</td><td>8,474,085 / 5,470,971</td><td>53 / 43</td><td>54.758</td><td class='mut'>toda la recámara como un solo bloque (proyección de todos los puntos)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_5.562m.png'>SECTION_CRITICAL_5.562m.png</a></td><td>CRÍTICA</td><td>0+005.562</td><td>5,905 / 10,106</td><td>2 / 12</td><td>54.907</td><td class='mut'>mínimo con nube RAW (validación)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.519m.png'>SECTION_CRITICAL_28.519m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.519m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+028.519</td><td>5,941 / 6,135</td><td>19 / 10</td><td>54.883</td><td class='mut'>máximo de L-P0634 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.663m.png'>SECTION_CRITICAL_28.663m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.663m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+028.663</td><td>6,010 / 6,248</td><td>20 / 24</td><td>54.880</td><td class='mut'>máximo de L-P0641 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.765m.png'>SECTION_CRITICAL_28.765m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.765m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+028.765</td><td>5,956 / 6,139</td><td>20 / 27</td><td>54.876</td><td class='mut'>máximo de L-P0648 (saliente); máximo de L-P0632 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.933m.png'>SECTION_CRITICAL_28.933m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_28.933m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+028.933</td><td>5,908 / 6,170</td><td>13 / 24</td><td>54.873</td><td class='mut'>máximo de L-P0659 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_73.071m.png'>SECTION_CRITICAL_73.071m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_73.071m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+073.071</td><td>4,886 / 4,740</td><td>13 / 13</td><td>54.855</td><td class='mut'>MÁXIMA INTRUSIÓN PARED IZQUIERDA (L-P1548); MÁXIMA INTRUSIÓN SALIENTE pared izquierda (L-P1548); máximo de L-P1548 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_73.349m.png'>SECTION_CRITICAL_73.349m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_73.349m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+073.349</td><td>3,828 / 4,111</td><td>13 / 14</td><td>54.849</td><td class='mut'>MÁXIMO QUE DEFINE LA LUZ DE BARRIDO MÍNIMA (entre paramentos de concreto, pared izquierda)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_73.879m.png'>SECTION_CRITICAL_73.879m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_73.879m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+073.879</td><td>4,700 / 4,564</td><td>5 / 30</td><td>54.855</td><td class='mut'>máximo de L-P1588 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_108.728m.png'>SECTION_CRITICAL_108.728m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_108.728m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+108.728</td><td>5,384 / 6,706</td><td>16 / 10</td><td>54.862</td><td class='mut'>máximo de L-P1953 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_113.313m.png'>SECTION_CRITICAL_113.313m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_113.313m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+113.313</td><td>5,363 / 3,522</td><td>10 / 20</td><td>54.835</td><td class='mut'>MÁXIMA INTRUSIÓN PARAMENTO pared derecha (R-P2040); máximo de R-P2040 (paramento)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_113.482m.png'>SECTION_CRITICAL_113.482m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_113.482m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+113.482</td><td>5,390 / 3,503</td><td>10 / 26</td><td>54.830</td><td class='mut'>máximo de R-P2062 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.288m.png'>SECTION_CRITICAL_114.288m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.288m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+114.288</td><td>5,201 / 3,337</td><td>14 / 8</td><td>54.812</td><td class='mut'>MÍNIMO GLOBAL DE ANCHO (entre paramentos de concreto); máximo de R-P2074 (saliente); mínimo del tramo S001</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.442m.png'>SECTION_CRITICAL_114.442m.png</a></td><td>CRÍTICA</td><td>0+114.442</td><td>5,189 / 3,313</td><td>10 / 8</td><td>54.817</td><td class='mut'>máximo de R-P2082 (saliente); máximo de R-P2093 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.694m.png'>SECTION_CRITICAL_114.694m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.694m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+114.694</td><td>5,440 / 3,141</td><td>15 / 9</td><td>54.818</td><td class='mut'>MÁXIMO QUE DEFINE LA LUZ DE BARRIDO MÍNIMA (entre paramentos de concreto, pared derecha); MÁXIMA INTRUSIÓN PARED DERECHA (R-P2083); MÁXIMA INTRUSIÓN SALIENTE pared derecha (R-P2083); máximo de R-P2083 (saliente); máximo de R-P2085 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.839m.png'>SECTION_CRITICAL_114.839m.png</a> · <a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_114.839m_ZOOM.png'>ampliada</a></td><td>CRÍTICA</td><td>0+114.839</td><td>5,323 / 3,253</td><td>12 / 14</td><td>54.821</td><td class='mut'>máximo de R-P2092 (saliente)</td></tr>
+<tr><td><a href='../02_SECCION_BARRIDO_COMPLETO/SECTION_CRITICAL_291.826m.png'>SECTION_CRITICAL_291.826m.png</a></td><td>CRÍTICA</td><td>0+291.826</td><td>4,443 / 1,176</td><td>8 / 2</td><td>54.915</td><td class='mut'>MÁXIMA INTRUSIÓN PARAMENTO pared izquierda (L-P4427)</td></tr>
+</table>
+<h2 class='pb'>11. Modelos 3D y visor</h2><table><tr><th>Archivo</th><th>Contenido</th><th>Tamaño</th></tr>
+<tr><td><a href='../06_MODELOS_3D/wall_left_real.stl'>wall_left_real.stl</a></td><td>Superficie REAL reconstruida (celda 2 cm, sin suavizado; huecos = NO DATA)</td><td>349.4 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/wall_right_real.stl'>wall_right_real.stl</a></td><td>Superficie REAL reconstruida (celda 2 cm, sin suavizado; huecos = NO DATA)</td><td>206.7 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_real.stl'>chamber_real.stl</a></td><td>Ambas paredes reales (geometría)</td><td>556.2 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/ideal_chamber_55m.stl'>ideal_chamber_55m.stl</a></td><td>Paredes ideales X = ±27.500 m y plano central X = 0 (separación exacta 55.000 m; Z 19.86–28.84 m)</td><td>25.3 KB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_comparison.glb'>chamber_comparison.glb</a></td><td>Comparativo real (color = desviación) vs ideal (semitransparente); 5168 nodos con nombre (ID de protuberancias)</td><td>84.9 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_comparison.ply'>chamber_comparison.ply</a></td><td>Comparativo en una malla con color RGBA por vértice</td><td>84.2 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_comparison.obj'>chamber_comparison.obj</a></td><td>Comparativo OBJ (con chamber_comparison.mtl): grupos por objeto/ID, materiales y color por vértice</td><td>194.5 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_comparison.mtl'>chamber_comparison.mtl</a></td><td>Materiales del OBJ comparativo</td><td>642.0 B</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_relief_EXAGERACION_VISUAL_x5.glb'>chamber_relief_EXAGERACION_VISUAL_x5.glb</a></td><td>Relieve AMPLIFICADO ×5 — EXAGERACIÓN VISUAL, no usar para medir</td><td>84.9 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_relief_EXAGERACION_VISUAL_x10.glb'>chamber_relief_EXAGERACION_VISUAL_x10.glb</a></td><td>Relieve AMPLIFICADO ×10 — EXAGERACIÓN VISUAL, no usar para medir</td><td>84.9 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/chamber_3D_viewer.html'>chamber_3D_viewer.html</a></td><td>Visor 3D interactivo autocontenido (sin conexión)</td><td>42.8 MB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/VALIDATION_3D_GLOBAL_MIN.png'>VALIDATION_3D_GLOBAL_MIN.png</a></td><td>Validación visual: nube RAW + malla + plano ideal</td><td>922.7 KB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/VALIDATION_3D_MAX_LEFT.png'>VALIDATION_3D_MAX_LEFT.png</a></td><td>Validación visual: nube RAW + malla + plano ideal</td><td>478.1 KB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/VALIDATION_3D_MAX_RIGHT.png'>VALIDATION_3D_MAX_RIGHT.png</a></td><td>Validación visual: nube RAW + malla + plano ideal</td><td>439.9 KB</td></tr>
+<tr><td><a href='../06_MODELOS_3D/VALIDATION_3D_OVERVIEW.png'>VALIDATION_3D_OVERVIEW.png</a></td><td>Validación visual: nube RAW + malla + plano ideal</td><td>100.2 KB</td></tr>
+</table>
+<img src='../06_MODELOS_3D/VALIDATION_3D_GLOBAL_MIN.png' alt='VAL3D_MIN'>
+<img src='../06_MODELOS_3D/VALIDATION_3D_OVERVIEW.png' alt='VAL3D_OVERVIEW'>
+<h2 class='pb'>12. Control de calidad y verificación de archivos</h2><table><tr><th>Verificación</th><th>Estado</th><th>Detalle</th></tr>
+<tr><td>Separación de planos ideales = 55.000 m (verificada en coordenadas originales)</td><td class='st-OK'>OK</td><td>55.000000 m</td></tr>
+<tr><td>Normal de la pared izquierda (inclinación respecto de la vertical)</td><td class='st-OK'>OK</td><td>0.0041°; σ robusta del plano 16.0 mm</td></tr>
+<tr><td>Normal de la pared derecha (inclinación respecto de la vertical)</td><td class='st-OK'>OK</td><td>0.0058°; σ robusta del plano 19.3 mm</td></tr>
+<tr><td>Paralelismo entre planos de pared (en planta)</td><td class='st-OK'>OK</td><td>0.00018° (sin corrección de registro)</td></tr>
+<tr><td>Consistencia del registro entre márgenes en planta (amarre por arista de coronación)</td><td class='st-AVISO'>AVISO</td><td>INCONSISTENCIA LOCAL NO CORROBORADA: |D| máx = 0.090 m; corroboración cara a cara: discrepancia 73 mm (límite 30 mm); sin corrección</td></tr>
+<tr><td>Consistencia VERTICAL entre cadenas de estaciones (diagnóstico)</td><td class='st-AVISO'>AVISO</td><td>DESFASE VERTICAL ENTRE CADENAS: δz arista +114 ± 1 mm; δz plataformas +99 mm; δz defensas fijas +97 mm; datum no modificado (efecto en W despreciable: caras casi verticales)</td></tr>
+<tr><td>Sistema de defensas identificado — pared izquierda</td><td class='st-OK'>OK</td><td>L-DF01 Z 26.80–27.25 m, relieve 396 mm, 96 % del tramo, huecos ≥ 0.5 m: 0; líneas en la línea de agua: 5; elementos verticales: 54</td></tr>
+<tr><td>Sistema de defensas identificado — pared derecha</td><td class='st-OK'>OK</td><td>R-DF01 Z 26.88–27.35 m, relieve 396 mm, 74 % del tramo, huecos ≥ 0.5 m: 2; líneas en la línea de agua: 6; elementos verticales: 53</td></tr>
+<tr><td>Plano de la cara izquierda ajustado sin las defensas (zonas de cara lisa)</td><td class='st-OK'>OK</td><td>zonas usadas: Z 20.50–26.80, Z 27.20–27.50; ninguna se superpone con la banda de la defensa fija</td></tr>
+<tr><td>Plano de la cara derecha ajustado sin las defensas (zonas de cara lisa)</td><td class='st-OK'>OK</td><td>zonas usadas: Z 20.55–25.90, Z 26.10–26.90, Z 27.30–27.60; ninguna se superpone con la banda de la defensa fija</td></tr>
+<tr><td>Cantidad de puntos por sección (≥ 200 por pared)</td><td class='st-OK'>OK</td><td>1 de 1 secciones cumplen (sección de barrido: izq. 8,474,085 / der. 5,470,971 puntos)</td></tr>
+<tr><td>Cantidad de puntos por sección crítica (≥ 200 por pared)</td><td class='st-OK'>OK</td><td>16 de 16 cumplen</td></tr>
+<tr><td>Zonas sin información — pared izquierda</td><td class='st-AVISO'>AVISO</td><td>celdas con datos 4,370,419; columnas Y sin datos 0.3 %; datos solo entre Z 19.86 y 28.84 m (bajo el agua: NO DATA)</td></tr>
+<tr><td>Densidad — pared izquierda</td><td class='st-OK'>OK</td><td>espaciado vecino p50 11.4 mm, p90 20.4 mm</td></tr>
+<tr><td>Outliers — pared izquierda</td><td class='st-OK'>OK</td><td>aislados 2,870 (0.030 %); cúmulos desconectados 1673 (9,762 pts)</td></tr>
+<tr><td>Protuberancias cercanas al límite de ruido (SNR &lt; 5) — pared izquierda</td><td class='st-AVISO'>AVISO</td><td>5086 de 6461 (conservadas y marcadas LOW/MEDIUM)</td></tr>
+<tr><td>Zonas sin información — pared derecha</td><td class='st-AVISO'>AVISO</td><td>celdas con datos 2,593,743; columnas Y sin datos 0.0 %; datos solo entre Z 20.31 y 28.71 m (bajo el agua: NO DATA)</td></tr>
+<tr><td>Densidad — pared derecha</td><td class='st-OK'>OK</td><td>espaciado vecino p50 11.2 mm, p90 18.8 mm</td></tr>
+<tr><td>Outliers — pared derecha</td><td class='st-OK'>OK</td><td>aislados 2,877 (0.046 %); cúmulos desconectados 1300 (7,752 pts)</td></tr>
+<tr><td>Protuberancias cercanas al límite de ruido (SNR &lt; 5) — pared derecha</td><td class='st-AVISO'>AVISO</td><td>3858 de 5228 (conservadas y marcadas LOW/MEDIUM)</td></tr>
+<tr><td>Calidad de malla — wall_left_real.stl</td><td class='st-OK'>OK</td><td>4,370,419 vértices, 7,327,808 triángulos, degenerados 0, arista máx. 0.790 m, aristas empinadas sin respaldo omitidas 35,769; no estanca (huecos = NO DATA)</td></tr>
+<tr><td>Calidad de malla — wall_right_real.stl</td><td class='st-OK'>OK</td><td>2,593,743 vértices, 4,335,738 triángulos, degenerados 0, arista máx. 0.882 m, aristas empinadas sin respaldo omitidas 32,263; no estanca (huecos = NO DATA)</td></tr>
+<tr><td>Solo concreto — elementos omitidos, pared izquierda</td><td class='st-OK'>OK</td><td>1,144,571 puntos omitidos (sistema de defensas 1,094,736; adosados 49,835 en 193 elementos); 986 piezas del inventario completo; 424,139 celdas con la cara cubierta (NO DATA)</td></tr>
+<tr><td>Solo concreto — protuberancias con relieve ≥ 100 mm, pared izquierda</td><td class='st-AVISO'>AVISO</td><td>2 (verificar si son concreto): L-P6110 108 mm, L-P6111 114 mm</td></tr>
+<tr><td>Solo concreto — elementos omitidos, pared derecha</td><td class='st-OK'>OK</td><td>824,912 puntos omitidos (sistema de defensas 787,117; adosados 37,795 en 209 elementos); 1072 piezas del inventario completo; 325,059 celdas con la cara cubierta (NO DATA)</td></tr>
+<tr><td>Solo concreto — protuberancias con relieve ≥ 100 mm, pared derecha</td><td class='st-OK'>OK</td><td>ninguna: el relieve del concreto queda en la población de irregularidades</td></tr>
+<tr><td>Mínimo global validado contra la nube RAW</td><td class='st-OK'>OK</td><td>W filtrado 54.812 m vs RAW local 54.812 m; mínimo RAW global 52.598 m (causa: izq. superficie continua, der. cúmulo desconectado R-C0011)</td></tr>
+<tr><td>Máxima intrusión izquierda validada contra RAW</td><td class='st-AVISO'>AVISO</td><td>L-P1548: filtrado 121.4 mm, RAW 706.5 mm</td></tr>
+<tr><td>Máxima intrusión derecha validada contra RAW</td><td class='st-OK'>OK</td><td>R-P2083: filtrado 126.4 mm, RAW 126.4 mm</td></tr>
+</table><h3>Criterios de aceptación (sección 43)</h3><table><tr><th>Criterio</th><th>Cumple</th><th>Nota</th></tr>
+<tr><td>Se leyó correctamente el .PTS.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se identificó correctamente la orientación de la recámara.</td><td class='st-OK'>SÍ</td><td class='mut'>Registro entre márgenes: INCONSISTENCIA LOCAL NO CORROBORADA (ver §3).</td></tr>
+<tr><td>Se identificaron ambas paredes.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se creó la referencia ideal de 55.000 m.</td><td class='st-OK'>SÍ</td><td class='mut'>Planos ideales a ±27.500 m de la cara de concreto; las defensas no forman parte del modelo y en este análisis se omiten.</td></tr>
+<tr><td>Se calcularon desviaciones perpendicularmente a las paredes.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se identificaron las protuberancias individuales.</td><td class='st-OK'>SÍ</td><td class='mut'>Solo protuberancias del CONCRETO (salientes e invasión del paramento); los elementos omitidos se listan aparte.</td></tr>
+<tr><td>Todas tienen ID.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Todas tienen coordenadas XYZ.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Todas tienen intrusión máxima.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generó la sección de BARRIDO COMPLETO (toda la recámara como un solo bloque, en lugar de cada 5 m).</td><td class='st-OK'>SÍ</td><td class='mut'>Por solicitud: una sección única con TODOS los puntos del tramo proyectados (envolvente a cualquier Y) y un solo tramo de luz libre; se conservan las secciones críticas en las Y exactas de los máximos.</td></tr>
+<tr><td>Las protuberancias aparecen marcadas en las secciones.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generaron secciones en puntos críticos adicionales.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se calculó la luz real entre paredes.</td><td class='st-OK'>SÍ</td><td class='mut'>SOLO PARED DE CONCRETO por solicitud: defensas y elementos adosados omitidos (§6); luz entre paramentos de concreto (§9).</td></tr>
+<tr><td>Se calculó el ancho mínimo operable.</td><td class='st-OK'>SÍ</td><td class='mut'>Mínimo enfrentado (misma Y y Z) y luz de BARRIDO (envolvente de toda la recámara por cota) entre paramentos de concreto (sin defensas, por solicitud) (§9).</td></tr>
+<tr><td>Se identificó dónde ocurre ese mínimo.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generó el mapa de desviaciones.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generó el relieve 3D.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generó el modelo ideal.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generó el modelo real.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generó el modelo comparativo.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se generaron CSV/XLSX.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Se validaron los máximos contra la nube RAW.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Las zonas sin información están indicadas como NO DATA.</td><td class='st-OK'>SÍ</td><td class='mut'></td></tr>
+<tr><td>Ninguna superficie importante fue inventada.</td><td class='st-OK'>SÍ</td><td class='mut'>Sin interpolación de huecos; bajo el agua y detrás de las defensas = NO DATA.</td></tr>
+</table>
+<h3>Verificación de apertura de archivos</h3><p>Cada archivo de resultados se abrió con un lector independiente del que lo escribió (imágenes, CSV, XLSX, JSON, NPY/NPZ, PLY, STL, OBJ, GLB, HTML con captura en navegador, PDF): <b>148 de 148</b> correctos. Detalle en <a href='VERIFICACION_ARCHIVOS.csv'>VERIFICACION_ARCHIVOS.csv</a> (este reporte y su PDF se verifican después de generarse).</p>
+<h2>13. Limitaciones y datos por confirmar</h2><ul><li>Solo se midió la parte de las paredes sobre la lámina de agua de cada escaneo: protuberancias bajo el agua, el fondo y la luz libre a esas cotas son NO DATA. Detrás de las defensas la cara de concreto no es visible.</li><li><b>Solo concreto</b>: la separación entre concreto y elementos adosados es geométrica (relieve, forma y vecindad con las defensas). Un saliente real del concreto pegado a una defensa o con relieve propio de los elementos (≥ 150 mm) se habría omitido; todos los omitidos se listan con ubicación en 03_PROTUBERANCIAS/ELEMENTOS_OMITIDOS_DEFENSAS para revisión.</li><li>La clasificación del sistema de defensas es geométrica: tipo, material, espesor de diseño y si los elementos en la línea de agua son defensas flotantes deben confirmarse. {{tipo y espesor de diseño de las defensas · Ingeniería/Mantenimiento ACP}}</li><li>Desfase vertical entre cadenas de estaciones (§3): las cotas Z de las dos paredes no son directamente comparables al centímetro. {{control vertical / datum · Topografía ACP}}</li><li>La posición lateral absoluta de la recámara respecto del eje de diseño no es observable con estos datos: el plano ideal es de mejor ajuste. {{coordenadas de diseño del eje de la recámara · Ingeniería ACP}}</li><li>Estación 0+000 local. {{estación oficial de referencia · Ingeniería ACP}}</li><li>La convención izquierda/derecha sigue el croquis (S arriba): +Y hacia el sur. {{convención izquierda/derecha y sentido del estacionamiento · Ingeniería/Topografía ACP}}</li><li>Los cúmulos desconectados pueden ser ruido, objetos ajenos o elementos delgados vistos de punta: se reportan aparte y deben verificarse si resultan críticos.</li></ul>
+<h2>14. Método, parámetros y reproducibilidad</h2>
+<pre>python analyze_chamber.py &quot;cocoli admedina pts.pts&quot; --barrido-completo --solo-concreto --ideal-width 55 --output ./Barrido_Completo
+
+Parámetros: {&quot;ideal_width&quot;: 55.0, &quot;station_spacing&quot;: 5.0, &quot;slice_thickness&quot;: null, &quot;output&quot;: &quot;D:\\coclímedia\\Barrido_Completo&quot;, &quot;station_origin&quot;: 0.0, &quot;y_direction&quot;: &quot;S&quot;, &quot;registration&quot;: &quot;auto&quot;, &quot;in_band&quot;: 2.5, &quot;out_band&quot;: 1.0, &quot;cell&quot;: null, &quot;k_sigma&quot;: 3.0, &quot;min_points&quot;: 4, &quot;split_ratio&quot;: 0.3, &quot;relief_factors&quot;: [5.0, 10.0], &quot;revalidate&quot;: false, &quot;max_critical_sections&quot;: 150, &quot;fender_min_relief&quot;: 0.1, &quot;fender_ztol&quot;: 0.1, &quot;sweep&quot;: true, &quot;concrete_only&quot;: true, &quot;attach_relief&quot;: 0.1, &quot;attach_relief_lo&quot;: 0.05, &quot;attach_relief_big&quot;: 0.15, &quot;attach_margin&quot;: 0.05, &quot;seed&quot;: 0}
+
+Huella del archivo: 213b8c25304546365cabd1258990e897d8346cb7d0d3ac5169e48debff672777 (22,130,969,486 bytes)
+Librerías: Python 3.12.10; numpy 1.26.4; pandas 2.1.4; matplotlib 3.8.2; pyarrow; opencv; plotly; xlsxwriter; PyMuPDF</pre>
+<p class='mut'>Documento de apoyo técnico generado a partir de la nube de puntos. No constituye dictamen, aprobación ni decisión institucional de la ACP; sus resultados deben ser revisados y validados por el rol técnico competente antes de cualquier uso oficial. Uso interno ACP.</p><p><b>Contenido elaborado con apoyo de IA (TD-NCI-013 num. 5.2)</b></p></body></html>

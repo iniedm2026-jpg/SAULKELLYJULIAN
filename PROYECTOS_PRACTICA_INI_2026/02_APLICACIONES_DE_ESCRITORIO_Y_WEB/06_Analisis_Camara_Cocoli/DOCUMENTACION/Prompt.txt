@@ -1,0 +1,1309 @@
+ACTÚA COMO UN INGENIERO SENIOR ESPECIALISTA EN:
+ 
+- Nubes de puntos 3D y escaneo láser/LiDAR.
+- Ingeniería civil y análisis geométrico.
+- Metrología dimensional.
+- Procesamiento de archivos .PTS.
+- Open3D, NumPy, SciPy, Pandas, Matplotlib, PyVista/VTK y Trimesh.
+- Reconstrucción de superficies 3D.
+- Análisis de tolerancias y desviaciones.
+- Generación de perfiles transversales.
+- Detección automática de protuberancias e irregularidades.
+- Generación de mallas STL/PLY/OBJ/GLB.
+- Visualización técnica de alta precisión.
+ 
+Voy a proporcionarte:
+ 
+1. Un archivo `.PTS` correspondiente a una RECÁMARA.
+2. Un croquis conceptual de cómo debe interpretarse geométricamente.
+3. Una imagen de referencia del tipo de sección transversal que necesito.
+ 
+QUIERO QUE ANALICES DIRECTAMENTE EL ARCHIVO .PTS.
+ 
+NO quiero una explicación genérica de cómo podría hacerse.
+QUIERO QUE REALICES EL ANÁLISIS, DESARROLLES EL CÓDIGO NECESARIO Y GENERES LOS RESULTADOS.
+ 
+============================================================
+1. OBJETIVO PRINCIPAL
+============================================================
+ 
+La recámara tiene dos paredes laterales enfrentadas.
+ 
+La distancia IDEAL entre la cara interior de una pared y la cara interior de la pared opuesta es:
+ 
+55.000 metros
+ 
+Es decir:
+ 
+PARED IDEAL IZQUIERDA
+<---------------- 55.000 m ---------------->
+PARED IDEAL DERECHA
+ 
+Sin embargo, las paredes reales NO son perfectamente planas.
+ 
+Existen:
+ 
+- protuberancias;
+- salientes;
+- irregularidades;
+- deformaciones;
+- elementos que sobresalen;
+- zonas donde la superficie invade el espacio interior de la recámara.
+ 
+El objetivo principal es determinar con la máxima precisión posible:
+ 
+1. Cómo deberían estar las paredes según el plano ideal de 55.000 m.
+2. Cómo están realmente según la nube de puntos.
+3. Qué puntos o zonas sobresalen hacia el interior.
+4. Cuánto sobresale cada protuberancia.
+5. Dónde se encuentra exactamente cada protuberancia.
+6. Cuál es la distancia real entre las paredes.
+7. Cuál es la distancia mínima operable o luz libre real.
+8. En qué estación longitudinal y elevación ocurre la condición más crítica.
+ 
+IMPORTANTE:
+ 
+No quiero detectar solamente las protuberancias grandes.
+ 
+QUIERO IDENTIFICAR Y REGISTRAR ABSOLUTAMENTE TODAS LAS PROTUBERANCIAS REALES DETECTABLES POR ENCIMA DEL NIVEL DE RUIDO DEL ESCÁNER.
+ 
+No elimines pequeñas irregularidades simplemente porque parezcan poco importantes.
+ 
+============================================================
+2. NO ASUMIR EL SISTEMA DE COORDENADAS
+============================================================
+ 
+Antes de comenzar el análisis:
+ 
+1. Inspecciona la nube de puntos completa.
+2. Determina la orientación de la recámara.
+3. Determina cuál eje corresponde aproximadamente a:
+ 
+X = dirección transversal de pared a pared.
+Y = dirección longitudinal de la recámara.
+Z = elevación.
+ 
+Si el archivo utiliza otra orientación:
+ 
+TRANSFORMA LOS DATOS a un sistema local de coordenadas.
+ 
+El sistema final debe quedar conceptualmente como:
+ 
+            Z
+            ↑
+ 
+PARED       |                         PARED
+IZQUIERDA   |                         DERECHA
+            |<------ 55.000 m ------>|
+            |
+            +------------------------------→ X
+ 
+Dirección longitudinal de la recámara = Y
+ 
+Documenta claramente la transformación utilizada.
+ 
+NO alteres permanentemente los datos originales.
+ 
+Conserva:
+ 
+- nube original;
+- nube transformada;
+- nube filtrada.
+ 
+============================================================
+3. VALIDACIÓN DEL ARCHIVO .PTS
+============================================================
+ 
+Antes del procesamiento:
+ 
+Analiza:
+ 
+- cantidad total de puntos;
+- columnas disponibles;
+- coordenadas XYZ;
+- intensidad, RGB u otros atributos si existen;
+- rango de X;
+- rango de Y;
+- rango de Z;
+- densidad aproximada;
+- resolución espacial;
+- posibles puntos duplicados;
+- zonas vacías;
+- outliers;
+- unidades utilizadas.
+ 
+NO asumas automáticamente que las unidades son metros.
+ 
+Determínalo mediante los datos.
+ 
+Si no puedes demostrarlo, indícalo claramente.
+ 
+============================================================
+4. FILTRADO Y CONTROL DE RUIDO
+============================================================
+ 
+Debes diferenciar entre:
+ 
+A. ruido del escáner;
+B. puntos aislados incorrectos;
+C. superficies reales;
+D. protuberancias reales.
+ 
+Puedes utilizar:
+ 
+- Statistical Outlier Removal;
+- Radius Outlier Removal;
+- RANSAC;
+- análisis de densidad local;
+- normales;
+- clustering;
+- DBSCAN;
+- análisis de continuidad superficial.
+ 
+PERO HAY UNA REGLA CRÍTICA:
+ 
+NO filtres agresivamente.
+ 
+Una protuberancia pequeña puede ser precisamente lo que necesitamos detectar.
+ 
+Guarda siempre los puntos originales y permite comparar:
+ 
+RAW DATA
+vs
+FILTERED DATA
+ 
+============================================================
+5. IDENTIFICACIÓN DE LAS DOS PAREDES
+============================================================
+ 
+Separa correctamente:
+ 
+- pared izquierda;
+- pared derecha.
+ 
+Evita mezclar, cuando sea posible:
+ 
+- piso;
+- techo;
+- estructuras externas;
+- elementos completamente ajenos a las paredes.
+ 
+A partir de los puntos correspondientes a las superficies principales de las paredes, determina sus planos predominantes utilizando métodos robustos como:
+ 
+- RANSAC;
+- regresión robusta;
+- least squares refinado;
+- normals analysis.
+ 
+Las protuberancias NO deben deformar artificialmente el cálculo de los planos principales.
+ 
+============================================================
+6. PLANO IDEAL DE LA RECÁMARA
+============================================================
+ 
+Debes construir un modelo geométrico IDEAL. Toma en cuenta que el archivo probablemente tiene las defensas en contra los barcos. Necesito que tomes todo en cuenta.
+ 
+La separación interior ideal entre las paredes es exactamente:
+ 
+55.000 m
+ 
+Define:
+ 
+PLANO IDEAL IZQUIERDO
+PLANO CENTRAL
+PLANO IDEAL DERECHO
+ 
+De forma que:
+ 
+distancia perpendicular entre los dos planos ideales = 55.000 m
+ 
+Si utilizas un sistema centrado:
+ 
+Plano central = X = 0
+ 
+Plano ideal izquierdo = X = -27.500 m
+ 
+Plano ideal derecho = X = +27.500 m
+ 
+Pero SOLO utiliza esta representación después de haber orientado correctamente la recámara.
+ 
+Las paredes ideales deben representar cómo debería ser la geometría SIN protuberancias.
+ 
+============================================================
+7. CONCEPTO DE PROTUBERANCIA
+============================================================
+ 
+Una protuberancia debe definirse mediante DISTANCIA PERPENDICULAR AL PLANO IDEAL.
+ 
+NO utilices solamente diferencias globales de X si la recámara tiene una ligera rotación.
+ 
+Para la pared izquierda:
+ 
+una protuberancia positiva es una superficie que avanza desde el plano ideal hacia el interior de la recámara.
+ 
+Para la pared derecha:
+ 
+una protuberancia positiva es una superficie que avanza desde el plano ideal hacia el interior de la recámara.
+ 
+La dirección positiva debe significar SIEMPRE:
+ 
+INVASIÓN DEL ESPACIO INTERIOR.
+ 
+Calcula para CADA PUNTO DE LA PARED:
+ 
+d = distancia firmada perpendicular al plano ideal.
+ 
+Clasifica:
+ 
+d ≈ 0 → pared aproximadamente ideal.
+ 
+d > tolerancia → protuberancia hacia el interior.
+ 
+d < -tolerancia → depresión respecto al plano ideal.
+ 
+============================================================
+8. TOLERANCIA DE DETECCIÓN
+============================================================
+ 
+NO inventes arbitrariamente una tolerancia.
+ 
+Estima primero:
+ 
+- resolución del escáner;
+- dispersión de los puntos;
+- ruido estadístico;
+- densidad.
+ 
+A partir de esto, establece una tolerancia mínima técnicamente justificable.
+ 
+Por ejemplo:
+ 
+±X mm
+ 
+Pero X debe calcularse o justificarse con los datos.
+ 
+Quiero conocer también:
+ 
+- desviaciones entre 0 y 5 mm;
+- 5 y 10 mm;
+- 10 y 25 mm;
+- 25 y 50 mm;
+- 50 y 100 mm;
+- >100 mm;
+ 
+si la precisión del archivo permite medirlas.
+ 
+No confundas ruido con deformación real.
+ 
+============================================================
+9. IDENTIFICAR ABSOLUTAMENTE CADA PROTUBERANCIA
+============================================================
+ 
+Una vez determinados los puntos con desviación hacia el interior:
+ 
+Agrúpalos espacialmente para identificar PROTUBERANCIAS INDIVIDUALES.
+ 
+Puedes utilizar:
+ 
+- DBSCAN;
+- connected components;
+- vecinos KDTree;
+- análisis de malla;
+- continuidad XYZ.
+ 
+Cada protuberancia debe recibir un identificador ÚNICO.
+ 
+Ejemplos:
+ 
+L-P001
+L-P002
+L-P003
+ 
+para pared izquierda.
+ 
+R-P001
+R-P002
+R-P003
+ 
+para pared derecha.
+ 
+NO agrupes automáticamente dos salientes separados como si fueran uno solo.
+ 
+============================================================
+10. INFORMACIÓN OBLIGATORIA DE CADA PROTUBERANCIA
+============================================================
+ 
+Para CADA protuberancia genera como mínimo:
+ 
+ID
+ 
+Pared:
+- izquierda;
+- derecha.
+ 
+Ubicación longitudinal:
+- Y inicial;
+- Y final;
+- Y del centro;
+- estación aproximada.
+ 
+Elevación:
+- Z mínima;
+- Z máxima;
+- Z del centro.
+ 
+Posición transversal:
+- X.
+ 
+Dimensiones:
+- longitud longitudinal;
+- altura;
+- ancho si puede estimarse;
+- superficie aproximada.
+ 
+Desviación respecto al plano ideal:
+- mínima;
+- media;
+- mediana;
+- percentil 95;
+- máxima.
+ 
+Punto de máxima intrusión:
+ 
+X =
+Y =
+Z =
+ 
+Desviación máxima hacia el interior = XX.XXX m / XX.X mm.
+ 
+Número de puntos asociados.
+ 
+Además calcula, cuando sea posible:
+ 
+- área superficial;
+- volumen aproximado que invade el plano ideal.
+ 
+============================================================
+11. SECCIONES TRANSVERSALES CADA 5 METROS
+============================================================
+ 
+ESTO ES OBLIGATORIO.
+ 
+Divide TODA la longitud de la recámara en estaciones de:
+ 
+5.000 metros
+ 
+Por ejemplo:
+ 
+0+000
+0+005
+0+010
+0+015
+0+020
+...
+ 
+hasta llegar al final de la nube.
+ 
+Si existe una estación oficial como:
+ 
+7K+660
+ 
+permite utilizarla como referencia inicial si los datos contienen esa información.
+ 
+Para cada estación debes generar una SECCIÓN TRANSVERSAL similar a la imagen de ejemplo proporcionada.
+ 
+============================================================
+12. ESPESOR DE CADA SECCIÓN
+============================================================
+ 
+Una nube de puntos no necesariamente contiene puntos exactamente en:
+ 
+Y = 5.000 m
+ 
+Por ello utiliza una ventana alrededor de la estación.
+ 
+Ejemplo:
+ 
+Y estación ± 0.10 m
+o
+±0.25 m
+ 
+Selecciona automáticamente el espesor adecuado según la densidad de puntos.
+ 
+Debes indicar claramente cuál utilizaste.
+ 
+Permite modificarlo mediante parámetro.
+ 
+============================================================
+13. CONTENIDO DE CADA IMAGEN TRANSVERSAL
+============================================================
+ 
+Cada imagen debe mostrar claramente:
+ 
+1. Perfil REAL de pared izquierda.
+2. Perfil REAL de pared derecha.
+3. Plano ideal izquierdo.
+4. Plano ideal derecho.
+5. Plano central.
+6. Línea correspondiente a la separación ideal de 55.000 m.
+7. Distancia real entre paredes.
+8. Distancia mínima libre encontrada.
+9. Elevaciones.
+10. Protuberancias.
+ 
+Las paredes reales y las ideales deben distinguirse visualmente.
+ 
+============================================================
+14. MARCAR TODAS LAS PROTUBERANCIAS EN LAS SECCIONES
+============================================================
+ 
+En CADA sección de 5 metros:
+ 
+marca TODAS las protuberancias visibles.
+ 
+Cada una debe mostrar:
+ 
+- ID;
+- flecha;
+- punto de máxima intrusión;
+- magnitud de la desviación.
+ 
+Ejemplo:
+ 
+L-P023
+Intrusión = 0.184 m
+ 
+R-P041
+Intrusión = 0.072 m
+ 
+Las etiquetas deben colocarse evitando superponerse.
+ 
+Si existen muchas irregularidades en una misma sección:
+ 
+genera además una versión ampliada.
+ 
+============================================================
+15. CÁLCULO CORRECTO DE LA DISTANCIA REAL ENTRE PAREDES
+============================================================
+ 
+NO quiero solamente:
+ 
+55 m - mayor protuberancia izquierda - mayor protuberancia derecha
+ 
+porque esto puede producir resultados incorrectos si las protuberancias están a elevaciones o posiciones longitudinales diferentes.
+ 
+Debes calcular la separación REAL entre las superficies enfrentadas.
+ 
+Construye una función geométrica similar a:
+ 
+W(Y,Z) = Xderecha(Y,Z) - Xizquierda(Y,Z)
+ 
+donde:
+ 
+W = ancho libre de la recámara.
+ 
+Calcula la separación enfrentada para diferentes:
+ 
+- posiciones longitudinales;
+- elevaciones.
+ 
+Identifica:
+ 
+Wmínimo global.
+ 
+Y también:
+ 
+Wmínimo por cada tramo de 5 m.
+ 
+============================================================
+16. DISTANCIA REAL OPERABLE
+============================================================
+ 
+Necesito conocer principalmente:
+ 
+ANCHO IDEAL:
+55.000 m
+ 
+ANCHO REAL LOCAL
+ 
+ANCHO MÍNIMO OPERABLE
+ 
+Para cada segmento de 5 m calcula:
+ 
+Inicio
+Fin
+Ancho ideal
+Ancho real promedio
+Ancho real mínimo
+Elevación del mínimo
+Posición longitudinal del mínimo
+Protuberancia izquierda responsable
+Protuberancia derecha responsable
+ 
+Ejemplo:
+ 
+Tramo:
+Y = 25.000 a 30.000 m
+ 
+Ideal:
+55.000 m
+ 
+Mínimo real:
+54.427 m
+ 
+Ubicación:
+Y = 28.320 m
+Z = 12.540 m
+ 
+Pared izquierda:
+L-P018
+Intrusión = 0.332 m
+ 
+Pared derecha:
+R-P027
+Intrusión = 0.241 m
+ 
+============================================================
+17. MAPA DE DESVIACIONES
+============================================================
+ 
+Genera para CADA pared un mapa 2D:
+ 
+eje horizontal = longitud de la recámara.
+ 
+eje vertical = elevación.
+ 
+valor/color = desviación hacia el interior.
+ 
+Debe permitir detectar visualmente dónde se encuentran las protuberancias.
+ 
+Genera:
+ 
+WALL_LEFT_DEVIATION_MAP.png
+ 
+WALL_RIGHT_DEVIATION_MAP.png
+ 
+Incluye escala numérica en:
+ 
+mm
+o
+m
+ 
+============================================================
+18. MODELO 3D REAL DE LAS PAREDES
+============================================================
+ 
+Reconstruye las superficies reales utilizando, según convenga:
+ 
+- triangulación;
+- Poisson Surface Reconstruction;
+- Ball Pivoting;
+- Delaunay;
+- interpolación estructurada;
+- otro método apropiado.
+ 
+NO suavices tanto la malla que desaparezcan las protuberancias.
+ 
+La prioridad es preservar la geometría medida.
+ 
+============================================================
+19. MODELO 3D IDEAL
+============================================================
+ 
+Genera otro modelo independiente representando:
+ 
+PARED IDEAL IZQUIERDA
+ 
+PARED IDEAL DERECHA
+ 
+PLANO CENTRAL
+ 
+Separación exacta:
+ 
+55.000 m
+ 
+============================================================
+20. MODELO 3D COMPARATIVO
+============================================================
+ 
+Quiero una visualización 3D donde simultáneamente pueda observar:
+ 
+SUPERFICIE IDEAL
+ 
+vs.
+ 
+SUPERFICIE REAL
+ 
+Las superficies ideales pueden mostrarse semitransparentes.
+ 
+Las reales deben mostrar el relieve.
+ 
+Las protuberancias deben resaltarse según la magnitud de la intrusión.
+ 
+Además deben aparecer identificadores como:
+ 
+L-P001
+L-P002
+R-P001
+etc.
+ 
+============================================================
+21. ARCHIVOS 3D A GENERAR
+============================================================
+ 
+Genera como mínimo:
+ 
+wall_left_real.stl
+ 
+wall_right_real.stl
+ 
+ideal_chamber_55m.stl
+ 
+chamber_real.stl
+ 
+Y preferiblemente:
+ 
+chamber_comparison.ply
+ 
+chamber_comparison.obj
+ 
+chamber_comparison.glb
+ 
+El formato GLB es especialmente útil para inspección interactiva.
+ 
+IMPORTANTE:
+ 
+STL no conserva colores ni etiquetas adecuadamente.
+ 
+Por lo tanto utiliza STL para geometría y GLB/PLY/OBJ para la visualización comparativa.
+ 
+============================================================
+22. SIMULACIÓN DEL RELIEVE
+============================================================
+ 
+Genera una visualización tridimensional exagerando OPCIONALMENTE el relieve.
+ 
+Necesito dos modos:
+ 
+MODO 1:
+escala geométrica REAL 1:1.
+ 
+MODO 2:
+relieve amplificado para facilitar la inspección visual.
+ 
+Ejemplo:
+ 
+x5
+x10
+ 
+Pero debe quedar perfectamente indicado que esta segunda vista es una EXAGERACIÓN VISUAL.
+ 
+Nunca utilizar el modelo exagerado para las mediciones.
+ 
+============================================================
+23. PLANO DE PROTUBERANCIAS
+============================================================
+ 
+Genera una vista desarrollada de cada pared.
+ 
+Por ejemplo:
+ 
+          LONGITUD →
+  ┌─────────────────────────┐
+  │       P001              │
+Z │             P002        │
+↑ │   P003                  │
+  │                 P004    │
+  └─────────────────────────┘
+ 
+Cada protuberancia debe mostrarse en su posición real.
+ 
+Quiero:
+ 
+LEFT_WALL_PROTRUSIONS.png
+ 
+RIGHT_WALL_PROTRUSIONS.png
+ 
+============================================================
+24. VISTA SUPERIOR
+============================================================
+ 
+Genera una vista superior donde puedan observarse:
+ 
+- pared ideal izquierda;
+- pared real izquierda;
+- pared ideal derecha;
+- pared real derecha;
+- eje central;
+- distancia ideal;
+- zonas donde las paredes invaden la recámara.
+ 
+Esto permitirá visualizar algo similar conceptualmente al croquis que te adjunto.
+ 
+============================================================
+25. REPORTE MAESTRO DE PROTUBERANCIAS
+============================================================
+ 
+Genera:
+ 
+PROTRUSIONS_MASTER.csv
+ 
+y
+ 
+PROTRUSIONS_MASTER.xlsx
+ 
+Una fila por protuberancia.
+ 
+Columnas mínimas:
+ 
+ID
+Wall
+Y_Start
+Y_End
+Y_Center
+Station
+Z_Min
+Z_Max
+Z_Center
+X_Center
+Length
+Height
+Area
+Point_Count
+Deviation_Min_mm
+Deviation_Mean_mm
+Deviation_Median_mm
+Deviation_P95_mm
+Deviation_Max_mm
+Max_Point_X
+Max_Point_Y
+Max_Point_Z
+ 
+============================================================
+26. REPORTE POR TRAMOS DE 5 METROS
+============================================================
+ 
+Genera:
+ 
+CLEARANCE_5M.csv
+ 
+CLEARANCE_5M.xlsx
+ 
+Columnas:
+ 
+Segment_ID
+Y_Start
+Y_End
+Station_Start
+Station_End
+Ideal_Width
+Average_Clear_Width
+Minimum_Clear_Width
+Minimum_Clearance_Y
+Minimum_Clearance_Z
+Left_Protrusion_ID
+Right_Protrusion_ID
+Left_Intrusion
+Right_Intrusion
+ 
+============================================================
+27. RESUMEN GLOBAL
+============================================================
+ 
+Al finalizar quiero algo como:
+ 
+ANCHO NOMINAL DE LA RECÁMARA:
+55.000 m
+ 
+LONGITUD ANALIZADA:
+XXX.XXX m
+ 
+TOTAL DE PROTUBERANCIAS DETECTADAS:
+XXX
+ 
+PARED IZQUIERDA:
+XXX
+ 
+PARED DERECHA:
+XXX
+ 
+MAYOR PROTUBERANCIA IZQUIERDA:
+ID:
+Intrusión:
+X:
+Y:
+Z:
+ 
+MAYOR PROTUBERANCIA DERECHA:
+ID:
+Intrusión:
+X:
+Y:
+Z:
+ 
+ANCHO MÍNIMO REAL DETECTADO:
+XX.XXX m
+ 
+UBICACIÓN:
+Y:
+Z:
+ 
+ESTACIÓN:
+XXXX
+ 
+PROTUBERANCIAS RESPONSABLES:
+Left:
+Right:
+ 
+REDUCCIÓN RESPECTO A LOS 55 m:
+XXX mm
+ 
+============================================================
+28. ESTRUCTURA DE ARCHIVOS DE SALIDA
+============================================================
+ 
+Organiza los resultados así:
+ 
+/RESULTADOS_RECAMARA/
+ 
+    /00_VALIDACION/
+        point_cloud_summary.txt
+        coordinate_system.txt
+ 
+    /01_NUBE_PROCESADA/
+        original.*
+        transformed.*
+        filtered.*
+ 
+    /02_SECCIONES_5M/
+        SECTION_000.png
+        SECTION_005.png
+        SECTION_010.png
+        SECTION_015.png
+        ...
+ 
+    /03_PROTUBERANCIAS/
+        PROTRUSIONS_MASTER.csv
+        PROTRUSIONS_MASTER.xlsx
+ 
+    /04_CLEARANCE/
+        CLEARANCE_5M.csv
+        CLEARANCE_5M.xlsx
+ 
+    /05_MAPAS/
+        WALL_LEFT_DEVIATION_MAP.png
+        WALL_RIGHT_DEVIATION_MAP.png
+        LEFT_WALL_PROTRUSIONS.png
+        RIGHT_WALL_PROTRUSIONS.png
+        TOP_VIEW.png
+ 
+    /06_MODELOS_3D/
+        wall_left_real.stl
+        wall_right_real.stl
+        ideal_chamber_55m.stl
+        chamber_real.stl
+        chamber_comparison.glb
+        chamber_comparison.ply
+ 
+    /07_REPORTE/
+        technical_report.html
+        technical_report.pdf
+ 
+============================================================
+29. INTERFAZ 3D INTERACTIVA
+============================================================
+ 
+Si es técnicamente viable, genera además un visor HTML interactivo.
+ 
+Debe permitir:
+ 
+- rotar;
+- zoom;
+- pan;
+- activar/desactivar pared real;
+- activar/desactivar pared ideal;
+- mostrar protuberancias;
+- seleccionar una protuberancia;
+- ver ID;
+- ver coordenadas;
+- ver intrusión;
+- cambiar entre vista real y relieve exagerado.
+ 
+Archivo:
+ 
+chamber_3D_viewer.html
+ 
+Debe funcionar localmente en navegador si es posible.
+ 
+============================================================
+30. PRECISIÓN NUMÉRICA
+============================================================
+ 
+Realiza todos los cálculos internamente con precisión completa.
+ 
+No redondees antes de tiempo.
+ 
+Para los informes utiliza preferentemente:
+ 
+metros → 3 o más decimales.
+ 
+milímetros → 1 decimal o mejor según precisión real del escáner.
+ 
+============================================================
+31. CONTROL DE CALIDAD
+============================================================
+ 
+Implementa verificaciones automáticas.
+ 
+Comprueba:
+ 
+- separación de planos ideales = 55.000 m;
+- normal de las paredes;
+- paralelismo;
+- cantidad de puntos por sección;
+- zonas sin información;
+- densidad;
+- calidad de la malla;
+- outliers;
+- protuberancias cercanas al límite de ruido.
+ 
+Las zonas con información insuficiente NO deben interpolarse silenciosamente.
+ 
+Márcalas como:
+ 
+NO DATA
+ 
+o
+ 
+LOW CONFIDENCE.
+ 
+============================================================
+32. NIVEL DE CONFIANZA
+============================================================
+ 
+Cada protuberancia debe poder tener un indicador de confianza:
+ 
+HIGH
+MEDIUM
+LOW
+ 
+basado en:
+ 
+- cantidad de puntos;
+- densidad;
+- continuidad;
+- relación señal/ruido;
+- visibilidad.
+ 
+Esto NO significa eliminar las de baja confianza.
+ 
+Deben conservarse y reportarse.
+ 
+============================================================
+33. NO INVENTAR DATOS
+============================================================
+ 
+REGLA ABSOLUTA:
+ 
+Si una zona no fue escaneada:
+ 
+NO inventes la superficie.
+ 
+Si falta una pared:
+ 
+NO supongas su posición real.
+ 
+Si no puede determinarse una medida:
+ 
+indica:
+ 
+NO DATA
+ 
+No quiero resultados estéticamente bonitos a costa de inventar geometría.
+ 
+La prioridad es:
+ 
+PRECISIÓN
+TRAZABILIDAD
+REPRODUCIBILIDAD
+ 
+============================================================
+34. VALIDACIÓN VISUAL
+============================================================
+ 
+Antes de aceptar automáticamente un resultado:
+ 
+superpone:
+ 
+nube de puntos original
+ 
++
+ 
+malla reconstruida
+ 
++
+ 
+plano ideal.
+ 
+Genera capturas que permitan comprobar que el algoritmo está interpretando correctamente las paredes.
+ 
+============================================================
+35. CÓDIGO
+============================================================
+ 
+Quiero que desarrolles un programa completo en Python.
+ 
+No quiero fragmentos inconexos.
+ 
+El programa debe poder ejecutarse nuevamente con otro archivo .PTS.
+ 
+Utiliza preferentemente:
+ 
+numpy
+pandas
+scipy
+scikit-learn
+open3d
+matplotlib
+pyvista
+trimesh
+openpyxl
+ 
+Si necesitas otras librerías, puedes utilizarlas.
+ 
+Crea:
+ 
+requirements.txt
+ 
+y un archivo principal, por ejemplo:
+ 
+analyze_chamber.py
+ 
+La ejecución debería ser aproximadamente:
+ 
+python analyze_chamber.py archivo.pts
+ 
+Permite parámetros opcionales como:
+ 
+--ideal-width 55
+--station-spacing 5
+--slice-thickness 0.25
+--output ./RESULTADOS_RECAMARA
+ 
+============================================================
+36. PROCESAMIENTO DE ARCHIVOS GRANDES
+============================================================
+ 
+El .PTS puede tener millones de puntos.
+ 
+El programa debe:
+ 
+- evitar cargar copias innecesarias;
+- utilizar estructuras eficientes;
+- KDTree cuando corresponda;
+- procesamiento por chunks cuando sea necesario;
+- permitir downsampling solamente para visualización;
+- conservar máxima resolución para mediciones críticas.
+ 
+NO uses la nube reducida para calcular la protuberancia máxima si existe información original de mayor resolución.
+ 
+============================================================
+37. COMPARACIÓN RAW VS FILTRADO
+============================================================
+ 
+Toda protuberancia crítica debe comprobarse contra la nube original.
+ 
+Especialmente:
+ 
+- máxima intrusión izquierda;
+- máxima intrusión derecha;
+- punto de mínimo ancho de la recámara.
+ 
+No quiero que un filtro matemático altere estos valores sin validación.
+ 
+============================================================
+38. DETECCIÓN DE MÍNIMO GLOBAL
+============================================================
+ 
+Haz una búsqueda específica para encontrar el PUNTO O ZONA MÁS RESTRICTIVA de toda la recámara.
+ 
+Quiero saber exactamente:
+ 
+¿En qué lugar la recámara tiene el MENOR ESPACIO LIBRE entre las dos paredes?
+ 
+Reporta:
+ 
+Estación longitudinal
+Y exacto
+Elevación Z
+X pared izquierda
+X pared derecha
+Ancho disponible
+Reducción respecto a 55 m
+IDs de las protuberancias involucradas
+ 
+============================================================
+39. SECCIONES CRÍTICAS ADICIONALES
+============================================================
+ 
+Además de las secciones obligatorias cada 5 m:
+ 
+si una protuberancia máxima está entre estaciones, genera automáticamente una sección adicional exactamente en:
+ 
+Y del máximo.
+ 
+Ejemplo:
+ 
+secciones normales:
+ 
+25.000 m
+30.000 m
+ 
+pero máximo detectado en:
+ 
+28.317 m
+ 
+generar además:
+ 
+SECTION_CRITICAL_28.317m.png
+ 
+Esto es MUY IMPORTANTE.
+ 
+============================================================
+40. IMÁGENES DE REFERENCIA
+============================================================
+ 
+La imagen transversal que adjunto es una REFERENCIA CONCEPTUAL.
+ 
+No debes copiar números ni dimensiones de esa imagen.
+ 
+Debes generar los valores exclusivamente a partir del archivo .PTS y de la dimensión nominal de:
+ 
+55.000 m.
+ 
+La sección final debe ser profesional, limpia y comparable visualmente con el ejemplo.
+ 
+============================================================
+41. CROQUIS
+============================================================
+ 
+El croquis que adjunto representa conceptualmente:
+ 
+- pared ideal izquierda;
+- pared real izquierda;
+- pared ideal derecha;
+- pared real derecha;
+- eje/plano central;
+- ancho aproximado ideal de 55 m;
+- protuberancias entrando hacia la recámara.
+ 
+Utilízalo para comprender el problema, NO como fuente dimensional precisa.
+ 
+============================================================
+42. ENTREGABLE FINAL
+============================================================
+ 
+Al terminar quiero que me entregues:
+ 
+A. Código fuente completo.
+ 
+B. Resultados del análisis.
+ 
+C. Todas las secciones transversales cada 5 m.
+ 
+D. Secciones adicionales en puntos críticos.
+ 
+E. Inventario completo de protuberancias.
+ 
+F. Coordenadas exactas de cada protuberancia.
+ 
+G. Máxima intrusión de cada protuberancia.
+ 
+H. Mapa de desviaciones.
+ 
+I. Distancia real entre las paredes.
+ 
+J. Distancia mínima operable.
+ 
+K. Posición exacta donde ocurre el mínimo.
+ 
+L. STL de las paredes reales.
+ 
+M. STL de la geometría ideal.
+ 
+N. Modelo comparativo GLB/PLY/OBJ.
+ 
+O. Vista 3D del relieve.
+ 
+P. Reporte CSV/XLSX.
+ 
+Q. Reporte técnico final.
+ 
+R. Visor 3D HTML si es posible.
+ 
+============================================================
+43. CRITERIO DE ACEPTACIÓN
+============================================================
+ 
+NO consideres terminado el trabajo hasta comprobar que:
+ 
+[ ] Se leyó correctamente el .PTS.
+[ ] Se identificó correctamente la orientación de la recámara.
+[ ] Se identificaron ambas paredes.
+[ ] Se creó la referencia ideal de 55.000 m.
+[ ] Se calcularon desviaciones perpendicularmente a las paredes.
+[ ] Se identificaron las protuberancias individuales.
+[ ] Todas tienen ID.
+[ ] Todas tienen coordenadas XYZ.
+[ ] Todas tienen intrusión máxima.
+[ ] Se generaron secciones cada 5 m.
+[ ] Las protuberancias aparecen marcadas en las secciones.
+[ ] Se generaron secciones en puntos críticos adicionales.
+[ ] Se calculó la luz real entre paredes.
+[ ] Se calculó el ancho mínimo operable.
+[ ] Se identificó dónde ocurre ese mínimo.
+[ ] Se generó el mapa de desviaciones.
+[ ] Se generó el relieve 3D.
+[ ] Se generó el modelo ideal.
+[ ] Se generó el modelo real.
+[ ] Se generó el modelo comparativo.
+[ ] Se generaron CSV/XLSX.
+[ ] Se validaron los máximos contra la nube RAW.
+[ ] Las zonas sin información están indicadas como NO DATA.
+[ ] Ninguna superficie importante fue inventada.
+ 
+============================================================
+44. FORMA DE TRABAJAR
+============================================================
+ 
+Primero analiza TODOS los archivos adjuntos.
+ 
+Después explícame brevemente:
+ 
+1. Cómo interpretaste la geometría.
+2. Qué representan los ejes.
+3. Cuál es la longitud disponible.
+4. Cuál es la densidad de la nube.
+5. Qué precisión razonable tiene el archivo.
+6. Cómo establecerás el plano ideal.
+7. Cómo distinguirás ruido de una protuberancia real.
+ 
+Después empieza directamente el procesamiento.
+ 
+NO me devuelvas únicamente un plan.
+ 
+DESARROLLA EL PROGRAMA Y REALIZA EL ANÁLISIS.
+ 
+Si descubres algún problema en los datos, detalla exactamente cuál es y continúa con todas las partes que técnicamente sí puedan realizarse.
+ 
+Prioridades, en este orden:
+ 
+1. PRECISIÓN GEOMÉTRICA.
+2. NO PERDER PROTUBERANCIAS.
+3. CÁLCULO CORRECTO DE LA LUZ ENTRE PAREDES.
+4. TRAZABILIDAD DE CADA MEDICIÓN.
+5. VALIDACIÓN CONTRA LOS PUNTOS ORIGINALES.
+6. VISUALIZACIÓN CLARA.
+7. AUTOMATIZACIÓN Y REUTILIZACIÓN DEL CÓDIGO.
+ 
+El resultado debe tener calidad suficiente para servir como herramienta de análisis técnico e ingeniería, no solamente como demostración gráfica.
