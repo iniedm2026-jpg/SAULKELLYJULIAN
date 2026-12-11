@@ -1,0 +1,338 @@
+EXPLICACIÓN TÉCNICA PARA LA PRESENTACIÓN
+Librerías, herramientas y cómo funciona cada solución
+(lenguaje para ingenieros que no son de sistemas)
+
+Índice
+  1. OPP-S: pantalla de edición, cómo se generan las imágenes, símbolos y AutoCAD (DXF)
+  2. ¿Qué es un SVG?
+  3. Revisión de planos con visión artificial
+  4. Aplicación de Modix (monitor y control de la impresora Modix Big Meter)
+  5. Planos a 3D
+  6. Preguntas que probablemente hagan
+
+
+======================================================================
+1. OPP-S · PANTALLA DE EDICIÓN (EDITOR DE MARCAS SOBRE PLANOS)
+======================================================================
+
+QUÉ ES
+- Es la pantalla de la app OPP-S donde el especialista marca sobre un plano (imagen o página de un PDF):
+  rectángulos, círculos, flechas, líneas, textos, números, dibujo a mano alzada y símbolos
+  (lectores de tarjeta, cámaras, sirenas, etc.), con una leyenda automática.
+- El resultado se guarda como un archivo .SVG en SharePoint, junto al plano original.
+
+CON QUÉ SE HIZO (no es código tradicional: es "bajo código" de Microsoft 365)
+- Power Apps (aplicación de lienzo): las pantallas y la lógica. Sus fórmulas se escriben en Power Fx,
+  un lenguaje parecido a las fórmulas de Excel.
+- Power Automate (flujos): hace el trabajo "de servidor": leer y guardar archivos, convertir PDF,
+  enviar correos. Conectores usados: SharePoint, Adobe PDF Services, Excel Online (Business) y Mail.
+- SharePoint: listas (datos de proyectos, encargados, comentarios, símbolos) y bibliotecas (archivos).
+- Office Scripts (TypeScript dentro de Excel Online): programas pequeños que Power Automate ejecuta
+  cuando hace falta algo que los conectores no hacen (armar un ZIP y convertir AutoCAD DXF a SVG).
+- Controles de Power Apps usados en el editor: Imagen (muestra el dibujo), Galerías (rejilla de toque,
+  lista de objetos, panel de símbolos), Entrada de lápiz (dibujo a mano), Deslizadores (mover, tamaño,
+  grosor, rotación) y Temporizadores (cargar la imagen y confirmar movimientos).
+- Herramientas de desarrollo (no las ve el usuario): scripts en Python que generan las pantallas
+  y un verificador de fórmulas con la librería oficial Microsoft.PowerFx, para probar antes de publicar.
+
+CÓMO SE GENERAN LAS IMÁGENES (la idea clave)
+- Power Apps NO tiene un lienzo de dibujo como Paint. La solución fue esta:
+  1. Cada objeto que el usuario coloca se guarda como una fila de datos: tipo (flecha, rectángulo,
+     símbolo…), posición X/Y, ancho/alto, color, grosor, opacidad y rotación.
+  2. Con fórmulas, la app convierte esa lista en TEXTO con formato SVG (ver sección 2).
+     Ejemplo: un rectángulo rojo se escribe como <rect x="100" y="80" width="200" height="60" stroke="#D13438" .../>
+  3. Ese texto se le entrega al control Imagen, que lo dibuja. Cada vez que el usuario cambia algo,
+     la fórmula vuelve a armar el texto y la imagen se actualiza sola.
+- El plano de fondo (PNG o JPG) va dentro del mismo SVG, incrustado como imagen.
+- Los PDF no se pueden editar directamente: al subir un PDF, un flujo usa Adobe PDF Services para
+  convertir cada página en una imagen PNG. El editor trabaja sobre la imagen de la página.
+- Cómo se ubica cada objeto: Power Apps no informa la posición del ratón. Por eso, encima del plano hay
+  una rejilla invisible de botones (20, 30 o 40 px). Al tocar un botón se sabe la posición. Las formas
+  usan dos toques (punto inicial y final); textos y símbolos, uno. El ajuste fino se hace con reglas
+  deslizantes (mover y cambiar tamaño), con vista previa.
+- Lápiz: se dibuja con el control de entrada de lápiz y, al "fijar trazos", la tinta se convierte en
+  un objeto que se puede mover, estirar, recolorear y borrar.
+- Otras funciones: recortar (define el área que se guarda), zoom hasta 1200 % (solo para ver),
+  deshacer con historial y leyenda en cualquier esquina con 3 tamaños.
+
+CÓMO SE GUARDA Y SE VUELVE A ABRIR
+- Al guardar, la app arma el SVG final y llama al flujo de guardado (Power Automate), que:
+  crea el archivo .svg en la biblioteca del proyecto, registra el comentario de edición y lo enlaza
+  al proyecto. Un nombre de archivo nunca se repite (salvo al corregir un archivo rechazado, que se
+  guarda encima con el mismo nombre).
+- Dentro del SVG se guarda también una copia "oculta" de la lista de objetos (en formato JSON,
+  dentro de una etiqueta <metadata>). Al reabrir el archivo, la app lee esa copia y todos los objetos
+  vuelven a ser editables (no quedan "pegados" a la imagen). Para archivos antiguos, la app reconoce
+  los objetos leyendo el propio dibujo.
+- Al terminar la revisión se genera un documento consolidado en PDF: la app arma un HTML,
+  un Office Script lo empaqueta en ZIP y Adobe PDF Services lo convierte en PDF.
+
+LOS SÍMBOLOS
+- Hay tres tipos:
+  a) Estándar (22, ya incluidos): Control de acceso 10, Alarma 10 y Video 2. Ejemplos: lector de
+     tarjeta, cerradura electrónica, torniquete, barrera vehicular, sensor de contacto, detector de
+     rotura de vidrio, sirena, botón de pánico, detector infrarrojo, cámara CCTV y cámara PTZ.
+  b) Genéricos (los crea el usuario en la pantalla "Símbolos"): una forma (círculo, cuadrado,
+     triángulo, rombo, estrella…), un color y una letra de 1 o 2 caracteres.
+  c) Oficiales (los crea el usuario a partir de un dibujo real): se cargan desde un archivo de
+     AutoCAD (.dxf) o un .svg y se organizan en grupos.
+- Cómo se dibujan: cada símbolo es una plantilla SVG de 100 × 100 unidades que se escala al tamaño
+  pedido. Se dibujan en blanco y negro, en dos pasadas: primero un "halo" blanco y luego la tinta
+  negra con relleno blanco. Así no se confunden con las líneas negras del plano y se leen hasta con
+  2 px. El grosor del contorno es proporcional al tamaño. Algunos se pueden girar (barrera, lazo
+  vehicular, sirena, infrarrojo, CCTV y los oficiales marcados como "Gira").
+- Cada símbolo tiene un CÓDIGO único que queda guardado en el archivo. Si alguien cambia el dibujo
+  de un símbolo, se crea un código nuevo y el anterior queda como "Reemplazado": lo que ya estaba
+  colocado en planos anteriores no cambia.
+- La lista de símbolos vive en SharePoint (lista de símbolos), así que se agregan, ordenan o
+  desactivan sin tocar la app. La leyenda pone una fila por cada tipo de símbolo usado.
+
+POR QUÉ SE USA EL ARCHIVO DXF DE AUTOCAD (y no el DWG)
+- AutoCAD no guarda en SVG, y los símbolos oficiales se dibujan en AutoCAD.
+- DWG (el formato normal de AutoCAD) es cerrado: Autodesk no publica cómo está hecho por dentro,
+  y leerlo exige licencias o librerías comerciales.
+- DXF (Drawing Exchange Format) es el formato de INTERCAMBIO que el propio Autodesk documenta
+  públicamente. Es un archivo de texto: cada línea dice "qué es" (un código) y "su valor"
+  (por ejemplo: línea, círculo, arco, texto, coordenadas). Por eso un programa propio lo puede leer
+  sin instalar nada y sin pagar licencias.
+- Se pide guardarlo como "AutoCAD 2018 DXF" con "Seleccionar objetos" (solo el símbolo, no todo el
+  plano). Las versiones muy viejas (R12) parten los sombreados en cientos de pedacitos, por eso se pide
+  2018.
+- Recorrido de un símbolo de AutoCAD hasta el editor:
+  1. En AutoCAD: Guardar como → AutoCAD 2018 DXF → seleccionar solo el símbolo.
+  2. En OPP-S (pantalla Símbolos): "Nuevo símbolo oficial", elegir el .dxf.
+  3. Un flujo de Power Automate lo envía a un Office Script (programa en TypeScript, unas 680 líneas,
+     que corre en Excel Online) que lee el DXF y lo convierte a SVG: líneas, polilíneas con arcos,
+     círculos, arcos, elipses, curvas spline, sombreados sólidos, textos y bloques (incluso girados,
+     escalados o en espejo). Une las líneas que se tocan para formar figuras cerradas, escala el
+     dibujo al cuadro de 100 × 100 e invierte el eje Y (en AutoCAD Y crece hacia arriba; en pantalla,
+     hacia abajo). Las cotas y los puntos se ignoran y se avisa.
+  4. La app convierte ese SVG a la plantilla del editor (blanco y negro con halo) y muestra la
+     vista previa. Al guardar, queda disponible para todos en el panel de símbolos.
+- ¿Por qué un Office Script y no otra cosa? Power Automate no puede ejecutar código propio por sí
+  solo; los Office Scripts vienen incluidos en Microsoft 365, sin servidores externos ni licencias
+  adicionales.
+
+
+======================================================================
+2. ¿QUÉ ES UN SVG?
+======================================================================
+
+- SVG = Scalable Vector Graphics (gráficos vectoriales escalables). Es un estándar abierto de la web
+  (W3C) que entienden todos los navegadores, Power Apps, Office y muchos programas de dibujo.
+- Diferencia con un PNG o JPG:
+  * Un PNG/JPG es una cuadrícula de puntos de color (píxeles). Al ampliar se ve "pixelado".
+  * Un SVG describe FIGURAS con coordenadas: "línea de A a B", "círculo de centro C y radio R",
+    "texto en tal posición". Se dibuja de nuevo a cualquier tamaño y siempre se ve nítido.
+- Es texto: se puede abrir con el Bloc de notas y leerlo. Ejemplo:
+    <svg width="200" height="100">
+      <circle cx="50" cy="50" r="40" stroke="black" fill="white"/>
+      <text x="110" y="55">Lector</text>
+    </svg>
+- Por qué se eligió en OPP-S:
+  * Power Apps lo puede GENERAR con fórmulas de texto (no hay otra forma de dibujar en Power Apps).
+  * Las marcas quedan nítidas a cualquier zoom.
+  * Puede llevar dentro la imagen del plano, las marcas y una copia de los datos para reeditar.
+  * Se abre en cualquier navegador sin programas especiales.
+- Puede contener imágenes (el plano de fondo va incrustado como PNG) y vectores encima.
+
+
+======================================================================
+3. REVISIÓN DE PLANOS CON VISIÓN ARTIFICIAL
+======================================================================
+
+QUÉ ES
+- Aplicación de escritorio para Windows (con instalador) que ayuda a revisar planos de Diseño de
+  Máquinas contra la Guía para el desarrollo de planos 2025 de la ACP y la norma ASME Y14.5-2018.
+- Lee el plano, extrae su contenido, aplica la lista de verificación (103 puntos) y entrega
+  "hallazgos" con evidencia, ubicación, consecuencia, fundamento, corrección propuesta, prioridad
+  (alta, media o baja) y certeza. Marca cada hallazgo con su número sobre la hoja.
+- NO aprueba planos: el revisor confirma o descarta cada hallazgo. "Lo que no encuentra no demuestra
+  que el plano cumpla".
+
+QUÉ ARCHIVOS LEE
+- Inventor .idw (sin necesidad de tener Inventor instalado), PDF vectorial (de AutoCAD o Inventor),
+  PDF escaneado, imágenes y DXF.
+
+LIBRERÍAS Y HERRAMIENTAS
+- Python 3.12: lenguaje de toda la aplicación.
+- PySide6 (Qt 6): la interfaz gráfica (ventanas, visor de hojas, trabajo en segundo plano).
+- PyMuPDF: lee los PDF (texto con su posición, líneas, conversión a imagen) y genera los reportes PDF.
+- OpenCV: visión por computador (procesamiento de imágenes): blanco y negro, detección de líneas,
+  rectángulos, celdas, círculos y sellos; además ejecuta la red neuronal del detector de símbolos.
+- NumPy: cálculo con matrices (las imágenes son matrices de números).
+- OCR de Windows (el lector de texto que trae Windows, llamado desde PowerShell): lee el texto
+  de planos escaneados o PDF sin texto.
+- Red neuronal propia (detector de símbolos): entrenada con PyTorch en la GPU del equipo y exportada
+  al formato ONNX; dentro de la app la ejecuta OpenCV. Es pequeña (unos 0,86 millones de parámetros).
+  Para entrenarla se usaron etiquetas sacadas del propio CAD y datos sintéticos.
+- InventorLoader + olefile: leen el archivo .idw por dentro (por ingeniería inversa).
+- fontTools: prepara la fuente de símbolos GD&T (tolerancias geométricas).
+- Diccionarios Hunspell (inglés y español): revisión de ortografía.
+- SQLite: base de datos local de análisis y hallazgos.
+- openpyxl: reporte en Excel. Pillow: dibuja los números sobre las hojas.
+- PyInstaller + Inno Setup: empaquetan la app en un instalador .exe (no hace falta instalar Python).
+
+CÓMO FUNCIONA (paso a paso)
+1. Lectura:
+   - Si el archivo es .idw o PDF vectorial, los datos se leen EXACTOS (texto y líneas reales del CAD).
+   - Si es escaneado o imagen, se usa OCR + visión por computador (con orientación automática si la
+     hoja está girada y una segunda lectura con recortes ampliados).
+2. Extracción: cajetín (rótulo), bloque de revisiones, vistas y su escala, cotas con tolerancias,
+   tablas, notas, globos, símbolos y zonas del marco.
+3. Reglas: compara todo contra la lista de verificación (formato de cotas, fechas, globos contra
+   ítems, ortografía, coherencia entre los planos de un juego, etc.).
+4. Comprobación geométrica: en .idw compara el valor escrito de una cota con la longitud dibujada.
+5. Resultado: lista de hallazgos con su certeza:
+   - "Observable" cuando se leyó directo del CAD;
+   - "Inferencia" cuando viene de OCR o de la red neuronal (menos seguro).
+6. El revisor valida y exporta reportes en Excel y PDF.
+
+RESULTADO DEL PILOTO
+- Con un juego de 30 planos .idw encontró errores reales (pendientes de validar): filas copiadas con
+  datos arrastrados, notas sin completar ("WELD ?????"), un error de plantilla repetido en 14 planos
+  ("DIMESIONAL TOLERANCES") y 3 cotas cuyo valor no coincide con lo dibujado.
+
+
+======================================================================
+4. APLICACIÓN DE MODIX (MONITOR Y CONTROL DE LA IMPRESORA MODIX BIG METER)
+======================================================================
+
+QUÉ ES
+- Programa para Windows que se conecta a la impresora 3D Modix Big Meter (de gran formato) para
+  vigilar y controlar la impresión. Tiene dos partes:
+  * PRINCIPAL: en la PC conectada a la impresora y a una cámara USB. Ve y controla todo.
+  * CLIENTE: en otra computadora (misma red o por Internet). Solo mira: estado, cámara y modelo 3D.
+- No requiere instalar Python: cada parte lleva su propio entorno (versión 8 con instalador).
+
+CÓMO SE COMUNICA CON LA IMPRESORA
+- La Modix usa una tarjeta controladora Duet con el firmware RepRapFirmware 3, que tiene una
+  interfaz web (API HTTP). La app le pregunta cada segundo: estado, capa, posición de la boquilla,
+  temperaturas, herramienta activa y eventos.
+
+LIBRERÍAS
+- Python 3.12: lenguaje.
+- PyQt5: interfaz gráfica (ventanas, botones, pestañas).
+- pyqtgraph + PyOpenGL: visor 3D del G-code (el archivo de instrucciones de la impresora), con un
+  color por capa.
+- NumPy: cálculos de la geometría y del mapa de la cama.
+- requests: comunicación HTTP con la Duet y con el puente de Internet.
+- OpenCV + pygrabber: cámara USB (elegirla por nombre, capturar y comprimir la imagen).
+- Servidor web integrado de Python (http.server): para ver cámara, estado y modelo desde otro equipo.
+- Puente HTTPS (programa propio en un servicio en la nube gratuito): permite ver la impresión desde
+  cualquier red sin abrir puertos del router. El cliente es solo de lectura y el enlace se revoca
+  al cerrar el acceso.
+- PrusaSlicer / CuraEngine (programas externos): para "laminar" (convertir el modelo 3D en G-code)
+  con un perfil calibrado.
+
+FUNCIONES PRINCIPALES
+- Visor 3D del G-code: en vivo (solo lo ya impreso), modelo completo o por capa.
+- Mapa real de la cama (heightmap de la Duet) y deformación visual exagerada para ver desniveles.
+- Tiempo transcurrido, tiempo restante estimado, porcentaje, capa y temperaturas.
+- Registro de eventos (pausa, error, cancelación, pérdida de conexión, falta de filamento, fin) con la
+  línea exacta del G-code donde ocurrió, y archivos para reanudar la impresión (revisados por el
+  operador).
+- Control de la máquina: mover ejes X/Y/Z, ir a home, temperaturas, cambio de herramienta, velocidad,
+  flujo, ventilador, apagar calentadores, PARADA DE EMERGENCIA y consola de comandos.
+- Luces: usa las macros y salidas ya configuradas en la impresora (no asigna pines nuevos).
+- Preparación: abrir STL/OBJ/3MF, mover, girar, escalar, duplicar y distribuir piezas, y exportar.
+
+LÍMITES
+- Las medidas de la placa y el diámetro de boquilla los confirma el operador (la app no puede medirlos).
+- El seguimiento confirma el archivo y la línea, no certifica físicamente cada trazo impreso.
+- El acceso por Internet depende del servicio gratuito en la nube (puede tardar en "despertar").
+
+
+======================================================================
+5. PLANOS A 3D
+======================================================================
+
+QUÉ ES
+- Aplicación que abre un plano 2D (PDF vectorial o DXF) y reconstruye automáticamente un modelo 3D
+  aproximado de la pieza. Es un solo archivo HTML que se abre con Edge o Chrome: no se instala nada,
+  no usa servidor ni Internet. Los planos no salen del equipo.
+- Al hacer clic en una cara del modelo 3D se resalta la línea del plano que la representa, y al revés.
+
+LIBRERÍAS
+- Three.js (versión 0.170, licencia MIT): la librería más usada para dibujar 3D en el navegador
+  (visor, luces, cámara, exportación GLB/STL/OBJ).
+- PDF.js (de Mozilla, la de Firefox; licencia Apache 2.0): lee el PDF y extrae sus líneas y textos.
+- Módulos propios en JavaScript (el "motor"):
+  * extraer_pdf / dxf: obtienen las líneas (con grosor y tipo de trazo) y los textos.
+  * análisis: reconoce el marco, el rótulo, las tablas, separa las vistas y clasifica las líneas
+    (contorno visible, oculta, eje, rayado de corte, cota) por su grosor y tipo de trazo.
+  * geometría: convierte las líneas de cada vista en regiones cerradas (caras).
+  * modelado: reconstruye el sólido (ver abajo).
+  * CSG (geometría sólida constructiva): operaciones booleanas entre sólidos (unión, resta,
+    intersección), como en un programa CAD.
+  * vínculo: relaciona cada cara 3D con su línea del plano.
+  * trabajador (Web Worker): hace el cálculo pesado en segundo plano para que la ventana no se congele.
+- construir.py (Python): junta todo en un único HTML. Python solo hace falta para reconstruirlo.
+
+CÓMO RECONSTRUYE EL 3D (como lo haría un dibujante)
+1. Ubica las vistas: el alzado (vista principal) fija el ancho y el alto; las vistas alineadas con
+   él dan la profundidad. Reconoce si el plano está en primer o en tercer diedro.
+2. Pieza de revolución (tiene eje de simetría, vista circular o cotas Ø): gira el medio perfil
+   alrededor del eje y resta los agujeros.
+3. Pieza prismática: "extruye" la silueta de cada vista y se queda con la intersección de todas
+   (lo que está dentro de las tres siluetas); luego vacía lo que no está ocupado y resta los agujeros,
+   usando las líneas ocultas o los cortes para saber su profundidad.
+4. Cada cara del sólido recuerda de qué vista y de qué línea salió (por eso funciona el vínculo).
+
+EXPORTA
+- GLB (3D con apariencia), STL y OBJ (en milímetros), PNG (captura), reporte JSON o PDF, y el proyecto
+  completo (.p3d) para abrirlo en otro equipo.
+
+LÍMITES
+- Es una reconstrucción APROXIMADA: no certifica cotas, roscas, tolerancias ni fabricación.
+- No funciona con planos escaneados (necesita líneas vectoriales). Algunos conjuntos y fundiciones
+  requieren revisión.
+
+
+======================================================================
+6. PREGUNTAS QUE PROBABLEMENTE HAGAN
+======================================================================
+
+¿Por qué OPP-S se hizo en Power Apps y no en un programa "normal"?
+- Porque ya está dentro de Microsoft 365 de la empresa: mismo inicio de sesión, permisos de
+  SharePoint, sin servidores ni licencias adicionales, y mantenible por personal no programador.
+
+¿Dónde quedan los archivos de OPP-S?
+- En SharePoint, en la biblioteca del proyecto: el original, las páginas PNG de los PDF y los SVG
+  editados. Los comentarios y el historial (trazabilidad) quedan en listas de SharePoint.
+
+¿Se pierde calidad al marcar sobre el plano?
+- No. El plano de fondo se conserva tal cual y las marcas son vectoriales (nítidas a cualquier zoom).
+
+¿Puedo volver a editar un plano ya marcado?
+- Sí. El SVG guarda una copia de los objetos, y al reabrirlo cada objeto se puede mover, cambiar o borrar.
+
+¿Por qué los símbolos son en blanco y negro?
+- Para que se vean igual impresos o en pantalla, y para que se lean hasta en 2 px. El halo blanco
+  los separa de las líneas negras del plano.
+
+¿Puedo agregar un símbolo nuevo de AutoCAD?
+- Sí: guardarlo como "AutoCAD 2018 DXF" seleccionando solo el símbolo y cargarlo en la pantalla
+  Símbolos. Queda disponible para todos.
+
+¿Por qué DXF y no DWG?
+- DWG es cerrado (Autodesk no publica su estructura). DXF es el formato de intercambio documentado
+  públicamente y en texto, así que se puede leer con un programa propio sin licencias.
+
+¿La revisión con visión artificial reemplaza al revisor?
+- No. Propone hallazgos con evidencia; el revisor decide. Es un apoyo para no omitir puntos tediosos.
+
+¿Qué es "visión artificial" aquí?
+- Que el programa "mira" la imagen del plano: detecta líneas, celdas, círculos y símbolos, y lee el
+  texto con OCR. En PDF vectoriales o .idw no hace falta "mirar": se lee el dato exacto.
+
+¿Qué es una red neuronal / el detector?
+- Un modelo que aprendió con miles de ejemplos a reconocer símbolos dibujados en los planos. Se entrenó
+  aparte (PyTorch) y dentro de la app solo se usa (OpenCV), sin Internet.
+
+¿La app de Modix puede dañar la impresora?
+- Los controles los usa el operador desde la estación principal; respetan los límites configurados y
+  hay parada de emergencia. El cliente remoto no puede controlar nada.
+
+¿Planos a 3D sirve para fabricar?
+- No directamente: es para entender y visualizar la pieza. El modelo es aproximado y debe revisarse.

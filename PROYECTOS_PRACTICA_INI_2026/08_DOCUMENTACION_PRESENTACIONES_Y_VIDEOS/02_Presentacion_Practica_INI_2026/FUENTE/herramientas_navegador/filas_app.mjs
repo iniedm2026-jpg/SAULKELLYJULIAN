@@ -1,0 +1,14 @@
+const nombre = process.argv[2];
+const v = await (await fetch("http://127.0.0.1:9222/json/version")).json();
+const ws = new WebSocket(v.webSocketDebuggerUrl); await new Promise(ok => ws.onopen = ok);
+let id = 0; const pend = new Map();
+ws.onmessage = m => { const d = JSON.parse(m.data); if (pend.has(d.id)) { pend.get(d.id)(d); pend.delete(d.id); } };
+const send = (method, params = {}, sessionId) => new Promise(ok => { const i = ++id; pend.set(i, ok); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+const { result: { targetId } } = await send("Target.createTarget", { url: "https://make.powerapps.com/environments/9abd7fc3-6832-e290-b7fb-b9274ab38415/apps" });
+const { result: { sessionId } } = await send("Target.attachToTarget", { targetId, flatten: true });
+await send("Page.bringToFront", {}, sessionId);
+await new Promise(s => setTimeout(s, 15000));
+const ev = e => send("Runtime.evaluate", { expression: e, returnByValue: true }, sessionId).then(r => r.result?.result?.value);
+console.log(await ev(`[...document.querySelectorAll('*')].filter(x => x.childElementCount === 0 && (x.innerText||'').trim() === ${JSON.stringify(nombre)}).map(x => { const k = x.getBoundingClientRect(); return x.tagName + '@' + Math.round(k.x) + ',' + Math.round(k.y) + ' ' + Math.round(k.width) + 'x' + Math.round(k.height) + ' a=' + (x.closest('a') ? x.closest('a').href.slice(0,160) : '-'); }).join('\n')`));
+console.log("target", targetId);
+ws.close();
