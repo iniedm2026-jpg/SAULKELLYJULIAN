@@ -1,0 +1,29 @@
+{
+  "base_model": "apple/mobilevit-xx-small",
+  "dataset": "Masamsa/3d-print-failure-detection",
+  "image_size": 256,
+  "batch_size": 64,
+  "lr": 0.0003,
+  "lr_backbone": 3e-05,
+  "weight_decay": 0.0002,
+  "num_epochs_trained": 5,
+  "best_val_macro_f1": 0.9011,
+  "label2id": {
+    "normal": 0,
+    "failure": 1
+  },
+  "id2label": {
+    "0": "normal",
+    "1": "failure"
+  },
+  "onnx_opset": 14,
+  "onnx_input": {
+    "name": "pixel_values",
+    "shape": [
+      1,
+      3,
+      256,
+      256
+    ]
+  }
+}
