@@ -1,0 +1,1466 @@
+# ************************************************************************************************
+# Warning: YAML source code for Canvas Apps should only be used to review changes made within Power Apps Studio and for minor edits (Preview).
+# Use the maker portal to create and edit your Power Apps.
+# 
+# The schema file for Canvas Apps is available at https://go.microsoft.com/fwlink/?linkid=2304907
+# 
+# For more information, visit https://go.microsoft.com/fwlink/?linkid=2292623
+# ************************************************************************************************
+Screens:
+  Reportes:
+    Properties:
+      Fill: =RGBA(255, 255, 255, 1)
+      LoadingSpinnerColor: =RGBA(0, 120, 212, 1)
+      OnVisible: "=Refresh('Supervisores-marcaciones');\r\nClear(colMisSecciones);\r\nSet(verBorrarShift,false);\r\n\r\nSet(verOpciones,false);\r\n\r\nForAll(\r\n    Filter(\r\n        'Supervisores-marcaciones',\r\n        Lower(Nombre.Email) = Lower(User().Email)\r\n    ) As reg,\r\n    ForAll(\r\n        reg.Sección As sec,\r\n        If(\r\n            IsBlank(\r\n                LookUp(\r\n                    colMisSecciones,\r\n                    Value = sec.Value\r\n                )\r\n            ),\r\n            Collect(\r\n                colMisSecciones,\r\n                {\r\n                    Value: sec.Value\r\n                }\r\n            )\r\n        )\r\n    )\r\n);\r\n\r\n\r\nClear(colExpandida);\r\n\r\nForAll(\r\n    'Supervisores-marcaciones' As reg,\r\n    ForAll(\r\n        reg.Sección As sec,\r\n        Collect(\r\n            colExpandida,\r\n            {\r\n                Secc: sec.Value,\r\n                Email: Lower(reg.Nombre.Email)\r\n            }\r\n        )\r\n    )\r\n);\r\n\r\nSet(\r\n    varAuth,\r\n    !IsBlank(\r\n        LookUp(\r\n            colExpandida,\r\n            Secc = \"Admin\" &&\r\n            Lower(Email) = Lower(User().Email) \r\n            \r\n        )\r\n    )\r\n);\r\nClear(colSeccionesUsuario);\r\n\r\nForAll(\r\n    Filter(\r\n        colExpandida,\r\n        Lower(Email) = Lower(User().Email)\r\n    ),\r\n    Collect(\r\n        colSeccionesUsuario,\r\n        Secc\r\n    )\r\n);\r\n\r\n\r\n"
+    Children:
+      - ScreenContainer3:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Fill: =RGBA(245, 245, 245, 1)
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =10
+            PaddingBottom: =16
+            PaddingLeft: =16
+            PaddingRight: =16
+            PaddingTop: =16
+            Width: =Parent.Width
+          Children:
+            - HeaderContainer3:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  Fill: =App.Theme.Colors.Primary
+                  FillPortions: =0
+                  Height: =68
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =5
+                  PaddingRight: =6
+                Children:
+                  - Header2:
+                      Control: Header@0.0.44
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Fill: |+
+                          =RGBA(0,60,109,1)
+                        Logo: ='logopng-removebg-preview'
+                        Title: ="Reportes de Marcaciones (Manuales)"
+            - Container8:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0.08
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutMinHeight: =16
+                  LayoutMinWidth: =16
+                  PaddingBottom: =8
+                  PaddingLeft: =8
+                  PaddingRight: =8
+                  PaddingTop: =8
+                Children:
+                  - InformationButton1:
+                      Control: ModernInformationButton@1.0.1
+                      Properties:
+                        Content: ="En esta pantalla podrá visualizar, generar y consultar la información correspondiente a sus reportes de marcaciones. Para obtener más información sobre el uso de la aplicación de Reportes de Marcaciones y Reportes SIA, haga clic en el botón Ayuda ubicado en la cinta de opciones del lado derecho."
+                        Height: =50
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        Width: =90
+                  - Icon16:
+                      Control: Classic/Icon@2.5.0
+                      Properties:
+                        BorderColor: =RGBA(0, 0, 0, 0)
+                        Color: =RGBA(0, 51, 100, 1)
+                        DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                        DisabledColor: =RGBA(225, 223, 221, 1)
+                        DisabledFill: =RGBA(0, 0, 0, 0)
+                        FocusedBorderThickness: =4
+                        Height: =50
+                        HoverBorderColor: =RGBA(0, 0, 0, 0)
+                        HoverColor: =RGBA(16, 110, 190, 1)
+                        HoverFill: =RGBA(0, 0, 0, 0)
+                        Icon: =Icon.Hamburger
+                        LayoutMinHeight: =16
+                        LayoutMinWidth: =16
+                        OnSelect: =If(verOpciones=true,Set(verOpciones,false),Set(verOpciones,true))
+                        PressedBorderColor: =RGBA(0, 0, 0, 0)
+                        PressedColor: =RGBA(16, 110, 190, 1)
+                        PressedFill: =RGBA(0, 0, 0, 0)
+                        Tooltip: ="Haga click para viajar a las otras funciones"
+            - BodyContainer1:
+                Control: GroupContainer@1.5.0
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  PaddingBottom: =2
+                  PaddingTop: =4
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - SidebarContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        Fill: =RGBA(255, 255, 255, 1)
+                        FillPortions: =If(And(Reportes.Size = ScreenSize.Small, Or(newMode, isItemSelected)), 0, 3)
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =10
+                        PaddingBottom: =10
+                        PaddingLeft: =10
+                        PaddingRight: =10
+                        PaddingTop: =10
+                        Visible: =If(And(Reportes.Size = ScreenSize.Small, Or(newMode, isItemSelected)), false, true)
+                      Children:
+                        - SearchContainer1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =RGBA(245, 245, 245, 1)
+                              FillPortions: =0
+                              Height: =44
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinWidth: =16
+                              PaddingRight: =5
+                            Children:
+                              - Dropdown1:
+                                  Control: Classic/ComboBox@2.4.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    BorderColor: =RGBA(245, 245, 245, 1)
+                                    ChevronBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronDisabledBackground: =RGBA(242, 242, 241, 0)
+                                    ChevronDisabledFill: =RGBA(161, 159, 157, 1)
+                                    ChevronFill: =RGBA(50, 49, 48, 1)
+                                    ChevronHoverBackground: =RGBA(245, 245, 245, 1)
+                                    ChevronHoverFill: =RGBA(50, 49, 48, 1)
+                                    Color: =RGBA(50, 49, 48, 1)
+                                    DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                    DisabledColor: =RGBA(161, 159, 157, 1)
+                                    DisabledFill: =RGBA(242, 242, 241, 0)
+                                    DisplayFields: =["Value"]
+                                    Fill: =RGBA(245, 245, 245, 1)
+                                    FillPortions: =1
+                                    Font: =Font.'Segoe UI'
+                                    Height: =Parent.Height
+                                    HoverBorderColor: =RGBA(16, 110, 190, 1)
+                                    HoverColor: =RGBA(50, 49, 48, 1)
+                                    HoverFill: =RGBA(245, 245, 245, 1)
+                                    InputTextPlaceholder: ="Búsqueda por unidad"
+                                    Items: |-
+                                      =Sort(
+                                          Choices([@'Prueba Marcaciones'].Sección),
+                                          Value
+                                      )
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    PaddingBottom: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    PressedBorderColor: =RGBA(16, 110, 190, 1)
+                                    PressedColor: =RGBA(255, 255, 255, 1)
+                                    PressedFill: =RGBA(0, 120, 212, 1)
+                                    SearchFields: =["Value"]
+                                    SelectionColor: =RGBA(255, 255, 255, 1)
+                                    SelectionFill: =RGBA(0, 120, 212, 1)
+                                    Size: =11
+                                    Tooltip: ="Seleccione la unidad de los reportes a filtrar."
+                              - Icon3:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(122, 138, 143, 1)
+                                    DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                    DisabledColor: =RGBA(225, 223, 221, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =4
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(16, 110, 190, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.Search
+                                    LayoutMinHeight: =16
+                                    LayoutMinWidth: =16
+                                    OnSelect: =Set(varBuscar, Dropdown1.Selected.Value)
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(16, 110, 190, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =30
+                        - AddNewContainer1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =44
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                              Visible: =If(Reportes.Size = ScreenSize.Small,true,false)
+                            Children:
+                              - AddNewButton1:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    Align: =Align.Left
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                    FillPortions: =1
+                                    FontSize: =14
+                                    Height: =44
+                                    Icon: ="Add"
+                                    LayoutMinWidth: =60
+                                    OnSelect: |-
+                                      =NewForm(Form1); UpdateContext({ newMode: true })
+                                    Text: ="New"
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =80
+                        - Container2:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =32
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =16
+                              LayoutMinWidth: =16
+                            Children:
+                              - DatePicker1:
+                                  Control: ModernDatePicker@1.0.1
+                                  Properties:
+                                    BasePaletteColor: =RGBA(5, 102, 178, 1)
+                                    FillPortions: =1
+                                    Height: =16
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =16
+                                    Placeholder: ="Búqueda por fecha"
+                                    Width: =280
+                              - Icon2:
+                                  Control: Classic/Icon@2.5.0
+                                  Properties:
+                                    BorderColor: =RGBA(0, 0, 0, 0)
+                                    Color: =RGBA(122, 138, 143, 1)
+                                    DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                    DisabledColor: =RGBA(225, 223, 221, 1)
+                                    DisabledFill: =RGBA(0, 0, 0, 0)
+                                    FocusedBorderThickness: =50
+                                    Height: =30
+                                    HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                    HoverColor: =RGBA(166, 215, 153, 1)
+                                    HoverFill: =RGBA(0, 0, 0, 0)
+                                    Icon: =Icon.Reload
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =16
+                                    OnSelect: |
+                                      =Set(varBuscar, Blank());
+                                      Reset(DatePicker1);
+                                      Refresh('Prueba Marcaciones');
+
+                                      Reset(Dropdown1)
+                                    PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                    PressedColor: =RGBA(16, 110, 190, 1)
+                                    PressedFill: =RGBA(0, 0, 0, 0)
+                                    Width: =25
+                        - Table2:
+                            Control: Table@1.0.278
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Start
+                              BasePaletteColor: =RGBA(5, 102, 178, 1)
+                              EnableRangeSelection: ='PowerAppsOneGrid.EnableRangeSelection'.Enable
+                              EnableSorting: ='PowerAppsOneGrid.EnableSorting'.Enable
+                              FillPortions: =1.3
+                              Items: "=Filter(\r\n    'Prueba Marcaciones',\r\n    (\r\n    varSec1 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec2 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec3 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec4 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec5 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec6 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec7 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec8 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec9 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec10 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec11 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec12 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec13 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec14 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec15 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n        varSec16 = \"Admin\" && tipoArchivo = \"xlsx\" ||\r\n\r\n\r\n\r\n        seccion2 = varSec1 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec2 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec3 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec4 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec5 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec6 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec7 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec8 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec9 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec10 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec11 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec12 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec13 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec14 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec15 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec16 && tipoArchivo = \"xlsx\"||\r\n        seccion2 = varSec17 && tipoArchivo = \"xlsx\"\r\n     \r\n  \r\n    )\r\n    \r\n   &&\r\n(\r\n  IsBlank(Dropdown1.Selected.Value)\r\n        ||\r\n        Dropdown1.Selected.Value = seccion2\r\n\r\n)&&\r\n\r\n(\r\n    IsBlank(DatePicker1.SelectedDate)\r\n    ||\r\n    (\r\n        DatePicker1.SelectedDate >= 'Fecha de Inicio'\r\n        &&\r\n        DatePicker1.SelectedDate <= 'Fecha Final'\r\n    )\r\n)\r\n)\r\n"
+                              OnSelect: |+
+                                =UpdateContext({ isItemSelected: true, newMode: false, CurrentItem:Table2.Selected });
+                                UpdateContext({ varconfirmación3: false});
+                                UpdateContext({ varcon: false});
+                                UpdateContext({ varcheck: false});
+
+
+                                Set(varPDF, CurrentItem.'Link to item');
+
+                              ReflowBehavior: ='PowerAppsOneGrid.ReflowBehavior'.ListOnly
+                              Tooltip: ="Haga click en su reporte"
+                            Children:
+                              - Name2:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Name"
+                                    FieldName: ="{Name}"
+                                    FieldType: ="s"
+                                    Order: =2
+                              - Estado4:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Estado"
+                                    FieldName: ="Estado"
+                                    FieldType: ="E"
+                                    Order: =4
+                              - Content type4:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Content type"
+                                    FieldName: ="{ContentType}"
+                                    FieldType: ="E"
+                                    Order: =6
+                              - File name with extension4:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="File name with extension"
+                                    FieldName: ="{FilenameWithExtension}"
+                                    FieldType: ="s"
+                                    Order: =7
+                              - Created4:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Created"
+                                    FieldName: ="Created"
+                                    FieldType: ="d"
+                                    Order: =8
+                              - Modified4:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Modified"
+                                    FieldName: ="Modified"
+                                    FieldType: ="d"
+                                    Order: =8
+                              - Created By4:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Created By"
+                                    FieldName: ="Author"
+                                    FieldType: ="E"
+                                    Order: =9
+                              - Modified By4:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="Modified By"
+                                    FieldName: ="Editor"
+                                    FieldType: ="E"
+                                    Order: =9
+                              - fechafiltro1:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="fechafiltro"
+                                    FieldName: ="fechafiltro"
+                                    FieldType: ="D"
+                                    Order: =10
+                                    Visible: =false
+                              - ID1:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="ID"
+                                    FieldName: ="ID"
+                                    FieldType: ="n"
+                                    Order: =11
+                              - tipoArchivo1:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="tipoArchivo"
+                                    FieldName: ="tipoArchivo"
+                                    FieldType: ="s"
+                                    Order: =12
+                              - seccion21:
+                                  Control: TableDataField@1.5.0
+                                  Variant: textualColumn
+                                  IsLocked: true
+                                  Properties:
+                                    FieldDisplayName: ="seccion2"
+                                    FieldName: ="seccion2"
+                                    FieldType: ="s"
+                                    Order: =13
+                  - DeleteConfirmDialogContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        FillPortions: =7
+                        LayoutDirection: =LayoutDirection.Vertical
+                        Visible: |-
+                          =
+                          If(deleteMode, true, false)
+                        Width: =0
+                      Children:
+                        - ConfirmDeleteLabelContainer1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutAlignItems: =LayoutAlignItems.End
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              PaddingBottom: =20
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - TextCanvas1:
+                                  Control: Text@0.0.51
+                                  Properties:
+                                    Align: ='TextCanvas.Align'.Center
+                                    FillPortions: =1
+                                    Size: =16
+                                    Text: ="¿Usted está seguro que desea borrar este reporte de marcaciones?"
+                        - ConfirmDeleteButtonBarContainer1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =15
+                              LayoutJustifyContent: =LayoutJustifyContent.Center
+                              LayoutWrap: =true
+                              RadiusBottomLeft: =0
+                              RadiusBottomRight: =0
+                              RadiusTopLeft: =0
+                              RadiusTopRight: =0
+                            Children:
+                              - ConfirmDeleteButton1:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    AccessibleLabel: ="Delete"
+                                    IconStyle: ='ButtonCanvas.IconStyle'.Filled
+                                    OnSelect: |-
+                                      =RemoveIf(
+                                          'Prueba Marcaciones',
+                                          ID = Table2.Selected.ID
+                                      );
+                                      UpdateContext({ varconfirmación3: true });
+                                      UpdateContext({ deleteMode: false })
+                                    Text: ="Borrar"
+                              - CancelDeleteButton1:
+                                  Control: Button@0.0.45
+                                  Properties:
+                                    AccessibleLabel: ="Cancel"
+                                    Appearance: ='ButtonCanvas.Appearance'.Secondary
+                                    OnSelect: |-
+                                      =UpdateContext({ deleteMode: false })
+                                    Text: ="Cancelar"
+                  - RightContainer1:
+                      Control: GroupContainer@1.5.0
+                      Variant: AutoLayout
+                      Properties:
+                        DropShadow: =DropShadow.None
+                        FillPortions: =7
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =16
+                        PaddingBottom: =2
+                        PaddingLeft: =2
+                        PaddingRight: =2
+                        RadiusBottomLeft: =0
+                        RadiusBottomRight: =0
+                        RadiusTopLeft: =0
+                        RadiusTopRight: =0
+                        Visible: =If(Or(deleteMode, And(Reportes.Size = ScreenSize.Small, !newMode, !isItemSelected)), false, true)
+                        Width: =0
+                      Children:
+                        - Container1:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              FillPortions: =0
+                              Height: =60
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutMinHeight: =40
+                            Children:
+                              - Container21:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutMinHeight: =60
+                                    PaddingLeft: =If(Reportes.Size = ScreenSize.Small,8,12)
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                  Children:
+                                    - Button2_2:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          BorderThickness: =0
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          Fill: =RGBA(0, 60, 109, 1)
+                                          FillPortions: =0.17
+                                          Font: =Font.'Segoe UI'
+                                          Height: =Parent.Height/2
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(255, 255, 255, 1)
+                                          HoverFill: =RGBA(16, 110, 190, 1)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |-
+                                            =NewForm(Form1); UpdateContext({ newMode: true }); UpdateContext({ varconfirmación: true }); UpdateContext({ varconfirmación3: false }); UpdateContext({ varcheck: true }); UpdateContext({ textconfirm: false });
+                                            UpdateContext({ varcon: false });
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PressedBorderColor: =RGBA(0, 69, 120, 1)
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(16, 110, 190, 1)
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                          Size: =12
+                                          Text: ="+ Nuevo Reporte"
+                                          Tooltip: ="Haga click para generar un nuevo reporte"
+                                          Visible: =If(Reportes.Size = ScreenSize.Small, false, And(!newMode, !deleteMode))
+                                          Width: =130
+                                    - DeleteButton1:
+                                        Control: Button@0.0.45
+                                        Properties:
+                                          Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                          BasePaletteColor: =RGBA(249, 83, 109, 1)
+                                          Icon: ="Delete"
+                                          OnSelect: |-
+                                            =UpdateContext({ deleteMode: true, selectedRecord: Table2.Selected });
+
+                                            UpdateContext({vardeletelabel:false});
+                                          PaddingLeft: =0
+                                          PaddingRight: =2
+                                          Text: ="Delete"
+                                          Visible: =And(!newMode, !deleteMode)
+                                          Width: =If(Reportes.Size = ScreenSize.Small, 75, 80)
+                                    - BackIcon1:
+                                        Control: Button@0.0.45
+                                        Properties:
+                                          Appearance: ='ButtonCanvas.Appearance'.Transparent
+                                          Icon: ="ArrowLeft"
+                                          Layout: ='ButtonCanvas.Layout'.IconBefore
+                                          OnSelect: |-
+                                            =ResetForm(Form1); UpdateContext({ newMode: false, editMode: false, CurrentItem: First(Table2.SelectedItems), isItemSelected:false });
+                                          Text: ="Back"
+                                          Visible: =If(And(Reportes.Size = ScreenSize.Small, !deleteMode), true, false)
+                                          Width: =If(Reportes.Size = ScreenSize.Small, 75, 96)
+                                    - Icon4:
+                                        Control: Classic/Icon@2.5.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Color: =RGBA(0, 60, 109, 1)
+                                          DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                          DisabledColor: =RGBA(225, 223, 221, 1)
+                                          DisabledFill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(16, 110, 190, 1)
+                                          HoverFill: =RGBA(0, 0, 0, 0)
+                                          Icon: =Icon.Document
+                                          LayoutMinHeight: =50
+                                          OnSelect: =Launch(Substitute(Substitute(DataCardValue7.Value,"&#58;",":"),"amp;",""))
+                                          PaddingLeft: =5
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(16, 110, 190, 1)
+                                          PressedFill: =RGBA(0, 0, 0, 0)
+                                          Tooltip: ="Haga click para ver el reporte seleccionado"
+                                          Visible: =!IsBlank(DataCardValue7.Value)
+                                          Width: =35
+                                          X: =616
+                                          Y: =456
+                                    - Icon7:
+                                        Control: Classic/Icon@2.5.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Color: =RGBA(0, 60, 109, 1)
+                                          DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                          DisabledColor: =RGBA(225, 223, 221, 1)
+                                          DisabledFill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(16, 110, 190, 1)
+                                          HoverFill: =RGBA(0, 0, 0, 0)
+                                          Icon: =Icon.Person
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: =Navigate(Admin, Transition.Push);
+                                          PaddingLeft: =10
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(16, 110, 190, 1)
+                                          PressedFill: =RGBA(0, 0, 0, 0)
+                                          Tooltip: ="Haga click para ir a la pestaña de Administración de Supervisores"
+                                          Visible: =varAuth
+                                          Width: =45
+                                    - Container6:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.SetByContainer
+                                          DropShadow: =DropShadow.None
+                                          FillPortions: =0.6
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutJustifyContent: =LayoutJustifyContent.End
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          Visible: =false
+                                        Children:
+                                          - HtmlText1_1:
+                                              Control: HtmlViewer@2.1.0
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                DisabledBorderColor: =RGBA(161, 159, 157, 1)
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Parent.Height
+                                                HtmlText: |-
+                                                  ="<b><font color='#a10f24'>" &
+                                                  "Usted solo puede consultar la marcación de las siguientes secciones:"&"</font></b>"&" "&
+
+                                                  "<b><font color='#a10f24'>"
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingLeft: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                          - Text1:
+                                              Control: ModernText@1.0.0
+                                              Properties:
+                                                Color: =RGBA(255, 255, 255, 1)
+                                                Fill: =RGBA(12, 59, 94, 1)
+                                                Height: =42
+                                                OnSelect: |-
+                                                  =Set(
+                                                      varSecciones,
+                                                      "," & Substitute(Text1.Text, " ", "") & ","
+                                                  )
+                                                Text: =Concat(colMisSecciones, Value, ",")
+                                                Width: =Container6.Width/2 - Self.PaddingLeft - Self.PaddingRight
+                                                X: =566
+                                                Y: =504
+                        - MainContainer3:
+                            Control: GroupContainer@1.5.0
+                            Variant: AutoLayout
+                            Properties:
+                              Fill: =RGBA(255, 255, 255, 1)
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =16
+                              LayoutMinHeight: =150
+                              LayoutMinWidth: =300
+                              LayoutOverflowY: =LayoutOverflow.Scroll
+                              PaddingTop: =8
+                            Children:
+                              - Form1:
+                                  Control: Form@2.4.4
+                                  Layout: Vertical
+                                  Properties:
+                                    BorderColor: =RGBA(245, 245, 245, 1)
+                                    BorderStyle: =BorderStyle.None
+                                    DataSource: ='Prueba Marcaciones'
+                                    DefaultMode: =If(newMode, FormMode.New, editMode, FormMode.Edit, FormMode.View)
+                                    FillPortions: =0.85
+                                    Item: =CurrentItem
+                                    LayoutMinHeight: =100
+                                    LayoutMinWidth: =300
+                                    NumberOfColumns: =2
+                                    OnFailure: =Notify("Cannot save. Please check if there are errors in the form.", NotificationType.Error)
+                                    OnSuccess: |
+                                      =UpdateContext({ CurrentItem: Self.LastSubmit, isItemSelected: false});Notify("Success",NotificationType.Success);ResetForm(Form1)
+                                    Width: =Parent.Width
+                                  Children:
+                                    - Name_DataCard1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: TextualView
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="{Name}"
+                                          Default: =ThisItem.Name
+                                          DisplayName: =DataSourceInfo([@'Prueba Marcaciones'],DataSourceInfo.DisplayName,Name)
+                                          Required: =false
+                                          Width: =459
+                                          X: =0
+                                          Y: =0
+                                        Children:
+                                          - DataCardKey6:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Nombre del reporte"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - DataCardValue6:
+                                              Control: TextInput@0.0.54
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                AccessibleLabel: =Parent.DisplayName
+                                                DisplayMode: =DisplayMode.View
+                                                Mode: ="'TextInputCanvas.Mode'.TextInputModeSingleLine"
+                                                Required: =Parent.Required
+                                                ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                                Value: =Parent.Default
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardKey6.Y + DataCardKey6.Height + 4
+                                    - Sección_DataCard1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="Secci_x00f3_n"
+                                          Default: =First(ThisItem.Sección)
+                                          DisplayName: =DataSourceInfo([@'Prueba Marcaciones'],DataSourceInfo.DisplayName,Sección)
+                                          Required: =true
+                                          Update: =DataCardValue3.Selected
+                                          Width: =459
+                                          X: =1
+                                          Y: =0
+                                        Children:
+                                          - DataCardKey3:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: =Parent.DisplayName
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - DataCardValue3:
+                                              Control: ComboBox@0.0.51
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                AccessibleLabel: =Parent.DisplayName
+                                                DefaultSelectedItems: =[Parent.Default]
+                                                InputTextPlaceholder: ="Selecione la sección de su reporte."
+                                                Items: "=//Choices([@'Prueba Marcaciones'].Sección)\r\n\r\n//Filter(\r\n    Choices([@'Prueba Marcaciones'].Sección)\r\n    \r\n    //,\r\n    //Value in colMisSecciones.Value\r\n//)"
+                                                OnChange: =Set(varGrupo, DataCardValue3.Selected.Value)
+                                                Required: =Parent.Required
+                                                ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardKey3.Y + DataCardKey3.Height + 4
+                                          - ErrorMessage3:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardValue3.Y + DataCardValue3.Height
+                                          - StarVisible3:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =20
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey3.Y
+                                    - Fecha de Inicio_DataCard1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: DateEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="FechadeInicio"
+                                          Default: =ThisItem.'Fecha de Inicio'
+                                          DisplayName: =DataSourceInfo([@'Prueba Marcaciones'],DataSourceInfo.DisplayName,'Fecha de Inicio')
+                                          Required: =true
+                                          Update: =DataCardValue1.SelectedDate
+                                          Width: =459
+                                          X: =0
+                                          Y: =1
+                                        Children:
+                                          - DataCardKey1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: =Parent.DisplayName
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - DataCardValue1:
+                                              Control: ModernDatePicker@1.0.1
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                AccessibleLabel: =Parent.DisplayName
+                                                BorderStyle: =""
+                                                DefaultDate: =Parent.Default
+                                                DisplayMode: =Parent.DisplayMode
+                                                Font: =""
+                                                FontWeight: =""
+                                                OnChange: =Set(varFechaInicio, DataCardValue1.SelectedDate)
+                                                Placeholder: ="Selecione la fecha de inicio de su reporte."
+                                                Size: =0
+                                                ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardKey1.Y + DataCardKey1.Height + 4
+                                          - ErrorMessage1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardValue1.Y + DataCardValue1.Height
+                                          - StarVisible1:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =30
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey1.Y
+                                    - Fecha Final_DataCard1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: DateEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="FechaFinal"
+                                          Default: =ThisItem.'Fecha Final'
+                                          DisplayName: =DataSourceInfo([@'Prueba Marcaciones'],DataSourceInfo.DisplayName,'Fecha Final')
+                                          Required: =true
+                                          Update: =DataCardValue2.SelectedDate
+                                          Width: =459
+                                          X: =1
+                                          Y: =1
+                                        Children:
+                                          - DataCardKey2:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: =Parent.DisplayName
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - DataCardValue2:
+                                              Control: ModernDatePicker@1.0.1
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                AccessibleLabel: =Parent.DisplayName
+                                                BorderStyle: =""
+                                                DefaultDate: =Parent.Default
+                                                DisplayMode: =Parent.DisplayMode
+                                                Font: =""
+                                                FontWeight: =""
+                                                OnChange: =Set(varFechaFin, DataCardValue2.SelectedDate)
+                                                Placeholder: ="Selecione la fecha final de su reporte."
+                                                Size: =0
+                                                ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardKey2.Y + DataCardKey2.Height + 4
+                                          - ErrorMessage2:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardValue2.Y + DataCardValue2.Height
+                                          - StarVisible2:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =30
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey2.Y
+                                    - Estado_DataCard1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: ComboBoxEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="Estado"
+                                          Default: =ThisItem.Estado
+                                          DisplayName: =DataSourceInfo([@'Prueba Marcaciones'],DataSourceInfo.DisplayName,Estado)
+                                          Required: =true
+                                          Update: =DataCardValue5.Selected
+                                          Visible: =!IsBlank(DataCardValue7.Value)
+                                          Width: =459
+                                          X: =0
+                                          Y: =2
+                                        Children:
+                                          - DataCardKey5:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: =Parent.DisplayName
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - DataCardValue5:
+                                              Control: ComboBox@0.0.51
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                AccessibleLabel: =Parent.DisplayName
+                                                DefaultSelectedItems: =[Parent.Default]
+                                                Items: =Choices([@'Prueba Marcaciones'].Estado)
+                                                Required: =Parent.Required
+                                                ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardKey5.Y + DataCardKey5.Height + 4
+                                          - ErrorMessage5:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardValue5.Y + DataCardValue5.Height
+                                          - StarVisible5:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =20
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey5.Y
+                                    - Description_DataCard1:
+                                        Control: TypedDataCard@1.0.7
+                                        Variant: TextualEdit
+                                        Properties:
+                                          BorderColor: =RGBA(245, 245, 245, 1)
+                                          DataField: ="OData__ExtendedDescription"
+                                          Default: =ThisItem.Description
+                                          DisplayMode: =DisplayMode.View
+                                          DisplayName: =DataSourceInfo([@'Prueba Marcaciones'],DataSourceInfo.DisplayName,Description)
+                                          MaxLength: =DataSourceInfo([@'Prueba Marcaciones'], DataSourceInfo.MaxLength, Description)
+                                          Required: =false
+                                          Update: =DataCardValue7.Value
+                                          Visible: =false
+                                          Width: =459
+                                          X: =1
+                                          Y: =2
+                                        Children:
+                                          - DataCardKey7:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldName
+                                              Properties:
+                                                Height: =22
+                                                Text: ="Link"
+                                                Weight: ='TextCanvas.Weight'.Semibold
+                                                Width: =Parent.Width - 48
+                                                Wrap: =false
+                                                X: =24
+                                                Y: =10
+                                          - DataCardValue7:
+                                              Control: TextInput@0.0.54
+                                              MetadataKey: FieldValue
+                                              Properties:
+                                                AccessibleLabel: =Parent.DisplayName
+                                                DisplayMode: =Parent.DisplayMode
+                                                Mode: ="'TextInputCanvas.Mode'.TextInputModeSingleLine"
+                                                Required: =Parent.Required
+                                                ValidationState: =If(IsBlank(Parent.Error), "None", "Error")
+                                                Value: =Parent.Default
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardKey7.Y + DataCardKey7.Height + 4
+                                          - ErrorMessage4:
+                                              Control: Text@0.0.51
+                                              MetadataKey: ErrorMessage
+                                              Properties:
+                                                Height: =30
+                                                Text: =Parent.Error
+                                                Visible: =And(!IsBlank(Parent.Error), Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =Parent.Width - 48
+                                                X: =24
+                                                Y: =DataCardValue7.Y + DataCardValue7.Height
+                                          - StarVisible4:
+                                              Control: Text@0.0.51
+                                              MetadataKey: FieldRequired
+                                              Properties:
+                                                Align: ='TextCanvas.Align'.Center
+                                                Height: =30
+                                                Text: ="*"
+                                                Visible: =And(Parent.Required, Parent.DisplayMode=DisplayMode.Edit)
+                                                Width: =30
+                                                Y: =DataCardKey7.Y
+                              - ButtonContainer1:
+                                  Control: GroupContainer@1.5.0
+                                  Variant: AutoLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0.15
+                                    Height: =Parent.Height
+                                    LayoutAlignItems: =LayoutAlignItems.Center
+                                    LayoutDirection: =LayoutDirection.Horizontal
+                                    LayoutGap: =10
+                                    LayoutJustifyContent: =LayoutJustifyContent.End
+                                    LayoutMinHeight: =50
+                                    LayoutOverflowY: =LayoutOverflow.Scroll
+                                    PaddingRight: =24
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                  Children:
+                                    - Container3:
+                                        Control: GroupContainer@1.5.0
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =RGBA(89, 212, 78, 0.16)
+                                          LayoutAlignItems: =LayoutAlignItems.Center
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          PaddingBottom: =8
+                                          PaddingLeft: =8
+                                          PaddingRight: =8
+                                          PaddingTop: =8
+                                          Visible: =varcon
+                                        Children:
+                                          - Icon5:
+                                              Control: Classic/Icon@2.5.0
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Start
+                                                BorderColor: =RGBA(0, 0, 0, 0)
+                                                Color: =RGBA(0, 60, 109, 1)
+                                                DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                                DisabledColor: =RGBA(225, 223, 221, 1)
+                                                DisabledFill: =RGBA(0, 0, 0, 0)
+                                                FocusedBorderThickness: =4
+                                                HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                                HoverColor: =RGBA(16, 110, 190, 1)
+                                                HoverFill: =RGBA(0, 0, 0, 0)
+                                                Icon: =Icon.Information
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                                PressedColor: =RGBA(16, 110, 190, 1)
+                                                PressedFill: =RGBA(0, 0, 0, 0)
+                                                Width: =50
+                                          - HtmlText1:
+                                              Control: HtmlViewer@2.1.0
+                                              Properties:
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                DisabledBorderColor: =RGBA(161, 159, 157, 1)
+                                                FillPortions: =1
+                                                Font: =Font.'Segoe UI'
+                                                Height: =Parent.Height
+                                                HtmlText: |+
+                                                  ="Está a punto de iniciar el proceso de marcaciones de " &"<b><font color='#000EFF'>" &
+                                                  varGrupo &"</font></b>"&" "&
+
+                                                  "<b><font color='#a10f24'>" & 
+                                                  Text(varFechaInicio, "[$-es]dd/mm/yyyy") & 
+                                                  "</font></b>" &
+                                                  " al " &
+                                                  "<b><font color='#a10f24'>" &
+                                                  Text(varFechaFin, "[$-es]dd/mm/yyyy") & 
+                                                  "</font></b>" &
+                                                  ". Para continuar haga click en el botón <b><font color=#003c6d>""Submit""</font></b>."
+                                                LayoutMinHeight: =16
+                                                LayoutMinWidth: =16
+                                                PaddingBottom: =0
+                                                PaddingRight: =0
+                                                PaddingTop: =0
+                                    - Icon1:
+                                        Control: Classic/Icon@2.5.0
+                                        Properties:
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          Color: =RGBA(0, 120, 212, 1)
+                                          DisabledBorderColor: =RGBA(245, 245, 245, 1)
+                                          DisabledColor: =RGBA(225, 223, 221, 1)
+                                          DisabledFill: =RGBA(0, 0, 0, 0)
+                                          FocusedBorderThickness: =4
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(16, 110, 190, 1)
+                                          HoverFill: =RGBA(0, 0, 0, 0)
+                                          Icon: =Icon.CheckBadge
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |-
+                                            =If(
+                                                IsBlank(DataCardValue1.SelectedDate) ||
+                                                IsBlank(DataCardValue2.SelectedDate) ||
+                                                IsBlank(DataCardValue3.Selected.Value) ||
+                                                DataCardValue1.SelectedDate > DataCardValue2.SelectedDate,
+
+                                                UpdateContext({varcheck: true});
+                                                Notify(
+                                                    "Favor de corregir las fechas de su reporte y complete todos los campos.",
+                                                    NotificationType.Error
+                                                ),
+
+                                                UpdateContext({varconfirmación3: true}) & UpdateContext({varcon: true});
+                                            )
+                                          PressedBorderColor: =RGBA(0, 0, 0, 0)
+                                          PressedColor: =RGBA(16, 110, 190, 1)
+                                          PressedFill: =RGBA(0, 0, 0, 0)
+                                          Tooltip: ="Haga click para confirmar su nuevo reporte"
+                                          Visible: =varcheck
+                                          Width: =30
+                                    - CancelButton1:
+                                        Control: Button@0.0.45
+                                        Properties:
+                                          Appearance: ='ButtonCanvas.Appearance'.Secondary
+                                          OnSelect: |-
+                                            =UpdateContext({ varcon: false });
+                                            UpdateContext({ varcheck: false });
+
+                                            ResetForm(Form1); UpdateContext({ newMode: false, editMode: false, CurrentItem: First(Table2.SelectedItems), isItemSelected:false });
+                                          Text: ="Cancel"
+                                          Visible: =varconfirmación
+                                    - Button2:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          Fill: =RGBA(0, 60, 109, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =CancelButton1.Height
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(255, 255, 255, 1)
+                                          HoverFill: =RGBA(16, 110, 190, 1)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: "=UpdateContext({ varcheck: false });\nUpdateContext({ varcon: false });\nIf(\n    IsBlank(varGrupo) ||\n    IsBlank(DataCardValue5) ||\n    IsBlank(varFechaInicio) ||\n    IsBlank(varFechaFin),\n\n    Notify(\"Faltan datos requeridos\", NotificationType.Error),\n    Set(varconfirmación3,false);\n    'CorrectExcel+MessageINIE-DMv4HTTP'.Run(\n    varGrupo,\n    \"En proceso\",\n    varFechaInicio,\n    varFechaFin,User().Email\n  \n)\n);\nSet(varconfirmación3,false);\n//If(\n //   IsBlank(varGrupo) ||\n //   IsBlank(DataCardValue5) ||\n  //  IsBlank(varFechaInicio) ||\n  //  IsBlank(varFechaFin),\n//\n  //  Notify(\"Faltan datos requeridos\", NotificationType.Error),\n\n  //  HTTPrequest.Run(\n  //  varGrupo,\n  //  \"En proceso\",\n   // varFechaInicio,\n //   varFechaFin,\n  //  User().Email\n  \n//)\n//);\nNotify(\"Ha iniciado la creación de su reporte de marcaciones\",NotificationType.Success);\n\nResetForm(Form1); UpdateContext({ newMode: false, editMode: false, CurrentItem: First(Table2.SelectedItems), isItemSelected:false });\n"
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PressedBorderColor: =RGBA(0, 69, 120, 1)
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(16, 110, 190, 1)
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                          Size: =12
+                                          Text: ="Submit"
+                                          Visible: =varconfirmación3
+                                          Width: =130
+                                    - Button2_1:
+                                        Control: Classic/Button@2.2.0
+                                        Properties:
+                                          AlignInContainer: =AlignInContainer.Center
+                                          BorderColor: =RGBA(0, 0, 0, 0)
+                                          BorderStyle: =BorderStyle.None
+                                          Color: =RGBA(255, 255, 255, 1)
+                                          DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                                          DisabledColor: =RGBA(161, 159, 157, 1)
+                                          DisabledFill: =RGBA(242, 242, 241, 0)
+                                          Fill: =RGBA(0, 60, 109, 1)
+                                          Font: =Font.'Segoe UI'
+                                          Height: =CancelButton1.Height+20
+                                          HoverBorderColor: =RGBA(0, 0, 0, 0)
+                                          HoverColor: =RGBA(255, 255, 255, 1)
+                                          HoverFill: =RGBA(16, 110, 190, 1)
+                                          LayoutMinHeight: =16
+                                          LayoutMinWidth: =16
+                                          OnSelect: |
+                                            =Launch(
+                                                "https://pancanal.sharepoint.com/sites/InventariodeEquipo/Prueba%20Marcaciones/Forms/AllItems.aspx"
+                                            )
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          PressedBorderColor: =RGBA(0, 69, 120, 1)
+                                          PressedColor: =RGBA(255, 255, 255, 1)
+                                          PressedFill: =RGBA(16, 110, 190, 1)
+                                          RadiusBottomLeft: =5
+                                          RadiusBottomRight: =5
+                                          RadiusTopLeft: =5
+                                          RadiusTopRight: =5
+                                          Size: =12
+                                          Text: ="Ver Todos los reportes"
+                                          Tooltip: ="Haga click para ver todos los reportes"
+      - Timer1:
+          Control: Timer@2.1.0
+          Properties:
+            AutoStart: =true
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =20000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: =Refresh('Prueba Marcaciones')
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Repeat: =true
+            Visible: =false
+            X: =603
+            Y: =35
+      - Timer1_2:
+          Control: Timer@2.1.0
+          Properties:
+            AutoStart: =true
+            BorderColor: =RGBA(0, 120, 212, 1)
+            BorderStyle: =BorderStyle.None
+            Color: =RGBA(255, 255, 255, 1)
+            DisabledBorderColor: =RGBA(242, 242, 241, 0)
+            DisabledColor: =RGBA(161, 159, 157, 1)
+            DisabledFill: =RGBA(242, 242, 241, 0)
+            Duration: =1000
+            Fill: =RGBA(0, 120, 212, 1)
+            Font: =Font.'Segoe UI'
+            HoverBorderColor: =RGBA(16, 110, 190, 1)
+            HoverColor: =RGBA(255, 255, 255, 1)
+            HoverFill: =RGBA(16, 110, 190, 1)
+            OnTimerEnd: "=//En caso de error OJOO Set(varemail, \"caejaen@pancanal.com\");\r\n\r\nSet(\r\n    varAuth,\r\n    !IsBlank(\r\n        LookUp(\r\n            colExpandida,\r\n            Secc = \"Admin\" &&\r\n            Lower(Email) = Lower(User().Email) \r\n            \r\n        )\r\n    )\r\n);\r\nSet(\r\n    varSeccionesTexto,\r\n    Concat(colMisSecciones, Value, \";\")\r\n);\r\nSet(varSec1, First(Split(Text1.Text, \",\")).Value);\r\nSet(varSec2,Trim(Last(FirstN(Split(Text1.Text, \",\"), 2)).Value));\r\nSet(varSec3,Trim(Last(FirstN(Split(Text1.Text, \",\"), 3)).Value));\r\nSet(varSec4,Trim(Last(FirstN(Split(Text1.Text, \",\"), 4)).Value));\r\nSet(varSec5,Trim(Last(FirstN(Split(Text1.Text, \",\"), 5)).Value));\r\nSet(varSec6,Trim(Last(FirstN(Split(Text1.Text, \",\"), 6)).Value));\r\nSet(varSec7,Trim(Last(FirstN(Split(Text1.Text, \",\"), 7)).Value));\r\nSet(varSec8,Trim(Last(FirstN(Split(Text1.Text, \",\"), 8)).Value));\r\nSet(varSec9,Trim(Last(FirstN(Split(Text1.Text, \",\"), 9)).Value));\r\nSet(varSec10,Trim(Last(FirstN(Split(Text1.Text, \",\"), 10)).Value));\r\nSet(varSec11,Trim(Last(FirstN(Split(Text1.Text, \",\"), 11)).Value));\r\nSet(varSec12,Trim(Last(FirstN(Split(Text1.Text, \",\"), 12)).Value));\r\nSet(varSec13,Trim(Last(FirstN(Split(Text1.Text, \",\"), 13)).Value));\r\nSet(varSec14,Trim(Last(FirstN(Split(Text1.Text, \",\"), 14)).Value));\r\nSet(varSec15,Trim(Last(FirstN(Split(Text1.Text, \",\"), 15)).Value));\r\nSet(varSec16,Trim(Last(FirstN(Split(Text1.Text, \",\"), 16)).Value));\r\nSet(varSec17,Trim(Last(FirstN(Split(Text1.Text, \",\"), 17)).Value));"
+            OnTimerStart: "=Set(\r\n    varAuth,\r\n    !IsBlank(\r\n        LookUp(\r\n            colExpandida,\r\n            Secc = \"Admin\" &&\r\n            Lower(Email) = Lower(User().Email) \r\n            \r\n        )\r\n    )\r\n);\r\nClear(colSeccionesUsuario);\r\n\r\nForAll(\r\n    Filter(\r\n        colExpandida,\r\n        Lower(Email) = Lower(User().Email)\r\n    ),\r\n    Collect(\r\n        colSeccionesUsuario,\r\n        Secc\r\n    )\r\n);\r\nSet(\r\n    varSeccionesTexto,\r\n    Concat(colMisSecciones, Value, \";\")\r\n)"
+            PressedBorderColor: =RGBA(16, 110, 190, 1)
+            PressedColor: =RGBA(255, 255, 255, 1)
+            PressedFill: =RGBA(16, 110, 190, 1)
+            Repeat: =true
+            Visible: =false
+            X: =620
+            Y: =35
+      - Text2:
+          Control: ModernText@1.0.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(215, 58, 60, 1)
+            Text: =varSec2
+            Visible: =false
+            X: =780
+            Y: =478
+      - Text2_1:
+          Control: ModernText@1.0.0
+          Properties:
+            Color: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(215, 58, 60, 1)
+            Text: =varSec1
+            Visible: =false
+            X: =763
+            Y: =546
+      - Rectangle3:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =768
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Set(verOpciones,false)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Visible: =verOpciones
+            Width: =1112
+            X: =254
+      - Container17:
+          Control: GroupContainer@1.5.0
+          Variant: AutoLayout
+          Properties:
+            Height: =97
+            LayoutAlignItems: =LayoutAlignItems.Center
+            LayoutDirection: =LayoutDirection.Vertical
+            Visible: =verOpciones
+            Width: =190
+            X: =64
+            Y: =145
+          Children:
+            - Button2_6:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: =RGBA(0, 60, 109, 1)
+                  Font: =Font.'Segoe UI'
+                  Height: =Parent.Height/3
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(184, 0, 0, 1)
+                  OnSelect: |-
+                    =Navigate(SIA,ScreenTransition.Fade);
+                    Set(verOpciones,false);
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PressedBorderColor: =RGBA(0, 69, 120, 1)
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(16, 110, 190, 1)
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =12
+                  Text: ="SIA"
+                  Tooltip: ="Haga click para ver todos los reportes"
+                  Width: =Parent.Width
+                  X: =1190
+                  Y: =
+            - Button2_7:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: =RGBA(0, 60, 109, 1)
+                  Font: =Font.'Segoe UI'
+                  Height: =Parent.Height/3
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(184, 0, 0, 1)
+                  OnSelect: |-
+                    =//Notify("Está página se encuentra en desarollo",NotificationType.Error);
+
+                    Set(varTextoAUTO,false);
+                    Navigate(ReportesAuto,ScreenTransition.Fade);
+                    Set(verOpciones,false)
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PressedBorderColor: =RGBA(0, 69, 120, 1)
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(16, 110, 190, 1)
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =12
+                  Text: ="Marcaciones Automáticas"
+                  Tooltip: ="Haga click para ver todos los reportes"
+                  Width: =Parent.Width
+                  X: =1190
+                  Y: =
+            - Button2_8:
+                Control: Classic/Button@2.2.0
+                Properties:
+                  BorderColor: =RGBA(255, 255, 255, 1)
+                  Color: =RGBA(255, 255, 255, 1)
+                  DisabledBorderColor: =RGBA(0, 0, 0, 0)
+                  DisabledColor: =RGBA(161, 159, 157, 1)
+                  DisabledFill: =RGBA(242, 242, 241, 0)
+                  Fill: =RGBA(0, 60, 109, 1)
+                  Font: =Font.'Segoe UI'
+                  Height: =Parent.Height/3
+                  HoverBorderColor: =RGBA(0, 0, 0, 0)
+                  HoverColor: =RGBA(255, 255, 255, 1)
+                  HoverFill: =RGBA(184, 0, 0, 1)
+                  OnSelect: |-
+                    =//Notify("Está página se encuentra en desarollo",NotificationType.Error);
+
+                    //Navigate(Ayuda,ScreenTransition.Fade);
+                    Set(verOpciones,false);
+
+                    Launch("https://pancanal.sharepoint.com/:b:/s/InventariodeEquipo/IQDBInim95ntQ6V90Kg4gEndAT7tE0SOsPTW9RYKM74nS-E?e=P5ssSC")
+
+                    //https://pancanal.sharepoint.com/:b:/s/InventariodeEquipo/IQDBInim95ntQ6V90Kg4gEndAT7tE0SOsPTW9RYKM74nS-E?e=P5ssSC
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  PressedBorderColor: =RGBA(0, 69, 120, 1)
+                  PressedColor: =RGBA(255, 255, 255, 1)
+                  PressedFill: =RGBA(16, 110, 190, 1)
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Size: =12
+                  Text: ="Ayuda"
+                  Tooltip: ="Haga click para ver todos los reportes"
+                  Width: =Parent.Width
+                  X: =1190
+                  Y: =
+      - Rectangle3_1:
+          Control: Rectangle@2.3.0
+          Properties:
+            BorderColor: =RGBA(0, 0, 0, 0)
+            BorderStyle: =BorderStyle.None
+            BorderThickness: =2
+            DisabledFill: =RGBA(0, 0, 0, 0)
+            Fill: =RGBA(0, 0, 0, 0)
+            FocusedBorderThickness: =4
+            Height: =526
+            HoverFill: =RGBA(0, 0, 0, 0)
+            OnSelect: =Set(verOpciones,false)
+            PressedFill: =RGBA(0, 0, 0, 0)
+            Visible: =verOpciones
+            Width: =1349
+            X: =17
+            Y: =242

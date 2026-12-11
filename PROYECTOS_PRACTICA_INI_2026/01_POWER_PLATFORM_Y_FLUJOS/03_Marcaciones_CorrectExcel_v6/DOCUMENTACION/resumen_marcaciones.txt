@@ -1,0 +1,173 @@
+Archivos: 28
+YAML: ['Src/Reportes.pa.yaml', 'Src/Admin.pa.yaml', 'Src/ReportesAuto.pa.yaml', 'Src/SIA.pa.yaml', 'Src/Ayuda.pa.yaml', 'Src/Screen1.pa.yaml', 'Src/App.pa.yaml', 'Src/_EditorState.pa.yaml']
+
+Orígenes de datos:
+  - HTTPrequest | ServiceInfo | shared_logicflows
+  - descargaarchivo | ServiceInfo | shared_logicflows
+  - CorrectExcel+MessageINIE-DMv4HTTP | ServiceInfo | shared_logicflows
+  - Office365Users | ServiceInfo | shared_office365users
+  - FlujoReporteSIA | ServiceInfo | shared_logicflows
+  - GetEmployeeID-Julian | ServiceInfo | shared_logicflows
+  - Prueba Marcaciones | ConnectedDataSourceInfo | shared_sharepointonline
+  - CustomGallerySample | StaticDataSourceInfo | 
+  - Supervisores-marcaciones | ConnectedDataSourceInfo | shared_sharepointonline
+  - ComboBoxSample | StaticDataSourceInfo | 
+  - Shifts Colaboradores | ConnectedDataSourceInfo | shared_sharepointonline
+  - DropDownSample | StaticDataSourceInfo | 
+  - Prueba Marcaciones_1 | ConnectedDataSourceInfo | shared_sharepointonline
+  - SupervisoresMarcaciones | ConnectedDataSourceInfo | shared_sharepointonline
+
+=== App (2 controles) tipos: {'appinfo': 1, 'hostControl': 1}
+  App [appinfo] OnStart: Refresh('Supervisores-marcaciones'); Clear(colExpandida); Set(verCheckfinal,false); ForAll( 'Supervisores-marcaciones' As reg, ForAll( reg.Sección As 
+
+=== ReportesAuto (58 controles) tipos: {'label': 19, 'groupContainer': 9, 'icon': 7, 'typedDataCard': 4, 'htmlViewer': 2, 'button': 2, 'rectangle': 2, 'combobox': 2}
+  ReportesAuto [screen] OnVisible: Set(verSHIFT,false); Set(verfrmsupshift,false); Set(vercheckshift2,false); Set(vercheckshift,false); 
+        backhome [icon] OnSelect: Navigate(Reportes,ScreenTransition.Fade); Set(verBorrarShift,false)
+        Icon2_3 [icon] OnSelect: Refresh('Prueba Marcaciones'); Refresh(SupervisoresMarcaciones); Reset(Gallery2_1); 
+        Icon14_1 [icon] OnSelect: ResetForm(frmRecurrenciaShift); NewForm(frmRecurrenciaShift); Set(SupervisorShift, Blank()); UpdateContext({ newMode: true, editMode: false }); Set(ve
+        Icon19_1 [icon] OnSelect: Set(vercheckshift,false); Set(vercheckshift2,false); Set(verfrmsupshift,false); Patch( SupervisoresMarcaciones, If( IsBlank(SupervisorShift), Defaults
+        Icon22_1 [icon] OnSelect:  Set(vercheckshift,true); UpdateContext({ newMode: false }); Set(varFechaInicio,Switch(DataCardValue15_1.Selected.Value,"Diaria",DateAdd(DataCardValue
+        Icon15_1 [icon] OnSelect: UpdateContext({ deleteMode: true, selectedRecord: Gallery2_1.Selected }); Set(verBorrarShift,true); Set(verfrmsupshift,true); Set(varTextoAUTO,false);
+        Button1_2 [button] OnSelect: Remove( SupervisoresMarcaciones, SupervisorShift ); Notify( "Registro eliminado correctamente.", NotificationType.Success ); Set(vertrashcanshift,fals
+        Button1_3 [button] OnSelect: Set(verBorrarShift,false); Set(verfrmsupshift,false); Set(vertrashcanshift,false)
+        Gallery2_1 [gallery] Items: Filter( SupervisoresMarcaciones, ( varSec1 = "Admin" || varSec2 = "Admin" || varSec3 = "Admin" || varSec4 = "Admin" || varSec5 = "Admin" || varSec6 = 
+        5827ac52-6b82-43bc-a44b-fb26641e58f7 [galleryTemplate] OnSelect: Set(SupervisorShift,ThisItem); Set(verfrmsupshift,true); Set(varTextoAUTO,false); Set(vercheckshift,false); //Set(SupervisorShift,true); UpdateContext
+        Rectangle4_1 [rectangle] OnSelect: Select(Parent)
+        Title2_1 [label] OnSelect: Select(Parent)
+        Image3_1 [image] OnSelect: Select(Parent)
+        NextArrow3_1 [icon] OnSelect: Select(Parent)
+        Subtitle3_6 [label] OnSelect: Select(Parent)
+        Subtitle3_4 [label] OnSelect: Select(Parent)
+        Subtitle3_7 [label] OnSelect: Select(Parent)
+        Subtitle3_5 [label] OnSelect: Select(Parent)
+        Subtitle3_9 [label] OnSelect: Select(Parent)
+        Separator3_1 [rectangle] OnSelect: Select(Parent)
+        frmRecurrenciaShift [form] OnSuccess: Set(varTextoAUTO,false); Set(vercheckshift2,false); 
+        DataCardValue8_1 [combobox] Items: AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), UsuarioMar, First( Split(Lower(Mail), "@") ).Value )
+        Combobox1_1 [modernCombobox] Items: ["INIE-DM","INIE-EE","INIE-SM","INIC-AR","INIC-CA","INIC-IC","INIC-IE","INIC-IH","INIG-GE","INIG-IG","INIG-LS","INIO-CE","INIO-ES","INIT-HI","INI-PY",
+        DataCardValue15_1 [combobox] Items: ["Diaria","Semanal","Bisemanal","Quincenal"]
+
+=== SIA (114 controles) tipos: {'label': 31, 'groupContainer': 18, 'modernText': 13, 'icon': 12, 'typedDataCard': 9, 'rectangle': 4, 'button': 3, 'modernDatePicker': 3}
+  SIA [screen] OnVisible: Set(verSIA,false); Set(verFormSIA,false); Set(verfrmsupsia,false); Set(verchecksupsia2,false); Set(verchecksia,false); Set(verchecksupsia,false);
+        Icon17 [icon] OnSelect: Navigate(Reportes,ScreenTransition.Fade);
+        Button2_9 [button] OnSelect: Launch( "https://pancanal.sharepoint.com/sites/InventariodeEquipo/Prueba%20Marcaciones/Forms/AllItems.aspx" ) 
+        Icon14 [icon] OnSelect: Set(verfrmsupsia,true); Set(vertrashcan,false); UpdateContext({ editMode: false }); NewForm(frmRecurrenciaSIA); UpdateContext({ newMode: true }); Set(
+        Icon19 [icon] OnSelect: Set(verchecksupsia,false); Set(verchecksupsia2,false); Set(verCheckfinal,false); Set(verfrmsupsia,false); If( IsBlank(DataCardValue8.Selected) || IsBl
+        Icon22 [icon] OnSelect: Set(verchecksupsia,true); Set(verfrmsupsia,true); If(verchecksupsia=true,EditForm(frmRecurrenciaSIA)); //UpdateContext({ editMode: true, selectedRecor
+        Icon15 [icon] OnSelect: UpdateContext({ deleteMode: true, selectedRecord: Gallery2.Selected }); Set(verBorrarSUPSIA,true); Set(verfrmsupsia,true);
+        Button1 [button] OnSelect: Remove( SupervisoresMarcaciones, SupervisorSIA ); Notify( "Registro eliminado correctamente.", NotificationType.Success ); Set(vertrashcan,false); Set
+        Button1_1 [button] OnSelect: Set(verBorrarSUPSIA,false); Set(verfrmsupsia,false); Set(vertrashcan,false)
+        Gallery2 [gallery] Items: Filter( SupervisoresMarcaciones, ( varSec1 = "Admin" || varSec2 = "Admin" || varSec3 = "Admin" || varSec4 = "Admin" || varSec5 = "Admin" || varSec6 = 
+        galleryTemplate2 [galleryTemplate] OnSelect: Set(SupervisorSIA,ThisItem); Set(verchecksupsia,false); Set(verfrmsupsia,true); UpdateContext({ newMode: false }); UpdateContext({ editMode: false });
+        Rectangle4 [rectangle] OnSelect: Select(Parent)
+        Title2 [label] OnSelect: Select(Parent)
+        Image3 [image] OnSelect: Select(Parent)
+        NextArrow3 [icon] OnSelect: Select(Parent)
+        Subtitle3_2 [label] OnSelect: Select(Parent)
+        Subtitle3 [label] OnSelect: Select(Parent)
+        Subtitle3_3 [label] OnSelect: Select(Parent)
+        Subtitle3_1 [label] OnSelect: Select(Parent)
+        Subtitle3_8 [label] OnSelect: Select(Parent)
+        Separator3 [rectangle] OnSelect: Select(Parent)
+        frmRecurrenciaSIA [form] OnSuccess: Set(verchecksupsia2,false);
+        DataCardValue8 [combobox] Items: AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), UsuarioSIA, First( Split(Lower(Mail), "@") ).Value )
+        Combobox1 [modernCombobox] Items: ["INIC","INI-CA","INIC-AR","INIC-IC","INIC-IE","INIC-IH","INIE","INIE-DM","INIE-EE","INIE-SM","INIG","INIG-GE","INIG-IG","INIG-LS","INIO","INIO-CE","I
+        DataCardValue15 [combobox] Items: ["Diaria","Semanal","Bisemanal","Quincenal"]
+        Icon18 [icon] OnSelect: Set(verFormSIA,true); ResetForm(frmSIA); NewForm(frmSIA); Set(varReset,true); Set(verchecksia,true); 
+        Icon21 [icon] OnSelect: If(IsBlank(DataCardValue9.Selected.Value) || IsBlank(DataCardValue10.SelectedDate) || IsBlank(DataCardValue11.SelectedDate),Notify("Favor de llenar to
+        Icon20 [icon] OnSelect: Launch(Substitute(Substitute(DataCardValue20.Text,"&#58;",":"),"amp;",""))
+        Icon2_1 [icon] OnSelect: Refresh('Prueba Marcaciones'); Refresh(SupervisoresMarcaciones); Reset(Gallery1); Reset(Gallery2); 
+        Icon2_2 [icon] OnSelect:  Reset(DatePicker1_1); Refresh('Prueba Marcaciones'); 
+        Gallery1 [gallery] Items: Filter('Prueba Marcaciones', (varSec1 = "Admin" && tipoArchivo = "SIA" || varSec2 = "Admin" && tipoArchivo = "SIA" || varSec3 = "Admin" && tipoArchivo
+        galleryTemplate1 [galleryTemplate] OnSelect: Set(verFormSIA,true); Set(varSIASeleccionado,ThisItem); Set(verchecksia,false); Set(varReset,false); UpdateContext({ newMode: false }); UpdateContext(
+        Rectangle1 [rectangle] OnSelect: Select(Parent)
+        Title1 [label] OnSelect: Select(Parent)
+        Image1 [image] OnSelect: Select(Parent)
+        NextArrow1 [icon] OnSelect: Select(Parent)
+        Subtitle1 [label] OnSelect: Select(Parent)
+        Subtitle1_1 [label] OnSelect: Select(Parent)
+        Subtitle1_4 [label] OnSelect: Select(Parent)
+        Subtitle1_2 [label] OnSelect: Select(Parent)
+        Subtitle1_3 [label] OnSelect: Select(Parent)
+        Separator1 [rectangle] OnSelect: Select(Parent)
+        DataCardValue9 [modernCombobox] Items: Choices([@'Prueba Marcaciones'].Sección) 
+
+=== Ayuda (8 controles) tipos: {'groupContainer': 4, 'screen': 1, 'Header': 1, 'icon': 1, 'pdfViewer': 1}
+        Icon12_1 [icon] OnSelect: Navigate(Reportes,ScreenTransition.Fade)
+
+=== Screen1 (80 controles) tipos: {'PowerApps_CoreControls_TextCanvas': 25, 'groupContainer': 14, 'PowerApps_CoreControls_ButtonCanvas': 9, 'PowerAppsOneGridTemplate_dataField': 8, 'typedDataCard': 8, 'PowerApps_CoreControls_ComboboxCanvas': 4, 'PowerApps_CoreControls_TextInputCanvas': 3, 'PowerApps_CoreControls_DatePickerCanvas': 2}
+        AddNewButton3 [PowerApps_CoreControls_ButtonCanvas] OnSelect: NewForm(Form2); UpdateContext({ newMode: true })
+        Table1 [PowerAppsOneGrid] Items: SupervisoresMarcaciones
+        Table1 [PowerAppsOneGrid] OnSelect: UpdateContext({ isItemSelected: true, newMode: false, CurrentItem:Table1.Selected })
+        ConfirmDeleteButton3 [PowerApps_CoreControls_ButtonCanvas] OnSelect: Remove( Table(), selectedRecord ); If( IsEmpty( Errors( Table(), selectedRecord ) ), UpdateContext( { CurrentItem: First(Table()), isItemSelected: fal
+        CancelDeleteButton3 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ deleteMode: false })
+        BackIcon3 [PowerApps_CoreControls_ButtonCanvas] OnSelect: ResetForm(Form2); UpdateContext({ newMode: false, editMode: false, CurrentItem: First(Table1.SelectedItems), isItemSelected:false });
+        NewRecordButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: NewForm(Form2); UpdateContext({ newMode: true })
+        EditButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ editMode: true, selectedRecord: Table1.Selected })
+        DeleteButton3 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ deleteMode: true, selectedRecord: Table1.Selected })
+        Form2 [form] OnSuccess: UpdateContext({ CurrentItem: Self.LastSubmit, isItemSelected: false});Notify("Success",NotificationType.Success);ResetForm(Form2) 
+        DataCardValue12 [PowerApps_CoreControls_ComboboxCanvas] Items: AddColumns( Office365Users.SearchUser({ searchTerm: Self.SearchText, top: 50 }), UsuarioSIA2, First( Split(Lower(Mail), "@") ).Value )
+        DataCardValue13 [PowerApps_CoreControls_ComboboxCanvas] Items: Choices([@SupervisoresMarcaciones].Recurrencia)
+        DataCardValue19 [PowerApps_CoreControls_ComboboxCanvas] Items: Choices([@SupervisoresMarcaciones].RecurrenciaSIA)
+        DataCardValue22 [PowerApps_CoreControls_ComboboxCanvas] Items: Choices([@SupervisoresMarcaciones].'Content type')
+        CancelButton3 [PowerApps_CoreControls_ButtonCanvas] OnSelect: ResetForm(Form2); UpdateContext({ newMode: false, editMode: false, CurrentItem: First(Table1.SelectedItems), isItemSelected:false });
+        SubmitButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: SubmitForm(Form2)
+    Icon10 [icon] OnSelect: Set( varEmpleadoIP, 'GetEmployeeID-Julian'.Run("aaltamirano@pancanal.com").ip )
+
+=== Reportes (95 controles) tipos: {'groupContainer': 19, 'PowerApps_CoreControls_TextCanvas': 17, 'PowerAppsOneGridTemplate_dataField': 12, 'icon': 7, 'PowerApps_CoreControls_ButtonCanvas': 6, 'button': 6, 'typedDataCard': 6, 'modernDatePicker': 3}
+  Reportes [screen] OnVisible: Refresh('Supervisores-marcaciones'); Clear(colMisSecciones); Set(verBorrarShift,false); Set(verOpciones,false); ForAll( Filter( 'Supervisores-marcacio
+        Icon16 [icon] OnSelect: If(verOpciones=true,Set(verOpciones,false),Set(verOpciones,true))
+        ConfirmDeleteButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: RemoveIf( 'Prueba Marcaciones', ID = Table2.Selected.ID ); UpdateContext({ varconfirmación3: true }); UpdateContext({ deleteMode: false })
+        CancelDeleteButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ deleteMode: false })
+        AddNewButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: NewForm(Form1); UpdateContext({ newMode: true })
+        Dropdown1 [combobox] Items: Sort( Choices([@'Prueba Marcaciones'].Sección), Value )
+        Icon3 [icon] OnSelect: Set(varBuscar, Dropdown1.Selected.Value)
+        Icon2 [icon] OnSelect: Set(varBuscar, Blank()); Reset(DatePicker1); Refresh('Prueba Marcaciones'); Reset(Dropdown1) 
+        Table2 [PowerAppsOneGrid] Items: Filter( 'Prueba Marcaciones', ( varSec1 = "Admin" && tipoArchivo = "xlsx" || varSec2 = "Admin" && tipoArchivo = "xlsx" || varSec3 = "Admin" && tipoArc
+        Table2 [PowerAppsOneGrid] OnSelect: UpdateContext({ isItemSelected: true, newMode: false, CurrentItem:Table2.Selected }); UpdateContext({ varconfirmación3: false}); UpdateContext({ varco
+        BackIcon1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: ResetForm(Form1); UpdateContext({ newMode: false, editMode: false, CurrentItem: First(Table2.SelectedItems), isItemSelected:false });
+        Icon4 [icon] OnSelect: Launch(Substitute(Substitute(DataCardValue7.Value,"&#58;",":"),"amp;",""))
+        Text1 [modernText] OnSelect: Set( varSecciones, "," & Substitute(Text1.Text, " ", "") & "," )
+        Icon7 [icon] OnSelect: Navigate(Admin, Transition.Push);
+        DeleteButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ deleteMode: true, selectedRecord: Table2.Selected }); UpdateContext({vardeletelabel:false});
+        Button2_2 [button] OnSelect: NewForm(Form1); UpdateContext({ newMode: true }); UpdateContext({ varconfirmación: true }); UpdateContext({ varconfirmación3: false }); UpdateContext(
+        Form1 [form] OnSuccess: UpdateContext({ CurrentItem: Self.LastSubmit, isItemSelected: false});Notify("Success",NotificationType.Success);ResetForm(Form1) 
+        DataCardValue3 [PowerApps_CoreControls_ComboboxCanvas] Items: //Choices([@'Prueba Marcaciones'].Sección) //Filter( Choices([@'Prueba Marcaciones'].Sección) //, //Value in colMisSecciones.Value //)
+        DataCardValue3 [PowerApps_CoreControls_ComboboxCanvas] OnChange: Set(varGrupo, DataCardValue3.Selected.Value)
+        DataCardValue5 [PowerApps_CoreControls_ComboboxCanvas] Items: Choices([@'Prueba Marcaciones'].Estado)
+        Icon1 [icon] OnSelect: If( IsBlank(DataCardValue1.SelectedDate) || IsBlank(DataCardValue2.SelectedDate) || IsBlank(DataCardValue3.Selected.Value) || DataCardValue1.SelectedD
+        Button2_1 [button] OnSelect: Launch( "https://pancanal.sharepoint.com/sites/InventariodeEquipo/Prueba%20Marcaciones/Forms/AllItems.aspx" ) 
+        CancelButton1 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ varcon: false }); UpdateContext({ varcheck: false }); ResetForm(Form1); UpdateContext({ newMode: false, editMode: false, CurrentItem: 
+        Button2 [button] OnSelect: UpdateContext({ varcheck: false }); UpdateContext({ varcon: false }); If( IsBlank(varGrupo) || IsBlank(DataCardValue5) || IsBlank(varFechaInicio) || I
+    Rectangle3 [rectangle] OnSelect: Set(verOpciones,false)
+      Button2_6 [button] OnSelect: Navigate(SIA,ScreenTransition.Fade); Set(verOpciones,false);
+      Button2_7 [button] OnSelect: //Notify("Está página se encuentra en desarollo",NotificationType.Error); Set(varTextoAUTO,false); Navigate(ReportesAuto,ScreenTransition.Fade); Set(v
+      Button2_8 [button] OnSelect: //Notify("Está página se encuentra en desarollo",NotificationType.Error); //Navigate(Ayuda,ScreenTransition.Fade); Set(verOpciones,false); Launch("htt
+    Rectangle3_1 [rectangle] OnSelect: Set(verOpciones,false)
+
+=== Admin (62 controles) tipos: {'groupContainer': 16, 'label': 12, 'icon': 6, 'PowerApps_CoreControls_ButtonCanvas': 6, 'button': 3, 'typedDataCard': 3, 'rectangle': 2, 'combobox': 2}
+  Admin [screen] OnVisible: Refresh('Supervisores-marcaciones'); Set(varRegistro, Gallery3.Selected); Clear(colSeccionesUsuario); ForAll( Filter( colExpandida, Lower(Email) = Low
+        Icon6 [icon] OnSelect: Navigate(Reportes,ScreenTransition.Fade); Refresh('Supervisores-marcaciones'); Set(varsubmit2,false); Clear(colExpandida); ForAll( 'Supervisores-marca
+        AddNewButton2 [PowerApps_CoreControls_ButtonCanvas] OnSelect: NewForm(Form4); UpdateContext({ newMode: true })
+        Icon3_1 [icon] OnSelect: Set(varBusqueda, SearchInput1_1.Value) 
+        Gallery3 [gallery] Items: //Filter('Supervisores-marcaciones', IsBlank(SearchInput1_1.Value) || Nombre.DisplayName = SearchInput1_1.Value || Nombre.Email = SearchInput1_1.Value
+        67f764fb-454f-4cf0-bfde-60cee2dd073b [galleryTemplate] OnSelect: Set(varRegistro, ThisItem); UpdateContext({ newMode: false, editMode: true, CurrentItem: Gallery3.Selected, isItemSelected: false, varsubmit2:false, v
+        Rectangle2 [rectangle] OnSelect: Select(Parent)
+        Title5 [label] OnSelect: Select(Parent)
+        Image2 [image] OnSelect: Select(Parent)
+        NextArrow2 [icon] OnSelect: Select(Parent)
+        Subtitle2 [label] OnSelect: Select(Parent)
+        Subtitle2_1 [label] OnSelect: Select(Parent)
+        Separator2 [rectangle] OnSelect: Select(Parent)
+        ConfirmDeleteButton2 [PowerApps_CoreControls_ButtonCanvas] OnSelect: Remove( 'Supervisores-marcaciones', Gallery3.Selected ); ResetForm(Form4); UpdateContext({ CurrentItem: Blank(), isItemSelected: false, newMode: false
+        CancelDeleteButton2 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ deleteMode: false })
+        Button2_3 [button] OnSelect: NewForm(Form4); UpdateContext({ newMode: true }); UpdateContext({ varcheck2: true }); UpdateContext({ varcon2: false }); UpdateContext({ varsubmit2: f
+        BackIcon2 [PowerApps_CoreControls_ButtonCanvas] OnSelect: ResetForm(Form4); UpdateContext({ newMode: false, editMode: false, CurrentItem: Gallery3.Selected, isItemSelected: false });
+        DeleteButton2 [PowerApps_CoreControls_ButtonCanvas] OnSelect: UpdateContext({ deleteMode: true, selectedRecord: Gallery3.Selected })
+        DataCardValue35 [combobox] Items: //AddColumns( //Choices([@'Supervisores-marcaciones'].Nombre) // As reg,Usuario,Left(Mid(reg.Claims,Find("membership|", reg.Claims) + Len("membership|
+        DataCardValue35 [combobox] OnChange: Reset(DataCardValue36) 
+        DataCardValue39 [combobox] Items: Choices([@'Supervisores-marcaciones'].Sección)
+        Icon9 [icon] OnSelect: If( !IsBlank(DataCardValue35.Selected) && !IsBlank(DataCardValue36) && !IsBlank(DataCardValue39.Selected.Value), UpdateContext( { varsubmit2: true, va
+        CancelButton2 [PowerApps_CoreControls_ButtonCanvas] OnSelect: ResetForm(Form4); UpdateContext({ newMode: false, editMode: false, CurrentItem: Gallery3.Selected, isItemSelected: false }); UpdateContext({varsubmit2
+        Button2_5 [button] OnSelect: UpdateContext({ varcheck2: false }); UpdateContext({ varcon2: false }); If( IsBlank(DataCardValue35) || IsBlank(DataCardValue39) || IsBlank(DataCardVa
+        Button2_4 [button] OnSelect: Launch( "https://pancanal.sharepoint.com/sites/InventariodeEquipo/Lists/Supervisoresmarcaciones/AllItems.aspx" ) 

@@ -1,0 +1,640 @@
+{
+ "displayName": "FlujoReporteSIA",
+ "created": "2026-07-21T12:58:55.0569739Z",
+ "modified": "2026-09-14T12:25:49.6305281Z",
+ "state": "Started",
+ "definition": {
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "undefined",
+  "parameters": {
+   "$authentication": {
+    "defaultValue": {},
+    "type": "SecureObject"
+   },
+   "$connections": {
+    "defaultValue": {},
+    "type": "Object"
+   }
+  },
+  "triggers": {
+   "manual": {
+    "type": "Request",
+    "kind": "PowerAppV2",
+    "inputs": {
+     "schema": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "description": "Sección",
+        "title": "varSeccion",
+        "type": "string",
+        "x-ms-content-hint": "TEXT",
+        "x-ms-dynamically-added": true
+       },
+       "text_1": {
+        "description": "varFechaInicio",
+        "title": "varFechaI",
+        "type": "string",
+        "x-ms-content-hint": "TEXT",
+        "x-ms-dynamically-added": true
+       },
+       "text_2": {
+        "description": "varFechaFinal",
+        "title": "varFechaF",
+        "type": "string",
+        "x-ms-content-hint": "TEXT",
+        "x-ms-dynamically-added": true
+       },
+       "text_3": {
+        "description": "IPsup",
+        "title": "ip",
+        "type": "string",
+        "x-ms-content-hint": "TEXT",
+        "x-ms-dynamically-added": true
+       }
+      },
+      "required": [
+       "text",
+       "text_1",
+       "text_2",
+       "text_3"
+      ]
+     }
+    }
+   }
+  },
+  "actions": {
+   "Initialize_variable_varFechaF": {
+    "runAfter": {
+     "Initialize_variable_varFechaI": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varFechaF",
+       "type": "string",
+       "value": "@triggerBody()?['text_2']"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varFechaI": {
+    "runAfter": {},
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varFechaI",
+       "type": "string",
+       "value": "@triggerBody()?['text_1']"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varSeccion": {
+    "runAfter": {
+     "Initialize_variable_varSeccionArray": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccion",
+       "type": "string",
+       "value": "@if(\r\nequals(triggerBody()?['text'],'INIE-DM'),\r\n'INIEDM',\r\nif(\r\nequals(triggerBody()?['text'],'INIE-EE'),\r\n'INIEEE',\r\nif(\r\nequals(triggerBody()?['text'],'INIE-SM'),\r\n'INIESM',\r\nif(\r\nequals(triggerBody()?['text'],'INIC-AR'),\r\n'INICAR',\r\nif(\r\nequals(triggerBody()?['text'],'INIC-CA'),\r\n'INI-CA',\r\nif(\r\nequals(triggerBody()?['text'],'INIC-IC'),\r\n'INICIC',\r\nif(\r\nequals(triggerBody()?['text'],'INIC-IE'),\r\n'INICIE',\r\nif(\r\nequals(triggerBody()?['text'],'INIC-IH'),\r\n'INICIH',\r\nif(\r\nequals(triggerBody()?['text'],'INIG-GE'),\r\n'INIGGE',\r\nif(\r\nequals(triggerBody()?['text'],'INIG-IG'),\r\n'INIGIG',\r\nif(\r\nequals(triggerBody()?['text'],'INIG-LS'),\r\n'INIGLS',\r\nif(\r\nequals(triggerBody()?['text'],'INIO-CE'),\r\n'INIOCE',\r\nif(\r\nequals(triggerBody()?['text'],'INIO-ES'),\r\n'INIOES',\r\nif(\r\nequals(triggerBody()?['text'],'INIT-HI'),\r\n'IPIH',\r\nif(\r\nequals(triggerBody()?['text'],'INI-PY'),\r\n'INI-PY',\r\nif(\r\nequals(triggerBody()?['text'],'INIE-SUPERVISORES'),\r\n'INIE',\r\ntriggerBody()?['text']\r\n))))))))))))))))\r\n"
+      }
+     ]
+    }
+   },
+   "Compose_rangeFechas": {
+    "runAfter": {
+     "Condition_1": [
+      "Succeeded"
+     ]
+    },
+    "type": "Compose",
+    "inputs": "@range(\r\n    0,\r\n    add(\r\n        div(\r\n            sub(\r\n                ticks(variables('varFechaF')),\r\n                ticks(variables('varFechaI'))\r\n            ),\r\n            864000000000\r\n        ),\r\n        1\r\n    )\r\n)"
+   },
+   "Initialize_variable_varResultados": {
+    "runAfter": {
+     "Initialize_variable_varSeccionE": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varResultados",
+       "type": "array",
+       "value": []
+      }
+     ]
+    }
+   },
+   "Create_file": {
+    "runAfter": {
+     "Get_file_content": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+      "folderPath": "@variables('folderPath')",
+      "name": "@concat(\r\n  'Reporte_SIA_',variables('varFechaI'),'_To_',variables('varFechaF'),'_APP_',variables('varSeccion'),'.xlsx'\r\n)",
+      "body": "@body('Get_file_content')"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline-1",
+      "operationId": "CreateFile"
+     },
+     "authentication": "@parameters('$authentication')"
+    },
+    "runtimeConfiguration": {
+     "contentTransfer": {
+      "transferMode": "Chunked"
+     }
+    }
+   },
+   "Get_file_content": {
+    "runAfter": {
+     "Get_items": [
+      "Succeeded"
+     ]
+    },
+    "metadata": {
+     "%252fShared%2bDocuments%252fSIA.xlsx": "/Shared Documents/SIA.xlsx"
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+      "id": "%252fShared%2bDocuments%252fSIA.xlsx",
+      "inferContentType": true
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline-1",
+      "operationId": "GetFileContent"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Initialize_variable_folderPath": {
+    "runAfter": {
+     "Initialize_variable_varAño": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "folderPath",
+       "type": "string",
+       "value": "@concat(\r\n  '/Prueba Marcaciones/',\r\n  variables('varAño'),\r\n  '/',\r\n  variables('varSemana'),\r\n  '/',\r\n  triggerBody()?['text'],\r\n  '/SIA'\r\n  \r\n)"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varAño": {
+    "runAfter": {
+     "Initialize_variable_varSemana": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varAño",
+       "type": "string",
+       "value": "@formatDateTime(variables('varFechaI'),'yyyy')"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varSemana": {
+    "runAfter": {
+     "Initialize_variable_varResultados": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSemana",
+       "type": "string",
+       "value": "@concat(\r\n  'Semana_',\r\n  formatDateTime(\r\n    addDays(\r\n      variables('varFechaI'),\r\n      if(\r\n        equals(dayOfWeek(variables('varFechaI')), 0),\r\n        -6,\r\n        sub(1, dayOfWeek(variables('varFechaI')))\r\n      )\r\n    ),\r\n    'MM-dd'\r\n  ),\r\n  '_al_',\r\n  formatDateTime(\r\n    addDays(\r\n      addDays(\r\n        variables('varFechaI'),\r\n        if(\r\n          equals(dayOfWeek(variables('varFechaI')), 0),\r\n          -6,\r\n          sub(1, dayOfWeek(variables('varFechaI')))\r\n        )\r\n      ),\r\n      6\r\n    ),\r\n    'MM-dd'\r\n  )\r\n)"
+      }
+     ]
+    }
+   },
+   "Initialize_variable_varSeccionE": {
+    "runAfter": {
+     "Initialize_variable_varSeccion": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccionE",
+       "type": "string",
+       "value": "@triggerBody()?['text']"
+      }
+     ]
+    }
+   },
+   "Get_items": {
+    "runAfter": {
+     "Condition": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/TestTeam",
+      "table": "8b058874-06cc-490e-acc1-05fa8658cfc6",
+      "$filter": "Fecha ge '@{formatDateTime(variables('varFechaI'),'yyyy-MM-dd')}' and Fecha le '@{formatDateTime(variables('varFechaF'),'yyyy-MM-dd')}'\n"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline-1",
+      "operationId": "GetItems"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Run_script": {
+    "runAfter": {
+     "Update_file_properties": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "source": "sites/pancanal.sharepoint.com,d2fa0199-ea48-4ff3-a4bc-5cd0b19d3d58,44963e75-9a74-4de8-b9fc-89657d391cfc",
+      "drive": "b!mQH60kjq80-kvFzQsZ09WHU-lkR0muhNufyJZX05HPxpao0EKbAySYHTAw6RfOUk",
+      "file": "@outputs('Create_file')?['body/Id']",
+      "scriptId": "ms-officescript%3A%2F%2Fonedrive_business_itemlink%2F01ZI33NMBKZAVVCRNA7BA2NUUK7QFKUMPD",
+      "ScriptParameters/datos": "@variables('varResultados')"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+      "connectionName": "shared_excelonlinebusiness",
+      "operationId": "RunScriptProd"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Initialize_variable_varSeccionF": {
+    "runAfter": {
+     "Initialize_variable_folderPath": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccionF",
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "Condition": {
+    "actions": {},
+    "runAfter": {
+     "Run_a_query_against_a_dataset_CodRamo": [
+      "Succeeded"
+     ]
+    },
+    "else": {
+     "actions": {}
+    },
+    "expression": {
+     "and": [
+      {
+       "equals": [
+        "@variables('varAño')",
+        2026
+       ]
+      }
+     ]
+    },
+    "type": "If"
+   },
+   "Update_file_properties_2": {
+    "runAfter": {
+     "Set_variable_varSeccionF": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+      "table": "048d6a69-b029-4932-81d3-030e917ce524",
+      "id": "@outputs('Create_file')?['body/ItemId']",
+      "item/Secci_x00f3_n": "@body('Select_Update')",
+      "item/FechadeInicio": "@variables('varFechaI')",
+      "item/FechaFinal": "@variables('varFechaF')",
+      "item/seccion2": "@variables('varSeccionF')",
+      "item/Estado/Value": "En proceso",
+      "item/tipoArchivo": "SIA"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline-1",
+      "operationId": "PatchFileItem"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Set_variable_varSeccionF": {
+    "runAfter": {
+     "Apply_to_each": [
+      "Succeeded"
+     ]
+    },
+    "type": "SetVariable",
+    "inputs": {
+     "name": "varSeccionF",
+     "value": "@if(\nequals(variables('varSeccion'),'INIE'),\n'INIE-SUPERVISORES',\nif(\nequals(variables('varSeccion'),'INIEDM'),\n'INIE-DM',\nif(\nequals(variables('varSeccion'),'INIEEE'),\n'INIE-EE',\nif(\nequals(variables('varSeccion'),'INIESM'),\n'INIE-SM',\nif(\nequals(variables('varSeccion'),'INICAR'),\n'INIC-AR',\nif(\nequals(variables('varSeccion'),'INICIC'),\n'INIC-IC',\nif(\nequals(variables('varSeccion'),'INICIE'),\n'INIC-IE',\nif(\nequals(variables('varSeccion'),'INICIH'),\n'INIC-IH',\nif(\nequals(variables('varSeccion'),'INIGGE'),\n'INIG-GE',\nif(\nequals(variables('varSeccion'),'INIGIG'),\n'INIG-IG',\nif(\nequals(variables('varSeccion'),'INIGLS'),\n'INIG-LS',\nif(\nequals(variables('varSeccion'),'INIOCE'),\n'INIO-CE',\nif(\nequals(variables('varSeccion'),'INIOES'),\n'INIO-ES',\nif(\nequals(variables('varSeccion'),'INI-CA'),\n'INI-CA',\nif(\nequals(variables('varSeccion'),'INI-PY'),\n'INI-PY',\nif(\nequals(variables('varSeccion'),'IPIH'),\n'INIT-HI',\nvariables('varSeccion')\n))))))))))))))))\n"
+    }
+   },
+   "Initialize_variable_varSeccionArray": {
+    "runAfter": {
+     "Initialize_variable_varFechaF": [
+      "Succeeded"
+     ]
+    },
+    "type": "InitializeVariable",
+    "inputs": {
+     "variables": [
+      {
+       "name": "varSeccionArray",
+       "type": "array",
+       "value": []
+      }
+     ]
+    }
+   },
+   "Apply_to_each": {
+    "foreach": "@split(triggerBody()?['text'], '_')",
+    "actions": {
+     "Set_variable_varSeccion2": {
+      "type": "SetVariable",
+      "inputs": {
+       "name": "varSeccion",
+       "value": "@items('Apply_to_each')"
+      }
+     },
+     "Run_a_query_against_a_dataset_Consulta": {
+      "runAfter": {
+       "Set_variable_varSeccionF_1": [
+        "Succeeded"
+       ]
+      },
+      "type": "OpenApiConnection",
+      "inputs": {
+       "parameters": {
+        "groupid": "222dd0f3-c775-4093-855d-42b4b7ffa8ff",
+        "datasetid": "d78e856e-6f3f-4463-a81d-b151c923f3df",
+        "specification/query": "EVALUATE\nADDCOLUMNS(\n    FILTER(\n        'tblTransacciones',\n        DATEVALUE('tblTransacciones'[Fecha]) >= DATEVALUE(\"@{variables('varFechaI')}\")\n            &&\n        DATEVALUE('tblTransacciones'[Fecha]) <= DATEVALUE(\"@{variables('varFechaF')}\")\n            &&\n        'tblTransacciones'[CodRamo] = \"@{variables('varSeccionF')}\"\n    ),\n    \"NomUsuario\", RELATED('tblUsuarios'[NomUsuario]),\n    \"NomProyecto\", RELATED('tblProyectos'[NomProyecto]), \n    \n   \n    \"TotalHorasRegularesProyectos\", \n        VAR ProyectoActual = 'tblTransacciones'[CodProyecto]\n        RETURN \n            CALCULATE(\n                SUM('tblTransacciones'[HoraRegular]),\n                REMOVEFILTERS('tblTransacciones'),\n                'tblTransacciones'[CodProyecto] = ProyectoActual\n            ),\n            \n\n    \"SumaTotalHoras\", \n        'tblTransacciones'[HoraRegular] + 'tblTransacciones'[HoraExtra] + 'tblTransacciones'[HoraComp]\n)\nORDER BY\n    'tblTransacciones'[Fecha] ASC",
+        "specification/serializerSettings/includeNulls": true
+       },
+       "host": {
+        "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+        "connectionName": "shared_powerbi-2",
+        "operationId": "ExecuteDatasetQuery"
+       },
+       "authentication": "@parameters('$authentication')"
+      }
+     },
+     "Select": {
+      "runAfter": {
+       "Run_a_query_against_a_dataset_Consulta": [
+        "Succeeded"
+       ]
+      },
+      "type": "Select",
+      "inputs": {
+       "from": "@body('Run_a_query_against_a_dataset_Consulta')?['results'][0]?['tables'][0]?['rows']",
+       "select": {
+        "SIA": "@if(empty(item()?['tblTransacciones[CodProyecto]']), ' ', string(item()?['tblTransacciones[CodProyecto]']))",
+        "NombreProyecto": "@if(empty(item()?['[NomProyecto]']), ' ', item()?['[NomProyecto]'])",
+        "Nombre": "@if(empty(item()?['[NomUsuario]']), ' ', item()?['[NomUsuario]'])",
+        "HorasRegulares": "@float(coalesce(item()?['tblTransacciones[HoraRegular]'], 0))",
+        "HorasExtra": "@float(coalesce(item()?['tblTransacciones[HoraExtra]'], 0))",
+        "HorasComp": "@float(coalesce(item()?['tblTransacciones[HoraComp]'], 0))",
+        "Fecha": "@if(empty(item()?['tblTransacciones[Fecha]']), ' ', formatDateTime(item()?['tblTransacciones[Fecha]'],'yyyy-MM-dd'))",
+        "FechaCreacion": "@if(empty(item()?['tblTransacciones[FechaCreacion]']), ' ', formatDateTime(item()?['tblTransacciones[FechaCreacion]'],'yyyy-MM-dd'))",
+        "IP": "@if(equals(string(item()?['tblTransacciones[IP]']), string(triggerBody()?['text_3'])), 0, if(empty(item()?['tblTransacciones[IP]']), ' ', string(item()?['tblTransacciones[IP]'])))",
+        "HorasTotalesProy": "@float(coalesce(item()?['[TotalHorasRegularesProyectos]'], 0))",
+        "SumaTotalHoras": "@if(or(equals(dayOfWeek(item()?['tblTransacciones[Fecha]']),0),equals(dayOfWeek(item()?['tblTransacciones[Fecha]']),6)),0,float(coalesce(item()?['[SumaTotalHoras]'],0)))",
+        "Equipo": "@coalesce(item()?['tblTransacciones[CodRamo]'],'')"
+       }
+      }
+     },
+     "Apply_to_each_1": {
+      "foreach": "@body('Select')",
+      "actions": {
+       "Append_to_array_variable": {
+        "type": "AppendToArrayVariable",
+        "inputs": {
+         "name": "varResultados",
+         "value": "@items('Apply_to_each_1')"
+        }
+       }
+      },
+      "runAfter": {
+       "Select": [
+        "Succeeded"
+       ]
+      },
+      "type": "Foreach"
+     },
+     "Set_variable_varSeccionF_1": {
+      "runAfter": {
+       "Set_variable_varSeccion2": [
+        "Succeeded"
+       ]
+      },
+      "type": "SetVariable",
+      "inputs": {
+       "name": "varSeccionF",
+       "value": "@if(\r\nequals(variables('varSeccion'),'INIE-SUPERVISORES'),\r\n'INIE',\r\nif(\r\nequals(variables('varSeccion'),'INIE-DM'),\r\n'INIEDM',\r\nif(\r\nequals(variables('varSeccion'),'INIE-EE'),\r\n'INIEEE',\r\nif(\r\nequals(variables('varSeccion'),'INIE-SM'),\r\n'INIESM',\r\nif(\r\nequals(variables('varSeccion'),'INIC-AR'),\r\n'INICAR',\r\nif(\r\nequals(variables('varSeccion'),'INIC-IC'),\r\n'INICIC',\r\nif(\r\nequals(variables('varSeccion'),'INIC-IE'),\r\n'INICIE',\r\nif(\r\nequals(variables('varSeccion'),'INIC-IH'),\r\n'INICIH',\r\nif(\r\nequals(variables('varSeccion'),'INIG-GE'),\r\n'INIGGE',\r\nif(\r\nequals(variables('varSeccion'),'INIG-IG'),\r\n'INIGIG',\r\nif(\r\nequals(variables('varSeccion'),'INIG-LS'),\r\n'INIGLS',\r\nif(\r\nequals(variables('varSeccion'),'INIO-CE'),\r\n'INIOCE',\r\nif(\r\nequals(variables('varSeccion'),'INIO-ES'),\r\n'INIOES',\r\nif(\r\nequals(variables('varSeccion'),'INI-CA'),\r\n'INI-CA',\r\nif(\r\nequals(variables('varSeccion'),'INI-PY'),\r\n'INI-PY',\r\nif(\r\nequals(variables('varSeccion'),'INIT-HI'),\r\n'IPIH',\r\nvariables('varSeccion')\r\n))))))))))))))))\r\n"
+      }
+     }
+    },
+    "runAfter": {
+     "Create_file": [
+      "Succeeded"
+     ]
+    },
+    "type": "Foreach"
+   },
+   "Compose_Update": {
+    "runAfter": {
+     "Compose_rangeFechas": [
+      "Succeeded"
+     ]
+    },
+    "type": "Compose",
+    "inputs": "@split(triggerBody()?['text'], '_')"
+   },
+   "Select_Update": {
+    "runAfter": {
+     "Compose_Update": [
+      "Succeeded"
+     ]
+    },
+    "type": "Select",
+    "inputs": {
+     "from": "@outputs('Compose_Update')",
+     "select": {
+      "Value": "@{item()}"
+     }
+    }
+   },
+   "Update_file_properties": {
+    "runAfter": {
+     "Update_file_properties_2": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "dataset": "https://pancanal.sharepoint.com/sites/InventariodeEquipo",
+      "table": "048d6a69-b029-4932-81d3-030e917ce524",
+      "id": "@outputs('Create_file')?['body/ItemId']",
+      "item/Secci_x00f3_n": "@body('Select_Update')",
+      "item/FechadeInicio": "@variables('varFechaI')",
+      "item/FechaFinal": "@variables('varFechaF')",
+      "item/seccion2": "@variables('varSeccionF')",
+      "item/Estado/Value": "Finalizado",
+      "item/OData__ExtendedDescription": "@outputs('Update_file_properties_2')?['body/{Link}']",
+      "item/fechafiltro": "@variables('varFechaI')"
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "connectionName": "shared_sharepointonline-1",
+      "operationId": "PatchFileItem"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   },
+   "Condition_1": {
+    "actions": {
+     "Set_variable_FolderPathMúltiples": {
+      "type": "SetVariable",
+      "inputs": {
+       "name": "folderPath",
+       "value": "@concat(\r\n  '/Prueba Marcaciones/',\r\n  variables('varAño'),\r\n  '/',\r\n  variables('varSemana'),\r\n  '/','Múltiples Secciones',\r\n  '/SIA'\r\n  \r\n)"
+      }
+     }
+    },
+    "runAfter": {
+     "Initialize_variable_varSeccionF": [
+      "Succeeded"
+     ]
+    },
+    "else": {
+     "actions": {
+      "Set_variable_FolderPathIndividual": {
+       "type": "SetVariable",
+       "inputs": {
+        "name": "folderPath",
+        "value": "@concat(\r\n  '/Prueba Marcaciones/',\r\n  variables('varAño'),\r\n  '/',\r\n  variables('varSemana'),\r\n  '/',\r\n  triggerBody()?['text'],\r\n  '/SIA'\r\n  \r\n)"
+       }
+      }
+     }
+    },
+    "expression": {
+     "and": [
+      {
+       "greater": [
+        "@length(split(triggerBody()?['text'], '_'))",
+        1
+       ]
+      }
+     ]
+    },
+    "type": "If"
+   },
+   "Run_a_query_against_a_dataset_CodRamo": {
+    "runAfter": {
+     "Select_Update": [
+      "Succeeded"
+     ]
+    },
+    "type": "OpenApiConnection",
+    "inputs": {
+     "parameters": {
+      "groupid": "myworkspace",
+      "datasetid": "ec3026d1-a357-42a0-b007-0d153931ce27",
+      "specification/query": "EVALUATE\nSUMMARIZE(\n    'tblTransacciones',\n    'tblTransacciones'[CodRamo]\n)\nORDER BY 'tblTransacciones'[CodRamo]",
+      "specification/serializerSettings/includeNulls": true
+     },
+     "host": {
+      "apiId": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+      "connectionName": "shared_powerbi-2",
+      "operationId": "ExecuteDatasetQuery"
+     },
+     "authentication": "@parameters('$authentication')"
+    }
+   }
+  }
+ },
+ "connectionReferences": {
+  "shared_sharepointonline-1": {
+   "connectionName": "d991022512f4426b83cdc04b1f790f98",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+   "displayName": "SharePoint",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1827/1.0.1827.4913/sharepointonline/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "sharepointonline",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_powerbi-2": {
+   "connectionName": "shared-powerbi-af3bf400-26b1-441b-9509-36895c08fa30",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_powerbi",
+   "displayName": "Power BI",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1831/1.0.1831.5084/powerbi/icon.png",
+   "brandColor": "",
+   "tier": "Standard",
+   "apiName": "powerbi",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  },
+  "shared_excelonlinebusiness": {
+   "connectionName": "df0114f64b134220b68d852d0c62100b",
+   "source": "Embedded",
+   "id": "/providers/Microsoft.PowerApps/apis/shared_excelonlinebusiness",
+   "displayName": "Excel Online (Business)",
+   "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1826/1.0.1826.4868/excelonlinebusiness/icon.png",
+   "brandColor": "#107C41",
+   "tier": "Standard",
+   "apiName": "excelonlinebusiness",
+   "isProcessSimpleApiReferenceConversionAlreadyDone": false
+  }
+ }
+}

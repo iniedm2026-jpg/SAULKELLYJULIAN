@@ -1,0 +1,532 @@
+{
+  "flowId": "905b9f25-d9b9-4d9c-9dc2-ca4a2e06a94b",
+  "environment": "9abd7fc3-6832-e290-b7fb-b9274ab38415",
+  "displayName": "Get_Teams_TimeCards_INI-PY",
+  "state": "Started",
+  "lastModifiedTime": "2026-12-10T14:19:35.177824Z",
+  "definition": {
+    "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+    "contentVersion": "undefined",
+    "parameters": {
+      "$authentication": {
+        "defaultValue": {},
+        "type": "SecureObject"
+      },
+      "$connections": {
+        "defaultValue": {},
+        "type": "Object"
+      }
+    },
+    "triggers": {
+      "Recurrence": {
+        "recurrence": {
+          "frequency": "Week",
+          "interval": 1,
+          "startTime": "2026-01-28T10:00:00.000Z",
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "weekDays": [
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "hours": [
+              "7"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "evaluatedRecurrence": {
+          "frequency": "Week",
+          "interval": 1,
+          "startTime": "2026-01-28T10:00:00.000Z",
+          "timeZone": "SA Pacific Standard Time",
+          "schedule": {
+            "weekDays": [
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday"
+            ],
+            "hours": [
+              "7"
+            ],
+            "minutes": [
+              0
+            ]
+          }
+        },
+        "type": "Recurrence"
+      }
+    },
+    "actions": {
+      "HTTP_TimeCards_INI-PY": {
+        "runAfter": {
+          "Initialize_variable_varFechaAyer": [
+            "Succeeded"
+          ]
+        },
+        "type": "Http",
+        "inputs": {
+          "uri": "@concat('https://graph.microsoft.com/v1.0/teams/',variables('varIdTeam'),'/schedule/timeCards?$filter=clockInEvent/dateTime ge ', variables('varFechaAyer'), 'T00:00:00Z and clockInEvent/dateTime le ', variables('varFechaAyer'), 'T23:59:59Z')",
+          "method": "GET",
+          "authentication": {
+            "type": "ActiveDirectoryOAuth",
+            "authority": "https://login.microsoftonline.com",
+            "tenant": "e9d094df-e4a7-405f-aeaf-13ec2fb28cef",
+            "audience": "https://graph.microsoft.com",
+            "clientId": "e8f9734c-c012-4df4-a7f8-74e05241dc6d",
+            "secret": "<OMITIDO_POR_SEGURIDAD: ver el flujo original en Power Automate>"
+          }
+        },
+        "runtimeConfiguration": {
+          "contentTransfer": {
+            "transferMode": "Chunked"
+          }
+        }
+      },
+      "Initialize_variable_varFechaAyer": {
+        "runAfter": {
+          "Initialize_variable_varSupINIPY": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varFechaAyer",
+              "type": "string",
+              "value": "@addDays(utcNow(), -1, 'yyyy-MM-dd')"
+            }
+          ]
+        }
+      },
+      "Get_items_INI-PY": {
+        "runAfter": {
+          "Initialize_variable_htmlRows": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "dataset": "https://pancanal.sharepoint.com/sites/TestTeam",
+            "table": "96013196-820a-451b-aa11-a0335b891e65",
+            "$filter": "Title eq 'Supervisor INI-PY'"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+            "connectionName": "shared_sharepointonline",
+            "operationId": "GetItems"
+          },
+          "authentication": "@parameters('$authentication')"
+        }
+      },
+      "Initialize_variable_varSupINIPY": {
+        "runAfter": {
+          "Get_items_INI-PY": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varSupEspec",
+              "type": "string",
+              "value": "@outputs('Get_items_INI-PY')?['body/value']?[0]?['usuario']?['Email']"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_varIdTeam": {
+        "runAfter": {},
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varIdTeam",
+              "type": "string",
+              "value": "95e77d9e-7ce8-4259-85b4-66edba54aa45"
+            }
+          ]
+        }
+      },
+      "Parse_JSON_TimeCards_INI-PY": {
+        "runAfter": {
+          "HTTP_TimeCards_INI-PY": [
+            "Succeeded"
+          ]
+        },
+        "type": "ParseJson",
+        "inputs": {
+          "content": "@body('HTTP_TimeCards_INI-PY')",
+          "schema": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "userId": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "clockInEvent": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "dateTime": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "atApprovedLocation": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "notes": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "contentType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "content": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "clockOutEvent": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "dateTime": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "atApprovedLocation": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ]
+                        },
+                        "notes": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "contentType": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "content": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "breaks": {
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "breakId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "start": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "dateTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
+                          "end": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "dateTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "Condition": {
+        "actions": {
+          "Apply_to_each_TimeCard": {
+            "foreach": "@body('Parse_JSON_TimeCards_INI-PY')?['value']",
+            "actions": {
+              "Get_user_profile_(V2)": {
+                "type": "OpenApiConnection",
+                "inputs": {
+                  "parameters": {
+                    "id": "@items('Apply_to_each_TimeCard')?['userId']"
+                  },
+                  "host": {
+                    "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+                    "connectionName": "shared_office365users",
+                    "operationId": "UserProfile_V2"
+                  },
+                  "authentication": "@parameters('$authentication')"
+                }
+              },
+              "Select_Start": {
+                "runAfter": {
+                  "Get_user_profile_(V2)": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Select",
+                "inputs": {
+                  "from": "@items('Apply_to_each_TimeCard')?['breaks']",
+                  "select": "@if(empty(item()?['start']?['dateTime']), '--', formatDateTime(convertFromUtc(item()?['start']?['dateTime'], 'SA Pacific Standard Time'), 'HH:mm'))"
+                }
+              },
+              "Join_Start": {
+                "runAfter": {
+                  "Select_Start": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Join",
+                "inputs": {
+                  "from": "@body('Select_Start')",
+                  "joinWith": "<br>"
+                }
+              },
+              "Select_End": {
+                "runAfter": {
+                  "Join_Start": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Select",
+                "inputs": {
+                  "from": "@items('Apply_to_each_TimeCard')?['breaks']",
+                  "select": "@if(empty(item()?['end']?['dateTime']), '--', formatDateTime(convertFromUtc(item()?['end']?['dateTime'], 'SA Pacific Standard Time'), 'HH:mm'))"
+                }
+              },
+              "Join_End": {
+                "runAfter": {
+                  "Select_End": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Join",
+                "inputs": {
+                  "from": "@body('Select_End')",
+                  "joinWith": "<br>"
+                }
+              },
+              "Append_to_string_variable_htmlRows": {
+                "runAfter": {
+                  "Join_End": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "AppendToStringVariable",
+                "inputs": {
+                  "name": "htmlRows",
+                  "value": "<tr>\n  <td style=\"border: 1px solid #ddd; padding: 8px;\">\n    @{outputs('Get_user_profile_(V2)')?['body/displayName']}\n  </td>\n\n  <td style=\"border: 1px solid #ddd; padding: 8px; text-align: center;\">\n    @{formatDateTime(convertFromUtc(items('Apply_to_each_TimeCard')?['clockInEvent']?['dateTime'], 'SA Pacific Standard Time'), 'HH:mm')}\n  </td>\n\n  <td style=\"border: 1px solid #ddd; padding: 8px; text-align: center;\">\n    @{if(equals(items('Apply_to_each_TimeCard')?['clockOutEvent'], null), '--', formatDateTime(convertFromUtc(items('Apply_to_each_TimeCard')?['clockOutEvent']?['dateTime'], 'SA Pacific Standard Time'), 'HH:mm'))}\n  </td>\n\n  <td style=\"border: 1px solid #ddd; padding: 8px; text-align: center;\">\n    @{if(empty(body('Join_Start')), '--', body('Join_Start'))}\n  </td>\n\n  <td style=\"border: 1px solid #ddd; padding: 8px; text-align: center;\">\n    @{if(empty(body('Join_End')), '--', body('Join_End'))}\n  </td>\n <td style=\"border: 1px solid #ddd; padding: 8px; text-align: center;\">\n    @{if(empty(items('Apply_to_each_TimeCard')?['notes']), '--', items('Apply_to_each_TimeCard')?['notes']?['content'])}\n  </td>\n\n</tr>"
+                }
+              }
+            },
+            "type": "Foreach"
+          },
+          "Send_an_email_notification_(V3)": {
+            "runAfter": {
+              "Compose_EmailBody": [
+                "Succeeded"
+              ]
+            },
+            "type": "OpenApiConnection",
+            "inputs": {
+              "parameters": {
+                "request/to": "MMora@pancanal.com",
+                "request/subject": "Marcaciones INI-PY - @{variables('varFechaAyer')}",
+                "request/text": "<p class=\"editor-paragraph\">@{outputs('Compose_EmailBody')}</p><br>",
+                "request/cc": "jlmunoz@pancanal.com"
+              },
+              "host": {
+                "apiId": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+                "connectionName": "shared_sendmail",
+                "operationId": "SendEmailV3"
+              },
+              "authentication": "@parameters('$authentication')"
+            }
+          },
+          "Compose_cmp_TotalRegistros": {
+            "runAfter": {
+              "Apply_to_each_TimeCard": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "@length(body('HTTP_TimeCards_INI-PY')?['value'])"
+          },
+          "Compose_EmailBody": {
+            "runAfter": {
+              "Compose_cmp_TotalRegistros": [
+                "Succeeded"
+              ]
+            },
+            "type": "Compose",
+            "inputs": "<h3>Reporte de Marcaciones SHIFTS-INI-PY</h3>\n<p>Fecha de reporte: @{variables('varFechaAyer')}</p>\n\n<table style=\"border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 12px; border: 1px solid #ddd;\">\n  <thead style=\"background-color: #005a9e; color: white;\">\n    <tr>\n      <th style=\"padding: 10px; border: 1px solid #ddd; text-align: left;\">Colaborador</th>\n      <th style=\"padding: 10px; border: 1px solid #ddd; text-align: center;\">Entrada</th>\n      <th style=\"padding: 10px; border: 1px solid #ddd; text-align: center;\">Salida</th>\n      <th style=\"padding: 10px; border: 1px solid #ddd; text-align: center;\">Inicio Break</th>\n      <th style=\"padding: 10px; border: 1px solid #ddd; text-align: center;\">Fin Break</th>\n <th style=\"padding: 10px; border: 1px solid #ddd; text-align: center;\">Notas</th>\n\n    </tr>\n  </thead>\n  <tbody>\n    @{variables('htmlRows')}\n  </tbody>\n</table>"
+          }
+        },
+        "runAfter": {
+          "Initialize_variable_varTablaHTML": [
+            "Succeeded"
+          ]
+        },
+        "else": {
+          "actions": {}
+        },
+        "expression": {
+          "and": [
+            {
+              "greater": [
+                "@length(body('Parse_JSON_TimeCards_INI-PY')?['value'])",
+                0
+              ]
+            }
+          ]
+        },
+        "type": "If"
+      },
+      "Initialize_variable_varTablaHTML": {
+        "runAfter": {
+          "Parse_JSON_TimeCards_INI-PY": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "varTablaHTML",
+              "type": "string",
+              "value": "<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Calibri,sans-serif;font-size:13px;\">\n  <tr style=\"background-color:#1a3c6e;color:white;\">\n    <th>Empleado</th>\n    <th>Clock In</th>\n    <th>Clock Out</th>\n    <th>Breaks</th>\n<th>Notas</th>\n\n  </tr>"
+            }
+          ]
+        }
+      },
+      "Initialize_variable_htmlRows": {
+        "runAfter": {
+          "Initialize_variable_varIdTeam": [
+            "Succeeded"
+          ]
+        },
+        "type": "InitializeVariable",
+        "inputs": {
+          "variables": [
+            {
+              "name": "htmlRows",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "connectionReferences": {
+    "shared_sharepointonline": {
+      "connectionName": "64d223639554461ba6ae27e9e1152535",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1834/1.0.1834.5089/sharepointonline/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sharepointonline",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_office365users": {
+      "connectionName": "69c5c5d35d6b4f019a26830344699f74",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_office365users",
+      "displayName": "Office 365 Users",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1818/1.0.1818.4788/office365users/icon.png",
+      "brandColor": "#FFFFFF",
+      "tier": "Standard",
+      "apiName": "office365users",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    },
+    "shared_sendmail": {
+      "connectionName": "shared-sendmail-95c438fc-bc10-4856-8796-165c43e05fad",
+      "source": "Embedded",
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sendmail",
+      "displayName": "Mail",
+      "iconUri": "https://static.powerapps.com/resource/ppcr/releases/v1.0.1828/1.0.1828.4914/sendmail/icon.png",
+      "brandColor": "",
+      "tier": "Standard",
+      "apiName": "sendmail",
+      "isProcessSimpleApiReferenceConversionAlreadyDone": false
+    }
+  }
+}

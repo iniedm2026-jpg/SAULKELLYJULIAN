@@ -1,0 +1,95 @@
+### FlujoReporteSIA-AUTO | creado 2026-07-22 | modificado 2026-09-14 | Started | conexiones: Power BI, SharePoint, SharePoint, Excel Online (Business), Microsoft Teams
+DISPARADOR Recurrence [Recurrence] {"interval":1,"frequency":"Day","timeZone":"SA Pacific Standard Time","schedule":{"hours":["6"],"minutes":[50]},"startTime":"2026-07-30T07:00:00Z"}
+- Initialize_variable_varFechaF [InitializeVariable] 
+- Initialize_variable_varFechaI [InitializeVariable] 
+- Initialize_variable_varSeccion [InitializeVariable] 
+- Initialize_variable_varResultados [InitializeVariable] 
+- Initialize_variable_folderPath [InitializeVariable] 
+- Initialize_variable_varAño [InitializeVariable] 
+- Initialize_variable_varSemana [InitializeVariable] 
+- Condition [If] 
+  - Run_a_query_against_a_dataset_CodRamo [OpenApiConnection: powerbi.ExecuteDatasetQuery] 
+  [si no]
+- Initialize_variable_varInicioFlujo [InitializeVariable] 
+- Initialize_variable_varEmail [InitializeVariable] 
+- Get_items_SeccionRecurrencia [OpenApiConnection: sharepointonline.GetItems] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+- Initialize_variable_varSeccionFP [InitializeVariable] 
+- For_each_1 [Foreach] 
+  - Scope_INIE-DM [Scope] 
+    - Condition_InicioReporteSIA [If] 
+      - Get_items [OpenApiConnection: sharepointonline.GetItems] lista=8b058874-06cc-490e-acc1-05fa8658cfc6 filtro=Fecha ge '@{formatDateTime(variables('varFechaI'),'yyyy-MM-dd')}' and Fecha le '
+      - Get_file_content [OpenApiConnection: sharepointonline.GetFileContent] 
+      - Run_a_query_against_a_dataset_Consulta_1 [OpenApiConnection: powerbi.ExecuteDatasetQuery] 
+      - Set_variable_varSeccionF [SetVariable] 
+      - Update_file_properties [OpenApiConnection: sharepointonline.PatchFileItem] lista=048d6a69-b029-4932-81d3-030e917ce524
+      - Update_file_properties_1 [OpenApiConnection: sharepointonline.PatchFileItem] lista=048d6a69-b029-4932-81d3-030e917ce524
+      - Select_1 [Select] 
+      - Run_script_1 [OpenApiConnection: excelonlinebusiness.RunScriptProd] script archivo=@outputs('Create_file')?['body/Id']
+      - Post_message_in_a_chat_or_channel [OpenApiConnection: teams.PostMessageToConversation] chat/canal de=Flow bot en=Chat with Flow bot
+      - Set_variable_folderPath [SetVariable] 
+      - Set_variable_varSemana [SetVariable] 
+      - Set_variable_varAño [SetVariable] 
+      - Create_file [OpenApiConnection: sharepointonline.CreateFile] carpeta=@variables('folderPath') nombre=@concat('Reporte_SIA_',variables('varFechaI'),'_To_',variabl
+      - Set_variable_varSeccion2 [SetVariable] 
+      [si no]
+    - Condition_2 [If] 
+      - Set_variable_varFechaInicioDiario_1 [SetVariable] 
+      - Set_variable_varFechaFinalDiario__1 [SetVariable] 
+      - Condition_Semanal [If] 
+        - Set_variable_varFechaInicioSemanalC [SetVariable] 
+        - Set_variable_varFechaFinalSemanalC [SetVariable] 
+        - Update_item_4_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        [si no]
+        - Condition_Bisemanal [If] 
+          - Set_variable_varFechaInicioBisemanalC_1 [SetVariable] 
+          - Set_variable_varFechaFinalBisemanalC_1 [SetVariable] 
+          - Update_item_4_1_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+          [si no]
+          - Condition_Quincenal [If] 
+            - Set_variable_varFechaInicioQuincenal [SetVariable] 
+            - Set_variable_varFechaFinalDiarioQuincenal [SetVariable] 
+            - Update_item_4 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+            [si no]
+      - Update_item_4_1_2 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+      [si no]
+      - Switch_Recurencia [Switch] 
+        [caso Case_Diaria]
+        - Update_item [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        - Set_variable_varFechaInicioDiario [SetVariable] 
+        - Set_variable_varFechaFinalDiario_ [SetVariable] 
+        [caso Case_Semanal]
+        - Set_variable_FechaInicio [SetVariable] 
+        - Condition_4 [If] 
+          - Set_variable_3_1 [SetVariable] 
+          [si no]
+          - Update_item_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+          - Set_variable_varFechaFinalSemanal [SetVariable] 
+        - Update_item_3 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        [caso Case_Bisemanal]
+        - Set_variable_varInicioSIA [SetVariable] 
+        - Set_variable_varFinal [SetVariable] 
+        - Condition_4_1 [If] 
+          - Set_variable_3 [SetVariable] 
+          [si no]
+          - Update_item_2 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        - Update_item_3_1 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        [caso Case_Quincenal]
+        - Set_variable_FechaInicio_1 [SetVariable] 
+        - Update_item_3_2 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+        - Condition_4_2 [If] 
+          - Set_variable_3_2 [SetVariable] 
+          [si no]
+          - Update_item_5 [OpenApiConnection: sharepointonline.PatchItem] lista=0ab1c211-1d69-49b0-96d8-8d9b5315d457
+          - Set_variable_varFechaFinalSemanal_1 [SetVariable] 
+        [predeterminado]
+  - Set_variable_varInicioFlujo [SetVariable] 
+  - Set_variable_varSeccionCorregida [SetVariable] 
+  - Set_variable_varFechaProgramada [SetVariable] 
+  - Condition_1 [If] 
+    - Set_variable_1 [SetVariable] 
+    [si no]
+  - Set_variable_varEmail [SetVariable] 
+  - Set_variable_varSeccion [SetVariable] 
+- Initialize_variable_varSeccionF [InitializeVariable] 
+- Initialize_variable_varSeccionCorregida [InitializeVariable] 
+- Initialize_variable_varFechaProgramada [InitializeVariable] 
