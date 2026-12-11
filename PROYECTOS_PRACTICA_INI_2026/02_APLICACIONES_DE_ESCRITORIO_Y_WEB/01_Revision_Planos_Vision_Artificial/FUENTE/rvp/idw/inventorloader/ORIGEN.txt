@@ -1,0 +1,107 @@
+InventorLoader vendorizado para rvp.idw (lectura de .idw sin FreeCAD)
+=====================================================================
+
+ORIGEN
+------
+Proyecto:   InventorLoader, de Jens M. Plonka (jmplonka)
+Repositorio: https://github.com/jmplonka/InventorLoader
+Versión:    1.5.1 (package.xml, fecha 2024-12-12)
+Commit:     e94bdf5e29052a0dc7ce6fdf755e956ae507caec (2024-12-17 16:15:05 +0100,
+            "Improoved FxCoil (added flatted start / end; transient angle missing)")
+Copiado de: D:\project_pasamanos\tools\InventorLoader (clon git sin cambios locales), 2026-10-29.
+
+LICENCIA
+--------
+LICENSE es la GNU General Public License v2 (la que trae el repositorio). package.xml declara
+"LGPL-3.0-or-later"; ante la discrepancia se asume la GPL-2.0, que es la más restrictiva.
+Al distribuir la aplicación con esta carpeta hay que cumplir la GPL-2.0 para este código (se
+entrega como fuente .py junto con LICENSE y este archivo). Conviene que el responsable del
+proyecto valore cómo afecta a la licencia de la aplicación completa.
+
+ARCHIVOS COPIADOS (idénticos byte a byte al original; no se ha modificado ninguno)
+-------------------------------------------------------------------------------
+Import_IPT.py            importerReader.py        importerSegment.py      importerSegNode.py
+importerUtils.py         importerConstants.py     importerClasses.py      importerTransformation.py
+importerApp.py           importerBrowser.py       importerDC.py           importerDirectory.py
+importerSheetDC.py       importerSheetDL.py       importerSheetSM.py      importerBRep.py
+importerDesignView.py    importerEeData.py        importerEeScene.py      importerFBAttribute.py
+importerGraphics.py      importerNotebook.py      importerResults.py      importer_NameTable.py
+importer_Style.py        importerOle10Nateive.py  importerUFRxDoc.py      importerSAT.py
+Acis.py                  Acis2Step.py             colors.json (lo lee importerUtils al importarse)
+LICENSE
+
+Son los lectores de segmentos y todo lo que importan al cargarse (Acis/Acis2Step/importerSAT los
+importa importerSegment; importerUFRxDoc e importerSAT los importa Import_IPT).
+
+NO COPIADOS (no hacen falta para leer .idw): importerFreeCAD.py (construye el modelo 3D en
+FreeCAD; lo sustituye ../shims/importerFreeCAD.py, porque Import_IPT solo lo importa),
+InventorViewProviders.py, InventorWorkbench.py, Init.py, InitGui.py, importerIL.py, importerF3D.py,
+importerDXF.py, EmptyFile.py, Resources/, libs/, Demo-Status/, Docu/, Examples/.
+
+CÓMO SE USA (rvp/idw/__init__.py)
+--------------------------------
+- Esta carpeta se añade al final de sys.path (si no está) porque los módulos se importan entre sí
+  por nombre de primer nivel (import importerUtils, ...). Tras importarlos se comprueba que cada
+  uno viene de esta carpeta.
+- Los módulos sustitutos de ../shims se registran en sys.modules solo si el nombre no existe ya:
+  FreeCAD, FreeCADGui, Part, Draft, Sketcher, Mesh, ImportGui, importerFreeCAD y PySide
+  (+ PySide.QtCore, PySide.QtGui) quedan registrados; xlrd/xlutils solo mientras se importa
+  InventorLoader (luego se retiran para no tapar los paquetes reales de la aplicación).
+  PySide6 de la aplicación no se toca (es otro nombre).
+
+PARCHES
+-------
+Ninguno en los archivos. En tiempo de ejecución, desde rvp/idw/__init__.py:
+1. Igual que conversor_idw/fc_idw_dump.py:
+   - importerReader.writeThumbnail = importerUtils.writeThumbnail = lambda v: v
+   - Import_IPT.chooseImportStrategy -> importerUtils.setStrategy(2) (sin diálogo Qt)
+2. Volcado: importerUtils._inventor_file = ruta absoluta del .idw y
+   importerUtils._dump_folder = carpeta temporal propia (tempfile.mkdtemp, se borra al terminar),
+   en lugar de setInventorFile()/setDumpFolder(), que crean <plano>_idw junto al archivo.
+3. importerReader.codecs -> objeto cuyo open() devuelve un escritor nulo para <segmento>.log.
+   Construir esos volcados llama a getRefText()/getName(), que tiene efectos secundarios (fija
+   AbstractData.name), así que se sigue evaluando y codificando en UTF-8 estricto exactamente
+   igual, pero sin escribir en disco.
+4. Import_IPT.ReadWorkbook / ReadOle10Native (y los de importerReader) -> no hacen nada: solo
+   vuelcan libros Excel y objetos OLE incrustados a la carpeta de volcado, con nombres sacados del
+   propio .idw. Se leen después de todos los segmentos (orden de olefile.listdir), así que no
+   afectan a los datos. (En 5029-201 el original fallaba aquí, ya con todo leído.)
+5. El nombre 'traceback' de los módulos que lo importan -> envoltorio cuyo format_exc() devuelve un
+   texto corto cuando la consola del shim está desactivada (FreeCAD.destino_consola = None, el
+   valor por defecto). InventorLoader formatea miles de trazas por archivo solo para la consola de
+   FreeCAD; era ~30 % del tiempo. No afecta a los datos.
+
+ESTADO GLOBAL
+-------------
+InventorLoader guarda estado en variables de módulo (modelo, versión, carpeta de volcado,
+estrategia, lector ACIS...) y en las clases: SegmentReader.HandleBlock hace
+setattr(clase, 'Read_XXXX', Read_Dummy) la primera vez que falla un nodo, lo que cambia la lectura
+de los archivos siguientes. Por eso, tras importar y parchear, rvp.idw toma una instantánea
+(globales de cada módulo, copia profunda de dict/list/set de módulo, constantes Vector/Matrix/...
+y __dict__ de cada clase definida en estos módulos) y la restaura antes y después de cada lectura
+(~5 ms). Las lecturas se serializan con un threading.Lock. Verificado leyendo los 31 planos de
+prueba en un solo proceso en orden directo e inverso, y con varios hilos a la vez: resultados
+idénticos a los de FreeCAD.
+
+PYINSTALLER
+-----------
+- Incluir esta carpeta como DATOS (no se analiza como código):
+      --add-data "rvp/idw/inventorloader;rvp/idw/inventorloader"
+  o en el .spec:  datas=[('rvp/idw/inventorloader', 'rvp/idw/inventorloader')]
+  (se puede excluir __pycache__; si no hay .pyc, Python compila los .py al primer uso: ~0,4 s
+  una vez por proceso).
+- El paquete rvp.idw y rvp.idw.shims (con sus submódulos) los detecta PyInstaller solo, porque
+  rvp/idw/__init__.py los importa de forma estática; también olefile. No hace falta hiddenimports.
+- Biblioteca estándar que usa InventorLoader y que rvp/idw/__init__.py importa explícitamente para
+  que PyInstaller la empaquete: __future__, codecs, copy, datetime, importlib, io, json, logging,
+  math, os, re, shutil, struct, sys, tempfile, threading, traceback, types, uuid, zlib y las
+  codificaciones encodings.utf_8, encodings.utf_16_le, encodings.cp1252 y encodings.mbcs ('ansi').
+- Ruta en modo congelado: rvp/idw/__init__.py busca primero <carpeta de rvp/idw/__init__>/inventorloader
+  (con PyInstaller es <sys._MEIPASS>/rvp/idw/inventorloader) y, si no está, prueba
+  os.path.join(sys._MEIPASS, 'rvp', 'idw', 'inventorloader'). Verificado con un ejecutable
+  --onefile de PyInstaller 6.22.3.
+
+ACTUALIZAR INVENTORLOADER
+-------------------------
+Copiar de nuevo la misma lista de archivos desde el repositorio, actualizar versión/commit aquí y
+ejecutar:  py -3.12 -I pruebas\probar_idw.py

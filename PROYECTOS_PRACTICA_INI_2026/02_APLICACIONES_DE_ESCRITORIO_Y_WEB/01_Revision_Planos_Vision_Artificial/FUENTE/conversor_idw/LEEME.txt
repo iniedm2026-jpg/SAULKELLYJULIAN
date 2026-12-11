@@ -1,0 +1,14 @@
+Conversor de planos Autodesk Inventor (.idw) a PDF sin Inventor.
+
+1. fc_idw_dump.py: FreeCAD (freecadcmd) + InventorLoader leen el .idw y vuelcan los
+   segmentos de la hoja a JSON.
+2. idw_render.py: dibuja la hoja en PDF vectorial.
+   - DL: marco, rotulo, geometria de vistas y rayados.
+   - SM: cotas, notas y simbolos.
+   Las vistas DL se enlazan por orden con los nodos de vista del SM.
+3. exportar.py: un PDF por plano con su nombre original, mas un PDF combinado con marcadores.
+
+Uso: bash convertir.sh "<carpeta con .idw>" "<carpeta de salida>"
+fonts/AIGDT_unicode.ttf: copia de la fuente AIGDT de Windows con tabla Unicode (simbolos GD&T).
+Limitaciones: las vistas o etiquetas que el dibujante dejo fuera de la hoja no salen (igual
+que en Inventor); los colores se imprimen en negro.
