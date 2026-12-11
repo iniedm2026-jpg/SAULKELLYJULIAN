@@ -1,0 +1,76 @@
+CONECTAR EL RASPBERRY PI A LA WI-FI "PanCanal"
+==============================================
+
+Contenido de esta carpeta:
+  - conectar-pancanal.sh : script que configura la conexión.
+  - LEEME.txt            : estas instrucciones.
+
+Datos de la red (tomados del perfil de Windows):
+  - Nombre (SSID): PanCanal   (con P y C mayúsculas)
+  - Seguridad:     WPA2-Enterprise, PEAP + MSCHAPv2
+  - Huella SHA-1 de la CA de confianza:
+        3c8a351a37c7aa6afecdf88370a560ebce5375fc
+
+
+PASOS EN EL RASPBERRY
+---------------------
+1. Conecta esta memoria USB al Raspberry.
+
+2. Abre una terminal y busca la memoria:
+
+     ls /media/rpi/
+
+   - Con escritorio: se monta sola en /media/rpi/<NOMBRE>.
+   - Sin escritorio (Lite), móntala a mano:
+       lsblk                                  (busca la memoria, p. ej. sda1)
+       sudo mkdir -p /mnt/usb
+       sudo mount /dev/sda1 /mnt/usb
+
+3. Ejecuta el script (cambia la ruta según el paso 2):
+
+     sudo bash /media/rpi/<NOMBRE>/PanCanal-Raspberry/conectar-pancanal.sh
+   o
+     sudo bash /mnt/usb/PanCanal-Raspberry/conectar-pancanal.sh
+
+4. Escribe tu usuario y contraseña de PanCanal: los mismos que escribiste
+   en Windows la primera vez que te conectaste a PanCanal.
+
+
+QUÉ HACE EL SCRIPT
+------------------
+  a) Pide tu usuario y contraseña (la contraseña dos veces, para evitar errores).
+  b) Se conecta un momento a PanCanal SOLO para leer el certificado del servidor.
+     En este paso NO se envía la contraseña.
+  c) Comprueba que el certificado coincide con la huella que usa Windows.
+     Si no coincide, se detiene (protección contra redes falsas).
+  d) Crea la conexión "PanCanal" en NetworkManager, con prioridad sobre la red
+     de invitados. La contraseña queda en un archivo que solo puede leer root:
+       /etc/NetworkManager/system-connections/PanCanal.nmconnection
+  e) Se conecta y muestra la nueva IP del Raspberry.
+  Si algo falla, vuelve a conectar a la red Wi-Fi anterior (la de invitados).
+
+
+IMPORTANTE
+----------
+  * Si falla, NO lo repitas muchas veces seguidas: podrías bloquear tu cuenta.
+  * Si el usuario no funciona, prueba otros formatos:
+        usuario      DOMINIO\usuario      correo completo
+    (TI te puede decir cuál usan.)
+  * Cuando cambies tu contraseña de la empresa, vuelve a ejecutar el script.
+    Si no, el Raspberry intentará entrar con la contraseña vieja y podría
+    bloquear tu cuenta.
+  * Para ver el estado:       nmcli device status
+  * Para ver la IP:           hostname -I
+  * Para borrar la conexión:  sudo nmcli connection delete PanCanal
+
+
+DESPUÉS DE CONECTAR
+-------------------
+Desde Windows (conectado también a PanCanal), en PowerShell:
+
+     Test-NetConnection <IP_DEL_RASPBERRY> -Port 22
+
+  - TcpTestSucceeded : True  -> la red corporativa permite la comunicación
+                                entre equipos; se puede montar el NAS.
+  - False                    -> PanCanal también aísla a los equipos; habría
+                                que hablar con TI.
