@@ -46,3 +46,17 @@ git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) { if ($Pie) { git commit -q -m "$Mensaje · resto" -m $Pie } else { git commit -q -m "$Mensaje · resto" }; $hecho++ }
 if (-not (Subir)) { Write-Host 'Quedaron cambios sin subir: vuelva a ejecutar.' -ForegroundColor Red; exit 1 }
 Write-Host "Listo: $hecho lotes subidos. Copia pública: https://github.com/iniedm2026-jpg/SAULKELLYJULIAN" -ForegroundColor Green
+
+# Sitio web (rama gh-pages): catálogo y trabajos para ver en el navegador
+$web = $Destino + '_WEB'
+if (-not (Test-Path (Join-Path $web '.git'))) { git fetch -q origin gh-pages; git worktree add $web gh-pages }
+py -3 -I -X utf8 (Join-Path $PSScriptRoot 'catalogo\preparar_sitio.py') $Destino $web
+if ($LASTEXITCODE) { Write-Host 'No se pudo armar el sitio.' -ForegroundColor Red; exit 1 }
+Set-Location $web
+git add -A
+git diff --cached --quiet
+if ($LASTEXITCODE -ne 0) {
+  if ($Pie) { git commit -q -m "Sitio $(Get-Date -Format 'yyyy-MM-dd HH:mm')" -m $Pie } else { git commit -q -m "Sitio $(Get-Date -Format 'yyyy-MM-dd HH:mm')" }
+  git push origin gh-pages 2>&1 | Out-Host
+}
+Write-Host 'Sitio: https://iniedm2026-jpg.github.io/SAULKELLYJULIAN/' -ForegroundColor Green
