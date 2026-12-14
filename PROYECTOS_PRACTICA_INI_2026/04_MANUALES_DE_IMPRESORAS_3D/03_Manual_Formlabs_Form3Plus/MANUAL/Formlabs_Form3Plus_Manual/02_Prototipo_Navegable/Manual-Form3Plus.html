@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Manual interactivo de operación, mantenimiento preventivo y correctivo, diagnóstico y posprocesado de la impresora Formlabs Form 3+. Laboratorio de impresión 3D, División de Ingeniería, Autoridad del Canal de Panamá.">
+  <title>Manual Formlabs Form 3+</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="stylesheet" href="assets/css/form3plus.css">
+  <script>
+    /* Aplica el tema guardado antes de pintar para evitar parpadeo. */
+    try { var t = JSON.parse(localStorage.getItem('f3p.tema')); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#/" onclick="document.getElementById('main').focus(); return false;">Saltar al contenido</a>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir o cerrar el menú" aria-controls="sidebar">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="Inicio del manual">
+      <img class="brand-logo on-light" src="assets/img/logo-acp.png" alt="Canal de Panamá"><img class="brand-logo on-dark" src="assets/img/logo-acp-blanco.png" alt="" aria-hidden="true"><span class="brand-sep" aria-hidden="true"></span><span class="brand-text"><b>Manual Form 3+</b><span>División de Ingeniería</span></span>
+    </a>
+    <div class="spacer"></div>
+    <button class="search-trigger" id="searchBtn" type="button" aria-label="Buscar en el manual (Ctrl + K)">
+      <svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Buscar o preguntar…</span><kbd>Ctrl K</kbd>
+    </button>
+    <a class="icon-btn pdf-top" id="pdfBtn" href="#/pdf" aria-label="Manual en PDF" title="Manual en PDF">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 13h7M8.5 16.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </a>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema"></button>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Navegación del manual"></nav>
+    <main class="main" id="main" tabindex="-1">
+      <noscript><div class="page"><p>Este manual necesita JavaScript habilitado en el navegador. No requiere conexión a internet. También puede consultar la versión PDF en la carpeta <b>01_Manual_PDF</b>.</p></div></noscript>
+    </main>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <button class="to-top" id="toTop" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <!-- Orden de carga: iconos → QR (local, MIT) → datos → núcleo → búsqueda → componentes → vistas → módulos -->
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="data/datos.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/widgets.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/library.js"></script>
+  <script src="assets/js/materials.js"></script>
+  <script src="assets/js/diagnostic.js"></script>
+  <script src="assets/js/maintenance.js"></script>
+  <script src="assets/js/inventory.js"></script>
+  <script src="assets/js/calculator.js"></script>
+  <script src="assets/js/simulation.js"></script>
+  <script src="assets/js/components.js"></script>
+</body>
+</html>

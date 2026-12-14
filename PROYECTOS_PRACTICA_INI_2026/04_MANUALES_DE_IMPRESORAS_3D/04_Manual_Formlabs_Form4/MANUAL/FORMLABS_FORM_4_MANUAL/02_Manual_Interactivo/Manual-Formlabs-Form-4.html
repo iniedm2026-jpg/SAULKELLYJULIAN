@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Manual interactivo de operación y mantenimiento de la impresora 3D de resina Formlabs Form 4 (LFD). División de Ingeniería, Autoridad del Canal de Panamá. Material de consulta interna.">
+  <title>Manual Formlabs Form 4</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script>
+    /* Aplica el tema guardado antes de pintar para evitar parpadeo. */
+    try { var t = JSON.parse(localStorage.getItem('fl4.tema')); if (t && t !== 'auto') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#/" onclick="document.getElementById('main').focus(); return false;">Saltar al contenido</a>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir o cerrar el menú" aria-controls="sidebar">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="brand" href="#/" aria-label="Inicio del manual">
+      <img class="brand-logo on-light" src="assets/img/marca/logo-acp.png" alt="Canal de Panamá"><img class="brand-logo on-dark" src="assets/img/marca/logo-acp-blanco.png" alt="" aria-hidden="true"><span class="brand-sep" aria-hidden="true"></span><span class="brand-text"><b>Manual Formlabs Form 4</b><span>División de Ingeniería</span></span>
+    </a>
+    <div class="spacer"></div>
+    <button class="search-trigger" id="searchBtn" type="button" aria-label="Buscar en el manual (Ctrl + K)">
+      <svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Buscar o preguntar…</span><kbd>Ctrl K</kbd>
+    </button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Cambiar tema (automático, claro u oscuro)"></button>
+    <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Navegación del manual"></nav>
+    <main class="main" id="main" tabindex="-1">
+      <noscript><div class="page"><p>Este manual necesita JavaScript habilitado en el navegador. No requiere conexión a internet.</p></div></noscript>
+    </main>
+  </div>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- Orden de carga: QR (local) → iconos → datos → núcleo → widgets → registros → vistas → asistente -->
+  <script src="assets/js/vendor/qrcode.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="data/chapters.js"></script>
+  <script src="data/photos.js"></script>
+  <script src="data/guias.js"></script>
+  <script src="data/components.js"></script>
+  <script src="data/materials.js"></script>
+  <script src="data/washcure.js"></script>
+  <script src="data/defects.js"></script>
+  <script src="data/errors.js"></script>
+  <script src="data/tools.js"></script>
+  <script src="data/diagnostics.js"></script>
+  <script src="data/maintenance.js"></script>
+  <script src="data/verify.js"></script>
+  <script src="data/modules.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="data/referencias.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/buscador.js"></script>
+  <script src="assets/js/widgets.js"></script>
+  <script src="assets/js/registros.js"></script>
+  <script src="assets/js/views.js"></script>
+  <script src="assets/js/asistente.js"></script>
+</body>
+</html>

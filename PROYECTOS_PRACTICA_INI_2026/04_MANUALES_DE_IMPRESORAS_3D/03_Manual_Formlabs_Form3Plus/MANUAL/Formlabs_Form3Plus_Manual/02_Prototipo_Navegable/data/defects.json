@@ -1,0 +1,1372 @@
+[
+ {
+  "id": "no-adherencia",
+  "t": "La pieza no se adhiere a la plataforma",
+  "alias": [
+   "Falta de adherencia",
+   "Non-adherence",
+   "Plataforma vacía"
+  ],
+  "cat": "impresion",
+  "sev": 3,
+  "desc": "Las primeras capas no se unen a la Build Platform (plataforma de impresión). La pieza falta por completo, se despega en parte o cae al tanque durante la impresión.",
+  "reconocer": "Plataforma vacía al terminar y una lámina plana de resina curada en el fondo del tanque (fallo al inicio); base (raft) despegada en parte (fallo parcial); o pieza formada a medias que cayó al tanque (fallo tardío). Si la base sigue unida y lo que se separa son capas dentro de la pieza, el defecto es delaminación.",
+  "causas": [
+   "Impresión sin base (raft) en una pieza que no tiene una cara plana grande para sujetarse.",
+   "Primera capa demasiado pequeña para resistir las fuerzas de separación (peel) de cada capa.",
+   "Residuos, opacidad o daños en el tanque que debilitan el láser.",
+   "Ventana óptica de vidrio contaminada que difumina o debilita el láser.",
+   "Espacio excesivo entre la plataforma y la película flexible del tanque (ajuste de altura del eje Z)."
+  ],
+  "preform": [
+   "Genere soportes con base (raft) salvo que la pieza tenga una cara plana amplia.",
+   "Revise si la pieza se desprendió en el punto de contacto con los soportes.",
+   "Oriente la pieza inclinada sobre la base, práctica recomendada por Formlabs.",
+   "Si imprime directo sobre la plataforma, use una cara plana grande en contacto con ella."
+  ],
+  "inspeccionar": [
+   "Plataforma (instalada y bloqueada)",
+   "Tanque: fondo, película flexible y cara inferior",
+   "Ventana óptica de vidrio de la LPU",
+   "Versión de firmware y de PreForm"
+  ],
+  "solucion": [
+   "Retire la lámina curada del tanque con la herramienta del tanque o con la malla de limpieza (cleaning mesh); nunca use herramientas metálicas.",
+   "Filtre la resina para quitar fragmentos curados.",
+   "Inspeccione la película del tanque; si hay desgaste excesivo, sustituya el tanque.",
+   "Inspeccione y limpie la ventana óptica según el procedimiento oficial.",
+   "Si persiste tras los pasos anteriores, calibre el eje Z y luego haga el ajuste fino (Fine Tune Z-Axis) siguiendo el artículo oficial."
+  ],
+  "prevencion": [
+   "Mantenga el tanque limpio entre impresiones.",
+   "Inspeccione el tanque antes de cada trabajo.",
+   "Mantenga firmware y PreForm actualizados."
+  ],
+  "prueba": "Imprima la pieza de prueba de Formlabs (o una pieza pequeña conocida) con la misma resina y compruebe que la base queda unida en toda su superficie.",
+  "img": "diag-no-adherencia-plataforma-vacia",
+  "ref": "https://formlabs.com/support/Non-Adherence/"
+ },
+ {
+  "id": "pieza-adherida-tanque",
+  "t": "Piezas o fragmentos adheridos al fondo del tanque",
+  "alias": [
+   "Pieza en el tanque",
+   "Resina curada en el tanque",
+   "Failed print in tank"
+  ],
+  "cat": "impresion",
+  "sev": 3,
+  "desc": "Restos de una impresión fallida quedan pegados a la película del tanque o flotan en la resina. Es la consecuencia de otros defectos (no adherencia, delaminación, soportes desprendidos) y la causa directa del siguiente fallo si no se retiran.",
+  "reconocer": "Lámina o trozos de resina curada en el fondo del tanque; el mezclador puede tropezar o el equipo mostrar un aviso del mezclador. La pieza de la plataforma está incompleta.",
+  "causas": [
+   "Una impresión anterior falló y dejó resina curada en el tanque.",
+   "Fragmentos de ragging (rebabas) que se desprendieron y quedaron flotando.",
+   "Cualquiera de las causas de no adherencia o de delaminación."
+  ],
+  "preform": [
+   "Revise la orientación y los soportes del trabajo que falló antes de repetirlo."
+  ],
+  "inspeccionar": [
+   "Fondo y paredes del tanque",
+   "Mezclador",
+   "Resina (filtrar)",
+   "Plataforma"
+  ],
+  "solucion": [
+   "Detenga la impresión con Pause y cancele; espere a que la pantalla indique que terminó antes de abrir la cubierta.",
+   "Retire los restos con la herramienta del tanque, sin objetos metálicos ni presión sobre la película.",
+   "Como alternativa, imprima la malla de limpieza (cleaning mesh) desde el menú de mantenimiento.",
+   "Filtre la resina con un filtro de pintura de 190 µm; no la devuelva al cartucho.",
+   "Vuelva a colocar el mezclador y compruebe que encaja."
+  ],
+  "prevencion": [
+   "No inicie otra impresión sin comprobar que el tanque está libre de residuos.",
+   "Corrija la causa del primer fallo antes de repetir el trabajo."
+  ],
+  "prueba": "Pase la herramienta del tanque por todo el fondo sin encontrar restos; repita la impresión y verifique que no aparecen nuevos fragmentos.",
+  "img": "diag-no-adherencia-fragmento-tanque",
+  "ref": "https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/"
+ },
+ {
+  "id": "silueta-base",
+  "t": "Pieza parcialmente formada (silueta de la base)",
+  "alias": [
+   "Raft silhouetting",
+   "Silueta de la base",
+   "Solo se imprimió la base"
+  ],
+  "cat": "impresion",
+  "sev": 3,
+  "desc": "Solo las primeras capas (la base o raft) se adhieren a la plataforma y forman una «silueta»; el resto de la pieza no se imprime.",
+  "reconocer": "Una capa delgada con la forma de la base queda en la plataforma; el resto de la pieza falta o aparece como resina curada en el fondo del tanque.",
+  "causas": [
+   "Contaminación de la ventana óptica de la LPU que difumina o debilita el láser (causa más habitual).",
+   "Residuos, opacidad o daños en la película del tanque.",
+   "Las primeras capas reciben exposición adicional y curan aunque el láser esté debilitado; las siguientes no."
+  ],
+  "preform": [
+   "No es un problema de PreForm; confirme que el material y la versión de la resina coinciden con el trabajo."
+  ],
+  "inspeccionar": [
+   "Ventana óptica de vidrio",
+   "Película del tanque por ambas caras",
+   "Resina (caducidad)"
+  ],
+  "solucion": [
+   "Retire restos del tanque y filtre la resina.",
+   "Inspeccione y limpie la ventana óptica según el procedimiento oficial.",
+   "Si las manchas de la ventana no salen o la contaminación está debajo, contacte con soporte."
+  ],
+  "prevencion": [
+   "Siga el calendario de inspección de la ventana óptica.",
+   "No toque la cara inferior del tanque con los dedos."
+  ],
+  "prueba": "Imprima la pieza de prueba y compruebe que se forma completa por encima de la base.",
+  "img": "diag-silueta-base",
+  "ref": "https://formlabs.com/support/Raft-Silhouette/"
+ },
+ {
+  "id": "impresion-incompleta",
+  "t": "Impresión incompleta (se detiene a cierta altura)",
+  "alias": [
+   "Pieza cortada",
+   "Trabajo interrumpido"
+  ],
+  "cat": "impresion",
+  "sev": 3,
+  "desc": "La pieza está bien formada hasta una altura y a partir de ahí falta, aunque la base y las capas inferiores sean correctas.",
+  "reconocer": "Corte horizontal limpio a la misma altura en todas las piezas del trabajo. Suele coincidir con un mensaje en pantalla, un corte de energía o un cartucho agotado.",
+  "causas": [
+   "Corte de energía o cable suelto durante la impresión (mensaje oficial «Error 293: Reset While Printing»).",
+   "Cartucho vacío u obstruido (mensajes «Cartridge Low» o «Dispense Error»).",
+   "Impresión cancelada o pausada demasiado tiempo.",
+   "Pieza que se desprendió de sus soportes a esa altura (ver «soportes desprendidos»)."
+  ],
+  "preform": [
+   "Compruebe el volumen estimado de resina frente al contenido del cartucho antes de enviar el trabajo."
+  ],
+  "inspeccionar": [
+   "Historial del trabajo y mensajes en pantalla",
+   "Cartucho (nivel, válvula de mordida, tapa de ventilación)",
+   "Alimentación eléctrica"
+  ],
+  "solucion": [
+   "Anote el mensaje que mostró la pantalla y consulte el capítulo 31.",
+   "Retire los restos del tanque antes de repetir.",
+   "Sustituya el cartucho si está agotado y repita el trabajo.",
+   "Si hubo un corte de energía, revise el cable y considere un sistema de alimentación ininterrumpida (UPS), como sugiere Formlabs."
+  ],
+  "prevencion": [
+   "Use cartuchos con suficiente resina para el trabajo.",
+   "Conecte la impresora a un circuito estable."
+  ],
+  "prueba": "Repita el trabajo y verifique que termina sin mensajes y con la altura completa.",
+  "img": "diag-ilus-impresion-incompleta",
+  "ref": "https://formlabs.com/support/Form-3-error-messages/"
+ },
+ {
+  "id": "soportes-desprendidos",
+  "t": "Soportes desprendidos o pieza separada de los soportes",
+  "alias": [
+   "Pieza separada de los soportes",
+   "Support failure"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Los soportes se forman, pero la pieza se separa de ellos o algunos soportes se rompen durante la impresión. La zona sin apoyo cae al tanque o queda deformada.",
+  "reconocer": "Soportes intactos en la base con las puntas vacías; fragmentos de la pieza en el tanque; zonas colgantes deformadas.",
+  "causas": [
+   "Puntos de contacto (touchpoints) demasiado pequeños o densidad de soportes baja para el peso de la pieza.",
+   "Zonas sin soporte (mínimos o islas) que quedan colgando.",
+   "Tanque o ventana óptica contaminados que debilitan el curado de las puntas.",
+   "Orientación que concentra las fuerzas de separación en pocos soportes."
+  ],
+  "preform": [
+   "Aumente Touchpoint Size (tamaño del punto de contacto) o Density (densidad) en la configuración de soportes.",
+   "Revise las zonas resaltadas en rojo (sin soporte) antes de imprimir.",
+   "Añada soportes manuales en zonas críticas."
+  ],
+  "inspeccionar": [
+   "Tanque",
+   "Ventana óptica",
+   "Configuración de soportes del trabajo"
+  ],
+  "solucion": [
+   "Retire los restos del tanque.",
+   "Regenere los soportes con mayor tamaño de contacto o densidad.",
+   "Reoriente la pieza para repartir las fuerzas."
+  ],
+  "prevencion": [
+   "No reduzca soportes por debajo de lo que PreForm genera sin una prueba previa."
+  ],
+  "prueba": "Imprima de nuevo y compruebe que todas las puntas de los soportes quedan unidas a la pieza.",
+  "img": "diag-ilus-soportes-desprendidos",
+  "ref": "https://formlabs.com/support/Advanced-Support-Structure-Settings/"
+ },
+ {
+  "id": "soportes-insuficientes",
+  "t": "Soportes insuficientes",
+  "alias": [
+   "Pocos soportes",
+   "Zonas sin soporte"
+  ],
+  "cat": "diseno",
+  "sev": 2,
+  "desc": "La configuración genera menos soportes de los que la geometría necesita; las zonas débiles se deforman, se hunden o caen.",
+  "reconocer": "Voladizos caídos o curvados, superficies inferiores onduladas y zonas que en PreForm aparecían resaltadas en rojo.",
+  "causas": [
+   "Densidad baja o puntos de contacto pequeños.",
+   "Soportes editados o eliminados a mano.",
+   "Orientación que deja voladizos amplios sin apoyo."
+  ],
+  "preform": [
+   "Active la vista de zonas sin soporte (resaltado rojo) y corríjalas.",
+   "Ajuste Density y Touchpoint Size.",
+   "Considere soportes internos si la geometría lo permite."
+  ],
+  "inspeccionar": [
+   "Archivo .form y su configuración de soportes"
+  ],
+  "solucion": [
+   "Regenere los soportes con los valores predeterminados de PreForm y compare.",
+   "Añada soportes manuales en voladizos y bordes inferiores."
+  ],
+  "prevencion": [
+   "Revise siempre la vista de soportes antes de enviar el trabajo."
+  ],
+  "prueba": "Imprima una pieza pequeña con la misma configuración y compruebe que los voladizos salen rectos.",
+  "img": "diag-ilus-soportes-insuficientes",
+  "ref": "https://formlabs.com/support/Advanced-Support-Structure-Settings/"
+ },
+ {
+  "id": "islas",
+  "t": "Islas o mínimos sin soporte",
+  "alias": [
+   "Islands",
+   "Minima",
+   "Mínimos locales"
+  ],
+  "cat": "diseno",
+  "sev": 2,
+  "desc": "Una zona de la pieza empieza a imprimirse «en el aire», sin conexión con capas anteriores ni con soportes. Esa capa se cura sobre la película y no tiene a qué unirse.",
+  "reconocer": "Fragmentos sueltos en el tanque con la forma de una punta o protuberancia; detalles que faltan en zonas orientadas hacia abajo.",
+  "causas": [
+   "Puntos más bajos locales (mínimos) sin soporte en la orientación elegida.",
+   "Soportes eliminados a mano."
+  ],
+  "preform": [
+   "Revise el resaltado de zonas sin soporte y añada puntos de contacto en cada mínimo.",
+   "Cambie la orientación para que los mínimos queden apoyados."
+  ],
+  "inspeccionar": [
+   "Archivo en PreForm (vista de soportes y herramienta de corte por capas)"
+  ],
+  "solucion": [
+   "Retire los fragmentos del tanque.",
+   "Añada soportes en cada mínimo y repita."
+  ],
+  "prevencion": [
+   "Use la herramienta de corte (Slicer) de PreForm para revisar capas antes de imprimir."
+  ],
+  "prueba": "Recorra las capas en PreForm y confirme que cada zona nueva parte de material ya impreso o de un soporte.",
+  "img": "diag-ilus-islas",
+  "ref": "https://formlabs.com/support/Advanced-Support-Structure-Settings/"
+ },
+ {
+  "id": "separacion-capas-pausa",
+  "t": "Separación de capas o línea visible tras una pausa",
+  "alias": [
+   "Línea de pausa",
+   "Separación de capas"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Una línea marcada o una separación horizontal a una altura concreta, con frecuencia donde la impresión estuvo en pausa.",
+  "reconocer": "Línea o escalón en todas las piezas a la misma altura; en casos graves, las capas se despegan en esa línea.",
+  "causas": [
+   "Pausa de una hora o más; Formlabs indica que las pausas largas pueden causar delaminación al reanudar.",
+   "Pausas largas mientras se dispensa resina desde un cartucho casi vacío.",
+   "Mensajes de error sin atender que dejaron la impresión en pausa."
+  ],
+  "preform": [
+   "No aplica; revise el historial del trabajo."
+  ],
+  "inspeccionar": [
+   "Mensajes que pausaron la impresión",
+   "Nivel del cartucho"
+  ],
+  "solucion": [
+   "Atienda de inmediato los mensajes que pausan la impresión.",
+   "Use cartuchos más llenos para evitar pausas al dispensar."
+  ],
+  "prevencion": [
+   "No deje trabajos en pausa; si debe detener, cancele y repita."
+  ],
+  "prueba": "Repita el trabajo sin pausas y compare la zona.",
+  "img": "diag-ilus-linea-pausa",
+  "ref": "https://formlabs.com/support/Delamination/"
+ },
+ {
+  "id": "delaminacion",
+  "t": "Delaminación",
+  "alias": [
+   "Delamination",
+   "Capas despegadas"
+  ],
+  "cat": "impresion",
+  "sev": 3,
+  "desc": "Las capas curadas se separan entre sí dentro de la pieza, mientras la base sigue unida a la plataforma.",
+  "reconocer": "Capas que se pelan o separan; trozos de pieza curada flotando en el tanque.",
+  "causas": [
+   "Orientación, distribución o soportes inadecuados.",
+   "Impresión en pausa una hora o más.",
+   "Tanque viejo.",
+   "Plataforma suelta.",
+   "Superficies ópticas contaminadas.",
+   "Residuos o contaminación en el tanque."
+  ],
+  "preform": [
+   "Revise orientación y soportes.",
+   "Añada orificios de drenaje a modelos huecos."
+  ],
+  "inspeccionar": [
+   "Tanque",
+   "Ventana óptica",
+   "Plataforma: bloqueada y sin juego",
+   "Historial de pausas"
+  ],
+  "solucion": [
+   "Revise el modelo en PreForm.",
+   "Compruebe si hubo pausas y atienda los mensajes que las causaron.",
+   "Revise el tanque en busca de restos o daños.",
+   "Inspeccione y limpie la ventana óptica.",
+   "Con la plataforma bloqueada, muévala suavemente; si gira o se mueve con la manija cerrada, contacte con soporte."
+  ],
+  "prevencion": [
+   "Controle la vida del tanque.",
+   "Inspeccione la plataforma al instalarla."
+  ],
+  "prueba": "Imprima la pieza de prueba y verifique capas continuas sin separaciones.",
+  "img": "diag-delaminacion",
+  "ref": "https://formlabs.com/support/Delamination/"
+ },
+ {
+  "id": "deformacion",
+  "t": "Deformación durante la impresión",
+  "alias": [
+   "Curling",
+   "Bat-winging",
+   "Distorsión"
+  ],
+  "cat": "diseno",
+  "sev": 2,
+  "desc": "La pieza sale torcida o con caras curvadas por la contracción de la resina al curar y por cambios bruscos de sección en la orientación elegida.",
+  "reconocer": "Caras planas curvadas, bordes delgados que se levantan como alas y diferencias de forma respecto al modelo.",
+  "causas": [
+   "Caras planas grandes impresas casi horizontales.",
+   "Aumento brusco del área de sección en una capa.",
+   "Orientación inclinada en un solo eje en piezas largas y delgadas."
+  ],
+  "preform": [
+   "Incline la pieza respecto a los ejes X e Y.",
+   "Imprima primero (cerca de la plataforma) la zona de mayor sección.",
+   "Considere imprimir directo sobre la plataforma si tiene una cara plana."
+  ],
+  "inspeccionar": [
+   "Orientación y soportes en PreForm"
+  ],
+  "solucion": [
+   "Reoriente según la guía oficial de orientación.",
+   "Aumente soportes en bordes delgados."
+  ],
+  "prevencion": [
+   "Revise la orientación de piezas planas o en forma de caja antes de imprimir."
+  ],
+  "prueba": "Mida la planitud con una regla o superficie de referencia y compare con el modelo.",
+  "img": "diag-ilus-deformacion",
+  "ref": "https://formlabs.com/support/Model-Orientation/"
+ },
+ {
+  "id": "warping",
+  "t": "Alabeo (warping) por contracción",
+  "alias": [
+   "Warping",
+   "Alabeo",
+   "H-bar shrinkage"
+  ],
+  "cat": "diseno",
+  "sev": 2,
+  "desc": "La pieza se curva o se tuerce por las tensiones internas del curado. Puede aparecer durante la impresión o empeorar en el poscurado.",
+  "reconocer": "Pieza que no apoya plana; paredes paralelas que se cierran o se abren; la deformación aparece en la capa donde la sección cambia de golpe.",
+  "causas": [
+   "Cajas o formas en C orientadas con sus paredes paralelas a la plataforma.",
+   "Secciones grandes impresas lejos de la plataforma.",
+   "Retirar soportes antes del poscurado."
+  ],
+  "preform": [
+   "Oriente para evitar aumentos bruscos de sección por capa.",
+   "Coloque las secciones más grandes cerca de la plataforma."
+  ],
+  "inspeccionar": [
+   "Orientación",
+   "Secuencia de posprocesado (soportes antes o después del curado)"
+  ],
+  "solucion": [
+   "Reoriente la pieza.",
+   "Deje la pieza sobre sus soportes durante el poscurado; es la forma oficial de prevenir el alabeo en el curado."
+  ],
+  "prevencion": [
+   "Valide la orientación de piezas largas, planas o en caja con una impresión de prueba."
+  ],
+  "prueba": "Compruebe con una superficie plana de referencia que la pieza apoya sin balanceo.",
+  "img": "diag-ilus-warping",
+  "ref": "https://formlabs.com/support/Model-Orientation/"
+ },
+ {
+  "id": "bordes-deformados",
+  "t": "Bordes deformados o levantados",
+  "alias": [
+   "Edge curling",
+   "Bordes curvados"
+  ],
+  "cat": "diseno",
+  "sev": 1,
+  "desc": "Los bordes de caras planas o paredes delgadas se curvan o se levantan respecto al resto de la pieza.",
+  "reconocer": "Borde inferior ondulado o levantado; esquinas que no tocan una superficie plana.",
+  "causas": [
+   "Caras planas impresas casi paralelas a la plataforma.",
+   "Pocos soportes en los bordes.",
+   "Contracción del material."
+  ],
+  "preform": [
+   "Aumente la inclinación de la pieza.",
+   "Añada soportes en los bordes."
+  ],
+  "inspeccionar": [
+   "Orientación y soportes"
+  ],
+  "solucion": [
+   "Reoriente y añada soportes de borde."
+  ],
+  "prevencion": [
+   "Evite caras grandes casi horizontales."
+  ],
+  "prueba": "Compruebe el borde contra una regla o superficie plana.",
+  "img": "diag-ilus-bordes",
+  "ref": "https://formlabs.com/support/Model-Orientation/"
+ },
+ {
+  "id": "agujeros-cortes",
+  "t": "Agujeros o cortes",
+  "alias": [
+   "Pinholes",
+   "Cuts",
+   "Agujeros o líneas"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Una pequeña zona no se forma: un agujero, un túnel o una ranura que atraviesa la pieza, incluida la base.",
+  "reconocer": "Vacío que atraviesa toda la pieza en la misma posición X-Y. Un obstáculo fijo produce un agujero; uno que se desplaza produce un corte lineal.",
+  "causas": [
+   "Residuos o rayaduras en la cara inferior del tanque.",
+   "Residuos o rayaduras en una superficie óptica."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Película del tanque por ambas caras",
+   "Ventana óptica"
+  ],
+  "solucion": [
+   "Revise la cara inferior del tanque en busca de restos o daños.",
+   "Inspeccione y limpie la ventana óptica."
+  ],
+  "prevencion": [
+   "Manipule el tanque solo por sus asas y apóyelo en su tapa."
+  ],
+  "prueba": "Imprima en la misma posición y verifique que el agujero no aparece.",
+  "img": "diag-agujeros-cortes",
+  "ref": "https://formlabs.com/support/Pinholes-or-Cuts/"
+ },
+ {
+  "id": "grietas",
+  "t": "Grietas en la pieza",
+  "alias": [
+   "Fisuras",
+   "Cracking"
+  ],
+  "cat": "curado",
+  "sev": 2,
+  "desc": "Fisuras en la superficie o a través de la pieza que aparecen después del lavado o del poscurado.",
+  "reconocer": "Líneas finas que siguen esquinas, cambios de espesor o capas; a veces aparecen horas después del curado.",
+  "causas": [
+   "Colocar la pieza en la Form Cure cuando ya terminó el precalentamiento: Formlabs indica que la pieza debe estar dentro mientras se calienta y que lo contrario puede causar grietas.",
+   "Solvente atrapado en la pieza al curarla.",
+   "Exposición excesiva al solvente en resinas con tiempo máximo de lavado.",
+   "Tensión al retirar soportes con fuerza."
+  ],
+  "preform": [
+   "Revise espesores mínimos y cambios bruscos de sección en el diseño."
+  ],
+  "inspeccionar": [
+   "Tiempos de lavado usados",
+   "Secado previo al curado",
+   "Momento de carga en la Form Cure"
+  ],
+  "solucion": [
+   "Coloque la pieza en la Form Cure antes de que comience el calentamiento.",
+   "Seque por completo antes de curar.",
+   "Respete el tiempo máximo de lavado del material."
+  ],
+  "prevencion": [
+   "Use la tabla de lavado y curado del material (capítulos 21 y 22)."
+  ],
+  "prueba": "Procese una pieza de prueba con los tiempos correctos y revísela tras 24 h.",
+  "img": "diag-ilus-grietas",
+  "ref": "https://formlabs.com/support/Using-Form-Cure/"
+ },
+ {
+  "id": "cavidad-cerrada",
+  "t": "Cavidades cerradas sin drenaje",
+  "alias": [
+   "Cavidad",
+   "Pieza hueca sin orificios"
+  ],
+  "cat": "diseno",
+  "sev": 2,
+  "desc": "Una cavidad interior sin salida retiene resina líquida o crea un efecto ventosa durante la impresión.",
+  "reconocer": "Resina que gotea al cortar o perforar la pieza; peso mayor del esperado; pared reventada.",
+  "causas": [
+   "Modelo hueco sin orificios de drenaje.",
+   "Orientación con la cavidad abierta hacia la película."
+  ],
+  "preform": [
+   "Use la opción para mostrar ventosas (Show Cups) y la herramienta de corte (Slicer).",
+   "Añada orificios de drenaje en el programa de diseño antes de importar."
+  ],
+  "inspeccionar": [
+   "Modelo 3D",
+   "Orientación"
+  ],
+  "solucion": [
+   "Añada al menos un orificio de drenaje y uno de ventilación.",
+   "Reoriente para que la cavidad no actúe como ventosa."
+  ],
+  "prevencion": [
+   "Revise los modelos huecos antes de enviarlos."
+  ],
+  "prueba": "Después del lavado, compruebe que no sale resina por los orificios.",
+  "img": "diag-ilus-cavidad-cerrada",
+  "ref": "https://formlabs.com/support/Cupping-Blowout/"
+ },
+ {
+  "id": "resina-atrapada",
+  "t": "Resina atrapada en canales o huecos",
+  "alias": [
+   "Resina sin lavar",
+   "Trapped resin"
+  ],
+  "cat": "diseno",
+  "sev": 2,
+  "desc": "Resina líquida queda dentro de canales, agujeros ciegos o detalles negativos pequeños y no sale en el lavado.",
+  "reconocer": "Canales tapados, brillo húmedo en agujeros, resina que rezuma después del curado.",
+  "causas": [
+   "Canales o agujeros pequeños difíciles de lavar por la viscosidad de la resina.",
+   "Lavado sin enjuague con jeringa o aire.",
+   "Curar sin secar: el solvente y la resina disuelta pueden curar dentro de la pieza."
+  ],
+  "preform": [
+   "Oriente para que los canales drenen hacia abajo."
+  ],
+  "inspeccionar": [
+   "Canales y agujeros a contraluz"
+  ],
+  "solucion": [
+   "Enjuague los canales con una jeringa llena de solvente.",
+   "Use aire a presión limpio para expulsar restos.",
+   "Seque por completo antes de curar."
+  ],
+  "prevencion": [
+   "Diseñe canales con diámetro suficiente y salidas en ambos extremos."
+  ],
+  "prueba": "Pase aire o solvente limpio por el canal y compruebe que sale limpio.",
+  "img": "diag-ilus-resina-atrapada",
+  "ref": "https://formlabs.com/support/Form-Wash-Time-Settings/"
+ },
+ {
+  "id": "efecto-ventosa",
+  "t": "Efecto ventosa (reventón)",
+  "alias": [
+   "Cupping",
+   "Blowout",
+   "Reventón"
+  ],
+  "cat": "diseno",
+  "sev": 3,
+  "desc": "Una parte hueca o cóncava actúa como ventosa: atrapa aire y crea succión al separar cada capa, hasta que la pared revienta.",
+  "reconocer": "Agujero o rotura irregular en una pared; acabado pobre en la cara de la copa; salpicaduras de resina dentro de la impresora.",
+  "causas": [
+   "Piezas huecas o convexas sin orificio de drenaje.",
+   "Orientación con la copa abierta hacia el tanque.",
+   "Ventosas resaltadas en PreForm sin resolver."
+  ],
+  "preform": [
+   "Active Show Cups (mostrar ventosas) y revise con la herramienta Slicer.",
+   "Reoriente para minimizar las ventosas."
+  ],
+  "inspeccionar": [
+   "Modelo y orientación",
+   "Interior de la impresora por salpicaduras"
+  ],
+  "solucion": [
+   "Añada un orificio de drenaje en la copa en su programa de diseño.",
+   "Reoriente la pieza.",
+   "Si hubo salpicaduras, limpie según el procedimiento de derrame."
+  ],
+  "prevencion": [
+   "Revise las ventosas en cada modelo hueco o con forma de copa."
+  ],
+  "prueba": "Imprima de nuevo y compruebe paredes íntegras.",
+  "img": "diag-reventon-ventosa",
+  "ref": "https://formlabs.com/support/Cupping-Blowout/"
+ },
+ {
+  "id": "superficie-rugosa",
+  "t": "Superficie rugosa o acabado deficiente",
+  "alias": [
+   "Acabado de la superficie deficiente",
+   "Rugosidad"
+  ],
+  "cat": "impresion",
+  "sev": 1,
+  "desc": "Textura áspera, granulada o irregular en zonas de una pieza que por lo demás se imprimió bien. El manual oficial agrupa aquí el rashing y el ragging.",
+  "reconocer": "Superficie con relieve al tacto, brillo irregular o pequeñas rebabas.",
+  "causas": [
+   "Luz difundida que extiende el curado fuera de los límites de cada capa.",
+   "Resina caducada.",
+   "Restos o daños en el tanque.",
+   "Superficies ópticas contaminadas.",
+   "Flujo de resina limitado por soportes demasiado densos."
+  ],
+  "preform": [
+   "Reduzca soportes demasiado densos."
+  ],
+  "inspeccionar": [
+   "Fecha de caducidad de la resina",
+   "Tanque",
+   "Ventana óptica"
+  ],
+  "solucion": [
+   "Compruebe la caducidad de la resina.",
+   "Revise tanque y ventana óptica.",
+   "Compruebe si el flujo de resina está limitado."
+  ],
+  "prevencion": [
+   "Gire o agite el cartucho según indica el capítulo de cartuchos antes de usarlo."
+  ],
+  "prueba": "Imprima la pieza de prueba y compare el acabado de las caras.",
+  "img": "diag-ilus-superficie-rugosa",
+  "ref": "https://formlabs.com/support/Diagnosing-a-print-failure/"
+ },
+ {
+  "id": "marcas-soportes",
+  "t": "Marcas de soportes",
+  "alias": [
+   "Puntos de soporte",
+   "Touchpoint marks"
+  ],
+  "cat": "diseno",
+  "sev": 1,
+  "desc": "Pequeños bultos o cráteres donde cada soporte tocaba la pieza. Son normales; el problema es su tamaño o su ubicación en caras visibles.",
+  "reconocer": "Patrón de puntos en la cara orientada hacia la plataforma.",
+  "causas": [
+   "Puntos de contacto grandes.",
+   "Orientación que coloca caras visibles hacia abajo.",
+   "Retirada de soportes con fuerza o antes de tiempo."
+  ],
+  "preform": [
+   "Reduzca Touchpoint Size solo si la pieza lo tolera.",
+   "Oriente para que las caras críticas no lleven soportes."
+  ],
+  "inspeccionar": [
+   "Orientación",
+   "Técnica de retirada de soportes"
+  ],
+  "solucion": [
+   "Lije y dé acabado según el capítulo 23.",
+   "Ajuste orientación y tamaño de contacto en el siguiente trabajo."
+  ],
+  "prevencion": [
+   "Decida en PreForm qué caras pueden llevar soportes."
+  ],
+  "prueba": "Compare las caras críticas tras retirar soportes.",
+  "img": "diag-ilus-marcas-soportes",
+  "ref": "https://formlabs.com/support/Advanced-Support-Structure-Settings/"
+ },
+ {
+  "id": "perdida-detalle",
+  "t": "Pérdida de detalle",
+  "alias": [
+   "Detalles borrosos",
+   "Detalles que no salen"
+  ],
+  "cat": "diseno",
+  "sev": 1,
+  "desc": "Textos, relieves, agujeros o paredes finas no se reproducen o quedan cerrados.",
+  "reconocer": "Grabados rellenos, relieves apenas visibles, agujeros pequeños tapados, pasadores rotos.",
+  "causas": [
+   "Detalles por debajo del tamaño mínimo imprimible del material.",
+   "Altura de capa demasiado gruesa para el detalle.",
+   "Sobrecurado por luz difundida (tanque u óptica)."
+  ],
+  "preform": [
+   "Elija una altura de capa menor si el material la ofrece.",
+   "Oriente los detalles finos lejos de los soportes."
+  ],
+  "inspeccionar": [
+   "Dimensiones de los detalles en el modelo",
+   "Tanque y ventana óptica"
+  ],
+  "solucion": [
+   "Ajuste el diseño a los tamaños mínimos (capítulo 17).",
+   "Revise tanque y ventana óptica si antes salían bien."
+  ],
+  "prevencion": [
+   "Imprima una probeta de detalles con cada material nuevo."
+  ],
+  "prueba": "Imprima una probeta con relieves y grabados de varios tamaños.",
+  "img": "diag-ilus-perdida-detalle",
+  "ref": "https://formlabs.com/support/Design-Specs/"
+ },
+ {
+  "id": "dimensiones-incorrectas",
+  "t": "Dimensiones incorrectas",
+  "alias": [
+   "Medidas fuera de tolerancia",
+   "Pieza más corta"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Las medidas de la pieza difieren de las del modelo más allá de lo esperado para el proceso.",
+  "reconocer": "Piezas más cortas en Z (sobrecompresión), bases más anchas (pie de elefante) o deformadas por contracción.",
+  "causas": [
+   "Sobrecompresión de las primeras capas.",
+   "Pie de elefante en la base.",
+   "Alabeo por orientación.",
+   "Poscurado sin soportes o con parámetros incorrectos."
+  ],
+  "preform": [
+   "Revise orientación y altura de capa.",
+   "No cambie parámetros del editor de impresión sin pruebas."
+  ],
+  "inspeccionar": [
+   "Ajuste fino del eje Z",
+   "Orientación",
+   "Proceso de curado"
+  ],
+  "solucion": [
+   "Corrija primero la sobrecompresión o el pie de elefante si existen.",
+   "El ajuste fino del eje Z corrige errores pequeños y constantes de adherencia o de exactitud dimensional; siga el artículo oficial."
+  ],
+  "prevencion": [
+   "Mida con calibrador una pieza de referencia por lote de resina."
+  ],
+  "prueba": "Imprima una pieza de calibración y mida X, Y y Z con calibrador.",
+  "img": "diag-ilus-dimensiones",
+  "ref": "https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/"
+ },
+ {
+  "id": "capas-desplazadas",
+  "t": "Capas desplazadas en el eje X",
+  "alias": [
+   "X-axis layer shifting",
+   "Desplazamiento de capas"
+  ],
+  "cat": "impresion",
+  "sev": 3,
+  "desc": "Las capas se desplazan a la izquierda o a la derecha durante la impresión. Solo ocurre en el eje X y afecta por igual a todas las piezas del trabajo. Aplica a toda la generación Form 3, incluida la Form 3+.",
+  "reconocer": "Escalón lateral en todas las piezas; partes del modelo que cuelgan fuera del borde de la plataforma (PreForm no permite colocarlas así).",
+  "causas": [
+   "Tuerca antirretroceso (ABL) del husillo del eje X degradada.",
+   "Residuo negro en la grasa del husillo que frena la carcasa de la LPU.",
+   "Problema de calibración de la LPU."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Husillo del eje X (residuo negro)"
+  ],
+  "solucion": [
+   "Limpie y lubrique el husillo del eje X con el kit oficial, según el artículo de Formlabs.",
+   "Si persiste, repita la limpieza; si continúa, contacte con soporte (posible sustitución del conjunto del motor del eje X: servicio especializado)."
+  ],
+  "prevencion": [
+   "Siga el programa de mantenimiento del husillo del eje X."
+  ],
+  "prueba": "Imprima una pieza alta y compruebe que las paredes son continuas.",
+  "img": "diag-desplazamiento-capas-x",
+  "ref": "https://formlabs.com/support/X-axis-layer-shifting-Form-3-generation/"
+ },
+ {
+  "id": "rayas",
+  "t": "Rayas o líneas en la pieza",
+  "alias": [
+   "Líneas",
+   "Estrías"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Líneas o ranuras rectas en la pieza producidas por un obstáculo en la trayectoria del láser que se desplaza o por rayaduras en las superficies ópticas.",
+  "reconocer": "Línea recta que cruza varias piezas en la misma dirección; ranura que atraviesa la base.",
+  "causas": [
+   "Rayaduras o restos en la película del tanque.",
+   "Manchas o restos en la ventana óptica.",
+   "Obstáculo sobre una superficie móvil: produce un corte lineal que sigue su trayectoria."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Película del tanque",
+   "Ventana óptica con luz rasante"
+  ],
+  "solucion": [
+   "Limpie la ventana óptica según el procedimiento oficial.",
+   "Sustituya el tanque si la película está rayada."
+  ],
+  "prevencion": [
+   "Inspeccione la ventana óptica según el calendario de mantenimiento."
+  ],
+  "prueba": "Repita la impresión y compruebe que la línea no aparece.",
+  "img": "diag-ilus-rayas",
+  "ref": "https://formlabs.com/support/Pinholes-or-Cuts/"
+ },
+ {
+  "id": "defectos-localizados",
+  "t": "Defectos localizados en una zona de la plataforma",
+  "alias": [
+   "Fallo siempre en el mismo sitio",
+   "Zona desgastada del tanque"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Los fallos aparecen siempre en la misma zona de la plataforma, mientras las piezas de otras zonas salen bien.",
+  "reconocer": "Mismo defecto en la misma posición en trabajos distintos; marcas, turbidez o resina entre las capas de la película en esa zona del tanque.",
+  "causas": [
+   "Desgaste de la película por imprimir repetidamente en la misma zona.",
+   "Acoplamiento óptico (resina entre las dos capas de la película).",
+   "Perforación o rayadura del tanque.",
+   "Contaminación local en la ventana óptica."
+  ],
+  "preform": [
+   "Use la herramienta de distribución (Layout) de PreForm para imprimir lejos de las zonas desgastadas, como indica el manual oficial."
+  ],
+  "inspeccionar": [
+   "Película del tanque a contraluz",
+   "Ventana óptica"
+  ],
+  "solucion": [
+   "Si hay acoplamiento óptico, perforación o cinta VHB despegada, deseche el tanque.",
+   "Las marcas de pulido son normales.",
+   "Cambie la posición de las piezas en la plataforma."
+  ],
+  "prevencion": [
+   "Reparta los trabajos por toda la superficie del tanque."
+  ],
+  "prueba": "Imprima la misma pieza en otra zona y compare.",
+  "img": "diag-tanque-acoplamiento-optico",
+  "ref": "https://formlabs.com/support/LFS-resin-tank-damage-and-wear/"
+ },
+ {
+  "id": "piezas-fragiles",
+  "t": "Piezas frágiles",
+  "alias": [
+   "Pieza quebradiza",
+   "Baja resistencia"
+  ],
+  "cat": "curado",
+  "sev": 2,
+  "desc": "La pieza se rompe con menos esfuerzo del esperado para el material.",
+  "reconocer": "Roturas al retirar soportes o al usarla; fractura limpia en paredes delgadas.",
+  "causas": [
+   "Poscurado insuficiente o con parámetros de otro material.",
+   "Solvente atrapado al curar: Formlabs indica que impide que la pieza gane resistencia.",
+   "Exposición excesiva al solvente.",
+   "Resina caducada."
+  ],
+  "preform": [
+   "Revise espesores mínimos en el diseño."
+  ],
+  "inspeccionar": [
+   "Parámetros de curado",
+   "Tiempo de lavado",
+   "Fecha de caducidad de la resina"
+  ],
+  "solucion": [
+   "Seque por completo antes de curar.",
+   "Aplique tiempo y temperatura de curado del material y del equipo (capítulo 22)."
+  ],
+  "prevencion": [
+   "Registre lavado y curado de cada lote."
+  ],
+  "prueba": "Procese una probeta con los parámetros correctos y compare su resistencia.",
+  "img": "lab-diag-pieza-fragil",
+  "ref": "https://formlabs.com/support/Using-Form-Cure/"
+ },
+ {
+  "id": "piezas-pegajosas",
+  "t": "Piezas pegajosas después del lavado",
+  "alias": [
+   "Tacky parts",
+   "Superficie pegajosa",
+   "Película de resina"
+  ],
+  "cat": "lavado",
+  "sev": 2,
+  "desc": "La superficie queda pegajosa o cerosa porque el lavado no retiró toda la resina sin curar.",
+  "reconocer": "Tacto pegajoso, huellas que quedan marcadas, polvo que se adhiere; película visible en zonas planas.",
+  "causas": [
+   "Solvente sucio: Formlabs indica pegajosidad con IPA de más del 5 % de resina en algunos materiales y de más del 10 % en otros.",
+   "Película fina de resina tras lavar con TPM saturado.",
+   "TPM puede dejar sensación cerosa que suele desaparecer al secar o curar.",
+   "Tiempo de lavado insuficiente."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Concentración de resina en el solvente (hidrómetro)",
+   "Tiempo de lavado"
+  ],
+  "solucion": [
+   "Vuelva a lavar en solvente limpio de inmediato.",
+   "Use lavado en dos etapas.",
+   "Sustituya el solvente según su densidad."
+  ],
+  "prevencion": [
+   "Controle el solvente con hidrómetro (capítulo 21)."
+  ],
+  "prueba": "Toque con guante limpio tras secar: no debe quedar pegajosa.",
+  "img": "lab-diag-pieza-pegajosa",
+  "ref": "https://formlabs.com/support/Washing-Prints/"
+ },
+ {
+  "id": "curado-insuficiente",
+  "t": "Curado insuficiente",
+  "alias": [
+   "Pieza blanda",
+   "Pegajosa tras el curado"
+  ],
+  "cat": "curado",
+  "sev": 2,
+  "desc": "La pieza sigue blanda, flexible o pegajosa después del poscurado.",
+  "reconocer": "Dureza menor de la esperada; superficie pegajosa tras el curado.",
+  "causas": [
+   "Lavado con solvente sucio.",
+   "Parámetros de curado incorrectos para el material.",
+   "Form Cure averiada: un banco de LED apagado o que no alcanza la temperatura."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Parámetros de curado",
+   "LED encendidos durante el ciclo",
+   "Temperatura alcanzada"
+  ],
+  "solucion": [
+   "Repita el curado con los parámetros del material; Formlabs indica que el sobrecurado es aceptable salvo indicación contraria.",
+   "Aumente el tiempo en piezas gruesas, que tardan más en calentarse.",
+   "Si un banco de LED no enciende, contacte con soporte."
+  ],
+  "prevencion": [
+   "Use la tabla de curado (capítulo 22)."
+  ],
+  "prueba": "Compare dureza y tacto con una pieza de referencia bien curada.",
+  "img": "lab-diag-curado-insuficiente",
+  "ref": "https://formlabs.com/support/3d-printing-post-processing-faqs/"
+ },
+ {
+  "id": "curado-desigual",
+  "t": "Curado desigual",
+  "alias": [
+   "Zonas blandas",
+   "Diferencias de color por curado"
+  ],
+  "cat": "curado",
+  "sev": 1,
+  "desc": "Unas zonas de la pieza quedan más curadas que otras.",
+  "reconocer": "Diferencias de dureza o de tono entre caras; zonas en sombra más blandas.",
+  "causas": [
+   "Piezas apiladas o muy juntas en la plataforma giratoria.",
+   "Banco de LED apagado.",
+   "Piezas húmedas de solvente."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Disposición en la Form Cure",
+   "LED durante el ciclo"
+  ],
+  "solucion": [
+   "Distribuya las piezas de forma uniforme para que la luz y el calor lleguen a todas las zonas.",
+   "Seque antes de curar."
+  ],
+  "prevencion": [
+   "No sobrecargue la cámara de curado."
+  ],
+  "prueba": "Compare la dureza de varias caras.",
+  "img": "lab-diag-curado-desigual",
+  "ref": "https://formlabs.com/support/Using-Form-Cure/"
+ },
+ {
+  "id": "manchas-blancas",
+  "t": "Manchas blancas o aspecto turbio",
+  "alias": [
+   "Residuo blanco",
+   "Aspecto lechoso"
+  ],
+  "cat": "lavado",
+  "sev": 1,
+  "desc": "Velo o manchas blancas en la superficie después del lavado o del secado.",
+  "reconocer": "Manchas mate o blanquecinas, más visibles en resinas oscuras o transparentes.",
+  "causas": [
+   "Residuo de piezas lavadas antes que se deposita en la superficie cuando se comparte el recipiente.",
+   "Clear Resin y Tough 2000 pueden salir turbias de un enjuague con agua y recuperan su aspecto al secar.",
+   "Solvente sucio que deja resina disuelta al evaporarse."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Estado del solvente",
+   "Secado"
+  ],
+  "solucion": [
+   "Deje secar por completo y vuelva a evaluar.",
+   "Repita un enjuague breve en solvente limpio si persiste."
+  ],
+  "prevencion": [
+   "Use recipientes de lavado separados por resina cuando sea posible."
+  ],
+  "prueba": "Revise la pieza seca bajo buena luz.",
+  "img": "lab-diag-manchas-blancas",
+  "ref": "https://formlabs.com/support/Washing-prints-with-TPM/"
+ },
+ {
+  "id": "cambio-color",
+  "t": "Cambio de color o contaminación de color",
+  "alias": [
+   "Transferencia de color",
+   "Tinte inesperado"
+  ],
+  "cat": "lavado",
+  "sev": 1,
+  "desc": "La pieza toma un tono distinto del de la resina.",
+  "reconocer": "Tinte de otra resina sobre piezas claras; manchas oscuras; resina contaminada en el tanque.",
+  "causas": [
+   "Lavar resinas oscuras y claras en el mismo recipiente.",
+   "Mezclador o tanque usado con otra resina sin limpiar.",
+   "Resina contaminada por otra."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Recipiente de lavado",
+   "Mezclador y tanque (uno por resina)"
+  ],
+  "solucion": [
+   "Dedique un recipiente de lavado por resina cuando el color importe.",
+   "Lave el mezclador en solvente limpio 5–10 min antes de usarlo con otro material."
+  ],
+  "prevencion": [
+   "Use un mezclador por tanque y etiquete los tanques (capítulo 11)."
+  ],
+  "prueba": "Imprima y lave una pieza clara en solvente limpio y compare.",
+  "img": "lab-diag-cambio-color",
+  "ref": "https://formlabs.com/support/Washing-Prints/"
+ },
+ {
+  "id": "lavado-excesivo",
+  "t": "Daño por lavado excesivo",
+  "alias": [
+   "Exposición excesiva al solvente",
+   "Over-washing"
+  ],
+  "cat": "lavado",
+  "sev": 2,
+  "desc": "La pieza pierde calidad por permanecer demasiado tiempo en el solvente.",
+  "reconocer": "Superficie blanda o hinchada, detalles redondeados, deformación o grietas en paredes finas.",
+  "causas": [
+   "Superar el tiempo máximo de lavado del material: por ejemplo, Formlabs fija 20 min en total para Durable Resin y 6 min para High Temp Resin.",
+   "Olvidar la pieza en el solvente."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Tiempo de lavado registrado",
+   "Tabla de lavado del material"
+  ],
+  "solucion": [
+   "Respete el tiempo del material y del equipo de lavado.",
+   "Retire y seque la pieza al terminar."
+  ],
+  "prevencion": [
+   "Use el temporizador de la Form Wash con el tiempo del material."
+  ],
+  "prueba": "Lave una pieza de referencia con el tiempo oficial y compare.",
+  "img": "lab-diag-lavado-excesivo",
+  "ref": "https://formlabs.com/support/Form-Wash-Time-Settings/"
+ },
+ {
+  "id": "hueca-agrietada",
+  "t": "Pieza hueca agrietada",
+  "alias": [
+   "Pieza vaciada con grietas"
+  ],
+  "cat": "diseno",
+  "sev": 2,
+  "desc": "Una pieza vaciada se agrieta durante o después del posprocesado.",
+  "reconocer": "Grietas en paredes de piezas huecas; resina o solvente que sale por las grietas.",
+  "causas": [
+   "Resina o solvente atrapados en el interior por falta de drenaje.",
+   "Paredes demasiado delgadas para el tamaño de la pieza.",
+   "Efecto ventosa durante la impresión."
+  ],
+  "preform": [
+   "Revise ventosas y drenajes antes de imprimir."
+  ],
+  "inspeccionar": [
+   "Orificios de drenaje",
+   "Espesor de pared"
+  ],
+  "solucion": [
+   "Añada orificios de drenaje y ventilación.",
+   "Lave y seque el interior antes de curar."
+  ],
+  "prevencion": [
+   "Use la guía oficial de vaciado de modelos."
+  ],
+  "prueba": "Imprima, lave, seque y cure una pieza hueca de prueba y revísela después de 24 h.",
+  "img": "diag-ilus-hueca-agrietada",
+  "ref": "https://formlabs.com/blog/how-to-hollow-out-3d-models/"
+ },
+ {
+  "id": "rashing",
+  "t": "Rashing (sarpullido superficial)",
+  "alias": [
+   "Rashing",
+   "Textura rugosa"
+  ],
+  "cat": "impresion",
+  "sev": 1,
+  "desc": "Textura rugosa o con bultos en una o ambas caras de una pieza que, por lo demás, se imprimió bien.",
+  "reconocer": "Acabado desigual o granulado, más visible en caras grandes.",
+  "causas": [
+   "Resina caducada.",
+   "Restos, opacidad o daños en el tanque.",
+   "Superficies ópticas contaminadas.",
+   "Flujo de resina limitado por soportes demasiado densos."
+  ],
+  "preform": [
+   "Reduzca manualmente el número de soportes o reoriente para generar menos.",
+   "En impresoras LFS (Form 3 y posteriores) la orientación no afecta de forma importante al flujo de resina."
+  ],
+  "inspeccionar": [
+   "Fecha de caducidad de la resina",
+   "Tanque",
+   "Ventana óptica"
+  ],
+  "solucion": [
+   "Compruebe la caducidad (12 a 24 meses en el cartucho, según la resina).",
+   "Revise el tanque.",
+   "Revise la ventana óptica.",
+   "Reduzca los soportes demasiado densos."
+  ],
+  "prevencion": [
+   "Use la resina antes de su caducidad."
+  ],
+  "prueba": "Imprima la pieza de prueba y compare las caras.",
+  "img": "diag-rashing",
+  "ref": "https://formlabs.com/support/Rashing/"
+ },
+ {
+  "id": "ragging",
+  "t": "Ragging (rebabas en láminas)",
+  "alias": [
+   "Ragging",
+   "Flaps",
+   "Rebabas"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Resina curada o parcialmente curada forma láminas finas, como estantes, que cuelgan horizontalmente de la pieza. Pueden desprenderse y causar fallos en capas posteriores.",
+  "reconocer": "Láminas finas en los bordes de la pieza; escamas flotando en el tanque.",
+  "causas": [
+   "La luz difundida extiende el área de curado fuera del contorno de cada capa.",
+   "Resina caducada.",
+   "Restos, opacidad o daños en el tanque.",
+   "Superficies ópticas contaminadas.",
+   "Flujo de resina limitado por soportes demasiado densos."
+  ],
+  "preform": [
+   "Reduzca soportes demasiado densos."
+  ],
+  "inspeccionar": [
+   "Resina",
+   "Tanque",
+   "Ventana óptica"
+  ],
+  "solucion": [
+   "Compruebe la caducidad de la resina.",
+   "Retire escamas del tanque y filtre la resina.",
+   "Revise la ventana óptica."
+  ],
+  "prevencion": [
+   "Inspeccione el tanque después de cada trabajo con ragging."
+  ],
+  "prueba": "Imprima la pieza de prueba y compruebe bordes limpios.",
+  "img": "diag-ragging",
+  "ref": "https://formlabs.com/support/Ragging/"
+ },
+ {
+  "id": "volume-explosion",
+  "t": "Característica sin desarrollar (volume explosion)",
+  "alias": [
+   "Volume explosion",
+   "Undeveloped feature",
+   "Cráter",
+   "Hueco que se ensancha"
+  ],
+  "cat": "impresion",
+  "sev": 3,
+  "desc": "Un vacío dentro de la pieza que se ensancha a medida que la impresión se aleja de la plataforma, como si el material hubiera «explotado» hacia fuera. Un trozo de la pieza se pega al tanque, bloquea el láser y crece con cada capa.",
+  "reconocer": "Cráter con bordes afilados y superficie rugosa que se abre hacia las capas más recientes; capa curada en el fondo del tanque.",
+  "causas": [
+   "Restos o daños en el tanque.",
+   "Orientación, distribución o soportes inadecuados.",
+   "Superficies ópticas contaminadas."
+  ],
+  "preform": [
+   "Revise orientación y soportes de la zona afectada."
+  ],
+  "inspeccionar": [
+   "Tanque",
+   "Ventana óptica",
+   "Modelo en PreForm"
+  ],
+  "solucion": [
+   "Retire restos del tanque y filtre.",
+   "Revise el modelo en PreForm.",
+   "Limpie la ventana óptica si está contaminada."
+  ],
+  "prevencion": [
+   "No repita un trabajo fallido sin limpiar el tanque."
+  ],
+  "prueba": "Repita la impresión y compruebe que la zona se forma completa.",
+  "img": "diag-caracteristica-sin-desarrollar",
+  "ref": "https://formlabs.com/support/Undeveloped-features/"
+ },
+ {
+  "id": "sobrecompresion",
+  "t": "Sobrecompresión",
+  "alias": [
+   "Overcompression",
+   "Base aplastada"
+  ],
+  "cat": "impresion",
+  "sev": 2,
+  "desc": "Las primeras capas quedan demasiado finas porque falta espacio entre la plataforma y la película del tanque. La pieza se imprime, pero la base queda aplastada y cuesta retirarla. Algo de compresión es normal.",
+  "reconocer": "Base más fina de lo esperado o totalmente plana; soportes notablemente más cortos; piezas muy difíciles de retirar.",
+  "causas": [
+   "Espacio insuficiente entre la plataforma y la película flexible del tanque."
+  ],
+  "preform": [
+   "El manual oficial indica aumentar la altura de la base en los ajustes avanzados de PreForm."
+  ],
+  "inspeccionar": [
+   "Altura de la plataforma (ajuste fino del eje Z)"
+  ],
+  "solucion": [
+   "Calibre el eje Z y después haga el ajuste fino (Fine Tune Z-Axis) para elevar ligeramente la plataforma, según el artículo oficial."
+  ],
+  "prevencion": [
+   "Registre el valor de ajuste fino aplicado."
+  ],
+  "prueba": "Imprima la pieza de prueba y mida el espesor de la base.",
+  "img": "diag-sobrecompresion-1",
+  "ref": "https://formlabs.com/support/Overcompression/"
+ },
+ {
+  "id": "pie-elefante",
+  "t": "Pie de elefante (rebaba en la plataforma)",
+  "alias": [
+   "Elephant's foot",
+   "Build platform flashing"
+  ],
+  "cat": "impresion",
+  "sev": 1,
+  "desc": "Material curado de más se extiende alrededor de la base de la pieza donde toca la plataforma.",
+  "reconocer": "Base más ancha que el resto; reborde de material; piezas muy adheridas a la plataforma.",
+  "causas": [
+   "Sobrecompresión.",
+   "Parámetros de primeras capas no ajustados a la pieza o al flujo de trabajo."
+  ],
+  "preform": [
+   "Formlabs indica que en la generación Form 3 se puede reducir en pequeños pasos la exposición de la primera entrada de Early Layer Exposure en el Print Settings Editor, con impresiones de prueba entre cambios."
+  ],
+  "inspeccionar": [
+   "Sobrecompresión",
+   "Configuración de impresión personalizada"
+  ],
+  "solucion": [
+   "Si además hay sobrecompresión, haga el ajuste fino del eje Z.",
+   "No haga el ajuste fino si no hay sobrecompresión: puede introducir otros problemas."
+  ],
+  "prevencion": [
+   "Documente cualquier configuración personalizada."
+  ],
+  "prueba": "Mida con calibrador el ancho de la base y el de la pieza.",
+  "img": "diag-pie-elefante",
+  "ref": "https://formlabs.com/support/Build-platform-flashing-or-elephant-foot/"
+ },
+ {
+  "id": "deformacion-curado",
+  "t": "Deformación en el poscurado",
+  "alias": [
+   "Sagging",
+   "Pieza caída en el curado"
+  ],
+  "cat": "curado",
+  "sev": 2,
+  "desc": "La pieza se cae o se curva dentro de la cámara de curado por su peso y el calor.",
+  "reconocer": "Voladizos caídos o paredes curvadas que estaban rectas antes del curado.",
+  "causas": [
+   "Piezas pesadas curadas sin apoyo suficiente.",
+   "Tiempos largos y materiales blandos, más propensos.",
+   "Retirar los soportes antes del curado."
+  ],
+  "preform": [
+   "No aplica."
+  ],
+  "inspeccionar": [
+   "Soportes durante el curado",
+   "Parámetros de curado"
+  ],
+  "solucion": [
+   "Cure la pieza sobre sus soportes.",
+   "Apoye las piezas pesadas para que no cuelguen."
+  ],
+  "prevencion": [
+   "Retire los soportes después del curado cuando la pieza lo permita."
+  ],
+  "prueba": "Compare medidas antes y después del curado.",
+  "img": "diag-ilus-deformacion-curado",
+  "ref": "https://formlabs.com/support/Model-Orientation/"
+ }
+]
