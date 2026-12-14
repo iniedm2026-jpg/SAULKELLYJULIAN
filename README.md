@@ -1,7 +1,7 @@
 # SAULKELLYJULIAN · Proyectos de la práctica INI 2026
 
 Repositorio de los proyectos realizados durante la práctica profesional en la **División de Ingeniería (INI) de la
-Autoridad del Canal de Panamá**, en 2026, por **Julián Fumarola, Saúl Barría y Kelly Reyes**, con apoyo de Claude Code.
+Autoridad del Canal de Panamá**, en 2026, por **Julián Fumarola, Saúl Barría y Kelly Reyes**.
 
 Contiene la **última versión** de cada proyecto, ordenada por categorías. Cada proyecto trae:
 
