@@ -115,11 +115,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 Copie la nueva versión en la carpeta del proyecto, actualice su README y ejecute `SUBIR_A_GITHUB.bat`.
 El índice de arriba se regenera con `py -I _HERRAMIENTAS_REPO\generar_indice.py`.
 
-Hay dos repositorios en GitHub:
-
-- `iniedm2026-jpg/SAULKELLYJULIAN_INTERNO` es **privado** y tiene la copia completa. Lo actualiza `SUBIR_A_GITHUB.bat`.
-- `iniedm2026-jpg/SAULKELLYJULIAN` es **público** y se puede ver sin iniciar sesión. Tiene los mismos proyectos, sin
-  datos internos de la ACP. Después de `SUBIR_A_GITHUB.bat`, ejecute `PUBLICAR_COPIA_PUBLICA.bat`: arma la copia en
-  `D:\SAULKELLYJULIAN_PUBLICO`, comprueba que no quede ningún dato interno y la sube. Si encuentra uno, no sube nada.
-
-Repositorio privado. El material es de uso interno de la ACP.
+El catálogo con los enlaces de todos los proyectos está en
+[Catalogo_Proyectos_Practica_INI_2026.pdf](Catalogo_Proyectos_Practica_INI_2026.pdf). Si se agrega o cambia un
+proyecto, edite `_HERRAMIENTAS_REPO\catalogo\catalogo_datos.py` y regenérelo con
+`py -I _HERRAMIENTAS_REPO\catalogo\generar_catalogo.py`.
