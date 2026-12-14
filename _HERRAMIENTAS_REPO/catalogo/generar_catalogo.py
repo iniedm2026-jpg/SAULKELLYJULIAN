@@ -387,7 +387,7 @@ def tarjeta(i, p, mini, cat_nombre):
         extra = '<div class="extra">También: ' + " · ".join(f'<a href="{e(url_ver(p, t, d))}">{e(x)}</a>' for x, t, d in ver[1:]) + "</div>"
     nota = f'<p class="nota">{e(p["nota"])}</p>' if p.get("nota") else ""
     return (f'<article class="tarjeta" id="{slug}"><div class="mini">{visual}<span class="ruta">{etiqueta}</span></div>'
-            f'<div class="cuerpo"><div class="chips">{chips(p["autores"])}</div><h3>{e(p["titulo"])}</h3>'
+            f'<div class="cuerpo"><div class="chips">{chips(p["autores"])}</div><h3><a href="{e(url_github(p))}" style="color:inherit">{e(p["titulo"])}</a></h3>'
             f'<p class="tec">{e(p["tec"])}</p><p class="desc">{e(p["desc"])}</p>{nota}'
             f'<div class="acciones"><div class="btns">{"".join(btns)}</div>{extra}</div></div></article>')
 
@@ -487,9 +487,8 @@ para verlo, otro a su carpeta en GitHub y otro con la guía para continuarlo.</d
              f'<div class="paso"><div><b>Descargue el proyecto</b><p>Con <code>git clone {D.GITHUB}.git</code> o con «Code» → «Download ZIP». El repositorio completo pesa unos 3,7 GB.</p></div></div>'
              '<div class="paso"><div><b>Siga la guía de continuación</b><p>Abra <code>REPLICAR_CON_CLAUDE.md</code> del proyecto y pegue su prompt en Claude Code: '
              'trae el contexto del equipo, las limitaciones del PC y las reglas de trabajo.</p></div></div>'
-             '<div class="paso"><div><b>Pida lo que no está en la copia pública</b><p>Los archivos de más de 100 MB (instaladores, videos largos) y los datos internos de la ACP '
-             '(correos, listas de SharePoint, tableros con datos) están solo en la copia interna. Lo retirado se lista en '
-             f'<a href="{D.GITHUB}/blob/main/COPIA_PUBLICA.md">COPIA_PUBLICA.md</a>.</p></div></div></div>')
+             '<div class="paso"><div><b>Archivos grandes</b><p>GitHub no acepta archivos de más de 100 MB (algunos instaladores, videos y compilaciones). '
+             'Cada README dice cuáles son y dónde está el original; se pueden pedir a la División de Ingeniería.</p></div></div></div>')
     h.append('<div class="dos"><div class="caja"><h3>Otros aportes</h3><ul>')
     for a, t in D.OTROS:
         h.append(f'<li>{minichips(a)} {e(t)}</li>')
@@ -499,8 +498,7 @@ para verlo, otro a su carpeta en GitHub y otro con la guía para continuarlo.</d
     h.append('</ul><p style="font-size:8pt;color:#5d6b7a;margin:2mm 0 0">Las fotos están en la '
              f'<a href="{url_ver(D.PROYECTOS[[p["ruta"] for p in D.PROYECTOS].index("08_DOCUMENTACION_PRESENTACIONES_Y_VIDEOS/02_Presentacion_Practica_INI_2026")], "conv", "ENTREGABLE/Presentación práctica INI 2026 - Julián, Saúl y Kelly.pptx")}">presentación de la práctica</a>.</p></div></div>')
     h.append('<p style="margin-top:8mm;font-size:8pt;color:#5d6b7a">Proyectos de Julián Fumarola, Saúl Barría y Kelly Reyes, practicantes de la '
-             'División de Ingeniería de la Autoridad del Canal de Panamá, 2026. Desarrollados con apoyo de Claude Code. '
-             'Catálogo generado el 14 de diciembre de 2026.</p></section>')
+             'División de Ingeniería de la Autoridad del Canal de Panamá, 2026. Catálogo del 14 de diciembre de 2026.</p></section>')
     h.append('</body></html>')
 
     ruta_html = os.path.join(AQUI, NOMBRE + ".html")
