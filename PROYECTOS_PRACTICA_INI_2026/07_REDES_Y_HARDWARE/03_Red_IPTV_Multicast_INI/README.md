@@ -47,7 +47,8 @@ DOCUMENTACION/entregables-ppt-y-pdf.md           memoria de Claude: cómo se gen
 
 ## Tecnologías y librerías
 - OBS Studio 28 o posterior (WebSocket incluido) con el complemento Source Record.
-- OBS Automation Manager 2.2.3: aplicación de escritorio en Python de Kelly Reyes. Su código no se incluye aquí; es otro proyecto.
+- OBS Automation Manager 2.2.3: aplicación de escritorio en Python de Kelly Reyes. Su código está en el proyecto
+  [`02_APLICACIONES_DE_ESCRITORIO_Y_WEB/07_OBS_Automation_Manager`](../../02_APLICACIONES_DE_ESCRITORIO_Y_WEB/07_OBS_Automation_Manager/README.md).
 - UDP multicast con MPEG-TS, IGMP y PIM; cajillas IPTV (TV Player / TV Config); VLC.
 - Para los entregables del plan: python-pptx y PowerPoint por COM.
 
@@ -55,7 +56,7 @@ DOCUMENTACION/entregables-ppt-y-pdf.md           memoria de Claude: cómo se gen
 | Ruta original | Motivo |
 |---|---|
 | PPTX + PDF del plan de 3 canales (04/09/2026), en `C:\Users\FABLAB\Downloads\kelly\` | **No se encontraron**: esa carpeta ya no existe y no hay archivos IPTV en C: ni en D: |
-| `C:\Users\FABLAB\Downloads\Presentación viernes\Kelly\OBS manager\obs_manager\` | Código de la aplicación OBS Automation Manager (otro proyecto, con su propio `.git`); no forma parte de este |
+| `C:\Users\FABLAB\Downloads\Presentación viernes\Kelly\OBS manager\obs_manager\` | Código de la aplicación OBS Automation Manager (otro proyecto, con su propio `.git`); copiado al proyecto `07_OBS_Automation_Manager` |
 
 La guía incluye la clave de configuración de fábrica de la cajilla (TV Config) y las capturas propias del manual. Se copió tal cual, por ser el manual interno oficial. Si se considera secreto, hay que retirarla antes de subirla.
 

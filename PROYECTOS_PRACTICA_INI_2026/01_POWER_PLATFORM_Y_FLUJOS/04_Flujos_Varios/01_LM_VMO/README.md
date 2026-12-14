@@ -1,5 +1,8 @@
 # LM_VMO — copia diaria de proyectos VMO a la lista maestra LM
 
+La app VMO Dimensionamiento y los tableros por ola están en el proyecto
+[`01_POWER_PLATFORM_Y_FLUJOS/05_VMO_Dimensionamiento`](../../05_VMO_Dimensionamiento/README.md).
+
 ## Qué es
 
 El flujo **LM_VMO** está en el entorno **IN_DevTest**. Cada día a las 6:00 (hora de Panamá) recorre la lista **VMO**

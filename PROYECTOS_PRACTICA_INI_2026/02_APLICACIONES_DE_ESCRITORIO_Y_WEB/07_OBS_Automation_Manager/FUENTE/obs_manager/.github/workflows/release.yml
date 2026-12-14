@@ -1,0 +1,145 @@
+name: Release
+
+on:
+  push:
+    tags:
+      # Release final: v1.2.3
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+      # Prerelease: v1.2.3-test, v1.2.3-rc.1, v1.2.3-beta.2, etc.
+      - 'v[0-9]+.[0-9]+.[0-9]+-*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Validate runtime regressions
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+          PYTHONIOENCODING: utf-8
+        run: |
+          foreach ($test in @('test_home_status.py', 'test_runtime_repairs.py', 'test_autopilot_client_v2.py', 'test_autopilot_v2_controller.py', 'test_canal_detail_view_smoke.py', 'test_canal_model.py', 'test_wheel_guard.py', 'test_source_record_installer.py', 'test_source_record_dialog_smoke.py', 'test_theme_palette.py', 'test_autopilot_installer.py', 'test_autopilot_hot_reload.py')) {
+            python "scripts/$test"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Extract version info from tag
+        id: version
+        shell: pwsh
+        run: |
+          # tag = 'v1.2.3' o 'v1.2.3-test'
+          $tag = $env:GITHUB_REF -replace 'refs/tags/', ''
+          $ver = $tag -replace '^v', ''                    # '1.2.3' o '1.2.3-test'
+          $verNumeric = ($ver -split '-')[0]               # '1.2.3' siempre (para Inno VersionInfoVersion)
+          $isPrerelease = if ($ver -match '-') { 'true' } else { 'false' }
+
+          "VERSION=$ver"                     | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "VERSION_NUMERIC=$verNumeric"      | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          "IS_PRERELEASE=$isPrerelease"      | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+          # Incluir en la aplicación la misma versión que usa el instalador.
+          $versionLiteral = ConvertTo-Json -InputObject $ver -Compress
+          Set-Content -LiteralPath core/version.py -Encoding utf8 -Value "APP_VERSION = $versionLiteral"
+
+          Write-Host "Tag: $tag"
+          Write-Host "Version: $ver (numeric: $verNumeric, prerelease: $isPrerelease)"
+
+      - name: Build application with PyInstaller (--onedir via spec)
+        shell: pwsh
+        run: |
+          python scripts/bundle_source_record.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pyinstaller OBS_Automation_Manager.spec
+
+      - name: Verify PyInstaller output
+        shell: pwsh
+        run: |
+          $exe = "dist\OBS_Automation_Manager\OBS_Automation_Manager.exe"
+          if (-not (Test-Path $exe)) {
+            Write-Error "Build failed: $exe not found"
+            exit 1
+          }
+          $vendor = "dist\OBS_Automation_Manager\_internal\vendor\source-record"
+          foreach ($f in @("$vendor\new\source-record\source-record.dll", "$vendor\legacy\source-record\bin\64bit\source-record.dll", "$vendor\LICENSE")) {
+            if (-not (Test-Path $f)) { throw "Bundled Source Record plugin missing: $f" }
+          }
+          $count =(Get-ChildItem "dist\OBS_Automation_Manager" -Recurse -File | Measure-Object).Count
+          Write-Host "PyInstaller output OK ($count archivos)"
+
+      - name: Compile installer with Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            Write-Error "Inno Setup 6 no encontrado en $iscc"
+            exit 1
+          }
+          & $iscc `
+            "/DMyAppVersion=${{ steps.version.outputs.VERSION }}" `
+            "/DMyAppVersionNumeric=${{ steps.version.outputs.VERSION_NUMERIC }}" `
+            installer.iss
+          if ($LASTEXITCODE -ne 0) {
+            Write-Error "ISCC.exe fallo con exit code $LASTEXITCODE"
+            exit $LASTEXITCODE
+          }
+
+      - name: Verify installer output
+        shell: pwsh
+        run: |
+          $installer = "Output\OBS_Automation_Manager_Setup_v${{ steps.version.outputs.VERSION }}.exe"
+          if (-not (Test-Path $installer)) {
+            Write-Error "Instalador no generado en $installer"
+            exit 1
+          }
+          $size = (Get-Item $installer).Length / 1MB
+          Write-Host "Instalador OK: $installer ($([math]::Round($size, 2)) MB)"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: v${{ steps.version.outputs.VERSION }}
+          files: Output/OBS_Automation_Manager_Setup_v${{ steps.version.outputs.VERSION }}.exe
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ steps.version.outputs.IS_PRERELEASE }}
+          body: |
+            ## OBS Automation Manager ${{ steps.version.outputs.VERSION }}
+
+            Instalador de escritorio para automatización de transmisiones OBS.
+
+            ### 📋 Cambios
+            Ver la sección de esta versión en [CHANGELOG.md](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md) y las notas generadas automáticamente más abajo.
+
+            ### 📦 Instalación
+            1. Descarga `OBS_Automation_Manager_Setup_v${{ steps.version.outputs.VERSION }}.exe` de los assets abajo.
+            2. Doble-click y sigue el asistente (no requiere permisos de administrador).
+            3. La app se instala en `%LOCALAPPDATA%\Programs\OBS_Automation_Manager\`.
+            4. Al primer arranque se crea `%LOCALAPPDATA%\OBS_Automation_Manager\.env`. Configura las credenciales de OBS desde ⚙ Ajustes.
+
+            ### ⚙️ Requisitos
+            - Windows 10/11 (x64)
+            - OBS Studio 28.0+ con WebSocket habilitado
+            - Plugin Source Record (canales multi-salida): el instalador lo instala si OBS Studio está instalado en el equipo; para OBS portable o remoto, Ajustes → Plugin Source Record.
+            - Autopilot requiere cargar obs_scripts/autopilot_v2.lua en el equipo con OBS (Ajustes → Instalar / Verificar Autopilot v2).
+
+            ### 🔄 Actualización
+            Ejecuta el instalador de la nueva versión sobre la instalación existente.
+            La base de datos, logs y configuración en `%LOCALAPPDATA%\OBS_Automation_Manager\` se preservan.
+
+            Ver [README](https://github.com/${{ github.repository }}/blob/main/README.md) para documentación completa.

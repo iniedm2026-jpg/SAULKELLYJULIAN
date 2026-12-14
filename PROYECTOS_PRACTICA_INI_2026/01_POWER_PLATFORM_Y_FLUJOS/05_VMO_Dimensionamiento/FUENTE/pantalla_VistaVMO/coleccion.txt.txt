@@ -1,0 +1,91 @@
+
+Set(verFechaEntrega,false);
+Set(verAsignacion,true);
+Set(verEstimados,false);
+Set(Toggle2estado,false);
+Set(verToggle,true);
+Reset(Toggle2);
+
+EditForm(frmProyecto2);
+Set(varProyectoSeleccionado, ThisItem.ID);
+Set(varProyectoSeleccionadoValue, ThisItem);
+//Set(varEstimadoSeleccionado, ThisItem.);
+Set(vartext,"Actualizar");
+Set(borrar,false);
+
+Set(verNuevoAsig,true);
+Set(registrocreadoboolean, false);
+Refresh(VMO_INI_Asignacion_Seccion);
+
+ClearCollect(
+    colAsignacionesProyecto,
+    Filter(
+        VMO_INI_Asignacion_Seccion,
+        ProyectoID.Value = varProyectoSeleccionado
+    )
+);
+
+
+//ClearCollect(
+   // colEstimados,
+   // AddColumns(
+     //   ForAll(
+       //     Distinct(
+        //        VMO_INI_EstimadosConceptuales,
+        //        CodigoEstimado.Value
+         //   ),
+          //  First(
+          //      Filter(
+           //         VMO_INI_EstimadosConceptuales,
+           //         CodigoEstimado.Value = Value
+          //      )
+           // )
+       // ),
+    //    TextoMostrar,
+     //   CodigoEstimado.Value
+   // )
+//);
+
+ClearCollect(
+    colEstimados,
+    AddColumns(
+        Distinct(
+            colEstimadosBase,
+            CodigoEstimado.Value
+        ),
+        TextoMostrar,
+        Value
+    )
+);
+
+
+Refresh(VMO_INI_EstimadosSeccion);
+Refresh(VMO_INI_EstimadosConceptuales);
+
+ClearCollect(
+colEstimacionesProyecto,
+Filter(
+VMO_INI_EstimadosConceptuales,
+ProyectoPrincipalID = varProyectoSeleccionado
+)
+);
+
+
+
+ClearCollect(
+    colProyectosScreen1,
+    AddColumns(
+        VMO_Proyectos,
+        Asignado1,
+        LookUp(colAsignacionesProyecto, ProyectoID.Value = VMO_Proyectos[@ID]).'Asignado 1',
+        Asignado2,
+        LookUp(colAsignacionesProyecto, ProyectoID.Value = VMO_Proyectos[@ID]).'Asignado 2'
+    )
+);
+Set(vereditarparent,false);
+Set(vereditarparent2,false);
+
+If(ThisItem.ParentIDL.Id < 0, Set(vereditarparent,true),Set(vereditarparent2,true) );
+
+
+Navigate(Screen1,ScreenTransition.Fade);

@@ -15,7 +15,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 ## Proyectos
 
 <!-- indice -->
-**40 proyectos** · 7.0 GB en la copia local completa.
+**44 proyectos** · 7.1 GB en la copia local completa.
 
 ### 01 · Power Platform y flujos
 
@@ -25,6 +25,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 | [02_Gestion_Entregables_v2](PROYECTOS_PRACTICA_INI_2026/01_POWER_PLATFORM_Y_FLUJOS/02_Gestion_Entregables_v2/README.md) | Aplicación de lienzo de Power Apps **GestionEntregables** con 10 flujos de Power Automate (`ENT*`) y listas de SharePoint (sitio `ENTgestionEntregables`, entorno de producción IN_Prod de la ACP). Sirve para registrar los… | Sí | 19 MB |
 | [03_Marcaciones_CorrectExcel_v6](PROYECTOS_PRACTICA_INI_2026/01_POWER_PLATFORM_Y_FLUJOS/03_Marcaciones_CorrectExcel_v6/README.md) | Solución de Power Platform que revisa las marcaciones (entrada, descanso y salida) que los colaboradores registran en el reloj de **Turnos (Shifts) de Microsoft Teams**. El usuario la llama «flujos de marcaciones»; ningún flujo… | Sí | 10 MB |
 | [04_Flujos_Varios](PROYECTOS_PRACTICA_INI_2026/01_POWER_PLATFORM_Y_FLUJOS/04_Flujos_Varios/README.md) | Flujos pequeños e independientes hechos o corregidos con Claude Code durante la práctica. Cada uno tiene su subcarpeta con su propio `README.md`: | — | 4 MB |
+| [05_VMO_Dimensionamiento](PROYECTOS_PRACTICA_INI_2026/01_POWER_PLATFORM_Y_FLUJOS/05_VMO_Dimensionamiento/README.md) | Aplicación de lienzo de Power Apps **VMO Dimensionamiento** (`VMO_INI_APP`, entorno IN_Prod) para seguir el portafolio de proyectos de VMO de la División de Ingeniería: prioridad, ola, NIP, sección, etapa FEL, horas y… | — | 1 MB |
 
 ### 02 · Aplicaciones de escritorio y web
 
@@ -36,6 +37,8 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 | [04_SafePilot_Log_Visualizer](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/04_SafePilot_Log_Visualizer/README.md) | Aplicación de escritorio para Windows (Python + PySide6) que convierte los registros (`.log`) de la unidad portátil del práctico (PPU SafePilot) en información útil para analizar tránsitos por el Canal de Panamá: | Sí | 1,697 MB |
 | [05_Clasificacion_Planos_INI](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/05_Clasificacion_Planos_INI/README.md) | Proceso que identifica, dentro de la bóveda de planos electrónicos de la ACP (biblioteca **SMPE-Raster** del sitio de Ingeniería en SharePoint), los planos que pertenecen a la **División de Ingeniería (INI)**. Parte de una… | — | 22 MB |
 | [06_Analisis_Camara_Cocoli](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/06_Analisis_Camara_Cocoli/README.md) | Programa en Python que analiza una nube de puntos `.PTS` (escaneo láser o LiDAR) de una cámara de la esclusa de Cocolí y mide su geometría frente al ancho ideal de **55,000 m**: | — | 205 MB |
+| [07_OBS_Automation_Manager](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/07_OBS_Automation_Manager/README.md) | Aplicación de escritorio para Windows (Python + PyQt6) que controla **OBS Studio** por WebSocket para la televisión digital interna de la División de Ingeniería. Rota imágenes, videos y tableros en vivo (por ejemplo, de Power BI)… | — | 13 MB |
+| [08_Prototipos_Bitacora_y_SIA](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/08_Prototipos_Bitacora_y_SIA/README.md) | Dos propuestas de Kelly Reyes para mejorar las herramientas de seguimiento de la División de Ingeniería: un **prototipo funcional de la Bitácora INI** (un solo archivo HTML que se abre con doble clic y usa datos de demostración)… | — | 13 MB |
 
 ### 03 · Simuladores 3D y realidad virtual
 
@@ -79,6 +82,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 | [01_Dashboard_Asignaciones_RMCID](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/01_Dashboard_Asignaciones_RMCID/README.md) | Informe de Power BI de una sola página para seguir las asignaciones de trabajo de los ingenieros de INIE-DM. Lee dos listas de SharePoint del sitio `https://pancanal.sharepoint.com/sites/InventariodeEquipo`: - `Asig_RMCID`:… | — | 0 MB |
 | [02_Dashboard_INI_Seguimiento_Proyectos](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/02_Dashboard_INI_Seguimiento_Proyectos/README.md) | Tablero de Power BI de la División de Ingeniería (INI) para seguir sus proyectos y solicitudes. Tiene 6 páginas: **GENERAL**, **EQUIPO**, **SEGUIMIENTO**, **PROYECTOS**, «Page 2» y «Page 1». Muestra: - las solicitudes SAA (SR)… | — | 52 MB |
 | [03_Dashboard_Horas_Hombre](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/03_Dashboard_Horas_Hombre/README.md) | Arreglo del tablero de Power BI **«INI - DASHBOARD - HORAS HOMBRE v7»**, que muestra la distribución de horas hombre de la División de Ingeniería. Tiene 5 páginas, según las capturas: 1. **Proyectos por macrocuenta**:… | — | 1 MB |
+| [04_Pagina_y_Calendario_INI_PY](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/04_Pagina_y_Calendario_INI_PY/README.md) | Nueva página de SharePoint del **Equipo de Ingeniería de Proyectos (INI-PY)**, dentro del sitio de Ingeniería en SharePoint, y su **calendario de cumpleaños**: una lista de SharePoint con los cumpleaños del equipo y un informe de… | — | 3 MB |
 
 ### 07 · Redes y hardware
 
@@ -110,5 +114,12 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 
 Copie la nueva versión en la carpeta del proyecto, actualice su README y ejecute `SUBIR_A_GITHUB.bat`.
 El índice de arriba se regenera con `py -I _HERRAMIENTAS_REPO\generar_indice.py`.
+
+Hay dos repositorios en GitHub:
+
+- `iniedm2026-jpg/SAULKELLYJULIAN_INTERNO` es **privado** y tiene la copia completa. Lo actualiza `SUBIR_A_GITHUB.bat`.
+- `iniedm2026-jpg/SAULKELLYJULIAN` es **público** y se puede ver sin iniciar sesión. Tiene los mismos proyectos, sin
+  datos internos de la ACP. Después de `SUBIR_A_GITHUB.bat`, ejecute `PUBLICAR_COPIA_PUBLICA.bat`: arma la copia en
+  `D:\SAULKELLYJULIAN_PUBLICO`, comprueba que no quede ningún dato interno y la sube. Si encuentra uno, no sube nada.
 
 Repositorio privado. El material es de uso interno de la ACP.

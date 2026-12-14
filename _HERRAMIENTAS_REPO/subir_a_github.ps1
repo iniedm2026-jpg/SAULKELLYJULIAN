@@ -3,7 +3,7 @@
 #  2. Confirma y sube proyecto por proyecto (lotes pequeños: GitHub rechaza envíos de más de 2 GB).
 # La primera vez, Git abre una ventana para iniciar sesión en GitHub: entre con la cuenta dueña del repositorio.
 param([string]$Mensaje = "Actualización $(Get-Date -Format 'yyyy-MM-dd HH:mm')",
-      [string]$Remoto = 'https://github.com/iniedm2026-jpg/SAULKELLYJULIAN.git',
+      [string]$Remoto = 'https://github.com/iniedm2026-jpg/SAULKELLYJULIAN_INTERNO.git',   # privado; el público es SAULKELLYJULIAN
       [string]$Pie = '')    # línea opcional al pie de cada commit (por ejemplo, coautoría)
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -17,6 +17,9 @@ $ErrorActionPreference = 'Continue'   # git escribe su progreso en stderr
 if (-not (Test-Path (Join-Path $raiz '.git'))) {
   git init -b main | Out-Null
   git remote add origin $Remoto
+}
+if ((git remote get-url origin) -match '/SAULKELLYJULIAN(\.git)?$') {   # nunca subir la copia completa al repositorio público
+  Write-Host 'El remoto apunta al repositorio PÚBLICO SAULKELLYJULIAN. La copia interna va a SAULKELLYJULIAN_INTERNO.' -ForegroundColor Red; exit 1
 }
 git config core.longpaths true
 git config core.autocrlf false

@@ -1,0 +1,10 @@
+AddColumns(
+    Office365Users.SearchUser({
+        searchTerm: Self.SearchText,
+        top: 50
+    }),
+    Usuario2,
+    First(
+        Split(Lower(Mail), "@")
+    ).Value
+)
