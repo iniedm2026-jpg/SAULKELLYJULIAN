@@ -1,0 +1,471 @@
+<!--meta {"n": 32, "id": "conectividad-firmware-dashboard", "titulo": "Conectividad, firmware y Dashboard", "resumen": "Conexión de la Form 3+ por USB, Ethernet y Wi-Fi, IP manual, requisitos de red publicados por Formlabs, conexión con PreForm, registro y uso de Dashboard, actualización de firmware, problemas de conectividad, reinicio autorizado y datos de diagnóstico, con la coordinación institucional con TI y ciberseguridad.", "nivel": "Técnico capacitado", "icon": "wifi"} -->
+
+<section class="sec" id="s32-1">
+  <h2>32.1 Opciones de conexión y política del laboratorio</h2>
+  <p>La Form 3+ recibe los trabajos de PreForm por cable USB, por Ethernet o por Wi-Fi, y puede enviar datos a Dashboard, el servicio web de Formlabs para supervisar impresoras. Formlabs describe tres modos de conexión, de menor a mayor exposición:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Modos de conexión según Formlabs</caption>
+    <thead><tr><th>Modo</th><th>Qué permite</th><th>Qué no permite</th><th>Autorización institucional</th></tr></thead>
+    <tbody>
+      <tr><td>USB, sin red</td><td>Enviar trabajos y actualizar el firmware desde una computadora con PreForm conectada por cable.</td><td>Dashboard, actualización desde la pantalla, envío desde otras computadoras.</td><td>No requiere red; siga la política de equipos de la institución.</td></tr>
+      <tr><td>Red local (LAN) sin internet</td><td>Que varias computadoras con PreForm en la misma red envíen trabajos.</td><td>Dashboard y actualización del firmware desde la pantalla.</td><td>Sí: TI y ciberseguridad.</td></tr>
+      <tr><td>Red local con internet</td><td>Además, Dashboard, avisos, impresión remota y actualización del firmware desde la pantalla.</td><td>—</td><td>Sí: TI y ciberseguridad.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Según el manual, la conexión USB puede usarse también mientras la impresora está conectada a una red local (manual §4.4).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Connectivity-and-Security/">Formlabs — Connectivity and security</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §4.4</a> (consultados 2026-12-14).</p>
+
+  <div class="callout acp" data-t="Coordine con TI y ciberseguridad antes de conectar">
+    <p>La Form 3+ es un equipo conectable a la red de la institución y a servicios en la nube de un tercero. Antes de cualquiera de estas acciones, obtenga la autorización escrita de TI y de ciberseguridad y archívela con el registro del equipo:</p>
+    <ul>
+      <li>Conectar la impresora a la red institucional por Ethernet o Wi-Fi, o crear una red local aislada.</li>
+      <li>Registrar la impresora en Dashboard (servicio en la nube de Formlabs) o crear la cuenta de Formlabs del laboratorio.</li>
+      <li>Activar la impresión remota, la asistencia remota (<span class="ui">Remote Assistance</span>) o el envío de registros a Formlabs.</li>
+      <li>Aceptar la participación de PreForm en el programa de mejora de calidad de Formlabs.</li>
+    </ul>
+    <p>Mientras no exista esa autorización, use la conexión USB. Entregue a TI la sección <a href="#s32-6">32.6</a> con los requisitos de red que publica Formlabs. No anote contraseñas, direcciones IP ni nombres de red en este manual ni en los registros (<a href="#cap-38">capítulo 38</a>).</p>
+  </div>
+
+  <div class="callout verificar" data-t="Icono de ajustes: engranaje o llave">
+    <p>La mayoría de los artículos de Formlabs para la generación Form 3 abren <span class="ui">Settings</span> (Ajustes) con el <strong>icono de engranaje</strong> de la pantalla de inicio; otros (registros de diagnóstico, calendario de mantenimiento) hablan de un <strong>icono de llave</strong>. Las capturas oficiales de la generación Form 3 muestran unas veces uno y otras veces el otro. <span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span> qué icono muestra la Form 3+ del laboratorio con su firmware.</p>
+  </div>
+</section>
+
+<section class="sec" id="s32-2">
+  <h2>32.2 Conexión por USB</h2>
+  <p>El cable USB se incluye con la impresora y Formlabs lo presenta como una conexión segura por cable. Es la opción recomendada por el laboratorio mientras la impresora no esté autorizada en una red.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="sw-f3-puertos-traseros"></figure>
+    <figure class="fig" data-img="lab-sw-puertos-lab"></figure>
+  </div>
+  <div class="proc" id="proc-conectar-usb" data-t="Conectar la Form 3+ a una computadora por USB">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Enviar trabajos o actualizar el firmware sin usar ninguna red.</dd>
+      <dt>Cuándo</dt><dd>En la instalación o cuando se cambia la computadora de preparación.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Cable USB incluido con la impresora; computadora con PreForm actualizado.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora encendida y sin imprimir. PreForm instalado (<a href="#s15-3">sección 15.3</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Conecte el cable a la impresora.</strong> Enchufe un extremo en el puerto USB de la parte posterior de la Form 3+.</p></li>
+      <li><p><strong>Conecte el cable a la computadora.</strong> Enchufe el otro extremo en un puerto USB de la computadora.</p></li>
+      <li><p><strong>Seleccione la impresora en PreForm.</strong> Siga el <a href="#proc-seleccionar-form3plus">procedimiento del capítulo 15</a>.</p></li>
+    </ol>
+    <div class="verify"><p>PreForm muestra la Form 3+ en la lista de impresoras y permite enviarle un trabajo.</p></div>
+    <div class="stop"><p>No desconecte el cable mientras se transfiere un trabajo o una actualización de firmware. Si PreForm no detecta la impresora, consulte la <a href="#s32-11">sección 32.11</a>.</p></div>
+    <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §4.4.1</a>; <a href="https://formlabs.com/support/Connecting-Formlabs-SLA-printers/">Formlabs — Connecting a Formlabs SLA printer via USB, Ethernet, or Wi-Fi</a> (consultados 2026-12-14).</p>
+  </div>
+  <p>El tipo exacto de conector USB de la impresora no figura en las fuentes escritas consultadas (ver <a href="#s2-10">sección 2.10</a>).</p>
+</section>
+
+<section class="sec" id="s32-3">
+  <h2>32.3 Conexión por Ethernet</h2>
+  <p>La parte posterior tiene un puerto RJ-45 10BASE-T/100BASE-TX/1000BASE-T. El cable Ethernet no se incluye.</p>
+  <div class="callout verificar" data-t="Categoría del cable: dos indicaciones">
+    <p>El manual pide como mínimo Cat5, y Cat5e o Cat6 para 1000BASE-T (manual §4.4.2). El artículo web de conexión indica «un cable Ethernet CAT-5 apantallado». Use el cable que defina TI de acuerdo con el cableado de la institución; ambos textos admiten Cat5e o superior para 1000BASE-T.</p>
+  </div>
+  <div class="proc" id="proc-conectar-ethernet" data-t="Conectar la Form 3+ a la red por Ethernet">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Conectar la impresora a la red local autorizada.</dd>
+      <dt>Cuándo</dt><dd>Solo con la autorización de TI y ciberseguridad y el punto de red asignado.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span>, con TI.</dd>
+      <dt>Herramientas</dt><dd>Cable Ethernet aprobado por TI.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Firmware y PreForm actualizados (Formlabs lo pide antes de conectar). Datos de red entregados por TI si se usa IP manual (<a href="#s32-5">sección 32.5</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Conecte el cable a la impresora.</strong> Enchufe un extremo en el puerto Ethernet de la parte posterior.</p></li>
+      <li><p><strong>Conecte el cable a la red.</strong> Enchufe el otro extremo en el punto de red asignado por TI.</p></li>
+      <li><p><strong>Configure la IP si TI lo pide.</strong> Siga el <a href="#proc-configurar-ip-manual">procedimiento de IP manual</a>.</p></li>
+      <li><p><strong>Compruebe la dirección.</strong> Toque el icono de ajustes: la dirección IP de la impresora aparece junto a <span class="ui">Connectivity</span> (Conectividad).</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla muestra una dirección IP junto a <span class="ui">Connectivity</span> y PreForm, desde una computadora de la misma red, encuentra la impresora.</p></div>
+    <div class="stop"><p>No conecte la impresora a un punto de red que TI no haya asignado ni use adaptadores o conmutadores propios.</p></div>
+    <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §4.4.2</a>; <a href="https://formlabs.com/support/Connecting-Formlabs-SLA-printers/">Formlabs — Connecting a Formlabs SLA printer</a>; <a href="https://formlabs.com/support/Manually-adding-a-printer-to-PreForm/">Formlabs — Manually adding a printer to PreForm</a> (consultados 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s32-4">
+  <h2>32.4 Conexión por Wi-Fi</h2>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Norma</span><span class="v">IEEE 802.11 b/g/n</span></div>
+    <div class="spec"><span class="k">Frecuencias</span><span class="v">2.4 GHz y 5 GHz</span></div>
+    <div class="spec"><span class="k">Seguridad</span><span class="v">WPA / WPA2</span></div>
+  </div>
+  <p>Formlabs publica compatibilidad con WPA y WPA2. Si la red institucional usa otro método de autenticación, consulte a TI antes de intentar la conexión: las fuentes consultadas no documentan otros métodos para la Form 3+.</p>
+  <div class="proc" id="proc-conectar-wifi" data-t="Conectar la Form 3+ a una red Wi-Fi">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Conectar la impresora a la red inalámbrica autorizada.</dd>
+      <dt>Cuándo</dt><dd>Solo con la autorización de TI y ciberseguridad.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span>, con TI.</dd>
+      <dt>Herramientas</dt><dd>Nombre de la red y contraseña entregados por TI.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Firmware y PreForm actualizados. Impresora sin imprimir.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra los ajustes.</strong> Toque el icono de ajustes de la pantalla de inicio.</p></li>
+      <li><p><strong>Abra la conexión inalámbrica.</strong> Toque <span class="ui">Connectivity › Wi-Fi</span> (Conectividad › Wi-Fi).</p><figure class="fig" data-img="lab-sw-conectividad"></figure></li>
+      <li><p><strong>Active el Wi-Fi.</strong> Ponga <span class="ui">Use Wi-Fi</span> (Usar Wi-Fi) en encendido; el interruptor se vuelve azul.</p></li>
+      <li><p><strong>Elija la red.</strong> Toque la red indicada por TI.</p></li>
+      <li><p><strong>Introduzca la contraseña.</strong> Si la pide, escríbala y confirme con la marca de verificación.</p></li>
+    </ol>
+    <div class="verify"><p>La red aparece como conectada y la dirección IP se muestra junto a <span class="ui">Connectivity</span>. Para enviar trabajos por Wi-Fi, la computadora debe estar en la misma red que la impresora, salvo que esté activada la impresión remota.</p></div>
+    <div class="stop"><p>Si aparece <span class="ui">Invalid network key</span> o <span class="ui">Connection failed</span>, no pruebe otras redes ni contraseñas por su cuenta: consulte a TI (<a href="#s32-11">sección 32.11</a>).</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Connecting-Formlabs-SLA-printers/">Formlabs — Connecting a Formlabs SLA printer via USB, Ethernet, or Wi-Fi</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §4.4.3</a> (consultados 2026-12-14).</p>
+  </div>
+  <div class="callout verificar" data-t="Ruta del menú Wi-Fi">
+    <p>El artículo web indica <span class="ui">Settings › Connectivity › Wi-Fi</span>; el manual de 2023 describe <span class="ui">Settings › Wi-Fi</span> (sin <span class="ui">Connectivity</span>). <span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span> con el firmware instalado.</p>
+  </div>
+</section>
+
+<section class="sec" id="s32-5">
+  <h2>32.5 Dirección IP manual (estática)</h2>
+  <p>Con una conexión Ethernet activa o una red Wi-Fi disponible, la Form 3+ puede configurarse con una dirección IP estática. Los valores los asigna TI; este manual no los recoge.</p>
+  <div class="proc" id="proc-configurar-ip-manual" data-t="Configurar una dirección IP manual">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Fijar la dirección IP que TI asigna a la impresora.</dd>
+      <dt>Cuándo</dt><dd>Cuando TI lo requiera para la conexión por Ethernet o Wi-Fi.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span>, con TI.</dd>
+      <dt>Herramientas</dt><dd>Dirección IP, máscara de subred, puerta de enlace y servidor de nombres entregados por TI.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Cable Ethernet conectado o red Wi-Fi disponible.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra los ajustes.</strong> Toque el icono de ajustes y luego <span class="ui">Connectivity</span> (Conectividad).</p></li>
+      <li><p><strong>Abra la configuración de la conexión.</strong> Para Wi-Fi, toque <span class="ui">Wi-Fi</span>, la red y el botón <span class="ui">Manual IP</span> de la esquina inferior izquierda. Para Ethernet, toque <span class="ui">Ethernet</span>. Aparece <span class="ui">Manual IP Settings</span> (Ajustes de IP manual).</p></li>
+      <li><p><strong>Active la IP manual.</strong> Ponga <span class="ui">Use Manual IP</span> (Usar IP manual) en encendido.</p></li>
+      <li><p><strong>Introduzca los valores.</strong> Complete <span class="ui">IP Address</span> (Dirección IP), <span class="ui">Subnet Mask</span> (Máscara de subred), <span class="ui">Default Gateway</span> (Puerta de enlace predeterminada) y <span class="ui">Name Server</span> (Servidor de nombres).</p></li>
+    </ol>
+    <div class="verify"><p>La dirección mostrada junto a <span class="ui">Connectivity</span> coincide con la asignada por TI y PreForm encuentra la impresora.</p></div>
+    <div class="stop"><p>Si tras el cambio la impresora deja de responder en la red, use USB para seguir trabajando y avise a TI. No pruebe direcciones distintas de las asignadas.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Connecting-Formlabs-SLA-printers/">Formlabs — Connecting a Formlabs SLA printer (apartado «Manual IP configuration»)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §4.4.3</a> (consultados 2026-12-14).</p>
+  </div>
+  <p>Si TI necesita la dirección física (MAC) de la impresora para reservarle una IP, consúltela en la pantalla. Las notas de investigación del manual la sitúan en <span class="ui">Settings › System › Printer Details</span> (<span class="ui">Wi-Fi Address</span> y <span class="ui">Ethernet Address</span>), pero no se encontró un artículo oficial vigente que lo confirme: <span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span>.</p>
+  <p>Para entornos que no pueden tener la impresora conectada a internet, Formlabs documenta una red local sin conexión exterior (solo para Windows), con un cable directo entre computadora e impresora o con varias impresoras. Formlabs advierte que una red mal configurada puede permitir que la impresora se conecte a Formlabs y comparta datos. Si TI elige esta opción, debe seguir el artículo oficial completo.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Setting-up-an-offline-LAN-connection-on-Formlabs-printers/">Formlabs — Setting up an offline LAN connection on Formlabs printers (Windows only)</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s32-6">
+  <h2>32.6 Requisitos de red y seguridad publicados por Formlabs</h2>
+  <p>Esta tabla reproduce los requisitos que publica Formlabs para sus equipos y para PreForm. Es información para TI: el laboratorio no configura cortafuegos.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Comunicaciones de la impresora, PreForm y Dashboard según Formlabs</caption>
+    <thead><tr><th>Uso</th><th>Puerto o protocolo</th><th>Destino</th><th>Sentido y notas</th></tr></thead>
+    <tbody>
+      <tr><td>Envío de trabajos y comunicación PreForm–impresora</td><td>Puerto 35</td><td>Impresora en la red local</td><td>Un único puerto para toda la comunicación con PreForm.</td></tr>
+      <tr><td>Descubrimiento de impresoras</td><td>DNS multidifusión (mDNS)</td><td>Red local</td><td>Estándar de la industria.</td></tr>
+      <tr><td>Hora del sistema</td><td>NTP, UDP 123</td><td>*.formlabs.pool.ntp.org</td><td>No se puede configurar un servidor NTP interno.</td></tr>
+      <tr><td>Dashboard (impresora y PreForm)</td><td>443 (HTTPS)</td><td>api.formlabs.com, gateway.formlabs.com, *.amazonaws.com</td><td>Saliente. Formlabs no publica lista de IP fijas.</td></tr>
+      <tr><td>Comunicación en tiempo real (NATS)</td><td>7422</td><td>devices.formlabs.com</td><td>Saliente. Formlabs la está habilitando en sus impresoras y pide permitirla aunque el modelo aún no la use.</td></tr>
+      <tr><td>Búsqueda de actualizaciones de PreForm y del firmware</td><td>443</td><td>updates.formlabs.com</td><td>Saliente, desde la computadora.</td></tr>
+      <tr><td>Actualización automática de PreForm (Omaha)</td><td>HTTPS</td><td>formlabs-cdn.omaha-consulting.com, omaha.formlabs.com</td><td>Saliente, desde la computadora.</td></tr>
+      <tr><td>Programa de mejora de PreForm (opcional)</td><td>—</td><td>telemetry.formlabs.com</td><td>Envía datos de uso solo si se acepta en <span class="ui">Help › Help Improve PreForm…</span>.</td></tr>
+      <tr><td>Seguimiento de fallos de PreForm (Sentry)</td><td>—</td><td>*.ingest.sentry.io, *.ingest.de.sentry.io, *.ingest.us.sentry.io</td><td>Formlabs los incluye en la lista de destinos que no deben bloquearse.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>La impresora cifra con SSL todo el tráfico exterior, y las actualizaciones de firmware van firmadas y cifradas.</li>
+    <li>El sitio web y Dashboard usan HTTPS. Formlabs almacena los datos en Amazon Web Services (AWS).</li>
+    <li>Si se habilita en los ajustes de la pantalla, la impresora envía a Formlabs datos de rendimiento, como calibraciones del láser y tasas de éxito de impresión. <span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span> qué ajuste lo controla: el artículo no lo nombra. Por separado, el artículo de registros indica que, con internet y <span class="ui">Dashboard Logging</span> activado, la impresora sube sus registros de diagnóstico de forma automática.</li>
+    <li>En el programa de mejora de PreForm se puede enviar información anónima de fallos y de uso (sin modelos 3D ni datos personales) y, por separado, archivos FORM. Formlabs recomienda no enviar archivos FORM si pueden contener información protegida.</li>
+    <li>Los trabajos de impresión remota se guardan en la cuenta privada de AWS de Formlabs y viajan cifrados por HTTPS; la impresión remota solo está disponible en algunas impresoras.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Connectivity-and-Security/">Formlabs — Connectivity and security</a>; <a href="https://formlabs.com/privacy-policy/">Formlabs — Privacy Policy</a> (consultados 2026-12-14).</p>
+  <div class="callout acp" data-t="Archivos de la institución">
+    <p>Los diseños del laboratorio pueden ser información interna. Configure PreForm para <strong>no</strong> enviar archivos FORM a Formlabs y decida con ciberseguridad si se envía la información anónima de uso (<span class="ui">Help › Help Improve PreForm…</span>).</p>
+  </div>
+</section>
+
+<section class="sec" id="s32-7">
+  <h2>32.7 Conexión con PreForm</h2>
+  <p>La selección de la impresora en PreForm, el alta manual por dirección IP y los permisos de red local del sistema operativo ya se explican en el capítulo 15: <a href="#proc-seleccionar-form3plus">procedimiento para seleccionar la Form 3+</a> y <a href="#s15-11">problemas frecuentes de configuración</a>. Puntos clave para la conexión:</p>
+  <ul>
+    <li>PreForm debe estar en la <strong>misma red local</strong> que la impresora para enviar por Ethernet o Wi-Fi (manual §4.4), salvo con impresión remota activada.</li>
+    <li>La dirección IP de la impresora aparece junto a <span class="ui">Connectivity</span> en la pantalla de ajustes; en PreForm se agrega con <span class="ui">Edit Job Setup</span> › <span class="ui">+ Add Printer</span> › dirección › <span class="ui">Connect</span>.</li>
+    <li>Desde PreForm 3.58.1 ya no hace falta Bonjour en Windows, aunque el manual de 2023 y algunos artículos aún lo piden (<a href="#s15-3">sección 15.3</a>).</li>
+    <li>Con la sesión de Formlabs iniciada en PreForm (<span class="ui">Account</span> › <span class="ui">Log In</span>), se puede pasar de la vista de PreForm a la de Dashboard sin salir del programa.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Manually-adding-a-printer-to-PreForm/">Formlabs — Manually adding a printer to PreForm</a>; <a href="https://formlabs.com/support/Logging-in-to-Dashboard-via-PreForm/">Formlabs — Logging in to Dashboard via PreForm</a>; <a href="https://formlabs.com/support/PreForm-Release-Notes/">Formlabs — PreForm release notes (3.58.1)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s32-8">
+  <h2>32.8 Cuenta de Formlabs y registro en Dashboard</h2>
+  <p>Dashboard es una herramienta web gratuita de Formlabs para supervisar a distancia las impresoras y los trabajos, seguir el uso de materiales, recibir avisos, organizar impresoras en grupos (<em>Printer Groups</em>) y consultar los pedidos a la tienda de Formlabs. Se accede en <a href="https://dashboard.formlabs.com/">dashboard.formlabs.com</a> con una cuenta de Formlabs.</p>
+  <h3>Requisitos</h3>
+  <ul>
+    <li>Cuenta de Formlabs (la misma que se usa en la tienda).</li>
+    <li>Impresora registrada en la cuenta y con <span class="ui">Dashboard Logging</span> (Registro en Dashboard) activado: <span class="ui">Settings › Connectivity › Dashboard Logging</span>.</li>
+    <li>Conexión a <strong>internet</strong> por Wi-Fi o Ethernet. Formlabs aclara que la red local sola no basta.</li>
+    <li>Firmware actualizado.</li>
+  </ul>
+  <div class="proc" id="proc-registrar-dashboard" data-t="Registrar la Form 3+ en Dashboard">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Vincular la impresora a la cuenta de Formlabs del laboratorio para supervisarla en Dashboard.</dd>
+      <dt>Cuándo</dt><dd>Una sola vez, después de la autorización de TI y ciberseguridad.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Computadora con navegador; credenciales de la cuenta institucional de Formlabs.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora conectada a internet (<a href="#s32-3">32.3</a> o <a href="#s32-4">32.4</a>) y firmware actualizado (<a href="#s32-10">32.10</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra el registro en la impresora.</strong> Toque <span class="ui">Settings › Connectivity › Register to Dashboard</span> (Ajustes › Conectividad › Registrar en Dashboard). Si ya está registrada, la pantalla muestra la información del grupo.</p></li>
+      <li><p><strong>Genere el código.</strong> Toque <span class="ui">Register</span> (Registrar). Aparece un código de cuatro caracteres (0–9 y A–Z).</p></li>
+      <li><p><strong>Inicie sesión en Dashboard.</strong> Entre con la cuenta institucional y abra <span class="ui">Printers</span> (Impresoras).</p></li>
+      <li><p><strong>Agregue la impresora.</strong> Pulse <span class="ui">+ Add Printer</span> (Agregar impresora), escriba el código y pulse <span class="ui">Add</span> (Agregar).</p></li>
+      <li><p><strong>Active el registro de datos.</strong> Compruebe que <span class="ui">Settings › Connectivity › Dashboard Logging</span> está activado (interruptor azul).</p></li>
+    </ol>
+    <div class="verify"><p>La impresora aparece en <span class="ui">Printers</span> con su nombre de serie, y la pantalla de la impresora confirma el registro.</p><figure class="fig" data-img="sw-dash-impresoras"></figure></div>
+    <div class="stop"><p>Si alguien ya registró la impresora, introducir el código añade su cuenta al grupo como miembro: no registre la impresora en cuentas personales. Una impresora registrada en un grupo no puede agregarse a otro sin moverla o borrarla antes, y solo un administrador del grupo puede borrarla.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Adding-and-removing-printers-on-Dashboard/">Formlabs — Adding and removing printers on Dashboard</a>; <a href="https://formlabs.com/support/Troubleshooting-a-Dashboard-connection/">Formlabs — Troubleshooting a Dashboard connection</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §5.4.1</a> (consultados 2026-12-14).</p>
+  </div>
+  <p>Para quitar la impresora de Dashboard: <span class="ui">Printers</span> › <span class="ui">Organize Printers</span> (Organizar impresoras) › marque la impresora › <span class="ui">Delete Selected</span> (Borrar seleccionadas).</p>
+  <div class="callout acp" data-t="Cuenta institucional">
+    <p>Use una cuenta de Formlabs institucional, no personal, con al menos dos administradores designados por el responsable del laboratorio. Las cuentas de los operadores se añaden como miembros del grupo. Revise con ciberseguridad la política de privacidad de Formlabs antes de crear la cuenta.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/What-is-Dashboard/">Formlabs — What is Dashboard?</a>; <a href="https://formlabs.com/support/Dashboard-Overview-and-Setup/">Formlabs — Dashboard overview and setup</a>; <a href="https://formlabs.com/software/dashboard/">Formlabs — Dashboard</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s32-9">
+  <h2>32.9 Dashboard: supervisión</h2>
+  <p>Con la impresora registrada y en línea, Dashboard muestra en tiempo casi real lo que ocurre en la impresora. Formlabs indica que el estado de conexión de la impresora en Dashboard se actualiza <strong>cada 15 minutos</strong> y que las impresiones no se registran mientras la impresora está sin conexión.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Páginas de Dashboard útiles para el laboratorio</caption>
+    <thead><tr><th>Página</th><th>Qué muestra</th><th>Uso en el laboratorio</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Printers</span> (Impresoras)</td><td>Impresoras y grupos de la cuenta; al elegir una, sus detalles.</td><td>Ver si la Form 3+ está libre o imprimiendo.</td></tr>
+      <tr><td><span class="ui">Prints</span> (Impresiones)</td><td>Impresiones activas con capa en curso, aviso de resina baja y hora estimada de fin; historial de trabajos.</td><td>Seguir un trabajo largo; consultar y descargar el historial.</td></tr>
+      <tr><td><span class="ui">Timeline</span> (Línea de tiempo)</td><td>Trabajos en curso y próximos por impresora, con su hora de fin; impresoras libres.</td><td>Planificar el turno y la retirada de piezas.</td></tr>
+      <tr><td><span class="ui">Materials</span> (Materiales)</td><td>Tipos de resina usados, número de impresiones y resina consumida; cartuchos y tanques por material.</td><td>Poner a cada tanque y cartucho su identificador interno; borrar los inactivos.</td></tr>
+      <tr><td><span class="ui">Statistics</span> (Estadísticas)</td><td>Estadísticas del historial de impresión, éxito y uso de las impresoras.</td><td>Revisión mensual del consumo (<a href="#s18-9">sección 18.9</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig-row">
+    <figure class="fig" data-img="sw-dash-linea-tiempo-form3plus"></figure>
+    <figure class="fig" data-img="sw-dash-lista-impresiones"></figure>
+  </div>
+  <figure class="fig" data-img="sw-dash-materiales"></figure>
+  <p>Los estados que muestra Dashboard son: <span class="ui">Idle</span> (en reposo, sin trabajo), <span class="ui">Preparing to Print</span> (trabajo confirmado, precalentando), <span class="ui">Printing</span> (imprimiendo) y <span class="ui">Offline</span> (registrada pero sin conexión a internet).</p>
+  <p>En <span class="ui">Materials</span>, cada consumible tiene por defecto el número de formulación de la resina como nombre. Para renombrarlo: <span class="ui">Materials</span> › material › consumible › clic en el apodo › escriba el nombre › <span class="ui">Save</span>. Los consumibles insertados en una impresora llevan el icono de una impresora. Para borrar uno inactivo: consumible › <span class="ui">Settings</span> › <span class="ui">Delete</span> › <span class="ui">OK</span>; si se vuelve a insertar en una impresora registrada, reaparece.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Tracking-Print-Progress-with-Dashboard/">Formlabs — Tracking print progress with Dashboard</a>; <a href="https://formlabs.com/support/Managing-Materials-with-Dashboard/">Formlabs — Managing materials with Dashboard</a>; <a href="https://formlabs.com/support/Troubleshooting-a-Dashboard-connection/">Formlabs — Troubleshooting a Dashboard connection</a>; <a href="https://formlabs.com/software/dashboard/">Formlabs — Dashboard</a> (consultados 2026-12-14).</p>
+
+  <div class="proc" id="proc-configurar-avisos-dashboard" data-t="Configurar los avisos de Dashboard">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Recibir por correo o SMS los avisos de inicio, fin, error o pausa de las impresiones.</dd>
+      <dt>Cuándo</dt><dd>Al registrar la impresora y cuando cambie el personal responsable.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Computadora con navegador; cuenta de Formlabs.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora registrada en Dashboard (<a href="#proc-registrar-dashboard">procedimiento</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra la cuenta.</strong> Inicie sesión, pulse el icono de cuenta (arriba a la derecha) y elija <span class="ui">My Account</span> (Mi cuenta).</p></li>
+      <li><p><strong>Abra los avisos.</strong> Pulse <span class="ui">Notifications</span> (Notificaciones).</p></li>
+      <li><p><strong>Elija el canal.</strong> Active <span class="ui">Email</span> (correo) o <span class="ui">SMS</span>, y las impresoras, equipos y eventos de los que quiere recibir aviso.</p></li>
+      <li><p><strong>Elija los eventos.</strong> <span class="ui">Print Started</span>, <span class="ui">Print Finished</span>, <span class="ui">Print Error</span>, <span class="ui">Print Aborted</span>, <span class="ui">Print Interruption</span> y <span class="ui">Resin Low</span> (menos de 250 mL estimados en el cartucho).</p></li>
+      <li><p><strong>Revise el destino.</strong> Los avisos se envían al correo y al teléfono de notificación de la cuenta, que pueden ser distintos del correo de inicio de sesión. Si solo le interesan sus trabajos, marque <span class="ui">Only My Prints</span> (Solo mis impresiones).</p></li>
+      <li><p><strong>Active el informe mensual si lo necesita.</strong> <span class="ui">Receive monthly printing reports</span> envía un resumen mensual del consumo de resina y de la tasa de éxito.</p></li>
+    </ol>
+    <div class="verify"><p>Al confirmar la siguiente impresión llega el aviso <span class="ui">Print Started</span> al destino configurado.</p></div>
+    <div class="stop"><p>Dashboard limita a siete los avisos de error por impresión. Los avisos no sustituyen la supervisión presencial de la <a href="#cl-durante-impresion">lista «Durante la impresión»</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Setting-up-Dashboard-notifications/">Formlabs — Setting up Dashboard notifications</a> (consultado 2026-12-14).</p>
+  </div>
+
+  <h3>Impresión remota y colas de grupo</h3>
+  <p>Con <span class="ui">Settings › Connectivity › Remote Printing</span> (Impresión remota) activado, PreForm y la impresora dejan de comunicarse directamente y se comunican a través de Dashboard; un trabajo enviado con <span class="ui">Print Now</span> a una impresora en estado <span class="ui">Ready to Print</span> empieza solo. Dashboard también ofrece colas compartidas de grupo (<em>Group Queue</em>) que asignan trabajos a impresoras automáticamente.</p>
+  <div class="callout acp" data-t="Impresión remota">
+    <p>No active la impresión remota ni las colas de grupo sin la autorización de TI y ciberseguridad y del responsable del laboratorio. Con ellas, un trabajo puede empezar sin nadie junto a la impresora; vea la política de inicio en la <a href="#s19-5">sección 19.5</a>.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Starting-a-remote-print/">Formlabs — Priming a printer and starting a remote print (SLA)</a>; <a href="https://formlabs.com/software/dashboard/">Formlabs — Dashboard</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s32-10">
+  <h2>32.10 Actualización de firmware</h2>
+  <p>El firmware es el programa interno de la impresora. Formlabs publica versiones para corregir errores y mejorar funciones, y recomienda revisar las notas de cada versión de firmware y de PreForm (manual §6.5.1).</p>
+  <h3>Versión vigente e historial reciente (Form 3/Form 3+)</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Versiones de firmware de la Form 3/Form 3+ publicadas desde 2025</caption>
+    <thead><tr><th>Versión</th><th>Fecha</th><th>Cambios publicados</th></tr></thead>
+    <tbody>
+      <tr><td>2.5.6 (vigente)</td><td>24 de marzo de 2026</td><td>Corrige la desaparición de licencias de Open Material Mode activas.</td></tr>
+      <tr><td>2.5.5</td><td>13 de noviembre de 2025</td><td>Corrige materiales que faltaban en la pantalla <span class="ui">Reprogram Tank</span> y fallos de la impresión remota y de las colas de grupo.</td></tr>
+      <tr><td>2.5.4</td><td>2 de septiembre de 2025</td><td>Corrige que el soporte de Formlabs no pudiera conectarse a las impresoras instaladas.</td></tr>
+      <tr><td>2.5.3</td><td>12 de junio de 2025</td><td>Código QR en todas las pantallas de error con su documentación; corrige impresiones duplicadas de las colas de grupo.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Todas estas versiones son «compatibles con PreForm 3.33.0 y posteriores». El archivo de firmware tiene extensión <code>.formware2</code> y se descarga desde la página de notas de versión. Las versiones anteriores están en los archivos históricos de Formlabs (2024, 2022–2023 y 2014–2021).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Firmware-Release-Notes/">Formlabs — Firmware downloads and release notes</a>; <a href="https://formlabs.com/support/Legacy-firmware-archive-2025/">Formlabs — Legacy firmware archive 2025</a> (consultados 2026-12-14).</p>
+
+  <div class="callout verificar" data-t="Frecuencia: dos indicaciones oficiales">
+    <p>El manual de la Form 3+ indica actualizar el firmware «cuando PreForm indica que hay una nueva versión» (manual §6.5). El calendario web de mantenimiento añade una comprobación <strong>mensual</strong> de la versión del firmware desde PreForm y siempre que la impresora se comporte de forma inesperada. Este manual aplica ambas (ver <a href="#cap-26">capítulo 26</a>).</p>
+  </div>
+
+  <h3>Consultar la versión instalada</h3>
+  <p>En la pantalla: <span class="ui">Settings › System › Firmware Update</span> (Ajustes › Sistema › Actualización de firmware). Desde PreForm: <span class="ui">Edit Job Setup</span> › impresora › <span class="ui">Firmware Update</span>.</p>
+  <figure class="fig" data-img="lab-sw-firmware-version"></figure>
+
+  <div class="callout acp" data-t="Antes de actualizar">
+    <ul>
+      <li>Actualice entre trabajos, nunca durante una impresión ni a mitad de un lote de piezas que deban salir iguales (<a href="#s15-9">sección 15.9</a>).</li>
+      <li>Actualice antes PreForm: la versión de firmware exige una versión mínima de PreForm.</li>
+      <li>Anote la versión anterior y la nueva en el historial del equipo (<a href="#proc-registrar-mantenimiento">procedimiento del capítulo 38</a>).</li>
+      <li>Use el SAI y una conexión estable; si la red es inestable, use USB.</li>
+      <li>Después, haga una impresión de verificación (<a href="#proc-impresion-prueba">impresión de prueba</a>).</li>
+    </ul>
+  </div>
+
+  <div class="proc" id="proc-actualizar-firmware-pantalla" data-t="Instalar una actualización ofrecida en la pantalla">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Instalar una versión nueva cuando la impresora, conectada a internet, la ofrece.</dd>
+      <dt>Cuándo</dt><dd>Al aparecer el aviso de nueva versión, entre trabajos.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Ninguna.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora conectada a internet (autorizada) y sin imprimir; PreForm de las computadoras del laboratorio actualizado.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Lea el aviso.</strong> Con conexión a internet, la impresora muestra un aviso cuando se publica una versión nueva.</p></li>
+      <li><p><strong>Inicie la instalación.</strong> Acepte el aviso y toque <span class="ui">Install</span> (Instalar) en la pantalla <span class="ui">Firmware Update</span>.</p><figure class="fig" data-img="sw-f3-actualizar-firmware"></figure></li>
+      <li><p><strong>Espere sin intervenir.</strong> No desconecte la alimentación ni la red durante la instalación.</p></li>
+      <li><p><strong>Reinicie.</strong> Confirme el reinicio en la pantalla o espere 30 segundos al reinicio automático.</p></li>
+    </ol>
+    <div class="verify"><p>En <span class="ui">Settings › System › Firmware Update</span> aparece la versión nueva y la impresora completa la inicialización.</p></div>
+    <div class="stop"><p>Si la pantalla se congela durante o después de la actualización, aplique el <a href="#proc-reinicio-autorizado">reinicio autorizado</a>. Si la actualización falla de nuevo, suba los registros de diagnóstico y consulte a soporte (<a href="#s32-12">sección 32.12</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA)</a> (consultado 2026-12-14).</p>
+  </div>
+
+  <div class="proc" id="proc-actualizar-firmware-preform" data-t="Actualizar el firmware desde PreForm (USB, Ethernet o Wi-Fi)">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Instalar el firmware más reciente desde una computadora con PreForm, con o sin internet en la impresora.</dd>
+      <dt>Cuándo</dt><dd>Comprobación mensual, aviso de PreForm o comportamiento inesperado de la impresora.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Computadora con la última versión de PreForm y acceso a internet; cable USB si no hay red autorizada.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora sin imprimir; trabajos innecesarios borrados de la cola para liberar memoria.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra PreForm.</strong> Use la última versión.</p></li>
+      <li><p><strong>Conecte la impresora.</strong> Por USB, Ethernet o Wi-Fi.</p></li>
+      <li><p><strong>Abra la configuración del trabajo.</strong> Pulse <span class="ui">Edit Job Setup</span> (Editar configuración del trabajo) y seleccione la impresora.</p></li>
+      <li><p><strong>Abra la actualización.</strong> Pulse <span class="ui">Firmware Update</span> (Actualización de firmware) en el panel <span class="ui">Job Setup</span>.</p></li>
+      <li><p><strong>Descargue y suba el firmware.</strong> Pulse <span class="ui">Update</span> (Actualizar) y siga las instrucciones de PreForm para descargar el archivo y subirlo a la impresora.</p></li>
+      <li><p><strong>Continúe en la impresora.</strong> Toque <span class="ui">Continue</span> (Continuar) en la pantalla. Si no aparece, vaya a <span class="ui">Settings › System › Firmware Update</span>.</p></li>
+      <li><p><strong>Reinicie.</strong> Confirme el reinicio o espere 30 segundos al reinicio automático.</p></li>
+      <li><p><strong>Revise la cola.</strong> Si un trabajo enviado antes de la actualización no imprime, bórrelo, actualice PreForm y vuelva a enviarlo.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla muestra la versión nueva y PreForm vuelve a encontrar la impresora.</p></div>
+    <div class="stop"><p>Si la impresora indica que no hay espacio, borre trabajos de la cola (o todos en <span class="ui">Settings › System › Printer Details › Storage</span>) y repita. Si aparece <span class="ui">decryption failed</span> (fallo de descifrado), use el procedimiento siguiente.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA)</a>; <a href="https://formlabs.com/support/PreForm-Software-Issues/">Formlabs — PreForm software issues (apartado «Firmware compatibility»)</a>; <a href="https://formlabs.com/support/Schedule-of-maintenance-Form-3/">Formlabs — Schedule of maintenance (Form 3 generation)</a> (consultados 2026-12-14).</p>
+  </div>
+
+  <div class="proc" id="proc-actualizar-firmware-archivo" data-t="Actualizar el firmware con un archivo descargado">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Instalar una versión concreta de firmware cuando la actualización automática no termina, aparece «decryption failed» o se necesita volver a una versión anterior compatible.</dd>
+      <dt>Cuándo</dt><dd>En esos casos, por indicación del soporte de Formlabs o cuando la computadora de PreForm no tiene internet (Formlabs indica que entonces el firmware debe guardarse en un disco local y seleccionarse en PreForm).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Computadora con PreForm; archivo <code>.formware2</code> descargado de la página oficial de notas de versión.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Versión de PreForm comprobada en <span class="ui">Help › About PreForm</span> (Ayuda › Acerca de PreForm): el firmware elegido debe ser compatible con el modelo de impresora y con esa versión de PreForm.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Descargue el archivo.</strong> Desde la página oficial de notas de versión del firmware; guárdelo donde pueda encontrarlo.</p></li>
+      <li><p><strong>Conecte la impresora.</strong> Por USB, Ethernet o Wi-Fi.</p></li>
+      <li><p><strong>Abra la actualización.</strong> En PreForm, <span class="ui">Edit Job Setup</span> › impresora › <span class="ui">Firmware Update</span>.</p></li>
+      <li><p><strong>Elija el archivo.</strong> Pulse <span class="ui">Upload File</span> (Subir archivo), seleccione el archivo y pulse <span class="ui">Open</span> (Abrir).</p></li>
+      <li><p><strong>Suba el archivo.</strong> Pulse <span class="ui">Update</span>.</p></li>
+      <li><p><strong>Termine en la impresora.</strong> Toque <span class="ui">Continue</span> (o use <span class="ui">Settings › System › Firmware Update</span>) y confirme el reinicio o espere 30 segundos.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla muestra la versión instalada y la impresora inicializa con normalidad.</p></div>
+    <div class="stop"><p>No use archivos de firmware que no procedan de la página oficial de Formlabs ni de otro modelo de impresora.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA), apartados «Reverting back to an older firmware» y «Manual firmware update»</a>; <a href="https://formlabs.com/support/Firmware-Release-Notes/">Formlabs — Firmware release notes</a> (consultados 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s32-11">
+  <h2>32.11 Problemas de conectividad</h2>
+  <p>Mientras se resuelve un problema de red, envíe los trabajos por USB. Los errores de la impresora que no son de red están en el <a href="#s27-6">capítulo 27</a>.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Síntomas de conexión, causas y acciones</caption>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Qué hacer</th><th>Nivel</th></tr></thead>
+    <tbody>
+      <tr><td>PreForm no muestra la impresora o falta el icono naranja de imprimir.</td><td>No están en la misma red local; varias instancias de PreForm abiertas; el sistema operativo no dio a PreForm acceso a la red local.</td><td>Cierre las otras instancias de PreForm, guarde y reinicie el programa; vuelva a conectar la impresora; agréguela por IP (<a href="#proc-seleccionar-form3plus">cap. 15</a>); permisos de red local en la <a href="#s15-11">sección 15.11</a>; pruebe por USB.</td><td><span class="tag nivel-op">Operador</span>; permisos: TI</td></tr>
+      <tr><td><span class="ui">Invalid network key</span></td><td>Contraseña de la red mal introducida.</td><td>Vuelva a escribirla; compruebe con TI que la red permite la conexión de la impresora.</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td><span class="ui">Connection failed</span></td><td>La impresora no pudo configurar la conexión inalámbrica.</td><td>Consulte con TI que la red esté configurada para admitir la impresora.</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td><span class="ui">Upload Failed</span> o <span class="ui">Calibration step failed</span> al enviar.</td><td>Problema de conexión durante la subida.</td><td>No reenvíe el mismo archivo una y otra vez; reinicie PreForm; si hay varias versiones de PreForm, deje solo la última; si envía por Wi-Fi, pruebe Ethernet o USB.</td><td><span class="tag nivel-op">Operador</span>; reinstalación: <span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Error 61: la impresora no puede leer el archivo.</td><td>Versiones de PreForm y firmware incompatibles, o archivo dañado por una subida inalámbrica deficiente.</td><td>Actualice firmware y PreForm; gire o desplace el modelo y regenere soportes para crear un archivo nuevo; envíelo por USB si es posible; si se repite, registros de diagnóstico.</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Un trabajo en cola no imprime tras actualizar el firmware.</td><td>Archivo preparado con una versión anterior.</td><td>Bórrelo de la cola, actualice PreForm y vuelva a enviarlo.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Dashboard muestra <span class="ui">Offline</span> o no registra las impresiones.</td><td>Impresora solo en red local, sin internet; <span class="ui">Dashboard Logging</span> desactivado; impresora no registrada; cortafuegos; incidencia de Formlabs.</td><td>Compruebe registro y <span class="ui">Dashboard Logging</span>; pida a TI permitir *.formlabs.com en el puerto 443 (<a href="#s32-6">32.6</a>); consulte <a href="https://status.formlabs.com/">status.formlabs.com</a>; espere hasta 15 minutos a que se actualice el estado.</td><td><span class="tag nivel-tec">Técnico capacitado</span>, con TI</td></tr>
+      <tr><td>La actualización de firmware no termina o la pantalla se congela.</td><td>Interrupción, falta de memoria o fallo de descifrado.</td><td>Reinicio autorizado; liberar memoria; actualización con archivo (<a href="#s32-10">32.10</a>).</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+    </tbody>
+  </table></div>
+  <p>Si una impresión en curso no aparece en Dashboard, Formlabs indica que solo se mostrará si se reinicia una vez que la impresora esté en línea. En el laboratorio, no cancele una impresión correcta solo para verla en Dashboard.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §7.4.1</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages (Wi-Fi errors, Error 61)</a>; <a href="https://formlabs.com/support/PreForm-Software-Issues/">Formlabs — PreForm software issues</a>; <a href="https://formlabs.com/support/Sending-a-print-job-from-PreForm-to-a-printer/">Formlabs — Sending a print job</a>; <a href="https://formlabs.com/support/Troubleshooting-a-Dashboard-connection/">Formlabs — Troubleshooting a Dashboard connection</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA)</a> (consultados 2026-12-14).</p>
+  <div class="callout verificar" data-t="Bonjour en los artículos de errores">
+    <p>El artículo de mensajes de error de la Form 3 todavía indica instalar Bonjour en Windows para conectar por red. Las notas de PreForm 3.58.1 eliminaron esa dependencia (<a href="#s15-3">sección 15.3</a>). Con PreForm 3.58.1 o posterior, no instale Bonjour solo para resolver un problema de conexión.</p>
+  </div>
+</section>
+
+<section class="sec" id="s32-12">
+  <h2>32.12 Reinicio autorizado y datos de diagnóstico</h2>
+  <div class="proc" id="proc-reinicio-autorizado" data-t="Reiniciar la impresora (ciclo de alimentación)">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Recuperar una impresora con la pantalla congelada, en especial durante o después de una actualización de firmware.</dd>
+      <dt>Cuándo</dt><dd>Cuando la pantalla no responde y la impresora <strong>no</strong> está imprimiendo, o cuando Formlabs lo indica para un error concreto.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Ninguna.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Confirmar que no hay impresión en curso. Anotar el mensaje o el estado de la pantalla (foto).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Desconecte la impresora.</strong> Retire el cable de alimentación.</p></li>
+      <li><p><strong>Espere.</strong> Al menos 30 segundos, para un ciclo de alimentación completo.</p></li>
+      <li><p><strong>Vuelva a conectar.</strong> Conecte el cable de alimentación; la impresora arranca sola.</p></li>
+    </ol>
+    <div class="verify"><p>La impresora completa la inicialización y la pantalla responde.</p></div>
+    <div class="stop"><p>Una interrupción de la alimentación durante una impresión no se puede reanudar (<span class="ui">Reset While Printing</span>). Si el problema vuelve, no repita los reinicios: suba los registros de diagnóstico y contacte con soporte.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA), apartado «Touchscreen freezes»</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §5.4.5</a> (consultados 2026-12-14).</p>
+  </div>
+
+  <h3>Registros de diagnóstico</h3>
+  <p>La Form 3+ guarda registros de diagnóstico que aceleran la investigación del soporte (manual §7.1). Si la impresora tiene internet y <span class="ui">Dashboard Logging</span> está activado, los sube automáticamente de forma periódica. Para subirlos o descargarlos a mano, use el procedimiento ya documentado: <a href="#proc-subir-registros-diagnostico">Subir o descargar los registros de diagnóstico</a> (capítulo 27). PreForm guarda además su propio registro: <span class="ui">Help › Open Log Directory</span> (Ayuda › Abrir carpeta de registros), archivo <code>log.txt</code>. Los datos que pide el soporte están en la <a href="#cl-datos-soporte">lista del capítulo 27</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Downloading-and-sending-diagnostic-logs/">Formlabs — Downloading and sending diagnostic logs</a>; <a href="https://formlabs.com/support/PreForm-Software-Issues/">Formlabs — PreForm software issues</a> (consultados 2026-12-14).</p>
+
+  <div class="proc" id="proc-activar-asistencia-remota" data-t="Activar la asistencia remota para el soporte de Formlabs">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Permitir que el soporte de Formlabs obtenga información o acceso a la impresora durante un diagnóstico.</dd>
+      <dt>Cuándo</dt><dd>Solo cuando el soporte de Formlabs lo pida en un caso abierto y con la autorización de TI y ciberseguridad.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Número de caso del soporte.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Impresora conectada a internet en la red autorizada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra el sistema.</strong> Toque el icono de engranaje (<span class="ui">Settings</span>) y luego <span class="ui">System</span> (Sistema).</p></li>
+      <li><p><strong>Active la asistencia.</strong> Toque <span class="ui">Remote Assistance</span> (Asistencia remota): el interruptor se vuelve azul.</p></li>
+      <li><p><strong>Active el registro si se lo piden.</strong> En <span class="ui">Settings › Connectivity</span>, active <span class="ui">Dashboard Logging</span>.</p></li>
+      <li><p><strong>Anote la activación.</strong> Fecha, hora, número de caso y quién lo autorizó.</p></li>
+    </ol>
+    <div class="verify"><p>Los interruptores de <span class="ui">Remote Assistance</span> y, si se pidió, de <span class="ui">Dashboard Logging</span> están en azul y el soporte confirma el acceso.</p></div>
+    <div class="stop"><p>Al cerrar el caso, desactive <span class="ui">Remote Assistance</span> y anótelo <span class="tag acp">Recomendación del laboratorio</span>. No la active a petición de nadie que no sea el soporte de Formlabs o su distribuidor autorizado en un caso abierto.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages, apartado «Enabling Remote Assistance for troubleshooting»</a> (consultado 2026-12-14). El firmware 2.5.4 corrigió un fallo que impedía al soporte conectarse a las impresoras instaladas.</p>
+  </div>
+
+  <h3>Restablecimiento de fábrica</h3>
+  <p>El restablecimiento de fábrica borra la información de diagnóstico, los ajustes personalizados, los trabajos subidos y las <strong>conexiones de red</strong> (manual §7.2): después hay que volver a configurar la red y, si se usa, el registro en Dashboard. No lo haga justo antes de contactar con el soporte. El procedimiento está en el <a href="#proc-restablecimiento-fabrica">capítulo 27</a>.</p>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §7.2</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s32-13">
+  <h2>32.13 Lista de verificación de conectividad</h2>
+  <ul class="checklist" id="cl-conectividad" data-t="Conectividad, firmware y Dashboard">
+    <li>Autorización escrita de TI y ciberseguridad archivada para cada conexión a red, cuenta de Dashboard, impresión remota o asistencia remota.</li>
+    <li>Modo de conexión en uso anotado (USB, red local o red con internet).</li>
+    <li>PreForm de cada computadora en la última versión y firmware en la versión vigente compatible.</li>
+    <li>Comprobación mensual de las versiones de PreForm y del firmware registrada.</li>
+    <li>Programa de mejora de PreForm configurado según lo decidido con ciberseguridad; sin envío de archivos FORM.</li>
+    <li>Cuenta de Dashboard institucional con administradores designados; impresora registrada solo en ella.</li>
+    <li>Avisos de Dashboard dirigidos al personal responsable vigente.</li>
+    <li>Asistencia remota desactivada fuera de los casos de soporte abiertos.</li>
+    <li>Contraseñas, direcciones IP y nombres de red fuera del manual y de los registros.</li>
+  </ul>
+</section>

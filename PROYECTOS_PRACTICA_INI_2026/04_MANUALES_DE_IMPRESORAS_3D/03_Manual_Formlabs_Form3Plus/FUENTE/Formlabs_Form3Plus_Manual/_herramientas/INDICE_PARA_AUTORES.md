@@ -1,0 +1,725 @@
+# Índice para autores (generado). Anclas, procedimientos, listas e imágenes ya existentes
+
+Use estos identificadores para enlazar; no cree otros con el mismo id. Capítulos existentes y su contenido:
+
+## Cap. 1 — Introducción (`#cap-1`)
+- `#s1-1` 1.1 Propósito de este manual
+- `#s1-2` 1.2 Qué es la Form 3+
+- `#s1-3` 1.3 Para qué sirve en el laboratorio
+- `#s1-4` 1.4 Cómo funciona la impresión con resina
+- `#s1-5` 1.5 Qué es LFS: la estereolitografía de baja fuerza
+- `#s1-6` 1.6 LFS frente a SLA, MSLA, DLP y FDM
+- `#s1-7` 1.7 Cómo se construye una pieza capa por capa
+- `#s1-8` 1.8 Precisión dimensional y calidad superficial
+- `#s1-9` 1.9 Aplicaciones típicas en ingeniería
+- `#s1-10` 1.10 Limitaciones de la tecnología
+- `#s1-11` 1.11 Importancia del posprocesado
+- `#s1-12` 1.12 Importancia del mantenimiento
+
+## Cap. 2 — Especificaciones técnicas (`#cap-2`)
+- `#s2-1` 2.1 Cómo se verificaron estos datos
+- `#s2-2` 2.2 Ficha rápida
+- `#s2-3` 2.3 Dimensiones y espacio de instalación
+- `#s2-4` 2.4 Pesos
+- `#s2-5` 2.5 Sistema óptico: láser y Light Processing Unit
+- `#s2-6` 2.6 Resolución y alturas de capa
+- `#s2-7` 2.7 Sistema de desplazamiento y de separación de capas
+- `#s2-8` 2.8 Sistema de resina: cartucho, llenado y tanque
+- `#s2-9` 2.9 Temperatura y sistema de calentamiento
+- `#s2-10` 2.10 Interfaz, conectividad y sonido
+- `#s2-11` 2.11 Alimentación eléctrica
+- `#s2-12` 2.12 Sensores
+- `#s2-13` 2.13 Software y formatos de archivo
+- `#s2-14` 2.14 Materiales compatibles
+- `#s2-15` 2.15 Condiciones ambientales y ventilación
+- `#s2-16` 2.16 Normas y certificaciones
+- `#s2-17` 2.17 Comparación con otros modelos de Formlabs
+
+## Cap. 3 — Identificación de componentes (`#cap-3`)
+- `#s3-1` 3.1 Cómo usar este capítulo
+- `#s3-2` 3.2 Arquitectura general
+- `#s3-3` 3.3 Componentes exteriores
+- `#s3-4` 3.4 Panel posterior: puertos, alimentación y etiquetas
+- `#s3-5` 3.5 Plataforma de impresión y eje Z
+- `#s3-6` 3.6 Tanque de resina y soporte del tanque
+- `#s3-7` 3.7 Mezclador y control del nivel de resina
+- `#s3-8` 3.8 Dispensación y calentamiento
+- `#s3-9` 3.9 Sistema óptico y desplazamiento de la LPU
+- `#s3-10` 3.10 Cartucho de resina
+- `#s3-11` 3.11 Sensores e interbloqueos: qué hace el operador
+- `#s3-12` 3.12 Componentes reservados al servicio especializado
+- `#s3-13` 3.13 Fotografías del equipo del laboratorio
+
+## Cap. 4 — Seguridad y manipulación de resinas (`#cap-4`)
+- `#s4-1` 4.1 Cuadros visuales de seguridad
+- `#s4-2` 4.2 Niveles de intervención y responsabilidades
+- `#s4-3` 4.3 Fichas de datos de seguridad (FDS)
+- `#s4-4` 4.4 Riesgos de la resina líquida y de las piezas sin curar
+- `#s4-5` 4.5 Equipo de protección personal (EPP)
+- `#s4-6` 4.6 Ventilación, higiene, orden y contaminación cruzada
+- `#s4-7` 4.7 IPA y otros solventes
+- `#s4-8` 4.8 Seguridad óptica, eléctrica, térmica y mecánica
+- `#s4-9` 4.9 Derrames y exposición
+- `#s4-10` 4.10 Cuándo interviene Seguridad Ocupacional
+- `#s4-11` 4.11 Gestión de residuos
+- `#s4-12` 4.12 Lista de verificación diaria de seguridad
+  - lista `#cl-area-segura` 
+  - procedimiento `#proc-trasvasar-solvente` 
+  - procedimiento `#proc-derrame-resina` 
+  - procedimiento `#proc-derrame-solvente` 
+  - procedimiento `#proc-contacto-piel` 
+  - procedimiento `#proc-contacto-ojos` 
+  - procedimiento `#proc-resina-en-impresora` 
+  - procedimiento `#proc-almacenar-residuos` 
+  - lista `#cl-seguridad-diaria` 
+
+## Cap. 7 — Cartuchos de resina (`#cap-7`)
+- `#s7-1` 7.1 Qué es el cartucho y cómo dispensa la resina
+- `#s7-2` 7.2 Identificación, compatibilidad, lote y vencimiento
+- `#s7-3` 7.3 Almacenamiento y agitado
+- `#s7-4` 7.4 Instalación del cartucho
+- `#s7-5` 7.5 Retirada del cartucho
+- `#s7-6` 7.6 Mantenimiento del cartucho
+- `#s7-7` 7.7 Problemas del cartucho y soluciones
+- `#s7-8` 7.8 Lo que nunca debe hacerse con un cartucho
+  - lista `#cl-almacenar-cartucho` 
+  - procedimiento `#proc-instalar-cartucho` 
+  - procedimiento `#proc-retirar-cartucho` 
+  - procedimiento `#proc-limpiar-chip-cartucho` 
+  - procedimiento `#proc-desbloquear-valvula` 
+
+## Cap. 8 — Tanque de resina (`#cap-8`)
+- `#s8-1` 8.1 Qué es el tanque de resina y cómo funciona
+- `#s8-2` 8.2 Versiones del tanque: V1, V2 y V2.1
+- `#s8-3` 8.3 Compatibilidad con resinas
+- `#s8-4` 8.4 Identificación, programación y seguimiento de la vida
+- `#s8-5` 8.5 Manipulación segura y almacenamiento
+- `#s8-6` 8.6 Instalación del tanque
+- `#s8-7` 8.7 Retirada del tanque
+- `#s8-8` 8.8 Inspección del tanque
+- `#s8-9` 8.9 Tanque en buen estado frente a tanque deteriorado
+- `#s8-10` 8.10 Limpieza del tanque
+- `#s8-11` 8.11 Vida útil y sustitución del tanque
+- `#s8-12` 8.12 Problemas frecuentes relacionados con el tanque
+  - procedimiento `#proc-consultar-vida-tanque` 
+  - lista `#cl-almacenar-tanque` 
+  - procedimiento `#proc-instalar-tanque` 
+  - procedimiento `#proc-cebar-tanque` 
+  - procedimiento `#proc-retirar-tanque` 
+  - procedimiento `#proc-inspeccionar-tanque` 
+  - lista `#cl-tanque-antes-imprimir` 
+  - lista `#cl-decision-tanque` 
+  - procedimiento `#proc-limpiar-tanque-fallo` 
+  - procedimiento `#proc-malla-limpieza` 
+  - procedimiento `#proc-filtrar-resina` 
+  - procedimiento `#proc-limpiar-cara-inferior` 
+  - procedimiento `#proc-sustituir-tanque` 
+
+## Cap. 9 — Mezclador de resina (`#cap-9`)
+- `#s9-1` 9.1 Qué es el mezclador y para qué sirve
+- `#s9-2` 9.2 Instalación del mezclador
+- `#s9-3` 9.3 Retirada del mezclador
+- `#s9-4` 9.4 Inspección, limpieza y verificación del movimiento
+- `#s9-5` 9.5 Daños, desplazamiento, problemas y sustitución
+  - procedimiento `#proc-instalar-mezclador` 
+  - procedimiento `#proc-retirar-mezclador` 
+  - lista `#cl-inspeccion-mezclador` 
+  - procedimiento `#proc-calibrar-mezclador` 
+
+## Cap. 10 — Plataforma de impresión (`#cap-10`)
+- `#s10-1` 10.1 Qué es la plataforma de impresión
+- `#s10-2` 10.2 Plataformas compatibles con la Form 3+
+- `#s10-3` 10.3 Instalación y bloqueo de la plataforma
+- `#s10-4` 10.4 Retirada de la plataforma
+- `#s10-5` 10.5 Retirada de piezas: plataforma convencional frente a liberación rápida
+- `#s10-6` 10.6 Limpieza de la plataforma y control de residuos
+- `#s10-7` 10.7 Inspección, desgaste y superficie
+- `#s10-8` 10.8 Sustitución del asa y de la plataforma
+  - procedimiento `#proc-instalar-plataforma` 
+  - procedimiento `#proc-retirar-plataforma` 
+  - procedimiento `#proc-retirar-piezas-bp2` 
+  - procedimiento `#proc-limpiar-plataforma` 
+  - procedimiento `#proc-limpiar-bp2` 
+  - lista `#cl-inspeccion-plataforma` 
+  - procedimiento `#proc-lijar-plataforma` 
+  - procedimiento `#proc-sustituir-asa` 
+
+## Cap. 13 — Guía especial de Grey Resin (`#cap-13`)
+- `#s13-1` 13.1 Grey Resin en el laboratorio
+- `#s13-2` 13.2 Versiones de Grey Resin y cuál sirve para la Form 3+
+- `#s13-3` 13.3 Características y propiedades
+- `#s13-4` 13.4 Aplicaciones y limitaciones
+- `#s13-5` 13.5 Seguridad específica de Grey Resin
+- `#s13-6` 13.6 Preparación del cartucho, el tanque y la plataforma
+- `#s13-7` 13.7 Configuración en PreForm
+- `#s13-8` 13.8 Lavado
+- `#s13-9` 13.9 Secado y poscurado
+- `#s13-10` 13.10 Retirada de soportes y acabado
+- `#s13-11` 13.11 Almacenamiento, problemas frecuentes y desperdicio
+- `#s13-12` 13.12 Grey Resin frente a Grey Pro Resin
+- `#s13-13` 13.13 Ficha rápida imprimible de Grey Resin
+  - procedimiento `#proc-grey-identificar-version` 
+  - lista `#cl-grey-antes-imprimir` 
+  - procedimiento `#proc-grey-preparar-trabajo` 
+  - procedimiento `#proc-grey-lavar` 
+  - procedimiento `#proc-grey-poscurar` 
+  - lista `#cl-grey-pieza-terminada` 
+
+## Cap. 15 — Instalación y configuración de PreForm (`#cap-15`)
+- `#s15-1` 15.1 Qué es PreForm y qué papel cumple
+- `#s15-2` 15.2 Versión actual y requisitos del sistema
+- `#s15-3` 15.3 Descargar e instalar PreForm
+- `#s15-4` 15.4 Primer inicio de PreForm
+- `#s15-5` 15.5 Conectar y seleccionar la Form 3+
+- `#s15-6` 15.6 Material, versión de resina, altura de capa y ajuste de impresión
+- `#s15-7` 15.7 Volumen de impresión y unidades
+- `#s15-8` 15.8 Importar el primer modelo y preparar el proyecto
+- `#s15-9` 15.9 Actualizar PreForm y mantenerlo compatible con el firmware
+- `#s15-10` 15.10 Diferencias entre versiones y funciones que no aplican a la Form 3+
+- `#s15-11` 15.11 Problemas frecuentes de instalación y configuración
+  - procedimiento `#proc-instalar-preform` 
+  - procedimiento `#proc-seleccionar-form3plus` 
+  - procedimiento `#proc-configurar-job-setup` 
+  - lista `#cl-preform-configurado` 
+
+## Cap. 16 — Uso completo de PreForm (`#cap-16`)
+- `#s16-1` 16.1 Antes de empezar: cómo está organizada la ventana
+- `#s16-2` 16.2 El flujo completo en siete pasos
+- `#s16-3` 16.3 Importar, abrir y guardar
+- `#s16-4` 16.4 Manipular y organizar modelos
+- `#s16-5` 16.5 Orientación
+- `#s16-6` 16.6 Soportes
+- `#s16-7` 16.7 Revisión antes de enviar
+- `#s16-8` 16.8 One-Click Print (si está disponible)
+- `#s16-9` 16.9 Enviar el trabajo a la Form 3+
+- `#s16-10` 16.10 Errores frecuentes en PreForm y cómo evitarlos
+  - procedimiento `#proc-importar-modelo` 
+  - procedimiento `#proc-orientar-modelo` 
+  - procedimiento `#proc-generar-soportes` 
+  - procedimiento `#proc-editar-soportes` 
+  - procedimiento `#proc-revisar-capas` 
+  - lista `#cl-revision-preform` 
+  - procedimiento `#proc-enviar-trabajo` 
+  - procedimiento `#proc-iniciar-desde-pantalla` 
+
+## Cap. 17 — Diseño de piezas para impresión en resina (`#cap-17`)
+- `#s17-1` 17.1 Diseñar para la Form 3+: qué cambia
+- `#s17-2` 17.2 Valores mínimos verificados
+- `#s17-3` 17.3 Paredes, detalles y geometrías delgadas
+- `#s17-4` 17.4 Orificios, holguras, encajes y tolerancias
+- `#s17-5` 17.5 Voladizos, puentes, ángulos e islas
+- `#s17-6` 17.6 Piezas huecas, cavidades cerradas, drenaje y ventilación
+- `#s17-7` 17.7 Por qué una pieza hueca con resina líquida dentro puede agrietarse o fugar
+- `#s17-8` 17.8 Efecto ventosa y fuerzas de separación
+- `#s17-9` 17.9 Deformación, orientación, soportes y resistencia
+- `#s17-10` 17.10 Qué se hace en PreForm y qué requiere CAD
+- `#s17-11` 17.11 Lista de verificación de diseño
+  - procedimiento `#proc-probeta-diseno` 
+  - procedimiento `#proc-vaciar-modelo` 
+  - lista `#cl-diseno-resina` 
+
+## Cap. 20 — Retirada segura de piezas (`#cap-20`)
+- `#s20-1` 20.1 Antes de abrir: fin de la impresión
+- `#s20-2` 20.2 Preparación del puesto y herramientas autorizadas
+- `#s20-3` 20.3 Retirar la plataforma de la impresora
+- `#s20-4` 20.4 Transporte de la plataforma y control de goteos
+- `#s20-5` 20.5 ¿Lavar con la pieza en la plataforma o separarla antes?
+- `#s20-6` 20.6 Separar piezas de la plataforma estándar
+- `#s20-7` 20.7 Separar piezas de la Build Platform 2
+- `#s20-8` 20.8 Piezas pequeñas, grandes, delicadas y sin balsa
+- `#s20-9` 20.9 Cuidado de la plataforma y del tanque durante la retirada
+- `#s20-10` 20.10 Errores frecuentes y cómo evitarlos
+  - lista `#cl-antes-retirar-pieza` 
+  - procedimiento `#proc-retirar-plataforma-con-piezas` 
+  - procedimiento `#proc-retirar-pieza-plataforma` 
+  - procedimiento `#proc-retirar-pieza-bp2` 
+
+## Cap. 25 — Mantenimiento preventivo (`#cap-25`)
+- `#s25-1` 25.1 Limpieza exterior
+- `#s25-2` 25.2 Limpieza de la cubierta
+- `#s25-3` 25.3 Plataforma
+- `#s25-4` 25.4 Tanque
+- `#s25-5` 25.5 Mezclador
+- `#s25-6` 25.6 Cartucho
+- `#s25-7` 25.7 Ventana óptica
+- `#s25-8` 25.8 LPU
+- `#s25-9` 25.9 Eje Z y husillo
+- `#s25-10` 25.10 Rodillos y mecanismos
+- `#s25-11` 25.11 Sensores
+- `#s25-12` 25.12 Calentamiento
+- `#s25-13` 25.13 Form Wash
+- `#s25-14` 25.14 Form Cure
+- `#s25-15` 25.15 Mantenimiento eléctrico
+  - procedimiento `#proc-preparar-impresora-mantenimiento` 
+  - procedimiento `#proc-limpieza-exterior` 
+  - procedimiento `#proc-limpiar-cubierta` 
+  - procedimiento `#proc-limpiar-plataforma-mant` 
+  - procedimiento `#proc-inspeccionar-tanque-mant` 
+  - procedimiento `#proc-limpiar-pelicula-inferior` 
+  - procedimiento `#proc-filtrar-resina-mant` 
+  - procedimiento `#proc-reasentar-mezclador` 
+  - procedimiento `#proc-limpiar-chip-cartucho-mant` 
+  - procedimiento `#proc-mover-lpu-mantenimiento` 
+  - procedimiento `#proc-inspeccionar-ventana-optica` 
+  - procedimiento `#proc-limpiar-ventana-optica-seco` 
+  - procedimiento `#proc-limpiar-ventana-optica-humedo` 
+  - procedimiento `#proc-inspeccion-externa-lpu` 
+  - procedimiento `#proc-inspeccionar-husillos` 
+  - procedimiento `#proc-limpiar-lubricar-husillo-x` 
+  - procedimiento `#proc-limpiar-husillo-z` 
+  - procedimiento `#proc-inspeccionar-bandeja-goteo` 
+  - procedimiento `#proc-inspeccionar-portarrodillos` 
+  - procedimiento `#proc-limpiar-rieles-soporte-tanque` 
+  - procedimiento `#proc-limpiar-contactos-tanque` 
+  - procedimiento `#proc-recalibrar-sensor-nivel` 
+  - procedimiento `#proc-verificar-calentamiento` 
+  - procedimiento `#proc-medir-solvente-form-wash` 
+  - procedimiento `#proc-sustituir-solvente-form-wash` 
+  - procedimiento `#proc-limpiar-form-wash-exterior` 
+  - procedimiento `#proc-limpiar-form-cure` 
+  - procedimiento `#proc-inspeccion-electrica-visual` 
+
+## Cap. 26 — Calendario de mantenimiento (`#cap-26`)
+- `#s26-1` 26.1 Fuentes del calendario y cómo leerlo
+- `#s26-2` 26.2 Programa por frecuencia
+- `#s26-3` 26.3 Actividades semestrales y anuales del laboratorio
+- `#s26-4` 26.4 Calendario interactivo
+- `#s26-5` 26.5 Responsabilidades y registro
+  - lista `#cl-mantenimiento-mensual` 
+  - lista `#cl-mantenimiento-trimestral` 
+
+## Cap. 27 — Mantenimiento correctivo (`#cap-27`)
+- `#s27-1` 27.1 Cómo usar este capítulo
+- `#s27-2` 27.2 Problemas de resina y cartucho
+- `#s27-3` 27.3 Problemas del tanque
+- `#s27-4` 27.4 Problemas mecánicos
+- `#s27-5` 27.5 Problemas ópticos
+- `#s27-6` 27.6 Problemas eléctricos y de software
+- `#s27-7` 27.7 Form Wash y Form Cure
+- `#s27-8` 27.8 Matriz de escalamiento
+  - lista `#cl-seguridad-correctivo` 
+  - procedimiento `#proc-subir-registros-diagnostico` 
+  - procedimiento `#proc-restablecimiento-fabrica` 
+  - lista `#cl-datos-soporte` 
+
+## Cap. 28 — Problemas de calidad de impresión: biblioteca de defectos (`#cap-28`)
+- `#s28-1` 28.1 Cómo usar esta biblioteca
+- `#s28-2` 28.2 ¿Impresión, lavado o curado? Cómo diferenciar el origen
+- `#s28-3` 28.3 Método para diagnosticar un defecto
+- `#s28-4` 28.4 Galería de defectos
+- `#s28-5` 28.5 La pieza no se forma o se forma a medias
+- `#s28-6` 28.6 Capas separadas, agujeros, líneas y desplazamientos
+- `#s28-7` 28.7 Superficie, base y dimensiones
+- `#s28-8` 28.8 Defectos de diseño, soportes y orientación
+- `#s28-9` 28.9 Defectos de lavado
+- `#s28-10` 28.10 Defectos de curado
+- `#s28-11` 28.11 Prevención
+- `#s28-12` 28.12 Discrepancias y datos pendientes
+  - procedimiento `#proc-documentar-defecto` 
+  - lista `#cl-registro-defecto` 
+  - procedimiento `#proc-impresion-prueba` 
+  - lista `#cl-prevencion-defectos` 
+
+## Cap. 29 — Recuperación después de una impresión fallida (`#cap-29`)
+- `#s29-1` 29.1 Por qué no reimprimir sin limpiar
+- `#s29-2` 29.2 Detener la impresión de forma segura
+- `#s29-3` 29.3 Registrar el error
+- `#s29-4` 29.4 Retirar la plataforma y localizar las partes faltantes
+- `#s29-5` 29.5 Inspeccionar y limpiar el tanque
+- `#s29-6` 29.6 Filtrar la resina
+- `#s29-7` 29.7 Inspeccionar la película, el mezclador y la plataforma
+- `#s29-8` 29.8 Buscar la causa probable
+- `#s29-9` 29.9 Impresión de prueba y registro
+- `#s29-10` 29.10 Listas de verificación de recuperación
+  - procedimiento `#proc-detener-impresion-fallida` 
+  - lista `#cl-registro-fallo` 
+  - procedimiento `#proc-retirar-plataforma-fallo` 
+  - procedimiento `#proc-limpiar-tanque-tras-fallo` 
+  - procedimiento `#proc-imprimir-malla-limpieza` 
+  - lista `#cl-recuperacion-inmediata` 
+  - lista `#cl-antes-de-reimprimir` 
+
+## Cap. 30 — Diagnóstico interactivo (`#cap-30`)
+- `#s30-1` 30.1 Qué es el asistente de diagnóstico y qué no hace
+- `#s30-2` 30.2 Cómo usar el asistente
+- `#s30-3` 30.3 La regla de seguridad: todo árbol empieza por ella
+- `#s30-4` 30.4 Árboles disponibles
+- `#s30-5` 30.5 Ejemplo: el árbol de adhesión paso a paso
+- `#s30-6` 30.6 Cómo leer un resultado
+- `#s30-7` 30.7 Niveles de intervención y escalamiento
+- `#s30-8` 30.8 Limitaciones y datos pendientes
+  - procedimiento `#proc-usar-diagnostico` 
+  - procedimiento `#proc-detencion-segura` 
+  - lista `#cl-datos-soporte-diagnostico` 
+
+## Cap. 35 — Control de inventario de resinas, tanques y solventes (`#cap-35`)
+- `#s35-1` 35.1 Objetivo y alcance
+- `#s35-2` 35.2 Datos oficiales que condicionan el inventario
+- `#s35-3` 35.3 Control de cartuchos
+- `#s35-4` 35.4 Control de tanques
+- `#s35-5` 35.5 Control del solvente de lavado
+- `#s35-6` 35.6 Alertas locales y revisión mensual
+- `#s35-7` 35.7 Respaldo y continuidad de los registros
+  - procedimiento `#proc-registrar-cartucho` 
+  - procedimiento `#proc-registrar-tanque` 
+  - lista `#cl-inventario-mensual` 
+  - procedimiento `#proc-respaldo-inventario` 
+
+## Cap. 36 — Calculadora de costos de impresión (`#cap-36`)
+- `#s36-1` 36.1 Para qué sirve la estimación
+- `#s36-2` 36.2 Componentes del costo
+- `#s36-3` 36.3 Datos de entrada y precauciones
+- `#s36-4` 36.4 Uso de la calculadora
+- `#s36-5` 36.5 Limitaciones de la estimación
+  - procedimiento `#proc-estimar-costo` 
+
+## Cap. 37 — Observaciones y buenas prácticas (`#cap-37`)
+- `#s37-1` 37.1 Cómo usar este capítulo
+- `#s37-2` 37.2 Resina y cartucho
+- `#s37-3` 37.3 Tanque y película
+- `#s37-4` 37.4 Preparación en PreForm
+- `#s37-5` 37.5 Retirada, lavado y curado
+- `#s37-6` 37.6 Entorno, seguridad y residuos
+- `#s37-7` 37.7 Reglas del laboratorio para cada turno
+  - lista `#cl-inicio-turno` 
+  - lista `#cl-fin-turno` 
+
+## Cap. 38 — Registro e historial de mantenimiento (`#cap-38`)
+- `#s38-1` 38.1 Por qué llevar un historial
+- `#s38-2` 38.2 Campos del registro
+- `#s38-3` 38.3 Uso del registro interactivo
+- `#s38-4` 38.4 Exportar, importar e imprimir
+- `#s38-5` 38.5 Formato imprimible de registro
+  - procedimiento `#proc-registrar-mantenimiento` 
+  - procedimiento `#proc-respaldo-registro` 
+  - lista `#cl-cierre-registro` 
+
+# Imágenes registradas (id · modelo · descripción)
+
+## fotos_diagnostico.json
+- `diag-no-adherencia-plataforma-vacia` [oficial] Impresora SLA de Formlabs de generación anterior (no Form 3+) — No adherencia: la plataforma de impresión sale vacía al terminar el trabajo. Foto de Formlabs tomada en una im
+- `diag-no-adherencia-fragmento-tanque` [oficial] Impresora SLA de Formlabs de generación anterior (no Form 3+) — Restos de una pieza que no se adhirió, pegados en el fondo del tanque (flechas). Foto de Formlabs en un tanque
+- `diag-delaminacion` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Delaminación: pieza cilíndrica translúcida con una separación visible entre capas. Equipo de impresión no espe
+- `diag-silueta-base` [oficial] Impresora SLA de Formlabs de generación anterior (no Form 3+) — Silueta de la base (raft silhouetting): solo las primeras capas quedaron adheridas a la plataforma y el resto 
+- `diag-caracteristica-sin-desarrollar` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Característica sin desarrollar («volume explosion»): cráter de material faltante que se ensancha a medida que 
+- `diag-reventon-ventosa` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Reventón por efecto ventosa (cupping blowout): cuenco impreso en resina gris con una ruptura irregular en la p
+- `diag-agujeros-cortes` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Agujero o corte (pinhole): región de la pieza que no se formó, marcada con un óvalo rojo. Equipo no especifica
+- `diag-desplazamiento-capas-x` [oficial] Generación Form 3 — Desplazamiento de capas en el eje X: representación oficial (imagen renderizada) de un modelo cuyas capas se d
+- `diag-rashing` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Rashing: textura rugosa y granulada en una cara de una pieza negra que, por lo demás, se imprimió bien. Equipo
+- `diag-ragging` [oficial] Impresora SLA de Formlabs de generación anterior (no Form 3+) — Ragging: piezas grises con láminas finas de resina curada que cuelgan de los costados. La plataforma correspon
+- `diag-sobrecompresion-1` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Sobrecompresión: pieza de prueba numerada impresa directamente sobre la plataforma; las primeras capas quedan 
+- `diag-sobrecompresion-2` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Sobrecompresión vista de perfil: en la pieza de prueba numerada falta parte de las primeras capas (numeradas d
+- `diag-pie-elefante` [oficial] Form 4 (otra impresora SLA de Formlabs) — Rebaba de plataforma o «pie de elefante»: a la izquierda, material curado de más alrededor de la base; a la de
+- `diag-tanque-pulido` [oficial] Generación Form 3 — Marcas de pulido en la película inferior de un tanque de la Form 3: zona más transparente por el roce entre la
+- `diag-tanque-acoplamiento-optico` [oficial] Generación Form 3 — Resina atrapada entre las dos películas de un tanque de la Form 3 (acoplamiento óptico): mancha transparente c
+- `diag-tanque-perforacion-superior` [oficial] Generación Form 3 — Perforación de un tanque de la Form 3 vista desde arriba, con ampliación del orificio y burbujas alrededor.
+- `diag-tanque-perforacion-inferior` [oficial] Generación Form 3 — La misma perforación de un tanque de la Form 3 vista desde abajo; atraviesa las dos películas y supone riesgo 
+- `diag-tanque-cinta-vhb` [oficial] Generación Form 3 (tanque LFS; el artículo cubre Form 3, Form 3+, Form 3B, Form 3B+, Form 3L y Form 3BL) — Tiras de cinta VHB desprendidas del marco flotando dentro de un tanque de tecnología LFS (círculos rojos). For
+- `diag-ventana-optica-iluminada` [oficial] Generación Form 3 — Inspección de la ventana óptica de una Form 3: con la LPU en el centro de la cavidad, el operador ilumina el v
+- `diag-prueba-vista-lateral` [oficial] Impresora SLA de Formlabs de generación anterior (no Form 3+) — Encuadre que pide Formlabs para fotografiar la impresión de prueba: vista lateral de soportes y bases sobre la
+- `diag-prueba-fallos-detalle` [oficial] Impresora SLA de Formlabs (modelo no especificado) — Primer plano de un fallo en la impresión de prueba de Formlabs: varias puntas de soporte quedaron separadas de
+- `diag-msg-cartridge-low` [oficial] Generación Form 3 — Pantalla «CARTRIDGE LOW» de la generación Form 3, con los botones Abort y Continue.
+- `diag-msg-dispense-error` [oficial] Generación Form 3 — Pantalla «DISPENSE ERROR» de la generación Form 3, con los botones Abort, Continue y Retry.
+- `diag-msg-cartridge-error` [oficial] Generación Form 3 — Pantalla «CARTRIDGE ERROR» con código QR, compartida por las generaciones Form 3 y Form 3L.
+- `diag-msg-cartridge-incompatible` [oficial] Generación Form 3 — Pantalla «CARTRIDGE INCOMPATIBLE» con código QR, compartida por las generaciones Form 3 y Form 3L.
+- `diag-msg-overfill` [oficial] Generación Form 3 — Pantalla «RESIN TANK OVERFILLED» de la generación Form 3, con los botones Abort, Ignore y Retry.
+- `diag-chip-cartucho` [oficial] Generación Form 3 — Chip de identificación (EEPROM) en la parte inferior del cartucho de resina, junto a la válvula de mordida (cí
+- `diag-chip-tanque` [oficial] Generación Form 3 — Chip de identificación (EEPROM) en el marco de un tanque de resina de la Form 3 (círculo azul).
+- `diag-msg-motors-jammed` [oficial] Generación Form 3 — Pantalla «MOTORS JAMMED» de la generación Form 3, con los botones Abort y Retry.
+- `diag-msg-heater-error` [oficial] Generación Form 3 — Pantalla «HEATER ERROR» de la generación Form 3: el calentador no logró subir la resina a 30 °C.
+- `diag-msg-resin-sensor-error` [oficial] Generación Form 3 — Pantalla «RESIN LEVEL SENSOR ERROR» de la generación Form 3, con los botones Abort y Retry.
+- `diag-msg-printer-tilted` [oficial] Generación Form 3 — Pantalla «PRINTER TILTED» de la generación Form 3, con los botones Abort y Adjust.
+- `diag-boton-reset` [oficial] Generación Form 3 (la foto muestra una Form 3) — Parte trasera de una Form 3: puertos Ethernet y USB, etiqueta con el nombre de serie y, en el círculo azul, el
+- `diag-msg-init-error` [oficial] Generación Form 3 — Pantalla «ERROR — An unknown error was detected during printer initialization.» de la generación Form 3, con l
+- `diag-msg-tank-lifetime` [oficial] Generación Form 3 — Pantalla «TANK LIFETIME» de la generación Form 3: vida consumida (7 %), días con resina (5/75) y horas impresa
+- `diag-sensor-plataforma` [oficial] Generación Form 3 — Émbolo de detección de la plataforma en el soporte de la plataforma de una impresora de la generación Form 3 (
+- `diag-ilus-impresion-incompleta` [ilustracion] Genérico (SLA invertida) — Ilustración propia: pieza que termina en un corte recto porque la impresión se detuvo (pausa, corte de energía
+- `diag-ilus-soportes-desprendidos` [ilustracion] Genérico (SLA invertida) — Ilustración propia: soportes que quedan en la plataforma con las puntas rotas mientras la pieza cae al tanque.
+- `diag-ilus-soportes-insuficientes` [ilustracion] Genérico (vista de PreForm) — Ilustración propia: voladizo sin soportes (zona que PreForm sombrea en rojo) que se deforma durante la impresi
+- `diag-ilus-islas` [ilustracion] Genérico (vista de PreForm) — Ilustración propia: mínimo local del modelo sin soporte que se imprime como una «isla» desconectada.
+- `diag-ilus-linea-pausa` [ilustracion] Genérico — Ilustración propia: línea horizontal (posible separación de capas) a la altura en que la impresión estuvo en p
+- `diag-ilus-deformacion` [ilustracion] Genérico — Ilustración propia: pared delgada, voladizo largo e hilo esbelto que se deforman; con los valores de referenci
+- `diag-ilus-warping` [ilustracion] Genérico — Ilustración propia: placa impresa paralela a la plataforma que se alabea frente a la misma placa inclinada cer
+- `diag-ilus-bordes` [ilustracion] Genérico — Ilustración propia: cara poco inclinada con soportes muy separados cuyos extremos se curvan («bat-winging»).
+- `diag-ilus-grietas` [ilustracion] Genérico — Ilustración propia: pieza con grietas y una separación a lo largo de una capa; lista de momentos en que convie
+- `diag-ilus-cavidad-cerrada` [ilustracion] Genérico — Ilustración propia: esfera hueca sin drenaje (aire y resina atrapados, succión) frente a la misma esfera con o
+- `diag-ilus-resina-atrapada` [ilustracion] Genérico — Ilustración propia: canal interno con resina o solvente sin drenar y jeringa con solvente limpio para enjuagar
+- `diag-ilus-superficie-rugosa` [ilustracion] Genérico — Ilustración propia: comparación esquemática de una superficie correcta y una superficie rugosa o granulada.
+- `diag-ilus-marcas-soportes` [ilustracion] Genérico — Ilustración propia: marcas de los puntos de contacto en la cara orientada hacia los soportes.
+- `diag-ilus-perdida-detalle` [ilustracion] Genérico — Ilustración propia: relieve, grabado, holgura y orificio mínimos de referencia según la guía de diseño de Form
+- `diag-ilus-dimensiones` [ilustracion] Genérico — Ilustración propia: pieza más baja que el diseño por base aplastada (sobrecompresión) y cotas que deben medirs
+- `diag-ilus-rayas` [ilustracion] Generación Form 3 (esquema) — Ilustración propia: una obstrucción fija produce un orificio; una obstrucción que se mueve con la LPU produce 
+- `diag-ilus-hueca-agrietada` [ilustracion] Genérico — Ilustración propia: pieza hueca sin drenaje con líquido atrapado y una grieta en la pared.
+- `diag-ilus-deformacion-curado` [ilustracion] Genérico — Ilustración propia: pieza sin soportes que se flexiona en la plataforma giratoria de la Form Cure frente a la 
+- `lab-diag-pieza-pegajosa` [pendiente]  — Pieza pegajosa tras el posprocesado (foto del laboratorio).
+- `lab-diag-manchas-blancas` [pendiente]  — Manchas blancas en una pieza (foto del laboratorio).
+- `lab-diag-cambio-color` [pendiente]  — Cambio de color en una pieza (foto del laboratorio).
+- `lab-diag-lavado-excesivo` [pendiente]  — Daño por lavado excesivo (foto del laboratorio).
+- `lab-diag-curado-insuficiente` [pendiente]  — Curado insuficiente (foto del laboratorio).
+- `lab-diag-curado-desigual` [pendiente]  — Curado desigual (foto del laboratorio).
+- `lab-diag-pieza-fragil` [pendiente]  — Pieza frágil o quebradiza (foto del laboratorio).
+- `lab-diag-fallo-plataforma` [pendiente]  — Impresión fallida en la plataforma de la Form 3+ del laboratorio.
+- `lab-diag-pantalla-error` [pendiente]  — Mensaje de error en la pantalla de la Form 3+ del laboratorio.
+- `lab-diag-pantalla-firmware` [pendiente]  — Versión de firmware en la pantalla de la Form 3+ del laboratorio.
+
+## fotos_materiales.json
+- `mat-grey-v41-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra (empuñadura) impresa en Grey Resin V4.1: superficie gris mate y opaca.
+- `mat-grey-v41-piezas` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Conjunto de piezas impresas en Grey Resin (empuñadura, carcasa y engranajes). El archivo de Formlabs las ident
+- `mat-grey-pro-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Grey Pro Resin.
+- `mat-grey-pro-piezas-form3` [oficial] Generación Form 3 (piezas impresas) — Conectores impresos en Grey Pro Resin con el relieve «Form 3», sobre fondo naranja.
+- `mat-fr-conectores` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Dos conectores impresos en Flame Retardant Resin, con el texto en relieve «formlabs Flame Retardant Resin»; co
+- `mat-fr-taladrado` [oficial] Generación Form 3 (artículo de soporte) — Taladrado de una pieza impresa en Flame Retardant Resin: el material admite taladrado, roscado y recorte (imag
+- `mat-black-v41-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Black Resin V4.1.
+- `mat-white-v41-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Modelo de caja torácica impreso en White Resin.
+- `mat-clear-v41-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra transparente impresa en Clear Resin.
+- `mat-color-kit-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa con Color Base Resin pigmentada (Color Kit).
+- `mat-draft-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Draft Resin.
+- `mat-model-v3-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Modelo dental impreso en Model Resin.
+- `mat-tough-1500-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Tough 1500 Resin.
+- `mat-tough-2000-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Tough 2000 Resin.
+- `mat-durable-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Durable Resin.
+- `mat-rigid-4000-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Rigid 4000 Resin.
+- `mat-rigid-10k-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Rigid 10K Resin.
+- `mat-high-temp-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en High Temp Resin.
+- `mat-flexible-80a-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Flexible 80A Resin.
+- `mat-flexible-50a-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Flexible 50A Resin (antes Elastic 50A).
+- `mat-esd-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en ESD Resin.
+- `mat-castable-wax-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Anillo impreso en Castable Wax Resin (color morado).
+- `mat-clear-cast-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Patrón de fundición transparente impreso en Clear Cast Resin junto a la pieza metálica fundida.
+- `mat-alumina-4n-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza cerámica de Alumina 4N.
+- `mat-silicone-40a-muestra` [oficial] Muestra de material (imagen de la página de producto de formlabs.com; no identifica impresora) — Pieza de muestra impresa en Silicone 40A Resin.
+- `lab-cartucho-grey` [pendiente]  — Etiqueta del cartucho de Grey Resin del laboratorio: material, versión, lote y vencimiento.
+- `lab-cartucho-fr` [pendiente]  — Etiqueta del cartucho de Flame Retardant Resin del laboratorio: material, versión, lote y vencimiento.
+- `lab-tanque-fr-etiqueta` [pendiente]  — Tanque de resina dedicado a Flame Retardant Resin, con su versión y la etiqueta del laboratorio.
+- `lab-piezas-grey` [pendiente]  — Piezas de Grey Resin terminadas en el laboratorio (lavadas, poscuradas y lijadas).
+- `lab-piezas-fr` [pendiente]  — Piezas de Flame Retardant Resin terminadas en el laboratorio, con su tarjeta de trazabilidad.
+- `lab-pantalla-cartucho-grey` [pendiente]  — Información del cartucho de Grey Resin en la pantalla táctil de la Form 3+ del laboratorio.
+
+## fotos_posprocesado.json
+- `pos-form-wash-2gen` [oficial] Form Wash (2.ª gen.) — Form Wash (2.ª generación), vista frontal: cubeta traslúcida, cesta con piezas elevadas sobre el solvente, pan
+- `pos-form-wash-2gen-componentes` [oficial] Form Wash (2.ª gen.) — Componentes de Form Wash (2.ª gen.): 1 elevador; 2 brazos de soporte de la plataforma; 3 cesta; 4 rotor (impul
+- `pos-form-wash-2gen-ranuras-brazos` [oficial] Form Wash (2.ª gen.) — Ranuras del elevador de Form Wash (2.ª gen.): las interiores (Form 2/3) reciben las plataformas de la generaci
+- `pos-form-wash-2gen-instalar-brazos` [oficial] Form Wash (2.ª gen.) — Instalación de un brazo de soporte en Form Wash (2.ª gen.): introduzca las pestañas en las ranuras elegidas y 
+- `pos-form-wash-2gen-niveles-llenado` [oficial] Form Wash (2.ª gen.) — Llenado de la cubeta de Form Wash (2.ª gen.) con las marcas de 7 L, 10 L y 14 L, que corresponden a las posici
+- `pos-form-wash-hidrometro-calibrar` [oficial] Form Wash (2.ª gen.) — Calibración del hidrómetro en IPA nuevo: deslice la junta tórica hasta alinearla con las aletas cortas del flo
+- `pos-form-wash-hidrometro-partes` [oficial] Form Wash (1.ª y 2.ª gen.) — Partes del hidrómetro de Form Wash: A junta tórica; B flotador; C asa; D aletas largas; E aletas cortas; F pes
+- `pos-form-wash-hidrometro-ipa-usado` [oficial] Form Wash (1.ª y 2.ª gen.) — Hidrómetro flotando en IPA usado: al aumentar la resina disuelta, el flotador sube y la junta tórica queda por
+- `pos-form-wash-1gen-componentes` [oficial] Form Wash (1.ª gen.) — Componentes de Form Wash (1.ª gen.): 1 soporte de la plataforma; 2 cesta; 3 soporte de la cesta; 4 tapa extern
+- `pos-form-wash-1gen-llenado` [oficial] Form Wash (1.ª gen.) — Llenado de la cubeta de Form Wash (1.ª gen.); el detalle circular muestra las marcas de nivel mínimo y máximo 
+- `pos-form-wash-1gen-bomba-sifon` [oficial] Form Wash (1.ª gen.) — Bomba de sifón manual incluida con Form Wash (1.ª gen.): A pera de bombeo; B tubo rígido y manguera para trasv
+- `pos-form-wash-1gen-accesorios` [oficial] Form Wash (1.ª gen.) — Accesorios de Form Wash (1.ª gen.) en su embalaje: herramienta para retirar piezas, espátula, hidrómetro, alic
+- `pos-form-wash-1gen-controles` [oficial] Form Wash (1.ª gen.) — Pantalla y perilla de Form Wash: gire la perilla para recorrer el menú (Start, tiempo, Sleep) y púlsela para s
+- `pos-form-wash-1gen-cesta` [oficial] Form Wash (1.ª gen.) — Piezas retiradas de la plataforma, colocadas en la cesta de Form Wash para el lavado sin plataforma.
+- `pos-form-wash-1gen-tapa-interna` [oficial] Form Wash (1.ª gen.) — Retirada o colocación de la tapa interna de la cubeta de Form Wash con guantes de nitrilo durante el cambio de
+- `pos-form-wash-2gen-tapa-interna-correcta` [oficial] Form Wash (2.ª gen.) — Form Wash (2.ª gen.): conjunto de tapa interna correctamente asentado por debajo de las pestañas de la base de
+- `pos-form-wash-2gen-tapa-interna-incorrecta` [oficial] Form Wash (2.ª gen.) — Form Wash (2.ª gen.): tapa interna mal asentada, apoyada sobre las pestañas de la tapa externa (flechas); en e
+- `pos-form-cure-2gen` [oficial] Form Cure (2.ª gen.) — Form Cure (2.ª generación) en funcionamiento: cámara iluminada, plataforma giratoria de vidrio con piezas, pan
+- `pos-form-cure-2gen-componentes` [oficial] Form Cure (2.ª gen.) — Componentes de Form Cure (2.ª gen.): 1 puerta de doble pared con ventana naranja; 2 calentadores; 3 leds de 40
+- `pos-form-cure-1gen-componentes` [oficial] Form Cure (1.ª gen.) — Componentes de Form Cure (1.ª gen.): 1 cubierta de doble pared; 2 calentador; 3 leds de 405 nm; 4 plataforma g
+- `pos-form-cure-1gen-cubierta` [oficial] Form Cure (1.ª gen.) — Apertura de Form Cure (1.ª gen.): la cubierta se levanta verticalmente con ambas manos para acceder a la plata
+- `pos-form-cure-1gen-controles` [oficial] Form Cure (1.ª gen.) — Pantalla y perilla de Form Cure (1.ª gen.): Start, tiempo y temperatura; gire para cambiar el valor y pulse pa
+- `pos-finish-kit` [oficial] Generación Form 3 — Finish Kit de la generación Form 3: estación de enjuague con dos cubetas, soporte (jig) para la plataforma, ba
+- `pos-finish-kit-jig-colocar` [oficial] Generación Form 3 — Uso del soporte (jig) del Finish Kit: con la impresión hacia arriba, empuje la plataforma sobre el soporte has
+- `pos-plataforma-limpieza-ipa` [oficial] Generación Form 3 — Limpieza de la plataforma de aluminio con IPA de una botella de enjuague y papel absorbente, con guantes de ni
+- `pos-soportes-alicates` [oficial] Genérico (SLA Formlabs) — Corte de soportes con alicates de corte al ras, con la cara plana de la cuchilla hacia la pieza y cerca de la 
+- `pos-soportes-alicates-ajuste` [oficial] Genérico (SLA Formlabs) — Alicates de corte colocados en un punto de contacto de difícil acceso; la pieza se sujeta con la mano enguanta
+- `pos-soportes-de-fuera-adentro` [oficial] Genérico (SLA Formlabs) — Retirada de soportes trabajando desde los bordes exteriores hacia el interior en una pieza de resina gris.
+- `pos-soportes-romper-balsa` [oficial] Genérico (SLA Formlabs) — La balsa (raft) se divide en secciones antes de retirar los soportes restantes.
+- `pos-soportes-cuchilla` [oficial] Genérico (SLA Formlabs) — Separación de soportes con cuchilla de precisión en una zona donde el acabado superficial es importante.
+- `pos-soportes-pinzas` [oficial] Genérico (SLA Formlabs) — Retirada de soportes pequeños con pinzas en una pieza de tamaño reducido.
+- `pos-soportes-pelar` [oficial] Genérico (SLA Formlabs) — Desprendimiento manual de los soportes; método rápido que deja marcas más visibles, solo para piezas cuyo acab
+- `pos-soportes-detalles-finos` [oficial] Genérico (SLA Formlabs) — Pieza con detalles finos soportados: los elementos delicados pueden romperse si los soportes se arrancan sin c
+- `pos-acabado-marcas-soporte` [oficial] Genérico (SLA Formlabs) — Marcas de soporte (pequeños relieves) que quedan en la superficie después de cortar los soportes.
+- `pos-acabado-lijado-1` [oficial] Genérico (SLA Formlabs) — Lijado en seco de las marcas de soporte, primera etapa (grano grueso), con guantes de nitrilo.
+- `pos-acabado-lijado-2` [oficial] Genérico (SLA Formlabs) — Lijado en seco, etapa siguiente: la superficie se iguala y el polvo de lijado se acumula en el papel.
+- `pos-acabado-lijado-humedo` [oficial] Genérico (SLA Formlabs) — Lijado en húmedo de las marcas de soporte; el líquido reduce el polvo en suspensión.
+- `pos-acabado-imprimacion` [oficial] Genérico (SLA Formlabs) — Aplicación de la primera capa fina de imprimación en aerosol sobre una pieza montada en una varilla, con guant
+- `lab-pos-estacion-trabajo` [pendiente]  — Estación de posprocesado del laboratorio con sus zonas señalizadas.
+- `lab-pos-almacen-resinas` [pendiente]  — Estante de almacenamiento de resinas del laboratorio.
+- `lab-pos-almacen-ipa` [pendiente]  — Almacenamiento de IPA nuevo y usado en el laboratorio.
+- `lab-pos-kit-derrames` [pendiente]  — Contenido del kit de derrames del laboratorio.
+- `lab-pos-epp` [pendiente]  — EPP disponible en la estación de posprocesado.
+- `lab-pos-residuos` [pendiente]  — Recipientes de residuos segregados y etiquetados.
+- `lab-pos-etiqueta-cartucho` [pendiente]  — Etiqueta de peligro de un cartucho del laboratorio.
+- `lab-pos-impresion-en-proceso` [pendiente]  — Form 3+ del laboratorio con una impresión en curso.
+- `lab-pos-pieza-recien-impresa` [pendiente]  — Pieza recién impresa en la plataforma, antes de retirarla.
+- `lab-pos-retirada-plataforma` [pendiente]  — Retirada de la plataforma manteniéndola horizontal.
+- `lab-pos-retirada-pieza` [pendiente]  — Retirada de una pieza con la herramienta del Finish Kit.
+- `lab-pos-herramientas` [pendiente]  — Herramientas autorizadas para retirar piezas y soportes.
+- `lab-pos-form-wash-lab` [pendiente]  — Form Wash del laboratorio.
+- `lab-pos-form-wash-serie` [pendiente]  — Etiqueta de número de serie del Form Wash.
+- `lab-pos-lavado-piezas` [pendiente]  — Carga de piezas en el Form Wash del laboratorio.
+- `lab-pos-hidrometro` [pendiente]  — Lectura del hidrómetro en el solvente del laboratorio.
+- `lab-pos-secado` [pendiente]  — Piezas secándose en la zona ventilada del laboratorio.
+- `lab-pos-form-cure-lab` [pendiente]  — Form Cure del laboratorio.
+- `lab-pos-form-cure-serie` [pendiente]  — Etiqueta de número de serie del Form Cure.
+- `lab-pos-curado` [pendiente]  — Piezas secas colocadas en el Form Cure del laboratorio.
+- `lab-pos-retirada-soportes` [pendiente]  — Retirada de soportes en el laboratorio.
+- `lab-pos-acabado-antes` [pendiente]  — Pieza del laboratorio antes del acabado.
+- `lab-pos-acabado-despues` [pendiente]  — La misma pieza después del acabado.
+- `lab-pos-piezas-terminadas` [pendiente]  — Piezas terminadas del laboratorio identificadas.
+
+## fotos_resina.json
+- `res-tanque-v21-producto` [oficial] Generación Form 3 — Form 3 Resin Tank V2.1 nuevo, con el mezclador colocado y la etiqueta azul de protección (imagen de la tienda 
+- `res-tanque-v21-etiqueta` [oficial] Generación Form 3 — Identificación de un tanque V2.1: pequeña etiqueta «V2.1» en la parte posterior izquierda, encima del chip de 
+- `res-tanque-v2-etiqueta` [oficial] Generación Form 3 — Identificación de un tanque V2: etiqueta «V2» en la parte posterior izquierda, encima del chip de identificaci
+- `res-tanque-vida-pantalla` [oficial] Generación Form 3 — Pantalla TANK LIFETIME: porcentaje de vida, días con resina (5/75) y horas impresas (4/250) de un tanque V2 us
+- `res-tanque-herramienta` [oficial] Generación Form 3 — Herramienta para el tanque (Tank Tool) de plástico, ensamblada: es la única herramienta autorizada para tocar 
+- `res-tanque-herramienta-separada` [oficial] Generación Form 3 — Las dos piezas de la herramienta para el tanque separadas; la pieza inferior se usa como rasqueta de borde red
+- `res-tanque-raspado-1` [oficial] Generación Form 3 — Limpieza tras impresión fallida, paso 1: apoyar el lado largo de la herramienta en la película junto a la pare
+- `res-tanque-raspado-2` [oficial] Generación Form 3 — Limpieza tras impresión fallida, paso 2: deslizar la herramienta lateralmente sobre la película con presión mo
+- `res-tanque-raspado-3` [oficial] Generación Form 3 — Limpieza tras impresión fallida, paso 3: girar la herramienta para levantar el fragmento curado despegado.
+- `res-tanque-pinza-1` [oficial] Generación Form 3 — Uso de la herramienta como pinza: unir las dos piezas para sujetar el fragmento.
+- `res-tanque-pinza-2` [oficial] Generación Form 3 — Sujeción del fragmento curado con la herramienta en modo pinza, sin presionar la película.
+- `res-tanque-pinza-3` [oficial] Generación Form 3 — Extracción del fragmento fuera del tanque con la herramienta en modo pinza.
+- `res-tanque-pelicula-interior` [oficial] Generación Form 3 — Tanque con el mezclador instalado, visto desde arriba: superficie interior de la película que se inspecciona a
+- `res-tanque-cara-inferior` [oficial] Generación Form 3 — Limpieza de la cara inferior (exterior) de la película con un paño PEC*PAD y una pequeña cantidad de alcohol i
+- `res-tanque-estuche-abierto` [oficial] Generación Form 3 — Tanque colocado en la base de su estuche, listo para cerrarse con la tapa.
+- `res-tanque-estuche-cerrado` [oficial] Generación Form 3 — Tanque guardado en su estuche con la tapa naranja que bloquea la luz.
+- `res-tanque-caja-v2` [oficial] Generación Form 3 — Caja de envío de un tanque reciente, que funciona también como estuche de almacenamiento.
+- `res-tanque-desecho-limpieza` [oficial] Generación Form 3 — Retirada de los restos de resina del interior de un tanque vacío antes de desecharlo.
+- `res-filtrado-materiales` [oficial] Generación Form 3 — Materiales para filtrar resina: soporte de anillo, filtro de pintura fino (190 µm), recipiente opaco, espátula
+- `res-filtrado-raspado` [oficial] Generación Form 3 — Vertido de la resina del tanque por la canaleta hacia el filtro, mientras se arrastra suavemente con una espát
+- `res-filtrado-retorno` [oficial] Generación Form 3 — Retorno de la resina filtrada al tanque desde el recipiente opaco (nunca al cartucho).
+- `res-malla-preparacion` [oficial] Generación Form 3 — Tanque en su estuche y herramienta para el tanque preparados para retirar la malla de limpieza (Cleaning Mesh)
+- `res-malla-paso1` [oficial] Generación Form 3 — Malla de limpieza, paso 1: colocar la herramienta en el lado derecho, opuesto al mezclador, cerca del centro.
+- `res-malla-paso2` [oficial] Generación Form 3 — Malla de limpieza, paso 2: deslizar el borde inferior de la herramienta bajo la malla curada aplicando presión
+- `res-malla-paso3` [oficial] Generación Form 3 — Malla de limpieza, paso 3: avanzar con la herramienta más allá de la mitad de la malla.
+- `res-malla-paso4` [oficial] Generación Form 3 — Malla de limpieza, paso 4: levantar el mango para despegar la malla curada, que arrastra los fragmentos.
+- `res-tanque-rieles` [oficial] Generación Form 3 — Instalación: paredes laterales del tanque alineadas con los raíles del soporte del tanque; las paredes delante
+- `res-tanque-instalado` [oficial] Generación Form 3 — Tanque de resina instalado en la impresora, con la cubierta abierta.
+- `res-tanque-glosario` [oficial] Generación Form 3 — Tanque de resina de la generación Form 3 (glosario oficial).
+- `res-tanque-asas` [oficial] Generación Form 3 — Manipulación del tanque por las asas, con guantes de nitrilo y en posición nivelada.
+- `res-tanque-canaleta` [oficial] Generación Form 3 — Canaleta (spout) del tanque, por donde se vierte la resina al filtrar o vaciar.
+- `res-tanque-pelicula` [oficial] Generación Form 3 — Película flexible de doble capa en el fondo del tanque, con su marco; a la izquierda se ve el chip de identifi
+- `res-tanque-chip-glosario` [oficial] Generación Form 3 — Chip de identificación del tanque en el marco, que la impresora lee mediante sus contactos de resorte.
+- `res-tanque-flotador` [oficial] Generación Form 3 — Flotador del compartimento del mezclador, que el sensor LevelSense usa para medir el nivel de resina.
+- `res-tanque-soporte-rieles` [oficial] Generación Form 3 — Soporte del tanque (tank carrier) con sus raíles, dentro de la impresora, sin tanque instalado.
+- `res-tanque-contactos` [oficial] Generación Form 3 — Contactos de resorte (spring fingers) de la impresora que leen el chip del tanque, en la pared posterior izqui
+- `res-tanque-programacion-pantalla` [oficial] Generación Form 3 — Pantalla de estado: cartucho, plataforma y tanque reconocidos; tanque programado con el mismo material que el 
+- `res-tanque-reprogramar-pantalla` [oficial] Generación Form 3 — Pantalla REPROGRAM TANK, paso 1 de 4: advierte que el tanque debe estar bien limpio antes de continuar.
+- `res-tanque-reprogramar-confirmar` [oficial] Generación Form 3 — Pantalla CONFIRM TANK REPROGRAMMING, paso 3 de 4: confirmación del cambio de material del tanque.
+- `res-mezclador-orientacion` [oficial] Generación Form 3 — Mezclador (Mixer) con la línea que indica la orientación: brazos flexibles hacia arriba y hacia el compartimen
+- `res-mezclador-orientado` [oficial] Generación Form 3 — Mezclador colocado en el tanque con la orientación correcta antes de deslizarlo a su posición.
+- `res-mezclador-instalado` [oficial] Generación Form 3 — Mezclador en su posición de reposo, a la izquierda, junto al compartimento, tras encajar con un clic.
+- `res-mezclador-desacoplado` [oficial] Generación Form 3 — Mezclador desplazado de su posición de reposo tras una impresión fallida: hay que reasentarlo antes de imprimi
+- `res-mezclador-glosario` [oficial] Generación Form 3 — Mezclador de la generación Form 3, con sus brazos flexibles e imanes (glosario oficial).
+- `res-mezclador-compartimento` [oficial] Generación Form 3 — Compartimento del mezclador en el lado izquierdo del tanque, que aloja el flotador.
+- `res-cartucho-glosario` [oficial] Generación Form 3 — Cartucho de resina de la generación Form 3 (render del glosario oficial).
+- `res-cartucho-tapa-ventilacion` [oficial] Generación Form 3 — Tapa de ventilación (vent cap) del cartucho, resaltada en azul.
+- `res-cartucho-chip-glosario` [oficial] Generación Form 3 — Ubicación del chip de identificación (EEPROM) en la falda inferior del cartucho (círculo rojo).
+- `res-cartucho-valvula` [oficial] Generación Form 3 — Válvula de mordida (bite valve) de goma en la parte inferior del cartucho (círculo rojo).
+- `res-cartucho-contactos` [oficial] Generación Form 3 — Contactos de resorte de la impresora que leen el chip del cartucho, en el alojamiento del cartucho.
+- `res-cartucho-brazo-dispensador` [oficial] Generación Form 3 — Brazo dispensador de la impresora, que aprieta la válvula de mordida para dejar caer resina al tanque.
+- `res-cartucho-cubierta-valvula` [oficial] Generación Form 3 — Retirada de la cubierta protectora de la válvula tirando de la lengüeta; se guarda para volver a tapar la válv
+- `res-cartucho-instalado` [oficial] Generación Form 3 — Cartucho instalado en la parte trasera de la impresora, con la parte superior al nivel de la carcasa.
+- `res-cartucho-abrir-ventilacion` [oficial] Generación Form 3 — Apertura de la tapa de ventilación del cartucho presionándola, tras insertarlo.
+- `res-cartucho-chip` [oficial] Generación Form 3 — Parte inferior de un cartucho: chip de identificación con sus dos contactos plateados (círculo) junto a la vál
+- `res-cartucho-lote-aaaammdd` [oficial] Generación Form 3 — Etiqueta de la falda del cartucho: material «Grey v4», lote L-20210524 (fecha de fabricación) y vencimiento E-
+- `res-cartucho-lote-etiqueta` [oficial] Generación Form 3 — Etiqueta alternativa del cartucho: tipo y lote a la izquierda; fechas de vencimiento y fabricación (AAAA-MM) a
+- `res-plataforma-glosario` [oficial] Generación Form 3 — Plataforma de impresión (Build Platform) de aluminio de la generación Form 3 (render del glosario).
+- `res-plataforma-palanca` [oficial] Generación Form 3 — Cierre de la plataforma (platform lock): palanca del carro que fija la plataforma.
+- `res-plataforma-carro` [oficial] Generación Form 3 — Carro (carriage) del eje Z donde se inserta la plataforma.
+- `res-plataforma-sensor` [oficial] Generación Form 3 — Sensor de la plataforma, que detecta si la plataforma está insertada.
+- `res-bp2-esquema` [oficial] Generación Form 3 — Esquema de la Build Platform 2: cuerpo, superficie de impresión magnética, paletas de liberación y varillas de
+- `res-bp2-alineada` [oficial] Generación Form 3 — Build Platform 2 correctamente ensamblada: superficie plana y alineada con el cuerpo.
+- `res-bp2-desalineada` [oficial] Generación Form 3 — Build Platform 2 mal ensamblada: superficie desalineada; no debe usarse así.
+- `res-bp2-retirar-1` [oficial] Generación Form 3 — Retirada de piezas con liberación rápida, paso 1: sostener la plataforma con la superficie de impresión hacia 
+- `res-bp2-retirar-2` [oficial] Generación Form 3 — Retirada de piezas con liberación rápida, paso 2: presionar una paleta hacia dentro para flexionar la superfic
+- `res-bp2-retirar-3` [oficial] Generación Form 3 — Retirada de piezas con liberación rápida, paso 3: presionar la segunda paleta para terminar de liberar las pie
+- `res-bp2-levantar-lado` [oficial] Generación Form 3 — Desmontaje de la superficie de la Build Platform 2: levantar un lado por la paleta.
+- `res-bp2-levantar-superficie` [oficial] Generación Form 3 — Desmontaje de la superficie: empujar ambas paletas hacia arriba y retirar la superficie del cuerpo.
+- `res-bp2-componentes` [oficial] Generación Form 3 — Cuerpo y superficie de impresión de la Build Platform 2 separados para lavarlos al cambiar de resina.
+- `res-bp2-alinear` [oficial] Generación Form 3 — Montaje: alinear el borde de la superficie con el canal de alineación de los imanes del cuerpo.
+- `res-bp2-girar` [oficial] Generación Form 3 — Montaje: girar la superficie hacia abajo sobre el cuerpo y apretar las paletas para asentar las varillas.
+- `res-bp2-orientacion-paralela` [oficial] Generación Form 3 — Orientación recomendada de las piezas en la Build Platform 2: paralelas al frente de la plataforma.
+- `res-bp2-balsas-superpuestas` [oficial] Generación Form 3 — Balsas superpuestas para piezas pequeñas (de 3 cm o menos) en la Build Platform 2.
+- `res-plataforma-asa` [oficial] Generación Form 3 — Asa de la plataforma de impresión estándar fijada con tornillos Phillips.
+- `res-bp2-tornillo-asa` [oficial] Generación Form 3 — Ubicación del tornillo del asa de la Build Platform 2 (llave hexagonal de 2 mm).
+- `res-plataforma-asa-grieta` [oficial] Generación Form 3 — Asa de plataforma agrietada: se debe sustituir el asa.
+- `res-plataforma-asa-separada` [oficial] Generación Form 3 — Asa de plataforma separada del cuerpo: se debe sustituir el asa.
+- `res-plataforma-lijada` [oficial] Generación Form 3 — Lijado oficial de una plataforma de aluminio muy rayada, en ambas direcciones y sobre toda la superficie.
+- `res-plataforma-superficie` [oficial] Generación Form 3 — Superficie de una plataforma de aluminio con rayaduras de uso antes del lijado.
+- `res-plataforma-superficie-lijada` [oficial] Generación Form 3 — Superficie de la misma plataforma de aluminio después del lijado uniforme.
+- `res-plataforma-acero-inox` [oficial] Generación Form 3 — Stainless Steel Build Platform (plataforma de acero inoxidable) para resinas que la exigen.
+- `res-finishkit-componentes` [oficial] Generación Form 3 — Componentes del Finish Kit: incluye la herramienta de retirada de piezas, las pinzas y el soporte para la plat
+- `res-plataforma-soporte-jig` [oficial] Generación Form 3 — Plataforma colocada en el soporte (jig) del Finish Kit para retirar piezas con seguridad (ilustración).
+- `res-tanque-pulido-1` [oficial] Generación Form 3 — Pulido de la película (círculo): desgaste normal que no obliga a sustituir el tanque si no afecta la calidad.
+- `res-tanque-pulido-2` [oficial] Generación Form 3 — Zona pulida y opaca en la película (círculo), desgaste normal por uso repetido.
+- `res-tanque-acoplamiento-optico` [oficial] Generación Form 3 — Acoplamiento óptico: la capa superior está perforada y hay resina entre las capas (mancha transparente). Desec
+- `res-tanque-perforacion-superior` [oficial] Generación Form 3 — Perforación vista desde arriba, con resina curada y burbujas alrededor (ampliación). Desechar el tanque.
+- `res-tanque-perforacion-inferior` [oficial] Generación Form 3 — Perforación vista desde la cara inferior de la película (ampliación). Desechar el tanque.
+- `res-tanque-cinta-vhb-desgarro` [oficial] Generación Form 3 — Desgarros en la cinta VHB del borde de la película (círculos rojos). Desechar el tanque.
+- `res-tanque-cinta-vhb-separacion` [oficial] Generación Form 3 — Separación de la cinta VHB en el borde de la película. Desechar el tanque y limpiar cualquier derrame.
+- `res-tanque-pelicula-desprendida` [oficial] Generación Form 3 — Película desprendida del marco por fallo de la cinta VHB. Desechar el tanque.
+- `lab-plataforma-instalada` [pendiente]  — Plataforma instalada y bloqueada (foto del laboratorio).
+- `lab-plataforma-retirada` [pendiente]  — Plataforma retirada y sostenida correctamente (foto del laboratorio).
+- `lab-plataforma-palanca` [pendiente]  — Palanca de bloqueo de la plataforma: abierta y cerrada (foto del laboratorio).
+- `lab-plataforma-tipo` [pendiente]  — Plataformas del laboratorio identificadas por tipo (foto del laboratorio).
+- `lab-tanque-instalado` [pendiente]  — Tanque instalado en la Form 3+ del laboratorio (foto del laboratorio).
+- `lab-tanque-retirado` [pendiente]  — Retirada del tanque con las dos manos (foto del laboratorio).
+- `lab-tanque-pelicula` [pendiente]  — Película del tanque a contraluz (foto del laboratorio).
+- `lab-tanque-buen-estado` [pendiente]  — Tanque en buen estado (foto del laboratorio).
+- `lab-tanque-deteriorado` [pendiente]  — Tanque deteriorado retirado de servicio (foto del laboratorio).
+- `lab-tanque-version-etiqueta` [pendiente]  — Etiqueta de versión de un tanque del laboratorio (foto del laboratorio).
+- `lab-mezclador` [pendiente]  — Mezclador en posición de reposo (foto del laboratorio).
+- `lab-cartucho-grey` [pendiente]  — Cartucho de Grey Resin (foto del laboratorio).
+- `lab-cartucho-fr` [pendiente]  — Cartucho de Flame Retardant Resin (foto del laboratorio).
+- `lab-cartucho-etiquetas-lote` [pendiente]  — Etiquetas de lote y vencimiento de los cartuchos (foto del laboratorio).
+- `lab-cartucho-valvula` [pendiente]  — Válvula del cartucho (foto del laboratorio).
+- `lab-cartucho-ventilacion` [pendiente]  — Tapa de ventilación abierta y cerrada (foto del laboratorio).
+- `lab-etiquetas-sistema` [pendiente]  — Sistema de identificación del laboratorio aplicado (foto del laboratorio).
+- `lab-almacenamiento-resina` [pendiente]  — Zona de almacenamiento de materiales (foto del laboratorio).
+
+## fotos_software.json
+- `sw-software-preform` [oficial] Vista genérica de PreForm — PreForm en una computadora portátil: panel Supports (Soportes) a la izquierda con Auto-Generate All, panel Job
+- `sw-pf-seleccionar-impresora` [oficial] Generación Form 3 — Ventana Print (Imprimir) de PreForm 3.22: impresora en estado IDLE con cartucho y tanque Grey V4, campo Job Na
+- `sw-pf-confirmar-plataforma` [oficial] Vista genérica de PreForm (Form 3 y posteriores) — Ventana «Print Now?» de PreForm 3.29.0: pide confirmar que la plataforma está limpia y bloqueada, que la tapa 
+- `sw-pf-soportes-colores` [oficial] Vista genérica de PreForm — Herramienta Supports de PreForm 3.52.0: puntos de contacto coloreados por tipo (Minima, Overhangs, Stabilizati
+- `sw-pf-importar-ensamblaje` [oficial] Vista genérica de PreForm — Cuadro «File contains multiple models» al importar un ensamblaje en PreForm 3.52: la casilla Separate models (
+- `sw-pf-abrir-form-proyecto` [oficial] Vista genérica de PreForm — Cuadro «Open Project or Add Builds» al abrir un archivo FORM en PreForm 3.62 o posterior: Open Project reempla
+- `sw-pf-resumen-sla` [oficial] Vista genérica de PreForm — Panel Summary (Resumen) de PreForm para un trabajo SLA: Total Print Time, Volume (modelos, soportes y raft), T
+- `sw-pf-layout-espaciado` [oficial] Vista genérica de PreForm — Panel Layout (Distribución) de PreForm: Model Spacing, Overlap Rafts, Lock Rotation, Optimize for Build Platfo
+- `sw-pf-layout-rafts-solapados` [oficial] Vista genérica de PreForm — Plataforma llena de piezas pequeñas con los rafts solapados (Overlap Rafts), distribución recomendada por Form
+- `sw-pf-estructura-soporte` [oficial] Vista genérica de PreForm — Busto soportado en PreForm 3.0 con las tres partes de la estructura numeradas: 1 puntos de contacto (touchpoin
+- `sw-pf-voladizos` [oficial] Vista genérica de PreForm — Busto soportado en PreForm 3.0 con un voladizo (el cuello de la camisa) señalado en un círculo: zona que neces
+- `sw-pf-varios-modelos` [oficial] Vista genérica de PreForm — Pulverizador dividido en tres piezas (botella, gatillo y cabezal) colocadas en la misma plataforma de PreForm 
+- `sw-pf-orificio-drenaje` [oficial] Vista genérica de PreForm — Busto hueco visto desde abajo en PreForm: un orificio de drenaje en la base permite que entre aire y salga la 
+- `sw-dis-pared-soportada` [oficial] Generación Form 3 — Esquema de pared soportada (unida a otras paredes por dos o más lados): espesor mínimo recomendado 0.2 mm.
+- `sw-dis-pared-no-soportada` [oficial] Generación Form 3 — Esquema de pared no soportada (unida por menos de dos lados): espesor mínimo recomendado 0.2 mm.
+- `sw-dis-voladizo-max` [oficial] Generación Form 3 — Esquema de voladizo horizontal sin soporte: longitud máxima recomendada 5.0 mm.
+- `sw-dis-angulo-voladizo` [oficial] Generación Form 3 — Esquema del ángulo mínimo de un voladizo sin soporte: 10° respecto a la horizontal.
+- `sw-dis-puente-max` [oficial] Generación Form 3 — Esquema de puente horizontal entre dos apoyos: luz máxima recomendada 29 mm para una viga de 5 mm de ancho y 3
+- `sw-dis-alambre-vertical` [oficial] Generación Form 3 — Esquema de alambres verticales de diámetro creciente: 0.2 mm hasta 7 mm de altura y 1.5 mm hasta 30 mm de altu
+- `sw-dis-relieve` [oficial] Generación Form 3 — Esquema de detalle en relieve (texto o nervio saliente): mínimo 0.1 mm de ancho y de alto.
+- `sw-dis-grabado` [oficial] Generación Form 3 — Esquema de detalle grabado (ranura o texto hundido): mínimo 0.15 mm de ancho y de profundidad.
+- `sw-dis-holgura` [oficial] Generación Form 3 — Esquema de holgura entre dos engranajes impresos juntos: separación mínima 0.5 mm para que no se fusionen.
+- `sw-dis-orificio` [oficial] Generación Form 3 — Esquema de orificios de diámetro creciente en un bloque: diámetro mínimo 0.5 mm en X, Y y Z.
+- `sw-dis-drenaje` [oficial] Generación Form 3 — Esquema de cavidades con orificios de drenaje: diámetro mínimo recomendado 2.5 mm.
+- `sw-defecto-ventosa-reventon` [oficial] Genérico (impresión SLA invertida) — Pieza impresa en forma de cuenco con un reventón por efecto ventosa (cupping blowout): la pared delgada se rom
+- `sw-capas-25-50-100` [oficial] Genérico (pieza impresa) — Comparación de una carcasa impresa en resina gris con capas de 25, 50 y 100 µm: a mayor espesor de capa, línea
+- `sw-f3-puertos-traseros` [oficial] Generación Form 3 — Parte trasera de una Form 3: 1 puerto USB y 2 puerto Ethernet (RJ-45), junto a la etiqueta con el nombre de se
+- `sw-f3-listo-para-imprimir` [oficial] Generación Form 3 — Pantalla de una Form 3 en estado READY TO PRINT: cartucho Grey V4 (menos de 1000 mL), plataforma presente y Ta
+- `sw-f3-inicio-automatico` [oficial] Generación Form 3 — Pantalla de una Form 3 con la cuenta regresiva «NEXT PRINT STARTS IN» y el botón Cancel antes de que arranque 
+- `sw-f3-plataforma-insertada` [oficial] Generación Form 3 — Aviso «Build Platform Inserted» en una Form 3: pregunta si la plataforma está lista para la siguiente impresió
+- `sw-f3-retirar-piezas` [oficial] Generación Form 3 — Pantalla de una Form 3 en estado IDLE tras una impresión: la plataforma aparece en rojo con el mensaje «Remove
+- `sw-f3-actualizar-firmware` [oficial] Generación Form 3 — Pantalla FIRMWARE UPDATE de la Form 3 con el mensaje «Press 'Install' to start the update process» y los boton
+- `sw-dash-linea-tiempo-form3plus` [oficial] Form 3+ — Dashboard, vista Timeline (Línea de tiempo): trabajos completados y en curso de varias impresoras, entre ellas
+- `sw-dash-form3` [oficial] Generación Form 3 — Computadora con la página Prints de Dashboard entre impresoras de la generación Form 3 (Form 3L a la izquierda
+- `sw-dash-lista-impresiones` [oficial] Vista genérica de Dashboard — Página Prints de Dashboard (enero de 2023): pestañas Active Prints y Print History, filtros por grupo, tipo de
+- `sw-dash-impresoras` [oficial] Vista genérica de Dashboard — Página Overview de Dashboard de una cuenta nueva: menú lateral (Timeline, Prints, Printers, Materials, Statist
+- `sw-dash-materiales` [oficial] Vista genérica de Dashboard — Página Materials de Dashboard: material en inventario por tipo de resina, número de tanques, total de resina y
+- `sw-dash-estadisticas` [oficial] Vista genérica de Dashboard — Página Statistics de Dashboard (2020): consumo de resina por material filtrado por impresora y por rango de fe
+- `lab-sw-preform-version` [pendiente]  — Versión de PreForm instalada en el laboratorio.
+- `lab-sw-job-setup-form3plus` [pendiente]  — Job Setup con la Form 3+ y la resina del laboratorio seleccionadas.
+- `lab-sw-orientacion` [pendiente]  — Orientación de una pieza del laboratorio en PreForm.
+- `lab-sw-soportes` [pendiente]  — Panel de soportes con la Form 3+ seleccionada.
+- `lab-sw-slicer` [pendiente]  — Vista por capas de una pieza del laboratorio.
+- `lab-sw-validacion` [pendiente]  — Advertencias de imprimibilidad en PreForm.
+- `lab-sw-resumen-estimacion` [pendiente]  — Estimaciones reales de tiempo y volumen para las piezas tipo.
+- `lab-sw-envio` [pendiente]  — Envío de un trabajo a la Form 3+ del laboratorio.
+- `lab-sw-cola-pantalla` [pendiente]  — Cola de trabajos en la pantalla de la Form 3+.
+- `lab-sw-confirmacion-pantalla` [pendiente]  — Confirmación de consumibles antes de imprimir.
+- `lab-sw-firmware-version` [pendiente]  — Versión de firmware de la Form 3+ del laboratorio.
+- `lab-sw-conectividad` [pendiente]  — Menú de conectividad de la Form 3+.
+- `lab-sw-puertos-lab` [pendiente]  — Conexiones traseras de la Form 3+ del laboratorio.

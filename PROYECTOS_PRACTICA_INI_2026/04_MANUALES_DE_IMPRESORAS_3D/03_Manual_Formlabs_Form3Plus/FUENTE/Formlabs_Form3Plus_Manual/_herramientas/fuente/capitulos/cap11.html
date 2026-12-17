@@ -1,0 +1,354 @@
+<!--meta {"n": 11, "id": "cambio-resina", "titulo": "Cambio de resina y prevención de contaminación", "resumen": "Procedimiento completo para pasar la Form 3+ de un material a otro, reprogramación de tanques, buenas prácticas contra la contaminación y sistema visual de identificación de tanques, cartuchos y recipientes del laboratorio.", "nivel": "Operador", "icon": "swap"} -->
+
+<section class="sec" id="s11-1">
+  <h2>11.1 Por qué el cambio de resina es una operación crítica</h2>
+  <p>El laboratorio trabaja con dos materiales: <strong>Grey Resin</strong> (resina gris de uso general) y <strong>Flame Retardant Resin</strong> (resina retardante de llama, FR). Cambiar de uno a otro parece sencillo, pero es el momento en que más fácil resulta mezclar resinas, gotear resina dentro de la impresora o lanzar un trabajo preparado para el material equivocado. Una gota de Grey Resin en un tanque de FR no se ve, pero puede alterar las propiedades que justifican usar FR.</p>
+  <p>Formlabs resume el cambio en tres reglas que este capítulo desarrolla:</p>
+  <div class="callout oficial" data-t="Reglas oficiales para cambiar de resina">
+    <p>«Cuando cambies de tipo de resina, cambia siempre tanto el tanque como el cartucho. Retira el cartucho de resina antes de retirar el tanque para evitar que se derrame resina de la válvula en la impresora» (manual de la Form 3+, apartado 5.4.2). Formlabs recomienda además usar un tanque distinto para cada tipo de resina: limpiar un tanque para cambiar de resina puede provocar contaminación y fallos de impresión.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), apartado 5.4.2</a>; <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Formlabs — Storing resin tanks (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a> (consultado 2026-12-14).</p>
+  <div class="callout oficial" data-t="Aplicabilidad"><p>Los artículos de Formlabs citados en este capítulo se escribieron para la generación Form 3 (Form 3, Form 3+, Form 3B y Form 3B+). La Form 3+ usa los mismos tanques, cartuchos y plataformas que la Form 3, como confirma el artículo de tipos de tanque, cuyo título incluye la Form 3+. Lo que aquí se describe aplica a toda la generación Form 3, incluida la Form 3+.</p></div>
+
+  <h3>Qué controla la impresora y qué no</h3>
+  <p>La Form 3+ lee el chip del cartucho y el del tanque. Un tanque nuevo queda programado con la resina del cartucho instalado y, a partir de ese momento, la impresora compara el material del tanque, el del cartucho y el del trabajo. Si no coinciden, muestra una advertencia antes de imprimir (<a href="#s11-7">sección 11.7</a>). Esa protección no basta para evitar la contaminación:</p>
+  <ul>
+    <li>No detecta resina de otro material que llegue al tanque por una herramienta, la plataforma o un filtro compartidos.</li>
+    <li>No sabe si la versión de una resina se puede mezclar con la anterior (por ejemplo, Grey Resin V4.1 no se mezcla con versiones anteriores; <a href="#s13-2">sección 13.2</a>).</li>
+    <li>No controla el solvente de lavado, que se contamina con cada material que se lava en él (<a href="#s21-7">sección 21.7</a>).</li>
+    <li>No impide guardar un tanque fuera de su estuche, expuesto a la luz.</li>
+  </ul>
+  <p>Por eso el laboratorio complementa las comprobaciones de la impresora con un orden de trabajo fijo (<a href="#s11-3">sección 11.3</a>) y un sistema visual de identificación (<a href="#s11-6">sección 11.6</a>).</p>
+</section>
+
+<section class="sec" id="s11-2">
+  <h2>11.2 Antes de empezar: verificación previa</h2>
+  <p>Antes de tocar la impresora, confirme que tiene todo lo necesario para el material nuevo. Un cambio que se interrumpe a medias (por ejemplo, porque no aparece el tanque correcto) deja el tanque saliente fuera de la impresora más tiempo del necesario y aumenta el riesgo de error.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Verificación previa al cambio de resina</caption>
+    <thead><tr><th>Elemento</th><th>Qué comprobar</th><th>Dónde se explica</th></tr></thead>
+    <tbody>
+      <tr><td>Material nuevo</td><td>Que sea compatible con la Form 3+ (no con la Form 4 ni solo con la Form 3B/3B+).</td><td><a href="#s12-4">Sección 12.4</a></td></tr>
+      <tr><td>Cartucho</td><td>Material y versión, lote y vencimiento vigentes; sin fugas; etiqueta del laboratorio.</td><td><a href="#s7-2">Sección 7.2</a></td></tr>
+      <tr><td>Tanque</td><td>Tanque dedicado al material nuevo, de una versión compatible (Flame Retardant Resin: V2 o V2.1), en buen estado y guardado en su estuche.</td><td><a href="#s8-2">Sección 8.2</a> y <a href="#s8-3">8.3</a></td></tr>
+      <tr><td>Plataforma</td><td>Plataforma dedicada al material nuevo o tiempo para limpiarla a fondo.</td><td><a href="#cap-10">Capítulo 10</a></td></tr>
+      <tr><td>Trabajo en PreForm</td><td>Archivo preparado, o listo para configurarse, con el material y la versión del cartucho nuevo.</td><td><a href="#proc-configurar-job-setup">Procedimiento del capítulo 15</a></td></tr>
+      <tr><td>Lavado</td><td>Cubeta asignada al material de las piezas que va a retirar, o control del solvente a mano si hay una sola cubeta.</td><td><a href="#s21-7">Sección 21.7</a></td></tr>
+      <tr><td>Registro</td><td>Acceso al control de tanques y cartuchos para anotar el cambio.</td><td><a href="#cap-35">Capítulo 35</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout tip" data-t="Si no hay un tanque dedicado"><p>Si el material nuevo no tiene todavía un tanque propio, use un <strong>tanque nuevo</strong>: se programa solo con la resina del cartucho instalado cuando empieza a llenarse. Por eso, con un tanque nuevo, instale primero el cartucho correcto o confirme que el que está en la impresora es del material al que quiere dedicar el tanque (<a href="#s8-4">sección 8.4</a>). Reprogramar un tanque usado es una excepción (<a href="#s11-4">sección 11.4</a>).</p></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Priming-and-inserting-a-resin-tank-for-the-first-time/">Formlabs — Preparing and inserting a resin tank for the first time</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right resin</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s11-3">
+  <h2>11.3 Procedimiento completo de cambio de resina</h2>
+  <p>El procedimiento siguiente reúne en un solo orden las tareas que los capítulos 7 a 10 describen por separado. Cada paso enlaza con el procedimiento detallado; aquí solo se indica qué hacer, en qué orden y qué cuidar para no contaminar el material nuevo.</p>
+  <figure class="fig diagram" data-t="Ilustración: orden del cambio de resina">
+    <svg viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="680" height="270" fill="#FFFFFF"/>
+      <text x="340" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#0B4F8C">Orden del cambio de resina en la Form 3+</text>
+      <text x="20" y="52" font-weight="bold" fill="#C0392B">RETIRAR (material saliente)</text>
+      <rect x="20" y="62" width="180" height="56" rx="8" fill="#E0E4E9" stroke="#48515C" stroke-width="2"/>
+      <text x="110" y="86" text-anchor="middle" font-weight="bold" fill="#48515C">1. Plataforma</text>
+      <text x="110" y="106" text-anchor="middle" font-size="12" fill="#48515C">con las piezas impresas</text>
+      <rect x="250" y="62" width="180" height="56" rx="8" fill="#E0E4E9" stroke="#48515C" stroke-width="2"/>
+      <text x="340" y="86" text-anchor="middle" font-weight="bold" fill="#48515C">2. Cartucho</text>
+      <text x="340" y="106" text-anchor="middle" font-size="12" fill="#48515C">ventilación cerrada</text>
+      <rect x="480" y="62" width="180" height="56" rx="8" fill="#E0E4E9" stroke="#48515C" stroke-width="2"/>
+      <text x="570" y="86" text-anchor="middle" font-weight="bold" fill="#48515C">3. Tanque</text>
+      <text x="570" y="106" text-anchor="middle" font-size="12" fill="#48515C">nivelado, a su estuche</text>
+      <line x1="200" y1="90" x2="242" y2="90" stroke="#48515C" stroke-width="2"/>
+      <polygon points="242,84 250,90 242,96" fill="#48515C"/>
+      <line x1="430" y1="90" x2="472" y2="90" stroke="#48515C" stroke-width="2"/>
+      <polygon points="472,84 480,90 472,96" fill="#48515C"/>
+      <text x="20" y="152" font-weight="bold" fill="#0B8F61">INSTALAR (material nuevo)</text>
+      <rect x="20" y="162" width="145" height="56" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="92" y="186" text-anchor="middle" font-weight="bold" fill="#0B4F8C">4. Tanque</text>
+      <text x="92" y="206" text-anchor="middle" font-size="12" fill="#0B4F8C">dedicado y compatible</text>
+      <rect x="185" y="162" width="145" height="56" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="257" y="186" text-anchor="middle" font-weight="bold" fill="#0B4F8C">5. Cartucho</text>
+      <text x="257" y="206" text-anchor="middle" font-size="12" fill="#0B4F8C">agitado, ventilación abierta</text>
+      <rect x="350" y="162" width="145" height="56" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="422" y="186" text-anchor="middle" font-weight="bold" fill="#0B4F8C">6. PreForm</text>
+      <text x="422" y="206" text-anchor="middle" font-size="12" fill="#0B4F8C">material y versión</text>
+      <rect x="515" y="162" width="145" height="56" rx="8" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <text x="587" y="186" text-anchor="middle" font-weight="bold" fill="#0B4F8C">7. Plataforma</text>
+      <text x="587" y="206" text-anchor="middle" font-size="12" fill="#0B4F8C">limpia o dedicada</text>
+      <line x1="165" y1="190" x2="179" y2="190" stroke="#0B4F8C" stroke-width="2"/>
+      <polygon points="179,185 185,190 179,195" fill="#0B4F8C"/>
+      <line x1="330" y1="190" x2="344" y2="190" stroke="#0B4F8C" stroke-width="2"/>
+      <polygon points="344,185 350,190 344,195" fill="#0B4F8C"/>
+      <line x1="495" y1="190" x2="509" y2="190" stroke="#0B4F8C" stroke-width="2"/>
+      <polygon points="509,185 515,190 509,195" fill="#0B4F8C"/>
+      <text x="340" y="246" text-anchor="middle" font-size="12" fill="#C0392B" font-weight="bold">Regla oficial: el cartucho sale antes que el tanque, y se cambian siempre los dos.</text>
+      <text x="340" y="263" text-anchor="middle" font-size="12" fill="#48515C">Esquema simplificado; los pasos completos están en el procedimiento.</text>
+    </svg>
+    <figcaption>Ilustración propia basada en el manual de la Form 3+ (apartados 4.3.3 a 4.3.5 y 5.4.2).</figcaption>
+  </figure>
+
+  <div class="proc" id="proc-cambiar-resina" data-t="Cambiar de resina en la Form 3+">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Pasar la Form 3+ de un material a otro (por ejemplo, de Grey Resin a Flame Retardant Resin) sin mezclar resinas, sin gotear resina dentro de la impresora y con el trabajo configurado para el material nuevo.</dd>
+      <dt>Cuándo</dt><dd>Cada vez que la siguiente impresión use un material o una versión de material distinta de la instalada.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Estuche del tanque saliente; tanque dedicado del material nuevo en su estuche; cartucho del material nuevo; cubierta naranja de la válvula del cartucho saliente; papel absorbente; herramienta para el tanque del material nuevo; computadora con PreForm; registro de tanques y cartuchos.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad. Cambie de guantes después de manipular el material saliente.</dd>
+      <dt>Preparación</dt><dd>Verificación previa completa (<a href="#s11-2">sección 11.2</a>). Superficie de trabajo plana y cubierta con papel absorbente, lejos de la luz solar directa. Recipiente de lavado del material saliente disponible.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Finalice la impresión en curso.</strong> Espere a que la pantalla indique que terminó; no abra la cubierta con piezas en movimiento. Revise la cola de trabajos: si queda alguno preparado para el material saliente, no lo inicie después del cambio (<a href="#cap-16">capítulo 16</a>).</p></li>
+      <li><p><strong>Retire la plataforma</strong> con las piezas, manteniéndola horizontal para controlar los goteos (<a href="#proc-retirar-plataforma-con-piezas">procedimiento del capítulo 20</a>; plataforma sin piezas: <a href="#proc-retirar-plataforma">procedimiento del capítulo 10</a>).</p></li>
+      <li><p><strong>Procese las piezas del material saliente</strong> con el tiempo y el solvente de ese material. Si hay una cubeta para cada material, use la suya; si hay una sola, anote en el control del solvente qué material lavó (<a href="#cap-20">capítulo 20</a> y <a href="#s21-7">sección 21.7</a>).</p></li>
+      <li><p><strong>Anote la vida del tanque saliente</strong> antes de retirarlo: días con resina y horas impresas en <span class="ui">Tank Details</span> (Detalles del tanque), según el <a href="#proc-consultar-vida-tanque">procedimiento del capítulo 8</a>.</p></li>
+      <li><p><strong>Cierre la ventilación y retire el cartucho</strong> saliente; coloque la cubierta naranja de la válvula y guárdelo en vertical (<a href="#proc-retirar-cartucho">procedimiento del capítulo 7</a>). El cartucho sale siempre antes que el tanque: si la válvula gotea, la gota cae en el tanque y no dentro de la impresora.</p></li>
+      <li><p><strong>Retire el tanque</strong> saliente nivelado y guárdelo en su propio estuche con la tapa cerrada (<a href="#proc-retirar-tanque">procedimiento del capítulo 8</a>). El mezclador pertenece a ese tanque: no lo pase a otro material (<a href="#cap-9">capítulo 9</a>).</p></li>
+      <li><p><strong>Identifique lo que guarda.</strong> Compruebe que el estuche, el tanque y el cartucho salientes llevan la etiqueta de su material (<a href="#s11-6">sección 11.6</a>) y guárdelos en la zona de ese material.</p></li>
+      <li><p><strong>Inspeccione el interior de la impresora.</strong> Con la cubierta abierta, busque gotas de resina en el soporte del tanque, los raíles, los contactos de resorte y el alojamiento del cartucho. Límpielas con papel absorbente seco. Cambie de guantes.</p></li>
+      <li><p><strong>Prepare el tanque del material nuevo.</strong> Saque de su estuche el tanque dedicado y confirme en la etiqueta el material, la versión del material y la versión del tanque. Inspeccione la película y la resina con la herramienta de ese material (<a href="#proc-inspeccionar-tanque">procedimiento del capítulo 8</a>) y remueva la resina antes de imprimir, como indica Formlabs.</p></li>
+      <li><p><strong>Instale el tanque</strong> del material nuevo con su mezclador en reposo a la izquierda (<a href="#proc-instalar-tanque">procedimiento del capítulo 8</a>).</p></li>
+      <li><p><strong>Instale el cartucho</strong> del material nuevo: compruebe la etiqueta, agítelo (Flame Retardant Resin: con fuerza, girándolo, al menos 2 minutos), retire la cubierta de la válvula, insértelo y abra la ventilación (<a href="#proc-instalar-cartucho">procedimiento del capítulo 7</a>).</p></li>
+      <li><p><strong>Compruebe el reconocimiento y la compatibilidad.</strong> En la pantalla de estado, el cartucho y el tanque deben mostrar el mismo material y la misma versión. Si aparece <span class="ui">Resin Tank Warning</span> (Advertencia del tanque) o <span class="ui">Cartridge Warning</span> (Advertencia del cartucho), deténgase y consulte la <a href="#s11-7">sección 11.7</a>.</p><figure class="fig" data-img="res-tanque-programacion-pantalla"></figure></li>
+      <li><p><strong>Configure el material en PreForm.</strong> En <span class="ui">Job Setup</span> (Configuración del trabajo) seleccione la Form 3+, el material y la versión exactos de la etiqueta del cartucho, y una altura de capa disponible para ese material (<a href="#proc-configurar-job-setup">procedimiento del capítulo 15</a>). Si el archivo se había preparado con otro material, revise de nuevo la orientación y los soportes antes de enviarlo (<a href="#cl-revision-preform">lista de revisión del capítulo 16</a>).</p></li>
+      <li><p><strong>Prepare la siguiente impresión.</strong> Instale una plataforma limpia o dedicada al material nuevo (<a href="#proc-instalar-plataforma">procedimiento del capítulo 10</a>; para limpiar una Build Platform 2 entre materiales, <a href="#proc-limpiar-bp2">procedimiento de desmontaje y lavado</a>). Si el tanque es nuevo y el material es viscoso, como Flame Retardant Resin, cébelo (<a href="#proc-cebar-tanque">procedimiento del capítulo 8</a>). Repase la lista <a href="#cl-tanque-antes-imprimir">«Tanque: comprobación antes de cada impresión»</a>.</p></li>
+      <li><p><strong>Envíe e inicie el trabajo</strong> (<a href="#proc-enviar-trabajo">procedimiento del capítulo 16</a>). En la impresora, confirme que el trabajo, el cartucho y el tanque muestran el mismo material antes de pulsar <span class="ui">Print</span> (Imprimir) (<a href="#proc-iniciar-desde-pantalla">procedimiento del capítulo 16</a>).</p></li>
+      <li><p><strong>Registre el cambio:</strong> fecha, códigos del tanque y del cartucho que salen y que entran, días y horas del tanque saliente y nombre del operador (<a href="#cap-35">capítulo 35</a>).</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla muestra el material nuevo, con la misma versión, en el cartucho y en el tanque; PreForm muestra ese mismo material en el trabajo; el tanque saliente está tapado en su estuche y etiquetado; el cartucho saliente está vertical, con la ventilación cerrada y la cubierta de la válvula; no hay gotas dentro de la impresora y el registro está actualizado.</p></div>
+    <div class="stop"><p>Detenga el cambio y avise al responsable del laboratorio si encuentra resina dentro de la impresora más allá del soporte del tanque (siga el <a href="#proc-resina-en-impresora">procedimiento del capítulo 4</a>), si ve resina en la ventana óptica (no la limpie sin el <a href="#proc-inspeccionar-ventana-optica">procedimiento del capítulo 25</a>), si la advertencia de material no desaparece con el tanque y el cartucho correctos, si la versión del tanque no admite el material nuevo o si no puede leer la versión de la resina en la etiqueta.</p></div>
+    <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES, REV 01), apartados 4.3.3 a 4.3.5, 5.4.2 y 5.4.3</a>; <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Formlabs — Storing resin tanks (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/Cleaning-and-maintaining-the-Build-Platform-2/">Formlabs — Cleaning and maintaining the Build Platform 2</a> (consultado 2026-12-14). Los pasos 3, 7, 8 (cambio de guantes) y 16 son recomendaciones del laboratorio.</p>
+  </div>
+
+  <ul class="checklist" id="cl-cambio-resina-rapido" data-t="Cambio de resina: lista rápida para la impresora">
+    <li>Impresión terminada y cola revisada.</li>
+    <li>Plataforma retirada; piezas al lavado de su propio material.</li>
+    <li>Vida del tanque saliente anotada.</li>
+    <li>Cartucho saliente fuera (ventilación cerrada, cubierta de la válvula puesta) antes que el tanque.</li>
+    <li>Tanque saliente en su estuche, tapado y etiquetado.</li>
+    <li>Interior de la impresora sin gotas; guantes cambiados.</li>
+    <li>Tanque nuevo dedicado, de versión compatible, inspeccionado e instalado.</li>
+    <li>Cartucho nuevo agitado, instalado y con la ventilación abierta.</li>
+    <li>Pantalla: mismo material y versión en tanque y cartucho.</li>
+    <li>PreForm: mismo material y versión en el trabajo.</li>
+    <li>Plataforma limpia o dedicada instalada.</li>
+    <li>Cambio anotado en el registro.</li>
+  </ul>
+
+  <h3>Qué hacer con la resina que queda en el tanque saliente</h3>
+  <p>Lo habitual es dejar la resina en su tanque dedicado, guardado en el estuche. Si necesita vaciar el tanque (para almacenarlo mucho tiempo, sustituirlo o reprogramarlo), Formlabs indica verter la resina en un recipiente opaco apto para resina; recomienda botellas opacas de boca ancha de HDPE o polipropileno. <strong>Nunca devuelva la resina al cartucho</strong>: puede contaminarlo con restos curados. Si hay fragmentos, filtre la resina antes de reutilizarla (<a href="#proc-filtrar-resina">procedimiento del capítulo 8</a>).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartado 8.1.1</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s11-4">
+  <h2>11.4 Reprogramar un tanque para otro material</h2>
+  <p>Reprogramar un tanque significa cambiar, desde la pantalla táctil, el material registrado en su chip para que la impresora acepte llenarlo con otra resina. Formlabs documenta esta función para los tanques de la generación Form 3 y pone como ejemplo un caso concreto: se empezó una impresión con un tanque nuevo, pero con el cartucho equivocado, y el tanque quedó programado con la resina incorrecta.</p>
+  <div class="callout acp" data-t="Política del laboratorio sobre la reprogramación"><p>El laboratorio cambia de resina con <strong>tanques dedicados</strong> (<a href="#s11-3">sección 11.3</a>) y usa la reprogramación solo como excepción: un tanque nuevo programado por error, o un tanque usado que el responsable del laboratorio autoriza a reasignar después de vaciarlo y limpiarlo. Limpiar un tanque para cambiar de resina puede contaminar el material nuevo; con Flame Retardant Resin, cuyas propiedades certificadas dependen de un proceso validado, el laboratorio prefiere un tanque nuevo o dedicado (<a href="#cap-14">capítulo 14</a>).</p></div>
+
+  <h3>Cuándo se permite</h3>
+  <p>La pantalla solo deja continuar con las combinaciones que Formlabs admite. El artículo oficial incluye un árbol de decisión que se resume así:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Reglas oficiales de reprogramación de tanques de la generación Form 3</caption>
+    <thead><tr><th>Situación</th><th>¿Se puede reprogramar?</th><th>Avisos de vida del tanque</th></tr></thead>
+    <tbody>
+      <tr><td>El material de destino es una resina para aplicaciones biocompatibles</td><td>No: el botón <span class="ui">Next</span> (Siguiente) queda desactivado</td><td>—</td></tr>
+      <tr><td>El tanque contuvo una resina biocompatible y el destino es una resina estándar o moderadamente agresiva</td><td>Sí, pero es irreversible: el tanque deja de servir para resinas biocompatibles</td><td>Según el grupo del destino</td></tr>
+      <tr><td>El destino pertenece al mismo grupo de resinas que el material actual</td><td>Sí</td><td>Se mantienen</td></tr>
+      <tr><td>El destino pertenece a otro grupo de resinas</td><td>Sí</td><td>Dejan de mostrarse (pantalla <span class="ui">NO LIFETIME WARNINGS</span>)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Reprogramming-a-Form-3-Form-3B-resin-tank/">Formlabs — Reprogramming a resin tank (Form 3/Form 3B)</a> (consultado 2026-12-14). Los grupos de resinas son los de la tabla de vida de tanques (<a href="#s8-11">sección 8.11</a>).</p>
+  <ul>
+    <li><strong>Resinas biocompatibles:</strong> la Form 3+ no imprime resinas para aplicaciones biocompatibles (son de la Form 3B y la Form 3B+; <a href="#s12-4">sección 12.4</a>). La restricción no afecta al trabajo habitual del laboratorio, pero explica por qué algunos materiales aparecen atenuados en la lista.</li>
+    <li><strong>Avisos de vida:</strong> Formlabs advierte que reprogramar un tanque con resinas agresivas o moderadamente agresivas desactiva las advertencias de vida del tanque. Desde ese momento, el control de la vida máxima depende solo del registro del laboratorio (<a href="#s8-4">sección 8.4</a>).</li>
+    <li><strong>Grey Resin y Flame Retardant Resin:</strong> en la tabla de vida, las dos quedan en el grupo «todas las demás resinas» (FR no figura entre las agresivas), por lo que, según el árbol oficial, el cambio entre ellas no debería desactivar los avisos. <span class="tag verificar">Pendiente de confirmar</span> en la pantalla del equipo la primera vez que se haga.</li>
+    <li><strong>Versión del tanque:</strong> antes de reprogramar, confirme que la versión del tanque admite el material de destino. Para Flame Retardant Resin, Formlabs indica tanques V2 o V2.1: no reprograme un tanque V1 para FR (<a href="#s8-2">sección 8.2</a>).</li>
+  </ul>
+
+  <div class="proc" id="proc-reprogramar-tanque" data-t="Reprogramar un tanque vaciado y limpio para otro material">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Asignar a otro material un tanque de la generación Form 3 que está vacío y limpio, para que la Form 3+ acepte llenarlo e imprimir con la nueva resina.</dd>
+      <dt>Cuándo</dt><dd>Solo en los casos de la política del laboratorio: tanque nuevo programado por error o tanque usado cuya reasignación autoriza el responsable. No aplica a resinas biocompatibles.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span>, con autorización del responsable del laboratorio si el tanque ya se usó.</dd>
+      <dt>Herramientas</dt><dd>Herramienta para el tanque del material que contenía; recipiente opaco de HDPE o polipropileno apto para resina, con tapa; papel absorbente; etiqueta nueva del laboratorio; cartucho del material de destino.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Impresora en reposo, sin impresión en curso. Versión del tanque compatible con el material de destino. Plataforma y cartucho retirados (el cartucho antes que el tanque).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Confirme que la reprogramación está permitida:</strong> destino no biocompatible, versión de tanque compatible y autorización registrada si el tanque es usado.</p></li>
+      <li><p><strong>Retire el tanque</strong> de la impresora y colóquelo en la base de su estuche (<a href="#proc-retirar-tanque">procedimiento del capítulo 8</a>).</p></li>
+      <li><p><strong>Inspeccione el tanque</strong> en busca de restos y daños. Si la película está dañada, no lo reprograme: retírelo de servicio (<a href="#s8-9">sección 8.9</a>).</p></li>
+      <li><p><strong>Vierta la resina</strong> del tanque por la canaleta en el recipiente opaco. No la devuelva al cartucho.</p></li>
+      <li><p><strong>Raspe</strong> con la herramienta para el tanque toda la resina restante hacia el recipiente, sin presionar la película. No use alcohol isopropílico (IPA) ni otro solvente en la película: puede dañarla.</p></li>
+      <li><p><strong>Cierre y etiquete el recipiente</strong> con el material, la versión y la fecha, y guárdelo para uso posterior o deséchelo según la FDS (<a href="#proc-almacenar-residuos">procedimiento del capítulo 4</a>).</p></li>
+      <li><p><strong>Inserte el tanque limpio</strong> en la impresora, con el mezclador en su posición de reposo.</p></li>
+      <li><p><strong>Abra la función de reprogramación:</strong> toque <span class="ui">Reprogram Tank</span> (Reprogramar tanque). Aparece la pantalla <span class="ui">REPROGRAM TANK</span>, paso 1 de 4, que recuerda que el tanque debe estar bien limpio. Si la impresora muestra <span class="ui">Resin Tank Warning</span> con un tanque sin usar y limpio, Formlabs indica que también puede reprogramarlo pulsando <span class="ui">Ignore</span> (Ignorar).</p><figure class="fig" data-img="res-tanque-reprogramar-pantalla"></figure></li>
+      <li><p><strong>Pulse <span class="ui">Next</span></strong> (Siguiente). En la pantalla <span class="ui">SELECT TARGET RESIN</span> (Seleccionar resina de destino), paso 2 de 4, elija el material y la versión exactos del cartucho que va a usar. Si <span class="ui">Next</span> queda desactivado, el destino no está permitido: no continúe.</p><figure class="fig" data-img="res-tanque-reprogramar-seleccionar"></figure></li>
+      <li><p><strong>Lea el aviso de vida</strong> si aparece <span class="ui">NO LIFETIME WARNINGS</span> (Sin advertencias de vida): el tanque dejará de mostrar avisos de vida. Pulse <span class="ui">Continue</span> (Continuar) solo si el responsable acepta controlar la vida por el registro.</p><figure class="fig" data-img="res-tanque-reprogramar-sin-avisos"></figure></li>
+      <li><p><strong>Verifique la confirmación.</strong> La pantalla <span class="ui">CONFIRM TANK REPROGRAMMING</span> (Confirmar reprogramación), paso 3 de 4, indica el material de origen y el de destino. Si son correctos, pulse <span class="ui">Reprogram</span> (Reprogramar).</p><figure class="fig" data-img="res-tanque-reprogramar-confirmar"></figure></li>
+      <li><p><strong>Pulse <span class="ui">Done</span></strong> (Hecho) en <span class="ui">TANK REPROGRAMMING COMPLETE</span>, paso 4 de 4. Vuelve a aparecer el menú <span class="ui">Maintenance</span> (Mantenimiento).</p><figure class="fig" data-img="res-tanque-reprogramar-completo"></figure></li>
+      <li><p><strong>Reetiquete el tanque y su estuche</strong> con el material nuevo y un código nuevo, y anote en el registro el origen («reprogramado desde…»), la fecha y la fecha del primer llenado original (<a href="#proc-registrar-tanque">procedimiento del capítulo 35</a>).</p></li>
+      <li><p><strong>Instale el cartucho</strong> del material de destino (<a href="#proc-instalar-cartucho">procedimiento del capítulo 7</a>) y compruebe que la pantalla muestra el mismo material en el tanque y en el cartucho.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla de estado muestra el tanque programado con el material y la versión de destino, igual que el cartucho; la etiqueta del laboratorio y el registro reflejan la reprogramación.</p></div>
+    <div class="stop"><p>No reprograme si no puede dejar el tanque libre de resina sin usar solventes en la película, si la película está dañada, si la versión del tanque no admite el material de destino o si el botón <span class="ui">Next</span> está desactivado. Ante cualquier duda, use un tanque nuevo.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Reprogramming-a-Form-3-Form-3B-resin-tank/">Formlabs — Reprogramming a resin tank (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Understanding-the-different-types-of-resin-tanks-Form-3/">Formlabs — Understanding the different types of resin tanks (Form 3/Form 3B/Form 3+/Form 3B+)</a> (consultado 2026-12-14). <span class="tag verificar">Pendiente de confirmar</span> la ruta exacta para llegar a <span class="ui">Reprogram Tank</span> en el firmware de la Form 3+ del laboratorio: el artículo no la detalla; solo indica que, al terminar, vuelve a aparecer el menú <span class="ui">Maintenance</span> (Mantenimiento). Confírmela en la pantalla del equipo (fotografía pendiente al final de esta sección). También queda pendiente confirmar si la reprogramación conserva los días y horas acumulados del tanque; mientras tanto, el registro del laboratorio sigue contando desde el primer llenado.</p>
+  </div>
+  <figure class="fig" data-img="lab-pantalla-menu-reprogramar"></figure>
+</section>
+
+<section class="sec" id="s11-5">
+  <h2>11.5 Buenas prácticas para prevenir la contaminación</h2>
+  <p>La contaminación entre materiales casi nunca se ve a simple vista. Llega por objetos que tocan dos resinas: la plataforma, la herramienta del tanque, un filtro, una espátula, los guantes o el solvente de lavado. La tabla separa lo que indica Formlabs de lo que añade el laboratorio.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Prácticas contra la contaminación entre materiales</caption>
+    <thead><tr><th>Práctica</th><th>Indicación oficial de Formlabs</th><th>Aplicación en el laboratorio</th></tr></thead>
+    <tbody>
+      <tr><td>Tanques dedicados</td><td>Use un tanque distinto para cada tipo de resina; limpiar un tanque para cambiar de resina puede causar contaminación y fallos.</td><td>Cada tanque lleva el código y el color de un solo material (<a href="#s11-6">sección 11.6</a>).</td></tr>
+      <tr><td>Tanque y cartucho juntos</td><td>Al cambiar de resina, cambie siempre los dos; el cartucho sale antes que el tanque.</td><td>Orden fijo del <a href="#proc-cambiar-resina">procedimiento de cambio</a>.</td></tr>
+      <tr><td>Etiquetado</td><td>Etiquete el tanque y su estuche con el tipo de resina y la antigüedad del tanque.</td><td>Etiqueta con código, material, versión y fecha de llenado en tanque, estuche, cartucho y recipientes.</td></tr>
+      <tr><td>No mezclar</td><td>No devuelva resina al cartucho. Algunas versiones no se mezclan con las anteriores (por ejemplo, Grey Resin V4.1).</td><td>Un cambio de versión que no se puede mezclar se trata como un cambio de material: tanque propio y versión correcta en PreForm.</td></tr>
+      <tr><td>Plataforma</td><td>Al cambiar de resina, desmonte la Build Platform 2 y lave el cuerpo y la superficie 5 minutos en la Form Wash con IPA o TPM; séquelos por completo.</td><td>Si hay dos plataformas, una por material, con el color en el asa (<a href="#cap-10">capítulo 10</a>).</td></tr>
+      <tr><td>Herramientas</td><td>Dentro del tanque solo se usa la herramienta para el tanque; se limpia con IPA o con 5 minutos en la Form Wash.</td><td>Una herramienta para el tanque, una espátula y filtros nuevos por material, marcados con su color.</td></tr>
+      <tr><td>Lavado</td><td>Tiempos y solventes por material en el artículo de tiempos de lavado (<a href="#cap-21">capítulo 21</a>).</td><td>Formlabs no exige cubetas separadas para Grey Resin y Flame Retardant Resin. Con dos cubetas, una por material (la de FR con IPA ≥ 99 %); con una sola, se anota el material de cada ciclo (<a href="#s21-7">sección 21.7</a>).</td></tr>
+      <tr><td>Luz</td><td>Guarde el tanque en su estuche con la tapa puesta; almacene la resina lejos de la luz solar directa, entre 10 y 25 °C.</td><td>Haga el cambio lejos de ventanas y no deje tanques abiertos sobre la mesa.</td></tr>
+      <tr><td>Registro de lotes</td><td>El lote y la vida útil se leen en la etiqueta del cartucho.</td><td>Cada cartucho y tanque se registra al recibirlo o al llenarlo (<a href="#cap-35">capítulo 35</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Formlabs — Storing resin tanks (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Resin-version-history/">Formlabs — Resin version history</a>; <a href="https://formlabs.com/support/Cleaning-and-maintaining-the-Build-Platform-2/">Formlabs — Cleaning and maintaining the Build Platform 2</a>; <a href="https://formlabs.com/support/Cleaning-After-a-Failed-Print-Form3/">Formlabs — Cleaning after a failed print (Form 3/Form 3B)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartados 5.4.2 y 6.5.2</a> (consultado 2026-12-14).</p>
+
+  <h3>Guantes, papel y superficies</h3>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Los guantes son el vehículo de contaminación más frecuente. Cámbielos después de manipular el material saliente y antes de tocar el tanque o el cartucho nuevos. Retire el papel absorbente usado con el material saliente antes de apoyar el tanque nuevo. Las reglas generales de orden y de zonas de trabajo están en la <a href="#s4-6">sección 4.6</a>.</p>
+
+  <h3>Resinas claras y oscuras</h3>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Formlabs no publica un procedimiento específico para pasar de una resina oscura a una clara, pero la consecuencia de un error es distinta: una traza de resina negra o gris se nota de inmediato en una pieza transparente o blanca, mientras que una traza de resina clara en una oscura pasa inadvertida y puede alterar propiedades sin que se vea. Por eso el laboratorio aplica las mismas reglas en ambos sentidos y, cuando comparte un elemento entre materiales (por ejemplo, una sola plataforma), lo limpia como si el material nuevo fuera transparente. Grey Resin y Flame Retardant Resin tienen tonos grises parecidos: no confíe en el color de la resina para saber qué hay en un tanque; lea la etiqueta y la pantalla.</p>
+
+  <h3>Materiales especializados</h3>
+  <p>Si el laboratorio incorpora otro material, revise su ficha (<a href="#cap-12">capítulo 12</a>) antes del primer cambio: algunos exigen equipo o solvente dedicados. Ejemplos oficiales de materiales compatibles con la Form 3+:</p>
+  <ul>
+    <li><strong>Alumina 4N Resin:</strong> se lava solo en Ceramic Wash Solution, en una cubeta separada, y nunca con agua ni IPA, porque la pieza se agrieta. Su página de producto solo indica la Stainless Steel Build Platform (plataforma de acero inoxidable) para la Form 3.</li>
+    <li><strong>ESD Resin:</strong> Formlabs pide una cubeta de lavado separada para que la resina no pase a otras piezas.</li>
+    <li><strong>PU Rigid 650 y PU Rigid 1000:</strong> se lavan en PGDA (diacetato de propilenglicol), no en IPA, que degrada sus propiedades.</li>
+    <li><strong>Silicone 40A Resin:</strong> se lava en una mezcla 80/20 de IPA y acetato de n-butilo, o en IPA solo siguiendo la guía de sonicación de Formlabs.</li>
+    <li><strong>Resinas biocompatibles:</strong> exigen tanque, plataforma y equipo de acabado dedicados, pero no se imprimen en la Form 3+.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Formlabs — Form Wash/Form Wash L time settings</a>; <a href="https://formlabs.com/products/ceramic-alumina-4n-resin/">Formlabs — Alumina 4N Resin (tienda)</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a> (consultado 2026-12-14). Los tiempos de lavado de cada material están en el <a href="#cap-21">capítulo 21</a>; no los extrapole de un material a otro.</p>
+</section>
+
+<section class="sec" id="s11-6">
+  <h2>11.6 Sistema visual de identificación del laboratorio</h2>
+  <div class="callout acp" data-t="Sistema propio del laboratorio"><p>Este sistema es una <strong>recomendación del laboratorio</strong>, no un sistema de Formlabs. Formlabs solo indica etiquetar el tanque y su estuche con el tipo de resina y la antigüedad. El laboratorio lo amplía para que cualquier operador identifique de un vistazo, y sin depender del color de la resina, a qué material pertenece cada tanque, cartucho, plataforma, herramienta y recipiente.</p></div>
+
+  <h3>Código de color y códigos internos</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Código de color del laboratorio</caption>
+    <thead><tr><th>Color de la etiqueta</th><th>Significado</th><th>Abreviatura en el código</th><th>Ejemplos de código</th></tr></thead>
+    <tbody>
+      <tr><td>Gris</td><td>Grey Resin</td><td>GREY</td><td>TAN-GREY-01, CAR-GREY-01</td></tr>
+      <tr><td>Rojo</td><td>Flame Retardant Resin</td><td>FR</td><td>TAN-FR-01, CAR-FR-01</td></tr>
+      <tr><td>Ámbar</td><td>En observación: elemento pendiente de revisión (por ejemplo, tanque con desgaste dudoso o cartucho con etiqueta ilegible)</td><td>—</td><td>Se añade una franja ámbar sobre la etiqueta del material</td></tr>
+      <tr><td>Blanco con texto negro «FUERA DE SERVICIO»</td><td>No usar: tanque dañado o al final de su vida, cartucho con fuga, recipiente contaminado</td><td>—</td><td>Cubre la etiqueta de color (<a href="#s8-9">sección 8.9</a>)</td></tr>
+      <tr><td>Otro color asignado por el responsable</td><td>Cualquier material nuevo que se incorpore</td><td>Nombre corto del material</td><td>Nunca gris ni rojo</td></tr>
+    </tbody>
+  </table></div>
+  <div class="table-wrap"><table class="t">
+    <caption>Códigos internos por tipo de elemento</caption>
+    <thead><tr><th>Prefijo</th><th>Elemento</th><th>Dónde se coloca la etiqueta</th><th>Datos mínimos</th></tr></thead>
+    <tbody>
+      <tr><td>TAN</td><td>Tanque y su estuche</td><td>Etiqueta completa en la tapa y en la base del estuche; en el tanque, una etiqueta pequeña en la cara exterior de la pared frontal del marco</td><td>Código, material y versión, versión del tanque, fecha del primer llenado, estado</td></tr>
+      <tr><td>CAR</td><td>Cartucho</td><td>Cuerpo del cartucho, sin tapar el chip, la válvula ni la etiqueta del fabricante</td><td>Código, material y versión, fecha de recepción, fecha de primera instalación</td></tr>
+      <tr><td>PLA</td><td>Plataforma (si hay una por material)</td><td>Asa</td><td>Código y color</td></tr>
+      <tr><td>HER</td><td>Juego de herramientas por material: herramienta para el tanque, espátula, embudo o soporte de filtro</td><td>Mango o bolsa de almacenamiento</td><td>Código y color</td></tr>
+      <tr><td>LAV</td><td>Cubeta o recipiente de lavado</td><td>Exterior de la cubeta y su tapa</td><td>Código, material, solvente, fecha de llenado (<a href="#s21-7">sección 21.7</a>)</td></tr>
+      <tr><td>REC</td><td>Recipiente opaco con resina sobrante o vaciada</td><td>Cuerpo y tapa</td><td>Código, material y versión, fecha, origen (tanque)</td></tr>
+    </tbody>
+  </table></div>
+  <p>Los códigos TAN y CAR son los mismos que usa el control de inventario del <a href="#cap-35">capítulo 35</a> (procedimientos <a href="#proc-registrar-tanque">Registrar y etiquetar un tanque</a> y <a href="#proc-registrar-cartucho">Registrar un cartucho nuevo</a>). El número es correlativo y no se reutiliza: un tanque dado de baja conserva su código en el historial.</p>
+
+  <figure class="fig diagram" data-t="Ilustración: etiquetas del laboratorio para tanque y cartucho">
+    <svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="700" height="380" fill="#FFFFFF"/>
+      <text x="350" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#0B4F8C">Modelo de etiquetas del laboratorio (no a escala)</text>
+      <text x="20" y="50" font-weight="bold" fill="#48515C">Tanque y estuche</text>
+      <rect x="20" y="60" width="320" height="190" rx="8" fill="#FFFFFF" stroke="#48515C" stroke-width="2"/>
+      <rect x="20" y="60" width="72" height="190" rx="8" fill="#C0392B"/>
+      <rect x="80" y="60" width="12" height="190" fill="#C0392B"/>
+      <text x="56" y="162" text-anchor="middle" font-size="26" font-weight="bold" fill="#FFFFFF">FR</text>
+      <text x="104" y="90" font-size="20" font-weight="bold" fill="#48515C">TAN-FR-01</text>
+      <text x="104" y="116" fill="#48515C">Flame Retardant Resin · V1</text>
+      <text x="104" y="138" fill="#48515C">Tanque: Form 3 Resin Tank V2.1</text>
+      <text x="104" y="160" fill="#48515C">Primer llenado: ____-__-__</text>
+      <text x="104" y="182" fill="#48515C">Responsable: __________</text>
+      <text x="104" y="204" fill="#48515C">Estado: EN USO</text>
+      <text x="104" y="232" font-size="11" fill="#48515C">No cubrir la etiqueta V2.1 ni el chip</text>
+      <text x="370" y="50" font-weight="bold" fill="#48515C">Cartucho</text>
+      <rect x="370" y="60" width="310" height="190" rx="8" fill="#FFFFFF" stroke="#48515C" stroke-width="2"/>
+      <rect x="370" y="60" width="72" height="190" rx="8" fill="#48515C"/>
+      <rect x="430" y="60" width="12" height="190" fill="#48515C"/>
+      <text x="406" y="162" text-anchor="middle" font-size="18" font-weight="bold" fill="#FFFFFF">GREY</text>
+      <text x="454" y="90" font-size="20" font-weight="bold" fill="#48515C">CAR-GREY-01</text>
+      <text x="454" y="116" fill="#48515C">Grey Resin · V4.1</text>
+      <text x="454" y="138" fill="#48515C">Recibido: ____-__-__</text>
+      <text x="454" y="160" fill="#48515C">1.ª instalación: ____-__-__</text>
+      <text x="454" y="182" fill="#48515C">Lote y vencimiento:</text>
+      <text x="454" y="204" fill="#48515C">ver etiqueta del fabricante</text>
+      <text x="454" y="232" font-size="11" fill="#48515C">No cubrir chip, válvula ni etiqueta de lote</text>
+      <text x="20" y="282" font-weight="bold" fill="#48515C">Código de color</text>
+      <rect x="20" y="292" width="36" height="22" fill="#48515C"/>
+      <text x="64" y="308" fill="#48515C">Grey Resin</text>
+      <rect x="170" y="292" width="36" height="22" fill="#C0392B"/>
+      <text x="214" y="308" fill="#48515C">Flame Retardant Resin</text>
+      <rect x="390" y="292" width="36" height="22" fill="#B26A00"/>
+      <text x="434" y="308" fill="#48515C">En observación</text>
+      <rect x="560" y="292" width="36" height="22" fill="#FFFFFF" stroke="#48515C" stroke-width="2"/>
+      <text x="604" y="302" font-size="10" fill="#48515C">FUERA DE</text>
+      <text x="604" y="314" font-size="10" fill="#48515C">SERVICIO</text>
+      <text x="350" y="350" text-anchor="middle" font-size="12" fill="#48515C">Los campos con rayas se completan a mano al etiquetar. El color siempre va acompañado del texto (GREY o FR),</text>
+      <text x="350" y="368" text-anchor="middle" font-size="12" fill="#48515C">para que la identificación no dependa de distinguir colores.</text>
+    </svg>
+    <figcaption>Ilustración propia: modelo de etiqueta del laboratorio. Recomendación del laboratorio; no es un formato de Formlabs.</figcaption>
+  </figure>
+
+  <h3>Reglas de colocación</h3>
+  <ul>
+    <li>No pegue etiquetas sobre la película del tanque, el chip de identificación, los raíles de apoyo, la canaleta ni la pequeña etiqueta de versión del tanque (V2 o V2.1, en la parte posterior izquierda). Después de etiquetar un tanque, compruebe que encaja con un clic y queda a ras de la pared posterior.</li>
+    <li>En el cartucho, no tape la etiqueta de lote y vencimiento del fabricante, el chip, la válvula ni la tapa de ventilación (<a href="#s7-8">sección 7.8</a>).</li>
+    <li>Use etiquetas resistentes a la resina y al IPA, o protéjalas con cinta transparente. No escriba con marcador directamente sobre el tanque.</li>
+    <li>Cuando un elemento queda fuera de servicio, cubra la etiqueta de color con la de «FUERA DE SERVICIO» y sepárelo del resto (<a href="#cl-decision-tanque">lista de decisión del capítulo 8</a>).</li>
+  </ul>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-v21-etiqueta"></figure>
+    <figure class="fig" data-img="res-cartucho-lote-aaaammdd"></figure>
+  </div>
+  <p class="fuente">Fuente de las zonas que no deben cubrirse: <a href="https://formlabs.com/support/Understanding-the-different-types-of-resin-tanks-Form-3/">Formlabs — Understanding the different types of resin tanks</a>; <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Formlabs — Resin cartridge maintenance and storage</a> (consultado 2026-12-14). <span class="tag verificar">Pendiente de confirmar</span> con el primer tanque etiquetado que la etiqueta del marco no roza la cubierta ni el soporte; documéntelo con la fotografía siguiente.</p>
+  <figure class="fig" data-img="lab-etiquetas-sistema"></figure>
+
+  <h3>Zonas de almacenamiento por material</h3>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Reserve un estante o una bandeja para cada material, rotulados con el mismo color: cartuchos en vertical, tanques en su estuche en horizontal, herramientas del juego HER y recipientes REC. Así, un elemento fuera de su zona se detecta de inmediato. Las condiciones de almacenamiento oficiales de cartuchos y tanques están en las listas <a href="#cl-almacenar-cartucho">«Almacenamiento correcto de cartuchos»</a> y <a href="#cl-almacenar-tanque">«Antes de guardar un tanque»</a>.</p>
+  <figure class="fig" data-img="lab-almacenamiento-resina"></figure>
+</section>
+
+<section class="sec" id="s11-7">
+  <h2>11.7 Problemas frecuentes al cambiar de resina</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Mensajes y síntomas durante un cambio de resina</caption>
+    <thead><tr><th>Mensaje o síntoma</th><th>Causa probable</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Resin Tank Warning</span> (Advertencia del tanque)</td><td>Con el cartucho ya insertado, el tanque está programado con otra resina</td><td>Retire el tanque y coloque el dedicado al material del cartucho. Solo si el tanque está sin usar y limpio, pulse <span class="ui">Ignore</span> para reprogramarlo (<a href="#proc-reprogramar-tanque">procedimiento</a>).</td></tr>
+      <tr><td><span class="ui">Cartridge Warning</span> (Advertencia del cartucho)</td><td>Con el tanque ya insertado, el cartucho es de otra resina</td><td>Retire el cartucho y coloque el del material del tanque.</td></tr>
+      <tr><td><span class="ui">Resin Tank and Cartridge Warning</span></td><td>Tanque y cartucho no coinciden con el material del trabajo</td><td>Instale el tanque y el cartucho del material del trabajo, o corrija el material en PreForm y vuelva a enviar el trabajo.</td></tr>
+      <tr><td>Un tanque nuevo quedó programado con el material equivocado</td><td>Se insertó con el cartucho de otra resina y empezó a llenarse</td><td>Vacíelo y límpielo sin solventes y reprograme (<a href="#proc-reprogramar-tanque">procedimiento</a>), o dedíquelo al material con el que quedó programado.</td></tr>
+      <tr><td>La impresora no llena el tanque o no permite imprimir</td><td>La versión del tanque no es compatible con la resina (ejemplo oficial: un tanque V2 con Castable Wax 40 Resin)</td><td>Use un tanque de versión compatible; para Flame Retardant Resin, V2 o V2.1 (<a href="#s8-2">sección 8.2</a>).</td></tr>
+      <tr><td>Piezas con manchas, color extraño o propiedades anómalas después de un cambio</td><td>Contaminación por herramienta, plataforma, guantes o solvente compartidos</td><td>No use la pieza para un trabajo final; revise el tanque y la resina (<a href="#cap-27">capítulo 27</a>) y repase la <a href="#s11-5">sección 11.5</a>. Si hubo mezcla de resinas en el tanque, deseche esa resina según la FDS.</td></tr>
+      <tr><td>Gotas de resina dentro de la impresora tras retirar el tanque</td><td>Se retiró el tanque antes que el cartucho o se inclinó el tanque</td><td>Límpielas con papel absorbente si están en zonas accesibles; si llegaron a otras zonas, siga el <a href="#proc-resina-en-impresora">procedimiento del capítulo 4</a>.</td></tr>
+      <tr><td>El tanque no muestra avisos de vida</td><td>Se reprogramó a una resina de otro grupo de vida</td><td>Controle la vida por el registro del laboratorio (<a href="#s8-4">sección 8.4</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Reprogramming-a-Form-3-Form-3B-resin-tank/">Formlabs — Reprogramming a resin tank (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Understanding-the-different-types-of-resin-tanks-Form-3/">Formlabs — Understanding the different types of resin tanks</a> (consultado 2026-12-14). La lista completa de mensajes está en el <a href="#cap-31">capítulo 31</a> y el diagnóstico guiado en el <a href="#cap-30">capítulo 30</a>.</p>
+
+  <h3>Datos pendientes de este capítulo</h3>
+  <ul>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Ruta del menú hasta <span class="ui">Reprogram Tank</span> en el firmware instalado (fotografía <code>lab-pantalla-menu-reprogramar</code>).</li>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Si la reprogramación entre Grey Resin y Flame Retardant Resin mantiene los avisos de vida y si conserva los días y horas acumulados del tanque (soporte de Formlabs o prueba controlada con un tanque fuera de servicio).</li>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Ubicación de la etiqueta en el marco del tanque sin interferir con la instalación (fotografía <code>lab-etiquetas-sistema</code>).</li>
+  </ul>
+</section>

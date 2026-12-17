@@ -115,7 +115,9 @@
     t: 'Versiones y vida útil de tanques', icon: 'tank', href: '',
     render(el, o) {
       const d = T(); const f = o.material ? o.material.split(',').map((x) => norm(x.trim())) : null;
-      const vida = d.vida_por_material.filter((v) => !f || f.some((x) => norm(v.material).indexOf(x.replace(/-/g, ' ')) >= 0 || norm(v.material).indexOf(x) >= 0));
+      const nombres = f && H.filteredMats ? H.filteredMats({ material: o.material }).map((m) => norm(m.nombre)) : [];
+      const terms = nombres.length ? nombres : (f || []);
+      const vida = d.vida_por_material.filter((v) => !f || terms.some((x) => norm(v.material).indexOf(x.replace(/-/g, ' ')) >= 0 || norm(v.material).indexOf(x) >= 0));
       el.innerHTML = (d.versiones.length ? '<div class="table-wrap"><table class="t"><thead><tr><th>Tanque</th><th>Compatibilidad</th><th>Características</th><th>Vida útil indicada</th><th>Fuente</th></tr></thead><tbody>' +
         d.versiones.map((v) => '<tr><td><b>' + esc(v.nombre) + '</b>' + (v.notas ? '<br><span class="small muted">' + esc(v.notas) + '</span>' : '') + '</td><td>' + esc(v.compatibilidad || '') + '</td><td>' + H.list(v.caracteristicas) + '</td><td>' + esc(v.vida_util || '') + '</td><td>' + H.srcLink(v.fuente, 'Formlabs') + '</td></tr>').join('') + '</tbody></table></div>' : '') +
         (vida.length ? '<h4>Indicaciones por material</h4><div class="table-wrap"><table class="t"><thead><tr><th>Material</th><th>Tanque</th><th>Indicación</th><th>Fuente</th></tr></thead><tbody>' +

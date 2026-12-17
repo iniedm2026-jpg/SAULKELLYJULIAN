@@ -11,11 +11,11 @@ CONFIG = {
     'laboratorio': 'Laboratorio de impresión 3D',
     'autor': 'Kelly Reyes',
     'version': '1.0',
-    'fecha': '2026-12-03',
+    'fecha': '2026-12-14',
     'idioma': 'Español',
     'equipo': 'Formlabs Form 3+ (impresora de estereolitografía de baja fuerza, LFS)',
     # Imagen de portada: id de una imagen registrada en fuente/datos/fotos_*.json
-    'portada': 'eq-form3plus-frontal',
+    'portada': 'eq-form3plus-hero',
     # URL donde se publicará el manual. Mientras esté vacía, el QR se muestra como espacio reservado.
     'url_publicacion': '',
     'guiaRapida': [
@@ -51,7 +51,7 @@ CONFIG = {
         '<p>Precios y disponibilidad: solo se muestran los publicados por fuentes verificables, con fecha de consulta. Cambian con el tiempo; confirme con el proveedor antes de comprar.</p>'
         '<p>Residuos: gestione resina, piezas sin curar, solventes usados y materiales contaminados según la SDS y las disposiciones ambientales de la institución. No vierta resina ni solventes al desagüe.</p>'),
     'versiones': [
-        {'v': '1.0', 'f': '2026-12-03', 'd': 'Primera edición completa: 41 capítulos, manual interactivo HTML y PDF.', 'r': 'Kelly Reyes'},
+        {'v': '1.0', 'f': '2026-12-14', 'd': 'Primera edición completa: 41 capítulos, manual interactivo HTML y PDF. Fuentes consultadas del 2026-12-03 al 2026-12-14.', 'r': 'Kelly Reyes'},
     ],
 }
 

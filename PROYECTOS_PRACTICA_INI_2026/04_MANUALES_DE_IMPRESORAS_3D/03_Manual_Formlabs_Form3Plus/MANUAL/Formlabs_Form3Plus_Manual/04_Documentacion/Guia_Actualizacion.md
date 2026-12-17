@@ -37,8 +37,17 @@ py _herramientas/generar_documentacion.py
 ```
 
 1. `compilar.py` une capítulos, datos e imágenes, optimiza las imágenes para la web y escribe `02_Prototipo_Navegable/data/`. Revise `_herramientas/informe_compilacion.md`: debe terminar **sin errores** (imágenes no registradas, enlaces internos rotos, módulos desconocidos).
-2. `generar_pdf.py` crea `01_Manual_PDF/Manual_Formlabs_Form3Plus_V1.0.pdf` con índice numerado, marcadores y metadatos.
-3. `generar_documentacion.py` actualiza `Referencias.md`, `Fotografias_Pendientes.md` e `Inventario_de_Recursos.md`.
+2. `generar_pdf.py` crea `01_Manual_PDF/Manual_Formlabs_Form3Plus_V1.0.pdf` con índice numerado, marcadores y metadatos. Al final recomprime las imágenes grandes a JPEG (unos 5 minutos más; de ~95 MB a ~64 MB); para una prueba rápida use `py _herramientas/generar_pdf.py --sin-comprimir`.
+3. `generar_documentacion.py` actualiza `Referencias.md`, `Fotografias_Pendientes.md`, `Inventario_de_Recursos.md` y `Pendientes_de_Confirmar.md`.
+
+Para revisar uno o varios capítulos sin regenerar nada (por ejemplo, mientras los edita), use el validador:
+
+```
+py _herramientas/validar_capitulo.py 14 25
+py _herramientas/validar_capitulo.py --datos _herramientas/fuente/datos/accesorios.json
+```
+
+Comprueba metadatos, numeración de secciones, identificadores duplicados, enlaces internos, imágenes registradas, módulos y etiquetas sin cerrar.
 
 ## 4. Tareas frecuentes
 
@@ -51,6 +60,9 @@ Edite `capNN.html`. Mantenga la numeración de secciones (`<section class="sec" 
 3. Guarde la foto con el **nombre exacto** en `02_Prototipo_Navegable/assets/images/laboratorio/` (JPG, ≥ 1600 px de ancho recomendado).
 4. El HTML la muestra automáticamente. Para incluirla en el PDF, vuelva a ejecutar `generar_pdf.py`.
 5. Copie también el original a `03_Recursos_Visuales/Fotografias/<carpeta>/` como archivo de respaldo.
+
+### 4.2 bis Resolver un dato «Pendiente de confirmar»
+`04_Documentacion/Pendientes_de_Confirmar.md` lista todos los puntos por capítulo y sección. Compruebe el dato en el equipo del laboratorio (pantalla, etiqueta, firmware, factura) o con Formlabs, corrija el texto del capítulo, quite la marca `<span class="tag verificar">` o cambie el aviso `callout verificar` por el que corresponda (`oficial` o `acp`) y regenere.
 
 ### 4.3 Reemplazar una imagen oficial
 Coloque el nuevo archivo en `03_Recursos_Visuales/…`, actualice su entrada en `fotos_*.json` (`archivo`, `origen_url`, `descripcion`, `modelo`) y compile. **Abra la imagen** antes de registrarla: no use fotografías de la Form 4, Form 3L ni Form 2 como si fueran de la Form 3+.

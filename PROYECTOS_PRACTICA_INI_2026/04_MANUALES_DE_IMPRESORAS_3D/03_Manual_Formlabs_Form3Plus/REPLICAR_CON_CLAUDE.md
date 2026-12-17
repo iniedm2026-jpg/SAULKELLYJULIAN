@@ -5,7 +5,7 @@ Es el manual de la Formlabs Form 3+ para la División de Ingeniería de la ACP. 
 
 - **Formato:** PDF y HTML interactivo con el estilo del manual H2S. El repositorio público de referencia es github.com/sbarria1209-droid/H2S_Manual_Fase1.
 - **Fuente única:** los capítulos están en `_herramientas\fuente\capitulos\capNN.html` y los datos en `_herramientas\fuente\datos\*.json`. `compilar.py` produce los datos del HTML y `generar_pdf.py` produce el PDF.
-- **Estado:** el proyecto quedó a medias. Hay 23 de 41 capítulos escritos, 11 compilados, y falta el ZIP final.
+- **Estado:** versión 1.0 completa del 14/12/2026: 41 de 41 capítulos, compilación sin errores y PDF de 778 páginas. Faltan las 83 fotos del laboratorio, los 121 datos por confirmar y el QR (ver el README).
 
 ## Requisitos del equipo
 - **Windows 10.** Trabaje en `D:\`, porque C: está casi lleno.
@@ -38,9 +38,9 @@ Continúa el manual Formlabs Form 3+ (ACP, División de Ingeniería, autora Kell
 D:\manual formlabs3\Formlabs_Form3Plus_Manual (si no existe, ármala con MANUAL\ y FUENTE\ de
 04_MANUALES_DE_IMPRESORAS_3D\03_Manual_Formlabs_Form3Plus según REPLICAR_CON_CLAUDE.md).
 Lee _herramientas\ESPECIFICACION_CONTENIDO.md, 04_Documentacion\Guia_Actualizacion.md y el README.md del
-proyecto. Faltan los capítulos 05, 06, 11, 12, 14, 18, 19, 21-24, 31-34, 39, 40 y 41, registrar las imágenes
-que citan los capítulos (66 errores en informe_compilacion.md), generar_documentacion.py, README.md,
-Control_de_Calidad.md, revisión del PDF página por página y el ZIP FORMLABS_FORM3PLUS_MANUAL_COMPLETO_V1.0.zip.
+proyecto. La v1.0 está completa (41 capítulos). Lo pendiente: integrar las fotos del laboratorio de
+04_Documentacion\Fotografias_Pendientes.md, resolver los datos de Pendientes_de_Confirmar.md, activar el QR
+(Guia_QR.md) y regenerar con compilar.py, generar_pdf.py y generar_documentacion.py (0 errores).
 Reglas: fuente principal = manual oficial Form 3+ ES REV 01 (en _investigacion); no inventes datos; verifica
 enlaces y precios; separa Oficial / Recomendación del laboratorio / Pendiente de confirmar; solo procedimientos
 válidos para la Form 3+ (Grey V5 es solo Form 4; no uses fotos de Form 4/3L/2); lavado y curado por material,
@@ -53,11 +53,11 @@ versión y generación; redacta de usted, con punto decimal. No publiques nada. 
 - **Capítulos y documentos generados:**
   - El capítulo 41 (referencias) lo arma `compilar.py` a partir de los `referencias_*.json`.
   - No hay que editar a mano `02_Prototipo_Navegable\data\*` ni `Fuente_Editable\Manual_Form3Plus_impresion.html`, porque se regeneran.
-- **Agentes de contenido:** en la sesión original, 8 o 9 agentes escribían capítulos, datos y fotos en paralelo. El corte por límite de uso los detuvo, así que hay que revisar lo que entregaron antes de seguir. Por ejemplo, el capítulo 25 cita imágenes que todavía no están registradas.
+- **Agentes de contenido:** varios agentes escribieron capítulos, datos y fotos en paralelo. `validar_capitulo.py` y `compilar.py` detectan imágenes sin registrar e identificadores duplicados: ejecútelos después de cada cambio.
 - **Capturas:** en las capturas de PreForm o de la impresora hay que ocultar contraseñas, direcciones IP y datos internos.
 
 ## Cómo verificar que quedó bien
 - `informe_compilacion.md` no tiene errores, y aparecen 41 capítulos con todas sus imágenes registradas.
-- El PDF tiene índice numerado, marcadores y portada con foto real. Se revisa página por página para que no haya páginas vacías ni tablas partidas.
+- El PDF tiene índice numerado y marcadores. Se revisa página por página para que no haya páginas vacías ni tablas partidas.
 - La prueba de rutas en el navegador pasa sin errores de JavaScript con el contenido completo.
-- Existe `FORMLABS_FORM3PLUS_MANUAL_COMPLETO_V1.0.zip`.
+- `04_Documentacion\Control_de_Calidad.md` queda actualizado con las pruebas nuevas.

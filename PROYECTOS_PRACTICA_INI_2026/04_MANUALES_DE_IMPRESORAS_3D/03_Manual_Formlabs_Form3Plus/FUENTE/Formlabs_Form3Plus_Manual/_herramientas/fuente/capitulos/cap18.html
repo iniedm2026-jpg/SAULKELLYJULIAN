@@ -1,0 +1,318 @@
+<!--meta {"n": 18, "id": "optimizacion-tiempo-resina", "titulo": "Optimización del tiempo y consumo de resina", "resumen": "Cómo reducir el tiempo de impresión y el consumo de resina en la Form 3+ sin perder calidad: altura de capa, orientación y altura total, distribución, soportes, material, vaciado con drenaje, estimaciones de PreForm, prevención de fallos y criterios por tipo de trabajo.", "nivel": "Operador", "icon": "gauge"} -->
+
+<section class="sec" id="s18-1">
+  <h2>18.1 Qué determina el tiempo y el consumo de resina</h2>
+  <p>En la Form 3+ cada trabajo se construye capa por capa: el láser de la LPU (<em>Light Processing Unit</em>, unidad de procesamiento de luz) recorre la sección de las piezas en cada capa, la plataforma sube, la pieza se separa de la película del tanque y el mezclador repasa la resina antes de la capa siguiente (ver <a href="#cap-1">capítulo 1</a>). Por eso el tiempo depende sobre todo de <strong>cuántas capas</strong> tiene el trabajo y de <strong>cuánta superficie</strong> debe curar el láser en cada una. La resina consumida es la de las piezas más la de los soportes y la base (<em>raft</em>), más la que se pierde por fallos, goteo y limpieza.</p>
+  <p>Formlabs explica que, en las impresoras láser, cada capa se completa rápido cuando el láser no tiene que cubrir un área grande; con piezas medianas o grandes, o con lotes, el tiempo por capa aumenta. Optimizar consiste en decidir, con criterio, qué se puede ajustar sin comprometer lo que el solicitante necesita.</p>
+
+  <div class="table-wrap"><table class="t">
+    <caption>Factores que influyen en el tiempo y en la resina</caption>
+    <thead><tr><th>Factor</th><th>Efecto en el tiempo</th><th>Efecto en la resina</th><th>Sección</th></tr></thead>
+    <tbody>
+      <tr><td>Altura de capa</td><td>Capas más gruesas: menos capas y menos tiempo.</td><td>Los soportes se generan distinto según la capa.</td><td><a href="#s18-2">18.2</a></td></tr>
+      <tr><td>Orientación y altura total</td><td>Más altura en Z: más capas.</td><td>Cambia la cantidad y la longitud de los soportes.</td><td><a href="#s18-3">18.3</a></td></tr>
+      <tr><td>Número y tamaño de piezas</td><td>Más área que recorrer en cada capa.</td><td>Más volumen de piezas y de bases.</td><td><a href="#s18-4">18.4</a></td></tr>
+      <tr><td>Soportes y tipo de base</td><td>El tipo de base influye en las primeras capas.</td><td><span class="ui">Mini Rafts</span> ahorra resina frente a la base completa.</td><td><a href="#s18-5">18.5</a></td></tr>
+      <tr><td>Material</td><td>Draft Resin imprime más rápido que las resinas de uso general.</td><td>Cada resina necesita su propio tanque.</td><td><a href="#s18-6">18.6</a></td></tr>
+      <tr><td>Vaciado (pieza hueca)</td><td>Reduce el tiempo de impresión.</td><td>Reduce el volumen de resina.</td><td><a href="#s18-7">18.7</a></td></tr>
+      <tr><td>Fallos de impresión</td><td>Se pierde todo el tiempo invertido.</td><td>Se pierde la resina curada y se desgasta el tanque.</td><td><a href="#s18-9">18.9</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/blog/sla-dlp-msla-lcd-resin-3d-printer-comparison/">Formlabs — SLA vs. DLP vs. MSLA (LCD) resin 3D printers (apartado «Speed and Throughput»)</a>; <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a>; <a href="https://formlabs.com/global/support/Model-Orientation/">Formlabs — Model orientation</a>; <a href="https://formlabs.com/support/Advanced-Support-Structure-Settings/">Formlabs — Advanced support structure settings</a>; <a href="https://formlabs.com/support/Hollowing-models-in-PreForm/">Formlabs — Hollowing models in PreForm</a> (consultados 2026-12-14).</p>
+
+  <div class="callout oficial" data-t="Las cifras de PreForm son estimaciones">
+    <p>El panel <span class="ui">Summary</span> (Resumen) de PreForm muestra el tiempo total estimado, el volumen de resina y, desde PreForm 3.54.0, un costo estimado. Son <strong>estimaciones del programa</strong>, no mediciones. Este capítulo no da tiempos propios: cuando necesite una cifra, compare las estimaciones de PreForm para su trabajo concreto (<a href="#proc-comparar-estimaciones">procedimiento de la sección 18.8</a>).</p>
+  </div>
+</section>
+
+<section class="sec" id="s18-2">
+  <h2>18.2 Altura de capa</h2>
+  <p>La altura de capa (<em>Layer Thickness</em>) es el espesor de cada capa, en micrómetros (µm; 100 µm = 0.1 mm). Es el ajuste que más cambia el tiempo de un mismo trabajo. Formlabs lo resume así: las capas gruesas imprimen más rápido pero sacrifican detalle; las capas finas imprimen más despacio pero reproducen detalles más finos.</p>
+  <figure class="fig" data-img="sw-capas-25-50-100"><figcaption>La misma pieza impresa con capas de 25, 50 y 100 µm: con capas más gruesas, las líneas de capa se ven más en las superficies curvas (imagen oficial de Formlabs; la fuente no indica la impresora).</figcaption></figure>
+
+  <div class="grid c2">
+    <div class="card"><h4>Para ganar velocidad</h4><p>Formlabs indica que una altura de 100 µm o mayor reduce el número total de capas. Para el menor tiempo, elija la capa más gruesa disponible para el material.</p></div>
+    <div class="card"><h4>Para ganar detalle</h4><p>Con 25 µm la distancia entre capas es mínima y la superficie sale más lisa. Formlabs advierte: «las impresiones con capa de 25 micras tardan aproximadamente cuatro veces más que las de 100 micras».</p></div>
+  </div>
+
+  <h3>Alturas disponibles para los materiales del laboratorio</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Alturas de capa publicadas para la Form 3+ (generación Form 3)</caption>
+    <thead><tr><th>Material</th><th>Alturas disponibles (µm)</th><th>Observación</th></tr></thead>
+    <tbody>
+      <tr><td>Grey Resin V4</td><td>25, 50, 100, 160</td><td>Ver <a href="#cap-13">capítulo 13</a>.</td></tr>
+      <tr><td>Grey Resin V4.1</td><td>25, 50, 100</td><td>Las notas de PreForm 3.50.0 citan además 160 µm (ver <a href="#s15-6">sección 15.6</a>). <span class="tag verificar">Pendiente de confirmar</span> en <span class="ui">Choose Layer Thickness</span> de la versión instalada.</td></tr>
+      <tr><td>Flame Retardant Resin</td><td>50, 100</td><td>Ver <a href="#cap-14">capítulo 14</a>.</td></tr>
+      <tr><td>Draft Resin <span class="tag opcional">Opcional</span></td><td>100, 200</td><td>Solo si el laboratorio la adquiere (<a href="#s18-6">sección 18.6</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right material (tablas «Available layer thicknesses»)</a> (consultado 2026-12-14).</p>
+
+  <h3>Altura de capa adaptativa</h3>
+  <p>Con <span class="ui">Adaptive</span> (Adaptativa), PreForm usa capas más finas donde detecta curvas y pendientes y capas más gruesas en paredes y columnas verticales, sin saltos bruscos entre ellas. El valor por defecto es <span class="ui">Fixed</span> (Fija). Formlabs anunció en 2022 la ampliación de esta función a todas sus resinas, pero el artículo de soporte vigente advierte que el selector «puede no estar disponible para todos los materiales o impresoras». <span class="tag verificar">Pendiente de confirmar</span> en PreForm si aparece para Grey Resin y Flame Retardant Resin con la Form 3+.</p>
+
+  <h3>Cómo se cambia</h3>
+  <p>La altura de capa se elige en <span class="ui">Job Setup</span> › <span class="ui">Choose Layer Thickness</span> (Elegir altura de capa) junto con el material, como se explica en la <a href="#s15-6">sección 15.6</a>. Formlabs advierte que <strong>los soportes se generan de forma distinta según el material y la altura de capa</strong>.</p>
+  <div class="callout acp" data-t="Criterio para elegir la altura de capa">
+    <p>Empiece por la capa más gruesa que cumpla el requisito de detalle de la pieza. Baje a 50 o 25 µm solo si hay detalles finos, superficies curvas visibles o textos pequeños que lo justifiquen. Si cambia la altura de capa después de generar los soportes, vuelva a generarlos y repita la revisión de la <a href="#s16-7">sección 16.7</a>.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a>; <a href="https://formlabs.com/blog/form-3-plus-improvements/">Formlabs — Form 3+ improvements (4 de enero de 2022)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s18-3">
+  <h2>18.3 Orientación y altura total</h2>
+  <p>El número de capas de un trabajo es, aproximadamente, la <strong>altura total en Z</strong> (desde la plataforma hasta el punto más alto, con soportes y base) dividida entre la altura de capa. Por eso la orientación cambia el tiempo: la misma pieza acostada tiene menos capas que de pie o inclinada.</p>
+  <figure class="fig diagram" data-t="Ilustración: efecto de la orientación en la altura total">
+    <svg viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect x="0" y="0" width="640" height="340" fill="#FFFFFF"/>
+      <text x="320" y="22" text-anchor="middle" font-size="15" font-weight="bold" fill="#0B4F8C">Número de capas ≈ altura total ÷ altura de capa</text>
+      <rect x="40" y="50" width="240" height="14" fill="#48515C"/>
+      <text x="160" y="44" text-anchor="middle" fill="#48515C">Plataforma</text>
+      <rect x="60" y="64" width="200" height="8" fill="#E0E4E9" stroke="#48515C"/>
+      <line x1="80" y1="72" x2="80" y2="92" stroke="#B26A00" stroke-width="2"/>
+      <line x1="160" y1="72" x2="160" y2="92" stroke="#B26A00" stroke-width="2"/>
+      <line x1="240" y1="72" x2="240" y2="92" stroke="#B26A00" stroke-width="2"/>
+      <rect x="70" y="92" width="180" height="40" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <line x1="290" y1="64" x2="290" y2="132" stroke="#F26B1D" stroke-width="2"/>
+      <text x="296" y="104" fill="#F26B1D">Poca altura</text>
+      <text x="160" y="160" text-anchor="middle" font-weight="bold" fill="#0B4F8C">A. Acostada</text>
+      <text x="160" y="180" text-anchor="middle" fill="#48515C">Menos capas, menos tiempo</text>
+      <text x="160" y="198" text-anchor="middle" fill="#48515C">Mayor área por capa: más fuerza</text>
+      <text x="160" y="216" text-anchor="middle" fill="#48515C">de separación y riesgo de curvatura</text>
+      <rect x="380" y="50" width="240" height="14" fill="#48515C"/>
+      <text x="500" y="44" text-anchor="middle" fill="#48515C">Plataforma</text>
+      <rect x="400" y="64" width="200" height="8" fill="#E0E4E9" stroke="#48515C"/>
+      <line x1="430" y1="72" x2="430" y2="96" stroke="#B26A00" stroke-width="2"/>
+      <line x1="500" y1="72" x2="500" y2="150" stroke="#B26A00" stroke-width="2"/>
+      <line x1="570" y1="72" x2="570" y2="210" stroke="#B26A00" stroke-width="2"/>
+      <polygon points="420,96 440,86 590,226 570,236" fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2"/>
+      <line x1="626" y1="64" x2="626" y2="236" stroke="#F26B1D" stroke-width="2"/>
+      <text x="632" y="254" text-anchor="end" fill="#F26B1D">Más altura</text>
+      <text x="500" y="262" text-anchor="middle" font-weight="bold" fill="#0B4F8C">B. Inclinada</text>
+      <text x="500" y="282" text-anchor="middle" fill="#48515C">Más capas y soportes más largos</text>
+      <text x="500" y="300" text-anchor="middle" fill="#48515C">Menor área por capa</text>
+      <text x="320" y="330" text-anchor="middle" font-size="11" fill="#48515C">La pieza cuelga de la plataforma (impresión invertida). Esquema no a escala.</text>
+    </svg>
+    <figcaption>Ilustración propia: la misma pieza en dos orientaciones. La altura total, incluidos soportes y base, fija el número de capas del trabajo.</figcaption>
+  </figure>
+
+  <h3>Qué indica Formlabs</h3>
+  <ul>
+    <li>La orientación cambia de forma notable el acabado superficial, el <strong>tiempo de impresión</strong> y la precisión dimensional; en algunos casos decide si la impresión sale o falla.</li>
+    <li>Conviene reducir el área de cada capa y evitar cambios bruscos de sección entre capas: por eso se suele inclinar la pieza aunque eso aumente la altura (criterios completos en la <a href="#s16-5">sección 16.5</a>).</li>
+    <li>En las impresoras LFS, como la Form 3, orientar las piezas en PreForm <strong>más cerca del lado del mezclador</strong> reduce el recorrido de la LPU en el eje X. <span class="tag verificar">Pendiente de confirmar</span> en PreForm a qué lado de la vista corresponde el mezclador (en el tanque está a la izquierda; ver <a href="#cap-8">capítulo 8</a>).</li>
+    <li>Cambiar el tipo de base (<span class="ui">Raft Type</span>) puede ahorrar tiempo en las primeras capas (<a href="#s18-5">sección 18.5</a>).</li>
+  </ul>
+
+  <div class="callout acp" data-t="Equilibrio entre tiempo y fiabilidad">
+    <p>No acueste una pieza solo para ahorrar capas si eso deja una cara grande paralela a la plataforma, ventosas o caras visibles llenas de soportes: un fallo cuesta más que las capas ahorradas. Compare dos o tres orientaciones válidas con el <a href="#proc-comparar-estimaciones">procedimiento de la sección 18.8</a> y elija la más corta entre las que cumplen los criterios de la <a href="#s16-5">sección 16.5</a>.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/global/support/Model-Orientation/">Formlabs — Model orientation (apartado «Reducing print time»)</a>; <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s18-4">
+  <h2>18.4 Distribución en la plataforma e impresión simultánea</h2>
+  <p>Varias piezas del mismo material pueden imprimirse en un solo trabajo. Así se aprovechan un solo calentamiento, una sola preparación de la impresora y un solo ciclo de lavado y curado. A cambio, el láser recorre más superficie en cada capa, y el trabajo dura tantas capas como necesite la pieza más alta.</p>
+
+  <h3>Herramientas de distribución de PreForm</h3>
+  <ul>
+    <li><span class="ui">Layout All</span> (Distribuir todo) y <span class="ui">Fill Build Platform</span> (Llenar la plataforma) colocan las piezas de forma automática respetando <span class="ui">Model Spacing</span> (separación mínima entre modelos, incluidos soportes y bases).</li>
+    <li><span class="ui">Overlap Rafts</span> (Solapar bases) permite que las bases de varios modelos se superpongan, sin que se toquen los modelos, para <strong>ahorrar espacio y resina</strong>. Formlabs lo recomienda para piezas pequeñas en plataformas con superficie flexible, como la Build Platform 2.</li>
+    <li><span class="ui">Lock Rotation</span> (Bloquear rotación) mantiene la orientación elegida al redistribuir.</li>
+  </ul>
+  <p>El uso de estas herramientas paso a paso está en la <a href="#s16-4">sección 16.4</a>.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Automatic-layout-settings-for-SLA-printing/">Formlabs — Automatic layout settings for SLA printing</a> (consultado 2026-12-14).</p>
+
+  <div class="callout acp" data-t="Cómo agrupar trabajos">
+    <ul>
+      <li>Agrupe piezas del <strong>mismo material y de altura parecida</strong>: una pieza mucho más alta que las demás alarga todo el trabajo.</li>
+      <li>Si hay una pieza urgente y otras que pueden esperar, no las junte si eso retrasa la urgente.</li>
+      <li>En un trabajo con muchas piezas, un fallo puede arruinar todo el lote: para piezas nuevas o de geometría delicada, imprima primero una sola unidad de prueba.</li>
+      <li>Agrupe por material las solicitudes de la semana para evitar cambios frecuentes de tanque y cartucho (<a href="#cap-11">capítulo 11</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="s18-5">
+  <h2>18.5 Soportes y tipo de base</h2>
+  <p>Los soportes y la base consumen resina y, después, tiempo de retirada y acabado. Pero son los que mantienen la pieza unida a la plataforma: quitar soportes para ahorrar resina es la forma más rápida de perder un trabajo.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Tipos de base según Formlabs</caption>
+    <thead><tr><th>Tipo de base</th><th>Qué indica Formlabs</th><th>Cuándo usarla</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Full Raft</span> (base completa, por defecto)</td><td>Da la mayor sujeción y adherencia.</td><td>Piezas menores de 30 mm, para la mayor probabilidad de éxito.</td></tr>
+      <tr><td><span class="ui">Mini Rafts</span> (bases pequeñas, una por soporte vertical)</td><td>Ahorra tiempo y resina, pero puede requerir soportes adicionales.</td><td>Joyería pequeña y piezas de 30 a 40 mm.</td></tr>
+      <tr><td><span class="ui">None</span> (sin base)</td><td>La pieza se imprime directamente sobre la plataforma.</td><td>Solo en los casos que describe la <a href="#s16-6">sección 16.6</a>.</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Densidad de soportes:</strong> Formlabs indica que una densidad mayor puede dar una impresión más precisa y fiable. Menos densidad ahorra resina y acabado, pero aumenta el riesgo.</li>
+    <li><strong>Distancia al borde</strong> (0 a 1.5 mm): protege los bordes de la pieza y puede acortar el acabado.</li>
+    <li><strong>Puntas de contacto ligeras:</strong> con la Form 3+ Formlabs rediseñó las puntas de soporte para que se retiren a mano con menos marcas.</li>
+  </ul>
+  <div class="callout acp" data-t="Regla práctica">
+    <p>Use los soportes automáticos con sus valores por defecto como punto de partida. Reduzca densidad o cambie a <span class="ui">Mini Rafts</span> solo en piezas conocidas que ya se imprimieron bien, y anote el cambio en el registro del trabajo. La retirada de soportes se explica en el <a href="#cap-23">capítulo 23</a>.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Advanced-Support-Structure-Settings/">Formlabs — Advanced support structure settings</a>; <a href="https://formlabs.com/blog/form-3-plus-improvements/">Formlabs — Form 3+ improvements</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s18-6">
+  <h2>18.6 Material</h2>
+  <p>El material fija las alturas de capa disponibles (<a href="#s18-2">sección 18.2</a>) y los ajustes de impresión de PreForm. Para trabajos de verificación de forma, Formlabs ofrece una resina pensada para la velocidad:</p>
+  <div class="callout oficial" data-t="Draft Resin en la Form 3+">
+    <p>Según Formlabs, Draft Resin «imprime hasta cuatro veces más rápido que las resinas de uso general de Formlabs en las impresoras de la serie Form 3». Recomienda 200 µm para velocidad y 100 µm para modelos con más detalle. Es compatible con la Form 3/3+ y los tanques Form 3 V2 y V2.1. Para la Form 4, Formlabs indica otra resina (Fast Model), que no aplica a este equipo.</p>
+  </div>
+  <div class="callout acp" data-t="Antes de incorporar otro material">
+    <p>Este manual documenta como materiales del laboratorio Grey Resin (<a href="#cap-13">capítulo 13</a>) y Flame Retardant Resin (<a href="#cap-14">capítulo 14</a>). Añadir Draft Resin supondría otro cartucho, un tanque propio y sus parámetros de lavado y curado. Valórela solo si hay un volumen constante de prototipos rápidos; la selección de resinas se trata en el <a href="#cap-11">capítulo 11</a> y los costos en el <a href="#cap-36">capítulo 36</a>.</p>
+  </div>
+  <p>Cambiar de material entre trabajos obliga a cambiar tanque y cartucho (manual §5.4.2). Esa maniobra lleva tiempo y expone la resina, por eso conviene agrupar los trabajos por material (<a href="#s18-4">sección 18.4</a>).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/products/draft-v2-resin/">Formlabs — Draft Resin</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Formlabs — Choosing the right material</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES) §5.4.2</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s18-7">
+  <h2>18.7 Piezas huecas y drenaje para ahorrar resina</h2>
+  <p>Formlabs indica que imprimir un modelo hueco «ahorra material y reduce el tiempo de impresión». Desde PreForm 3.41.0 el vaciado se hace en el propio PreForm con la herramienta <span class="ui">Hollow</span> (Vaciar), que crea una cáscara con el espesor de pared elegido. Las zonas del modelo más delgadas que el doble del espesor de pared no se vacían.</p>
+  <div class="callout oficial" data-t="Ejemplo publicado por Formlabs (otra impresora)">
+    <p>En su guía de vaciado, Formlabs muestra un modelo que pasó de 228.90 mL a 51.88 mL de resina (un 77 % menos) con paredes de 2 mm. El ejemplo se imprimió en una <strong>Form 4 con White Resin V5</strong>: sirve solo para mostrar el orden de magnitud del ahorro posible, no como dato de la Form 3+. El ahorro real de su pieza lo da PreForm al comparar el volumen antes y después de vaciar.</p>
+  </div>
+  <h3>Condiciones para vaciar</h3>
+  <ul>
+    <li><strong>Drenaje obligatorio:</strong> una cavidad cerrada atrapa resina líquida y aire. Agregue orificios de drenaje y ventilación como se explica en la <a href="#s17-6">sección 17.6</a> y en el <a href="#proc-vaciar-modelo">procedimiento de vaciado</a>. Lo que ocurre si queda resina dentro está en la <a href="#s17-7">sección 17.7</a>.</li>
+    <li><strong>Resistencia:</strong> Formlabs recuerda que el espesor de pared influye directamente en la resistencia; recomienda vaciar cuando no se imprimen piezas funcionales que requieran resistencia estructural o en prototipos rápidos.</li>
+    <li><strong>Menos soportes:</strong> según Formlabs, las piezas huecas necesitan menos soportes, con menos puntos de contacto que limpiar.</li>
+    <li><strong>Lavado:</strong> el interior debe quedar libre de resina líquida; los orificios también permiten que el solvente circule durante el lavado (<a href="#cap-21">capítulo 21</a>).</li>
+  </ul>
+  <figure class="fig" data-img="sw-pf-orificio-drenaje"><figcaption>Orificio de drenaje en PreForm: sin orificios, la resina queda atrapada dentro de la pieza hueca.</figcaption></figure>
+  <div class="callout acp" data-t="Cuándo vaciar en el laboratorio">
+    <p>Vacíe maquetas, modelos de presentación y prototipos voluminosos de verificación de forma. No vacíe piezas funcionales, de ajuste o de Flame Retardant Resin sin la aprobación expresa del solicitante: el vaciado cambia la sección resistente de la pieza. Compare el volumen del panel <span class="ui">Summary</span> antes y después de vaciar y anote ambos en el registro del trabajo.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Hollowing-models-in-PreForm/">Formlabs — Hollowing models in PreForm</a>; <a href="https://formlabs.com/blog/how-to-hollow-out-3d-models/">Formlabs — How to hollow out 3D models</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s18-8">
+  <h2>18.8 Estimaciones de PreForm y mejoras propias de la Form 3+</h2>
+  <h3>El panel Summary</h3>
+  <p>El panel <span class="ui">Summary</span> (Resumen) muestra el tiempo total estimado (<span class="ui">Total Print Time</span>), el volumen de resina de modelos, soportes y base (<span class="ui">Volume</span>) y, si se introduce el precio por litro, el costo estimado. El panel puede desacoplarse y moverse a la zona de trabajo.</p>
+  <figure class="fig" data-img="sw-pf-resumen-sla"></figure>
+  <ul>
+    <li><span class="ui">Total Print Cost</span> (Costo total): costo de toda la resina curada en la impresión, <strong>sin incluir la resina que se dispensa para llenar el tanque</strong>.</li>
+    <li><span class="ui">Model Cost</span> (Costo de los modelos) y <span class="ui">Support &amp; Raft Cost</span> (Costo de soportes y base): permiten ver cuánto se va en soportes.</li>
+    <li>El precio se introduce en <span class="ui">Print Cost Estimator</span> como <span class="ui">Cost per liter</span> (costo por litro), sin moneda asociada. Disponible para SLA desde PreForm 3.54.0.</li>
+  </ul>
+  <p>El cálculo completo del costo de una pieza (resina, desgaste del tanque, solvente, energía y mano de obra) está en el <a href="#proc-estimar-costo">procedimiento del capítulo 36</a>.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/">Formlabs — Understanding the Summary panel in PreForm</a> (consultado 2026-12-14).</p>
+
+  <div class="proc" id="proc-comparar-estimaciones" data-t="Comparar alternativas con las estimaciones de PreForm">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Elegir, entre varias preparaciones válidas de un mismo trabajo, la que menos tiempo y resina requiere.</dd>
+      <dt>Cuándo</dt><dd>Al preparar trabajos largos, lotes o piezas que se repetirán.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>PreForm actualizado; hoja o registro del trabajo.</dd>
+      <dt>EPP</dt><dd>No aplica (trabajo en la computadora).</dd>
+      <dt>Preparación</dt><dd>Trabajo preparado y revisado según el <a href="#cap-16">capítulo 16</a>, sin avisos pendientes.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Guarde la versión de referencia.</strong> Guarde el archivo FORM tal como está y anote <span class="ui">Total Print Time</span> y <span class="ui">Volume</span> del panel <span class="ui">Summary</span>.</p></li>
+      <li><p><strong>Guarde una copia con otro nombre.</strong> Use <span class="ui">File</span> › <span class="ui">Save As</span> (Guardar como) para no alterar la referencia.</p></li>
+      <li><p><strong>Cambie un solo factor.</strong> Por ejemplo, la altura de capa, la orientación, el tipo de base o el vaciado.</p></li>
+      <li><p><strong>Regenere los soportes.</strong> Hágalo siempre que haya cambiado orientación, altura de capa o geometría.</p></li>
+      <li><p><strong>Revise la preparación.</strong> Repita la revisión de la <a href="#proc-revisar-capas">sección 16.7</a>; una alternativa con avisos sin resolver no es válida.</p></li>
+      <li><p><strong>Anote las nuevas estimaciones.</strong> Registre tiempo y volumen de la alternativa.</p></li>
+      <li><p><strong>Elija.</strong> Quédese con la alternativa más corta o con menos resina entre las que cumplen la calidad pedida; si la diferencia es pequeña, prefiera la más fiable.</p></li>
+    </ol>
+    <figure class="fig" data-img="lab-sw-resumen-estimacion"></figure>
+    <div class="verify"><p>El archivo elegido no muestra avisos en PreForm y el registro del trabajo contiene las estimaciones de las alternativas comparadas.</p></div>
+    <div class="stop"><p>No envíe una alternativa solo porque es más rápida si reduce soportes en una pieza que nunca se imprimió, deja caras grandes paralelas a la plataforma o vacía una pieza funcional sin aprobación.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/">Formlabs — Understanding the Summary panel in PreForm</a>; <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a> (consultados 2026-12-14). Comparación sistemática: <span class="tag acp">Recomendación del laboratorio</span>.</p>
+  </div>
+
+  <h3>Mejoras de velocidad publicadas para la Form 3+</h3>
+  <p>Con el lanzamiento de la Form 3+ (enero de 2022), Formlabs publicó estas mejoras. Las de software también llegaron a la Form 3 y Form 3B; las de hardware son propias de la Form 3+ y Form 3B+:</p>
+  <ul>
+    <li><strong>Software:</strong> entre un 20 % y un 40 % más rápido «en algunas resinas», gracias a un rango ampliado de potencia del láser, un nuevo perfil de movimiento de la LPU y galvanómetros más rápidos.</li>
+    <li><strong>Primeras capas (hardware de la Form 3+):</strong> una alineación más precisa entre la LPU y la plataforma permite menos exposición en las primeras capas y reduce el tiempo entre 5 y 15 minutos en esas capas.</li>
+    <li><strong>Precalentamiento:</strong> al recibir un trabajo, la impresora empieza a calentar el aire interior para empezar antes. Formlabs lo describe como una función que se habilita. <span class="tag verificar">Pendiente de confirmar</span> en la pantalla de la Form 3+ dónde se activa y si está activa en el equipo del laboratorio.</li>
+    <li><strong>Flujo de aire y medición de temperatura:</strong> la Form 3+ mide la temperatura más cerca de la zona de impresión y tarda menos en calentar la cámara en ambientes frescos.</li>
+  </ul>
+  <div class="table-wrap"><table class="t">
+    <caption>Comparación publicada por Formlabs: tiempos con los ajustes de impresión anteriores y nuevos (generación Form 3, 2022; formato h:min tal como se publicó)</caption>
+    <thead><tr><th>Pieza</th><th>Material</th><th>Ajustes anteriores</th><th>Ajustes nuevos</th><th>Mejora</th></tr></thead>
+    <tbody>
+      <tr><td>Plantilla de taladrado</td><td>Tough 2000 Resin</td><td>8:00</td><td>5:00</td><td>38 %</td></tr>
+      <tr><td>Modelo de implantología</td><td>Clear Resin</td><td>4:30</td><td>3:30</td><td>22 %</td></tr>
+      <tr><td>Escuadras (<em>brackets</em>)</td><td>Rigid 4000 Resin</td><td>11:00</td><td>8:30</td><td>22 %</td></tr>
+      <tr><td>Molde de inyección</td><td>Rigid 10K Resin</td><td>5:00</td><td>4:00</td><td>20 %</td></tr>
+      <tr><td>Fémur (rótula)</td><td>White Resin</td><td>18:30</td><td>13:00</td><td>30 %</td></tr>
+    </tbody>
+  </table></div>
+  <p>Son ejemplos de Formlabs con materiales que el laboratorio no usa. Muestran el efecto de las actualizaciones de software; no sirven para predecir los tiempos de sus trabajos. Para eso, use las estimaciones de PreForm y el historial real del laboratorio.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/blog/form-3-plus-improvements/">Formlabs — Form 3+ improvements (4 de enero de 2022)</a> (consultado 2026-12-14).</p>
+  <div class="callout acp" data-t="Mantenga el software al día">
+    <p>Las mejoras de velocidad llegan con las actualizaciones de PreForm y del firmware. Mantenga ambos actualizados y compatibles (<a href="#s15-9">sección 15.9</a> y <a href="#s32-10">sección 32.10</a>) y anote en el registro de cada trabajo el tiempo estimado y el real: con unos meses de datos, el laboratorio podrá planificar con cifras propias.</p>
+  </div>
+</section>
+
+<section class="sec" id="s18-9">
+  <h2>18.9 Prevención de fallos y reducción del desperdicio</h2>
+  <p>La mayor pérdida de tiempo y de resina es una impresión fallida: se pierde la resina curada, el tiempo de máquina, parte de la vida del tanque y, a menudo, hay que filtrar la resina y limpiar el tanque antes de volver a imprimir (<a href="#cap-29">capítulo 29</a>). Prevenir un fallo ahorra más que cualquier ajuste fino.</p>
+  <div class="grid c2">
+    <div class="card"><h4>Antes de enviar</h4><p>Resuelva todos los avisos de PreForm (islas, ventosas, piezas sin soporte) con la <a href="#cl-revision-preform">lista de revisión del capítulo 16</a>. Compruebe las reglas de diseño del <a href="#cl-diseno-resina">capítulo 17</a>.</p></div>
+    <div class="card"><h4>Antes de iniciar</h4><p>Tanque, mezclador y plataforma limpios e inspeccionados; cartucho agitado y con la ventilación abierta (<a href="#cl-antes-de-imprimir">lista «Antes de imprimir»</a>).</p></div>
+    <div class="card"><h4>Resina suficiente</h4><p>La impresora estima, antes de cada impresión, si el cartucho tiene resina suficiente. Si no, muestra <span class="ui">Cartridge Low</span> (Cartucho bajo). Puede continuar con <span class="ui">Ignore</span> (Ignorar), pero si el cartucho se vacía la impresora se pausa hasta que se inserte otro, y una pausa larga puede dejar una línea horizontal en las piezas. Formlabs sugiere cambiar antes el cartucho por uno lleno o vigilar la impresión para cambiarlo en cuanto se vacíe.</p></div>
+    <div class="card"><h4>Resina del tanque</h4><p>El costo de PreForm no incluye la resina que llena el tanque. Esa resina sigue disponible para el siguiente trabajo del mismo material. Si hay partículas curadas, fíltrela en lugar de desecharla (<a href="#proc-filtrar-resina">procedimiento de filtrado</a>).</p></div>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 error messages (apartado «Cartridge low»)</a>; <a href="https://formlabs.com/global/support/Understanding-the-Summary-panel-in-PreForm/">Formlabs — Understanding the Summary panel in PreForm</a> (consultados 2026-12-14).</p>
+
+  <h3>Seguimiento del consumo</h3>
+  <p>Si la institución autoriza el registro de la impresora en Dashboard (<a href="#s32-8">sección 32.8</a>), la página <span class="ui">Materials</span> (Materiales) muestra los tipos de resina, el número de impresiones y la cantidad de resina usada por cada impresora registrada, y la página <span class="ui">Statistics</span> (Estadísticas) ofrece estadísticas de todo el historial de impresión, de la tasa de éxito y del uso de las impresoras. La captura oficial muestra el consumo de resina por material, filtrado por impresora y por fechas.</p>
+  <figure class="fig" data-img="sw-dash-estadisticas"></figure>
+  <p>Sin Dashboard, el consumo se controla con el inventario de cartuchos y tanques del <a href="#cap-35">capítulo 35</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Managing-Materials-with-Dashboard/">Formlabs — Managing materials with Dashboard</a>; <a href="https://formlabs.com/software/dashboard/">Formlabs — Dashboard</a> (consultados 2026-12-14).</p>
+
+  <div class="callout acp" data-t="Desperdicio que sí controla el operador">
+    <ul>
+      <li>Deje gotear la plataforma sobre el tanque antes de retirarla (<a href="#cap-20">capítulo 20</a>).</li>
+      <li>No deje el cartucho con la ventilación abierta ni el tanque destapado fuera de la impresora más tiempo del necesario (<a href="#cap-7">capítulo 7</a> y <a href="#cap-8">capítulo 8</a>).</li>
+      <li>Use resina dentro de su vida útil; registre lotes y fechas (<a href="#cap-35">capítulo 35</a>).</li>
+      <li>Deseche la resina sobrante, los papeles con resina y el solvente usado según el <a href="#cap-24">capítulo 24</a> y la <a href="#s4-11">sección 4.11</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="s18-10">
+  <h2>18.10 Calidad frente a productividad: criterios por tipo de trabajo</h2>
+  <p>No existe un ajuste óptimo universal: depende de para qué sirve la pieza. La tabla resume criterios del laboratorio, construidos a partir de las indicaciones oficiales de este capítulo. No sustituye la conversación con el solicitante.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Criterios orientativos del laboratorio por tipo de trabajo</caption>
+    <thead><tr><th>Tipo de trabajo</th><th>Prioridad</th><th>Altura de capa</th><th>Orientación y soportes</th><th>Otras decisiones</th></tr></thead>
+    <tbody>
+      <tr><td>Impresión rápida (verificación de forma o tamaño)</td><td>Tiempo</td><td>La más gruesa disponible para el material.</td><td>Mínima altura que sea fiable; soportes por defecto.</td><td>Vaciar si es voluminosa; Draft Resin si el laboratorio la tiene.</td></tr>
+      <tr><td>Alta precisión (detalles finos, ajustes, textos pequeños)</td><td>Detalle y exactitud</td><td>25 o 50 µm, según el detalle más fino.</td><td>Caras críticas sin soportes; densidad por defecto o mayor.</td><td>Pieza de prueba si las tolerancias son críticas (<a href="#cap-17">capítulo 17</a>).</td></tr>
+      <tr><td>Maquetas y modelos de presentación</td><td>Aspecto</td><td>Fina si hay curvas visibles; adaptativa si está disponible.</td><td>Soportes solo en caras ocultas.</td><td>Vaciar con drenaje para ahorrar resina.</td></tr>
+      <tr><td>Prototipos de diseño (iteraciones)</td><td>Ciclo corto</td><td>Gruesa en las primeras iteraciones; fina en la versión final.</td><td>Repetir la misma preparación entre versiones para comparar.</td><td>Guardar cada archivo FORM con su versión.</td></tr>
+      <tr><td>Piezas funcionales</td><td>Resistencia y fiabilidad</td><td>La que exija el detalle; no ahorre capas a costa de un fallo.</td><td>Orientar según las cargas (<a href="#s17-9">sección 17.9</a>); no reducir soportes.</td><td>No vaciar sin aprobación; material según requisito.</td></tr>
+      <tr><td>Producción (lotes repetidos)</td><td>Repetibilidad y rendimiento por trabajo</td><td>La validada en la primera pieza aprobada.</td><td>Distribución con <span class="ui">Layout All</span> o <span class="ui">Fill Build Platform</span>.</td><td>Archivo FORM patrón; tiempos reales registrados.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Base oficial: <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a>; <a href="https://formlabs.com/support/Hollowing-models-in-PreForm/">Formlabs — Hollowing models in PreForm</a>; <a href="https://formlabs.com/support/Automatic-layout-settings-for-SLA-printing/">Formlabs — Automatic layout settings</a> (consultados 2026-12-14). Criterios por tipo de trabajo: <span class="tag acp">Recomendación del laboratorio</span>.</p>
+
+  <div class="callout acp" data-t="Preguntas al solicitante antes de optimizar">
+    <ul>
+      <li>¿Para qué se usará la pieza: ver la forma, comprobar un ajuste, soportar carga o presentarla?</li>
+      <li>¿Qué medidas o caras son críticas y cuáles pueden llevar marcas de soportes?</li>
+      <li>¿Para cuándo se necesita y cuántas unidades?</li>
+      <li>¿Puede ser hueca? ¿Se puede imprimir en otro material?</li>
+    </ul>
+  </div>
+
+  <ul class="checklist" id="cl-optimizar-trabajo" data-t="Optimización antes de enviar un trabajo">
+    <li>Propósito, caras críticas y plazo acordados con el solicitante.</li>
+    <li>Altura de capa: la más gruesa que cumple el detalle pedido.</li>
+    <li>Orientación comparada en al menos dos opciones válidas, sin caras grandes paralelas a la plataforma.</li>
+    <li>Piezas agrupadas por material y altura parecida; separación y solape de bases revisados.</li>
+    <li>Tipo de base y densidad de soportes adecuados al tamaño de la pieza.</li>
+    <li>Vaciado con drenaje solo si la pieza lo admite y el solicitante lo aprobó.</li>
+    <li>Tiempo y volumen estimados por PreForm anotados en el registro del trabajo.</li>
+    <li>Resina suficiente en el cartucho para el volumen estimado.</li>
+  </ul>
+</section>

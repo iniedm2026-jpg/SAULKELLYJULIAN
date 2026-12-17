@@ -1,0 +1,469 @@
+<!--meta {"n": 21, "id": "form-wash", "titulo": "Form Wash", "resumen": "Qué es el Form Wash, sus generaciones y su compatibilidad con la Form 3+, instalación, lavado de piezas por material, secado antes del curado, control y sustitución del solvente (IPA, TPM y Resin Washing Solution), problemas frecuentes y mantenimiento.", "nivel": "Operador", "icon": "wash"} -->
+
+<section class="sec" id="s21-1">
+  <h2>21.1 Qué es el Form Wash y cómo elimina la resina</h2>
+  <p>Al salir de la Form 3+, la pieza está cubierta por una película de resina líquida. Esa resina no forma parte de la pieza: si se deja, se cura con la luz ambiental o en el Form Cure como una capa pegajosa, borra detalles y altera las medidas. El lavado la retira antes del secado y del poscurado.</p>
+  <p>El Form Wash es la estación automática de lavado de Formlabs. Combina dos acciones que, según Formlabs, deben actuar a la vez: <strong>remojar</strong> la pieza en un solvente que disuelve la resina y <strong>moverla</strong> en ese solvente. Un rotor (impulsor) situado en el fondo de la cubeta hace circular el solvente durante el tiempo programado. Al terminar el ciclo, el equipo eleva la pieza fuera del solvente para que escurra; según Formlabs, así se evitan piezas empapadas de solvente y deformadas.</p>
+  <ul>
+    <li><strong>Solventes admitidos:</strong> alcohol isopropílico (IPA), éter monometílico de tripropilenglicol (TPM) y Formlabs Resin Washing Solution (esta última, solo en algunos equipos; vea la <a href="#s21-7">sección 21.7</a>).</li>
+    <li><strong>Agua:</strong> Formlabs desaconseja lavar con agua en el Form Wash porque puede oxidar sus piezas metálicas.</li>
+    <li><strong>Dos formas de cargar las piezas:</strong> sobre la plataforma de impresión, sin separarlas, o sueltas dentro de la cesta (<a href="#s20-5">sección 20.5</a>).</li>
+    <li><strong>Tiempo:</strong> depende del material, de su versión y del solvente. Nunca use un tiempo genérico (<a href="#s21-5">sección 21.5</a>).</li>
+  </ul>
+  <figure class="fig diagram" data-t="Ilustración: lugar del lavado en el flujo de posprocesado">
+    <svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="13">
+      <rect width="760" height="150" fill="#FFFFFF"/>
+      <g fill="#E8F1FA" stroke="#0B4F8C" stroke-width="2">
+        <rect x="10" y="40" width="110" height="60" rx="8"/>
+        <rect x="160" y="40" width="110" height="60" rx="8" fill="#F26B1D" stroke="#F26B1D"/>
+        <rect x="310" y="40" width="110" height="60" rx="8" fill="#F26B1D" stroke="#F26B1D"/>
+        <rect x="460" y="40" width="110" height="60" rx="8"/>
+        <rect x="610" y="40" width="140" height="60" rx="8"/>
+      </g>
+      <g fill="#48515C" stroke="#48515C" stroke-width="2">
+        <line x1="120" y1="70" x2="152" y2="70"/><polygon points="152,64 160,70 152,76"/>
+        <line x1="270" y1="70" x2="302" y2="70"/><polygon points="302,64 310,70 302,76"/>
+        <line x1="420" y1="70" x2="452" y2="70"/><polygon points="452,64 460,70 452,76"/>
+        <line x1="570" y1="70" x2="602" y2="70"/><polygon points="602,64 610,70 602,76"/>
+      </g>
+      <g text-anchor="middle">
+        <text x="65" y="66" fill="#0B4F8C" font-weight="bold">Retirar</text>
+        <text x="65" y="84" fill="#48515C" font-size="11">capítulo 20</text>
+        <text x="215" y="66" fill="#FFFFFF" font-weight="bold">Lavar</text>
+        <text x="215" y="84" fill="#FFFFFF" font-size="11">sección 21.5</text>
+        <text x="365" y="66" fill="#FFFFFF" font-weight="bold">Secar</text>
+        <text x="365" y="84" fill="#FFFFFF" font-size="11">sección 21.6</text>
+        <text x="515" y="66" fill="#0B4F8C" font-weight="bold">Poscurar</text>
+        <text x="515" y="84" fill="#48515C" font-size="11">capítulo 22</text>
+        <text x="680" y="66" fill="#0B4F8C" font-weight="bold">Soportes y acabado</text>
+        <text x="680" y="84" fill="#48515C" font-size="11">capítulo 23</text>
+        <text x="290" y="128" fill="#C0392B" font-size="12">Nunca pase al Form Cure una pieza con solvente sin evaporar</text>
+      </g>
+    </svg>
+    <figcaption>Ilustración propia: secuencia de posprocesado. Este capítulo cubre los dos pasos resaltados.</figcaption>
+  </figure>
+  <figure class="fig" data-img="pos-form-wash-2gen"></figure>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Using-Form-Wash/">Formlabs — Using the Form Wash</a>; <a href="https://formlabs.com/products/form-wash/">Formlabs — Form Wash V2</a>; <a href="https://formlabs.com/support/SLA-basic-finishing/">Formlabs — SLA basic finishing steps</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s21-2">
+  <h2>21.2 Generaciones y compatibilidad con la Form 3+</h2>
+  <p>Formlabs ha fabricado dos generaciones de Form Wash de sobremesa y dos de Form Wash L (versión grande). La Form 3+ puede trabajar con cualquiera de ellas; lo que cambia es el modo de sujetar la plataforma, el volumen de solvente y los solventes admitidos. Como alternativa manual existe el Finish Kit, con dos cubetas de enjuague.</p>
+  <div class="callout verificar" data-t="Equipo del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> qué generación de Form Wash tiene el laboratorio (o si usa solo el Finish Kit). Compruébelo así: la 1.ª generación tiene brazos de soporte de la plataforma <strong>fijos</strong> y dos compartimentos laterales para herramientas; la 2.ª generación tiene brazos <strong>desmontables</strong> en varias alturas y no tiene almacenamiento de herramientas. En la 2.ª generación, el nombre de serie sigue el formato <code>WashGen2-AdjetivoAnimal</code> y aparece en el panel posterior. Registre generación y número de serie en el inventario del laboratorio. Este capítulo describe ambas generaciones.</p>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-pos-form-wash-lab"></figure>
+    <figure class="fig" data-img="lab-pos-form-wash-serie"></figure>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Equipos de lavado de Formlabs y su uso con la Form 3+</caption>
+    <thead><tr><th>Equipo</th><th>Situación</th><th>Plataformas de la Form 3+</th><th>Solventes admitidos</th><th>Observaciones</th></tr></thead>
+    <tbody>
+      <tr><td>Form Wash (1.ª gen., V1)</td><td>Generación anterior; la ficha de producto actual corresponde a la V2. Formlabs mantiene su documentación de soporte</td><td>Soporte de plataforma fijo. <span class="tag verificar">Pendiente de confirmar</span>: las fuentes consultadas no incluyen una tabla de compatibilidad de esta generación con la Form 3+; confírmelo en el propio equipo</td><td>IPA, TPM</td><td>Cubeta de 8.6 L. Formlabs no incluye esta generación entre los equipos compatibles con Resin Washing Solution</td></tr>
+      <tr><td>Form Wash (2.ª gen., V2)</td><td>En catálogo (SKU FH-WA-03)</td><td>Compatible con Form 3/3+ según Formlabs. Use el juego de ranuras <strong>interior</strong> de cada par (Form 2 y Form 3)</td><td>IPA, TPM, Resin Washing Solution</td><td>Brazos en tres alturas; 7–15 L de solvente</td></tr>
+      <tr><td>Form Wash L (1.ª gen., V1)</td><td>Formlabs mantiene su documentación de soporte</td><td>Brazos fijos: dos plataformas Form 2/Form 3 con el adaptador incluido, o una plataforma Form 3L</td><td>IPA, TPM, Resin Washing Solution (la ficha de producto también menciona agua)</td><td>Equipo de gran formato con pantalla táctil y monitor de solvente</td></tr>
+      <tr><td>Form Wash L (2.ª gen., V2)</td><td>En catálogo (SKU FHL-WA-02)</td><td>Dos plataformas Form 3/3+ (estándar, Build Platform 2 o de acero inoxidable) con el brazo central instalado</td><td>IPA, TPM, Resin Washing Solution</td><td>Cubeta de 43.0 L; bomba de solvente eléctrica incluida</td></tr>
+      <tr><td>Finish Kit (generación Form 3)</td><td>Lavado manual</td><td>Soporte (jig) para la plataforma</td><td>IPA o TPM (con TPM, una cubeta de TPM y otra de agua)</td><td>Dos cubetas, cesta de enjuague y frasco lavador</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Build Platform 2:</strong> Formlabs indica lavar las piezas mientras siguen adheridas y separarlas después, presionando las paletas de liberación (<a href="#proc-retirar-pieza-bp2">procedimiento de la sección 20.7</a>). El manual de la Form Wash (2.ª gen.) contempla expresamente las plataformas con superficie flexible.</li>
+    <li><strong>Ranuras exteriores de la Form Wash (2.ª gen.):</strong> son para plataformas de otra generación de impresoras. Con la Form 3+ use siempre las interiores.</li>
+    <li><strong>Form Studio Wash+Cure:</strong> es un equipo combinado de otra línea de producto, sin calefactor; no se trata en este manual.</li>
+  </ul>
+  <figure class="fig" data-img="pos-form-wash-2gen-ranuras-brazos"></figure>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">Formlabs — 3D printing post-processing FAQs</a> («What generation is my Form Wash?»); <a href="https://formlabs.com/products/form-wash/">Formlabs — Form Wash V2</a>; <a href="https://formlabs.com/products/form-wash-l-2nd-generation/">Formlabs — Form Wash L V2</a>; <a href="https://formlabs.com/global/support/Installing-and-using-the-Form-Wash-L-Universal-Build-Platform-Adapter/">Formlabs — Installing and using the Form Wash L Universal Build Platform Adapter</a>; <a href="https://formlabs.com/support/Receiving-and-setting-up-the-Form-Wash-V2/">Formlabs — Receiving and setting up the Form Wash V2</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Formlabs — Introduction to Formlabs Resin Washing Solution</a>; <a href="https://formlabs.com/support/Printing-with-the-Build-Platform-2/">Formlabs — Printing with the Build Platform 2</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s21-3">
+  <h2>21.3 Capacidad, componentes y controles</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Especificaciones de las dos generaciones de Form Wash de sobremesa</caption>
+    <thead><tr><th>Característica</th><th>Form Wash (1.ª gen.)</th><th>Form Wash (2.ª gen.)</th></tr></thead>
+    <tbody>
+      <tr><td>Dimensiones (an × prof × alto)</td><td>26.2 × 29.3 × 34.0 cm; 64 cm de alto con la tapa abierta</td><td>31.5 × 29.3 × 40.5 cm; 71.4 cm de alto con la tapa abierta</td></tr>
+      <tr><td>Peso sin solvente</td><td>6.7 kg</td><td>8.6 kg</td></tr>
+      <tr><td>Espacio mínimo recomendado</td><td>38.9 × 41.9 × 64 cm</td><td>40 × 40 × 80 cm</td></tr>
+      <tr><td>Solvente</td><td>Entre 7.8 L (mínimo) y 8.6 L (máximo)</td><td>7 L, 10 L o 14 L según la altura de los brazos; nunca más de 15 L</td></tr>
+      <tr><td>Tamaño máximo de pieza</td><td>14.5 × 14.5 × 17.5 cm</td><td>20.0 × 14.5 × 18.5 cm en la plataforma con la cesta instalada; 20.0 × 14.5 × 19.5 cm en la plataforma sin cesta; 20.0 × 14.5 × 23.0 cm en la cesta sin plataforma</td></tr>
+      <tr><td>Volumen cerrado a partir del cual puede desbordarse</td><td>1.8 L</td><td>2 L en la plataforma; 3 L en la cesta</td></tr>
+      <tr><td>Alimentación</td><td>100–240 V, 2.0 A, 50/60 Hz, 50 W; fuente externa de 24 V, 2 A</td><td>90–240 V, 2.0 A, 50/60 Hz, 50 W; fuente externa de 24 V, 2 A</td></tr>
+      <tr><td>Temperatura de trabajo</td><td>18–28 °C</td><td>18–28 °C</td></tr>
+      <tr><td>Agitación</td><td>Rotor en el fondo de la cubeta</td><td>Rotor de acoplamiento magnético, velocidad alta o baja</td></tr>
+      <tr><td>Accesorios incluidos</td><td>Herramienta para retirar piezas, alicates de corte, pinzas, hidrómetro, espátula y bomba de sifón, en compartimentos laterales</td><td>Hidrómetro y dos brazos de soporte de la plataforma; la bomba de solvente se vende aparte</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/69c2fa9a102eca23/original/-ES-Form-Wash-Manual.pdf">Formlabs — Manual de Form Wash (1.ª gen., ES)</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Formlabs — Manual de Form Wash (2.ª gen., ES)</a>; <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Best practices for washing prints</a>; <a href="https://formlabs.com/support/Replacing-IPA/">Formlabs — Replacing IPA</a> (consultados 2026-12-14).</p>
+
+  <h3>Componentes</h3>
+  <div class="grid c2">
+    <div class="card"><h4>Form Wash (1.ª gen.)</h4><p>Soporte de la plataforma (fijo), cesta y soporte de la cesta, tapa externa (limita la evaporación), tapa interna con bisagra, cubeta de lavado extraíble con rotor, pantalla, perilla, compartimentos de herramientas y fuente de alimentación externa.</p></div>
+    <div class="card"><h4>Form Wash (2.ª gen.)</h4><p>Elevador con puntos de anclaje, brazos de soporte de la plataforma ajustables, cesta, rotor magnético, pantalla, perilla (botón temporizador), tapa externa, tapa interna, cubeta de lavado, hidrómetro y fuente de alimentación externa.</p></div>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="pos-form-wash-1gen-componentes"></figure>
+    <figure class="fig" data-img="pos-form-wash-2gen-componentes"></figure>
+  </div>
+  <figure class="fig" data-img="pos-form-wash-1gen-accesorios"></figure>
+
+  <h3>Controles</h3>
+  <p>Las dos generaciones se manejan con una sola perilla: gírela para recorrer el menú y púlsela para elegir.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Opciones del menú (en inglés en la pantalla)</caption>
+    <thead><tr><th>Función</th><th>Form Wash (1.ª gen.)</th><th>Form Wash (2.ª gen.)</th></tr></thead>
+    <tbody>
+      <tr><td>Iniciar el ciclo</td><td><span class="ui">Start</span> (Iniciar): baja el soporte y la cesta e inicia el lavado</td><td><span class="ui">Start</span> (Iniciar)</td></tr>
+      <tr><td>Subir o bajar sin lavar</td><td><span class="ui">Open</span> (Abrir) sube el soporte; <span class="ui">Sleep</span> (Reposo) lo baja sin iniciar el ciclo</td><td><span class="ui">Raise</span> (Subir) y <span class="ui">Lower</span> (Bajar)</td></tr>
+      <tr><td>Tiempo de lavado</td><td><span class="ui">Time</span> (Tiempo), en minutos</td><td><span class="ui">Time</span>: <span class="ui">Default</span> (Predeterminado, 10 min), <span class="ui">Quick</span> (Rápido, 1 min), <span class="ui">Short</span> (Corto, 5 min), <span class="ui">Long</span> (Largo, 20 min) o <span class="ui">Custom</span> (Personalizado)</td></tr>
+      <tr><td>Velocidad del rotor</td><td>Sin opción en el menú</td><td><span class="ui">Speed</span> (Velocidad): <span class="ui">High</span> (Alta) o <span class="ui">Low</span> (Baja)</td></tr>
+      <tr><td>Durante el ciclo</td><td colspan="2"><span class="ui">Pause</span> (Pausa) detiene la agitación y saca las piezas del solvente; <span class="ui">End</span> (Finalizar) cancela el tiempo restante y las eleva</td></tr>
+      <tr><td>Contador de lavados</td><td>No documentado</td><td><span class="ui"># Washes</span> (N.º de lavados) y <span class="ui">Reset Wash Count</span> (Reiniciar contador)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig" data-img="pos-form-wash-1gen-controles"></figure>
+  <p>En la 2.ª generación, para ver el nombre de serie y la versión de firmware, desconecte y vuelva a conectar el cable de alimentación y mantenga pulsada la perilla cuando aparezca el logotipo de Formlabs. La pantalla se apaga sola tras un periodo de inactividad.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Using-Form-Wash/">Formlabs — Using the Form Wash</a>; <a href="https://formlabs.com/support/Receiving-and-Setting-Up-Form-Wash/">Formlabs — Receiving and setting up the Form Wash V1</a>; <a href="https://formlabs.com/support/Receiving-and-setting-up-the-Form-Wash-V2/">Formlabs — Receiving and setting up the Form Wash V2</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.), apartado 5.4.5</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s21-4">
+  <h2>21.4 Instalación y puesta en marcha</h2>
+  <h3>Ubicación</h3>
+  <ul>
+    <li>Superficie limpia, nivelada y estable, con una toma de corriente cercana y de fácil acceso: el Form Wash se apaga desconectando el cable.</li>
+    <li>Interior, temperatura de 18–28 °C, en una sala bien ventilada. El manual de la 2.ª generación pide ventilación activa del área para extraer los vapores del solvente.</li>
+    <li>Sin llamas, chispas, calentadores ni fumadores cerca: el IPA es inflamable (<a href="#s4-7">sección 4.7</a>).</li>
+    <li>Respete el espacio mínimo de la tabla 21.3, incluida la altura con la tapa abierta, y deje sitio para el Finish Kit, la zona de secado y el recipiente de residuos.</li>
+  </ul>
+  <div class="callout acp" data-t="Distribución en el laboratorio">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Coloque el Form Wash en la zona de lavado definida en la <a href="#s4-6">sección 4.6</a>, separado del Form Cure y de cualquier superficie caliente, con la zona de secado al lado y el kit de derrames a la vista.</p>
+  </div>
+
+  <div class="proc" id="proc-instalar-form-wash" data-t="Instalar y llenar el Form Wash">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar el Form Wash listo para lavar: brazos colocados (2.ª gen.), cubeta llena hasta el nivel correcto, equipo conectado e hidrómetro calibrado.</dd>
+      <dt>Cuándo</dt><dd>Al recibir el equipo o tras trasladarlo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Solvente nuevo (IPA ≥ 90 %, TPM o Resin Washing Solution según el equipo), bomba de sifón o bomba de solvente, papel absorbente, kit de derrames.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo o neopreno, gafas de seguridad, bata.</dd>
+      <dt>Preparación</dt><dd>Ubicación preparada; todo el embalaje retirado (incluidas las bridas que sujetan la cesta); ventilación en marcha; sin fuentes de ignición.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Retire</strong> todo el material de embalaje antes de conectar la alimentación y guarde la caja y las espumas: Formlabs las exige para el servicio de garantía.</p></li>
+      <li><p><strong>Conecte</strong> el cable de alimentación a la fuente externa, al Form Wash y a la toma de corriente.</p></li>
+      <li><p><strong>Coloque los brazos</strong> (solo 2.ª gen.): seleccione <span class="ui">Raise</span> (Subir), elija el par de ranuras según la altura de las piezas (superior hasta 185 mm, intermedio hasta 120 mm, inferior hasta 70 mm), use las ranuras interiores, introduzca las pestañas y deslice los brazos hacia abajo hasta que queden bloqueados. Después seleccione <span class="ui">Lower</span> (Bajar).</p><figure class="fig" data-img="pos-form-wash-2gen-instalar-brazos"></figure></li>
+      <li><p><strong>Abra</strong> la tapa externa.</p></li>
+      <li><p><strong>Llene</strong> la cubeta con la bomba, sin salpicar (<a href="#proc-trasvasar-solvente">procedimiento de trasvase de solvente</a>): en la 1.ª gen., entre las marcas de mínimo (7.8 L) y máximo (8.6 L); en la 2.ª gen., 7 L, 10 L o 14 L según la posición de los brazos, sin superar nunca 15 L.</p><div class="fig-row"><figure class="fig" data-img="pos-form-wash-1gen-llenado"></figure><figure class="fig" data-img="pos-form-wash-2gen-niveles-llenado"></figure></div></li>
+      <li><p><strong>Calibre</strong> el hidrómetro (solo con IPA nuevo de 90 % o más, o con un solvente de densidad equivalente): déjelo flotar en la cubeta y deslice la junta tórica hasta alinearla con las aletas cortas del flotador. No la mueva después.</p><figure class="fig" data-img="pos-form-wash-hidrometro-calibrar"></figure></li>
+      <li><p><strong>Guarde</strong> el hidrómetro (en la 1.ª gen., en su compartimento) y cierre la tapa externa.</p></li>
+      <li><p><strong>Registre</strong> el llenado en el control del solvente (<a href="#s35-5">sección 35.5</a>).</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla enciende, el elevador sube y baja sin ruidos, el nivel de solvente está dentro del rango de la generación, la junta tórica del hidrómetro está alineada con las aletas cortas y no hay solvente fuera de la cubeta.</p></div>
+    <div class="stop"><p>Detenga el trabajo si el equipo llegó dañado, si falta alguna pieza o si derrama solvente: limpie según el <a href="#proc-derrame-solvente">procedimiento de derrame de solvente</a> y contacte con Formlabs o con el distribuidor. No abra el equipo ni retire su panel inferior.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Receiving-and-Setting-Up-Form-Wash/">Formlabs — Receiving and setting up the Form Wash V1</a>; <a href="https://formlabs.com/support/Receiving-and-setting-up-the-Form-Wash-V2/">Formlabs — Receiving and setting up the Form Wash V2</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.), capítulo 4</a> (consultados 2026-12-14).</p>
+  </div>
+  <div class="callout notice" data-t="El hidrómetro incluido solo sirve para IPA">
+    <p>El hidrómetro del Form Wash mide el rango de densidad del IPA. Con TPM necesita un hidrómetro de 0.962–1.000 de densidad relativa (el manual de la 2.ª gen. indica 0.9–1.2) y con Resin Washing Solution, uno de 0.900–1.000. Vea la <a href="#s21-7">sección 21.7</a>.</p>
+  </div>
+  <h3>Firmware</h3>
+  <p>El Form Wash tiene un puerto USB para actualizar el firmware cuando Formlabs lo indique. La actualización se hace con la herramienta Form Wash/Cure Updater, incluida en la carpeta de instalación de PreForm, con el equipo conectado por USB a la computadora; no desconecte el USB ni la alimentación durante el proceso. Es tarea de <span class="tag nivel-tec">Técnico capacitado</span>.</p>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.), apartado 6.5.1</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s21-5">
+  <h2>21.5 Uso del Form Wash: lavar piezas</h2>
+  <p>Lave las piezas en cuanto salgan de la impresora. La resina que queda en la superficie empieza a curarse con la luz ambiental y entonces ya no se disuelve.</p>
+
+  <h3>Antes de lavar: volumen, tamaño y geometría</h3>
+  <p>Una pieza grande desplaza solvente. Si su <strong>volumen cerrado</strong> (el que ocupa contando sus huecos) supera el límite de la tabla, el solvente puede desbordarse de la cubeta. En ese caso, retire primero parte del solvente con la bomba y guárdelo en un recipiente compatible y etiquetado.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Volumen cerrado a partir del cual el solvente puede desbordarse</caption>
+    <thead><tr><th>Equipo</th><th>Lavado en la plataforma</th><th>Lavado en la cesta</th></tr></thead>
+    <tbody>
+      <tr><td>Form Wash (1.ª gen.)</td><td colspan="2">1.8 L</td></tr>
+      <tr><td>Form Wash (2.ª gen.)</td><td>2 L</td><td>3 L</td></tr>
+      <tr><td>Form Wash L</td><td colspan="2">7.5 L</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Best practices for washing prints</a>; manuales de Form Wash <a href="https://media.formlabs.com/m/69c2fa9a102eca23/original/-ES-Form-Wash-Manual.pdf">1.ª gen.</a> y <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">2.ª gen.</a>, apartado 5.3.5 (consultados 2026-12-14).</p>
+  <div class="callout warning" data-t="Riesgo de desbordamiento de IPA">
+    <p>El IPA derramado es un riesgo inmediato de incendio y para la salud. Calcule el volumen de la pieza antes de introducirla: PreForm muestra el volumen de resina del trabajo (<a href="#cap-16">capítulo 16</a>), pero el volumen cerrado de una pieza hueca es mayor que el de su resina. Si duda, retire solvente antes de lavar.</p>
+  </div>
+  <ul>
+    <li><strong>Tamaño:</strong> respete el tamaño máximo de pieza de su generación (tabla 21.3).</li>
+    <li><strong>Piezas muy pequeñas:</strong> pueden pasar por la malla de la cesta y bloquear el rotor.</li>
+    <li><strong>Piezas largas:</strong> si sobresalen de la cesta pueden desplazar la tapa interna al subir; compruebe el recorrido antes de iniciar.</li>
+    <li><strong>Piezas huecas o cóncavas impresas directamente en la plataforma:</strong> pueden retener resina y solvente; lávelas en la cesta o añada un segundo ciclo después de separarlas (<a href="#s17-6">sección 17.6</a>).</li>
+    <li><strong>Nunca</strong> lave piezas sueltas en la cubeta sin la cesta: se dañan, el equipo hace ruido y el rotor puede dañarse.</li>
+  </ul>
+  <ul class="checklist" id="cl-antes-lavar" data-t="Antes de iniciar un lavado">
+    <li>Guantes de nitrilo, gafas de seguridad y bata puestos; ventilación en marcha.</li>
+    <li>Material y versión identificados en la etiqueta del cartucho; tiempo consultado en la tabla de esta sección.</li>
+    <li>Solvente adecuado para ese material y ese equipo (<a href="#s21-7">sección 21.7</a>).</li>
+    <li>Nivel de solvente suficiente para cubrir la superficie de impresión de la plataforma.</li>
+    <li>Volumen cerrado de la pieza por debajo del límite de desbordamiento, o solvente retirado.</li>
+    <li>Brazos a la altura adecuada (2.ª gen.) y cesta colocada si lava piezas sueltas.</li>
+    <li>Exceso de resina escurrido sobre el tanque antes de llevar la plataforma.</li>
+  </ul>
+
+  <div class="proc" id="proc-lavar-form-wash" data-t="Lavar piezas en el Form Wash">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar la resina líquida de la superficie de las piezas con el tiempo oficial de su material.</dd>
+      <dt>Cuándo</dt><dd>Inmediatamente después de retirar la plataforma de la impresora (<a href="#cap-20">capítulo 20</a>).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Form Wash preparado, bandeja, papel absorbente, frasco lavador con solvente limpio, herramientas del Finish Kit.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad, bata.</dd>
+      <dt>Preparación</dt><dd>Lista <a href="#cl-antes-lavar">Antes de iniciar un lavado</a> completa.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Suba</strong> el soporte: seleccione <span class="ui">Open</span> (Abrir) en la 1.ª gen. o <span class="ui">Raise</span> (Subir) en la 2.ª gen.</p></li>
+      <li><p><strong>Cargue</strong> las piezas. En la plataforma: alinee el borde superior de la plataforma con los brazos del soporte e introdúzcala hasta el fondo. En la cesta: coloque las piezas separadas de la plataforma, sin amontonarlas.</p><div class="fig-row"><figure class="fig" data-img="pos-form-wash-1gen-cesta"></figure><figure class="fig" data-img="lab-pos-lavado-piezas"></figure></div></li>
+      <li><p><strong>Ajuste el tiempo</strong> con <span class="ui">Time</span> (Tiempo) según la tabla oficial del material, la versión y el solvente. En la 2.ª gen. use <span class="ui">Custom</span> (Personalizado) si el tiempo no coincide con un valor predefinido.</p></li>
+      <li><p><strong>Elija la velocidad</strong> (solo 2.ª gen.): <span class="ui">Low</span> (Baja) para piezas pequeñas y delicadas, que la agitación a velocidad alta puede dañar.</p></li>
+      <li><p><strong>Inicie</strong> con <span class="ui">Start</span> (Iniciar) y compruebe que la tapa externa se cierra por completo al bajar las piezas.</p></li>
+      <li><p><strong>Espere</strong> sin abrir la tapa. Si necesita sacar las piezas antes de tiempo, use <span class="ui">Pause</span> (Pausa) o <span class="ui">End</span> (Finalizar); no meta las manos mientras el elevador se mueve.</p></li>
+      <li><p><strong>Deje escurrir</strong> las piezas sobre la cubeta cuando el equipo las eleve al final del ciclo: el solvente que gotea sobre la tapa interna vuelve a la cubeta. Vacíe las cavidades inclinando la pieza sobre la cubeta antes de llevarla a otra superficie.</p></li>
+      <li><p><strong>Retire</strong> la plataforma del soporte o las piezas de la cesta y llévelas en una bandeja. Cuidado: las superficies mojadas resbalan y las herramientas cortan.</p></li>
+      <li><p><strong>Inspeccione</strong> cada pieza: sin brillo húmedo de resina, sin restos en cavidades ni canales. Si una pieza sigue pegajosa tras el primer lavado con IPA, lávela de inmediato otra vez en IPA limpio, antes de que la resina residual se cure con la luz ambiental.</p></li>
+      <li><p><strong>Limpie</strong> canales y huecos: enjuague con el frasco lavador y, en canales estrechos, use una jeringa con solvente limpio; después vacíelos con aire comprimido limpio.</p></li>
+      <li><p><strong>Separe</strong> las piezas de la plataforma si se lavaron en ella (<a href="#proc-retirar-pieza-plataforma">plataforma estándar</a> o <a href="#proc-retirar-pieza-bp2">Build Platform 2</a>) y pase al secado (<a href="#s21-6">sección 21.6</a>).</p></li>
+      <li><p><strong>Baje</strong> la cesta y cierre la tapa externa cuando no vaya a usar el equipo, para reducir la evaporación.</p></li>
+    </ol>
+    <div class="verify"><p>Las piezas salen sin película de resina líquida, las cavidades están vacías y el solvente no se ha desbordado. En la 2.ª gen., el contador <span class="ui"># Washes</span> ha aumentado en uno.</p></div>
+    <div class="stop"><p>Detenga el lavado si el solvente rebosa, si oye golpes o ruidos anormales del rotor, si aparece <span class="ui">Motor Jammed</span> (Motor atascado) o si una pieza cae a la cubeta fuera de la cesta. Pulse <span class="ui">Pause</span>, desconecte el equipo si hay solvente derramado y consulte la <a href="#s21-8">sección 21.8</a>. No recupere piezas con la mano dentro de la cubeta en movimiento.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Using-Form-Wash/">Formlabs — Using the Form Wash</a>; <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Best practices for washing prints</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.), apartados 5.2, 5.3 y 7.2</a> (consultados 2026-12-14).</p>
+  </div>
+
+  <h3>Tiempos de lavado de los materiales del laboratorio</h3>
+  <p>Los tiempos dependen del material, de su versión y del solvente. La tabla oficial de Formlabs se titula «Form Wash/Form Wash L time settings» y no distingue entre generaciones de Form Wash. Si su combinación de material, versión, equipo y solvente no aparece, <strong>no hay un tiempo confirmado</strong>: no copie el de otra resina.</p>
+  <div class="module-embed" data-mod="tabla-lavado" data-material="Grey Resin"></div>
+  <div class="module-embed" data-mod="tabla-lavado" data-material="flame-retardant"></div>
+  <ul>
+    <li><strong>Grey Resin V4/V4.1:</strong> 10 min en IPA. Si usa una sola cubeta para varios materiales, los residuos de otras piezas se depositan y las resinas oscuras pueden transferir color a las claras. Detalle en la <a href="#s13-8">sección 13.8</a>.</li>
+    <li><strong>Flame Retardant Resin:</strong> 10 min en IPA o 15 min en TPM. Su alta viscosidad dificulta limpiar cavidades negativas pequeñas: límpielas a fondo antes del poscurado, con aire a presión si hace falta. Formlabs <strong>no recomienda</strong> Resin Washing Solution para esta resina.</li>
+    <li><strong>Cuándo alargar el tiempo:</strong> piezas huecas, cóncavas, grandes o largas; solvente con alta concentración de resina (Formlabs indica sumar 5 minutos); lavado manual con el Finish Kit. No supere sin motivo los tiempos recomendados: Formlabs advierte que algunas resinas no los toleran.</li>
+  </ul>
+  <h3>Tabla completa de parámetros de lavado</h3>
+  <div class="module-embed" data-mod="tabla-lavado"></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Formlabs — Form Wash/Form Wash L time settings</a>; <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Best practices for washing prints</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a> (consultados 2026-12-14).</p>
+
+  <h3>Lavado manual con el Finish Kit</h3>
+  <p>Si el Form Wash no está disponible, el Finish Kit permite lavar a mano en dos cubetas. Formlabs describe este método: agite las piezas en la cesta de enjuague durante 30 s en la primera cubeta, déjelas en remojo con la tapa cerrada aproximadamente la mitad del tiempo total y repita en la segunda cubeta el resto del tiempo. Con TPM, la segunda cubeta contiene agua.</p>
+  <div class="callout verificar" data-t="Tiempo con el Finish Kit">
+    <p>Formlabs indica, en general, «dos remojos de 10 minutos en cubetas separadas» para la mayoría de las resinas, y en otro artículo pide alargar el tiempo con el lavado manual. <span class="tag verificar">Pendiente de confirmar</span>: Formlabs no publica un tiempo específico con el Finish Kit para Grey Resin ni para Flame Retardant Resin. Confírmelo con el soporte de Formlabs antes de adoptarlo como procedimiento; mientras tanto, el laboratorio usa el Form Wash.</p>
+  </div>
+  <figure class="fig" data-img="pos-finish-kit"></figure>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/SLA-basic-finishing/">Formlabs — SLA basic finishing steps</a>; <a href="https://formlabs.com/support/Setting-up-and-using-the-Finish-Kit-Form-3-generation/">Formlabs — Setting up and using the Finish Kit (Form 3 generation)</a>; <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Formlabs — Form Wash/Form Wash L time settings</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s21-6">
+  <h2>21.6 Secado después del lavado</h2>
+  <p>Toda pieza lavada debe estar <strong>completamente seca</strong> antes de entrar en el Form Cure, cualquiera que sea el solvente (IPA, TPM, Resin Washing Solution o agua). Formlabs da tres razones:</p>
+  <ul>
+    <li>Si se cura una pieza con solvente y resina disuelta dentro, el solvente queda atrapado, la pieza no gana resistencia y sus propiedades se alteran.</li>
+    <li>El Form Cure no ventila: el solvente que se evapora dentro se condensa en sus superficies internas y empaña las superficies reflectantes. Con TPM se forman depósitos en el recubrimiento reflectante y en los difusores que bloquean la luz.</li>
+    <li>Con Resin Washing Solution, las piezas húmedas empañan la película reflectante del Form Cure (1.ª gen.) y hacen que la película de la puerta del Form Cure (2.ª gen.) forme burbujas y se despegue.</li>
+  </ul>
+  <div class="callout danger" data-t="Nunca introduzca piezas con IPA en el Form Cure">
+    <p>El IPA es inflamable y el Form Cure calienta la cámara hasta 80 °C (1.ª gen.) o 100 °C (2.ª gen.). Antes de curar, compruebe que no queda solvente en superficies, cavidades ni canales. Si duda, siga secando.</p>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Secado según el solvente</caption>
+    <thead><tr><th>Solvente</th><th>Cómo secar</th><th>Tiempo publicado</th></tr></thead>
+    <tbody>
+      <tr><td>IPA</td><td>Al aire, en un lugar ventilado; un ventilador o aire comprimido limpio aceleran el secado</td><td>Al menos 30 min después del lavado y el escurrido</td></tr>
+      <tr><td>TPM</td><td>Deje escurrir bien y enjuague en agua (o en IPA limpio) hasta disolver todo el TPM restante; después seque. La pieza puede quedar cerosa hasta secar o poscurar</td><td>Formlabs no publica un tiempo</td></tr>
+      <tr><td>Resin Washing Solution</td><td>Sumerja 30–60 s en agua, sin agitar, antes de que pasen 8 h desde el lavado (o enjuague en IPA); después seque</td><td>Al aire 4–6 h; con ventilador 30–120 min; con aire comprimido 30–60 s</td></tr>
+      <tr><td>Agua (enjuague)</td><td>Seque al aire o con aire forzado</td><td>Formlabs no publica un tiempo</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig" data-img="cat-resin-washing-solution-uso"></figure>
+  <ul>
+    <li><strong>Grey Resin:</strong> al menos 30 min tras el lavado en IPA; Formlabs no publica un tiempo específico para este material (<a href="#s13-9">sección 13.9</a>).</li>
+    <li><strong>Flame Retardant Resin:</strong> Formlabs indica usar aire comprimido para que las piezas queden completamente secas antes del poscurado y enjuagar huecos y canales con IPA al 99 % en frasco lavador. Manipúlela con cuidado: antes del poscurado su superficie se raya con facilidad.</li>
+    <li>Revise cavidades y canales: retire el líquido que quede antes del secado para que no se cure resina en zonas no deseadas.</li>
+    <li>Para iniciar el siguiente lavado de inmediato, seque las piezas fuera del Form Wash.</li>
+  </ul>
+
+  <div class="proc" id="proc-secar-piezas" data-t="Secar piezas antes del poscurado">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Eliminar todo el solvente de la pieza antes del Form Cure.</dd>
+      <dt>Cuándo</dt><dd>Después de cada lavado.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Rejilla o bandeja de secado, papel absorbente, aire comprimido limpio o ventilador, recipiente con agua (solo TPM o Resin Washing Solution).</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad (obligatorias con aire comprimido), bata.</dd>
+      <dt>Preparación</dt><dd>Zona de secado ventilada, sin fuentes de ignición y lejos del Form Cure.</dd>
+      <dt>Tiempo</dt><dd>Con IPA, al menos 30 min; con Resin Washing Solution, según la tabla anterior.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Escurra</strong> la pieza inclinándola para vaciar huecos y cavidades sobre la cubeta o una bandeja.</p></li>
+      <li><p><strong>Enjuague</strong> en agua (o IPA limpio) si lavó con TPM, o sumerja 30–60 s en agua si usó Resin Washing Solution.</p></li>
+      <li><p><strong>Vacíe</strong> canales y orificios con aire comprimido limpio, apuntando lejos de la cara y de otras personas.</p></li>
+      <li><p><strong>Deje secar</strong> la pieza en la rejilla, en la zona ventilada, el tiempo indicado para su solvente.</p><figure class="fig" data-img="lab-pos-secado"></figure></li>
+      <li><p><strong>Compruebe</strong> que la pieza está seca con la lista siguiente antes de llevarla al Form Cure.</p></li>
+    </ol>
+    <div class="verify"><p>La pieza no brilla por solvente, no gotea al inclinarla, no huele intensamente a solvente y sus cavidades están vacías.</p></div>
+    <div class="stop"><p>No pase al Form Cure si queda líquido en cavidades o canales o si la superficie sigue húmeda: continúe el secado. Si la pieza está pegajosa una vez seca, no la cure: vuelva a lavarla en solvente limpio (<a href="#s21-8">sección 21.8</a>).</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Using-Form-Wash/">Formlabs — Using the Form Wash</a>; <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Formlabs — Washing prints with TPM</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Formlabs — Introduction to Formlabs Resin Washing Solution</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/Cleaning-and-Maintaining-Form-Cure/">Formlabs — Cleaning and maintaining the Form Cure</a> (consultados 2026-12-14).</p>
+  </div>
+  <ul class="checklist" id="cl-pieza-seca" data-t="La pieza está lista para el Form Cure">
+    <li>Tiempo mínimo de secado cumplido para el solvente usado.</li>
+    <li>Sin solvente visible en superficies, cavidades, orificios ni canales.</li>
+    <li>Sin tacto pegajoso (si lo hay, volver a lavar, no curar).</li>
+    <li>Material, versión y ajuste de curado identificados (<a href="#cap-22">capítulo 22</a>).</li>
+    <li>Soportes conservados si la pieza es delgada o puede deformarse (<a href="#cap-23">capítulo 23</a>).</li>
+  </ul>
+</section>
+
+<section class="sec" id="s21-7">
+  <h2>21.7 Control, separación por material y sustitución del solvente</h2>
+  <p>El solvente se carga de resina con cada lavado. Cuando la concentración sube, la pieza sale cubierta por una capa de resina diluida que, al evaporarse el solvente, la deja pegajosa: la pieza solo queda tan limpia como el solvente. Por eso el solvente se mide, se registra y se sustituye.</p>
+
+  <h3>Solventes: IPA, TPM y Resin Washing Solution</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Comparación de los solventes admitidos por Formlabs</caption>
+    <thead><tr><th>Aspecto</th><th>IPA</th><th>TPM</th><th>Resin Washing Solution</th></tr></thead>
+    <tbody>
+      <tr><td>Peligro principal</td><td>Inflamable; un derrame es un riesgo inmediato de incendio</td><td>No inflamable según el SGA (punto de inflamación 111 °C); deja un residuo aceitoso y resbaladizo</td><td>No inflamable según el SGA; se elimina como residuo peligroso no inflamable</td></tr>
+      <tr><td>Pureza o calidad</td><td>90 % o más (resinas biocompatibles: 96 % o más). El agua del IPA de baja pureza puede oxidar el Form Wash</td><td>Según la FDS del proveedor</td><td>Producto de Formlabs</td></tr>
+      <tr><td>Equipos</td><td>Form Wash (ambas gen.), Form Wash L, Finish Kit</td><td>Form Wash, Form Wash L, Finish Kit</td><td>Solo Form Wash (2.ª gen.) y Form Wash L. No en las cubetas del Finish Kit</td></tr>
+      <tr><td>Capacidad de disolución</td><td>Referencia</td><td>Disuelve unas tres veces más resina que el IPA</td><td>Disuelve casi el doble de resina que el IPA</td></tr>
+      <tr><td>Medición</td><td>Hidrómetro incluido (calibrado en IPA nuevo)</td><td>Hidrómetro de 0.962–1.000</td><td>Hidrómetro de 0.900–1.000 (nuevo: 0.94)</td></tr>
+      <tr><td>Sustituir cuando</td><td>Concentración de resina del 10–12 %, o junta tórica por encima de las aletas largas</td><td>Concentración del 30–32 % o densidad relativa superior a 1.0</td><td>Densidad relativa superior a 0.975</td></tr>
+      <tr><td>Después del lavado</td><td>Secar al menos 30 min</td><td>Enjuagar en agua o IPA y secar</td><td>Sumergir en agua 30–60 s antes de 8 h y secar</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Isopropyl-Alcohol-IPA/">Formlabs — Introduction to isopropyl alcohol (IPA)</a>; <a href="https://formlabs.com/support/Tripropylene-glycol-monomethyl-ether-TPM/">Formlabs — Introduction to tripropylene glycol monomethyl ether (TPM)</a>; <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Formlabs — Washing prints with TPM</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Formlabs — Introduction to Formlabs Resin Washing Solution</a>; <a href="https://formlabs.com/support/Replacing-IPA/">Formlabs — Replacing IPA</a> (consultados 2026-12-14).</p>
+
+  <h3>Compatibilidad por material: no la suponga</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Solventes con dato oficial para los materiales del laboratorio</caption>
+    <thead><tr><th>Material</th><th>IPA</th><th>TPM</th><th>Resin Washing Solution</th></tr></thead>
+    <tbody>
+      <tr><td>Grey Resin V4/V4.1</td><td>Sí, 10 min</td><td>Sí, 10 min como base (alargue si hace falta)</td><td>Sí, en Form Wash (2.ª gen.) y Form Wash L</td></tr>
+      <tr><td>Flame Retardant Resin V1</td><td>Sí, 10 min (proceso validado del TDS: IPA ≥ 99 %)</td><td>Sí, 15 min (proceso validado del TDS: TPM ≥ 99 % y enjuague rápido en agua)</td><td><strong>No</strong>: Formlabs no la recomienda y la declara no compatible</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout caution" data-t="Flame Retardant Resin y su clasificación de inflamabilidad">
+    <p>La clasificación UL 94 de Flame Retardant Resin se obtuvo con un proceso concreto: lavado en Form Wash durante 10 min en IPA ≥ 99 % o 15 min en TPM ≥ 99 % con enjuague rápido en agua, y poscurado a 70 °C durante 60 min en un Form Cure. Un solvente distinto (por ejemplo, Resin Washing Solution) o un proceso diferente deja la pieza fuera del proceso validado. No use otros solventes con esta resina sin una confirmación escrita de Formlabs.</p>
+  </div>
+  <div class="callout acp" data-t="Pureza del IPA para piezas de FR">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Cuando una pieza de Flame Retardant Resin deba cumplir la clasificación de inflamabilidad, lávela en IPA de pureza ≥ 99 % y poco usado, y registre el estado del solvente. <span class="tag verificar">Pendiente de confirmar</span> con Formlabs qué concentración máxima de resina disuelta admite ese proceso validado (el TDS solo indica la pureza del IPA).</p>
+  </div>
+  <p>Formlabs indica que el TPM «es compatible con todas las resinas de Formlabs en el Form Wash», pero que su uso con resinas biocompatibles no se ha probado y que no debe usarse en superficies ópticas. Resin Washing Solution no es compatible, entre otras, con Flame Retardant, Flexible y Elastic, Tough 1000, Tough 1500 V2, Tough 2000 V2, Alumina 4N, Castable Wax, PU Rigid, Silicone 40A ni con las resinas biocompatibles. Para cualquier otro material, consulte la tabla de la <a href="#s21-5">sección 21.5</a> y la ficha del material (<a href="#cap-12">capítulo 12</a>).</p>
+
+  <h3>Separación por material</h3>
+  <p>Formlabs recomienda cubetas de lavado diferentes por tipo de resina o por colores similares para preservar la calidad de la superficie. Son obligatorias o muy recomendables en tres casos: resinas biocompatibles (requisito normativo), resinas con carga como Rigid 10K (las partículas se adhieren a otras piezas) y resinas oscuras como Castable Wax 40 (transferencia de color). Con una sola cubeta, los residuos de otras piezas se depositan en las siguientes.</p>
+  <div class="callout acp" data-t="Grey Resin y Flame Retardant Resin">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Formlabs no exige cubetas separadas para Grey Resin y Flame Retardant Resin. Si el laboratorio dispone de una sola cubeta, anote en el control del solvente qué material se lava en cada ciclo; si dispone de una segunda cubeta, dedíquela a Flame Retardant Resin con IPA ≥ 99 % para mantener el proceso validado.</p>
+  </div>
+
+  <h3>Prolongar la vida del solvente</h3>
+  <ul>
+    <li>Antes de llevar la plataforma al Form Wash, raspe el exceso de resina líquida para que caiga en el tanque.</li>
+    <li>Haga un enjuague preliminar con una pequeña cantidad de solvente, o un lavado en dos etapas: un primer baño para la mayor parte de la resina y un segundo baño con solvente limpio. El solvente contaminado no daña las piezas y puede seguir usándose como primera etapa.</li>
+    <li>Reponga el solvente que se evapora para mantener el nivel, y mantenga la cesta bajada y la tapa externa cerrada cuando no lave.</li>
+    <li>Formlabs estima hasta 120 impresiones por llenado de IPA en la Form Wash (2.ª gen.) con uso habitual, y hasta unas 200 piezas en general según la secuencia, el tamaño y el volumen de la cubeta: son orientativas; decide la medición.</li>
+  </ul>
+
+  <h3>Medir y sustituir</h3>
+  <p>Mida la concentración al menos una vez al mes (frecuencia del manual) y siempre que las piezas salgan pegajosas. El procedimiento de medición con hidrómetro y el de sustitución completa del solvente están en el capítulo de mantenimiento preventivo; no se repiten aquí:</p>
+  <ul>
+    <li><a href="#proc-medir-solvente-form-wash">Medir la concentración del solvente</a> (sección 25.13).</li>
+    <li><a href="#proc-sustituir-solvente-form-wash">Sustituir el solvente del Form Wash</a> (sección 25.13).</li>
+    <li>Registro de llenados y mediciones: <a href="#s35-5">sección 35.5</a>.</li>
+  </ul>
+  <div class="fig-row">
+    <figure class="fig" data-img="pos-form-wash-hidrometro-partes"></figure>
+    <figure class="fig" data-img="pos-form-wash-hidrometro-ipa-usado"></figure>
+  </div>
+  <figure class="fig" data-img="lab-pos-hidrometro"></figure>
+  <ul>
+    <li><strong>1.ª generación:</strong> incluye bomba de sifón. Para medir, seleccione <span class="ui">Sleep</span> (Reposo) para bajar el soporte y después abra la tapa externa.</li>
+    <li><strong>2.ª generación:</strong> no incluye bomba; Formlabs recomienda la Solvent Pump (bomba de solvente a pilas), que se vende aparte. Al volver a colocar la tapa interna, asiéntela por debajo de las pestañas: si queda apoyada sobre ellas, el elevador se atasca.</li>
+    <li>Capacidades de referencia para preparar recipientes: 8.6 L (1.ª gen.), 15 L (2.ª gen.).</li>
+  </ul>
+  <div class="fig-row">
+    <figure class="fig" data-img="cat-solvent-pump"></figure>
+    <figure class="fig" data-img="pos-form-wash-1gen-bomba-sifon"></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="pos-form-wash-2gen-tapa-interna-correcta"></figure>
+    <figure class="fig" data-img="pos-form-wash-2gen-tapa-interna-incorrecta"></figure>
+  </div>
+
+  <h3>Almacenamiento y residuos</h3>
+  <ul>
+    <li>Guarde el solvente nuevo y el usado en recipientes compatibles, cerrados y etiquetados; el IPA, en el área de inflamables (<a href="#s4-7">sección 4.7</a>). Resin Washing Solution, en recipientes de HDPE.</li>
+    <li>El solvente usado es residuo peligroso. Formlabs pide informar al gestor de residuos de que contiene pequeñas cantidades de monómeros y oligómeros metacrilados (resina sin polimerizar) y trazas de fotoiniciador, y tener a mano la FDS de la resina (<a href="#proc-almacenar-residuos">procedimiento de almacenamiento de residuos</a>, <a href="#s4-11">sección 4.11</a>).</li>
+    <li>Para volúmenes grandes, Formlabs menciona el reciclaje por destilación como alternativa; el solvente reciclado puede contener restos de monómero.</li>
+  </ul>
+  <div class="callout danger" data-t="Prohibido verter solvente usado">
+    <p>No vierta solvente con resina disuelta ni resina líquida al desagüe ni a la basura doméstica. Siga la FDS del proveedor del solvente y la normativa local.</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.), apartados 5.4.1, 5.4.2, 6.3 y 6.5.3</a>; <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Best practices for washing prints</a>; <a href="https://formlabs.com/support/Measuring-IPAs-Resin-Concentration/">Formlabs — Measuring the resin concentration of IPA</a>; <a href="https://formlabs.com/support/Replacing-IPA/">Formlabs — Replacing IPA</a>; <a href="https://formlabs.com/products/form-wash/">Formlabs — Form Wash V2</a>; <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">Formlabs — Flame Retardant Resin, ficha técnica (ES), nota 1</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s21-8">
+  <h2>21.8 Problemas frecuentes</h2>
+  <p>La tabla resume los síntomas propios del lavado. Para errores del equipo y escalamiento use la <a href="#s27-7">sección 27.7</a>; para identificar defectos en la pieza, la <a href="#s28-9">sección 28.9</a>.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Síntomas, causas y acciones en el lavado</caption>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th><th>Nivel</th></tr></thead>
+    <tbody>
+      <tr><td>Piezas pegajosas después de secar</td><td>Solvente con demasiada resina; tiempo corto; resina diluida en la superficie tras un solo lavado</td><td>Vuelva a lavar de inmediato en IPA limpio; mida el solvente y sustitúyalo si está saturado</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Residuos o manchas blancas, depósitos de otro color</td><td>Residuos de otras piezas en la cubeta; transferencia de color; resina curada por la luz antes de lavar</td><td>Lave lo antes posible tras imprimir; enjuague con frasco lavador; considere cubetas separadas</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Lavado insuficiente en cavidades o canales</td><td>Geometría que retiene resina; pieza hueca lavada en la plataforma</td><td>Segundo ciclo en la cesta; jeringa con solvente limpio; aire comprimido</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Pieza deformada después del lavado</td><td>Tiempo de lavado superior al recomendado; pieza dejada en el solvente</td><td>Use el tiempo oficial; no deje piezas sumergidas; documente el caso (<a href="#proc-documentar-defecto">procedimiento</a>)</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Solvente turbio o de color intenso; lavado poco eficaz</td><td>Solvente saturado</td><td>Mida con el hidrómetro y sustituya (<a href="#proc-sustituir-solvente-form-wash">procedimiento</a>)</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Piezas rotas o marcadas tras el lavado</td><td>Velocidad del rotor demasiado alta para piezas pequeñas; piezas sueltas en la cubeta</td><td>Use <span class="ui">Speed</span> → <span class="ui">Low</span> (2.ª gen.); use siempre la cesta o la plataforma</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Ruido inusual; el solvente no circula</td><td>Rotor desalineado; restos o piezas en el fondo de la cubeta</td><td>Desconecte, revise el fondo de la cubeta y retire restos; si el rotor no gira bien, contacte con Formlabs</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td><span class="ui">Motor Jammed</span> (Motor atascado); el elevador no baja</td><td>Tapa interna apoyada sobre la placa de bisagras (2.ª gen.)</td><td>Desconecte; suba la torre a mano; retire la cubeta; asiente la tapa interna a ras; vuelva a colocar la cubeta</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Pantalla bloqueada tras actualizar el firmware</td><td>Error de firmware</td><td>Reinicio completo: desenchufe, espere al menos 10 s y vuelva a conectar</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>La pantalla no enciende</td><td>Fallo de alimentación o conexión</td><td>Compruebe la luz de la fuente de alimentación; pruebe otra toma; reconecte</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>La tapa externa no cierra del todo</td><td>Bisagra rota</td><td>Contacte con Formlabs o con el distribuidor para sustituirla</td><td><span class="tag nivel-srv">Servicio especializado</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.), apartados 7.1 y 7.2</a>; <a href="https://formlabs.com/support/Washing-Prints/">Formlabs — Best practices for washing prints</a>; <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">Formlabs — 3D printing post-processing FAQs</a> (consultados 2026-12-14). La asignación de niveles es recomendación del laboratorio.</p>
+  <div class="callout warning" data-t="Solo personal autorizado abre el equipo">
+    <p>Según Formlabs, solo usuarios expertos con la asistencia de Formlabs o de un proveedor de servicios certificado deben abrir el Form Wash o examinar sus componentes internos. Desconecte siempre el equipo antes de cualquier intervención.</p>
+  </div>
+</section>
+
+<section class="sec" id="s21-9">
+  <h2>21.9 Mantenimiento</h2>
+  <p>El manual de la Form Wash (2.ª gen.) fija este plan. Los procedimientos detallados están en la <a href="#s25-13">sección 25.13</a> y el calendario del laboratorio, en el <a href="#cap-26">capítulo 26</a>.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Plan de mantenimiento del Form Wash</caption>
+    <thead><tr><th>Frecuencia</th><th>Tarea</th><th>Procedimiento</th></tr></thead>
+    <tbody>
+      <tr><td>Antes de cada ciclo</td><td>Revisar el entorno, el volumen de solvente y las piezas que se van a lavar</td><td><a href="#cl-antes-lavar">Lista Antes de iniciar un lavado</a></td></tr>
+      <tr><td>Mensual</td><td>Medir la concentración de resina en el solvente</td><td><a href="#proc-medir-solvente-form-wash">Medir el solvente</a></td></tr>
+      <tr><td>Cada 3 meses (al cambiar el solvente)</td><td>Limpiar la cubeta: enjuagar con solvente limpio y secar con papel absorbente</td><td><a href="#proc-sustituir-solvente-form-wash">Sustituir el solvente</a></td></tr>
+      <tr><td>Según el hidrómetro</td><td>Sustituir el solvente y gestionar el usado como residuo</td><td><a href="#proc-sustituir-solvente-form-wash">Sustituir el solvente</a></td></tr>
+      <tr><td>Según necesidad</td><td>Limpiar tapa externa y pantalla con paño de microfibra y limpiador de uso general</td><td><a href="#proc-limpiar-form-wash-exterior">Limpiar el exterior</a></td></tr>
+      <tr><td>Cuando Formlabs lo indique</td><td>Actualizar el firmware</td><td><a href="#s21-4">Sección 21.4</a></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Use el contador <span class="ui"># Washes</span> (2.ª gen.) como referencia para anotar cuándo cambió el solvente; reinícielo con <span class="ui">Reset Wash Count</span> en cada sustitución.</li>
+    <li>Si cae resina líquida sobre la pantalla o la perilla, límpiela de inmediato, documente el daño con fotos y contacte con Formlabs o con el distribuidor.</li>
+    <li>Use IPA para limpiar resina curada o líquida; en las superficies exteriores, un paño no abrasivo: otros materiales rayan la tapa.</li>
+    <li>El mantenimiento solo lo hacen personas cualificadas y formadas. Desconecte el equipo antes de limpiarlo y no retire nunca el panel inferior.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual de Form Wash (2.ª gen.), capítulo 6</a>; <a href="https://formlabs.com/support/Cleaning-and-maintaining-the-Form-Wash/">Formlabs — Cleaning and maintaining the Form Wash</a>; <a href="https://formlabs.com/support/Using-Form-Wash/">Formlabs — Using the Form Wash</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s21-10">
+  <h2>21.10 Datos pendientes y discrepancias entre fuentes</h2>
+  <ul>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Generación, número de serie y firmware del Form Wash del laboratorio, y si se dispone de una segunda cubeta.</li>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Compatibilidad declarada de la Form Wash (1.ª gen.) con la plataforma de la Form 3+: no figura en las fuentes consultadas.</li>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Tiempos con el Finish Kit para Grey Resin y Flame Retardant Resin.</li>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Concentración máxima de resina admitida en el IPA del proceso validado de Flame Retardant Resin.</li>
+    <li><strong>Discrepancia:</strong> tamaño máximo de pieza en la plataforma sin cesta (2.ª gen.): 20.0 × 14.5 × 19.5 cm en la web y en la tabla de especificaciones del manual; 20.5 × 14.5 × 19.5 cm en su apartado 5.3.3. Use el valor menor.</li>
+    <li><strong>Discrepancia:</strong> volumen de la 2.ª gen.: cubeta de 16.22 L, 14.4 L para cubrir la plataforma con los brazos en la posición superior, llenado máximo de 15 L; el procedimiento de sustitución del manual pide un recipiente y solvente para 20 L. Prepare recipientes de 20 L, pero no llene la cubeta por encima de 15 L.</li>
+    <li><strong>Discrepancia:</strong> capacidad de la Form Wash L (2.ª gen.): 43.0 L en la ficha de producto y 42 L en el artículo «Replacing IPA».</li>
+  </ul>
+  <p class="fuente">Fuentes: las citadas en las secciones 21.2 a 21.9 (consultadas 2026-12-14).</p>
+</section>

@@ -7,6 +7,10 @@ Asistencia con Claude Code para poner en red un Raspberry Pi con Raspberry Pi OS
 3. Diagnóstico de por qué el PC no llegaba al Raspberry: la Wi-Fi de invitados **aísla a los clientes**. Alternativa: cable directo PC ↔ Raspberry.
 4. Script **`conectar-pancanal.sh`** para conectar el Raspberry a la Wi-Fi corporativa **PanCanal** (WPA2-Enterprise, PEAP + MSCHAPv2). Valida el certificado del servidor contra la huella que guarda Windows.
 
+![Ilustración del proyecto](DOCUMENTACION/ilustracion_raspberry_red_nas.png)
+
+*Ilustración del proyecto: Raspberry Pi en la Wi-Fi corporativa (WPA2-Enterprise), portal cautivo de invitados y NAS con Samba.*
+
 ## Autores y fechas
 - Sesión de Claude Code `D--raspberry` (carpeta de trabajo `D:\raspberry`, vacía), los días 12, 13 y 16/11/2026, en el PC de la práctica.
 - No se puede confirmar cuál practicante (Julián Fumarola, Saúl Barría o Kelly Reyes) la pidió.

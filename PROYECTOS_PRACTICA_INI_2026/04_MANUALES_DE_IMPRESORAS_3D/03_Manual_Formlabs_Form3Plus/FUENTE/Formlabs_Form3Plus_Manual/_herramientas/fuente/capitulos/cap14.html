@@ -1,0 +1,651 @@
+<!--meta {"n": 14, "id": "flame-retardant-resin", "titulo": "Guía especial de Flame Retardant Resin (FR)", "resumen": "Flame Retardant Resin V1 en la Form 3+: qué es, certificaciones UL 94 y FAR 25.853 y las condiciones de las que dependen, propiedades con y sin poscurado, preparación, PreForm, impresión, lavado y poscurado por generación de equipo, acabado, trazabilidad, mantenimiento y ficha imprimible.", "nivel": "Operador", "icon": "flame"} -->
+<section class="sec" id="s14-1">
+  <h2>14.1 Flame Retardant Resin en el laboratorio</h2>
+  <p><strong>Flame Retardant Resin</strong> (resina retardante de llama, «FR» en este manual) es una resina de ingeniería de Formlabs para piezas rígidas, resistentes a la fluencia y funcionales, que deben rendir a largo plazo en interiores y en entornos industriales con <strong>temperaturas elevadas o fuentes de ignición</strong>. Formlabs la describe como <strong>autoextinguible</strong> y <strong>libre de halógenos</strong>, con calificaciones favorables de fuego, humo y toxicidad (FST). Es gris claro, de acabado mate.</p>
+  <p>Es la segunda resina del laboratorio, junto con Grey Resin (<a href="#cap-13">capítulo 13</a>). Este capítulo es más extenso porque las propiedades que justifican usar FR <strong>solo se obtienen con el proceso validado por Formlabs</strong>: un error de lavado, poscurado o acabado puede dejar una pieza de aspecto correcto que ya no está cubierta por la clasificación publicada.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="mat-fr-conectores-form3plus"></figure>
+    <figure class="fig" data-img="mat-fr-carcasas"></figure>
+  </div>
+  <div class="spec-grid">
+    <div class="spec"><span class="k">Versión y código</span><span class="v">V1 · FLFRGR01</span></div>
+    <div class="spec"><span class="k">UL 94 en la Form 3+</span><span class="v">HB 1.5 mm · V-1 2.5 mm · V-0 3.0 mm</span></div>
+    <div class="spec"><span class="k">Alturas de capa</span><span class="v">50 y 100 µm</span></div>
+    <div class="spec"><span class="k">Tanque</span><span class="v">Form 3 Resin Tank V2 o V2.1, dedicado</span></div>
+    <div class="spec"><span class="k">Lavado</span><span class="v">10 min en IPA ≥ 99 % o 15 min en TPM ≥ 99 %</span></div>
+    <div class="spec"><span class="k">Poscurado</span><span class="v">Form Cure 1.ª gen.: 70 °C 60 min u 80 °C 120 min · 2.ª gen.: 5 min de precalentamiento + 10 min a 100 °C</span></div>
+    <div class="spec"><span class="k">Vida útil</span><span class="v">18 meses</span></div>
+    <div class="spec"><span class="k">Precio de lista</span><span class="v">275 USD por cartucho de 0.84 L «Form 3» (2026-12-14)</span></div>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">Formlabs — TDS Flame Retardant Resin (ES), Rev. 02</a>; <a href="https://media.formlabs.com/m/5b45a683aa480817/original/-ENUS-UL-Certification-E530674-Plastics-for-Additive-Manufacturing.pdf">certificación UL E530674</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a>; <a href="https://formlabs.com/products/flame-retardant-resin/">Flame Retardant Resin (tienda)</a> (consultado 2026-12-14).</p>
+  <div class="callout danger" data-t="Una pieza FR no es una pieza a prueba de fuego">
+    <p>FR <strong>arde</strong> si se expone a una llama; lo que la distingue es que, en las condiciones de ensayo, se <strong>autoextingue</strong> dentro de los tiempos que fija la norma. Cada clasificación vale para el espesor ensayado y el proceso validado (impresión, lavado, secado y poscurado oficiales). No describa una pieza FR como «ignífuga» o «resistente al fuego» en cualquier aplicación. <strong>El laboratorio no certifica piezas</strong> (sección 14.4).</p>
+  </div>
+</section>
+
+<section class="sec" id="s14-2">
+  <h2>14.2 Versión del material e identificación del cartucho</h2>
+  <p>Formlabs registra una sola formulación: <strong>V1</strong>, código <strong>FLFRGR01</strong>, opaca, disponible desde mayo de 2023. El mismo código figura en la TDS, en las fichas de datos de seguridad (FDS) y en la certificación UL («Flame Retardant Resin v1»). En PreForm se elige Flame Retardant Resin, versión V1. La vida útil recomendada es de <strong>18 meses</strong>, y Formlabs envía los cartuchos con al menos el 25 % de su vida útil restante (unos 4.5 meses como mínimo).</p>
+  <div class="callout notice" data-t="Compre la presentación «Form 3»">
+    <p>La tienda vende FR en cartucho de 0.84 L en dos presentaciones: <strong>«Form 3»</strong> (SKU RS-F2-FRGR-01) y otra para la serie Form 4 (RS-C2-FRGR-01), que no figura como compatible con la Form 3+. El cartucho contiene 0.84 L, no 1 L como el de Grey Resin: téngalo en cuenta en los costos (<a href="#cap-36">capítulo 36</a>).</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-version-history/">Formlabs — Resin version history</a>; <a href="https://formlabs.com/support/Resin-Care/">Resin care</a>; <a href="https://formlabs.com/products/flame-retardant-resin/">Flame Retardant Resin (tienda)</a> (consultado 2026-12-14).</p>
+  <p>La etiqueta inferior del cartucho indica material, versión, lote y vencimiento. En el formato antiguo el lote es <code>AAAAMMDD</code>; en la etiqueta alternativa, la vida útil prevista aparece como <code>AAAA-MM</code>. La primera imagen es un ejemplo oficial con otra resina; la segunda corresponde al cartucho FR del laboratorio.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-cartucho-lote-aaaammdd"><figcaption>Ejemplo oficial de etiqueta (otra resina): material, lote y vencimiento.</figcaption></figure>
+    <figure class="fig" data-img="lab-cartucho-fr"></figure>
+  </div>
+  <div class="callout verificar" data-t="Cartucho FR del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> El manual no asume el lote, el vencimiento ni el formato de etiqueta del cartucho FR del laboratorio. Falta la fotografía de su etiqueta; hasta tenerla, aplique el procedimiento siguiente a cada cartucho.</p>
+  </div>
+  <div class="proc" id="proc-fr-identificar-cartucho" data-t="Identificar y registrar un cartucho de Flame Retardant Resin">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Confirmar que el cartucho es FR V1 vigente y registrarlo para la trazabilidad.</dd>
+      <dt>Cuándo</dt><dd>Al recibir cada cartucho, antes de instalarlo por primera vez.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Registro de cartuchos (<a href="#proc-registrar-cartucho">capítulo 35</a>); cámara o teléfono.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad si el cartucho ya se usó.</dd>
+      <dt>Preparación</dt><dd>Cartucho vertical, con la cubierta de la válvula colocada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Incline el cartucho</strong> lo justo para leer la etiqueta, sin tocar la válvula ni el chip de identificación.</p></li>
+      <li><p><strong>Compruebe material y versión:</strong> Flame Retardant, V1 (código FLFRGR01 si aparece).</p></li>
+      <li><p><strong>Anote lote y vencimiento</strong> tal como aparecen.</p></li>
+      <li><p><strong>Fotografíe la etiqueta</strong> y registre el cartucho con su fecha de apertura.</p></li>
+    </ol>
+    <div class="verify"><p>El registro tiene lote y vencimiento legibles, y el vencimiento es posterior a la última impresión prevista.</p></div>
+    <div class="stop"><p>No use el cartucho si la etiqueta no se lee, no indica FR V1, es de la serie Form 4, está vencido o la resina tiene viscosidad anormalmente alta o grumos. Avise al responsable del laboratorio.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-Care/">Formlabs — Resin care</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a> (consultado 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s14-3">
+  <h2>14.3 Propiedades retardantes de llama y certificaciones</h2>
+  <p>Un material retardante de llama no deja de quemarse: está formulado para que la llama no se propague y se apague al retirar la fuente de ignición. UL 94 es la norma de UL para ensayar, a pequeña escala, plásticos de piezas de dispositivos y aparatos:</p>
+  <ul>
+    <li><strong>HB</strong> (probeta horizontal): arde lentamente, por debajo de una velocidad máxima (75 mm/min en espesores menores de 3 mm). Es la menos exigente.</li>
+    <li><strong>V-1</strong> (probeta vertical): se autoextingue en 30 s o menos tras cada aplicación de la llama, sin gotas en llamas que enciendan el algodón indicador.</li>
+    <li><strong>V-0</strong> (probeta vertical): se autoextingue en 10 s o menos tras cada aplicación, sin gotas en llamas. Es la más exigente de las tres.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://www.ul.com/services/combustion-fire-tests-plastics">UL Solutions — Combustion (fire) tests for plastics</a> (consultado 2026-12-14).</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Inflamabilidad, humo y toxicidad de Flame Retardant Resin V1</caption>
+    <thead><tr><th>Ensayo</th><th>Resultado</th><th>Espesor</th><th>Probetas fabricadas en</th></tr></thead>
+    <tbody>
+      <tr><td>UL 94</td><td>V-0 · V-1 · HB</td><td>3.0 · 2.5 · 1.5 mm</td><td>Form 3+/Form 3, 50 µm</td></tr>
+      <tr><td>FAR 25.853, apéndice F, parte I (a)(1)(ii), vertical 12 s</td><td>Aprobado</td><td>2.5 mm</td><td>Form 3L, 100 µm, Form Wash L y Form Cure L</td></tr>
+      <tr><td>Humo con llama, ASTM E662 (Ds a 1.5 y 4 min)</td><td>19.5 y 285</td><td>3 mm</td><td>Form 3+, 100 µm</td></tr>
+      <tr><td>Humo con llama, ASTM E662 (Ds a 1.5 y 4 min)</td><td>5 y 114: aprobado</td><td>5 mm</td><td>Form 3+, 100 µm</td></tr>
+      <tr><td>Toxicidad de gases, BSS 7239</td><td>Aprobado (CO 56 ppm; HCN 7 ppm; SO₂, HCl, HF y NOx &lt; 1 ppm)</td><td>3 mm</td><td>Form 3+, 100 µm</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">Formlabs — TDS FR (ES), Rev. 02, 26/07/2023, notas 1 a 4</a>; <a href="https://media.formlabs.com/m/4d112451b4287cee/original/-ENUS-Flame-Retardant-TDS.pdf">TDS FR (EN), apéndice con los informes de ensayo</a> (consultado 2026-12-14).</p>
+  <div class="callout warning" data-t="Humo aprobado a 5 mm; FAR obtenido en Form 3L">
+    <p>El criterio de humo (Ds &lt; 200 a los 4 min) se cumplió a <strong>5 mm</strong>; a 3 mm el valor fue 285. Formlabs indica que el usuario puede ensayar espesores de 3 a 5 mm según su diseño. El resultado FAR 25.853 procede de probetas impresas en una <strong>Form 3L</strong>, no en la Form 3+.</p>
+  </div>
+  <h3>Certificación UL E530674</h3>
+  <p>El código QR de la TDS lleva a la certificación de UL Solutions del material («Plastics for Additive Manufacturing», última revisión 2025-12-12). Para la Form 3, Form 3B, <strong>Form 3+</strong>, Form 3B+, Form 3L y Form 3BL (designación de proceso 1), registra color gris y:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>UL E530674, Flame Retardant Resin v1, generación Form 3</caption>
+    <thead><tr><th>Espesor mínimo</th><th>Clase</th><th>RTI eléctrico</th><th>RTI mecánico (con y sin impacto)</th></tr></thead>
+    <tbody>
+      <tr><td>1.5 mm</td><td>HB</td><td>50 °C</td><td>50 °C</td></tr>
+      <tr><td>2.5 mm</td><td>V-1</td><td>50 °C</td><td>50 °C</td></tr>
+      <tr><td>3.0 mm</td><td>V-0</td><td>50 °C</td><td>50 °C</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><strong>Construcción:</strong> plano horizontal y vertical; capas de 0.05 y 0.10 mm (la Form 3L y la Form 3BL, solo 0.10 mm).</li>
+    <li><strong>Posprocesado:</strong> tiempo y temperatura predeterminados del material en Form Cure, Form Cure v2 o Form Cure v2L (denominaciones del certificado UL: Form Cure 1.ª gen., Form Cure 2.ª gen. y Form Cure L 2.ª gen.); lavado en Form Wash con IPA o TPM.</li>
+    <li><strong>Advertencia de UL:</strong> las clasificaciones corresponden a probetas fabricadas con un conjunto concreto de parámetros y estrategia de construcción; otros pueden dar resultados significativamente distintos.</li>
+    <li><strong>RTI</strong> (índice térmico relativo): temperatura de referencia de UL para el uso prolongado del material en equipos. No lo confunda con la HDT (sección 14.5), que es un ensayo corto.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/5b45a683aa480817/original/-ENUS-UL-Certification-E530674-Plastics-for-Additive-Manufacturing.pdf">Formlabs/UL Solutions — UL Certification E530674 (PDF enlazado desde el QR de la TDS)</a> (consultado 2026-12-14).</p>
+  <figure class="fig diagram" data-t="Ilustración: espesor y clasificación UL 94 en la generación Form 3">
+    <svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial">
+      <rect x="0" y="0" width="640" height="240" fill="#FFFFFF"/>
+      <text x="20" y="28" font-size="15" font-weight="600" fill="#0B4F8C">Espesor mínimo certificado por clase UL 94 (Form 3/3+)</text>
+      <line x1="60" y1="200" x2="600" y2="200" stroke="#48515C" stroke-width="1.5"/>
+      <rect x="90" y="155" width="120" height="45" fill="#E0E4E9" stroke="#48515C"/>
+      <text x="150" y="183" font-size="14" text-anchor="middle" fill="#48515C">1.5 mm</text>
+      <text x="150" y="145" font-size="15" font-weight="600" text-anchor="middle" fill="#B26A00">HB</text>
+      <rect x="260" y="125" width="120" height="75" fill="#E8F1FA" stroke="#0B4F8C"/>
+      <text x="320" y="168" font-size="14" text-anchor="middle" fill="#0B4F8C">2.5 mm</text>
+      <text x="320" y="115" font-size="15" font-weight="600" text-anchor="middle" fill="#0B4F8C">V-1</text>
+      <rect x="430" y="110" width="120" height="90" fill="#0B8F61" stroke="#0B8F61"/>
+      <text x="490" y="160" font-size="14" text-anchor="middle" fill="#FFFFFF">3.0 mm</text>
+      <text x="490" y="100" font-size="15" font-weight="600" text-anchor="middle" fill="#0B8F61">V-0</text>
+      <text x="20" y="225" font-size="12" fill="#C0392B">Una pared más delgada que el espesor de la clase no está cubierta por esa clase.</text>
+    </svg>
+    <figcaption>Ilustración propia: espesor mínimo certificado para cada clase UL 94 en la generación Form 3 (barras no a escala; datos de UL E530674).</figcaption>
+  </figure>
+  <div class="callout warning" data-t="No use los valores de otras impresoras">
+    <p>La misma certificación asigna a la serie Form 4 (otra designación de proceso) V-0 a 2.5 mm. Ese valor <strong>no aplica a la Form 3+</strong>: aquí, a 2.5 mm la clase es V-1, y V-0 exige 3.0 mm.</p>
+  </div>
+  <div class="callout acp" data-t="Temperatura de servicio">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Si una pieza FR debe cumplir un requisito UL dentro de un equipo, no prevea servicio continuo por encima del RTI publicado (50 °C) sin la aprobación del responsable técnico del proyecto.</p>
+  </div>
+</section>
+
+<section class="sec" id="s14-4">
+  <h2>14.4 Condiciones para obtener las propiedades declaradas</h2>
+  <p>Esta es la sección más importante del capítulo. Las clasificaciones y propiedades de la TDS se midieron en probetas fabricadas con un proceso concreto. Si el laboratorio cambia el proceso, la pieza queda <strong>fuera de lo ensayado</strong>, aunque parezca igual.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Proceso de fabricación de las probetas según la TDS (notas 1, 3 y 6)</caption>
+    <thead><tr><th>Etapa</th><th>Probetas UL 94</th><th>Probetas de propiedades mecánicas</th></tr></thead>
+    <tbody>
+      <tr><td>Impresora y capa</td><td>Form 3+/Form 3, ajustes de FR a 50 µm</td><td>Form 3+, 100 µm</td></tr>
+      <tr><td>Lavado en Form Wash</td><td>10 min en IPA ≥ 99 %, o 15 min en TPM ≥ 99 % con enjuague rápido en agua</td><td>10 min en IPA ≥ 99 %</td></tr>
+      <tr><td>Poscurado en Form Cure</td><td>70 °C durante 60 min</td><td>70 °C 60 min, u 80 °C 120 min donde se indica</td></tr>
+    </tbody>
+  </table></div>
+  <p>La nota 1 añade que la clasificación UL se obtiene en <strong>cualquier orientación y con cualquier altura de capa disponible</strong> en la Form 3, 3+, 3B, 3B+, 3L y 3BL. La nota 5 advierte que las propiedades varían con la geometría, la orientación, los ajustes de impresión y la temperatura.</p>
+  <figure class="fig diagram" data-t="Ilustración: proceso validado de Flame Retardant Resin">
+    <svg viewBox="0 0 660 190" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial">
+      <rect x="0" y="0" width="660" height="190" fill="#FFFFFF"/>
+      <g font-size="12" text-anchor="middle">
+        <rect x="10" y="30" width="110" height="80" rx="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="65" y="55" font-weight="600" fill="#0B4F8C">1 Preparar</text>
+        <text x="65" y="75" fill="#48515C">Agitar ≥ 2 min</text>
+        <text x="65" y="93" fill="#48515C">Tanque V2/V2.1</text>
+        <rect x="140" y="30" width="110" height="80" rx="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="195" y="55" font-weight="600" fill="#0B4F8C">2 Imprimir</text>
+        <text x="195" y="75" fill="#48515C">FR V1</text>
+        <text x="195" y="93" fill="#48515C">50 o 100 µm</text>
+        <rect x="270" y="30" width="120" height="80" rx="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="330" y="55" font-weight="600" fill="#0B4F8C">3 Lavar</text>
+        <text x="330" y="75" fill="#48515C">IPA ≥ 99 % 10 min</text>
+        <text x="330" y="93" fill="#48515C">o TPM ≥ 99 % 15 min</text>
+        <rect x="410" y="30" width="110" height="80" rx="8" fill="#E8F1FA" stroke="#0B4F8C"/>
+        <text x="465" y="55" font-weight="600" fill="#0B4F8C">4 Secar</text>
+        <text x="465" y="75" fill="#48515C">Por completo</text>
+        <text x="465" y="93" fill="#48515C">Aire comprimido</text>
+        <rect x="540" y="30" width="110" height="80" rx="8" fill="#F26B1D" stroke="#F26B1D"/>
+        <text x="595" y="55" font-weight="600" fill="#FFFFFF">5 Poscurar</text>
+        <text x="595" y="75" fill="#FFFFFF">Ajuste oficial</text>
+        <text x="595" y="93" fill="#FFFFFF">de su generación</text>
+      </g>
+      <g stroke="#48515C" stroke-width="2"><line x1="120" y1="70" x2="138" y2="70"/><line x1="250" y1="70" x2="268" y2="70"/><line x1="390" y1="70" x2="408" y2="70"/><line x1="520" y1="70" x2="538" y2="70"/></g>
+      <text x="10" y="145" font-size="12" fill="#C0392B">Fuera del proceso: Resin Washing Solution, aceite mineral u otros lubricantes inflamables,</text>
+      <text x="10" y="163" font-size="12" fill="#C0392B">piezas sin poscurar, paredes más delgadas que la clase requerida, ciclos de poscurado no oficiales.</text>
+    </svg>
+    <figcaption>Ilustración propia: etapas del proceso validado y prácticas que lo invalidan (TDS, certificación UL y artículo «Using Flame Retardant Resin»).</figcaption>
+  </figure>
+  <h3>Qué deja una pieza fuera de lo ensayado</h3>
+  <ul>
+    <li><strong>Mezcla insuficiente:</strong> Formlabs advierte que agitar poco el cartucho puede afectar las propiedades retardantes de llama.</li>
+    <li><strong>Espesor menor que el de la clase</strong> (1.5, 2.5 o 3.0 mm).</li>
+    <li><strong>Otro solvente:</strong> Resin Washing Solution <strong>no es compatible</strong> con resinas que requieren un flujo validado, entre ellas FR.</li>
+    <li><strong>Pieza sin poscurar o con un ciclo no oficial</strong> (sección 14.13).</li>
+    <li><strong>Aceite mineral u otros lubricantes inflamables:</strong> imprimar o pulir con ellos puede invalidar la clasificación UL.</li>
+    <li><strong>Pintura, recubrimiento o galvanizado:</strong> Formlabs los menciona como posprocesos opcionales sin publicar su efecto en la clasificación. <span class="tag verificar">Pendiente de confirmar</span> con el soporte de Formlabs antes de recubrir una pieza que necesite clasificación.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR, notas 1, 3, 5 y 6</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Resin Washing Solution</a> (consultado 2026-12-14).</p>
+  <h3>Quién certifica qué</h3>
+  <ul>
+    <li><strong>UL certifica el material</strong> para los espesores, impresoras y parámetros de su ficha, no cada pieza. Según la ficha, sus ensayos a pequeña escala sirven para plásticos de componentes de equipos, y la aceptabilidad en el producto final la determina UL.</li>
+    <li>UL 94 <strong>no cubre</strong> materiales de construcción, acabados ni mobiliario, y los códigos de construcción no lo aceptan en lugar de los ensayos que exigen.</li>
+    <li>La TDS menciona piezas para aviones, automóviles y ferrocarriles, pero no publica resultados de normas ferroviarias. En aplicaciones reguladas, la norma la fija el cliente o la autoridad del proyecto.</li>
+    <li><strong>El laboratorio no certifica piezas:</strong> documenta que una pieza se fabricó con el proceso validado (sección 14.15); la aceptación corresponde al responsable técnico del proyecto o a la autoridad que exige la norma.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/5b45a683aa480817/original/-ENUS-UL-Certification-E530674-Plastics-for-Additive-Manufacturing.pdf">UL E530674</a>; <a href="https://code-authorities.ul.com/about/blog/understanding-ul-94-rating-certifications-and-limitations/">UL — Understanding UL 94 rating certifications and limitations</a> (consultado 2026-12-14).</p>
+  <ul class="checklist" id="cl-fr-proceso-validado" data-t="Pieza FR fabricada según el proceso validado">
+    <li>Cartucho FR V1 vigente, agitado al menos 2 min.</li>
+    <li>Form 3+ con FR V1 en PreForm, a 50 o 100 µm.</li>
+    <li>Paredes con el espesor de la clase requerida.</li>
+    <li>Lavado: IPA ≥ 99 % 10 min, o TPM ≥ 99 % 15 min y enjuague en agua; nunca Resin Washing Solution.</li>
+    <li>Seca por completo antes del poscurado.</li>
+    <li>Poscurado oficial de la generación de Form Cure, sin acortarlo.</li>
+    <li>Sin aceite mineral ni recubrimientos no consultados.</li>
+    <li>Ficha de trazabilidad completa (sección 14.15).</li>
+  </ul>
+</section>
+
+<section class="sec" id="s14-5">
+  <h2>14.5 Propiedades mecánicas, térmicas y rigidez</h2>
+  <p>La TDS publica las propiedades sin poscurar («verde») y con los dos ciclos de la Form Cure (1.ª gen.). El poscurado casi duplica la rigidez, eleva la HDT entre 26 y 56 °C y reduce el alargamiento.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Flame Retardant Resin V1: propiedades sin poscurar y poscuradas</caption>
+    <thead><tr><th>Propiedad</th><th>Método</th><th>Sin poscurar</th><th>60 min a 70 °C</th><th>120 min a 80 °C</th></tr></thead>
+    <tbody>
+      <tr><td>Resistencia a la tracción</td><td>ASTM D638-14</td><td>24 MPa</td><td>38 MPa</td><td>41 MPa</td></tr>
+      <tr><td>Módulo de tracción</td><td>ASTM D638-14</td><td>1.8 GPa</td><td>2.9 GPa</td><td>3.1 GPa</td></tr>
+      <tr><td>Alargamiento a la rotura</td><td>ASTM D638-14</td><td>20 %</td><td>9.4 %</td><td>7.1 %</td></tr>
+      <tr><td>Resistencia a la flexión</td><td>ASTM D790-15</td><td>36 MPa</td><td>72 MPa</td><td>75 MPa</td></tr>
+      <tr><td>Módulo de flexión</td><td>ASTM D790-15</td><td>1.3 GPa</td><td colspan="2">2.7 GPa (ambos ciclos)</td></tr>
+      <tr><td>Izod con entalla</td><td>ASTM D256-10</td><td>19 J/m</td><td colspan="2">22 J/m (ambos ciclos)</td></tr>
+      <tr><td>Izod sin entalla</td><td>ASTM D4812-11</td><td>227 J/m</td><td>241 J/m</td><td>257 J/m</td></tr>
+      <tr><td>Kmax / trabajo de fractura</td><td>ISO 20795-1, 8.6</td><td>—</td><td>1.05 MPa·m½ / 311 J/m²</td><td>1.11 MPa·m½ / 277 J/m²</td></tr>
+      <tr><td>HDT a 1.8 MPa</td><td>ASTM D648-16</td><td>45 °C</td><td>71 °C</td><td>83 °C</td></tr>
+      <tr><td>HDT a 0.45 MPa</td><td>ASTM D648-16</td><td>55 °C</td><td>94 °C</td><td>111 °C</td></tr>
+      <tr><td>Expansión térmica (20–80 °C)</td><td>ASTM E813-13</td><td>—</td><td>98.6 µm/m/°C</td><td>68.1 µm/m/°C</td></tr>
+      <tr><td>Tg (pico de tan δ)</td><td>3 °C/min</td><td>101 °C</td><td>130 °C</td><td>144 °C</td></tr>
+      <tr><td>Dureza</td><td>ASTM D2240</td><td>74D</td><td colspan="2">80D</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">Formlabs — TDS FR (ES), Rev. 02</a>. Probetas impresas en Form 3+ a 100 µm, lavadas 10 min en IPA ≥ 99 % y poscuradas en Form Cure. «—»: sin dato en la TDS (consultado 2026-12-14).</p>
+  <dl class="kv">
+    <dt>Densidad</dt><dd>1.25 g/cm³ (ASTM D792-20)</dd>
+    <dt>Viscosidad (líquida)</dt><dd>4500–5000 cP a 25 °C: resina <strong>viscosa</strong>, lo que condiciona el llenado del tanque y el lavado</dd>
+    <dt>Eléctricas</dt><dd>Rigidez dieléctrica 15.1 kV/mm (ASTM D149); constante dieléctrica 3.83 a 0.5 MHz; resistividad volumétrica 2.1 × 10¹⁵ Ω·cm</dd>
+    <dt>Desgasificación</dt><dd>Aprobado (ASTM E595): pérdida de masa 0.87 %, condensables &lt; 0.01 %</dd>
+    <dt>Fluencia (65 °C, 1.8 MPa)</dt><dd>Con 80 °C 120 min, mejor que con 70 °C 60 min y ligeramente por debajo de Rigid 10K Resin; con 70 °C 60 min, parecida a Nylon 12 Powder</dd>
+    <dt>Química (24 h)</dt><dd>IPA 0.2 %; TPM 0.1 %; acetona 2.1 %; combustibles y aceites &lt; 0.1 %; ácido sulfúrico al 30 %: la probeta se desintegró</dd>
+  </dl>
+  <div class="callout tip" data-t="Qué significan estos números">
+    <p>FR es <strong>más rígida</strong> que Grey Resin V4.1 (2.9–3.1 frente a 2.2 GPa) y mantiene la forma bajo carga a temperaturas que deforman a Grey (HDT de 71–83 °C frente a 50 °C a 1.8 MPa). Su Izod con entalla (22 J/m) y su alargamiento (7–9 %) son bajos: aguanta carga y calor, pero <strong>no golpes, flexión repetida ni encajes a presión</strong>. Que absorba muy poco aceite mineral no contradice la sección 14.4: el aceite no daña la pieza, pero puede invalidar su clasificación de inflamabilidad.</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR, propiedades generales, eléctricas, fluencia y compatibilidad de disolventes</a>; datos de Grey Resin del <a href="#cap-13">capítulo 13</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s14-6">
+  <h2>14.6 Aplicaciones industriales y componentes de ingeniería</h2>
+  <div class="grid c2">
+    <div class="card"><h4>Aplicaciones que declara Formlabs</h4>
+      <ul>
+        <li>Sujeciones con guía, fijaciones y recambios para entornos con temperaturas elevadas o fuentes de ignición.</li>
+        <li>Piezas del interior de aviones, automóviles y ferrocarriles.</li>
+        <li>Componentes protectores e internos de electrónica de consumo o de uso médico.</li>
+        <li>Producción de bajo volumen y mantenimiento, reparación y revisión (MRO).</li>
+        <li>Prototipos hechos con el mismo material de las pruebas funcionales.</li>
+      </ul>
+    </div>
+    <div class="card"><h4>Componentes de ingeniería</h4>
+      <ul>
+        <li>Piezas rígidas que soportan carga sostenida (resistentes a la fluencia).</li>
+        <li>Piezas que se <strong>roscan, recortan o taladran</strong> y se atornillan en conjuntos.</li>
+        <li>Carcasas y soportes de componentes eléctricos.</li>
+        <li>Piezas que admiten pintura o galvanizado opcional (condiciones en la sección 14.4).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="mat-fr-soporte-roscado"></figure>
+    <figure class="fig" data-img="mat-fr-taladrado"></figure>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a>; <a href="https://formlabs.com/blog/flame-retardant-resin-3d-printing/">Formlabs — blog de lanzamiento de FR</a> (consultado 2026-12-14).</p>
+  <div class="callout acp" data-t="Usos típicos en el laboratorio">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Reserve FR para piezas en las que el calor o la llama sean un requisito real: soportes y cubiertas de prototipos electrónicos, sujeciones que trabajan cerca de equipos calientes y recambios provisionales en zonas con fuentes de ignición. Para forma y ajuste, use Grey Resin. Si la pieza se instalará en un equipo o instalación del Canal, el responsable técnico del proyecto decide si FR es aceptable.</p>
+  </div>
+</section>
+
+<section class="sec" id="s14-7">
+  <h2>14.7 Limitaciones</h2>
+  <ul>
+    <li>Clasificaciones condicionadas al espesor y al proceso: en la Form 3+, V-1 a 2.5 mm y V-0 solo desde 3.0 mm.</li>
+    <li>Humo (ASTM E662) aprobado a 5 mm, no a 3 mm. RTI UL de 50 °C.</li>
+    <li>Baja tenacidad: Izod con entalla 22 J/m, alargamiento 7–9 %.</li>
+    <li>Alta viscosidad: detalles negativos pequeños difíciles de limpiar; conviene cebar el tanque nuevo.</li>
+    <li>Superficie fácil de rayar antes del poscurado; lijas gruesas la desgastan.</li>
+    <li>Solo 50 y 100 µm en la Form 3+.</li>
+    <li>Sin Resin Washing Solution ni malla de limpieza (<em>Cleaning Mesh</em>).</li>
+    <li>Ataque por ácidos fuertes; absorbe acetona.</li>
+    <li>Vida útil de 18 meses y mayor costo por litro que Grey Resin.</li>
+    <li>Formlabs advierte que, salvo indicación contraria, sus resinas no están aprobadas para uso con alimentos, bebidas o aplicaciones médicas; «uso médico» en la TDS se refiere a componentes de electrónica.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/Cleaning-a-failed-print-with-the-cleaning-mesh/">Cleaning mesh</a>; <a href="https://formlabs.com/support/Resin-Care/">Resin care</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s14-8">
+  <h2>14.8 Seguridad específica</h2>
+  <p>La FDS de FR usa la palabra de advertencia <strong>«Peligro»</strong>: H315 (irritación cutánea), <strong>H318 (lesiones oculares graves)</strong>, H317 (alergia cutánea) y H335 (irritación respiratoria). Para el medio acuático, la FDS para Latinoamérica (09.20.2024) indica <strong>H411</strong> y la FDS para la Unión Europea (revisión 2025-08-18) indica <strong>H400</strong>; la SDS de EE. UU. no clasifica peligros ambientales. Este manual aplica la clasificación más restrictiva.</p>
+  <p>La FDS menciona como síntomas oculares posibles el daño corneal y la pérdida de visión. Pide usar guantes y protección ocular (P280), ventilación (P271), atención médica inmediata tras contacto ocular (P310), almacenamiento bajo llave (P405), evitar más de 38 °C y la luz solar, y lista los <strong>alcoholes</strong> entre los incompatibles con la resina líquida almacenada.</p>
+  <div class="callout danger" data-t="Contacto ocular: emergencia médica">
+    <p>Use siempre gafas de seguridad con FR líquida y con piezas sin lavar o sin poscurar. Si la resina entra en los ojos, siga <a href="#proc-contacto-ojos">Contacto con los ojos</a> y busque atención médica inmediata aunque no haya dolor.</p>
+  </div>
+  <div class="callout warning" data-t="Nada al desagüe">
+    <p>No vierta resina, solvente con resina ni agua de enjuague al desagüe: son residuos peligrosos (<a href="#s4-11">sección 4.11</a>). EPP, ventilación y derrames: <a href="#cap-4">capítulo 4</a>.</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/4fa892f37155b62b/original/-ESLAT-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">Formlabs — FDS FR (ES-LAT, 09.20.2024)</a>; <a href="https://media.formlabs.com/m/168ca409cf67409/original/-ES-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">FDS FR (ES-UE, rev. 2025-08-18)</a>; <a href="https://media.formlabs.com/m/a1bc5411e78fc6e/original/-ENUS-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">SDS FR (EN-US, rev. 03.30.2026)</a>, secciones 2, 4, 7 y 10 (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s14-9">
+  <h2>14.9 Preparación: cartucho, tanque, mezclador y plataforma</h2>
+  <div class="callout oficial" data-t="Agitación de Flame Retardant Resin">
+    <p>Agite el cartucho con fuerza, girándolo, durante <strong>al menos dos minutos</strong> antes de cada impresión: una mezcla insuficiente puede afectar las propiedades retardantes de llama. Si pasaron <strong>más de dos semanas</strong> desde la última impresión con FR, agite dos minutos y <strong>remueva la resina del tanque</strong>.</p>
+  </div>
+  <p><strong>Tanque.</strong> Formlabs indica <strong>Form 3 Resin Tank V2 o V2.1</strong> para FR; la tienda lista el V2.1. El V1 no figura como compatible y el <a href="#s8-2">capítulo 8</a> lo excluye. FR no es una resina agresiva para el tanque: sin vida máxima, 600–800 h estimadas. Formlabs abre su artículo de FR pidiendo comprobar la compatibilidad del tanque para evitar daños al equipo.</p>
+  <div class="module-embed" data-mod="tabla-vida-tanques" data-material="flame-retardant"></div>
+  <div class="fig-row">
+    <figure class="fig" data-img="res-tanque-v21-etiqueta"></figure>
+    <figure class="fig" data-img="lab-tanque-fr-etiqueta"></figure>
+  </div>
+  <p><strong>Tanque nuevo.</strong> Por la viscosidad, Formlabs recomienda <strong>cebarlo</strong> para reducir el tiempo de impresión y evitar errores de llenado (<a href="#proc-cebar-tanque">Cebar un tanque nuevo</a>).</p>
+  <p><strong>Mezclador.</strong> Uno por tanque; si lo pasa a otro tanque, lávelo antes 5–10 min en solvente limpio (<a href="#cap-9">capítulo 9</a>).</p>
+  <p><strong>Plataforma.</strong> Compatible con Build Platform, Build Platform 2 y Stainless Steel Build Platform. Formlabs recomienda imprimir FR <strong>sobre soportes</strong>; si la pieza va directamente sobre la plataforma, use la <strong>Build Platform 2</strong> (<a href="#cap-10">capítulo 10</a>).</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a>; <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Resin tank lifetime</a>; <a href="https://formlabs.com/support/Model-Orientation/">Model orientation</a>; <a href="https://formlabs.com/products/flame-retardant-resin/">Flame Retardant Resin (tienda)</a> (consultado 2026-12-14).</p>
+  <div class="callout acp" data-t="Juego dedicado a FR">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Tanque V2.1, mezclador, herramienta para el tanque, espátula y filtros dedicados a FR, identificados en <strong>rojo</strong> según el sistema visual del laboratorio (<a href="#s11-6">sección 11.6</a>). Formlabs indica un tanque por tipo de resina y cambiar siempre tanque y cartucho al cambiar de material: siga <a href="#proc-cambiar-resina">Cambiar de resina</a>.</p>
+  </div>
+  <div class="proc" id="proc-fr-preparar-impresora" data-t="Preparar la Form 3+ para imprimir con Flame Retardant Resin">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar cartucho, tanque, mezclador y plataforma listos, con la resina bien mezclada.</dd>
+      <dt>Cuándo</dt><dd>Antes de cada impresión con FR.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Cartucho FR registrado; tanque FR V2 o V2.1 con su mezclador y herramienta; plataforma limpia; temporizador.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad y bata.</dd>
+      <dt>Preparación</dt><dd>Si la impresora tenía otra resina, cambio de resina completo hecho (<a href="#proc-cambiar-resina">capítulo 11</a>).</dd>
+      <dt>Tiempo</dt><dd>Al menos 2 min de agitación.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Agite el cartucho</strong> con fuerza, girándolo, al menos 2 minutos cronometrados.</p></li>
+      <li><p><strong>Instale el cartucho</strong> y abra la ventilación (<a href="#proc-instalar-cartucho">Instalar el cartucho</a>).</p></li>
+      <li><p><strong>Inspeccione el tanque:</strong> V2 o V2.1, sin daños ni restos curados (<a href="#proc-inspeccionar-tanque">Inspeccionar el tanque</a>).</p></li>
+      <li><p><strong>Remueva la resina del tanque</strong> con la herramienta si pasaron más de dos semanas, sin presionar la película; cebe el tanque si es nuevo.</p></li>
+      <li><p><strong>Instale tanque y plataforma</strong> (<a href="#proc-instalar-tanque">Instalar el tanque</a>, <a href="#proc-instalar-plataforma">Instalar la plataforma</a>).</p></li>
+      <li><p><strong>Confirme en la pantalla</strong> que cartucho y tanque se reconocen como Flame Retardant Resin V1.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla muestra cartucho y tanque FR sin avisos, y la agitación de 2 min quedó anotada.</p></div>
+    <div class="stop"><p>No imprima si el tanque es V1, está dañado, se usó con otra resina o la impresora indica otro material (<a href="#cap-8">capítulo 8</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), 4.3.3 a 4.3.5</a> (consultado 2026-12-14).</p>
+  </div>
+  <ul class="checklist" id="cl-fr-antes-imprimir" data-t="Antes de imprimir con Flame Retardant Resin">
+    <li>Cartucho FR V1 vigente, registrado y agitado ≥ 2 min.</li>
+    <li>Tanque V2 o V2.1 dedicado, en buen estado; cebado si es nuevo.</li>
+    <li>Resina removida si pasaron más de dos semanas.</li>
+    <li>Mezclador del tanque FR en reposo; plataforma limpia y bloqueada.</li>
+    <li>PreForm: FR V1, 50 o 100 µm; espesor de pared revisado si hay clase UL requerida.</li>
+  </ul>
+</section>
+
+<section class="sec" id="s14-10">
+  <h2>14.10 Configuración en PreForm</h2>
+  <p>PreForm genera soportes y exposición según el material y la altura de capa, así que deben coincidir con el cartucho y el tanque. En la Form 3/3+ (y 3B/3B+), FR imprime a <strong>50 y 100 µm</strong>; no admite 25 µm (la Form 3L, solo 100 µm). Ambas alturas están dentro de la certificación UL; las propiedades de la TDS se midieron a 100 µm. Use 100 µm para la mayoría de las piezas funcionales y 50 µm para detalles finos o curvas visibles.</p>
+  <div class="proc" id="proc-fr-preparar-trabajo" data-t="Preparar un trabajo de Flame Retardant Resin en PreForm">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Configurar material, versión, capa, orientación y soportes para FR.</dd>
+      <dt>Cuándo</dt><dd>Antes de cada impresión con FR.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>PreForm actualizado (<a href="#cap-15">capítulo 15</a>); modelo 3D; espesor mínimo exigido, si lo hay.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Form 3+ seleccionada (<a href="#proc-seleccionar-form3plus">Seleccionar la Form 3+</a>) y modelo importado (<a href="#proc-importar-modelo">Importar un modelo</a>).</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra la configuración:</strong> haga clic en <span class="ui">&lt;</span> para ver <span class="ui">Job Info</span> (Información del trabajo) y luego en el nombre de la impresora para abrir <span class="ui">Job Setup</span> (Configuración del trabajo).</p></li>
+      <li><p><strong>Elija el material</strong> en <span class="ui">Choose Material</span> (Elegir material): pase el cursor sobre Flame Retardant Resin y elija <strong>V1</strong>.</p></li>
+      <li><p><strong>Elija la capa</strong> en <span class="ui">Choose Layer Thickness</span> (Elegir altura de capa): 50 o 100 µm; haga clic en <span class="ui">Apply</span> (Aplicar).</p></li>
+      <li><p><strong>Oriente la pieza</strong> preservando los detalles finos (sección 14.11; <a href="#proc-orientar-modelo">Orientar el modelo</a>).</p></li>
+      <li><p><strong>Genere los soportes</strong> (<a href="#proc-generar-soportes">Generar soportes</a>); prefiera soportes a imprimir sobre la plataforma.</p></li>
+      <li><p><strong>Compruebe el espesor</strong> de las paredes que requieran clase UL (1.5, 2.5 o 3.0 mm); si no llega, corrija el CAD (<a href="#cap-17">capítulo 17</a>).</p></li>
+      <li><p><strong>Revise las capas y envíe</strong> el trabajo (<a href="#proc-revisar-capas">Revisar capas</a>, <a href="#proc-enviar-trabajo">Enviar el trabajo</a>).</p></li>
+    </ol>
+    <div class="verify"><p>En la impresora, el trabajo indica Flame Retardant Resin V1, igual que el cartucho y el tanque.</p></div>
+    <div class="stop"><p>Si material o versión no coinciden, no fuerce la impresión: corrija el trabajo en PreForm.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Adjusting-layer-thickness/">Formlabs — Adjusting layer thickness in PreForm</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a> (consultado 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s14-11">
+  <h2>14.11 Impresión: orientación, soportes, geometrías y calidad dimensional</h2>
+  <p>Como la clasificación UL no depende de la orientación, elíjala por calidad y éxito de impresión, con los criterios de Formlabs para impresoras LFS:</p>
+  <ul>
+    <li>Reduzca el área de cada capa y sus cambios bruscos; oriente en vertical a lo largo de la dimensión mayor para limitar el curvado.</li>
+    <li>La parte más pesada de las piezas largas, hacia la plataforma.</li>
+    <li>Evite el efecto ventosa en cavidades (<a href="#s17-8">sección 17.8</a>).</li>
+    <li>Aleje los soportes de las superficies de ajuste y visibles.</li>
+    <li>Sobre la Build Platform 2: piezas paralelas al frente y bases solapadas en piezas de 3 cm o menos.</li>
+  </ul>
+  <figure class="fig" data-img="res-bp2-retirar-2"></figure>
+  <h3>Geometrías, deformaciones y cotas</h3>
+  <ul>
+    <li><strong>Pared:</strong> además de los mínimos de diseño (<a href="#s17-2">sección 17.2</a>), el espesor de la clase UL requerida.</li>
+    <li><strong>Huecos y detalles negativos pequeños:</strong> la viscosidad dificulta limpiarlos; prevea drenajes y acceso para el frasco lavador (<a href="#s17-6">sección 17.6</a>).</li>
+    <li><strong>Piezas altas y delgadas o con grandes voladizos:</strong> poscúrelas con los soportes puestos para evitar alabeo o descuelgue.</li>
+    <li><strong>Form Cure:</strong> la pieza debe estar dentro durante el precalentamiento; si entra después, puede agrietarse (1.ª gen.) o deformarse (2.ª gen.).</li>
+    <li>Formlabs atribuye a FR alta precisión dimensional y resolución XY de 25 µm.</li>
+    <li><span class="tag acp">Recomendación del laboratorio</span> Para roscas, encajes o tolerancias críticas, imprima antes una <a href="#proc-probeta-diseno">probeta de diseño</a> con el mismo material, orientación y capa, y mida las cotas ya poscuradas y frías.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Model-Orientation/">Formlabs — Model orientation</a>; <a href="https://formlabs.com/support/Printing-with-the-Build-Platform-2/">Printing with the Build Platform 2</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual Form Cure (ES)</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual Form Cure 2.ª gen. (ES)</a>; <a href="https://formlabs.com/products/flame-retardant-resin/">Flame Retardant Resin (tienda), FAQ</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s14-12">
+  <h2>14.12 Lavado</h2>
+  <p>Para FR, el lavado forma parte del <strong>proceso validado</strong>: use solo estos solventes, concentraciones y tiempos.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Lavado de Flame Retardant Resin V1 en Form Wash</caption>
+    <thead><tr><th>Solvente</th><th>Concentración</th><th>Tiempo</th><th>Después</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>IPA</td><td>≥ 99 %</td><td>10 min</td><td>Escurrir y secar por completo</td><td><span class="tag oficial">Oficial</span> validado</td></tr>
+      <tr><td>TPM</td><td>≥ 99 %</td><td>15 min</td><td>Enjuague rápido en agua y secado completo</td><td><span class="tag oficial">Oficial</span> validado</td></tr>
+      <tr><td>Resin Washing Solution</td><td colspan="3">—</td><td><strong>No compatible</strong> con FR</td></tr>
+    </tbody>
+  </table></div>
+  <div class="module-embed" data-mod="tabla-lavado" data-material="flame-retardant"></div>
+  <p>La tabla oficial de tiempos no distingue generaciones de Form Wash. En la <strong>1.ª generación</strong>, el tiempo se ajusta girando el botón temporizador y se confirma pulsándolo; en la <strong>2.ª generación</strong>, 10 min es el ajuste <span class="ui">Default</span> (Predeterminado) y 15 min se programa con <span class="ui">Custom</span> (Personalizado). El hidrómetro incluido se calibra con IPA y no mide el TPM, que requiere un hidrómetro de densidad relativa 0.962–1.000.</p>
+  <figure class="fig" data-img="pos-form-wash-2gen"></figure>
+  <div class="callout notice" data-t="IPA de 99 %, no de 90 %">
+    <p>El manual de la Form 3+ admite en general IPA de 90 % o más; para FR, la TDS validó <strong>IPA ≥ 99 %</strong>. <span class="tag acp">Recomendación del laboratorio</span> Use para FR solo IPA ≥ 99 % y anote la concentración de la etiqueta del proveedor.</p>
+  </div>
+  <div class="callout acp" data-t="Solvente dedicado y sin ciclos largos">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Lave FR en solvente dedicado o, si solo hay una Form Wash, en solvente poco cargado y antes que la Grey del mismo turno. Un solvente cargado de otra resina la deposita sobre la pieza FR. Si quedan restos en cavidades, no repita inmersiones largas: enjuáguelas con IPA al 99 % en frasco lavador y séquelas con aire comprimido. Separación, medición y sustitución del solvente: <a href="#s21-7">sección 21.7</a>.</p>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Formlabs — Form Wash/Form Wash L time settings</a>; <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR, nota 1</a>; <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Washing prints with TPM</a>; <a href="https://formlabs.com/support/Formlabs-Resin-Washing-Solution/">Resin Washing Solution</a>; <a href="https://media.formlabs.com/m/69c2fa9a102eca23/original/-ES-Form-Wash-Manual.pdf">Manual Form Wash (ES)</a>; <a href="https://media.formlabs.com/m/3e74a6bc03c69c3e/original/-ES-Form-Wash-2nd-Generation-Manual.pdf">Manual Form Wash 2.ª gen. (ES)</a> (consultado 2026-12-14).</p>
+  <div class="callout verificar" data-t="Equipos de posprocesado del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> Qué generación de Form Wash y de Form Cure tiene el laboratorio y si dispone de TPM. Identifique los equipos por su etiqueta (<a href="#cap-21">capítulo 21</a> y <a href="#cap-22">capítulo 22</a>).</p>
+  </div>
+  <div class="proc" id="proc-fr-lavar" data-t="Lavar piezas de Flame Retardant Resin">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Retirar la resina líquida con el lavado validado, sin rayar la superficie.</dd>
+      <dt>Cuándo</dt><dd>Al retirar la plataforma de la impresora (<a href="#cap-20">capítulo 20</a>).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Form Wash con IPA ≥ 99 % o TPM ≥ 99 %; agua para el enjuague tras TPM; frasco lavador con IPA al 99 %; aire comprimido.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo, gafas de seguridad y bata.</dd>
+      <dt>Preparación</dt><dd>Solvente medido (<a href="#proc-medir-solvente-form-wash">Medir el solvente</a>); ventilación; sin fuentes de ignición: el IPA es inflamable.</dd>
+      <dt>Tiempo</dt><dd>10 min en IPA o 15 min en TPM.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Raspe el exceso de resina</strong> de la plataforma y lave según <a href="#proc-lavar-form-wash">Lavar piezas en la Form Wash</a>, con 10 min en IPA o 15 min en TPM.</p></li>
+      <li><p><strong>Enjuague en agua</strong> las piezas lavadas con TPM.</p></li>
+      <li><p><strong>Enjuague cavidades y canales</strong> con IPA al 99 % en frasco lavador.</p></li>
+      <li><p><strong>Seque con aire comprimido</strong> hasta eliminar todo líquido (<a href="#proc-secar-piezas">Secar las piezas</a>).</p></li>
+      <li><p><strong>Anote</strong> solvente, concentración y tiempo en la ficha de trazabilidad, y manipule las piezas con cuidado hasta el poscurado.</p></li>
+    </ol>
+    <div class="verify"><p>La superficie no está pegajosa y las cavidades no retienen resina ni solvente.</p></div>
+    <div class="stop"><p>No use Resin Washing Solution. Si las piezas siguen pegajosas, el solvente está saturado: <a href="#proc-sustituir-solvente-form-wash">sustitúyalo</a> antes de seguir.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Form Wash time settings</a>; <a href="https://formlabs.com/support/Washing-prints-with-TPM/">Washing prints with TPM</a> (consultado 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s14-13">
+  <h2>14.13 Secado y poscurado</h2>
+  <p>Formlabs pide secar FR con <strong>aire comprimido</strong> hasta que quede completamente seca; el manual de la Form 3+ indica al menos 30 min tras el IPA. La Form Cure no ventila: el solvente restante se condensa en su interior. El poscurado es <strong>obligatorio</strong>: sin él, la tracción es de 24 MPa y la HDT de 45 °C a 1.8 MPa, y el proceso validado para UL lo incluye.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Poscurado oficial de Flame Retardant Resin V1</caption>
+    <thead><tr><th>Equipo</th><th>Ajuste</th><th>Temperatura y tiempo</th><th>Resultado</th><th>Proceso validado</th></tr></thead>
+    <tbody>
+      <tr><td>Form Cure (1.ª gen.)</td><td>Better toughness (mejor tenacidad)</td><td>70 °C, 60 min</td><td>Columna 70 °C de la TDS</td><td>Sí: ciclo de la TDS para UL 94</td></tr>
+      <tr><td>Form Cure (1.ª gen.)</td><td>Better HDT (mejor HDT)</td><td>80 °C, 120 min</td><td>HDT 111 °C a 0.45 MPa; mejor fluencia</td><td><span class="tag verificar">Pendiente de confirmar</span> para UL</td></tr>
+      <tr><td>Form Cure (2.ª gen.)</td><td>Default (predeterminado)</td><td>100 °C, 5 min de precalentamiento + 10 min</td><td>Sin datos en la TDS</td><td>Sí para UL (ajuste predeterminado de Form Cure v2)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="module-embed" data-mod="tabla-curado" data-material="flame-retardant"></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Formlabs — Form Cure V1 settings</a>; <a href="https://formlabs.com/support/Form-Cure-2nd-Generation-time-and-temperature-settings/">Form Cure V2 settings</a>; <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR</a>; <a href="https://media.formlabs.com/m/5b45a683aa480817/original/-ENUS-UL-Certification-E530674-Plastics-for-Additive-Manufacturing.pdf">UL E530674</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual Form 3+ (ES), 5.3</a> (consultado 2026-12-14).</p>
+  <div class="callout verificar" data-t="Lo que aún no está confirmado">
+    <p><span class="tag verificar">Pendiente de confirmar</span> (1) UL cubre «el tiempo y la temperatura predeterminados» en Form Cure y Form Cure v2, pero la tabla de la 1.ª gen. ofrece dos ajustes para FR sin marcar cuál es el predeterminado. Con una Form Cure de 1.ª gen., use <strong>70 °C 60 min</strong> (el ciclo de la TDS) para piezas que necesiten clasificación, hasta que Formlabs confirme el de 80 °C. (2) La página de producto atribuye al ciclo de 2.ª gen. 3.1 GPa, 41.2 MPa, 75 MPa y HDT de 111 °C, que en la TDS corresponden a 80 °C 120 min. No use esos valores en cálculos sin confirmación de Formlabs.</p>
+  </div>
+  <figure class="fig" data-img="pos-form-cure-2gen"></figure>
+  <ul>
+    <li><strong>70 °C 60 min:</strong> más tenacidad y alargamiento (9.4 %).</li>
+    <li><strong>80 °C 120 min:</strong> más rigidez (3.1 GPa), HDT (83 °C a 1.8 MPa), Tg (144 °C) y resistencia a la fluencia; menos alargamiento (7.1 %). Formlabs lo recomienda para la máxima resistencia al calor.</li>
+    <li><strong>Sobrecurado:</strong> Formlabs lo considera aceptable en general y pide más tiempo para piezas gruesas. <span class="tag acp">Recomendación del laboratorio</span> En piezas que necesiten clasificación, no altere el ciclo; consulte a Formlabs si una pieza muy gruesa lo requiere.</li>
+    <li><strong>No extrapole entre generaciones:</strong> la 1.ª gen. calienta hasta 80 °C y no puede ejecutar el ciclo de 100 °C.</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR</a>; <a href="https://formlabs.com/blog/flame-retardant-resin-3d-printing/">blog de lanzamiento de FR</a>; <a href="https://formlabs.com/products/flame-retardant-resin/">Flame Retardant Resin (tienda), FAQ</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual Form Cure (ES)</a> (consultado 2026-12-14).</p>
+  <div class="proc" id="proc-fr-poscurar" data-t="Poscurar piezas de Flame Retardant Resin">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Llevar las piezas FR a sus propiedades finales con el ciclo oficial de la Form Cure del laboratorio.</dd>
+      <dt>Cuándo</dt><dd>Tras el lavado y el secado completo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Form Cure; ficha de trazabilidad.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo; guantes resistentes al calor para piezas calientes <span class="tag acp">Recomendación del laboratorio</span>.</dd>
+      <dt>Preparación</dt><dd>Generación de la Form Cure identificada (<a href="#cap-22">capítulo 22</a>) y prioridad de la pieza decidida (clasificación, tenacidad o HDT). Manejo general del equipo: <a href="#proc-poscurar-form-cure">Poscurar en la Form Cure</a>.</dd>
+      <dt>Tiempo</dt><dd>1.ª gen.: 60 o 120 min. 2.ª gen.: 5 + 10 min.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Compruebe que las piezas estén secas</strong>, también en cavidades.</p></li>
+      <li><p><strong>Deje los soportes</strong> en piezas altas y delgadas o con voladizos grandes.</p></li>
+      <li><p><strong>Coloque las piezas antes de iniciar</strong>, para que se calienten con la cámara.</p></li>
+      <li><p><strong>Seleccione el ajuste:</strong> 1.ª gen., 70 °C 60 min (clasificación y tenacidad) u 80 °C 120 min (HDT); 2.ª gen., ajuste predeterminado de FR.</p></li>
+      <li><p><strong>No abra la cubierta o la puerta</strong> hasta el final: abrirla interrumpe el ciclo.</p></li>
+      <li><p><strong>Retire las piezas con cuidado</strong> (la plataforma giratoria puede estar caliente), déjelas enfriar y anote equipo, temperatura y tiempo.</p></li>
+    </ol>
+    <div class="verify"><p>Piezas de gris uniforme, sin zonas pegajosas ni deformaciones.</p></div>
+    <div class="stop"><p>No poscure piezas húmedas. Si el ciclo se interrumpe, no lo complete con un ciclo improvisado: registre la incidencia y consulte al responsable antes de entregar una pieza que necesite clasificación.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual Form Cure (ES), 5.2</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual Form Cure 2.ª gen. (ES), 5.2</a> (consultado 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s14-14">
+  <h2>14.14 Retirada de soportes, acabado y mecanizado</h2>
+  <p>Los procedimientos generales son <a href="#proc-retirar-soportes">Retirar soportes</a> y <a href="#proc-lijar-marcas">Lijar marcas</a> (capítulo 23); los tratamientos que alteran la clasificación están en la <a href="#s23-9">sección 23.9</a>. Para FR:</p>
+  <ul>
+    <li><strong>Lije después del poscurado</strong> con grano <strong>600 o más fino</strong>; un grano más grueso puede desgastar la superficie. Formlabs sugiere su kit Finishing Tools.</li>
+    <li><strong>Mecanizado:</strong> admite roscado, recorte y taladrado.</li>
+    <li><strong>Prohibido</strong> en piezas con clasificación: imprimar o pulir con aceite mineral u otros lubricantes inflamables.</li>
+    <li><span class="tag acp">Recomendación del laboratorio</span> Corte los soportes al ras con alicates, sin arrancarlos: FR es rígida y puede astillarse. Lije en húmedo o recoja el polvo con un paño húmedo.</li>
+  </ul>
+  <div class="fig-row">
+    <figure class="fig" data-img="pos-soportes-alicates"></figure>
+    <figure class="fig" data-img="mat-fr-conectores"></figure>
+  </div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/finishing-tools/">Finishing tools</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s14-15">
+  <h2>14.15 Trazabilidad de las piezas FR</h2>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Como las propiedades dependen del proceso, registre cómo se fabricó cada pieza que se entregue como FR. Formlabs no exige este registro.</p>
+  <dl class="kv">
+    <dt>Identificación</dt><dd>Pieza, proyecto, solicitante, fecha y trabajo de PreForm</dd>
+    <dt>Material</dt><dd>FR V1, lote y vencimiento; agitación de 2 min</dd>
+    <dt>Impresión</dt><dd>Form 3+ (serie), tanque, capa, orientación, soportes</dd>
+    <dt>Diseño</dt><dd>Espesor mínimo medido y clase UL requerida</dd>
+    <dt>Lavado</dt><dd>Form Wash (generación), solvente, concentración, tiempo, enjuague</dd>
+    <dt>Poscurado</dt><dd>Form Cure (generación), temperatura, tiempo, con o sin soportes, incidencias</dd>
+    <dt>Acabado y control</dt><dd>Lijado, mecanizado, recubrimientos; cotas medidas, responsable y firma</dd>
+  </dl>
+  <p>Si algún dato queda fuera de la sección 14.4, rotule la pieza como <strong>FR fuera del proceso validado</strong>: puede servir como prototipo, pero no se presenta como pieza con clasificación.</p>
+  <ul class="checklist" id="cl-fr-registro-pieza" data-t="Antes de entregar una pieza FR">
+    <li>Soportes retirados tras el poscurado y marcas lijadas con grano ≥ 600.</li>
+    <li>Sin aceite mineral ni recubrimientos no consultados.</li>
+    <li>Ficha de trazabilidad completa y firmada; desviaciones anotadas.</li>
+    <li>Solicitante informado de que el laboratorio no certifica piezas.</li>
+  </ul>
+  <figure class="fig" data-img="lab-piezas-fr"></figure>
+</section>
+
+<section class="sec" id="s14-16">
+  <h2>14.16 Mantenimiento, almacenamiento y residuos</h2>
+  <ul>
+    <li><strong>Vida del tanque:</strong> sin vida máxima por exposición; 600–800 h estimadas. Sustitúyalo ante daño visible, desgaste que afecte la calidad, perforaciones, cortes o arrugas. La impresora no avisa por tiempo: decida por inspección (<a href="#proc-inspeccionar-tanque">Inspeccionar</a>, <a href="#cl-decision-tanque">decisión sobre el tanque</a>, <a href="#proc-sustituir-tanque">Sustituir</a>).</li>
+    <li><strong>Mezclador:</strong> exclusivo del tanque FR; revisión y calibración en el <a href="#cap-9">capítulo 9</a>.</li>
+    <li><strong>Limpieza tras un fallo:</strong> FR no figura entre las resinas de la malla de limpieza (<span class="ui">Settings &gt; Maintenance &gt; Cleaning Mesh</span>, Ajustes &gt; Mantenimiento &gt; Malla de limpieza). Use la herramienta para el tanque (<a href="#proc-limpiar-tanque-fallo">Limpiar el tanque tras un fallo</a>) y filtre si hace falta (<a href="#proc-filtrar-resina">Filtrar la resina</a>), con accesorios dedicados.</li>
+    <li><strong>Cartuchos:</strong> 10–25 °C, verticales, ventilación cerrada y cubierta de válvula puesta, sin luz solar, bajo llave; nunca por encima de 38 °C. Agítelos cada dos semanas. Una congelación breve se admite: descongele y agite. No los guarde dentro de la impresora.</li>
+    <li><strong>Tanques:</strong> en su estuche tapado, rotulados con material y antigüedad.</li>
+    <li><strong>Resina fuera del cartucho:</strong> nunca de vuelta al cartucho; para guardarla, envase opaco de HDPE o polipropileno. Viscosidad anormal o grumos indican resina vencida.</li>
+    <li><strong>Residuos:</strong> resina, solvente usado, agua de enjuague del TPM, filtros, papel y tanques retirados se gestionan como residuo peligroso según la FDS y la normativa (<a href="#proc-almacenar-residuos">Almacenar residuos</a>, <a href="#s4-11">sección 4.11</a>); cartuchos y tanques usados según los <a href="#cap-7">capítulos 7</a> y <a href="#cap-8">8</a>.</li>
+    <li><span class="tag acp">Recomendación del laboratorio</span> <strong>Contaminación cruzada:</strong> accesorios dedicados e identificados en rojo; si la plataforma es compartida, límpiela a fondo antes de cambiar de material (<a href="#cap-10">capítulo 10</a>).</li>
+  </ul>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime</a>; <a href="https://formlabs.com/support/Cleaning-a-failed-print-with-the-cleaning-mesh/">Cleaning mesh</a>; <a href="https://formlabs.com/support/Resin-Care/">Resin care</a>; <a href="https://formlabs.com/support/Resin-cartridge-maintenance-and-storage/">Resin cartridge maintenance and storage</a>; <a href="https://formlabs.com/support/Storing-resin-tanks-Form-3/">Storing resin tanks</a>; <a href="https://media.formlabs.com/m/168ca409cf67409/original/-ES-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">FDS FR (ES-UE), secciones 7, 10 y 13</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s14-17">
+  <h2>14.17 Problemas frecuentes</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Síntomas, causas y acciones con Flame Retardant Resin</caption>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td>Error o lentitud de llenado con tanque nuevo</td><td>Alta viscosidad</td><td>Cebe el tanque nuevo</td></tr>
+      <tr><td>Dudas sobre el comportamiento al fuego de un lote</td><td>Agitación insuficiente o resina sin remover tras dos semanas</td><td>No entregue esas piezas como FR con clasificación; reimprima</td></tr>
+      <tr><td>Resina en orificios pequeños o canales</td><td>Viscosidad; detalles negativos</td><td>Frasco lavador con IPA al 99 % y aire comprimido; mejore el drenaje</td></tr>
+      <tr><td>Pieza pegajosa tras el lavado</td><td>Solvente saturado</td><td>Sustituya el solvente y vuelva a lavar (<a href="#s21-7">sección 21.7</a>)</td></tr>
+      <tr><td>Rayas o superficie desgastada</td><td>Manipulación antes del poscurado; lija gruesa</td><td>Manipule con cuidado; lije con grano ≥ 600 tras el poscurado</td></tr>
+      <tr><td>Alabeo, descuelgue o grietas tras el poscurado</td><td>Sin soportes; pieza introducida tras el precalentamiento</td><td>Poscure con soportes y con la pieza dentro desde el inicio</td></tr>
+      <tr><td>Empañamiento en la Form Cure</td><td>Piezas húmedas</td><td>Seque por completo antes (<a href="#cap-22">capítulo 22</a>)</td></tr>
+      <tr><td>Fragmentos curados en el tanque</td><td>Impresión fallida</td><td>Herramienta para el tanque; sin malla de limpieza (<a href="#cap-29">capítulo 29</a>)</td></tr>
+      <tr><td>Rotura por golpe o encaje a presión <span class="tag acp">Recomendación del laboratorio</span></td><td>Baja tenacidad</td><td>Rediseñe la unión o evalúe otro material (<a href="#cap-12">capítulo 12</a>)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Using Flame Retardant Resin</a>; <a href="https://formlabs.com/support/Form-Wash-Time-Settings/">Form Wash time settings</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual Form Cure (ES)</a>; <a href="https://formlabs.com/support/Cleaning-a-failed-print-with-the-cleaning-mesh/">Cleaning mesh</a> (consultado 2026-12-14). Diagnóstico general: <a href="#cap-28">capítulo 28</a>.</p>
+</section>
+
+<section class="sec" id="s14-18">
+  <h2>14.18 Flame Retardant Resin frente a Grey Resin</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Grey Resin V4.1 y Flame Retardant Resin V1 en la Form 3+</caption>
+    <thead><tr><th>Aspecto</th><th>Grey Resin V4.1</th><th>Flame Retardant Resin V1</th></tr></thead>
+    <tbody>
+      <tr><td>Propósito</td><td>Forma y ajuste, maquetas, detalle fino</td><td>Piezas funcionales rígidas con requisito de llama o calor</td></tr>
+      <tr><td>Inflamabilidad certificada</td><td>Ninguna declarada</td><td>UL 94 V-0 (3 mm), V-1 (2.5 mm), HB (1.5 mm)</td></tr>
+      <tr><td>Tracción / módulo (poscurada)</td><td>47 MPa / 2.2 GPa</td><td>38–41 MPa / 2.9–3.1 GPa</td></tr>
+      <tr><td>Alargamiento / Izod con entalla</td><td>10 % / 27 J/m</td><td>7.1–9.4 % / 22 J/m</td></tr>
+      <tr><td>HDT a 1.8 MPa</td><td>50 °C</td><td>71–83 °C</td></tr>
+      <tr><td>Alturas de capa</td><td>25, 50, 100 µm</td><td>50, 100 µm</td></tr>
+      <tr><td>Tanque</td><td>V1, V2 o V2.1</td><td>V2 o V2.1</td></tr>
+      <tr><td>Lavado</td><td>10 min en IPA; Resin Washing Solution en Form Wash 2.ª gen.</td><td>IPA ≥ 99 % 10 min o TPM ≥ 99 % 15 min; nunca Resin Washing Solution</td></tr>
+      <tr><td>Form Cure 1.ª gen. / 2.ª gen.</td><td>30 o 60 min a 60 °C / 10 min a 60 °C</td><td>70 °C 60 min u 80 °C 120 min / 5 + 10 min a 100 °C</td></tr>
+      <tr><td>Malla de limpieza</td><td>Admitida</td><td>No admitida</td></tr>
+      <tr><td>Vida útil / precio de lista</td><td>24 meses / 169 USD por 1 L</td><td>18 meses / 275 USD por 0.84 L</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: Grey Resin, <a href="#cap-13">capítulo 13</a>; <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS FR</a>; <a href="https://formlabs.com/support/Choosing-the-Right-Material/">Choosing the right resin</a>; <a href="https://formlabs.com/products/flame-retardant-resin/">Flame Retardant Resin (tienda)</a> (consultado 2026-12-14). Las TDS usan ciclos de poscurado distintos: comparación orientativa.</p>
+  <p>Formlabs compara también FR con High Temp Resin (más HDT, 99 °C a 1.8 MPa, pero más frágil: 3.3 % de alargamiento) y Tough 2000 Resin (más tenaz, 48 %, con HDT de 53 °C). Ninguna de las dos declara clasificación de llama.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin, «Comparison with other materials»</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s14-19">
+  <h2>14.19 Ficha técnica y operativa imprimible</h2>
+  <p>Imprima esta ficha y colóquela junto a la impresora y los equipos de posprocesado.</p>
+  <div class="grid c2">
+    <div class="card"><h4>Identificación y certificación</h4>
+      <dl class="kv">
+        <dt>Material</dt><dd>Flame Retardant Resin V1 · FLFRGR01; cartucho 0.84 L «Form 3»</dd>
+        <dt>Vida útil</dt><dd>18 meses; lote del laboratorio <span class="tag verificar">Pendiente de confirmar</span></dd>
+        <dt>UL 94 (E530674)</dt><dd>HB 1.5 mm · V-1 2.5 mm · V-0 3.0 mm; RTI 50 °C</dd>
+        <dt>Otros</dt><dd>FAR 25.853 a 2.5 mm (Form 3L); humo ASTM E662 a 5 mm</dd>
+        <dt>Laboratorio</dt><dd>No certifica piezas</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Propiedades (70 °C 60 min · 80 °C 120 min)</h4>
+      <dl class="kv">
+        <dt>Tracción</dt><dd>38 · 41 MPa</dd>
+        <dt>Módulo</dt><dd>2.9 · 3.1 GPa</dd>
+        <dt>HDT 1.8 MPa</dt><dd>71 · 83 °C</dd>
+        <dt>HDT 0.45 MPa</dt><dd>94 · 111 °C</dd>
+        <dt>Izod con entalla</dt><dd>22 J/m</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Preparación e impresión</h4>
+      <dl class="kv">
+        <dt>Cartucho</dt><dd>Agitar ≥ 2 min girándolo; tras 2 semanas, remover también el tanque</dd>
+        <dt>Tanque</dt><dd>V2.1 o V2 dedicado, nunca V1; cebar si es nuevo</dd>
+        <dt>Capas</dt><dd>50 · 100 µm</dd>
+        <dt>Soportes</dt><dd>Preferibles; sobre plataforma, Build Platform 2</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Lavado y secado</h4>
+      <dl class="kv">
+        <dt>IPA ≥ 99 %</dt><dd>10 min</dd>
+        <dt>TPM ≥ 99 %</dt><dd>15 min + enjuague rápido en agua</dd>
+        <dt>Resin Washing Solution</dt><dd>Nunca</dd>
+        <dt>Secado</dt><dd>Aire comprimido; cavidades con frasco lavador</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Poscurado (obligatorio)</h4>
+      <dl class="kv">
+        <dt>Form Cure 1.ª gen.</dt><dd>70 °C 60 min (clasificación, tenacidad) · 80 °C 120 min (HDT)</dd>
+        <dt>Form Cure 2.ª gen.</dt><dd>5 min de precalentamiento + 10 min a 100 °C</dd>
+        <dt>Piezas</dt><dd>Secas, dentro desde el inicio; altas o con voladizos, con soportes</dd>
+      </dl>
+    </div>
+    <div class="card"><h4>Acabado, seguridad y almacenamiento</h4>
+      <dl class="kv">
+        <dt>Acabado</dt><dd>Lija ≥ 600 tras el poscurado; roscar y taladrar sí; aceite mineral no</dd>
+        <dt>Peligro</dt><dd>H315 · H317 · H318 · H335 · H411/H400; gafas siempre</dd>
+        <dt>Almacenamiento</dt><dd>10–25 °C, sin sol, bajo llave; nunca &gt; 38 °C</dd>
+        <dt>Residuos</dt><dd>Nunca al desagüe</dd>
+        <dt>Fichas</dt><dd><a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">TDS</a> · <a href="https://media.formlabs.com/m/4fa892f37155b62b/original/-ESLAT-Safety-Data-Sheet-Flame-Retardant-Resin.pdf">FDS</a> · <a href="https://media.formlabs.com/m/5b45a683aa480817/original/-ENUS-UL-Certification-E530674-Plastics-for-Additive-Manufacturing.pdf">UL</a></dd>
+      </dl>
+    </div>
+  </div>
+  <p class="fuente">Fuente: secciones 14.1 a 14.18 (consultado 2026-12-14).</p>
+</section>

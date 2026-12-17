@@ -1,0 +1,347 @@
+<!--meta {"n": 6, "id": "pantalla", "titulo": "Pantalla táctil y configuración", "resumen": "Funciones reales de la pantalla táctil de la Form 3+: pantalla de estado, consumibles, preparación para imprimir, inicio, pausa y cancelación, cola, ajustes del sistema, red, firmware, herramientas de mantenimiento, reposo, apagado correcto y restablecimiento de fábrica. Incluye la tabla de rutas de menú con las discrepancias publicadas por Formlabs.", "nivel": "Operador", "icon": "screen"} -->
+
+<section class="sec" id="s6-1">
+  <h2>6.1 La interfaz de la Form 3+</h2>
+  <p>La Form 3+ se controla con una pantalla táctil capacitiva (LCD) situada en el frente y con dos luces de estado. La pantalla muestra la información de impresión, los ajustes y los mensajes de error, y es la interfaz de usuario de la impresora. No hay botones físicos de uso diario: la impresora se enciende al conectar el cable de alimentación (<a href="#s5-4">sección 5.4</a>).</p>
+  <figure class="fig" data-img="eq-gl-pantalla-tactil"><figcaption>Pantalla táctil de una impresora de la generación Form 3 en reposo, con la barra lateral de iconos a la izquierda.</figcaption></figure>
+
+  <h3>Elementos de la pantalla</h3>
+  <div class="grid c3">
+    <div class="card"><h4>Barra lateral</h4><p>Iconos para la pantalla de estado (icono de la impresora), la cola de trabajos (<span class="ui">Queue</span>) y los ajustes (<span class="ui">Settings</span>). Según la versión de firmware hay también un icono de inicio.</p></div>
+    <div class="card"><h4>Pantalla de estado</h4><p>Nombre de serie, estado (<span class="ui">IDLE</span>, <span class="ui">READY TO PRINT</span>, impresión en curso) y estado del cartucho, la plataforma y el tanque.</p></div>
+    <div class="card"><h4>Mensajes</h4><p>Confirmaciones (consumible insertado, plataforma lista), avisos de compatibilidad y errores con sus botones de acción.</p></div>
+  </div>
+
+  <h3>Icono de ajustes: llave o engranaje</h3>
+  <p>Las fuentes de Formlabs no coinciden en el icono que abre <span class="ui">Settings</span> (Ajustes). El manual de la Form 3+ (apartado 4.5) y los artículos de Fit Tuning y de limpieza de la ventana óptica hablan de una <strong>llave inglesa</strong>; los artículos de conexión, reposo, nivelación, ajuste fino, sustitución de la LPU y asistencia remota hablan de un <strong>engranaje</strong>, y el de mensajes de error usa ambos. En el artículo de ajuste fino, el engranaje corresponde a la línea Form 3 y la llave a la línea Form 3L. Las capturas oficiales muestran dos barras laterales distintas: una con inicio, cola, impresora y llave, y otra con impresora, cola y engranaje. La diferencia depende de la versión de firmware. En este manual, «Settings» designa ese icono, sea cual sea su dibujo. <span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span> Anote qué icono muestra la Form 3+ del laboratorio con su versión de firmware.</p>
+
+  <h3>Luces de estado y sonidos</h3>
+  <p>La Form 3+ tiene una luz de estado en la parte superior y el logotipo iluminado del frente. Cuando detecta un tanque o un cartucho, la pantalla muestra un mensaje, suena un aviso y parpadean la luz superior y el logotipo. El manual indica que, para entender lo que significan las luces de estado, hay que consultar los mensajes de la pantalla táctil. Formlabs no publica una tabla de colores ni de sonidos para esta generación. <span class="tag verificar">Pendiente de confirmar</span> Si el laboratorio necesita interpretar las luces sin mirar la pantalla, pida la tabla al soporte de Formlabs.</p>
+
+  <h3>Idioma</h3>
+  <p>La interfaz de la generación Form 3 está disponible en inglés, japonés, chino simplificado y chino tradicional (<span class="ui">Settings › System › Language</span>). No hay español. Este manual cita los textos de la pantalla en inglés con su traducción entre paréntesis.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 2.4 y 4.5</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3)</a>; <a href="https://formlabs.com/support/Setting-Up-Your-Form-3/">Formlabs — Setting up your Form 3/Form 3B</a>; <a href="https://formlabs.com/support/Changing-the-printer-touchscreen-language/">Formlabs — Changing the printer touchscreen language</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-2">
+  <h2>6.2 Pantalla de estado</h2>
+  <p>Toque el icono de la impresora para ver la pantalla de estado. Es la pantalla que conviene revisar antes y después de cada impresión.</p>
+  <figure class="fig" data-img="eq-pantalla-estado-listo"><figcaption>Pantalla de estado de una impresora de la generación Form 3 lista para imprimir: nombre de serie arriba a la izquierda, estado READY TO PRINT, cartucho Grey V4 (menos de 1000 mL), plataforma presente y tanque V2.1 programado para Grey V4 a 31.0 °C.</figcaption></figure>
+  <div class="table-wrap"><table class="t">
+    <caption>Información de la pantalla de estado</caption>
+    <thead><tr><th>Zona</th><th>Qué muestra</th><th>Qué revisar</th></tr></thead>
+    <tbody>
+      <tr><td>Esquina superior izquierda</td><td>Modelo y nombre de serie (formato AdjetivoAnimal)</td><td>Que sea la impresora del laboratorio al enviar trabajos</td></tr>
+      <tr><td>Estado</td><td><span class="ui">IDLE</span> (inactiva), <span class="ui">READY TO PRINT</span> (lista para imprimir) o el trabajo en curso</td><td>Que coincida con lo esperado antes de enviar o iniciar un trabajo</td></tr>
+      <tr><td><span class="ui">Cartridge</span> (cartucho)</td><td>Material, versión y volumen estimado</td><td>Material correcto y resina suficiente para el trabajo</td></tr>
+      <tr><td><span class="ui">Platform</span> (plataforma)</td><td><span class="ui">Present</span> (presente), <span class="ui">Confirm contents</span> (confirmar contenido) o <span class="ui">Remove parts</span> (retirar piezas)</td><td>Plataforma limpia y confirmada antes de imprimir</td></tr>
+      <tr><td><span class="ui">Tank</span> (tanque)</td><td>Versión del tanque, material programado y temperatura de la resina</td><td>Mismo material que el cartucho; temperatura cercana a la de trabajo</td></tr>
+    </tbody>
+  </table></div>
+  <p>La impresora calienta la cámara y la resina hasta unos 35 °C y las mantiene antes y entre impresiones; la temperatura del tanque es visible en la pantalla. Tras una impresión mantiene la temperatura durante 30 minutos para que pueda empezar otra enseguida; si no hay actividad en ese tiempo, deja de calentar.</p>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-pantalla-inicio-confirmar-plataforma"><figcaption>Estado IDLE con la plataforma pendiente de confirmar (Confirm contents).</figcaption></figure>
+    <figure class="fig" data-img="eq-pantalla-retirar-piezas"><figcaption>Estado IDLE al terminar una impresión: la plataforma aparece en rojo con «Remove parts».</figcaption></figure>
+  </div>
+
+  <h3>Información de los consumibles</h3>
+  <ul>
+    <li><strong>Tanque:</strong> toque la zona del tanque para ver la vida consumida, los días con resina y las horas impresas (<a href="#proc-consultar-vida-tanque">procedimiento del capítulo 8</a>).</li>
+    <li><strong>Cartucho:</strong> la pantalla muestra el material y una estimación del volumen restante. Antes de cada impresión la impresora comprueba si hay resina suficiente; si no la hay, muestra <span class="ui">Cartridge Low</span> (Cartucho bajo) (<a href="#cap-7">capítulo 7</a> y <a href="#cap-31">capítulo 31</a>).</li>
+    <li><strong>Nivel de resina del tanque:</strong> lo regula la impresora con el sensor LevelSense y el flotador del tanque; el operador no lo ajusta desde la pantalla (<a href="#s24-6">sección 24.6</a>).</li>
+  </ul>
+
+  <h3>Avisos de compatibilidad</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Mensajes cuando los consumibles no coinciden</caption>
+    <thead><tr><th>Mensaje</th><th>Cuándo aparece</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Resin Tank Warning</span> (Aviso del tanque)</td><td>El cartucho se insertó primero y el tanque tiene otra resina</td><td>Retire el tanque y coloque uno de la misma resina que el cartucho</td></tr>
+      <tr><td><span class="ui">Cartridge Warning</span> (Aviso del cartucho)</td><td>El tanque se insertó primero y el cartucho tiene otra resina</td><td>Retire el cartucho y coloque uno de la resina del tanque</td></tr>
+      <tr><td><span class="ui">Resin Tank and Cartridge Warning</span></td><td>Tanque y cartucho no coinciden con la resina del trabajo</td><td>Inserte tanque y cartucho de la resina indicada en el trabajo</td></tr>
+      <tr><td><span class="ui">Missing Resin Tank</span> / <span class="ui">Missing Cartridge</span></td><td>La impresora no detecta un tanque o un cartucho insertado</td><td>Revise que el chip de identificación esté presente y limpio y que el consumible esté bien insertado</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Maintaining-Resin-Temperature/">Formlabs — Maintaining resin temperature</a>; <a href="https://formlabs.com/support/How-do-I-find-the-serial-name-of-my-product/">Formlabs — How do I find the serial name of my product?</a>; Manual de la Form 3+ (ES), apartado 5.4.4 (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-3">
+  <h2>6.3 Comprobaciones automáticas antes de imprimir</h2>
+  <p>Antes de cada trabajo, la Form 3+ realiza estas comprobaciones sin intervención del operador:</p>
+  <ul>
+    <li><strong>Accesorios:</strong> sus sensores comprueban que el tanque, la plataforma y el cartucho están bien instalados.</li>
+    <li><strong>Temperatura:</strong> calienta la cámara de impresión y la resina hasta unos 35 °C con aire caliente. El precalentamiento puede durar hasta 15 minutos.</li>
+    <li><strong>Resina:</strong> llena el tanque desde el cartucho y la impresión empieza sola cuando el sensor de nivel detecta la cantidad correcta.</li>
+    <li><strong>Mezclador:</strong> al inicio de cada impresión, el bastidor de la LPU arrastra el mezclador varias veces por la película del tanque; si encuentra resina curada, el mezclador se desacopla y la impresora pausa la impresión (<a href="#cap-9">capítulo 9</a>).</li>
+    <li><strong>Cubierta:</strong> el interbloqueo detecta si la cubierta está abierta; en ese caso la pantalla muestra <span class="ui">Cover is open</span> (La cubierta está abierta) y el láser queda desactivado.</li>
+  </ul>
+  <p>Si alguna comprobación falla, la pantalla muestra un mensaje con botones como <span class="ui">Retry</span> (Reintentar), <span class="ui">Ignore</span> (Ignorar) o <span class="ui">Abort</span> (Cancelar). Antes de tocar <span class="ui">Ignore</span>, lea el mensaje en el <a href="#cap-31">capítulo 31</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 5.2.4</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-4">
+  <h2>6.4 Preparar la impresora: «Ready to Print»</h2>
+  <p>La Form 3+ queda <span class="ui">Ready to Print</span> (Lista para imprimir) cuando tiene insertados un cartucho con la tapa de ventilación abierta, un tanque nuevo o con la misma resina que el cartucho, y una plataforma confirmada como limpia. Con la impresora lista, un trabajo enviado desde PreForm con <span class="ui">Print Now</span> (Imprimir ahora) empieza sin confirmarlo en la pantalla.</p>
+  <ol>
+    <li>Al insertar la plataforma aparece <span class="ui">Build Platform Inserted</span> (Plataforma insertada). Si está libre de piezas y de resina curada, toque <span class="ui">Yes, it's ready</span> (Sí, está lista).</li>
+    <li>Si el aviso desaparece antes de confirmarlo, toque <span class="ui">Platform</span> en la pantalla de estado. Aparece <span class="ui">Confirm Build Platform</span>; toque <span class="ui">Yes, it's ready</span>.</li>
+    <li>Si la preparación automática está desactivada, aparece el botón <span class="ui">Make Ready To Print</span> (Preparar para imprimir); tóquelo.</li>
+    <li>Con todo correcto, la pantalla muestra <span class="ui">The Printer is Ready to Print</span> (La impresora está lista para imprimir).</li>
+  </ol>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-pantalla-plataforma-insertada"><figcaption>Aviso «Build Platform Inserted»: confirme solo si la plataforma está limpia.</figcaption></figure>
+    <figure class="fig" data-img="eq-pantalla-confirmar-plataforma"><figcaption>Pantalla «Confirm Build Platform» con las opciones «No, it's dirty» y «Yes, it's ready».</figcaption></figure>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-pantalla-boton-listo"><figcaption>Botón «Make Ready to Print» cuando la preparación automática está desactivada.</figcaption></figure>
+    <figure class="fig" data-img="eq-pantalla-aviso-listo"><figcaption>Mensaje «The Printer is Ready to Print».</figcaption></figure>
+    <figure class="fig" data-img="eq-pantalla-borrar-listo"><figcaption>Botón «Clear Ready to Print» en una impresora lista.</figcaption></figure>
+  </div>
+  <p>Las capturas oficiales muestran también un botón <span class="ui">Clear Ready to Print</span> en la impresora lista. Formlabs no describe su efecto en el texto del artículo. <span class="tag verificar">Pendiente de confirmar</span> Confirme con el soporte si retira el estado «lista» sin borrar la cola.</p>
+  <div class="callout warning" data-t="Confirmar la plataforma"><p>Confirmar una plataforma con restos de una impresión anterior puede dañar el tanque y la película. Toque <span class="ui">Yes, it's ready</span> solo después de mirar la plataforma; si tiene restos, toque <span class="ui">No, it's dirty</span> (No, está sucia), retírela y límpiela (<a href="#cl-inspeccion-plataforma">lista del capítulo 10</a>).</p></div>
+  <p>El antiguo «cebado» (<span class="ui">Prime</span>) de la impresora fue sustituido por esta preparación automática; solo existe en la Form 3/Form 3B con firmware 1.20.33 o anterior. Si encuentra instrucciones con <span class="ui">Prime</span>, corresponden a firmware antiguo.</p>
+
+  <h3>Desactivar la preparación automática</h3>
+  <p>Formlabs propone desactivar la preparación automática cuando se quieren dejar los consumibles en la impresora sin que empiece una impresión sola, o en entornos con varios usuarios que necesitan más control: <span class="ui">Settings › System › Printer Details › Subsystems</span>, desactive <span class="ui">Automatic Ready to Print</span> y toque <span class="ui">Confirm</span>. Con ella desactivada no se puede usar <span class="ui">Print All</span> (<a href="#s6-6">sección 6.6</a>).</p>
+  <div class="callout caution" data-t="Pantalla Subsystems"><p>La pantalla <span class="ui">Subsystems</span> (Subsistemas) contiene también opciones que desactivan detecciones de la impresora. No cambie ninguna otra opción de esa pantalla: solo el soporte de Formlabs puede indicarlo, como parte de un diagnóstico.</p></div>
+  <p><span class="tag acp">Recomendación del laboratorio</span> La impresora es de uso compartido. El responsable del laboratorio decide si se mantiene la preparación automática; si se mantiene, nadie envía trabajos con <span class="ui">Print Now</span> sin estar junto a la impresora y haber comprobado la plataforma, el tanque y la ventilación del cartucho (<a href="#cap-16">capítulo 16</a>). El ajuste elegido se anota en el registro del equipo.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Starting-a-remote-print/">Formlabs — Priming a printer and starting a remote print (SLA)</a>; <a href="https://formlabs.com/support/Automatically-printing-queued-prints-Formlabs-LFS-printers/">Formlabs — Automatically printing queued prints (Formlabs LFS printers)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-5">
+  <h2>6.5 Iniciar, pausar y cancelar una impresión</h2>
+  <h3>Iniciar</h3>
+  <p>Los trabajos enviados desde PreForm se guardan en la memoria interna de la impresora y deben confirmarse en la pantalla para empezar (salvo con la impresora lista y <span class="ui">Print Now</span>). El inicio desde la pantalla se resume así: toque el trabajo en la pantalla de inicio o en <span class="ui">Queue</span>, toque <span class="ui">Print</span>, revise los consumibles que pide la pantalla y toque <span class="ui">Confirm</span>. Siga el <a href="#proc-iniciar-desde-pantalla">procedimiento completo del capítulo 16</a>, que incluye la comprobación del material.</p>
+  <p>Antes de iniciar un archivo guardado, compruebe que el tanque y el cartucho coinciden con el tipo y la versión de resina del archivo.</p>
+
+  <h3>Pausar y cancelar</h3>
+  <p>El manual de la Form 3+ indica: «Para detener una impresión en marcha, selecciona Pause (Pausa) y cancela el encargo». No abra la cubierta hasta que la pantalla indique que la impresión terminó: hay piezas móviles.</p>
+  <ul>
+    <li>Para interrumpir una impresión que está fallando, siga el <a href="#proc-detener-impresion-fallida">procedimiento del capítulo 29</a>.</li>
+    <li>Ante humo, olor a quemado, chispas o resina sobre la electrónica, siga la <a href="#proc-detencion-segura">detención segura del capítulo 30</a>.</li>
+    <li>Una pausa larga deja una marca o línea horizontal en la pieza; el manual la incluye entre las causas de capas separadas.</li>
+  </ul>
+  <p><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span> Formlabs no publica capturas de la pantalla de impresión en curso de la Form 3+ ni los rótulos exactos de los botones de reanudar y cancelar. Anote los nombres que muestra el firmware del laboratorio y si la impresión puede reanudarse tras la pausa.</p>
+
+  <h3>Corte de corriente durante la impresión</h3>
+  <p>Si la impresora se reinicia en mitad de un trabajo (por un corte de corriente o un cable flojo), no reanuda la impresión. Al encenderse muestra <span class="ui">Reset While Printing</span> (Reinicio durante la impresión) o el error 293. Retire la plataforma con la pieza incompleta, revise el tanque y vuelva a lanzar el trabajo. Si el corte no tiene explicación, contacte con el soporte; si son frecuentes, use una UPS (<a href="#s5-2">sección 5.2</a>).</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 5.2.5, 5.4.3 y 7.4.2</a>; <a href="https://formlabs.com/support/Starting-a-print-job-on-the-printer-touchscreen/">Formlabs — Starting a print job on the printer touchscreen</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-6">
+  <h2>6.6 Cola de trabajos</h2>
+  <p>Toque el icono de la cola para abrir <span class="ui">Local Queue</span> (Cola local), con los trabajos guardados en la impresora. Desde allí se inicia o se borra cada trabajo.</p>
+  <figure class="fig" data-img="eq-pantalla-cola-local"><figcaption>Cola local con el interruptor Print All desactivado.</figcaption></figure>
+
+  <div class="proc" id="proc-borrar-trabajo-cola" data-t="Borrar un trabajo de la cola">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Eliminar un trabajo guardado que ya no se necesita y liberar memoria de la impresora.</dd>
+      <dt>Cuándo</dt><dd>Al limpiar la cola al final de la jornada, si un trabajo se envió con la resina equivocada o si la memoria está llena.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Ninguna.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Compruebe que el trabajo no pertenece a otro usuario o que este autorizó borrarlo.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Toque el icono de la cola</strong> en la pantalla de inicio. Aparece la cola.</p></li>
+      <li><p><strong>Seleccione el trabajo</strong> que va a borrar. Aparece una pantalla nueva.</p></li>
+      <li><p><strong>Toque <span class="ui">Delete</span></strong> (Borrar). Aparece una pantalla de confirmación.</p></li>
+      <li><p><strong>Toque <span class="ui">Delete</span></strong> otra vez para confirmar.</p></li>
+    </ol>
+    <div class="verify"><p>El trabajo ya no aparece en la cola. El espacio libre se puede comprobar en <span class="ui">Settings › System › Printer Details › Storage</span> (Almacenamiento).</p></div>
+    <div class="stop"><p>No borre trabajos de otros usuarios sin su autorización. El borrado no se puede deshacer desde la pantalla: el trabajo se vuelve a enviar desde PreForm.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Deleting-a-print-job-on-the-printer-touchscreen/">Formlabs — Deleting a print job on the printer touchscreen</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware for Formlabs SLA printers</a>; Manual de la Form 3+ (ES), apartado 5.4.3 (consultados 2026-12-14).</p>
+  </div>
+
+  <h3>Imprimir la cola automáticamente: «Print All»</h3>
+  <p>Con PreForm 3.29.0 y firmware 2.0 o posteriores, la Form 3+ puede iniciar sola el siguiente trabajo compatible de la cola cuando vuelve a estar lista. Para activarlo, abra la cola y active <span class="ui">Print All</span> (Imprimir todo). Requiere la preparación automática activa (<a href="#s6-4">sección 6.4</a>).</p>
+  <ul>
+    <li>Los trabajos compatibles con los consumibles instalados aparecen en azul y numerados según su orden; los incompatibles, en gris y sin número.</li>
+    <li>Cuando hay un trabajo compatible y la impresora está lista, aparece <span class="ui">Next Print Starts In</span> (La siguiente impresión empieza en) con una cuenta atrás de 10 segundos.</li>
+    <li>Para impedir el arranque, toque <span class="ui">Cancel</span> antes de que termine la cuenta: el trabajo sigue en la cola y <span class="ui">Print All</span> se desactiva.</li>
+  </ul>
+  <div class="fig-row">
+    <figure class="fig" data-img="eq-pantalla-cola-trabajos"><figcaption>Print All activado: trabajo compatible numerado en azul y trabajo incompatible en gris.</figcaption></figure>
+    <figure class="fig" data-img="eq-pantalla-cuenta-atras"><figcaption>Cuenta atrás «Next Print Starts In» con el botón Cancel.</figcaption></figure>
+  </div>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Mantenga <span class="ui">Print All</span> desactivado salvo autorización del responsable. Si se activa, la persona que retira las piezas debe confirmar la plataforma solo cuando esté limpia, porque la siguiente impresión empieza sin más confirmaciones.</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Automatically-printing-queued-prints-Formlabs-LFS-printers/">Formlabs — Automatically printing queued prints (Formlabs LFS printers)</a> (consultado 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-7">
+  <h2>6.7 Menú de ajustes y tabla de rutas</h2>
+  <p>El menú <span class="ui">Settings</span> agrupa las funciones en submenús. Los artículos de Formlabs mencionan al menos <span class="ui">System</span> (Sistema), <span class="ui">Connectivity</span> (Conectividad) y <span class="ui">Maintenance</span> (Mantenimiento), este último con el submenú <span class="ui">Calibration</span> (Calibración). Las rutas cambian según la versión de firmware y según el artículo. La tabla recoge todas las rutas publicadas y marca las discrepancias.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Rutas de menú de la generación Form 3 publicadas por Formlabs</caption>
+    <thead><tr><th>Función</th><th>Ruta publicada</th><th>Discrepancia o variante</th><th>Nivel</th><th>En el equipo</th></tr></thead>
+    <tbody>
+      <tr><td>Abrir ajustes</td><td>Icono de engranaje, esquina inferior izquierda</td><td>Llave inglesa en el manual (apartado 4.5), Fit Tuning, limpieza de la ventana óptica y parte del artículo de errores</td><td>Operador</td><td><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></td></tr>
+      <tr><td>Idioma</td><td>Settings › System › Language</td><td>Sin discrepancia</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Wi-Fi</td><td>Settings › Connectivity › Wi-Fi › Use Wi-Fi</td><td>Manual: Settings › Wi-Fi</td><td>Técnico capacitado</td><td><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></td></tr>
+      <tr><td>Ethernet e IP manual</td><td>Settings › Connectivity › Ethernet › Manual IP Settings › Use Manual IP</td><td>Manual: Settings › Ethernet › Manual IP</td><td>Técnico capacitado</td><td><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></td></tr>
+      <tr><td>Registro en Dashboard</td><td>Settings › Connectivity › Register to Dashboard › Register</td><td>Sin discrepancia</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Impresión remota</td><td>Settings › Connectivity › Remote Printing</td><td>Sin discrepancia</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Registro de datos en Dashboard</td><td>Settings › Connectivity › Dashboard Logging</td><td>Sin discrepancia</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Actualizar firmware</td><td>Settings › System › Firmware Update</td><td>También desde PreForm</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Versión de firmware, almacenamiento y MAC</td><td>Settings › System › Printer Details (Firmware Version, Storage, Wi-Fi Address, Ethernet Address)</td><td>Sin discrepancia para la Form 3</td><td>Operador</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Preparación automática</td><td>Settings › System › Printer Details › Subsystems › Automatic Ready to Print</td><td>Sin discrepancia</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Asistencia remota</td><td>Settings › System › Remote Assistance</td><td>Solo a petición del soporte</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Subir diagnóstico</td><td>Settings › System › Upload Diagnostic Info</td><td>Sin discrepancia</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Reiniciar</td><td>Settings › System › Reboot Printer</td><td>Citada en el artículo de Fit Tuning</td><td>Operador</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Reposo</td><td>Settings › System › Sleep › Sleep</td><td>Temporizador: Settings › System › Power Saving (Sleep Now, Sleep Timer)</td><td>Operador</td><td><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></td></tr>
+      <tr><td>Nivelación</td><td>Settings › Maintenance › Printer Leveling</td><td>Artículo de errores: Settings › Printer Leveling</td><td>Operador</td><td><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></td></tr>
+      <tr><td>Movimientos de motor</td><td>Settings › Maintenance › Motor Moves</td><td>Sin discrepancia</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Malla de limpieza</td><td>Settings › Maintenance › Cleaning Mesh</td><td>Sin discrepancia</td><td>Operador</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Calibraciones</td><td>Settings › Maintenance › Calibration › Calibrate Z-axis, Fine Tune Z-Axis, Fit Tuning, Resin Level Calibration, Calibrate Tank Mixer Sensor</td><td>Fit Tuning se cita con el icono de llave</td><td>Técnico capacitado</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Rutina de sustitución de la LPU</td><td>Settings › Maintenance › LPU Replacement</td><td>Guía de sustitución de la LPU: Settings › Calibration › LPU Replacement</td><td>Servicio especializado</td><td><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></td></tr>
+      <tr><td>Preparar para envío</td><td>Settings › opción de envío</td><td>El manual no da el nombre de la opción</td><td>Técnico capacitado</td><td><span class="tag verificar">Pendiente de confirmar en la pantalla del equipo</span></td></tr>
+      <tr><td>Cola e impresión automática</td><td>Icono de la cola › Local Queue › Print All</td><td>Requiere PreForm 3.29.0 y firmware 2.0</td><td>Operador</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+      <tr><td>Vida del tanque</td><td>Icono de la impresora › Tank › Tank Details</td><td>Nombres de botones por confirmar (capítulo 8)</td><td>Operador</td><td>Pendiente de confirmar en la pantalla del equipo</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 4.4 y 4.5</a>; <a href="https://formlabs.com/support/Connecting-Formlabs-SLA-printers/">Connecting a Formlabs SLA printer</a>; <a href="https://formlabs.com/support/Adding-and-removing-printers-on-Dashboard/">Adding and removing printers on Dashboard</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Updating firmware</a>; <a href="https://formlabs.com/support/Checking-the-firmware-version-for-Formlabs-SLA-printers/">Checking the firmware version</a>; <a href="https://formlabs.com/support/viewing-the-mac-address-of-your-formlabs-device/">Viewing the MAC address</a>; <a href="https://formlabs.com/support/Turning-off-a-Formlabs-SLA-printer/">Turning off a Formlabs SLA printer</a>; <a href="https://formlabs.com/support/Leveling-Formlabs-SLA-printers/">Leveling Formlabs SLA printers</a>; <a href="https://formlabs.com/support/Using-the-motor-movement-menu-SLA/">Using the motor movement menu</a>; <a href="https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/">Fine tuning</a>; <a href="https://formlabs.com/support/fit-tuning-test/">Fit tuning</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Replacing the Form 3 LPU</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Starting-a-remote-print/">Priming a printer and starting a remote print</a> (Formlabs, consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-8">
+  <h2>6.8 Información de la impresora</h2>
+  <p>En <span class="ui">Settings › System › Printer Details</span> (Ajustes › Sistema › Detalles de la impresora) se consultan los datos que pide el soporte y el área de tecnología de la información:</p>
+  <dl class="kv">
+    <dt>Firmware Version</dt><dd>Versión de firmware instalada. Anótela en el registro tras cada actualización.</dd>
+    <dt>Storage</dt><dd>Espacio libre en la memoria interna. Si se llena, borre trabajos de la cola (<a href="#proc-borrar-trabajo-cola">procedimiento 6.6</a>).</dd>
+    <dt>Wi-Fi Address / Ethernet Address</dt><dd>Direcciones MAC de las interfaces inalámbrica y cableada, necesarias para registrar el equipo en la red institucional.</dd>
+    <dt>Subsystems</dt><dd>Opciones internas; solo se cambia <span class="ui">Automatic Ready to Print</span> (<a href="#s6-4">sección 6.4</a>).</dd>
+  </dl>
+  <p>El nombre de serie aparece en la esquina superior izquierda de la pantalla de estado y en la etiqueta del panel trasero (<a href="#s3-4">sección 3.4</a>).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Checking-the-firmware-version-for-Formlabs-SLA-printers/">Formlabs — Checking the firmware version for Formlabs SLA printers</a>; <a href="https://formlabs.com/support/viewing-the-mac-address-of-your-formlabs-device/">Formlabs — Viewing the MAC address of your Formlabs device</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware for Formlabs SLA printers</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-9">
+  <h2>6.9 Red, firmware y Dashboard</h2>
+  <p>La configuración de red, la actualización del firmware y Dashboard se desarrollan en el <a href="#cap-32">capítulo 32</a>. Desde la pantalla, las rutas son las de la <a href="#s6-7">tabla 6.7</a>:</p>
+  <div class="grid c3">
+    <div class="card"><h4>Red</h4><p>Wi-Fi y Ethernet en <span class="ui">Settings › Connectivity</span>. Errores frecuentes: <span class="ui">Invalid network key</span> (contraseña incorrecta) y <span class="ui">Connection failed</span>. Vea <a href="#s32-11">problemas de conectividad</a>.</p></div>
+    <div class="card"><h4>Firmware</h4><p>Si la impresora tiene internet, aparece el aviso de actualización; toque <span class="ui">Install</span>. Al terminar, confirme el reinicio o espere 30 segundos al reinicio automático. Vea <a href="#s32-10">actualización de firmware</a>.</p></div>
+    <div class="card"><h4>Dashboard</h4><p>Registro, impresión remota y registro de datos en <span class="ui">Settings › Connectivity</span>. Dashboard puede enviar avisos por SMS o correo electrónico ante errores y eventos de impresión. Vea <a href="#s32-8">registro</a> y <a href="#s32-9">supervisión</a>.</p></div>
+  </div>
+  <figure class="fig" data-img="eq-pantalla-firmware"><figcaption>Pantalla FIRMWARE UPDATE: «Press 'Install' to start the update process», paso 1 de 3.</figcaption></figure>
+  <div class="callout caution" data-t="Durante una actualización"><p>No desconecte la impresora mientras instala el firmware. Si la pantalla se congela durante la actualización o después de ella, Formlabs indica desconectar el cable de alimentación, esperar al menos 30 segundos y volver a conectarlo.</p></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware for Formlabs SLA printers</a>; <a href="https://formlabs.com/support/Connecting-Formlabs-SLA-printers/">Formlabs — Connecting a Formlabs SLA printer via USB, Ethernet, or Wi-Fi</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-10">
+  <h2>6.10 Herramientas de mantenimiento y diagnóstico</h2>
+  <p>El menú <span class="ui">Maintenance</span> y parte de <span class="ui">System</span> contienen rutinas que mueven piezas, cambian calibraciones o envían datos. No las use por curiosidad: cada una tiene su procedimiento y su nivel de intervención.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Rutinas de mantenimiento y diagnóstico en la pantalla</caption>
+    <thead><tr><th>Rutina</th><th>Para qué sirve</th><th>Nivel</th><th>Procedimiento</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Printer Leveling</span></td><td>Nivelar con el disco y los pies</td><td>Operador</td><td><a href="#proc-nivelar-impresora">5.5</a></td></tr>
+      <tr><td><span class="ui">Cleaning Mesh</span></td><td>Imprimir una malla que atrapa restos curados del tanque</td><td>Operador</td><td><a href="#proc-malla-limpieza">Capítulo 8</a></td></tr>
+      <tr><td><span class="ui">Motor Moves</span></td><td>Mover la LPU y el eje Z para inspección</td><td>Técnico capacitado</td><td><a href="#proc-mover-lpu-mantenimiento">Capítulo 25</a></td></tr>
+      <tr><td><span class="ui">Calibration</span></td><td>Eje Z, ajuste fino, Fit Tuning, sensor de nivel, sensor del mezclador</td><td>Técnico capacitado</td><td><a href="#cap-24">Capítulo 24</a></td></tr>
+      <tr><td><span class="ui">LPU Replacement</span></td><td>Calibrar una LPU nueva; solo con indicación del soporte si no se sustituye</td><td>Servicio especializado</td><td><a href="#s24-8">Sección 24.8</a></td></tr>
+      <tr><td><span class="ui">Upload Diagnostic Info</span></td><td>Enviar registros a Formlabs</td><td>Técnico capacitado</td><td><a href="#proc-subir-registros-diagnostico">Capítulo 27</a></td></tr>
+      <tr><td><span class="ui">Remote Assistance</span></td><td>Permitir al soporte acceder a la impresora</td><td>Técnico capacitado</td><td>Solo a petición del soporte (<a href="#cap-27">capítulo 27</a>)</td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig" data-img="mant-menu-motor-moves"><figcaption>Pantalla MOTOR MOVES: barrido y desplazamiento del eje X (LPU) y del eje Z, con los botones Stop y Done.</figcaption></figure>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Using-the-motor-movement-menu-SLA/">Formlabs — Using the motor movement menu (SLA)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Form 3 Light Processing Unit</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-11">
+  <h2>6.11 Reposo, reinicio y apagado correcto</h2>
+  <h3>Reposo</h3>
+  <p>La Form 3+ entra sola en reposo cuando no se usa. En reposo se apagan la luz de la pantalla, las luces superiores, los ventiladores y los motores. Para dormirla a mano, toque <span class="ui">Settings › System › Sleep › Sleep</span>. La pantalla de ahorro de energía (<span class="ui">Settings › System › Power Saving</span>) ofrece <span class="ui">Sleep Now</span> (Dormir ahora) y un temporizador <span class="ui">Sleep Timer</span>.</p>
+  <figure class="fig" data-img="eq-pantalla-ahorro-energia"><figcaption>Pantalla POWER SAVING con «Sleep Now» y el temporizador «Sleep Timer» (en la captura, «Never»).</figcaption></figure>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Al final de la jornada, si la impresora queda con tanque de resina instalado y sin trabajos, déjela en reposo y con la cubierta cerrada. El valor del temporizador lo fija el responsable y se anota en el registro.</p>
+
+  <h3>Reinicio</h3>
+  <p>Para reiniciar sin desconectar, toque <span class="ui">Settings › System › Reboot Printer</span>. Formlabs lo pide, por ejemplo, después de actualizar el firmware para Fit Tuning. Si la pantalla no responde, el reinicio se hace desconectando el cable, esperando al menos 30 segundos y volviendo a conectarlo.</p>
+
+  <h3>Apagado</h3>
+  <p>El manual indica que, para apagar la Form 3+ por completo, se desconecta el cable de alimentación de la toma. Hay que apagarla así para moverla o almacenarla, y se puede hacer para ahorrar energía.</p>
+  <div class="proc" id="proc-apagar-impresora" data-t="Apagar la impresora correctamente">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar la impresora sin corriente sin interrumpir trabajos, actualizaciones ni rutinas.</dd>
+      <dt>Cuándo</dt><dd>Antes de mantenimiento que exija desconectarla, antes de moverla o almacenarla, y en paradas largas decididas por el responsable.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Ninguna.</dd>
+      <dt>EPP</dt><dd>No aplica.</dd>
+      <dt>Preparación</dt><dd>Avise a los demás usuarios de la impresora.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Compruebe la pantalla de estado</strong>: no debe haber una impresión en curso, una actualización de firmware ni una rutina de calibración o de movimientos de motor en marcha.</p></li>
+      <li><p><strong>Retire las piezas</strong> de la plataforma si la impresión ha terminado (<a href="#proc-retirar-plataforma-con-piezas">procedimiento del capítulo 20</a>).</p></li>
+      <li><p><strong>Cierre la cubierta</strong> para proteger la resina del tanque de la luz.</p></li>
+      <li><p><strong>Desconecte el cable de alimentación</strong> de la toma (o de la UPS), sujetando el enchufe, no el cable.</p></li>
+      <li><p><strong>Anote el apagado</strong> en el registro si es por mantenimiento, traslado o parada larga.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla y las luces están apagadas y no se oyen ventiladores.</p></div>
+    <div class="stop"><p>No desconecte durante una actualización de firmware salvo que la pantalla esté congelada (<a href="#s6-9">sección 6.9</a>). Si hay humo, olor a quemado o resina sobre la electrónica, siga la <a href="#proc-detencion-segura">detención segura</a>.</p></div>
+    <p class="fuente">Fuente: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 5.2.5, 5.4.5 y 6</a>; <a href="https://formlabs.com/support/Turning-off-a-Formlabs-SLA-printer/">Formlabs — Turning off a Formlabs SLA printer</a> (consultados 2026-12-14).</p>
+  </div>
+  <p>El manual de la Form 3+ remite, en su apartado 5.2.2, a un «5.4.6» para apagar la impresora; el apartado correcto es el 5.4.5 («Apagado de la Form 3+»).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Turning-off-a-Formlabs-SLA-printer/">Formlabs — Turning off a Formlabs SLA printer</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware for Formlabs SLA printers</a>; <a href="https://formlabs.com/support/fit-tuning-test/">Formlabs — Fit tuning test</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-12">
+  <h2>6.12 Restablecimiento de fábrica</h2>
+  <p>El restablecimiento de fábrica devuelve el software de la impresora a su estado original. No se hace desde un menú: se mantiene pulsado el botón de restablecimiento del panel posterior, bajo el puerto USB, durante el arranque.</p>
+  <h3>Qué borra</h3>
+  <ul>
+    <li>Los trabajos subidos y la cola de impresión.</li>
+    <li>Los ajustes personalizados.</li>
+    <li>Las conexiones de red (Wi-Fi, Ethernet con IP manual).</li>
+    <li>La información de diagnóstico (registros), que el soporte necesita para investigar fallos.</li>
+  </ul>
+  <p>Formlabs no indica si se conservan los valores de ajuste fino del eje Z ni de Fit Tuning (<a href="#cap-24">capítulo 24</a>). <span class="tag verificar">Pendiente de confirmar</span> Anote esos valores antes de restablecer y pregunte al soporte si se conservan.</p>
+  <h3>Cuándo usarlo</h3>
+  <ul>
+    <li>Solo cuando lo indique el <a href="#cap-27">capítulo 27</a>, el <a href="#cap-31">capítulo 31</a> o el soporte de Formlabs: por ejemplo, impresora detenida en el logotipo de arranque, errores desconocidos de inicialización o actualizaciones incompletas.</li>
+    <li>Nunca justo antes de contactar con el soporte: el manual pide no hacerlo porque se pierde la información de diagnóstico. Suba antes los registros (<a href="#proc-subir-registros-diagnostico">procedimiento del capítulo 27</a>).</li>
+  </ul>
+  <figure class="fig" data-img="diag-boton-reset"></figure>
+  <p>El procedimiento paso a paso está en el capítulo 27: <a href="#proc-restablecimiento-fabrica">restablecimiento de fábrica</a> (nivel <span class="tag nivel-tec">Técnico capacitado</span>). Después de restablecer, repita la configuración de red, el registro en Dashboard y la revisión de la <a href="#cl-pantalla-configurada">lista 6.14</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 7.2</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Factory reset instructions)</a>; <a href="https://formlabs.com/support/Printer-does-not-boot-up-Form-3/">Formlabs — Printer does not turn on (Form 3 generation)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-13">
+  <h2>6.13 Mensajes de error y problemas de la pantalla</h2>
+  <p>Cuando la impresora detecta una anomalía, la pantalla muestra un mensaje con más detalles y botones de acción. Antes de tocar cualquier botón:</p>
+  <ol>
+    <li>Fotografíe la pantalla con el mensaje completo.</li>
+    <li>Busque el mensaje en el <a href="#cap-31">capítulo 31</a> y siga la acción indicada.</li>
+    <li>Registre el mensaje, la hora, el trabajo y la resina (<a href="#proc-documentar-defecto">procedimiento del capítulo 28</a>).</li>
+  </ol>
+  <figure class="fig" data-img="eq-pantalla-error-inicio"><figcaption>Mensaje «An unknown error was detected during printer initialization» (error desconocido durante la inicialización) con los botones Cancel y Accept.</figcaption></figure>
+
+  <h3>Problemas de la propia pantalla</h3>
+  <p>Formlabs agrupa los fallos de la pantalla en parpadeo o manchas horizontales, pantalla oscura, imágenes superpuestas, esquinas más claras u oscuras, pantalla que no responde y líneas verticales. Sus causas son la pantalla, su cable plano o un fallo transitorio.</p>
+  <ul>
+    <li><strong>Operador:</strong> apague y vuelva a encender la impresora (desconectar, esperar al menos 30 segundos, conectar) y compruebe que los motores se mueven al iniciar. Grabe un vídeo corto del fallo.</li>
+    <li><strong>Servicio especializado:</strong> revisar o sustituir el cable plano o el conjunto de la pantalla exige retirar carcasas. No lo haga el personal del laboratorio: contacte con el soporte y adjunte el vídeo.</li>
+    <li><strong>Pantalla limpia:</strong> limpie la pantalla con un paño de microfibra y limpiacristales (manual, apartado 6.4.2), con la impresora desconectada.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Display-and-touchscreen-issues-Form-3/">Formlabs — Display and touchscreen issues (Form 3 and Form 3L generation)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; Manual de la Form 3+ (ES), apartados 6 y 6.4.2 (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s6-14">
+  <h2>6.14 Lista de configuración de la pantalla</h2>
+  <p>Revise esta lista al terminar la instalación, después de un restablecimiento de fábrica y después de cada actualización de firmware. Las respuestas sirven para confirmar las rutas marcadas como pendientes en la <a href="#s6-7">tabla 6.7</a>.</p>
+  <ul class="checklist" id="cl-pantalla-configurada" data-t="Pantalla configurada">
+    <li>Idioma: inglés.</li>
+    <li>Icono de ajustes anotado (llave o engranaje) junto con la versión de firmware.</li>
+    <li>Versión de firmware anotada (<span class="ui">Printer Details › Firmware Version</span>).</li>
+    <li>Nombre de serie anotado y coincidente con la etiqueta trasera.</li>
+    <li>Direcciones MAC entregadas a tecnología de la información, si la impresora va en red.</li>
+    <li>Red configurada y probada desde PreForm.</li>
+    <li>Registro en Dashboard con la cuenta institucional; registro de datos activado si el responsable lo autoriza.</li>
+    <li>Preparación automática (<span class="ui">Automatic Ready to Print</span>) en el estado decidido por el responsable.</li>
+    <li><span class="ui">Print All</span> desactivado salvo autorización.</li>
+    <li>Temporizador de reposo ajustado y anotado.</li>
+    <li>Nombre exacto de la opción de envío anotado.</li>
+    <li>Rutas reales de nivelación, reposo y LPU Replacement anotadas en la tabla 6.7.</li>
+    <li>Cola revisada: sin trabajos antiguos ni de prueba.</li>
+  </ul>
+  <figure class="fig" data-img="lab-pm-pantalla-detalles"></figure>
+</section>

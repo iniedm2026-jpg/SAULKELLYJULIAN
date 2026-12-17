@@ -1,0 +1,230 @@
+<!--meta {"n": 31, "id": "codigos-error", "titulo": "Códigos de error y mensajes", "resumen": "Catálogo de los mensajes y códigos de error oficiales de la generación Form 3 que aplican a la Form 3+: cómo aparecen en la pantalla, cómo leerlos, gravedad, procedimiento general de respuesta, resumen por componente y buscador con causa, comprobaciones, solución autorizada y cuándo pedir soporte.", "nivel": "Operador", "icon": "code"} -->
+
+<section class="sec" id="s31-1">
+  <h2>31.1 Cómo aparecen los mensajes en la pantalla</h2>
+  <p>Cuando la Form 3+ detecta una anomalía, la pantalla táctil muestra un mensaje con más detalles y uno o varios botones de acción. Formlabs publica los mensajes de toda la generación Form 3 (Form 3, Form 3B, Form 3+ y Form 3B+) en una sola página de ayuda, y el manual de la Form 3+ indica consultar la pantalla táctil para interpretar los mensajes. Este capítulo reúne solo los mensajes que aplican a la Form 3+.</p>
+
+  <figure class="fig" data-img="eq-pantalla-error-inicio"><figcaption>Mensaje de error durante el arranque: título ERROR en rojo, texto «An unknown error was detected during printer initialization.» y los botones Cancel y Accept. Captura oficial de Formlabs.</figcaption></figure>
+
+  <h3>Tipos de pantalla</h3>
+  <p>Las capturas oficiales de la generación Form 3 muestran tres formatos:</p>
+  <div class="grid c3">
+    <div class="card"><h4>Título rojo y botones</h4><p>Título en mayúsculas sobre fondo oscuro (por ejemplo, <span class="ui">CARTRIDGE LOW</span>), una o dos frases de explicación y, en muchos casos, la dirección corta <span class="ui">formlabs.com/f3-errors</span>, que abre la página oficial de mensajes.</p></div>
+    <div class="card"><h4>Título blanco con código QR</h4><p>Lo usan <span class="ui">CARTRIDGE ERROR</span> y <span class="ui">CARTRIDGE INCOMPATIBLE</span>: título, texto, un código QR, una <strong>X</strong> para cerrar y los botones <span class="ui">Abort</span> y <span class="ui">Retry</span>.</p></div>
+    <div class="card"><h4>Pantallas de información</h4><p>No son errores: por ejemplo, <span class="ui">TANK LIFETIME</span> (vida del tanque) muestra el porcentaje restante, los días con resina y las horas impresas, con los botones <span class="ui">Back</span> (Atrás) y <span class="ui">More Info</span> (Más información).</p></div>
+  </div>
+
+  <figure class="fig" data-img="diag-msg-cartridge-low"><figcaption>CARTRIDGE LOW: título rojo, explicación, referencia a formlabs.com/f3-errors y los botones Abort y Continue. Captura oficial de Formlabs.</figcaption></figure>
+  <figure class="fig" data-img="diag-msg-cartridge-error"><figcaption>CARTRIDGE ERROR: título blanco, código QR, X para cerrar y botones Abort y Retry. Captura oficial de Formlabs.</figcaption></figure>
+
+  <h3>Qué hace cada botón</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Botones que aparecen en los mensajes de la generación Form 3</caption>
+    <thead><tr><th>Botón</th><th>Qué hace</th><th>Ejemplo de mensaje</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">Abort</span> (Cancelar)</td><td>Cancela la impresión o la operación en curso.</td><td>Casi todos los mensajes con título rojo</td></tr>
+      <tr><td><span class="ui">Retry</span> (Reintentar)</td><td>Repite la comprobación o la operación después de corregir la causa.</td><td>MOTORS JAMMED, HEATER ERROR, RESIN LEVEL SENSOR ERROR</td></tr>
+      <tr><td><span class="ui">Continue</span> (Continuar)</td><td>Sigue con la impresión aceptando la condición informada.</td><td>CARTRIDGE LOW, DISPENSE ERROR</td></tr>
+      <tr><td><span class="ui">Ignore</span> (Ignorar)</td><td>Sigue sin corregir la condición. Úselo solo cuando la ficha del mensaje lo autorice.</td><td>RESIN TANK OVERFILLED; reprogramar un tanque nuevo y limpio</td></tr>
+      <tr><td><span class="ui">Adjust</span> (Ajustar)</td><td>Abre el asistente de nivelación.</td><td>PRINTER TILTED</td></tr>
+      <tr><td><span class="ui">Cancel</span> / <span class="ui">Accept</span> (Cancelar / Aceptar)</td><td>Cierra o confirma el aviso de arranque.</td><td>«An unknown error was detected during printer initialization.»</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: capturas oficiales de la página <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> y <a href="https://formlabs.com/support/Printer-does-not-boot-up-Form-3/">Formlabs — Printer does not turn on (Form 3 generation)</a> (consultados 2026-12-14).</p>
+
+  <div class="callout warning" data-t="No pulse botones por reflejo">
+    <p>Antes de tocar <span class="ui">Continue</span>, <span class="ui">Ignore</span> o <span class="ui">Retry</span>, lea el mensaje completo y búsquelo en este capítulo. <span class="ui">Ignore</span> sobre un aviso de resina no coincidente puede mezclar materiales, y reintentar repetidamente un error del motor o de la LPU puede empeorar una avería.</p>
+  </div>
+
+  <h3>Avisos fuera de la pantalla</h3>
+  <p>Formlabs indica que puede configurar Dashboard para recibir por SMS o por correo electrónico las notificaciones de los errores de su página de mensajes. La configuración de Dashboard está en el <a href="#cap-32">capítulo 32</a>; los menús de la pantalla se describen en el <a href="#cap-6">capítulo 6</a> (apartado 6.13).</p>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartados 2.4 y 7.4</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s31-2">
+  <h2>31.2 Cómo leer un mensaje o un código</h2>
+  <p>Formlabs no usa un único sistema de códigos. Para buscar un mensaje, identifique primero a qué tipo pertenece:</p>
+  <figure class="fig diagram" data-t="Ilustración: partes de un mensaje de error">
+    <svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" role="img" aria-label="Partes de un mensaje de error en la pantalla">
+      <rect x="20" y="20" width="420" height="290" rx="14" fill="#48515C"/>
+      <rect x="36" y="36" width="388" height="258" rx="6" fill="#1F2429"/>
+      <text x="230" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#C0392B">TÍTULO DEL MENSAJE</text>
+      <rect x="80" y="100" width="300" height="10" rx="4" fill="#E0E4E9"/>
+      <rect x="80" y="118" width="260" height="10" rx="4" fill="#E0E4E9"/>
+      <rect x="80" y="136" width="280" height="10" rx="4" fill="#E0E4E9"/>
+      <text x="230" y="178" text-anchor="middle" font-size="14" fill="#E8F1FA">formlabs.com/f3-errors</text>
+      <rect x="60" y="222" width="150" height="46" rx="6" fill="#48515C"/>
+      <text x="135" y="251" text-anchor="middle" font-size="16" fill="#FFFFFF">Abort</text>
+      <rect x="250" y="222" width="150" height="46" rx="6" fill="#F26B1D"/>
+      <text x="325" y="251" text-anchor="middle" font-size="16" fill="#FFFFFF">Retry</text>
+      <circle cx="56" cy="74" r="14" fill="#0B4F8C"/><text x="56" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+      <circle cx="56" cy="123" r="14" fill="#0B4F8C"/><text x="56" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+      <circle cx="96" cy="173" r="14" fill="#0B4F8C"/><text x="96" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+      <circle cx="230" cy="245" r="14" fill="#0B4F8C"/><text x="230" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+      <rect x="470" y="20" width="230" height="290" rx="10" fill="#E8F1FA"/>
+      <text x="486" y="56" font-size="15" font-weight="700" fill="#0B4F8C">1  Título</text>
+      <text x="486" y="76" font-size="13" fill="#48515C">Nombre del mensaje: es lo</text>
+      <text x="486" y="94" font-size="13" fill="#48515C">que debe buscar.</text>
+      <text x="486" y="128" font-size="15" font-weight="700" fill="#0B4F8C">2  Explicación</text>
+      <text x="486" y="148" font-size="13" fill="#48515C">Causa probable o acción.</text>
+      <text x="486" y="182" font-size="15" font-weight="700" fill="#0B4F8C">3  Ayuda en línea</text>
+      <text x="486" y="202" font-size="13" fill="#48515C">Página oficial de mensajes.</text>
+      <text x="486" y="236" font-size="15" font-weight="700" fill="#0B4F8C">4  Botones</text>
+      <text x="486" y="256" font-size="13" fill="#48515C">Varían según el mensaje:</text>
+      <text x="486" y="274" font-size="13" fill="#48515C">lea antes de pulsar.</text>
+    </svg>
+    <figcaption>Ilustración propia: partes de un mensaje de error de la generación Form 3 (esquema, no reproduce una pantalla concreta).</figcaption>
+  </figure>
+
+  <div class="table-wrap"><table class="t">
+    <caption>Tipos de mensajes y códigos de la generación Form 3</caption>
+    <thead><tr><th>Tipo</th><th>Cómo se reconoce</th><th>Ejemplos</th><th>Cómo buscarlo</th></tr></thead>
+    <tbody>
+      <tr><td>Mensaje con título</td><td>Nombre en inglés, en mayúsculas en la pantalla</td><td>DISPENSE ERROR, MOTORS JAMMED, PRINTER TILTED</td><td>Escriba una palabra del título (por ejemplo, «dispense»).</td></tr>
+      <tr><td>Error numérico</td><td>«Error» seguido de un número</td><td>Error 1, 61, 67, 68, 131, 137, 147, 148, 169, 186, 200, 246, 293, 310, 311, 345</td><td>Escriba solo el número.</td></tr>
+      <tr><td>Identificador interno</td><td>Palabras en mayúsculas unidas con guiones bajos</td><td>PR_ERROR_TENSIONER_TANK_NOT_TENSIONED, MOTOR_MOVE_OUT_OF_BOUNDS, TENSIONER_ERROR</td><td>Escriba una parte (por ejemplo, «TENSIONER»). Algunos son otro nombre de un error numérico: PR_ERROR_AUTOSCALE es el Error 200.</td></tr>
+      <tr><td>Mensaje de PreForm o del instalador</td><td>Aparece en el computador, no en la impresora</td><td>Could not open DFU device, BROKEN MODELS DETECTED, Error 0x80070643</td><td>Vea la <a href="#s31-7">sección 31.7</a>.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/PreForm-Software-Issues/">Formlabs — PreForm software issues</a> (consultados 2026-12-14).</p>
+
+  <div class="callout notice" data-t="Códigos de la Form Wash y la Form Cure">
+    <p>Los códigos que muestran la Form Wash y la Form Cure no son de la impresora. Su tabla está en el <a href="#s27-7">apartado 27.7</a>.</p>
+  </div>
+</section>
+
+<section class="sec" id="s31-3">
+  <h2>31.3 Niveles de gravedad</h2>
+  <p>Formlabs no publica una escala de gravedad. Para que el operador sepa cuánto puede hacer por su cuenta, cada ficha del buscador lleva uno de estos tres niveles. <span class="tag acp">Recomendación del laboratorio</span></p>
+  <div class="grid c3">
+    <div class="card"><h4>Información</h4><p>Avisa de una condición que el operador corrige con la acción de la ficha: cartucho bajo, cubierta abierta, impresora inclinada, red o PreForm. El equipo no corre riesgo.</p><p>Responde: <span class="tag nivel-op">Operador</span>.</p></div>
+    <div class="card"><h4>Aviso</h4><p>La impresión no debe empezar ni seguir hasta corregir la causa: dispensado, motores, tensor, calentador, sensor de nivel, mezclador o arranque. Si se repite tras la solución autorizada, se escala.</p><p>Responde: <span class="tag nivel-op">Operador</span>; si persiste, <span class="tag nivel-tec">Técnico capacitado</span>.</p></div>
+    <div class="card"><h4>Crítico</h4><p>Puede indicar la avería de un componente interno (LPU, acoplador del mezclador) o un tanque al final de su vida útil. Detenga la producción en el equipo, no reintente y suba los registros.</p><p>Responde: <span class="tag nivel-tec">Técnico capacitado</span> con <span class="tag nivel-srv">Servicio especializado</span>.</p></div>
+  </div>
+  <p>La gravedad orienta, pero no sustituye a la evaluación del momento. Cualquier mensaje acompañado de humo, olor a quemado, chispas, resina dentro de la carcasa o ruido mecánico anormal se trata como emergencia: aplique la <a href="#proc-detencion-segura">detención segura</a> del capítulo 30. Los niveles de intervención y el escalamiento del laboratorio están en el <a href="#s30-7">apartado 30.7</a> y en la <a href="#s27-8">matriz de escalamiento del apartado 27.8</a>.</p>
+</section>
+
+<section class="sec" id="s31-4">
+  <h2>31.4 Procedimiento general de respuesta</h2>
+  <p>Aplique este procedimiento ante cualquier mensaje. Las acciones específicas están en cada ficha del buscador (<a href="#s31-6">sección 31.6</a>).</p>
+
+  <div class="proc" id="proc-responder-mensaje-error" data-t="Responder a un mensaje de error de la Form 3+">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Responder a un mensaje de la impresora o de PreForm sin poner en riesgo a las personas ni al equipo y sin perder la información que necesita el soporte.</dd>
+      <dt>Cuándo</dt><dd>Cada vez que la pantalla o PreForm muestra un mensaje de error o de aviso.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span>; los pasos de escalamiento, <span class="tag nivel-tec">Técnico capacitado</span>.</dd>
+      <dt>Herramientas</dt><dd>Teléfono o cámara para fotografiar la pantalla; acceso a este capítulo; registro de incidencias del equipo.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad si va a abrir la cubierta o tocar consumibles con resina (<a href="#s4-5">sección 4.5</a>).</dd>
+      <dt>Preparación</dt><dd>No pulse ningún botón todavía. No apague la impresora salvo emergencia.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Evalúe primero la seguridad.</strong> Si hay humo, olor a quemado, chispas, resina dentro de la carcasa o un ruido mecánico anormal, deje este procedimiento y aplique la <a href="#proc-detencion-segura">detención segura</a>.</p></li>
+      <li><p><strong>Lea el mensaje completo</strong>, incluidos el título, el texto y los botones disponibles.</p></li>
+      <li><p><strong>Fotografíe la pantalla</strong> y anote la hora, el trabajo en curso, la resina, el tanque y, si lo conoce, la versión de firmware.</p></li>
+      <li><p><strong>Busque el mensaje</strong> en el buscador de la <a href="#s31-6">sección 31.6</a> (o en la tabla de la <a href="#s31-5">sección 31.5</a>) y anote su gravedad.</p></li>
+      <li><p><strong>Aplique solo la solución autorizada</strong> de la ficha y solo los pasos de su nivel de intervención. Si un paso indica «con indicación del soporte» o es de servicio especializado, no lo haga por su cuenta.</p></li>
+      <li><p><strong>Pulse el botón que indique la ficha</strong> (<span class="ui">Retry</span>, <span class="ui">Continue</span>, <span class="ui">Ignore</span>, <span class="ui">Adjust</span> o <span class="ui">Abort</span>) una vez corregida la causa.</p></li>
+      <li><p><strong>Si el mensaje se repite o es crítico, no siga reintentando.</strong> Cancele el trabajo con <span class="ui">Abort</span> y avise al técnico capacitado. <span class="tag acp">Recomendación del laboratorio</span></p></li>
+      <li><p><strong>Suba los registros de diagnóstico</strong> con el <a href="#proc-subir-registros-diagnostico">procedimiento del capítulo 27</a> antes de cualquier restablecimiento de fábrica.</p></li>
+      <li><p><strong>Reúna los datos para el soporte</strong> con la lista <a href="#cl-datos-soporte">Datos para el soporte</a> y contacte con el soporte de Formlabs o con el distribuidor autorizado.</p></li>
+      <li><p><strong>Registre el evento</strong> en el historial del equipo (<a href="#cap-38">capítulo 38</a>): mensaje, causa encontrada, acción y resultado.</p></li>
+    </ol>
+    <div class="verify"><p>El mensaje no vuelve a aparecer al reintentar o en la impresión siguiente, la fotografía y los datos quedan en el registro y, si hubo escalamiento, los registros de diagnóstico se subieron antes de cualquier restablecimiento.</p></div>
+    <div class="stop"><p>Detenga la producción en el equipo y no reintente si el mensaje es crítico (LPU, acoplador del mezclador, tanque al final de su vida útil), si se repite después de la solución autorizada o si la solución exige abrir carcasas o tocar cables internos. El restablecimiento de fábrica borra los registros: nunca lo haga antes de subirlos.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (registros de diagnóstico y restablecimiento de fábrica); <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), apartados 7.1, 7.2 y 7.4</a> (consultados 2026-12-14).</p>
+  </div>
+
+  <div class="callout danger" data-t="Lo que nunca debe hacer ante un error">
+    <p>No abra la carcasa, no desconecte cables internos y no intente anular sensores ni el interbloqueo de la cubierta para «saltarse» un mensaje. Algunos artículos de Formlabs describen pasos internos (cables de la LPU, motor del tensor, sensor de fuerza): en este laboratorio son tareas de <span class="tag nivel-srv">Servicio especializado</span>.</p>
+  </div>
+
+  <div class="callout tip" data-t="Asistencia remota">
+    <p>Si el soporte lo solicita, puede activar <span class="ui">Remote Assistance</span> (Asistencia remota) en <span class="ui">System</span> y <span class="ui">Dashboard Logging</span> (Registro en Dashboard) en <span class="ui">Connectivity</span>, dentro de <span class="ui">Settings</span> (Ajustes). Pida antes la autorización del área de TI.</p>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (Enabling Remote Assistance) (consultado 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s31-5">
+  <h2>31.5 Resumen por familia y componente</h2>
+  <p>La tabla agrupa los mensajes por el componente afectado. Las causas, comprobaciones y soluciones completas de cada mensaje están en el buscador.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Mensajes de la Form 3+ por familia</caption>
+    <thead><tr><th>Familia</th><th>Mensajes y códigos</th><th>Primera acción del operador</th><th>Detener y escalar si…</th><th>Capítulo</th></tr></thead>
+    <tbody>
+      <tr><td>Cartucho y dispensado</td><td>DISPENSE ERROR, CARTRIDGE LOW, CARTRIDGE ERROR, CARTRIDGE INCOMPATIBLE, Cartridge worn out, Missing Cartridge, Cartridge Warning</td><td>Revisar la válvula de mordida, la tapa de ventilación, el chip y la resina del cartucho; sustituir el cartucho vacío o caducado.</td><td>La válvula no se libera o un cartucho con resina no dispensa.</td><td><a href="#cap-7">7</a></td></tr>
+      <tr><td>Tanque y nivel de resina</td><td>Missing Resin Tank, Resin Tank Warning, Resin Tank and Cartridge Warning, RESIN TANK OVERFILLED, vida del tanque (amarillo y rojo)</td><td>Asentar el tanque a fondo y limpiar su chip; usar tanque y cartucho de la misma resina; retirar el exceso de resina con una jeringa o un vaso desechable.</td><td>Hay fugas o el tanque llegó al final de su vida útil (rojo).</td><td><a href="#cap-8">8</a></td></tr>
+      <tr><td>Sensor de nivel</td><td>RESIN LEVEL SENSOR ERROR, Calibration Error, Error 131</td><td>Nivelar, comprobar el flotador y recalibrar el sensor (<a href="#proc-recalibrar-sensor-nivel">procedimiento</a>); revisar la temperatura ambiente; ante el Error 131, actualizar el firmware.</td><td>La placa LevelSense tiene daños visibles o el error continúa.</td><td><a href="#cap-25">25</a></td></tr>
+      <tr><td>Tensor del tanque</td><td>Tank Tensioner Failed, PR_ERROR_TENSIONER_…, TENSIONER_ERROR, Error 137, 147, 148, 186</td><td>Probar otro tanque, reiniciar y actualizar el firmware.</td><td>El error se repite con varios tanques (grabar vídeo del tensor).</td><td><a href="#cap-27">27</a></td></tr>
+      <tr><td>Mezclador</td><td>Mixer Check Failure, Error 169</td><td>Limpiar la película y la plataforma; reasentar el mezclador; calibrar su sensor.</td><td>Error 169 persistente (posible motor del acoplador).</td><td><a href="#cap-9">9</a></td></tr>
+      <tr><td>Movimiento, eje Z y plataforma</td><td>MOTORS JAMMED, MOTOR_MOVE_OUT_OF_BOUNDS, Force Sensor Timeout, Error 310 y 311, Build platform not detected</td><td>Retirar obstrucciones; limpiar la plataforma (y bajo la superficie de la Build Platform 2); reinsertarla.</td><td>Ruido anormal o el error vuelve tras limpiar.</td><td><a href="#cap-10">10</a>, <a href="#cap-27">27</a></td></tr>
+      <tr><td>Temperatura y entorno</td><td>HEATER ERROR, PRINTER TILTED, Cover is open</td><td>Comprobar el ambiente (18–28 °C para calibrar); nivelar con <span class="ui">Adjust</span>; cerrar la cubierta.</td><td>El calentador no alcanza 30 °C en ambiente correcto.</td><td><a href="#cap-25">25</a></td></tr>
+      <tr><td>LPU y electrónica</td><td>Error 61, 67, 68, 200, 246</td><td>Subir los registros; actualizar firmware y PreForm; regenerar el trabajo (Error 61).</td><td>Siempre que persista: servicio especializado.</td><td><a href="#cap-27">27</a></td></tr>
+      <tr><td>Alimentación y arranque</td><td>Error 293 / Reset While Printing, «An unknown error was detected during printer initialization.», Error 1, Error 345, Failed to start print, An unknown error has occurred</td><td>Revisar el cable y la toma; retirar restos del tanque; reiniciar; actualizar firmware.</td><td>Se repite tras reiniciar (subir registros antes de restablecer).</td><td><a href="#cap-27">27</a>, <a href="#cap-6">6</a></td></tr>
+      <tr><td>Red, firmware y PreForm</td><td>Invalid network key, Connection failed, Not enough space, decryption failed, ERROR_BAD_STATE y mensajes de PreForm</td><td>Ver la <a href="#s31-7">sección 31.7</a>.</td><td>El firmware no se instala ni manualmente.</td><td><a href="#cap-32">32</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Resin-tank-lifetime-Form-3-Form-3B/">Formlabs — Resin tank lifetime and monitoring (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Build-platform-not-detected-Form-3/">Formlabs — Build platform not detected (Form 3)</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3)</a> (consultados 2026-12-14).</p>
+
+  <figure class="fig" data-img="diag-msg-overfill"><figcaption>RESIN TANK OVERFILLED, con los botones Abort, Ignore y Retry. Formlabs indica retirar pequeñas cantidades de resina con una jeringa o un vaso desechable y verterla en un recipiente aparte. Captura oficial de Formlabs.</figcaption></figure>
+  <figure class="fig" data-img="diag-msg-tank-lifetime"><figcaption>Pantalla TANK LIFETIME: porcentaje de vida restante, días con resina y horas impresas. Captura oficial de Formlabs.</figcaption></figure>
+</section>
+
+<section class="sec" id="s31-6">
+  <h2>31.6 Buscador de mensajes y códigos</h2>
+  <p>Escriba el título, una palabra o el número del error. Puede filtrar por gravedad. Cada ficha indica el código o mensaje en inglés, su traducción, el componente, la descripción, las causas, las comprobaciones, la solución autorizada, cuándo detener, cuándo pedir soporte y el enlace a la fuente oficial. Las fichas marcadas «Pendiente de confirmar» tienen un texto de pantalla que Formlabs no reproduce en sus artículos: confírmelo en el equipo la primera vez que aparezca.</p>
+  <div class="module-embed" data-mod="codigos-error"></div>
+  <p>Si el mensaje no aparece en el buscador, no aplique guías de otras impresoras: fotografíe la pantalla, suba los registros y contacte con el soporte de Formlabs.</p>
+</section>
+
+<section class="sec" id="s31-7">
+  <h2>31.7 Mensajes de PreForm, firmware y red</h2>
+  <p>Estos mensajes aparecen en el computador o durante la actualización del firmware. Casi todos se resuelven sin intervenir la impresora; los que afectan al sistema operativo se resuelven con el área de TI.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Mensajes de software documentados por Formlabs para la generación Form 3</caption>
+    <thead><tr><th>Mensaje</th><th>Dónde aparece</th><th>Causa indicada por Formlabs</th><th>Acción</th><th>Quién</th></tr></thead>
+    <tbody>
+      <tr><td><span class="ui">ERROR_BAD_STATE</span></td><td>PreForm, al descargar registros</td><td>La impresora no tiene espacio suficiente.</td><td>Borrar trabajos de la cola y reiniciar.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td><span class="ui">Not enough space</span></td><td>Actualización de firmware</td><td>Demasiados trabajos almacenados.</td><td>Borrar trabajos en <span class="ui">Settings &gt; System &gt; Printer Details &gt; Storage</span>.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td><span class="ui">decryption failed</span></td><td>Actualización de firmware</td><td>Actualización automática fallida.</td><td>Actualizar el firmware manualmente con PreForm; si la pantalla se congela, desconectar 30 s y reconectar.</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td><span class="ui">Invalid network key</span> / <span class="ui">Connection failed</span></td><td>Pantalla, al conectar a Wi-Fi</td><td>Contraseña incorrecta o problema de red.</td><td>Revisar la clave y la red con TI (<a href="#cap-32">capítulo 32</a>).</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td><span class="ui">Could not open DFU device</span></td><td>PreForm</td><td>PreForm no reconoce la impresora o está en modo DFU.</td><td>Desconectar 30 s, reconectar y reabrir PreForm.</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td><span class="ui">Calibration step failed</span></td><td>PreForm, al subir un trabajo</td><td>Problema de conectividad.</td><td>Reinstalar PreForm; probar Ethernet o USB.</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td><span class="ui">PreForm.exe - Application Error</span></td><td>Windows</td><td>Falta el paquete Visual C++ 2015–2022 (x64), necesario desde PreForm 3.29.0.</td><td>Instalarlo con TI.</td><td>TI</td></tr>
+      <tr><td><span class="ui">Error 0x80070643 Setup Failed</span></td><td>Instalador de Windows</td><td>Archivo de instalación dañado o fuera de lugar.</td><td>TI: solucionador de instalación de Microsoft y reinstalación.</td><td>TI</td></tr>
+      <tr><td><span class="ui">FL0 generation failed</span></td><td>PreForm (Windows)</td><td>Poco espacio en disco o usuario de Windows con caracteres especiales.</td><td>Liberar espacio; usar una cuenta sin acentos.</td><td>TI</td></tr>
+      <tr><td><span class="ui">Update Error</span></td><td>PreForm (macOS)</td><td>PreForm 3.56 o posterior requiere macOS 13.</td><td>Actualizar macOS con TI.</td><td>TI</td></tr>
+      <tr><td><span class="ui">FILE IMPORT</span> / <span class="ui">BROKEN MODELS DETECTED</span></td><td>PreForm, al importar</td><td>Malla con caras invertidas u otras irregularidades.</td><td>Aceptar la reparación automática y revisar con la herramienta de capas (<a href="#cap-17">capítulo 17</a>).</td><td><span class="tag nivel-op">Operador</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/PreForm-Software-Issues/">Formlabs — PreForm software issues</a>; <a href="https://formlabs.com/support/Updating-firmware-SLA/">Formlabs — Updating firmware (SLA)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-14).</p>
+  <div class="callout notice" data-t="Cambios en el registro de Windows">
+    <p>La guía oficial del error 0x80070643 incluye pasos en el Editor del Registro de Windows. Solo los realiza el personal de TI.</p>
+  </div>
+</section>
+
+<section class="sec" id="s31-8">
+  <h2>31.8 Qué no incluye este catálogo</h2>
+  <ul>
+    <li><strong>Mensajes de otras impresoras.</strong> No se incluyen mensajes de la Form 2, la Form 3L ni la Form 4. Por ejemplo, la calibración de la célula de carga del cartucho (<span class="ui">Tare Cartridge Sensor</span>) es solo de la Form 3L: no la busque en la Form 3+.</li>
+    <li><strong>Códigos de la Form Wash y la Form Cure.</strong> Están en el <a href="#s27-7">apartado 27.7</a>.</li>
+    <li><strong>Defectos de impresión sin mensaje.</strong> Una pieza que falla sin aviso se diagnostica con la galería de defectos del <a href="#cap-28">capítulo 28</a> y el asistente del <a href="#cap-30">capítulo 30</a>.</li>
+    <li><strong>Averías sin mensaje.</strong> Ruidos, fugas o fallos de la pantalla se tratan en el <a href="#cap-27">capítulo 27</a>.</li>
+  </ul>
+  <p>Los diagnósticos relacionados están en el <a href="#cap-27">capítulo 27</a> (mantenimiento correctivo), el <a href="#cap-28">capítulo 28</a> (fallos de impresión) y el <a href="#cap-30">capítulo 30</a> (diagnóstico interactivo).</p>
+</section>
+
+<section class="sec" id="s31-9">
+  <h2>31.9 Datos pendientes y discrepancias entre fuentes</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Diferencias entre fuentes oficiales y datos por confirmar</caption>
+    <thead><tr><th>Tema</th><th>Qué dicen las fuentes</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td>Icono de ajustes</td><td>La página de mensajes usa «wrench icon» (llave) para subir registros y la calibración del sensor de nivel, y «gear icon» (engranaje) para LPU Replacement, Motor Moves y Remote Assistance.</td><td><span class="tag verificar">Pendiente de confirmar</span> en la pantalla del equipo con su firmware (ver <a href="#cap-6">capítulo 6</a>).</td></tr>
+      <tr><td>Texto de la cubierta abierta</td><td>El glosario web dice «Cover is open»; el manual de la Form 3+ en español, «Cover open (Cubierta abierta)».</td><td><span class="tag verificar">Pendiente de confirmar</span> en la pantalla.</td></tr>
+      <tr><td>Botón de CARTRIDGE LOW</td><td>El texto del artículo dice «Tap Ignore»; la captura oficial muestra <span class="ui">Abort</span> y <span class="ui">Continue</span>.</td><td><span class="tag verificar">Pendiente de confirmar</span>: pulse el botón que muestre su pantalla para seguir.</td></tr>
+      <tr><td>Texto de pantalla de varios mensajes</td><td>Cartridge worn out, Build platform not detected, Not enough space y decryption failed se describen sin reproducir la pantalla.</td><td><span class="tag verificar">Pendiente de confirmar</span>: fotografíe la pantalla cuando aparezcan y actualice la ficha.</td></tr>
+      <tr><td>Detección de la plataforma</td><td>El artículo «Build platform not detected» describe cómo desactivar la detección de la plataforma.</td><td>No se enseña en este manual: es una protección. Si la impresora no detecta la plataforma tras limpiar y reinsertar, contacte con el soporte.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuente: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3)</a>; <a href="https://formlabs.com/support/Build-platform-not-detected-Form-3/">Formlabs — Build platform not detected (Form 3)</a>; <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Manual de la Form 3+ (ES), glosario</a> (consultados 2026-12-14).</p>
+</section>

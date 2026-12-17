@@ -1,0 +1,334 @@
+<!--meta {"n": 24, "id": "calibracion", "titulo": "Calibración y verificación", "resumen": "Qué se calibra realmente en la Form 3+ y qué no (no hay nivelación de cama, BLTouch ni Z-offset de FDM): calibración de fábrica, comprobaciones automáticas, Calibrate Z-axis, sensor de nivel de resina, Fine Tune Z-Axis, LPU, Fit Tuning y sensor del mezclador, con su nivel de intervención. Incluye la verificación tras cambiar plataforma, tanque, mezclador, cartucho, firmware o tras un traslado.", "nivel": "Técnico capacitado", "icon": "target"} -->
+
+<section class="sec" id="s24-1">
+  <h2>24.1 Lo que no existe en la Form 3+</h2>
+  <p>Quien viene de las impresoras de filamento (FDM) asocia «calibrar» con nivelar la cama, ajustar el Z-offset con un sensor tipo BLTouch, calibrar los pasos del extrusor o la temperatura de la boquilla. <strong>Nada de eso existe en la Form 3+.</strong> La Form 3+ es una impresora de estereolitografía de baja fuerza (LFS): la pieza crece colgada de la plataforma, dentro de un tanque de resina con fondo de película flexible, y un láser guiado por la unidad de procesamiento de luz (LPU) cura cada capa desde abajo.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Conceptos de FDM y su equivalente en la Form 3+</caption>
+    <thead><tr><th>Concepto en FDM</th><th>¿Existe en la Form 3+?</th><th>Qué hay en su lugar</th></tr></thead>
+    <tbody>
+      <tr><td>Nivelación de la cama (tornillos, papel)</td><td>No</td><td>La plataforma no se nivela a mano. La rutina <span class="ui">Calibrate Z-axis</span> mide la inclinación de la plataforma y la impresora la compensa (<a href="#s24-5">24.5</a>).</td></tr>
+      <tr><td>Sensor de autonivelación (BLTouch o similar)</td><td>No</td><td>Sensores propios: plataforma, tanque, cartucho, cubierta, nivel de resina, fuerza en el eje Z (<a href="#s24-3">24.3</a>).</td></tr>
+      <tr><td>Z-offset de la boquilla</td><td>No como en FDM</td><td>El ajuste fino del eje Z tiene un valor llamado <span class="ui">Z Offset</span>, pero es una herramienta avanzada para corregir sobrecompresión o falta de adherencia, no un paso de puesta en marcha (<a href="#s24-7">24.7</a>).</td></tr>
+      <tr><td>Nivelar la máquina con los pies</td><td>Sí</td><td>Nivelación de la impresora con el disco y los pies cuando la pantalla lo pide (<a href="#proc-nivelar-impresora">procedimiento 5.5</a>). Sirve para medir bien la resina, no para la primera capa.</td></tr>
+      <tr><td>Pasos por milímetro, PID, flujo, retracción</td><td>No</td><td>Sin equivalente para el usuario. La exposición y la temperatura las controla la impresora según el material elegido en PreForm.</td></tr>
+      <tr><td>Calibrar el ajuste dimensional</td><td>Opcional</td><td>Fit Tuning en X e Y para aplicaciones de muy alta exactitud (<a href="#s24-9">24.9</a>).</td></tr>
+      <tr><td>Doble extrusor (IDEX), alineación de cabezales</td><td>No</td><td>Un solo sistema óptico (LPU).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warning" data-t="No copie procedimientos de otras impresoras"><p>No aplique a la Form 3+ instrucciones de calibración de impresoras FDM, de otras impresoras de resina ni de otras generaciones de Formlabs. Los menús, las rutinas y los valores son distintos y pueden provocar fallos de adherencia, daños en el tanque o errores de calibración.</p></div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/">Formlabs — Fine Tuning Formlabs LFS printers</a>; <a href="https://formlabs.com/support/fit-tuning-test/">Formlabs — Fit Tuning: printing, testing, and entering results (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-2">
+  <h2>24.2 Qué viene calibrado de fábrica</h2>
+  <div class="callout oficial" data-t="Calibración de fábrica"><p>Formlabs afirma que cada impresora pasa por una calibración rigurosa en fábrica, por lo que normalmente no se requiere calibración en el lugar de instalación (artículo de Fit Tuning para la Form 3/Form 3B).</p></div>
+  <p>Al presentar la Form 3+, Formlabs describió tres mejoras de fabricación respecto a la Form 3 original que afectan a la exactitud:</p>
+  <ul>
+    <li><strong>Alineación más precisa entre la LPU y la plataforma</strong>, gracias a hardware nuevo y a procesos de fabricación mejorados. Permite usar menos potencia láser en las primeras capas.</li>
+    <li><strong>Un componente de estabilización de la LPU actualizado</strong>, con un desplazamiento más suave y mejor alineación entre capas.</li>
+    <li><strong>Flujo de aire y medición térmica rediseñados</strong>, con la temperatura medida más cerca de la zona de impresión, para que el ambiente influya menos.</li>
+  </ul>
+  <p>En la práctica, el personal del laboratorio <strong>no debe calibrar una impresora que imprime bien</strong>. Las rutinas de calibración de la pantalla sirven para corregir síntomas concretos y, en algunos casos, solo con indicación del soporte.</p>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Antes de ejecutar cualquier rutina de calibración, descarte las causas habituales con la <a href="#cap-28">biblioteca de defectos</a>: tanque con restos o película dañada, ventana óptica sucia, plataforma mal fijada, resina caducada o mal agitada, y archivos de PreForm con orientación o soportes inadecuados.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/fit-tuning-test/">Formlabs — Fit Tuning: printing, testing, and entering results (Form 3/Form 3B)</a>; <a href="https://formlabs.com/blog/form-3-plus-improvements/">Formlabs — Form 3+ improvements (blog)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-3">
+  <h2>24.3 Qué comprueba la impresora automáticamente</h2>
+  <p>La Form 3+ vigila su propio estado con varios sensores y rutinas automáticas. El operador no tiene que hacer nada; solo leer los mensajes y actuar según el <a href="#cap-31">capítulo 31</a>.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Comprobaciones automáticas de la Form 3+</caption>
+    <thead><tr><th>Qué comprueba</th><th>Cuándo</th><th>Cómo</th><th>Mensaje si falla</th></tr></thead>
+    <tbody>
+      <tr><td>Nivelación de la impresora</td><td>Al iniciarse</td><td>Comprobación integrada de que la superficie está nivelada</td><td><span class="ui">Printer tilted</span> (Impresora inclinada)</td></tr>
+      <tr><td>Posición y calibración de la LPU</td><td>Al encenderse después de mover la LPU (limpieza de la ventana óptica o sustitución)</td><td>La LPU vuelve a su posición de origen y realiza una calibración</td><td>Errores de la LPU (<a href="#cap-31">capítulo 31</a>)</td></tr>
+      <tr><td>Consumibles</td><td>Al insertarlos y antes de cada impresión</td><td>Sensores del tanque, la plataforma (fin de carrera en el eje Z) y el cartucho; chips de identificación</td><td><span class="ui">Missing Resin Tank</span>, <span class="ui">Cartridge Warning</span> y similares</td></tr>
+      <tr><td>Temperatura</td><td>Antes y durante la impresión</td><td>Calentador y sensor térmico en la entrada de aire; objetivo cercano a 35 °C</td><td><span class="ui">Heater Error</span> si no alcanza 30 °C en 60 minutos</td></tr>
+      <tr><td>Nivel de resina</td><td>Al llenar y durante la impresión</td><td>Placa LevelSense detrás del tanque y flotador metálico</td><td><span class="ui">Resin Level Sensor Error</span></td></tr>
+      <tr><td>Mezclador y película</td><td>Al inicio de cada impresión</td><td>La LPU arrastra el mezclador por la película; si choca con resina curada, se desacopla</td><td><span class="ui">Mixer Check Failure</span></td></tr>
+      <tr><td>Separación de capas</td><td>En cada capa</td><td>Sensor de fuerza en el eje Z</td><td><span class="ui">Force Sensor Timeout</span></td></tr>
+      <tr><td>Movimiento de motores</td><td>En cada movimiento</td><td>Sensores de posición y fin de carrera</td><td><span class="ui">Motors Jammed</span></td></tr>
+      <tr><td>Cubierta cerrada</td><td>Siempre</td><td>Imanes y sensor de interbloqueo; el láser se desactiva con la cubierta abierta</td><td><span class="ui">Cover is open</span></td></tr>
+    </tbody>
+  </table></div>
+  <figure class="fig" data-img="diag-msg-printer-tilted"><figcaption>Mensaje PRINTER TILTED: la impresora detectó que no está nivelada y pide ajustar los pies (botones Abort y Adjust).</figcaption></figure>
+  <div class="callout danger" data-t="Sensores e interbloqueos"><p>Los sensores y el interbloqueo de la cubierta protegen a las personas, el tanque y la óptica. No los anule ni los engañe, y no cambie opciones internas de la impresora para evitar un mensaje. Si un sensor da lecturas falsas, documente el fallo y contacte con el soporte (<a href="#s25-11">sección 25.11</a>).</p></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 3.1.1, 4.3.2 y 5.2.4</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3)</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Form 3 Light Processing Unit</a>; <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-4">
+  <h2>24.4 Funciones de calibración y nivel de intervención</h2>
+  <p>Estas son las funciones de calibración documentadas por Formlabs para la generación Form 3. Las rutas proceden de los artículos de soporte; confírmelas en la pantalla del equipo (<a href="#s6-7">tabla 6.7</a>).</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Funciones de calibración de la generación Form 3</caption>
+    <thead><tr><th>Función</th><th>Ruta</th><th>Para qué sirve</th><th>Nivel</th><th>Cuándo</th></tr></thead>
+    <tbody>
+      <tr><td>Nivelación de la impresora</td><td>Settings › Maintenance › Printer Leveling</td><td>Dejar la impresora nivelada con los pies</td><td><span class="tag nivel-op">Operador</span></td><td>Cuando la pantalla lo pide o tras mover la impresora</td></tr>
+      <tr><td><span class="ui">Calibrate Z-axis</span></td><td>Settings › Maintenance › Calibration</td><td>Devolver la altura de la plataforma a la de fábrica y medir su inclinación</td><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Sobrecompresión o falta de adherencia constantes; tras errores 310/311</td></tr>
+      <tr><td><span class="ui">Resin Level Calibration</span></td><td>Settings › Maintenance › Calibration</td><td>Recalibrar el sensor de nivel de resina</td><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Resin Level Sensor Error o llenados anómalos</td></tr>
+      <tr><td><span class="ui">Fine Tune Z-Axis</span></td><td>Settings › Maintenance › Calibration</td><td>Subir o bajar la posición inicial de la plataforma en pasos de 50 µm</td><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Si Calibrate Z-axis no corrigió el problema</td></tr>
+      <tr><td><span class="ui">Fit Tuning</span></td><td>Settings › Maintenance › Calibration</td><td>Ajustar el encaje en X e Y por material y altura de capa</td><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Solo para aplicaciones que exigen ajustes muy precisos</td></tr>
+      <tr><td><span class="ui">Calibrate Tank Mixer Sensor</span></td><td>Settings › Maintenance › Calibration</td><td>Calibrar la detección del mezclador</td><td><span class="tag nivel-tec">Técnico capacitado</span></td><td>Tras Mixer Check Failure o Error 169</td></tr>
+      <tr><td><span class="ui">LPU Replacement</span></td><td>Settings › Maintenance (o Calibration) › LPU Replacement</td><td>Calibrar una LPU nueva</td><td><span class="tag nivel-srv">Servicio especializado</span></td><td>Sustitución de la LPU o indicación expresa del soporte</td></tr>
+    </tbody>
+  </table></div>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Registre cada calibración en el historial del equipo: fecha, persona, motivo, rutina, valores antes y después, versión de firmware y resultado de la impresión de comprobación (<a href="#proc-registrar-mantenimiento">procedimiento de registro del capítulo 38</a>).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/">Formlabs — Fine Tuning Formlabs LFS printers</a>; <a href="https://formlabs.com/support/fit-tuning-test/">Formlabs — Fit Tuning (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Leveling-Formlabs-SLA-printers/">Formlabs — Leveling Formlabs SLA printers</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Form 3 Light Processing Unit</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-5">
+  <h2>24.5 Calibración del eje Z (Calibrate Z-axis)</h2>
+  <p>Esta rutina mide la inclinación exacta de la plataforma respecto al bastidor de la LPU para que la impresora la compense en las primeras capas. Para ello baja la plataforma varias veces mientras desplaza el bastidor de la LPU y mide cuánto recorre la plataforma hasta tocar el portarrodillos. Formlabs indica que recalibrar el eje Z puede corregir la sobrecompresión y la falta de adherencia, porque devuelve la altura de la plataforma a los valores de fábrica.</p>
+  <figure class="fig" data-img="eq-gl-soporte-rodillos"><figcaption>Bastidor de la LPU con el portarrodillos y la ventana óptica en la cavidad de una impresora de la generación Form 3. La plataforma toca el portarrodillos durante la calibración del eje Z.</figcaption></figure>
+
+  <div class="proc" id="proc-calibrar-eje-z" data-t="Calibrar el eje Z">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Devolver la altura de la plataforma a la de fábrica y medir su inclinación respecto a la LPU.</dd>
+      <dt>Cuándo</dt><dd>Sobrecompresión o falta de adherencia que se repiten en varias impresiones después de descartar otras causas (<a href="#s28-5">28.5</a> y <a href="#s28-7">28.7</a>); después de corregir la causa de un error 310 o 311; cuando lo pida el soporte.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Papel absorbente y alcohol isopropílico (IPA) para limpiar la plataforma.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo limpios.</dd>
+      <dt>Preparación</dt><dd>Firmware actualizado. Plataforma completamente limpia de resina e instalada (con la Build Platform 2, retire la superficie de impresión, limpie su cara inferior y el cuerpo de la plataforma, y vuelva a asentarla bien). Tanque retirado. Impresora inactiva (<span class="ui">IDLE</span>), sin impresión en curso.</dd>
+      <dt>Tiempo</dt><dd>Varios minutos, según Formlabs.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Compruebe el firmware</strong> y actualícelo si hay una versión nueva (<a href="#s32-10">sección 32.10</a>).</p></li>
+      <li><p><strong>Póngase guantes de nitrilo limpios.</strong></p></li>
+      <li><p><strong>Limpie la plataforma</strong> hasta que no quede resina, ni líquida ni curada (<a href="#proc-limpiar-plataforma">procedimiento del capítulo 10</a>). Instálela y baje el cierre.</p></li>
+      <li><p><strong>Retire el tanque</strong> (<a href="#proc-retirar-tanque">procedimiento del capítulo 8</a>) y guárdelo protegido de la luz.</p></li>
+      <li><p><strong>Cierre la cubierta</strong> y confirme que la pantalla muestra la impresora inactiva.</p></li>
+      <li><p><strong>Abra la rutina:</strong> <span class="ui">Settings › Maintenance › Calibration › Calibrate Z-axis</span> (Ajustes › Mantenimiento › Calibración › Calibrar eje Z).</p></li>
+      <li><p><strong>Siga las indicaciones de la pantalla</strong> hasta el final. No abra la cubierta mientras la plataforma y la LPU se mueven.</p></li>
+      <li><p><strong>Vuelva a instalar el tanque</strong> y compruebe que la pantalla lo reconoce.</p></li>
+      <li><p><strong>Imprima modelos pequeños</strong> para comprobar el cambio. Si el problema sigue, pase al ajuste fino del eje Z (<a href="#proc-ajuste-fino-eje-z">procedimiento 24.7</a>).</p></li>
+      <li><p><strong>Registre</strong> la calibración y el resultado.</p></li>
+    </ol>
+    <div class="verify"><p>La rutina termina sin errores y las impresiones de prueba muestran bases y soportes con el espesor esperado, bien adheridos a la plataforma.</p></div>
+    <div class="stop"><p>Si aparece Error 310 o Error 311 (diferencia de recorrido de al menos 0.4 mm entre los lados izquierdo y derecho de la plataforma), limpie de nuevo la plataforma, repita la calibración y pruebe con otra plataforma si la hay. Si sigue fallando, no insista: la causa puede ser una inclinación del bastidor de la LPU o del portarrodillos, que corresponde al servicio especializado. Suba los registros y contacte con el soporte (<a href="#cap-27">capítulo 27</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/">Formlabs — Fine Tuning Formlabs LFS printers (Recalibrate the Z-axis)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Error 310 and Error 311)</a> (consultados 2026-12-14).</p>
+  </div>
+  <p><span class="tag verificar">Pendiente de confirmar</span> Formlabs no indica si <span class="ui">Calibrate Z-axis</span> pone a cero el valor de <span class="ui">Z Offset</span> del ajuste fino. Anote el valor antes de calibrar y compruébelo después en la pantalla del equipo.</p>
+</section>
+
+<section class="sec" id="s24-6">
+  <h2>24.6 Sensor de nivel de resina (LevelSense)</h2>
+  <p>La Form 3+ regula la cantidad de resina del tanque con la placa LevelSense, situada justo detrás del tanque. La placa tiene bobinas inductivas que detectan la posición de un flotador metálico alojado en el compartimento del mezclador. Cuando empieza una impresión, la impresora llena el tanque desde el cartucho y la impresión arranca cuando la placa detecta la cantidad correcta; durante la impresión mantiene el nivel.</p>
+  <figure class="fig" data-img="res-tanque-flotador"><figcaption>Flotador del compartimento del mezclador. La placa LevelSense detecta su posición para medir el nivel de resina.</figcaption></figure>
+
+  <h3>Cuándo intervenir</h3>
+  <ul>
+    <li><strong>Resin Level Sensor Error</strong> (Error del sensor de nivel de resina), avisos de sobrellenado que no corresponden a la realidad o llenados que no terminan.</li>
+    <li><strong>Calibration Error</strong> durante la calibración del sensor: la impresora no alcanza la temperatura necesaria. Compruebe que la sala está entre 18 y 28 °C y que la impresora no está junto a una salida de aire frío; si persiste, suba los registros y contacte con el soporte.</li>
+    <li><strong>Error 131:</strong> problema al reprogramar la placa LevelSense durante una actualización; normalmente se resuelve actualizando el firmware a la última versión.</li>
+  </ul>
+  <figure class="fig" data-img="diag-msg-resin-sensor-error"></figure>
+
+  <h3>Qué hacer</h3>
+  <p>Antes de recalibrar, Formlabs pide comprobar, por este orden, que la impresora está nivelada, que el flotador del tanque se mueve libremente, que el tanque está empujado hasta el fondo y que la placa LevelSense no tiene daños. La recalibración se hace con la rutina <span class="ui">Resin Level Calibration</span> (Calibración del nivel de resina), que se ejecuta con el tanque retirado y la cubierta cerrada.</p>
+  <p>Siga el procedimiento completo del capítulo 25: <a href="#proc-recalibrar-sensor-nivel">recalibrar el sensor de nivel de resina</a> (nivel <span class="tag nivel-tec">Técnico capacitado</span>).</p>
+  <div class="callout caution" data-t="Límites"><p>No intente ajustar ni desmontar la placa LevelSense. Si está dañada, o si el error se repite con todos los tanques después de recalibrar, contacte con el soporte. Si el error desaparece con otro tanque, el problema está en el tanque o en su flotador (<a href="#cap-8">capítulo 8</a>).</p></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 5.2.4</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages (Resin level sensor error, Calibration error, Error 131)</a>; <a href="https://formlabs.com/support/Product-glossary-Form-3/">Formlabs — Product glossary (Form 3)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-7">
+  <h2>24.7 Ajuste fino del eje Z (Fine Tune Z-Axis)</h2>
+  <p>Formlabs define el ajuste fino del eje Z como una función avanzada de resolución de problemas para las impresoras LFS de las líneas Form 3 y Form 3L. Cambia la altura de la plataforma sobre la capa elástica del tanque antes de que la primera capa se adhiera. Se usa para corregir errores dimensionales pequeños y constantes en Z (sobrecompresión) o problemas de adherencia de los modelos.</p>
+  <figure class="fig" data-img="eq-pantalla-ajuste-fino-z"><figcaption>Pantalla Z AXIS FINE TUNING (paso 3 de 3): valor actual de Z Offset en µm, botones − y + y botón Apply.</figcaption></figure>
+  <figure class="fig diagram" data-t="Ilustración: sentido del ajuste fino del eje Z">
+    <svg viewBox="0 0 640 260" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" role="img" aria-label="Efecto de los valores positivos y negativos del ajuste fino del eje Z">
+      <rect x="0" y="0" width="640" height="260" fill="#FFFFFF"/>
+      <text x="160" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#0B4F8C">Z Offset positivo (+)</text>
+      <text x="480" y="24" text-anchor="middle" font-size="15" font-weight="bold" fill="#0B4F8C">Z Offset negativo (−)</text>
+      <rect x="60" y="190" width="200" height="40" fill="#E8F1FA" stroke="#48515C"/>
+      <line x1="60" y1="190" x2="260" y2="190" stroke="#0B4F8C" stroke-width="3"/>
+      <text x="160" y="216" text-anchor="middle" font-size="12" fill="#48515C">Tanque: película</text>
+      <rect x="90" y="120" width="140" height="22" fill="#E0E4E9" stroke="#48515C"/>
+      <text x="160" y="136" text-anchor="middle" font-size="12" fill="#48515C">Plataforma</text>
+      <line x1="250" y1="170" x2="250" y2="120" stroke="#0B8F61" stroke-width="3"/>
+      <polygon points="243,128 257,128 250,114" fill="#0B8F61"/>
+      <text x="160" y="164" text-anchor="middle" font-size="12" fill="#0B8F61">La plataforma sube</text>
+      <text x="160" y="252" text-anchor="middle" font-size="12" fill="#48515C">Corrige la sobrecompresión</text>
+      <line x1="320" y1="40" x2="320" y2="240" stroke="#E0E4E9" stroke-width="2"/>
+      <rect x="380" y="190" width="200" height="40" fill="#E8F1FA" stroke="#48515C"/>
+      <line x1="380" y1="190" x2="580" y2="190" stroke="#0B4F8C" stroke-width="3"/>
+      <text x="480" y="216" text-anchor="middle" font-size="12" fill="#48515C">Tanque: película</text>
+      <rect x="410" y="150" width="140" height="22" fill="#E0E4E9" stroke="#48515C"/>
+      <text x="480" y="166" text-anchor="middle" font-size="12" fill="#48515C">Plataforma</text>
+      <line x1="570" y1="110" x2="570" y2="160" stroke="#F26B1D" stroke-width="3"/>
+      <polygon points="563,152 577,152 570,166" fill="#F26B1D"/>
+      <text x="480" y="134" text-anchor="middle" font-size="12" fill="#F26B1D">La plataforma baja</text>
+      <text x="480" y="252" text-anchor="middle" font-size="12" fill="#48515C">Corrige la falta de adherencia</text>
+    </svg>
+    <figcaption>Ilustración propia (esquema no a escala), según el artículo «Fine Tuning Formlabs LFS printers»: los pasos son de 50 µm y el intervalo va de −1000 a +1000 µm.</figcaption>
+  </figure>
+
+  <div class="proc" id="proc-ajuste-fino-eje-z" data-t="Ajustar el eje Z en pasos de 50 µm">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Corregir una sobrecompresión o una falta de adherencia constantes que no se resolvieron con la calibración del eje Z.</dd>
+      <dt>Cuándo</dt><dd>Después de <a href="#proc-calibrar-eje-z">calibrar el eje Z</a> sin resultado, cuando el defecto se repite con modelos y archivos distintos. Si el problema afecta a un solo modelo, use en su lugar la corrección de compresión en Z de ese modelo en PreForm (<span class="ui">Z-Compression Correction</span>).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>PreForm; modelos de prueba pequeños; calibrador (pie de rey) si el defecto es dimensional; registro del equipo.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad para manipular piezas y plataforma.</dd>
+      <dt>Preparación</dt><dd>Firmware y PreForm actualizados. Impresora inactiva, sin impresión en curso. Valor actual de <span class="ui">Z Offset</span> anotado.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Identifique el defecto.</strong> Sobrecompresión: piezas más cortas de lo diseñado, base más fina o plana, soportes más cortos y piezas difíciles de despegar. Falta de adherencia: la impresión termina y la plataforma sale vacía (<a href="#cap-28">capítulo 28</a>).</p></li>
+      <li><p><strong>Abra la pantalla de ajuste fino:</strong> <span class="ui">Settings › Maintenance › Calibration › Fine Tune Z-Axis</span>. Aparece <span class="ui">Z Axis Fine Tuning</span>.</p></li>
+      <li><p><strong>Cambie el valor en un solo paso:</strong></p>
+        <ul>
+          <li>Sobrecompresión: toque <span class="ui">+</span> para subir la posición inicial de la plataforma; empiece con +50 µm.</li>
+          <li>Falta de adherencia: toque <span class="ui">−</span> para bajar la posición inicial de la plataforma; empiece con −50 µm.</li>
+        </ul></li>
+      <li><p><strong>Toque <span class="ui">Apply</span></strong> (Aplicar) para guardar el valor y volver a <span class="ui">Settings</span>.</p></li>
+      <li><p><strong>Imprima modelos pequeños</strong> para comprobar el cambio.</p></li>
+      <li><p><strong>Repita en pasos de 50 µm</strong> solo si hace falta, hasta que los modelos se impriman con bases y soportes uniformes.</p></li>
+      <li><p><strong>Registre</strong> el valor final, el motivo, la resina, la altura de capa y la fecha.</p></li>
+    </ol>
+    <div class="verify"><p>Las bases y los soportes salen con espesor uniforme, las piezas quedan adheridas y, en el caso dimensional, la altura medida se acerca a la de diseño en varias impresiones seguidas.</p></div>
+    <div class="stop"><p>Si las piezas nunca se adhieren o siguen desplazándose sobre la plataforma, Formlabs indica devolver todos los valores del ajuste fino a sus valores por defecto y contactar con el soporte con los registros de diagnóstico, el nombre de serie, los pasos probados, la resina y su lote, la altura de capa, los archivos FORM y el historial de impresiones (<a href="#cl-datos-soporte">lista del capítulo 27</a>).</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/">Formlabs — Fine Tuning Formlabs LFS printers</a>; <a href="https://formlabs.com/support/Overcompression/">Formlabs — Overcompression</a>; <a href="https://formlabs.com/support/Non-Adherence/">Formlabs — Non-adherence</a> (consultados 2026-12-14).</p>
+  </div>
+  <ul>
+    <li>El ajuste fino no cambia los ajustes de PreForm.</li>
+    <li>Pasos de 50 µm; valor máximo +1000 µm y mínimo −1000 µm.</li>
+    <li>El manual de la Form 3+ propone, para la sobrecompresión, aumentar la altura de la base en los ajustes avanzados de PreForm y comprobar la altura de la plataforma (apartado 7.4.2).</li>
+  </ul>
+  <div class="callout verificar" data-t="Discrepancia en el artículo"><p>En el artículo «Fine Tuning Formlabs LFS printers», la introducción de la sección de falta de adherencia dice que se corrige «subiendo la plataforma», pero los pasos de esa misma sección indican tocar <span class="ui">−</span> para <strong>bajarla</strong>, empezando por −50 µm. Este manual sigue los pasos detallados (bajar la plataforma), coherentes con la causa descrita en el <a href="#cap-28">capítulo 28</a>. <span class="tag verificar">Pendiente de confirmar</span> con el soporte de Formlabs si el artículo se corrige.</p></div>
+  <p><span class="tag acp">Recomendación del laboratorio</span> No acumule ajustes: si dos pasos de 50 µm no mejoran el resultado, vuelva al valor anterior y revise de nuevo el tanque, la plataforma y la ventana óptica antes de seguir.</p>
+</section>
+
+<section class="sec" id="s24-8">
+  <h2>24.8 LPU: calibración automática y rutina «LPU Replacement»</h2>
+  <p>La LPU (unidad de procesamiento de luz) contiene el láser, los espejos y las lentes que curan la resina. El usuario no la calibra:</p>
+  <ul>
+    <li><strong>Calibración automática.</strong> Cada vez que la impresora se enciende después de haber movido la LPU (por ejemplo, tras limpiar la ventana óptica o sustituir la LPU), la LPU vuelve a su posición de origen y realiza una calibración.</li>
+    <li><strong>Rutina <span class="ui">LPU Replacement</span>.</strong> Se usa al sustituir la LPU: lleva la LPU a la posición de mantenimiento, pide desconectar la impresora y, al volver a conectarla, la LPU vuelve al origen y se calibra. La guía de sustitución advierte que usar esta rutina sin sustituir la LPU puede provocar errores; para mover la LPU y revisar sus cables se usa <span class="ui">Motor Moves</span> (<a href="#proc-mover-lpu-mantenimiento">procedimiento del capítulo 25</a>).</li>
+    <li><strong>Excepción documentada.</strong> El artículo de mensajes de error indica ejecutar <span class="ui">LPU Replacement</span> sin sustituir la LPU para corregir problemas de calibración asociados a ciertos errores (por ejemplo, el 246). En el laboratorio se hace solo cuando lo indique el soporte de Formlabs (<a href="#cap-27">capítulo 27</a>).</li>
+  </ul>
+  <div class="callout danger" data-t="Láser interior"><p>La Form 3+ es un producto láser de clase 1, pero el diodo láser interior (violeta, 405 nm, potencia máxima 250 mW) expone a luz láser de clase 3B si el sistema de bloqueo se altera o falla (manual, apartado 3.1.1). No abra la LPU ni retire sus cubiertas. La sustitución de la LPU y cualquier intervención interna corresponden al <span class="tag nivel-srv">Servicio especializado</span>. Las tareas del laboratorio en la zona de la LPU se limitan a la inspección y limpieza de la ventana óptica (<a href="#s25-7">sección 25.7</a>) y a la inspección externa (<a href="#s25-8">sección 25.8</a>).</p></div>
+  <p>La ruta de la rutina difiere entre fuentes: <span class="ui">Settings › Maintenance › LPU Replacement</span> en el artículo de errores y <span class="ui">Settings › Calibration › LPU Replacement</span> en la guía de sustitución (<a href="#s6-7">tabla 6.7</a>).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Form 3 Light Processing Unit</a>; <a href="https://formlabs.com/support/Cleaning-the-Glass-Optical-Window-Form3/">Formlabs — Cleaning the glass optical window (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; Manual de la Form 3+ (ES), apartado 3.1.1 (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-9">
+  <h2>24.9 Fit Tuning: ajuste dimensional en X e Y</h2>
+  <p>Fit Tuning (ajuste del encaje) es un ajuste opcional que Formlabs añadió a la Form 3/Form 3B para aplicaciones que exigen una exactitud muy alta. Compensa la expansión horizontal durante la impresión en los ejes X e Y. Se calibra imprimiendo un archivo de prueba con dos piezas, un bloque y una clavija, y comprobando en qué ranura encaja la clavija sin holgura.</p>
+  <div class="callout notice" data-t="Antes de usar Fit Tuning"><ul>
+    <li>Requiere firmware 1.16.0 o posterior y PreForm 3.21.0 o posterior.</li>
+    <li>No está disponible para materiales biocompatibles.</li>
+    <li>Formlabs lo declara en fase beta para Model Resin V3 a 100 µm. Con otras resinas o alturas de capa, comprobar el comportamiento de las piezas tras el ajuste es responsabilidad del usuario.</li>
+    <li>El ajuste afecta solo a la combinación de material y altura de capa con la que se imprimió la prueba, y solo a la impresora que la imprimió.</li>
+    <li>Los ajustes son acumulativos: −45 µm seguido de −15 µm suma −60 µm.</li>
+  </ul></div>
+  <div class="proc" id="proc-fit-tuning" data-t="Ajustar el encaje con Fit Tuning">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Ajustar el encaje en X e Y de un material y una altura de capa concretos.</dd>
+      <dt>Cuándo</dt><dd>Solo si el responsable del laboratorio lo autoriza para una aplicación con encajes críticos y después de comprobar con probetas que la desviación es constante (<a href="#proc-probeta-diseno">procedimiento del capítulo 17</a>).</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>PreForm; archivo de prueba de Fit Tuning descargado del artículo de Formlabs; Form Wash y Form Cure.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo y gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Firmware y PreForm actualizados; reinicie la impresora (<span class="ui">Settings › System › Reboot Printer</span>). Tanque en buen estado. Anote el valor actual de Fit Tuning.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra el archivo de prueba</strong> en PreForm después de elegir el material y la altura de capa. No lo modifique: no lo mueva, no lo escale, no lo reoriente ni le añada soportes.</p></li>
+      <li><p><strong>Imprímalo</strong> en la impresora que va a ajustar.</p></li>
+      <li><p><strong>Posprocese como siempre:</strong> lave a fondo, seque, poscure con los ajustes de Form Cure del material y deje enfriar a temperatura ambiente. La resina sin lavar altera el resultado.</p></li>
+      <li><p><strong>Pruebe el encaje:</strong> inserte la clavija en la ranura +45 (la más holgada) y avance hacia ranuras más estrechas. El encaje correcto es el que no permite movimiento ni holgura. Lea el número que aparece en la ventana de la clavija.</p></li>
+      <li><p><strong>Introduzca el valor:</strong> <span class="ui">Settings › Maintenance › Calibration › Fit Tuning › Enter Test Value</span>, <span class="ui">Next</span>, seleccione el trabajo de prueba, <span class="ui">Confirm</span>, <span class="ui">Next</span>, escriba el valor, <span class="ui">Apply</span> y <span class="ui">Finish</span>.</p></li>
+      <li><p><strong>Vuelva a enviar desde PreForm</strong> los trabajos de ese material y esa altura de capa que ya estaban en la impresora: conservan el valor antiguo.</p></li>
+      <li><p><strong>Registre</strong> el valor aplicado, el material, la altura de capa y la fecha.</p></li>
+    </ol>
+    <div class="verify"><p>La pantalla de Fit Tuning acepta el valor y las piezas reales del material y la altura de capa ajustados encajan como exige la aplicación.</p></div>
+    <div class="stop"><p>Si la clavija no entra en la ranura +45 o queda holgada en la −45, introduzca ese valor extremo, vuelva a imprimir la prueba y repita. Si aparece <span class="ui">Fit Tuning Out of Date</span> al iniciar un trabajo antiguo, vuelva a enviarlo desde PreForm; si persiste, contacte con el soporte.</p></div>
+    <p class="fuente">Fuente: <a href="https://formlabs.com/support/fit-tuning-test/">Formlabs — Fit Tuning: printing, testing, and entering results (Form 3/Form 3B)</a> (consultado 2026-12-14).</p>
+  </div>
+</section>
+
+<section class="sec" id="s24-10">
+  <h2>24.10 Sensor del mezclador y otros sensores</h2>
+  <ul>
+    <li><strong>Sensor del mezclador.</strong> Al inicio de cada impresión, la LPU arrastra el mezclador por la película para mezclar la resina y detectar restos curados. Ante <span class="ui">Mixer Check Failure</span> o el error 169, inspeccione primero la plataforma y la película; la calibración (<span class="ui">Calibrate Tank Mixer Sensor</span>) está en el <a href="#proc-calibrar-mezclador">procedimiento del capítulo 9</a> (<span class="tag nivel-tec">Técnico capacitado</span>).</li>
+    <li><strong>Sensor de la plataforma.</strong> Un interruptor de fin de carrera en el eje Z detecta la plataforma. Si no se detecta, compruebe que esté bien insertada y bloqueada (<a href="#cap-10">capítulo 10</a>) y que el firmware esté actualizado. Si el problema sigue, la causa puede ser el pulsador de detección, el fin de carrera o la propia plataforma: contacte con el soporte.</li>
+    <li><strong>Sensor de fuerza del eje Z.</strong> Detecta cuándo cada capa se ha despegado de la película. Si no responde, la impresora despega las capas más despacio y muestra <span class="ui">Force Sensor Timeout</span>. Si el mensaje persiste, Formlabs remite a una guía para reasentar el cable del sensor; en el laboratorio esa intervención la autoriza el soporte y la ejecuta el <span class="tag nivel-srv">Servicio especializado</span>.</li>
+    <li><strong>Comprobación de nivelación.</strong> Al iniciarse, la impresora comprueba si la superficie está nivelada; se corrige nivelando la impresora (<a href="#proc-nivelar-impresora">procedimiento 5.5</a>). Si pide nivelarse con frecuencia sin haberla movido, contacte con el soporte.</li>
+  </ul>
+  <p>Formlabs publica una calibración del suelo del cartucho (<em>Tare Cartridge Sensor</em>) solo para la Form 3L y la Form 3BL, que usan una célula de carga. <strong>No aplica a la Form 3+.</strong></p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/Build-platform-not-detected-Form-3/">Formlabs — Build platform not detected (Form 3)</a>; <a href="https://formlabs.com/support/Taring-the-cartridge-floor/">Formlabs — Taring the cartridge floor</a>; <a href="https://formlabs.com/support/Leveling-Formlabs-SLA-printers/">Formlabs — Leveling Formlabs SLA printers</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-11">
+  <h2>24.11 Verificación del funcionamiento y de las medidas</h2>
+  <p>«Verificar» no es lo mismo que «calibrar». Verificar es comprobar, con una impresión conocida, que la impresora sigue imprimiendo bien. Solo si la verificación muestra un defecto constante se pasa a las rutinas de calibración.</p>
+  <h3>Impresión de prueba</h3>
+  <p>Formlabs ofrece un archivo de impresión de prueba para aislar problemas de impresión y para adjuntar fotografías a las solicitudes de soporte. Use el <a href="#proc-impresion-prueba">procedimiento del capítulo 28</a>.</p>
+  <h3>Verificación dimensional</h3>
+  <p>Formlabs no publica para la Form 3+ un procedimiento de verificación dimensional periódica ni una tolerancia de aceptación para el usuario. <span class="tag verificar">Pendiente de confirmar</span> Si el laboratorio necesita una tolerancia de referencia, solicítela al soporte de Formlabs.</p>
+  <p><span class="tag acp">Recomendación del laboratorio</span> Defina una pieza de referencia del laboratorio con cotas en X, Y y Z, imprímala siempre con la misma resina, altura de capa, orientación y posprocesado, y mídala con calibrador después del poscurado y del enfriamiento. Registre las medidas en el historial para ver tendencias:</p>
+  <ul>
+    <li>Desviación constante en Z (piezas más cortas): sobrecompresión; siga <a href="#s24-5">24.5</a> y <a href="#s24-7">24.7</a>.</li>
+    <li>Desviación constante en encajes X e Y: diseño (<a href="#cap-17">capítulo 17</a>) y, si procede, Fit Tuning (<a href="#s24-9">24.9</a>).</li>
+    <li>Desviaciones variables entre impresiones: revise tanque, resina, ventana óptica y posprocesado antes de calibrar (<a href="#cap-28">capítulo 28</a>).</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartado 7.4.2</a>; <a href="https://formlabs.com/support/Submitting-a-Support-Request-for-Failed-Prints/">Formlabs — Submitting a support request for failed prints</a>; <a href="https://formlabs.com/support/Fine-Tuning-Formlabs-LFS-printers/">Formlabs — Fine Tuning Formlabs LFS printers</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s24-12">
+  <h2>24.12 Comprobaciones tras cambios y traslados</h2>
+  <p>Las fuentes de Formlabs no piden calibrar la Form 3+ al cambiar consumibles: la impresora detecta cada consumible y lo comprueba antes de imprimir. Lo que sí hay que hacer es comprobar que la impresora reconoce lo instalado y que la primera impresión sale bien. La tabla resume qué revisar tras cada cambio.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Qué comprobar después de cada cambio</caption>
+    <thead><tr><th>Cambio</th><th>Comprueba la impresora</th><th>Comprueba el operador</th><th>Rutina solo si hay síntomas</th></tr></thead>
+    <tbody>
+      <tr><td>Plataforma</td><td>Detección (fin de carrera)</td><td>Plataforma limpia, bloqueada y confirmada; con Build Platform 2, superficie bien asentada</td><td>Calibrate Z-axis si no hay adherencia o aparece Error 310/311</td></tr>
+      <tr><td>Tanque</td><td>Chip, material y nivel de resina</td><td>Mismo material que el cartucho; película sin daños; flotador libre</td><td>Resin Level Calibration ante errores del sensor</td></tr>
+      <tr><td>Mezclador</td><td>Comprobación al inicio de cada impresión</td><td>Orientación (brazos arriba, imanes abajo) y clic al encajarlo</td><td>Calibrate Tank Mixer Sensor ante Mixer Check Failure</td></tr>
+      <tr><td>Cartucho</td><td>Chip, material, volumen estimado</td><td>Agitado, válvula de mordida intacta, ventilación abierta, mismo material que el tanque</td><td>Ninguna; problemas de dispensación en el capítulo 7</td></tr>
+      <tr><td>Firmware</td><td>Versión instalada</td><td>Versión anotada; PreForm compatible; ajustes conservados; trabajos reenviados</td><td>Ninguna salvo indicación de las notas de versión</td></tr>
+      <tr><td>Traslado</td><td>Nivelación al iniciar; calibración de la LPU al encender si se movió</td><td>Pasador retirado; nivelación; red; impresión de comprobación</td><td>Según el resultado de la impresión de comprobación</td></tr>
+    </tbody>
+  </table></div>
+
+  <ul class="checklist" id="cl-tras-cambio-consumibles" data-t="Después de cambiar plataforma, tanque, mezclador o cartucho">
+    <li>La pantalla muestra la plataforma como <span class="ui">Present</span> y confirmada como limpia.</li>
+    <li>El tanque está reconocido y programado con el mismo material y versión que el cartucho.</li>
+    <li>El mezclador está colocado con los brazos hacia arriba y los imanes hacia abajo, encajado con un clic.</li>
+    <li>El cartucho está a ras de la carcasa, con la tapa de ventilación abierta.</li>
+    <li>No hay avisos de compatibilidad ni de consumibles ausentes.</li>
+    <li>La primera impresión tras el cambio llena el tanque sin errores y la pieza se adhiere a la plataforma.</li>
+    <li>Si aparece un error, se busca en el <a href="#cap-31">capítulo 31</a> antes de ejecutar ninguna calibración.</li>
+  </ul>
+
+  <ul class="checklist" id="cl-tras-firmware" data-t="Después de actualizar el firmware">
+    <li>La versión nueva aparece en <span class="ui">Settings › System › Printer Details</span> y está anotada en el registro.</li>
+    <li>PreForm está actualizado y es compatible con esa versión (<a href="#s15-9">sección 15.9</a>).</li>
+    <li>La red, el registro en Dashboard, la preparación automática y el temporizador de reposo siguen como estaban (<a href="#cl-pantalla-configurada">lista 6.14</a>).</li>
+    <li>Las rutas marcadas como pendientes en la <a href="#s6-7">tabla 6.7</a> se han revisado por si cambiaron.</li>
+    <li>Los trabajos de la cola que den Error 61 o <span class="ui">Fit Tuning Out of Date</span> se han vuelto a enviar desde PreForm.</li>
+    <li>Los valores de ajuste fino del eje Z y de Fit Tuning coinciden con los registrados.</li>
+    <li>Una impresión pequeña conocida sale sin defectos.</li>
+  </ul>
+
+  <ul class="checklist" id="cl-tras-traslado" data-t="Después de un traslado">
+    <li>Pasador de envío y tornillos retirados y guardados (<a href="#proc-retirar-pasador-envio">procedimiento 5.3</a>).</li>
+    <li>Cavidad sin objetos sueltos, sin resina y sin daños visibles.</li>
+    <li>Impresora encendida sin errores; la LPU se movió y se calibró al iniciar sin ruidos anómalos.</li>
+    <li>Impresora nivelada según la pantalla (<a href="#proc-nivelar-impresora">procedimiento 5.5</a>).</li>
+    <li>Ventana óptica inspeccionada si la impresora viajó sin pasador o muestra polvo (<a href="#proc-inspeccionar-ventana-optica">procedimiento del capítulo 25</a>).</li>
+    <li>Red reconfigurada y probada desde PreForm.</li>
+    <li>Consumibles instalados y reconocidos (<a href="#cl-tras-cambio-consumibles">lista anterior</a>).</li>
+    <li>Impresión de comprobación correcta (<a href="#proc-impresion-prueba">impresión de prueba</a> o pieza de referencia del laboratorio).</li>
+    <li>Traslado y resultados anotados en el historial del equipo.</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/3ad60074ac39cfc0/original/-ES-Form-3-manual.pdf">Formlabs — Manual de la Form 3+ (ES), apartados 4.3, 4.5 y 5.2.4</a>; <a href="https://formlabs.com/support/Setting-Up-Your-Form-3/">Formlabs — Setting up your Form 3/Form 3B</a>; <a href="https://formlabs.com/support/Leveling-Formlabs-SLA-printers/">Formlabs — Leveling Formlabs SLA printers</a>; <a href="https://formlabs.com/support/Form-3-error-messages/">Formlabs — Form 3 generation error messages</a>; <a href="https://formlabs.com/support/fit-tuning-test/">Formlabs — Fit Tuning (Form 3/Form 3B)</a>; <a href="https://formlabs.com/support/Replacing-the-Form-3-Light-Processing-Unit/">Formlabs — Replacing the Form 3 Light Processing Unit</a> (consultados 2026-12-14). La impresión de comprobación tras firmware o traslado es una recomendación del laboratorio.</p>
+</section>
+
+<section class="sec" id="s24-13">
+  <h2>24.13 Qué hace el operador y qué requiere servicio</h2>
+  <div class="grid c3">
+    <div class="card"><h4><span class="tag nivel-op">Operador</span></h4><p>Leer la pantalla y los mensajes; nivelar con el disco cuando se pide; comprobar consumibles y compatibilidad; confirmar la plataforma; ejecutar la impresión de prueba; medir la pieza de referencia; registrar.</p></div>
+    <div class="card"><h4><span class="tag nivel-tec">Técnico capacitado</span></h4><p>Calibrate Z-axis; Fine Tune Z-Axis; Resin Level Calibration; Calibrate Tank Mixer Sensor; Fit Tuning con autorización; Motor Moves para inspección; subir registros de diagnóstico.</p></div>
+    <div class="card"><h4><span class="tag nivel-srv">Servicio especializado</span></h4><p>Sustitución o apertura de la LPU; rutina LPU Replacement salvo indicación del soporte; inclinación del bastidor de la LPU o del portarrodillos; cables y placas internas; sensor de fuerza; placa LevelSense dañada.</p></div>
+  </div>
+  <div class="callout acp" data-t="Regla del laboratorio"><p>Ninguna calibración se ejecuta «por si acaso». Cada rutina se justifica con un síntoma documentado, se registra con sus valores antes y después y se comprueba con una impresión. Si dos intentos no resuelven el problema, se detiene la intervención y se contacta con el soporte con la <a href="#cl-datos-soporte">lista de datos del capítulo 27</a>.</p></div>
+</section>

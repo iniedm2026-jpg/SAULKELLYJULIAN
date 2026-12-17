@@ -52,6 +52,15 @@ def url_github(p, tipo="tree", archivo=""):
     return base + ("/" + q(archivo) if archivo else "")
 
 
+def url_repo(p):
+    """Repositorio propio del proyecto o, si no tiene, su carpeta en el repositorio de la práctica."""
+    return p.get("repo") or url_github(p)
+
+
+def url_continuar(p):
+    return p.get("continuar") or url_github(p, "blob", "REPLICAR_CON_CLAUDE.md")
+
+
 def url_ver(p, tipo, destino):
     if tipo == "sitio":
         return f"{D.SITIO}/{q(D.RAIZ + '/' + p['ruta'] + '/' + destino)}"
@@ -380,14 +389,14 @@ def tarjeta(i, p, mini, cat_nombre):
     ver = p["ver"]
     t0, tipo0, d0 = ver[0]
     btns = [f'<a class="btn prim" href="{e(url_ver(p, tipo0, d0))}">▶ {e(t0)}</a>',
-            f'<a class="btn" href="{e(url_github(p))}">GitHub</a>',
-            f'<a class="btn" href="{e(url_github(p, "blob", "REPLICAR_CON_CLAUDE.md"))}">Continuarlo</a>']
+            f'<a class="btn" href="{e(url_repo(p))}">GitHub</a>',
+            f'<a class="btn" href="{e(url_continuar(p))}">Continuarlo</a>']
     extra = ""
     if len(ver) > 1:
         extra = '<div class="extra">También: ' + " · ".join(f'<a href="{e(url_ver(p, t, d))}">{e(x)}</a>' for x, t, d in ver[1:]) + "</div>"
     nota = f'<p class="nota">{e(p["nota"])}</p>' if p.get("nota") else ""
     return (f'<article class="tarjeta" id="{slug}"><div class="mini">{visual}<span class="ruta">{etiqueta}</span></div>'
-            f'<div class="cuerpo"><div class="chips">{chips(p["autores"])}</div><h3><a href="{e(url_github(p))}" style="color:inherit">{e(p["titulo"])}</a></h3>'
+            f'<div class="cuerpo"><div class="chips">{chips(p["autores"])}</div><h3><a href="{e(url_repo(p))}" style="color:inherit">{e(p["titulo"])}</a></h3>'
             f'<p class="tec">{e(p["tec"])}</p><p class="desc">{e(p["desc"])}</p>{nota}'
             f'<div class="acciones"><div class="btns">{"".join(btns)}</div>{extra}</div></div></article>')
 
@@ -437,7 +446,7 @@ para verlo, otro a su carpeta en GitHub y otro con la guía para continuarlo.</d
              '<div class="guia"><span class="btn prim">▶ Ver el trabajo</span><h3>Ver el trabajo</h3><p>Abre la aplicación, el juego, el manual, el informe o el video. '
              'Si el proyecto no se puede abrir en el navegador (por ejemplo, un programa de Windows o un tablero de Power BI), abre su ficha con capturas y explicación.</p></div>'
              '<div class="guia"><span class="btn">GitHub</span><h3>Revisar los archivos</h3><p>Muestra la carpeta del proyecto: entregable, código fuente, documentación y datos. '
-             'Desde ahí se puede descargar cada archivo.</p></div>'
+             'Desde ahí se puede descargar cada archivo. El manual de OBS y LUMA con ESP32 tienen repositorio propio en la cuenta de Kelly Reyes.</p></div>'
              '<div class="guia"><span class="btn">Continuarlo</span><h3>Seguir el proyecto</h3><p>Abre <code>REPLICAR_CON_CLAUDE.md</code>: explica cómo reconstruir o mejorar el proyecto '
              'y trae un prompt listo para pegar en Claude Code.</p></div></div>')
     h.append(f'<div class="repo"><div><h3>Repositorio público</h3><p>Todos los proyectos, con su código y su documentación:</p>'
@@ -448,8 +457,8 @@ para verlo, otro a su carpeta en GitHub y otro con la guía para continuarlo.</d
     h.append('<div class="integrantes">')
     for a, color, foco, texto in [
             ("J", "var(--J)", "Aplicaciones y automatización", "Power Apps y Power Automate (OPP-S, Gestión de Entregables, marcaciones, VMO), revisión de planos con visión artificial e informe final de la práctica."),
-            ("S", "var(--S)", "Datos, simulación y modelos 3D", "SafePilot, tableros de horas hombre e INI, página de INI-PY, bóveda de planos, maquetas topográficas y el simulador de Miraflores."),
-            ("K", "var(--K)", "Pantallas, prototipos y manuales", "OBS Automation Manager y la red de pantallas, prototipos de Bitácora y SIA, y los manuales de la Form 3+ y la UltiMaker S5.")]:
+            ("S", "var(--S)", "Datos, simulación y modelos 3D", "SafePilot, tableros de horas hombre e INI, página de INI-PY, bóveda de planos, maquetas topográficas, el simulador de Miraflores y, con Kelly, LUMA con ESP32."),
+            ("K", "var(--K)", "Pantallas, prototipos y manuales", "OBS Automation Manager, su manual interactivo y la red de pantallas, la Bitácora y el SIGSI, los manuales de la Form 3+ y la UltiMaker S5 y, con Saúl, LUMA con ESP32.")]:
         h.append(f'<div class="integrante" style="--c:{color}"><div class="top"><div class="ini">{D.PERSONAS[a][0]}</div><div><b>{D.PERSONAS[a]}</b>'
                  f'<span>{foco} · {cuenta[a]} proyectos</span></div></div><p>{texto}</p></div>')
     h.append('</div><p class="nota-equipo">La etiqueta <span class="minichip" style="--c:var(--E)">Equipo INI 2026</span> indica un trabajo hecho durante la práctica '
@@ -484,7 +493,7 @@ para verlo, otro a su carpeta en GitHub y otro con la guía para continuarlo.</d
     h.append('<h2 class="titulo">Cómo continuar un proyecto</h2><p class="entrada">Cada carpeta está pensada para que otra persona '
              'pueda retomar el trabajo, con o sin los autores.</p><div class="pasos">'
              '<div class="paso"><div><b>Abra la carpeta en GitHub</b><p>Lea su <code>README.md</code>: qué es, qué versión se incluye, cómo se usa y qué archivos se quedaron fuera.</p></div></div>'
-             f'<div class="paso"><div><b>Descargue el proyecto</b><p>Con <code>git clone {D.GITHUB}.git</code> o con «Code» → «Download ZIP». El repositorio completo pesa unos 3,7 GB.</p></div></div>'
+             f'<div class="paso"><div><b>Descargue el proyecto</b><p>Con <code>git clone {D.GITHUB}.git</code> o con «Code» → «Download ZIP». El repositorio completo pesa unos 3,9 GB.</p></div></div>'
              '<div class="paso"><div><b>Siga la guía de continuación</b><p>Abra <code>REPLICAR_CON_CLAUDE.md</code> del proyecto y pegue su prompt en Claude Code: '
              'trae el contexto del equipo, las limitaciones del PC y las reglas de trabajo.</p></div></div>'
              '<div class="paso"><div><b>Archivos grandes</b><p>GitHub no acepta archivos de más de 100 MB (algunos instaladores, videos y compilaciones). '
@@ -498,7 +507,7 @@ para verlo, otro a su carpeta en GitHub y otro con la guía para continuarlo.</d
     h.append('</ul><p style="font-size:8pt;color:#5d6b7a;margin:2mm 0 0">Las fotos están en la '
              f'<a href="{url_ver(D.PROYECTOS[[p["ruta"] for p in D.PROYECTOS].index("08_DOCUMENTACION_PRESENTACIONES_Y_VIDEOS/02_Presentacion_Practica_INI_2026")], "conv", "ENTREGABLE/Presentación práctica INI 2026 - Julián, Saúl y Kelly.pptx")}">presentación de la práctica</a>.</p></div></div>')
     h.append('<p style="margin-top:8mm;font-size:8pt;color:#5d6b7a">Proyectos de Julián Fumarola, Saúl Barría y Kelly Reyes, practicantes de la '
-             'División de Ingeniería de la Autoridad del Canal de Panamá, 2026. Catálogo del 14 de diciembre de 2026.</p></section>')
+             'División de Ingeniería de la Autoridad del Canal de Panamá, 2026. Catálogo del 17 de diciembre de 2026.</p></section>')
     h.append('</body></html>')
 
     ruta_html = os.path.join(AQUI, NOMBRE + ".html")

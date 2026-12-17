@@ -8,6 +8,10 @@ columna **O, «Código de edificio para planos»**, con el valor **2077** en tod
 Columnas: Name, Doc_Number, Title, SubTitle, Doc_Date, Rev_No, Rev_Date, Sheet_No, Location, Building_No, Designer,
 Ubicación, Item Type, Path y Código de edificio para planos.
 
+![Vista previa](DOCUMENTACION/vista_previa_lista_SMPE.png)
+
+*Vista previa: últimas filas de la lista SMPE con la columna nueva «Código de edificio para planos». Se ocultaron las columnas de diseñador y ruta.*
+
 ## Autores y fechas
 - Exportación de la lista: el usuario la entregó ya exportada. Por el nombre del archivo, «query (5)Saul_.xlsx»,
   sería de Saúl Barria, pero no está confirmado.

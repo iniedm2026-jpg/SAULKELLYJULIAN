@@ -1,0 +1,311 @@
+<!--meta {"n": 22, "id": "form-cure", "titulo": "Form Cure", "resumen": "Por qué poscurar, cómo actúan la luz de 405 nm y el calor, generaciones del Form Cure y su compatibilidad con la Form 3+, instalación y alimentación eléctrica, procedimiento de poscurado, parámetros oficiales por material, versión y equipo (Grey Resin y Flame Retardant Resin), problemas frecuentes y mantenimiento.", "nivel": "Operador", "icon": "sun"} -->
+
+<section class="sec" id="s22-1">
+  <h2>22.1 Qué es el Form Cure y por qué poscurar</h2>
+  <p>La Form 3+ cura la resina con un láser de 405 nm hasta un estado intermedio que Formlabs llama <strong>estado verde</strong>: la pieza ya es sólida, pero parte de los enlaces del polímero no han reaccionado. El poscurado completa esa reacción con luz adicional de 405 nm y calor, y mejora la resistencia, la rigidez y la resistencia a la temperatura. La superficie queda además más dura y menos pegajosa.</p>
+  <p>El Form Cure es la cámara de poscurado de Formlabs: combina leds de 405 nm, un calentador y una plataforma giratoria para exponer la pieza de forma uniforme. Cada resina tiene sus ajustes de tiempo y temperatura, que Formlabs obtiene ensayando probetas de tracción según normas ASTM y midiendo cómo cambia el módulo de tracción.</p>
+  <ul>
+    <li><strong>Contracción:</strong> el poscurado produce una ligera contracción; los ajustes de impresión de cada material ya la tienen en cuenta.</li>
+    <li><strong>¿Es obligatorio?</strong> Formlabs indica que el poscurado es opcional para las resinas estándar, como Grey Resin, y necesario para que muchos otros materiales alcancen sus propiedades. Flame Retardant Resin <strong>requiere</strong> poscurado.</li>
+    <li><strong>Otros equipos:</strong> los sistemas de poscurado alternativos dan propiedades distintas y pueden exigir experimentación. Este manual solo usa los ajustes oficiales del Form Cure y del Form Cure L.</li>
+  </ul>
+  <div class="table-wrap"><table class="t">
+    <caption>Efecto del poscurado en Flame Retardant Resin (valores de la ficha técnica)</caption>
+    <thead><tr><th>Propiedad</th><th>Sin poscurar</th><th>60 min a 70 °C</th><th>120 min a 80 °C</th></tr></thead>
+    <tbody>
+      <tr><td>Resistencia a la rotura por tracción</td><td>24 MPa</td><td>38 MPa</td><td>41 MPa</td></tr>
+      <tr><td>Módulo de tracción</td><td>1.8 GPa</td><td>2.9 GPa</td><td>3.1 GPa</td></tr>
+      <tr><td>Alargamiento de rotura</td><td>20 %</td><td>9.4 %</td><td>7.1 %</td></tr>
+      <tr><td>Temperatura de flexión bajo carga a 0.45 MPa</td><td>55 °C</td><td>94 °C</td><td>111 °C</td></tr>
+      <tr><td>Temperatura de flexión bajo carga a 1.8 MPa</td><td>45 °C</td><td>71 °C</td><td>83 °C</td></tr>
+    </tbody>
+  </table></div>
+  <p>La tabla muestra por qué el ajuste importa: el ciclo de 80 °C y 120 min aumenta la rigidez y la temperatura de flexión, pero reduce el alargamiento de rotura. Las propiedades de Grey Resin están en la <a href="#s13-3">sección 13.3</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Introduction-to-Post-Curing-Prints/">Formlabs — Introduction to post-curing prints</a>; <a href="https://formlabs.com/products/form-cure/">Formlabs — Form Cure V2</a>; <a href="https://formlabs.com/support/SLA-basic-finishing/">Formlabs — SLA basic finishing steps</a>; <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">Formlabs — Flame Retardant Resin, ficha técnica (ES)</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s22-2">
+  <h2>22.2 Luz, temperatura y plataforma giratoria</h2>
+  <div class="grid c3">
+    <div class="card"><h4>Luz de 405 nm</h4><p>Las resinas de Formlabs curan con luz de 405 nm, la misma longitud de onda del láser de la impresora. Los leds del Form Cure iluminan la cámara desde varias direcciones, incluida la parte inferior de la plataforma giratoria. La luz sola solo cura la superficie.</p></div>
+    <div class="card"><h4>Calor</h4><p>El calor penetra en la pieza y permite alcanzar las propiedades óptimas. Cada ciclo empieza con un <strong>precalentamiento</strong>: los leds de 405 nm no se encienden ni corre el temporizador hasta que la cámara alcanza la temperatura objetivo. Una temperatura mayor acelera el poscurado, pero puede deformar algunas piezas.</p></div>
+    <div class="card"><h4>Plataforma giratoria</h4><p>Gira durante el ciclo para exponer todas las caras a la misma cantidad de luz y calor. Debe tener espacio libre para girar y estar limpia: la resina curada sobre ella bloquea la luz.</p></div>
+  </div>
+  <ul>
+    <li><strong>Superficies reflectantes y difusores:</strong> las paredes internas tienen un recubrimiento que refleja la luz, y los leds están cubiertos por difusores esmerilados que la reparten. Deben estar limpios para que el curado sea uniforme.</li>
+    <li><strong>Luces secundarias blancas:</strong> iluminan la plataforma con la puerta o la cubierta abierta y durante el calentamiento.</li>
+    <li><strong>Interbloqueo:</strong> al abrir la puerta (2.ª gen.) o la cubierta (1.ª gen.), el equipo pausa el calor y apaga los leds de curado. No intente anularlo.</li>
+    <li><strong>Sin ventilación interna:</strong> el Form Cure no expulsa aire; el solvente que se evapora de una pieza húmeda se condensa dentro (<a href="#s21-6">sección 21.6</a>).</li>
+  </ul>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Best-practices-for-post-curing-prints/">Formlabs — Best practices for post-curing prints</a>; <a href="https://formlabs.com/support/Using-the-Form-Cure-2nd-Generation/">Formlabs — Using the Form Cure V2</a>; <a href="https://formlabs.com/support/Cleaning-and-Maintaining-Form-Cure/">Formlabs — Cleaning and maintaining the Form Cure</a>; <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">Formlabs — 3D printing post-processing FAQs</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Formlabs — Manual de Form Cure (2.ª gen., ES)</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s22-3">
+  <h2>22.3 Generaciones y compatibilidad con la Form 3+</h2>
+  <p>Formlabs declara compatibles con la Form 3 y la Form 3+ las dos generaciones del Form Cure y las dos del Form Cure L. Los ajustes de curado <strong>cambian de una generación a otra</strong>: un tiempo válido en la 1.ª generación no sirve en la 2.ª.</p>
+  <div class="callout verificar" data-t="Equipo del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> qué generación de Form Cure tiene el laboratorio y su variante de tensión. Identifíquela así: la 1.ª generación tiene una <strong>cubierta</strong> que se levanta en vertical y una fuente de alimentación externa; la 2.ª generación tiene una <strong>puerta</strong> de doble pared que se abre hacia la izquierda, plataforma giratoria de vidrio, cable de alimentación directo e interruptor trasero. Registre generación, número de serie y firmware en el inventario.</p>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="lab-pos-form-cure-lab"></figure>
+    <figure class="fig" data-img="lab-pos-form-cure-serie"></figure>
+  </div>
+  <div class="table-wrap"><table class="t">
+    <caption>Especificaciones del Form Cure y del Form Cure L</caption>
+    <thead><tr><th>Característica</th><th>Form Cure (1.ª gen.)</th><th>Form Cure (2.ª gen.)</th><th>Form Cure L (1.ª gen.)</th><th>Form Cure L (2.ª gen.)</th></tr></thead>
+    <tbody>
+      <tr><td>Dimensiones</td><td>26.2 × 26.2 × 34.0 cm; 64 cm de alto con la cubierta abierta</td><td>33.7 × 35.6 × 40.4 cm</td><td>69.0 × 54.0 × 44.5 cm</td><td>50.7 × 54.3 × 54.5 cm</td></tr>
+      <tr><td>Peso</td><td>5.6 kg</td><td>12.1 kg</td><td>24 kg</td><td>40.0 kg</td></tr>
+      <tr><td>Plataforma giratoria</td><td>19.3 cm, metálica</td><td>23.5 cm, de vidrio</td><td>39.5 cm</td><td>40.4 cm</td></tr>
+      <tr><td>Altura máxima de pieza</td><td>18.5 cm</td><td>24.5 cm (pieza máx. 20.0 × 12.5 × 24.5 cm)</td><td>32 cm</td><td>36.5 cm</td></tr>
+      <tr><td>Temperatura máxima</td><td>80 °C</td><td>100 °C</td><td>80 °C</td><td>100 °C</td></tr>
+      <tr><td>Calefacción</td><td>1 calentador de 100 W</td><td>2 calentadores de 450 W</td><td>Sin dato en la ficha consultada</td><td>Sin dato en la ficha consultada</td></tr>
+      <tr><td>Leds</td><td>13 leds de 405 nm; 39 W eléctricos, 9.1 W radiantes</td><td>48 leds de 405 nm; 150 W eléctricos, 50 W radiantes</td><td>45 leds de 375 y 405 nm; 70 W</td><td>96 leds de 405 nm; 350 W</td></tr>
+      <tr><td>Alimentación</td><td>100–240 V, 6.0 A, 50/60 Hz, 144 W; fuente externa de 24 V, 6 A</td><td>100–120 V, 15 A o 220–240 V, 8 A (50–60 Hz), según la variante</td><td>100–120 V, 15 A o 220–240 V, 8 A</td><td>100–125 V, 15 A o 220–240 V, 8 A</td></tr>
+      <tr><td>Ruido</td><td>No supera 70 dBA</td><td>No supera 55 dBA</td><td>Sin dato en la ficha consultada</td><td>Sin dato en la ficha consultada</td></tr>
+    </tbody>
+  </table></div>
+  <p>El Form Cure L es un equipo de gran formato pensado para impresoras grandes; con la Form 3+ solo tiene sentido si el laboratorio ya dispone de él. Sus ajustes de curado figuran en la tabla de la <a href="#s22-7">sección 22.7</a>.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/products/form-cure/">Formlabs — Form Cure V2</a> (tabla comparativa de generaciones); <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Formlabs — Manual de Form Cure (1.ª gen., ES)</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Formlabs — Manual de Form Cure (2.ª gen., ES)</a>; <a href="https://formlabs.com/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/">Formlabs — Receiving and setting up the Form Cure V2</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s22-4">
+  <h2>22.4 Componentes y controles</h2>
+  <div class="grid c2">
+    <div class="card"><h4>Form Cure (1.ª gen.)</h4><p>Cubierta de doble pared con superficies internas reflectantes, calentador de 100 W (hasta 80 °C), 13 leds de 405 nm, plataforma giratoria, pantalla, perilla y fuente de alimentación externa de 24 V y 6 A.</p></div>
+    <div class="card"><h4>Form Cure (2.ª gen.)</h4><p>Puerta de doble pared con ventana naranja que bloquea la luz de curado, dos calentadores de 450 W (hasta 100 °C), tres conjuntos con 48 leds de 405 nm, plataforma giratoria de vidrio, pantalla, perilla (botón temporizador) y cable de alimentación.</p></div>
+  </div>
+  <div class="fig-row">
+    <figure class="fig" data-img="pos-form-cure-1gen-componentes"></figure>
+    <figure class="fig" data-img="pos-form-cure-2gen-componentes"></figure>
+  </div>
+  <p>Las dos generaciones se manejan con la perilla: gírela para recorrer el menú y púlsela para elegir.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Opciones del menú (en inglés en la pantalla)</caption>
+    <thead><tr><th>Función</th><th>Form Cure (1.ª gen.)</th><th>Form Cure (2.ª gen.)</th></tr></thead>
+    <tbody>
+      <tr><td>Iniciar</td><td><span class="ui">Start</span> (Iniciar): activa el calentador; los leds de 405 nm curan al alcanzar la temperatura</td><td><span class="ui">Start</span> (Iniciar), con el mismo comportamiento</td></tr>
+      <tr><td>Material</td><td><span class="ui">Material</span>: al elegir un material, el tiempo y la temperatura toman sus valores recomendados (perfiles disponibles desde el firmware 1.2.0)</td><td>Tipo y versión de material con sus ajustes recomendados</td></tr>
+      <tr><td>Ajuste manual</td><td><span class="ui">Time</span> (Tiempo) y <span class="ui">Temperature</span> (Temperatura); al cambiarlos, el material pasa a <span class="ui">Custom</span> (Personalizado)</td><td><span class="ui">Time</span> y <span class="ui">Temperature</span></td></tr>
+      <tr><td>Ciclo corto</td><td>—</td><td><span class="ui">1 Min Cure</span> (Curado de 1 minuto)</td></tr>
+      <tr><td>Durante el ciclo</td><td>Abrir la cubierta pausa el calor y los leds</td><td><span class="ui">Pause</span> (Pausa), <span class="ui">Edit Time</span> (Editar tiempo), <span class="ui">Abort</span> (Cancelar); abrir la puerta pausa el ciclo</td></tr>
+      <tr><td>Horas de uso</td><td>Mantenga pulsada la perilla hasta ver <span class="ui">Total LED Time</span> (Tiempo total de leds)</td><td><span class="ui">Settings</span> &gt; <span class="ui">System</span> &gt; <span class="ui">Statistics</span> (Ajustes &gt; Sistema &gt; Estadísticas): ciclos totales, ciclos de calor y horas de leds</td></tr>
+    </tbody>
+  </table></div>
+  <div class="fig-row">
+    <figure class="fig" data-img="pos-form-cure-1gen-controles"></figure>
+    <figure class="fig" data-img="pos-form-cure-2gen"></figure>
+  </div>
+  <div class="callout notice" data-t="Ajustes alternativos en la 1.ª generación">
+    <p>Formlabs publica varios ajustes para algunas resinas (por ejemplo, «Recomendado» y «Curado completo» para Grey Resin, o «Mejor tenacidad» y «Mejor HDT» para Flame Retardant Resin). Para usar un ajuste distinto del perfil predefinido, introduzca el tiempo y la temperatura a mano. El contador <span class="ui">Total LED Time</span> se añadió con el firmware publicado junto con PreForm 3.6.0; los equipos anteriores pueden mostrar «Unknown» (Desconocido).</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Using-Form-Cure/">Formlabs — Using the Form Cure V1</a>; <a href="https://formlabs.com/support/Using-the-Form-Cure-2nd-Generation/">Formlabs — Using the Form Cure V2</a>; <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Formlabs — Form Cure V1 time and temperature settings</a>; <a href="https://formlabs.com/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/">Formlabs — Receiving and setting up the Form Cure V2</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s22-5">
+  <h2>22.5 Instalación y alimentación eléctrica</h2>
+  <h3>Ubicación</h3>
+  <ul>
+    <li>Superficie limpia, nivelada y estable, en interior y en un lugar seco, con temperatura de 18–28 °C. La 2.ª generación indica además altitud máxima de 2000 m y humedad relativa inferior al 65 %.</li>
+    <li>Espacio libre: 1.ª gen., 38.9 × 41.9 × 64 cm (la cubierta necesita 30 cm libres encima para abrirse); 2.ª gen., 38.1 × 66.0 × 45.0 cm, que incluye el giro de la puerta hacia la izquierda. Reserve sitio adicional para la impresora, el Finish Kit y el Form Wash.</li>
+    <li>Ventilación: el manual de la 2.ª gen. no fija requisitos específicos para el equipo, pero tiene una salida de refrigeración trasera: no lo coloque en un armario ni en un estante cerrado sin ventilación posterior. Ambos manuales piden una sala bien ventilada.</li>
+    <li>Lejos de paredes, cortinas y materiales inflamables: como todo aparato con calefactor, puede provocar un incendio si permanece en contacto con ellos. Manténgalo también alejado del almacenamiento de IPA (<a href="#s4-7">sección 4.7</a>).</li>
+    <li>Interruptor y cable de alimentación accesibles en todo momento.</li>
+  </ul>
+
+  <h3>Alimentación eléctrica</h3>
+  <div class="table-wrap"><table class="t">
+    <caption>Requisitos eléctricos publicados</caption>
+    <thead><tr><th>Equipo</th><th>Entrada</th><th>Requisito de toma</th><th>Cómo se apaga</th></tr></thead>
+    <tbody>
+      <tr><td>Form Cure (1.ª gen.)</td><td>100–240 V, 6.0 A, 50/60 Hz, 144 W, mediante fuente externa de 24 V y 6 A</td><td>Las fuentes consultadas no exigen una toma dedicada; la toma debe ser de fácil acceso</td><td>Desconectando el cable de la toma o de la fuente de alimentación</td></tr>
+      <tr><td>Form Cure (2.ª gen.)</td><td>Variante 100–120 V: 15 A. Variante 220–240 V: 8 A (50–60 Hz)</td><td><strong>Toma de corriente dedicada</strong> capaz de suministrar 12 A (circuitos de 100–120 V) o 6 A (circuitos de 220–240 V), con toma de tierra fiable</td><td>Interruptor trasero en OFF; para trasladarlo o guardarlo, además, desenchufar</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warning" data-t="Form Cure (2.ª gen.): toma dedicada">
+    <p>El manual de la Form Cure (2.ª gen.) exige una toma de corriente dedicada. Conéctelo directamente a ella: no use regletas, extensiones ni la misma toma que otros equipos, y no lo use con un cable o un enchufe dañados. Esta indicación confirma lo que dice la <a href="#s4-8">sección 4.8</a>.</p>
+  </div>
+  <div class="callout verificar" data-t="Instalación eléctrica del laboratorio">
+    <p><span class="tag verificar">Pendiente de confirmar</span> por el responsable de instalaciones eléctricas: tensión de la red del laboratorio, que la variante del Form Cure (placa de características) coincide con ella, que la toma asignada es dedicada y soporta la corriente indicada, y que la toma de tierra es fiable.</p>
+  </div>
+  <div class="callout acp" data-t="Form Cure (1.ª gen.)">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Aunque las fuentes consultadas no exigen toma dedicada para la 1.ª generación, conecte su fuente de alimentación directamente a una toma de pared, sin regletas ni extensiones.</p>
+  </div>
+
+  <div class="proc" id="proc-instalar-form-cure" data-t="Instalar el Form Cure">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Dejar el Form Cure listo para usar: plataforma giratoria colocada y equipo conectado a una toma adecuada.</dd>
+      <dt>Cuándo</dt><dd>Al recibir el equipo o tras trasladarlo.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-tec">Técnico capacitado</span></dd>
+      <dt>Herramientas</dt><dd>Ninguna especial; toma eléctrica verificada.</dd>
+      <dt>EPP</dt><dd>Gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Ubicación preparada según esta sección; instalación eléctrica confirmada.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Desembale</strong> el equipo sujetándolo por las asas laterales, retire todo el embalaje interior y guarde la caja y las espumas para la garantía. Inspeccione si hay daños o faltan piezas.</p></li>
+      <li><p><strong>Retire</strong> el plástico fino que envuelve el exterior (2.ª gen.).</p></li>
+      <li><p><strong>Abra</strong> la puerta (2.ª gen.) o levante la cubierta (1.ª gen.).</p><figure class="fig" data-img="pos-form-cure-1gen-cubierta"></figure></li>
+      <li><p><strong>Coloque</strong> la plataforma giratoria sobre el soporte de la rueda circular, en la base de la cámara.</p><figure class="fig" data-img="cat-fc2-turntable"></figure></li>
+      <li><p><strong>Conecte</strong> el cable de alimentación al Form Cure (en la 1.ª gen., a través de la fuente externa) y a la toma de corriente. En la 2.ª gen., encienda con el interruptor trasero.</p></li>
+      <li><p><strong>Compruebe</strong> que la pantalla enciende y que, al abrir la puerta o la cubierta, se encienden las luces blancas secundarias.</p></li>
+    </ol>
+    <div class="verify"><p>La plataforma giratoria está asentada y gira libremente; la pantalla muestra el menú; las luces secundarias se encienden con la puerta o la cubierta abierta; el equipo no está en un recinto cerrado y su toma es la asignada.</p></div>
+    <div class="stop"><p>No conecte el equipo si el cable o el enchufe están dañados, si la toma no está confirmada o si falta la toma de tierra. No retire nunca el panel inferior ni modifique la unidad.</p></div>
+    <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.), apartados 3.1, 4.1, 4.3 y 5.1</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual de Form Cure (1.ª gen.), apartados 2.2 y 4.1</a>; <a href="https://formlabs.com/support/Form-Cure-Overview-and-Set-Up/">Formlabs — Receiving and setting up the Form Cure V1</a>; <a href="https://formlabs.com/support/Receiving-and-setting-up-the-Form-Cure-2nd-Generation/">Formlabs — Receiving and setting up the Form Cure V2</a> (consultados 2026-12-14).</p>
+  </div>
+  <h3>Firmware</h3>
+  <p>El Form Cure tiene un puerto USB para actualizar el firmware; los nuevos perfiles de material llegan con esas actualizaciones. Se instalan con la herramienta Form Wash/Cure Updater incluida con PreForm. La actualización tarda unos 20 segundos y la plataforma puede girar mientras tanto; no desconecte el USB ni la alimentación. Es tarea de <span class="tag nivel-tec">Técnico capacitado</span>.</p>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.), apartado 6.5.1</a>; <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Formlabs — Form Cure V1 time and temperature settings</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s22-6">
+  <h2>22.6 Procedimiento de poscurado</h2>
+  <div class="callout danger" data-t="Solo piezas lavadas y completamente secas">
+    <p>No introduzca en el Form Cure piezas con solvente sin evaporar, resina líquida o resina parcialmente curada. El IPA es inflamable y la cámara llega a 80 °C o 100 °C según la generación. Además, el solvente atrapado impide que la pieza gane resistencia y se condensa en las superficies internas del equipo.</p>
+  </div>
+  <ul class="checklist" id="cl-antes-poscurar" data-t="Antes de poscurar">
+    <li>Pieza lavada con el tiempo oficial y completamente seca (lista <a href="#cl-pieza-seca">La pieza está lista para el Form Cure</a>).</li>
+    <li>Material y versión confirmados en la etiqueta del cartucho.</li>
+    <li>Generación del Form Cure identificada y ajuste tomado de la tabla de la <a href="#s22-7">sección 22.7</a> para ese material, esa versión y ese equipo.</li>
+    <li>Plataforma giratoria limpia, sin resina curada encima ni debajo, y bien asentada.</li>
+    <li>Pieza dentro de la altura y el diámetro admitidos; soportes conservados si la pieza puede deformarse (<a href="#s22-8">sección 22.8</a>).</li>
+    <li>Guantes térmicos de silicona disponibles para retirar las piezas.</li>
+  </ul>
+
+  <div class="proc" id="proc-poscurar-form-cure" data-t="Poscurar piezas en el Form Cure">
+    <dl class="proc-meta">
+      <dt>Objetivo</dt><dd>Completar el curado de la pieza con el tiempo y la temperatura oficiales de su material y del equipo.</dd>
+      <dt>Cuándo</dt><dd>Después del lavado y del secado; antes de retirar los soportes en la mayoría de los casos.</dd>
+      <dt>Quién</dt><dd><span class="tag nivel-op">Operador</span></dd>
+      <dt>Herramientas</dt><dd>Form Cure instalado, bandeja limpia.</dd>
+      <dt>EPP</dt><dd>Guantes de nitrilo para cargar; guantes de silicona de protección térmica para retirar piezas de una cámara caliente; gafas de seguridad.</dd>
+      <dt>Preparación</dt><dd>Lista <a href="#cl-antes-poscurar">Antes de poscurar</a> completa.</dd>
+    </dl>
+    <ol class="steps">
+      <li><p><strong>Abra</strong> la puerta (2.ª gen.) o levante la cubierta con ambas manos (1.ª gen.).</p></li>
+      <li><p><strong>Distribuya</strong> las piezas sobre la plataforma giratoria, separadas y repartidas para que la luz y el calor lleguen a todas sus caras. Una pieza delgada y plana puede ir apoyada directamente sobre la plataforma.</p><figure class="fig" data-img="lab-pos-curado"></figure></li>
+      <li><p><strong>Cierre</strong> la puerta o la cubierta suavemente.</p></li>
+      <li><p><strong>Seleccione el ajuste.</strong> En la 2.ª gen., elija el tipo y la versión de material. En la 1.ª gen., elija <span class="ui">Material</span>; si necesita un ajuste alternativo (por ejemplo, «Curado completo»), introduzca a mano <span class="ui">Time</span> y <span class="ui">Temperature</span>.</p></li>
+      <li><p><strong>Compare</strong> el tiempo y la temperatura que muestra la pantalla con la tabla oficial. Si no coinciden, corríjalos antes de iniciar.</p></li>
+      <li><p><strong>Inicie</strong> con <span class="ui">Start</span>. Deje las piezas dentro durante el precalentamiento: la pantalla muestra el estado de precalentamiento con la temperatura actual y la objetivo. Si introduce la pieza cuando el precalentamiento ya terminó, puede agrietarse.</p></li>
+      <li><p><strong>Espere</strong> sin abrir: abrir la puerta o la cubierta pausa el ciclo. Si necesita detenerlo, use <span class="ui">Pause</span> o <span class="ui">Abort</span> (2.ª gen.).</p></li>
+      <li><p><strong>Retire</strong> las piezas cuando el equipo apague los leds y el calentador al final del ciclo. Las superficies internas, la plataforma y las piezas pueden estar calientes: use guantes térmicos o espere a que se enfríen.</p></li>
+      <li><p><strong>Inspeccione</strong> cada pieza: superficie seca y no pegajosa, color uniforme, sin grietas ni deformaciones. Continúe con la retirada de soportes (<a href="#proc-retirar-soportes">procedimiento del capítulo 23</a>).</p></li>
+      <li><p><strong>Cierre</strong> la puerta o la cubierta y retire cualquier resto de la plataforma giratoria.</p></li>
+    </ol>
+    <div class="verify"><p>El ciclo terminó sin interrupciones, el tiempo y la temperatura usados coinciden con la tabla oficial y las piezas salen secas al tacto, sin grietas ni deformaciones.</p></div>
+    <div class="stop"><p>Detenga el ciclo (desconecte si es necesario) si sale humo u olor a quemado, si un grupo de leds no enciende, si el equipo no alcanza la temperatura o si la plataforma no gira; consulte la <a href="#s22-9">sección 22.9</a>. Ante fuego, no use agua: desconecte el equipo, cierre la puerta si es posible (no la cierre si arde una pieza; cubra la unidad con una manta ignífuga) y use un extintor ABC; si el fuego no se controla, evacúe según el protocolo del laboratorio.</p></div>
+    <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Using-Form-Cure/">Formlabs — Using the Form Cure V1</a>; <a href="https://formlabs.com/support/Using-the-Form-Cure-2nd-Generation/">Formlabs — Using the Form Cure V2</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.), apartados 3.1, 3.5.2 y 5.2</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual de Form Cure (1.ª gen.), apartado 5.2</a> (consultados 2026-12-14).</p>
+  </div>
+  <div class="callout acp" data-t="Registro del poscurado">
+    <p><span class="tag acp">Recomendación del laboratorio</span> Anote en la hoja del trabajo el equipo, el ajuste, el tiempo y la temperatura usados. Si una pieza de Flame Retardant Resin debe cumplir la clasificación de inflamabilidad, deje constancia de que se siguió el proceso validado (<a href="#s22-7">sección 22.7</a>).</p>
+  </div>
+</section>
+
+<section class="sec" id="s22-7">
+  <h2>22.7 Parámetros de curado por material, versión y equipo</h2>
+  <p>Use solo los ajustes oficiales para la versión exacta del material (etiqueta del cartucho) y la generación de su equipo. Si la combinación no aparece en la tabla, no hay un ajuste confirmado: no copie el de otra resina ni el de otra generación. Para formulaciones anteriores de una resina, Formlabs indica usar el ajuste de la versión más cercana.</p>
+  <h3>Grey Resin</h3>
+  <div class="module-embed" data-mod="tabla-curado" data-material="Grey Resin"></div>
+  <ul>
+    <li><strong>Form Cure (1.ª gen.):</strong> «Recomendado», 30 min a 60 °C, logra propiedades cercanas al óptimo en menos tiempo; «Curado completo», 60 min a 60 °C, logra las óptimas y es el que Formlabs indica para aplicaciones funcionales.</li>
+    <li><strong>Form Cure (2.ª gen.):</strong> 10 min a 60 °C.</li>
+    <li>Grey Resin V5 es una formulación para otra generación de impresoras y no se usa en la Form 3+ (<a href="#s13-2">sección 13.2</a>). Procedimiento específico: <a href="#proc-grey-poscurar">poscurar Grey Resin</a>.</li>
+  </ul>
+  <h3>Flame Retardant Resin</h3>
+  <div class="module-embed" data-mod="tabla-curado" data-material="flame-retardant"></div>
+  <ul>
+    <li><strong>Form Cure (1.ª gen.):</strong> «Mejor tenacidad», 60 min a 70 °C; «Mejor HDT», 120 min a 80 °C, que mejora la resistencia a la fluencia y la temperatura de flexión bajo carga.</li>
+    <li><strong>Form Cure (2.ª gen.):</strong> 5 min de precalentamiento y 10 min de poscurado a 100 °C.</li>
+    <li>Poscure con soportes las piezas altas y delgadas o con voladizos grandes. Antes del poscurado, la superficie se raya con facilidad.</li>
+  </ul>
+  <div class="callout caution" data-t="Clasificación UL 94 de Flame Retardant Resin">
+    <p>Las muestras con las que se obtuvo la clasificación UL 94 se imprimieron en Form 3+/Form 3 a 50 µm, se lavaron en Form Wash (10 min en IPA ≥ 99 % o 15 min en TPM ≥ 99 % con enjuague rápido en agua) y se poscuraron <strong>a 70 °C durante 60 min en un Form Cure</strong>. La ficha técnica consultada (revisión de 2023) no documenta ensayos de inflamabilidad con el ajuste del Form Cure (2.ª gen.).</p>
+    <div class="callout oficial" data-t="Certificación UL vigente"><p>La certificación UL E530674 de Flame Retardant Resin V1 (última revisión: 12 de diciembre de 2025) indica como posprocesado «Form Cure, Form Cure v2, and Form Cure v2L default time and temperature for the material, Form Wash in IPA or TPM», para Form 3, Form 3+, Form 3B y Form 3B+ con capas de 0.05 y 0.10 mm. Por tanto, el ajuste predeterminado del material en el Form Cure (2.ª gen.) también está cubierto para la clasificación UL 94 (HB a 1.5 mm, V-1 a 2.5 mm y V-0 a 3.0 mm). Las propiedades mecánicas de la ficha técnica se midieron con los ciclos de 70 °C/60 min y 80 °C/120 min. Fuente: <a href="https://media.formlabs.com/m/5b45a683aa480817/original/-ENUS-UL-Certification-E530674-Plastics-for-Additive-Manufacturing.pdf">UL Solutions — Certificación E530674, Plastics for Additive Manufacturing (Formlabs)</a> (consultado 2026-12-14).</p></div>
+    <p><span class="tag verificar">Pendiente de confirmar</span> Para el ensayo FAR 25.853 la ficha técnica solo documenta el poscurado a 70 °C durante 60 min (en Form Cure L); si una pieza debe cumplir esa norma, reproduzca ese proceso y consulte a Formlabs.</p>
+  </div>
+  <h3>Tabla completa de parámetros de curado</h3>
+  <div class="module-embed" data-mod="tabla-curado"></div>
+  <p>Formlabs indica que el sobrecurado es aceptable salvo que se diga lo contrario para un material, y que las piezas gruesas y voluminosas necesitan más tiempo porque tardan más en alcanzar la temperatura. Para resinas de uso biocompatible, siga las instrucciones de uso de la resina.</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Form-Cure-Time-and-Temperature-Settings/">Formlabs — Form Cure V1 time and temperature settings</a>; <a href="https://formlabs.com/support/Form-Cure-2nd-Generation-time-and-temperature-settings/">Formlabs — Form Cure V2 time and temperature settings</a>; <a href="https://formlabs.com/support/Form-Cure-L-time-and-temperature-settings/">Formlabs — Form Cure L V1 time and temperature settings</a>; <a href="https://formlabs.com/support/Form-Cure-L-V2-time-and-temperature-settings/">Formlabs — Form Cure L V2 time and temperature settings</a>; <a href="https://formlabs.com/support/Using-Flame-Retardant-Resin/">Formlabs — Using Flame Retardant Resin</a>; <a href="https://media.formlabs.com/m/f2c7b38d49f6fba/original/-ES-Flame-Retardant-TDS.pdf">Formlabs — Flame Retardant Resin, ficha técnica (ES), notas 1 a 3</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s22-8">
+  <h2>22.8 Piezas grandes, gruesas, delgadas y con soportes</h2>
+  <div class="table-wrap"><table class="t">
+    <caption>Recomendaciones de Formlabs según la geometría</caption>
+    <thead><tr><th>Geometría</th><th>Riesgo</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>Soportes densos o gruesos</td><td>Tapan la luz en algunas caras</td><td>Retire solo los soportes necesarios para que la luz llegue a todas las superficies y deje los demás para evitar deformaciones</td></tr>
+      <tr><td>Piezas grandes o largas</td><td>No caben en la plataforma o se deforman sin soportes</td><td>Poscure la mayoría de las piezas antes de retirar los soportes; las piezas altas pueden necesitar una forma especial de apoyo. Respete el diámetro y la altura máxima del equipo</td></tr>
+      <tr><td>Piezas grandes o gruesas</td><td>El calor tarda en llegar al interior</td><td>Más tiempo o más temperatura; caliente la pieza con un secador de pelo o una pistola de calor antes del ciclo y dé tiempo extra para alcanzar la temperatura</td></tr>
+      <tr><td>Detalles delgados</td><td>Deformación si la pieza es muy fina, está mal soportada o recibe luz desigual</td><td>Diseñe los soportes en PreForm para sujetar esos detalles (<a href="#s16-6">sección 16.6</a>); una pieza plana y laminar puede ir apoyada directamente sobre la plataforma</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout caution" data-t="Pistola de calor">
+    <p>Si usa una pistola de calor o un secador para precalentar una pieza gruesa, la pieza debe estar completamente seca de solvente y la herramienta debe usarse lejos del IPA y del Form Wash.</p>
+  </div>
+  <p>La mejor forma de evitar deformaciones durante el poscurado, según Formlabs, es dejar la pieza con sus soportes. Los soportes pueden retirarse antes del poscurado, pero la pieza puede deformarse con la luz y el calor si pierde ese soporte estructural (<a href="#cap-23">capítulo 23</a>).</p>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Best-practices-for-post-curing-prints/">Formlabs — Best practices for post-curing prints</a>; <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">Formlabs — 3D printing post-processing FAQs</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.), apartado 5.3</a> (consultados 2026-12-14). La precaución con la pistola de calor es recomendación del laboratorio.</p>
+</section>
+
+<section class="sec" id="s22-9">
+  <h2>22.9 Problemas frecuentes</h2>
+  <p>Para los errores del equipo y el escalamiento, use la <a href="#s27-7">sección 27.7</a>; para reconocer defectos de curado en la pieza, la <a href="#s28-10">sección 28.10</a>.</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Síntomas, causas y acciones en el poscurado</caption>
+    <thead><tr><th>Síntoma</th><th>Causa probable</th><th>Acción</th><th>Nivel</th></tr></thead>
+    <tbody>
+      <tr><td>Pieza pegajosa después del poscurado</td><td>Pieza mal lavada (solvente saturado) o sin secar; ajuste incorrecto; leds o calentador averiados</td><td>Revise el lavado (<a href="#s21-7">sección 21.7</a>) y el ajuste; si un grupo de leds no enciende o el equipo no alcanza la temperatura, solicite reparación</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Curado insuficiente o propiedades bajas</td><td>Resina caducada; pieza no seca; plataforma giratoria sucia; ajuste de otra generación</td><td>Compruebe la vida útil de la resina, seque por completo, limpie la plataforma y use el ajuste del equipo</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Pieza deformada</td><td>Soportes retirados antes de tiempo; detalles delgados mal soportados; exposición desigual; temperatura alta para esa geometría</td><td>Poscure con soportes; revise la orientación y los soportes en PreForm; separe las piezas en la plataforma</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Pieza agrietada</td><td>Pieza introducida después del precalentamiento</td><td>Introduzca siempre la pieza antes de pulsar <span class="ui">Start</span></td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Pieza frágil</td><td>Ajuste orientado a rigidez y temperatura (por ejemplo, «Mejor HDT» en Flame Retardant Resin reduce el alargamiento de rotura)</td><td>Elija el ajuste según la función de la pieza (<a href="#s22-1">tabla de la sección 22.1</a>)</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Curado desigual entre caras</td><td>Superficies reflectantes o difusores sucios u obstruidos por depósitos; piezas amontonadas o tapadas por soportes densos</td><td>Limpie el interior (<a href="#proc-limpiar-form-cure">procedimiento</a>); reparta las piezas; retire solo los soportes que tapan la luz</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Cambio de color</td><td><span class="tag verificar">Pendiente de confirmar</span>: las fuentes consultadas no describen causas de cambio de color para Grey Resin ni para Flame Retardant Resin</td><td>No repita el ciclo a ciegas: documente el caso (<a href="#proc-documentar-defecto">procedimiento</a>) y consulte al soporte de Formlabs</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Marcas o restos curados en la pieza</td><td>Resina líquida o restos curados sobre la plataforma giratoria</td><td>Limpie la plataforma con IPA y deje evaporar antes del ciclo</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>No alcanza la temperatura</td><td>Temperatura ambiente fuera de 18–28 °C; ventilador de convección averiado; fallo de pantalla</td><td>Desconecte y vuelva a conectar; compruebe el ambiente; en la 2.ª gen., con una linterna a través de la puerta cerrada, verifique que el ventilador gira durante el calentamiento. Si persiste, contacte con Formlabs</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Los leds de 405 nm no encienden</td><td>El equipo aún no alcanzó la temperatura objetivo; fallo de alimentación</td><td>Espere al final del precalentamiento; reconecte; pruebe otra toma (en la 1.ª gen., compruebe la luz de la fuente externa)</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>Algunos leds se encienden al abrir la puerta (2.ª gen.)</td><td>Daño por agua o daño eléctrico en los módulos led</td><td>Deje la puerta abierta 12 h en un lugar ventilado, con un ventilador hacia la cámara; si persiste, la sustitución de módulos requiere autorización de Formlabs</td><td><span class="tag nivel-srv">Servicio especializado</span></td></tr>
+      <tr><td>La pantalla indica puerta o cubierta abierta estando cerrada</td><td>Imanes de bloqueo ausentes o desalineados</td><td>Mueva la puerta o la cubierta de lado a lado y alinéela con el cuerpo; en la 1.ª gen., compruebe los imanes del borde inferior de la cubierta</td><td><span class="tag nivel-op">Operador</span></td></tr>
+      <tr><td>La plataforma giratoria no gira</td><td>Obstrucción por resina curada o piezas; plataforma mal asentada; motor dañado</td><td>Retire obstrucciones, reoriente piezas grandes y asiente la plataforma; la sustitución del motor la autoriza Formlabs</td><td><span class="tag nivel-tec">Técnico capacitado</span></td></tr>
+      <tr><td>Pantalla bloqueada tras actualizar el firmware</td><td>Error de firmware</td><td>Reinicio completo: desenchufe, espere al menos 10 s y vuelva a conectar</td><td><span class="tag nivel-op">Operador</span></td></tr>
+    </tbody>
+  </table></div>
+  <p class="fuente">Fuentes: <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.), capítulo 7</a>; <a href="https://media.formlabs.com/m/4dc57d8d839ecb0b/original/-ES-Form-Cure-Manual.pdf">Manual de Form Cure (1.ª gen.), capítulo 7</a>; <a href="https://formlabs.com/support/3d-printing-post-processing-faqs/">Formlabs — 3D printing post-processing FAQs</a>; <a href="https://formlabs.com/support/Best-practices-for-post-curing-prints/">Formlabs — Best practices for post-curing prints</a> (consultados 2026-12-14). La asignación de niveles es recomendación del laboratorio.</p>
+</section>
+
+<section class="sec" id="s22-10">
+  <h2>22.10 Mantenimiento</h2>
+  <p>Los procedimientos de limpieza están en la <a href="#s25-14">sección 25.14</a> (<a href="#proc-limpiar-form-cure">limpiar el Form Cure</a>) y el calendario del laboratorio, en el <a href="#cap-26">capítulo 26</a>. Este es el resumen de lo que pide Formlabs:</p>
+  <div class="table-wrap"><table class="t">
+    <caption>Mantenimiento del Form Cure</caption>
+    <thead><tr><th>Cuándo</th><th>Tarea</th></tr></thead>
+    <tbody>
+      <tr><td>Antes de cada uso</td><td>Revisar el entorno de instalación, la plataforma giratoria y las piezas (lavadas y secas)</td></tr>
+      <tr><td>Entre usos</td><td>Levantar la plataforma giratoria y retirar restos de resina curada por encima y por debajo: impiden el giro y pueden averiar el motor. Limpiar con IPA y dejar evaporar antes del siguiente ciclo</td></tr>
+      <tr><td>Periódicamente</td><td>Inspeccionar y limpiar con IPA las superficies reflectantes internas y los difusores de luz; limpiar la puerta o la cubierta y la pantalla con paño de microfibra no abrasivo y agua jabonosa o limpiacristales</td></tr>
+      <tr><td>Si cae resina en la pantalla o la perilla</td><td>Limpiar de inmediato, documentar con fotos y contactar con Formlabs o con el distribuidor</td></tr>
+      <tr><td>Cuando Formlabs lo indique</td><td>Actualizar el firmware (<a href="#s22-5">sección 22.5</a>)</td></tr>
+      <tr><td>Registro</td><td>Anotar la fecha de cada mantenimiento intermitente y, si se requiere, las horas de uso (<span class="ui">Total LED Time</span> o <span class="ui">Statistics</span>)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warning" data-t="Antes de limpiar o intervenir">
+    <p>Desconecte siempre el Form Cure antes de limpiarlo. El manual de la 2.ª gen. advierte de riesgo de electrocución potencialmente mortal si se manipula o desmonta el equipo sin desconectar el cable y esperar al menos cinco minutos. Solo personas cualificadas hacen el mantenimiento; la apertura del equipo, la sustitución del motor, de los módulos led o de los calentadores requieren la autorización de Formlabs o de un proveedor de servicios certificado (<span class="tag nivel-srv">Servicio especializado</span>).</p>
+  </div>
+  <p class="fuente">Fuentes: <a href="https://formlabs.com/support/Cleaning-and-Maintaining-Form-Cure/">Formlabs — Cleaning and maintaining the Form Cure</a>; <a href="https://media.formlabs.com/m/4806a22fb34f0a48/original/-ES-Form-Cure-2nd-Generation-Manual.pdf">Manual de Form Cure (2.ª gen.), capítulos 6 y 7</a> (consultados 2026-12-14).</p>
+</section>
+
+<section class="sec" id="s22-11">
+  <h2>22.11 Datos pendientes y discrepancias entre fuentes</h2>
+  <ul>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Generación, variante de tensión, número de serie y firmware del Form Cure del laboratorio.</li>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Instalación eléctrica: toma dedicada, capacidad del circuito y toma de tierra (2.ª gen.).</li>
+    <li><span class="tag verificar">Pendiente de confirmar</span> Validez del ensayo FAR 25.853 de Flame Retardant Resin con el ajuste del Form Cure (2.ª gen.) (la UL 94 sí está cubierta, ver 22.7).</li>
+    <li><strong>Discrepancia:</strong> espacio mínimo del Form Cure (1.ª gen.): 26.2 × 26.2 × 64.0 cm en la tabla de especificaciones del manual, 36 × 36 × 64 cm en su apartado 4.1 y 38.9 × 41.9 × 64 cm en el artículo de instalación. Reserve el mayor.</li>
+    <li><strong>Discrepancia:</strong> dimensiones del Form Cure (2.ª gen.): 33.7 × 35.6 × 40.4 cm en el manual y en el artículo de instalación; 33.7 × 40.4 × 37.2 cm en la tabla de la ficha de producto.</li>
+    <li><strong>Discrepancia:</strong> el manual de la Form Cure (2.ª gen.) describe una pantalla con perilla (botón temporizador), pero su tabla de mantenimiento periódico habla de «pantalla táctil». Las fotos oficiales y los artículos de uso muestran pantalla y perilla.</li>
+    <li><strong>Discrepancia:</strong> alimentación de la 1.ª gen.: 100–240 V en el manual y 90–240 V en la ficha de producto.</li>
+  </ul>
+  <p class="fuente">Fuentes: las citadas en las secciones 22.1 a 22.10 (consultadas 2026-12-14).</p>
+</section>

@@ -59,6 +59,28 @@ REFS = J('references.json', [])
 P = {p['id']: p for p in FOTOS}
 CAP = {c['n']: c for c in CAPS}
 
+# Capítulo «hogar» de cada módulo: el PDF imprime el contenido completo solo allí; en los demás capítulos,
+# una remisión. Los módulos con filtro data-material siempre se imprimen (son tablas cortas).
+HOGAR_PREF = {'visor-componentes': 3, 'simulador-lfs': 1, 'selector-resinas': 12, 'matriz-materiales': 12, 'asistente-posprocesado': 21,
+              'tabla-lavado': 21, 'tabla-curado': 22, 'tabla-vida-tanques': 8, 'diagnostico': 30, 'codigos-error': 31,
+              'galeria-defectos': 28, 'tabla-mantenimiento': 26, 'calendario-mantenimiento': 26, 'registro-mantenimiento': 38,
+              'control-tanques': 35, 'control-cartuchos': 35, 'control-solventes': 35, 'catalogo-accesorios': 33,
+              'kit-laboratorio': 34, 'calculadora-costos': 36, 'biblioteca-videos': 39, 'glosario': 40, 'referencias': 41}
+
+
+def _hogares():
+    usos = {}
+    for c in sorted(CAPS, key=lambda x: x['n']):
+        for m in re.finditer(r'<div[^>]*class="module-embed"[^>]*>', c['html']):
+            tag = m.group(0)
+            mid = (re.search(r'data-mod="([^"]+)"', tag) or [None, None])[1]
+            if mid and 'data-material=' not in tag:
+                usos.setdefault(mid, []).append(c['n'])
+    return {mid: (HOGAR_PREF[mid] if HOGAR_PREF.get(mid) in ns else ns[0]) for mid, ns in usos.items()}
+
+
+HOGAR = _hogares()
+
 
 def fecha_larga(iso):
     try:
@@ -108,7 +130,9 @@ def mats_filtrados(f):
     if not f:
         return MATS
     fs = [norm(x) for x in f.split(',') if x.strip()]
-    return [m for m in MATS if any(x == norm(m.get('id')) or x in norm(m.get('nombre')) for x in fs)]
+    ids = {norm(m.get('id')) for m in MATS}
+    # id exacto si existe (así «grey» no incluye Grey Pro); si no, coincidencia dentro del nombre
+    return [m for m in MATS if any((x == norm(m.get('id'))) if x in ids else (x in norm(m.get('nombre'))) for x in fs)]
 
 
 def t_lavado(ms):
@@ -162,7 +186,7 @@ def t_tanques(f):
     v = TANQ.get('versiones', [])
     vida = TANQ.get('vida_por_material', [])
     if f:
-        fs = [norm(x) for x in f.split(',')]
+        fs = [norm(m.get('nombre')) for m in mats_filtrados(f)] or [norm(x) for x in f.split(',')]
         vida = [x for x in vida if any(y in norm(x.get('material')) for y in fs)]
     out = ''
     if v:
@@ -329,14 +353,22 @@ CALC = formulario(['Componente', 'Cálculo', 'Datos usados', 'Resultado (USD / B
         ('Mano de obra', 'Horas del operador × costo por hora'), ('Otros consumibles', 'Importe directo'), ('Total del trabajo', 'Suma de los componentes'), ('Costo por pieza', 'Total ÷ número de piezas')]) + '</tbody>')
 
 
-def modulo(mid, material=None):
-    tit = {'visor-componentes': 'Mapa de componentes', 'simulador-lfs': 'Simulador LFS (simulación educativa)', 'selector-resinas': 'Selector de resinas',
+TITULOS = {'visor-componentes': 'Mapa de componentes', 'simulador-lfs': 'Simulador LFS (simulación educativa)', 'selector-resinas': 'Selector de resinas',
            'asistente-posprocesado': 'Lavado y curado por material', 'matriz-materiales': 'Matriz de materiales', 'diagnostico': 'Diagnóstico guiado',
            'codigos-error': 'Códigos de error y mensajes', 'galeria-defectos': 'Biblioteca de defectos', 'calendario-mantenimiento': 'Hoja de control del calendario de mantenimiento',
            'registro-mantenimiento': 'Formato de registro de mantenimiento', 'control-tanques': 'Formato de control de tanques', 'control-cartuchos': 'Formato de control de cartuchos',
            'control-solventes': 'Formato de control de solvente', 'catalogo-accesorios': 'Catálogo de accesorios', 'kit-laboratorio': 'Lista de inventario del kit',
            'calculadora-costos': 'Hoja de cálculo de costos', 'biblioteca-videos': 'Biblioteca de vídeos', 'glosario': 'Glosario', 'referencias': 'Referencias',
-           'tabla-lavado': 'Parámetros de lavado', 'tabla-curado': 'Parámetros de curado', 'tabla-vida-tanques': 'Versiones y vida útil de los tanques', 'tabla-mantenimiento': 'Programa de mantenimiento'}.get(mid, mid)
+           'tabla-lavado': 'Parámetros de lavado', 'tabla-curado': 'Parámetros de curado', 'tabla-vida-tanques': 'Versiones y vida útil de los tanques', 'tabla-mantenimiento': 'Programa de mantenimiento'}
+
+
+def modulo(mid, material=None, cap_n=None):
+    hogar = HOGAR.get(mid)
+    if not material and cap_n is not None and hogar is not None and hogar != cap_n:
+        c = CAP.get(hogar, {})
+        return (f'<div class="modulo ref"><div class="mcab">{E(TITULOS.get(mid, mid))}<span>Interactivo en el manual HTML</span></div>'
+                f'<p>La versión impresa completa está en el <a href="#cap-{hogar}">capítulo {hogar}. {E(c.get("titulo", ""))}</a>.</p></div>')
+    tit = TITULOS.get(mid, mid)
     ms = mats_filtrados(material)
     cuerpo = {
         'visor-componentes': t_componentes, 'simulador-lfs': lambda: SIM, 'selector-resinas': lambda: t_materiales(ms), 'matriz-materiales': lambda: t_materiales(ms, False),
@@ -456,7 +488,7 @@ def transformar(c):
     # módulos
     for d in list(raiz.iter('div')):
         if 'module-embed' in clases(d):
-            reemplazar(d, modulo(d.get('data-mod'), d.get('data-material')))
+            reemplazar(d, modulo(d.get('data-mod'), d.get('data-material'), c['n']))
     # secciones: número separado
     for s in raiz.iter('section'):
         h2 = s.find('h2')
@@ -611,6 +643,43 @@ def paginas_destino(pdf):
     return res
 
 
+def comprimir_imagenes(d, umbral=150_000, calidad=85):
+    """Convierte a JPEG, en su mismo objeto, las imágenes grandes guardadas sin pérdida.
+    No toca el contenido de las páginas ni sus recursos (patrones, máscaras de transparencia)."""
+    antes = despues = n = 0
+    for x in range(1, d.xref_length()):
+        try:
+            if d.xref_get_key(x, 'Subtype')[1] != '/Image':
+                continue
+            filtro = d.xref_get_key(x, 'Filter')[1]
+            if 'DCT' in filtro or 'JPX' in filtro or d.xref_get_key(x, 'ImageMask')[1] == 'true':
+                continue
+            raw = d.xref_stream_raw(x)
+            if len(raw) < umbral:
+                continue
+            pix = fitz.Pixmap(d, x)
+            if pix.alpha:
+                pix = fitz.Pixmap(pix, 0)
+            if pix.colorspace is None:
+                continue
+            if pix.colorspace.n not in (1, 3):
+                pix = fitz.Pixmap(fitz.csRGB, pix)
+            jpg = pix.tobytes('jpg', jpg_quality=calidad)
+            if len(jpg) > len(raw) * 0.8:
+                continue
+            d.update_stream(x, jpg, new=False, compress=False)
+            d.xref_set_key(x, 'Filter', '/DCTDecode')
+            d.xref_set_key(x, 'DecodeParms', 'null')
+            d.xref_set_key(x, 'ColorSpace', '/DeviceGray' if pix.n == 1 else '/DeviceRGB')
+            d.xref_set_key(x, 'BitsPerComponent', '8')
+            antes += len(raw)
+            despues += len(jpg)
+            n += 1
+        except Exception as e:
+            print(f'  Aviso: imagen {x} sin recomprimir ({e})')
+    return n, antes, despues
+
+
 def main():
     try:
         sys.stdout.reconfigure(encoding='utf-8')
@@ -651,6 +720,13 @@ def main():
         d.set_pagemode('UseOutlines')
     except Exception:
         pass
+    # Recompresión de imágenes: reduce el PDF de ~95 MB a ~64 MB sin pérdida visible (unos 5 minutos).
+    # Use «py _herramientas/generar_pdf.py --sin-comprimir» para una prueba rápida.
+    # No use Document.rewrite_images: pierde los patrones del fondo de la portada.
+    if '--sin-comprimir' not in sys.argv:
+        print('Recomprimiendo imágenes del PDF (unos minutos)…', flush=True)
+        n, antes, despues = comprimir_imagenes(d)
+        print(f'  {n} imágenes: {antes / 1e6:.1f} MB → {despues / 1e6:.1f} MB')
     if PDF_FINAL.exists():
         PDF_FINAL.unlink()
     d.save(PDF_FINAL, garbage=3, deflate=True)

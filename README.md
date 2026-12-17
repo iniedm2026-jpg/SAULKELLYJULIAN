@@ -15,7 +15,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 ## Proyectos
 
 <!-- indice -->
-**44 proyectos** · 7.1 GB en la copia local completa.
+**47 proyectos** · 7.2 GB en la copia local completa.
 
 ### 01 · Power Platform y flujos
 
@@ -38,7 +38,8 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 | [05_Clasificacion_Planos_INI](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/05_Clasificacion_Planos_INI/README.md) | Proceso que identifica, dentro de la bóveda de planos electrónicos de la ACP (biblioteca **SMPE-Raster** del sitio de Ingeniería en SharePoint), los planos que pertenecen a la **División de Ingeniería (INI)**. Parte de una… | — | 22 MB |
 | [06_Analisis_Camara_Cocoli](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/06_Analisis_Camara_Cocoli/README.md) | Programa en Python que analiza una nube de puntos `.PTS` (escaneo láser o LiDAR) de una cámara de la esclusa de Cocolí y mide su geometría frente al ancho ideal de **55,000 m**: | — | 205 MB |
 | [07_OBS_Automation_Manager](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/07_OBS_Automation_Manager/README.md) | Aplicación de escritorio para Windows (Python + PyQt6) que controla **OBS Studio** por WebSocket para la televisión digital interna de la División de Ingeniería. Rota imágenes, videos y tableros en vivo (por ejemplo, de Power BI)… | — | 13 MB |
-| [08_Prototipos_Bitacora_y_SIA](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/08_Prototipos_Bitacora_y_SIA/README.md) | Dos propuestas de Kelly Reyes para mejorar las herramientas de seguimiento de la División de Ingeniería: un **prototipo funcional de la Bitácora INI** (un solo archivo HTML que se abre con doble clic y usa datos de demostración)… | — | 13 MB |
+| [08_Prototipos_Bitacora_y_SIA](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/08_Prototipos_Bitacora_y_SIA/README.md) | Propuesta de Kelly Reyes para mejorar la herramienta de seguimiento de trabajos de la División de Ingeniería: un **prototipo funcional de la Bitácora INI**, en un solo archivo HTML que se abre con doble clic y usa datos de… | — | 5 MB |
+| [09_Propuesta_SIGSI_SIA](PROYECTOS_PRACTICA_INI_2026/02_APLICACIONES_DE_ESCRITORIO_Y_WEB/09_Propuesta_SIGSI_SIA/README.md) | Propuesta de Kelly Reyes del **SIGSI** (Sistema Integrado de Gestión de Servicios de Ingeniería). Replantea la gestión que hoy se hace en el SIA. Es un PDF de 145 páginas. | — | 8 MB |
 
 ### 03 · Simuladores 3D y realidad virtual
 
@@ -56,7 +57,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 |---|---|:---:|---:|
 | [01_Manual_Modix_BigMeter_V4](PROYECTOS_PRACTICA_INI_2026/04_MANUALES_DE_IMPRESORAS_3D/01_Manual_Modix_BigMeter_V4/README.md) | Manual de operación y mantenimiento de la impresora 3D de gran formato **Modix BIG-Meter V4** del laboratorio (sistema IDEX con cabezales Griffin, Duet 2 WiFi + Duex 5, RepRapFirmware 3.5.3), hecho para la División de Ingeniería… | Sí | 114 MB |
 | [02_Manual_BambuLab_H2S](PROYECTOS_PRACTICA_INI_2026/04_MANUALES_DE_IMPRESORAS_3D/02_Manual_BambuLab_H2S/README.md) | Manual de uso, operación y mantenimiento de la impresora **Bambu Lab H2S** (una sola boquilla), hecho para la División de Ingeniería de la ACP. El proyecto se divide en fases; esta es la **Fase 1**, que contiene: | Sí | 66 MB |
-| [03_Manual_Formlabs_Form3Plus](PROYECTOS_PRACTICA_INI_2026/04_MANUALES_DE_IMPRESORAS_3D/03_Manual_Formlabs_Form3Plus/README.md) | Manual profesional de uso, mantenimiento y diagnóstico de la impresora de resina **Formlabs Form 3+** (SLA/LFS), con Form Wash, Form Cure y PreForm, para la División de Ingeniería de la ACP. Se entrega en dos formatos, **PDF y… | Sí | 162 MB |
+| [03_Manual_Formlabs_Form3Plus](PROYECTOS_PRACTICA_INI_2026/04_MANUALES_DE_IMPRESORAS_3D/03_Manual_Formlabs_Form3Plus/README.md) | Manual de operación, mantenimiento preventivo y correctivo, diagnóstico y posprocesado de la impresora de resina **Formlabs Form 3+** (SLA/LFS), con Form Wash, Form Cure y PreForm, para el laboratorio de impresión 3D de la… | Sí | 243 MB |
 | [04_Manual_Formlabs_Form4](PROYECTOS_PRACTICA_INI_2026/04_MANUALES_DE_IMPRESORAS_3D/04_Manual_Formlabs_Form4/README.md) | Paquete de documentación de operación y mantenimiento de la impresora de resina **Formlabs Form 4** (Low Force Display), con Form Wash, Form Cure y PreForm, para la División de Ingeniería de la ACP. Incluye: | Sí | 429 MB |
 | [05_Manual_UltiMaker_S5](PROYECTOS_PRACTICA_INI_2026/04_MANUALES_DE_IMPRESORAS_3D/05_Manual_UltiMaker_S5/README.md) | Manual de la impresora 3D **UltiMaker S5**. Tiene dos entregas. | Sí | 53 MB |
 | [06_Soporte_Modix_Gcode_y_macros](PROYECTOS_PRACTICA_INI_2026/04_MANUALES_DE_IMPRESORAS_3D/06_Soporte_Modix_Gcode_y_macros/README.md) | Dos casos de soporte técnico a la impresora **Modix BIG-Meter V4** del laboratorio. La impresora tiene RepRapFirmware, Duet 2 + Duex 5, IDEX con cabezales Griffin, cama de 1010 × 1010 mm y un pórtico que ocupa todo el ancho en X. | — | 7 MB |
@@ -79,7 +80,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 
 | Proyecto | Qué es | Manual | Tamaño |
 |---|---|:---:|---:|
-| [01_Dashboard_Asignaciones_RMCID](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/01_Dashboard_Asignaciones_RMCID/README.md) | Informe de Power BI de una sola página para seguir las asignaciones de trabajo de los ingenieros de INIE-DM. Lee dos listas de SharePoint del sitio `https://pancanal.sharepoint.com/sites/InventariodeEquipo`: - `Asig_RMCID`:… | — | 0 MB |
+| [01_Dashboard_Asignaciones_RMCID](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/01_Dashboard_Asignaciones_RMCID/README.md) | Informe de Power BI de una sola página para seguir las asignaciones de trabajo de los ingenieros de INIE-DM. Lee dos listas de SharePoint del sitio `https://pancanal.sharepoint.com/sites/InventariodeEquipo`: - `Asig_RMCID`:… | — | 1 MB |
 | [02_Dashboard_INI_Seguimiento_Proyectos](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/02_Dashboard_INI_Seguimiento_Proyectos/README.md) | Tablero de Power BI de la División de Ingeniería (INI) para seguir sus proyectos y solicitudes. Tiene 6 páginas: **GENERAL**, **EQUIPO**, **SEGUIMIENTO**, **PROYECTOS**, «Page 2» y «Page 1». Muestra: - las solicitudes SAA (SR)… | — | 52 MB |
 | [03_Dashboard_Horas_Hombre](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/03_Dashboard_Horas_Hombre/README.md) | Arreglo del tablero de Power BI **«INI - DASHBOARD - HORAS HOMBRE v7»**, que muestra la distribución de horas hombre de la División de Ingeniería. Tiene 5 páginas, según las capturas: 1. **Proyectos por macrocuenta**:… | — | 1 MB |
 | [04_Pagina_y_Calendario_INI_PY](PROYECTOS_PRACTICA_INI_2026/06_DASHBOARDS_POWER_BI/04_Pagina_y_Calendario_INI_PY/README.md) | Nueva página de SharePoint del **Equipo de Ingeniería de Proyectos (INI-PY)**, dentro del sitio de Ingeniería en SharePoint, y su **calendario de cumpleaños**: una lista de SharePoint con los cumpleaños del equipo y un informe de… | — | 3 MB |
@@ -91,6 +92,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 | [01_PocketNC_Router_WT32_ETH01](PROYECTOS_PRACTICA_INI_2026/07_REDES_Y_HARDWARE/01_PocketNC_Router_WT32_ETH01/README.md) | Firmware de Arduino para una placa **WT32-ETH01** (ESP32 + Ethernet LAN8720) que funciona como router WiFi ↔ Ethernet para la fresadora **Pocket NC** (Penta Machine, controlada por una BeagleBone Black). Así se entra a la… | — | 0 MB |
 | [02_Raspberry_Pi_Red_Corporativa_y_NAS](PROYECTOS_PRACTICA_INI_2026/07_REDES_Y_HARDWARE/02_Raspberry_Pi_Red_Corporativa_y_NAS/README.md) | Asistencia con Claude Code para poner en red un Raspberry Pi con Raspberry Pi OS / Debian dentro de la ACP. Cubrió cuatro temas: 1. Por qué no aparecía el **portal cautivo** de la Wi-Fi de invitados y cómo iniciar sesión. Quedó… | — | 0 MB |
 | [03_Red_IPTV_Multicast_INI](PROYECTOS_PRACTICA_INI_2026/07_REDES_Y_HARDWARE/03_Red_IPTV_Multicast_INI/README.md) | Documentación de la red de televisión digital interna de la División de Ingeniería: - **OBS Studio** prepara la señal (MPEG-TS / mpeg2video / MP2, por UDP); - **OBS Automation Manager** la controla por WebSocket (4455); - la… | Sí | 4 MB |
+| [04_LUMA_ESP32_Iluminacion_LED](PROYECTOS_PRACTICA_INI_2026/07_REDES_Y_HARDWARE/04_LUMA_ESP32_Iluminacion_LED/README.md) | Una ESP32 controla la luz de la pieza **«Boris Moreno»**, de la Colección 01: una escultura de 43 láminas con una tira de **150 LED WS2812B**. La placa crea su propia red Wi-Fi, **LUMA**, y desde ella sirve dos aplicaciones web… | — | 1 MB |
 
 ### 08 · Documentación, presentaciones y videos
 
@@ -100,6 +102,7 @@ limitaciones y las reglas de trabajo. Después abra el `README.md` del proyecto 
 | [02_Presentacion_Practica_INI_2026](PROYECTOS_PRACTICA_INI_2026/08_DOCUMENTACION_PRESENTACIONES_Y_VIDEOS/02_Presentacion_Practica_INI_2026/README.md) | Presentación no técnica de todo lo que hicieron los tres practicantes en la División de Ingeniería (INI) de la ACP: apps, tableros, modelos 3D, realidad virtual, apoyo al laboratorio de impresión 3D y actividades… | — | 43 MB |
 | [03_Boveda_de_Planos_Manual_y_Videos](PROYECTOS_PRACTICA_INI_2026/08_DOCUMENTACION_PRESENTACIONES_Y_VIDEOS/03_Boveda_de_Planos_Manual_y_Videos/README.md) | Material de presentación del proyecto **Bóveda de planos** de Saúl Barria. El proyecto tuvo dos partes: - Se ordenó el catálogo de la bóveda (255,852 planos) con el índice de series madre. 74,879 planos quedaron ligados a su… | Sí | 358 MB |
 | [04_Planos_en_Excel](PROYECTOS_PRACTICA_INI_2026/08_DOCUMENTACION_PRESENTACIONES_Y_VIDEOS/04_Planos_en_Excel/README.md) | Libro de Excel con la lista de planos de la biblioteca **SMPE** del sitio de SharePoint de Ingeniería (INI). Tiene 256,010 registros y es una tabla con consulta conectada a la lista de SharePoint. Por pedido del usuario se le… | — | 21 MB |
+| [05_Manual_Interactivo_OBS](PROYECTOS_PRACTICA_INI_2026/08_DOCUMENTACION_PRESENTACIONES_Y_VIDEOS/05_Manual_Interactivo_OBS/README.md) | Manual interactivo de Kelly Reyes para la **televisión digital INI**. Explica cómo configurar y operar el circuito de pantallas de la división: OBS Studio, OBS Automation Manager 2.2.3 y las cajillas IPTV. Va desde la solicitud… | — | 0 MB |
 <!-- /indice -->
 
 ## Qué no está en GitHub

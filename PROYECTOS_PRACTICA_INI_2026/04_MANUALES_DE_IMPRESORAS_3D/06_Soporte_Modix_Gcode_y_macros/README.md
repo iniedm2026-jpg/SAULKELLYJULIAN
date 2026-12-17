@@ -27,6 +27,10 @@ Dos casos de soporte técnico a la impresora **Modix BIG-Meter V4** del laborato
   - el G-code inicial para Cura.
   - **No se ha probado en la impresora.**
 
+![Vista previa](DOCUMENTACION/vista_previa_gcode_reanudacion.png)
+
+*Vista previa: trayectorias del G-code del cajón V8 de la Modix BIG-Meter. En azul, las capas ya impresas; en naranja, las que imprime el G-code de reanudación. Render hecho a partir del archivo.*
+
 ## Autores y fechas
 - Se hizo con Claude Code los días 03/12/2026 y 04/12/2026, en las sesiones `C--Users-FABLAB-Downloads` (`2a181d8f…` y `d2eeb44b…`).
 - En la «repartición de archivos» de la presentación, «Modix arreglar» figura a nombre de **Julián Fumarola**. No se confirmó en las sesiones.

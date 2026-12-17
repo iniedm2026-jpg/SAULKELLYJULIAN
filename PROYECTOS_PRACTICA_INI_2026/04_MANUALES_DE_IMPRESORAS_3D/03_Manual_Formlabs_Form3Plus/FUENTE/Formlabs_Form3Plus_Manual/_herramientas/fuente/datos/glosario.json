@@ -1,0 +1,962 @@
+[
+ {
+  "t": "Estereolitografía (SLA)",
+  "en": "Stereolithography (SLA)",
+  "def": "Familia de procesos de impresión 3D que endurece resina líquida con luz, capa por capa. En la SLA láser, un haz dirigido por espejos traza cada sección; en la SLA «invertida» de Formlabs la luz entra desde abajo, a través del fondo transparente del tanque.",
+  "cap": 1
+ },
+ {
+  "t": "Estereolitografía de baja fuerza (LFS)",
+  "en": "Low Force Stereolithography (LFS)",
+  "def": "Forma avanzada de estereolitografía que usa un tanque de fondo flexible y una iluminación lineal desde la LPU para reducir las fuerzas que sufre la pieza. Es la tecnología de la Form 3+ y permite soportes ligeros, buena calidad superficial y precisión.",
+  "cap": 1
+ },
+ {
+  "t": "MSLA (SLA con máscara LCD)",
+  "en": "Masked Stereolithography (MSLA)",
+  "def": "Tecnología de resina en la que unos LED iluminan a través de una pantalla LCD que actúa como máscara de la capa completa. No es la tecnología de la Form 3+; la Form 4 usa una variante avanzada, por eso sus procedimientos no se aplican a la Form 3+.",
+  "cap": 1
+ },
+ {
+  "t": "DLP (procesamiento digital de luz)",
+  "en": "Digital Light Processing (DLP)",
+  "def": "Tecnología de resina en la que un proyector con microespejos proyecta toda la capa a la vez; cada espejo equivale a un vóxel. No es la tecnología de la Form 3+.",
+  "cap": 1
+ },
+ {
+  "t": "FDM (modelado por deposición fundida)",
+  "en": "Fused Deposition Modeling (FDM)",
+  "def": "Impresión 3D por extrusión de plástico fundido a través de una boquilla, capa sobre capa. La Form 3+ no tiene boquilla, cama caliente ni ajuste de «Z-offset»: no le aplique rutinas, lubricantes ni consejos de impresoras FDM.",
+  "cap": 1
+ },
+ {
+  "t": "Generación Form 3",
+  "en": "Form 3 generation",
+  "def": "Nombre con que Formlabs agrupa la Form 3, la Form 3+, la Form 3B y la Form 3B+. Muchos artículos de soporte escritos para la Form 3 valen para toda la generación; la Form 3L y la Form 4 son otras familias.",
+  "cap": 1
+ },
+ {
+  "t": "Form 3+",
+  "en": "Form 3+",
+  "def": "Impresora 3D de resina de escritorio de Formlabs con tecnología LFS y volumen de impresión de 14.5 × 14.5 × 18.5 cm, anunciada en 2022 como versión mejorada de la Form 3. Es el único equipo de impresión que cubre este manual.",
+  "cap": 1
+ },
+ {
+  "t": "Resina",
+  "en": "Resin",
+  "def": "Material líquido fotosensible (fotopolímero) que la Form 3+ convierte en sólido con luz láser de 405 nm. Formlabs la suministra en cartuchos de 1 L, y cada resina y versión tiene sus propios ajustes de impresión, lavado y poscurado.",
+  "cap": 1
+ },
+ {
+  "t": "Fotopolímero",
+  "en": "Photopolymer",
+  "def": "Líquido formado por monómeros, oligómeros y un fotoiniciador que se endurece al recibir luz de la longitud de onda adecuada. Las resinas de Formlabs son fotopolímeros.",
+  "cap": 1
+ },
+ {
+  "t": "Fotopolimerización",
+  "en": "Photopolymerization",
+  "def": "Reacción química en la que la luz activa el fotoiniciador y enlaza los monómeros y oligómeros de la resina en una red sólida. Solo se endurece la zona que recibe luz; el resto sigue líquido.",
+  "cap": 1
+ },
+ {
+  "t": "Fotoiniciador",
+  "en": "Photoinitiator",
+  "def": "Componente de la resina que absorbe la luz y desencadena la fotopolimerización. Debe mencionarse, junto con los monómeros y oligómeros de metacrilato, al entregar residuos de resina o solvente usado al gestor de residuos.",
+  "cap": 1
+ },
+ {
+  "t": "Curado",
+  "en": "Curing",
+  "def": "Endurecimiento de la resina por acción de la luz. En la impresora, el láser cura cada capa lo suficiente para formar la pieza, pero el material no alcanza sus propiedades finales hasta el poscurado.",
+  "cap": 1
+ },
+ {
+  "t": "Capa",
+  "en": "Layer",
+  "def": "Sección horizontal delgada en que PreForm corta el modelo; la impresora cura una capa sobre otra hasta completar la pieza. En la Form 3+ la pieza crece boca abajo, colgada de la plataforma.",
+  "cap": 1
+ },
+ {
+  "t": "Fuerzas de despegue",
+  "en": "Peel forces",
+  "def": "Fuerzas que aparecen cuando la plataforma sube y la capa recién curada se separa del fondo del tanque. La película flexible de la tecnología LFS las reduce; con fuerzas altas hacen falta soportes más robustos.",
+  "cap": 1
+ },
+ {
+  "t": "Fuerzas de aplastamiento",
+  "en": "Squish forces",
+  "def": "Fuerzas que aparecen cuando la plataforma baja hacia el fondo del tanque para formar la capa siguiente. Junto con las fuerzas de despegue, condicionan los soportes y la deformación de la pieza.",
+  "cap": 1
+ },
+ {
+  "t": "Iluminación lineal",
+  "en": "Linear illumination",
+  "def": "Forma en que la Form 3+ expone cada capa: la LPU avanza en el eje X bajo el tanque mientras el galvanómetro posiciona el haz en el eje Y, y el haz llega siempre perpendicular al plano de impresión.",
+  "cap": 1
+ },
+ {
+  "t": "Galvanómetro",
+  "en": "Galvanometer",
+  "def": "Espejo móvil accionado eléctricamente que dirige el haz láser. En la LPU de la Form 3+ posiciona el haz en el eje Y mientras la unidad se desplaza en X.",
+  "cap": 1
+ },
+ {
+  "t": "Isotropía",
+  "en": "Isotropy",
+  "def": "Propiedad de un material que se comporta igual en todas las direcciones. Formlabs indica que las piezas SLA son muy isótropas porque forman una red polimérica continua, sin la debilidad entre capas típica del FDM.",
+  "cap": 1
+ },
+ {
+  "t": "Precisión dimensional",
+  "en": "Dimensional accuracy",
+  "def": "Grado en que las medidas de la pieza impresa coinciden con las del modelo. Depende de la impresora y también de la orientación, los soportes, el material, el lavado y el poscurado.",
+  "cap": 1
+ },
+ {
+  "t": "Resolución XY",
+  "en": "XY resolution",
+  "def": "Paso mínimo con que se mueve el láser en el plano horizontal: 25 µm en la Form 3+. No es lo mismo que el tamaño del punto láser.",
+  "cap": 2
+ },
+ {
+  "t": "Tamaño del punto láser",
+  "en": "Laser spot size",
+  "def": "Diámetro del punto focal del láser medido a media altura (FWHM): 85 µm en la Form 3+. Formlabs lo compara con la punta del pincel con que se dibuja cada capa.",
+  "cap": 2
+ },
+ {
+  "t": "Láser",
+  "en": "Laser",
+  "def": "Fuente de energía de curado de la Form 3+: un diodo violeta de 405 nm con una potencia máxima de 250 mW, alojado en la LPU. Su luz es dañina para los ojos si se mira directamente.",
+  "cap": 2
+ },
+ {
+  "t": "Producto láser de clase 1",
+  "en": "Class 1 laser product",
+  "def": "Clasificación de la Form 3+ según la norma EN 60825-1: la radiación accesible está dentro de los límites de la clase 1. La impresora apaga el láser al abrir la cubierta, y las carcasas solo se retiran con autorización de Formlabs o de un proveedor de servicio certificado.",
+  "cap": 4
+ },
+ {
+  "t": "Volumen de impresión",
+  "en": "Build volume",
+  "def": "Tamaño máximo de pieza que cabe en la impresora: 14.5 × 14.5 × 18.5 cm en la Form 3+. PreForm lo muestra como el espacio de trabajo de la impresora elegida.",
+  "cap": 2
+ },
+ {
+  "t": "Light Processing Unit (LPU)",
+  "en": "Light Processing Unit (LPU)",
+  "def": "Unidad de procesamiento de luz: conjunto intercambiable que contiene el láser y los espejos que controlan su trayectoria. Se fija en el lado derecho del bastidor de la LPU; el operador nunca la abre y su sustitución se coordina con el soporte.",
+  "cap": 3
+ },
+ {
+  "t": "Bastidor de la LPU",
+  "en": "LPU housing",
+  "def": "Alojamiento de aluminio del sistema óptico que se desplaza de izquierda a derecha a lo largo del husillo del eje X. Dentro de él se controlan la LPU, el soporte de rodillos y el mezclador.",
+  "cap": 3
+ },
+ {
+  "t": "Ventana óptica",
+  "en": "Optical window",
+  "def": "Placa de vidrio con recubrimiento antirreflejo, situada en el soporte de rodillos, que protege los espejos de la LPU del polvo y la contaminación. Una ventana sucia debilita la luz que llega a la resina y causa fallos de impresión.",
+  "cap": 25
+ },
+ {
+  "t": "Soporte de rodillos",
+  "en": "Roller holder",
+  "def": "Pieza montada sobre el bastidor de la LPU con barras metálicas segmentadas (rodillos) que se deslizan bajo la película del tanque y rodean la ventana óptica. Unos rodillos limpios protegen la película y la calidad de impresión.",
+  "cap": 3
+ },
+ {
+  "t": "Husillo (tornillo guía)",
+  "en": "Lead screw",
+  "def": "Varilla roscada que convierte el giro de un motor en movimiento lineal. El husillo del eje Z mueve verticalmente el carro de la plataforma y el del eje X desplaza el bastidor de la LPU.",
+  "cap": 25
+ },
+ {
+  "t": "Torre Z",
+  "en": "Z-tower",
+  "def": "Torre vertical de la parte posterior de la impresora. En su interior sube y baja el carro de la plataforma, y también aloja el cartucho, el calentador y el mecanismo que dispensa la resina al tanque.",
+  "cap": 3
+ },
+ {
+  "t": "Carro de la plataforma",
+  "en": "Build platform carriage",
+  "def": "Brazo metálico del eje Z sobre el que se desliza y se fija la plataforma de impresión.",
+  "cap": 3
+ },
+ {
+  "t": "Cierre de la plataforma",
+  "en": "Platform lock",
+  "def": "Palanca del carro que forma parte del mecanismo de bloqueo de la plataforma. La plataforma debe quedar bloqueada antes de imprimir.",
+  "cap": 10
+ },
+ {
+  "t": "Sensor de la plataforma",
+  "en": "Build platform sensor",
+  "def": "Interruptor de fin de carrera del eje Z que se activa al insertar la plataforma y permite a la impresora detectar que está instalada en su posición.",
+  "cap": 3
+ },
+ {
+  "t": "Placa de fin de carrera",
+  "en": "Limit switch board",
+  "def": "Placa conectada a dos sensores ópticos que detectan cuándo el carro de la plataforma llega a la parte superior de la torre y cuándo la plataforma está instalada.",
+  "cap": 3
+ },
+ {
+  "t": "Calentador",
+  "en": "Heater",
+  "def": "Sistema que calienta la resina con aire caliente impulsado desde la torre situada detrás del tanque; un sensor térmico en la toma de aire mide la temperatura. La impresora calienta la resina antes de imprimir.",
+  "cap": 3
+ },
+ {
+  "t": "Ventiladores",
+  "en": "Fans",
+  "def": "El ventilador calefactor lleva el aire del calentador hacia el tanque; los ventiladores de refrigeración extraen el aire caliente de los componentes electrónicos. No obstruya las rejillas de ventilación.",
+  "cap": 3
+ },
+ {
+  "t": "Cubierta",
+  "en": "Cover",
+  "def": "Tapa superior de color naranja (ámbar) que bloquea la exposición al láser e impide que la luz ambiente cure la resina. Ábrala solo cuando la pantalla indique que la impresión terminó.",
+  "cap": 3
+ },
+ {
+  "t": "Interbloqueo de la cubierta",
+  "en": "Interlock",
+  "def": "Mecanismo de seguridad formado por imanes en la cubierta y un sensor de bloqueo: al abrir la cubierta, la pantalla muestra «Cover is open» y el láser se desactiva. Nunca debe anularse.",
+  "cap": 3
+ },
+ {
+  "t": "Carcasas",
+  "en": "Shell",
+  "def": "Cubiertas externas (posterior, laterales, superior y frontal) que protegen los componentes internos. Solo se retiran con autorización de Formlabs o de un proveedor de servicio certificado.",
+  "cap": 3
+ },
+ {
+  "t": "Pantalla táctil",
+  "en": "Touchscreen",
+  "def": "Interfaz LCD capacitiva de la impresora que muestra la información de impresión, los ajustes y los mensajes de error, y desde la que se inician los trabajos. Sus menús están en inglés.",
+  "cap": 6
+ },
+ {
+  "t": "Placa base",
+  "en": "Motherboard",
+  "def": "Circuito principal a través del cual se comunican todos los sistemas de la impresora. Es un componente interno reservado al servicio especializado.",
+  "cap": 3
+ },
+ {
+  "t": "Fuente de alimentación",
+  "en": "Power supply",
+  "def": "Fuente interna que acepta 100–240 V de corriente alterna y la convierte en +24 V de corriente continua para la impresora. No se interviene: es un componente reservado al servicio especializado.",
+  "cap": 2
+ },
+ {
+  "t": "Pies niveladores",
+  "en": "Leveling feet",
+  "def": "Pies de goma roscados en cada esquina de la base de la impresora. Cuando la pantalla lo solicita, se suben o bajan con el disco de nivelación para dejar la impresora nivelada.",
+  "cap": 5
+ },
+ {
+  "t": "Nivelación de la impresora",
+  "en": "Printer leveling",
+  "def": "Comprobación y ajuste de la horizontalidad de la impresora con los pies niveladores, guiada desde la pantalla táctil. Una impresora inclinada muestra el mensaje «Printer Tilted».",
+  "cap": 5
+ },
+ {
+  "t": "Pasador de envío",
+  "en": "Shipping latch",
+  "def": "Pieza metálica que, con dos tornillos de palomilla, inmoviliza el bastidor de la LPU durante el transporte. Se retira en la instalación inicial y debe volver a colocarse antes de enviar o trasladar la impresora.",
+  "cap": 5
+ },
+ {
+  "t": "Sensor de fuerza",
+  "en": "Force sensor",
+  "def": "Sensor del eje Z que mide las fuerzas durante el despegue de las capas. Aparece mencionado en el mensaje de error «Force Sensor Timeout».",
+  "cap": 2
+ },
+ {
+  "t": "Sensores",
+  "en": "Sensors",
+  "def": "Dispositivos con los que la impresora vigila su estado: interbloqueo de la cubierta, sensor de la plataforma, placa de fin de carrera, LevelSense, sensor térmico, sensor de fuerza y contactos que leen los chips del tanque y del cartucho. El operador no los ajusta: los mantiene limpios y atiende sus mensajes.",
+  "cap": 2
+ },
+ {
+  "t": "Cartucho de resina",
+  "en": "Resin Cartridge",
+  "def": "Envase de 1 L que contiene la resina y la dispensa automáticamente al tanque. Agítelo antes de imprimir para mantener la resina bien mezclada y no lo perfore, rellene ni fuerce su válvula.",
+  "cap": 7
+ },
+ {
+  "t": "Tapa de ventilación",
+  "en": "Vent cap",
+  "def": "Tapón de la parte superior del cartucho que deja entrar aire para que la resina se dispense correctamente. Ábrala, presionándola, antes de imprimir y ciérrela al retirar el cartucho.",
+  "cap": 7
+ },
+ {
+  "t": "Válvula de mordida",
+  "en": "Bite valve",
+  "def": "Válvula flexible de goma en la parte inferior del cartucho que regula la salida de resina: se abre cuando el brazo dispensador la aprieta. Nunca la retire; solo se quita su cubierta protectora.",
+  "cap": 7
+ },
+ {
+  "t": "Brazo dispensador",
+  "en": "Cartridge dispense arm",
+  "def": "Gancho de plástico de la impresora que presiona la válvula de mordida para que la resina fluya del cartucho al tanque.",
+  "cap": 3
+ },
+ {
+  "t": "Dispensación automática",
+  "en": "Resin dispensing",
+  "def": "Llenado del tanque desde el cartucho que la impresora controla sola: el brazo dispensador abre la válvula y el sensor de nivel detiene el llenado cuando la cantidad es correcta, tanto al empezar como durante la impresión.",
+  "cap": 7
+ },
+ {
+  "t": "Chip de identificación",
+  "en": "ID chip",
+  "def": "Memoria EEPROM fijada a la falda del cartucho y al marco del tanque. La del cartucho guarda el tipo de resina; la del tanque, su identificación única y el material asignado. La impresora la lee mediante contactos de resorte.",
+  "cap": 7
+ },
+ {
+  "t": "EEPROM",
+  "en": "Electrically Erasable Programmable Read-Only Memory (EEPROM)",
+  "def": "Memoria de solo lectura programable y borrable eléctricamente. Es el tipo de chip que identifican el cartucho y el tanque de la Form 3+.",
+  "cap": 3
+ },
+ {
+  "t": "Contactos de detección",
+  "en": "Spring fingers",
+  "def": "Contactos eléctricos de resorte de la impresora que tocan el chip del cartucho (en el alojamiento del cartucho) y el del tanque (en la parte posterior del soporte del tanque) para detectar su presencia y leer el material.",
+  "cap": 3
+ },
+ {
+  "t": "Lote y vencimiento",
+  "en": "Lot number and expiration date",
+  "def": "Datos impresos en la etiqueta del cartucho que identifican su fabricación y la fecha límite de uso. Regístrelos en el inventario para la trazabilidad de las piezas y para retirar a tiempo la resina vencida.",
+  "cap": 7
+ },
+ {
+  "t": "Versión de la resina",
+  "en": "Resin version",
+  "def": "Código de formulación que figura en la etiqueta del cartucho y en PreForm (por ejemplo, Grey V4 o V4.1). Los ajustes de impresión, lavado y poscurado dependen de la versión; la Grey Resin V5 es exclusiva de la familia Form 4.",
+  "cap": 13
+ },
+ {
+  "t": "Tanque de resina",
+  "en": "Resin Tank",
+  "def": "Recipiente que recibe la resina del cartucho; el láser cura la resina sobre la plataforma a través de la película del fondo. Es un consumible con vida limitada que se limpia solo con materiales y procedimientos aprobados.",
+  "cap": 8
+ },
+ {
+  "t": "Resin Tank V2.1",
+  "en": "Form 3 Resin Tank V2.1",
+  "def": "Versión vigente del tanque de la generación Form 3 (RT-F3-02-01), predeterminada desde enero de 2021, compatible con todas las resinas de la Form 3+. Las versiones V1 y V2 encajan en la impresora, pero no admiten las mismas resinas.",
+  "cap": 8
+ },
+ {
+  "t": "Película del tanque",
+  "en": "Film",
+  "def": "Película resistente de doble capa que forma el fondo del tanque. Las piezas se imprimen en el espacio lleno de resina entre la película y la plataforma, por lo que debe estar limpia y sin daños.",
+  "cap": 8
+ },
+ {
+  "t": "Asas del tanque",
+  "en": "Tank handles",
+  "def": "Asas de plástico a cada lado del tanque para insertarlo, retirarlo y transportarlo. Evite tocar el fondo: las huellas pueden obstruir la trayectoria óptica.",
+  "cap": 8
+ },
+ {
+  "t": "Canaleta del tanque",
+  "en": "Tank spout",
+  "def": "Pico de la parte posterior del tanque, situado bajo el orificio dispensador del cartucho, que recibe la resina. También se usa para verter la resina al filtrarla o vaciar el tanque.",
+  "cap": 8
+ },
+ {
+  "t": "Estuche del tanque",
+  "en": "Tank case",
+  "def": "Contenedor con tapa para guardar el tanque cuando no está en uso; la tapa bloquea la luz. En los tanques recientes, la caja de envío cumple esta función.",
+  "cap": 8
+ },
+ {
+  "t": "Herramienta para el tanque",
+  "en": "Tank tool",
+  "def": "Espátula de plástico de dos partes, con bordes redondeados, que es la única herramienta indicada para inspeccionar y limpiar el interior de la película. Nunca use herramientas metálicas sobre la película.",
+  "cap": 8
+ },
+ {
+  "t": "Soporte del tanque",
+  "en": "Tank carrier",
+  "def": "Conjunto que sostiene el tanque y tensa la película: sus raíles laterales sujetan las paredes del tanque y tiran de ellas durante la impresión. Aloja el tensor de la película, LevelSense, los contactos del tanque, los enganches del tanque y los sensores de bloqueo, y lo cubre la carcasa superior.",
+  "cap": 3
+ },
+ {
+  "t": "Tensor de la película",
+  "en": "Film tensioner",
+  "def": "Motor que tira hacia fuera de las paredes laterales del tanque para que la película quede tensa durante la impresión.",
+  "cap": 3
+ },
+ {
+  "t": "Mezclador",
+  "en": "Mixer",
+  "def": "Pieza que acompaña a cada tanque, unida al soporte de rodillos por acoplamiento magnético. Hace circular la resina y despeja el área de impresión: sus rasquetas superior e inferior limpian la plataforma y la película.",
+  "cap": 9
+ },
+ {
+  "t": "Compartimento del mezclador",
+  "en": "Mixer case",
+  "def": "Hueco parcialmente cerrado del lado izquierdo del tanque donde reposa el mezclador cuando no se usa. Dentro está fijado el flotador.",
+  "cap": 9
+ },
+ {
+  "t": "Comprobación del mezclador",
+  "en": "Mixer Check",
+  "def": "Verificación que hace la impresora del movimiento del mezclador. Si este choca con resina curada en la película o en la plataforma, la impresión se pausa con el mensaje «Mixer Check Failure» y hay que inspeccionar y limpiar antes de reanudar.",
+  "cap": 9
+ },
+ {
+  "t": "Flotador",
+  "en": "Float",
+  "def": "Elemento articulado que flota sobre la resina en el compartimento del mezclador. Su contrapeso de aluminio pasa frente a la placa LevelSense para indicar la cantidad de resina en el tanque.",
+  "cap": 3
+ },
+ {
+  "t": "LevelSense (sensor de nivel)",
+  "en": "LevelSense board",
+  "def": "Placa del soporte del tanque con dos bobinas de inducción que detectan la altura del flotador para medir el nivel de resina y regular la dispensación.",
+  "cap": 3
+ },
+ {
+  "t": "Vida del tanque",
+  "en": "Tank lifetime",
+  "def": "Desgaste acumulado del tanque que la impresora registra en su chip (días con resina y horas impresas) y muestra como porcentaje de vida. Formlabs fija límites distintos según el material; un tanque que no supera la inspección se retira aunque el indicador muestre vida restante.",
+  "cap": 8
+ },
+ {
+  "t": "Cebado del tanque",
+  "en": "Priming",
+  "def": "Llenado manual opcional de un tanque nuevo antes de la primera impresión, que Formlabs recomienda sobre todo con resinas viscosas como la Flame Retardant Resin. Normalmente la impresora llena el tanque sola al comenzar.",
+  "cap": 8
+ },
+ {
+  "t": "Reprogramar el tanque",
+  "en": "Reprogram Tank",
+  "def": "Proceso guiado del menú Maintenance (Reprogram Tank) para asignar a otra resina un tanque vacío y bien limpio. Formlabs lo documenta para la generación Form 3, con restricciones para las resinas biocompatibles.",
+  "cap": 11
+ },
+ {
+  "t": "Filtrado de la resina",
+  "en": "Resin filtering",
+  "def": "Vertido de la resina del tanque a través de un filtro fino para retener los fragmentos curados después de una impresión fallida. La resina filtrada vuelve al tanque, nunca al cartucho.",
+  "cap": 8
+ },
+ {
+  "t": "Malla de limpieza",
+  "en": "Cleaning Mesh",
+  "def": "Capa que la impresora cura sobre el área de impresión para que los fragmentos curados sueltos queden atrapados y se retiren juntos con la herramienta para el tanque. Se imprime desde Settings › Maintenance › Cleaning Mesh.",
+  "cap": 8
+ },
+ {
+  "t": "Contaminación cruzada",
+  "en": "Cross-contamination",
+  "def": "Mezcla involuntaria de resinas o solventes distintos, por ejemplo al usar el mismo tanque, plataforma o herramienta con dos materiales. Se evita con tanques dedicados y etiquetados y con limpieza al cambiar de material.",
+  "cap": 11
+ },
+ {
+  "t": "Cambio de resina",
+  "en": "Switching resins",
+  "def": "Sustitución del material en la impresora. Formlabs indica cambiar siempre el tanque y el cartucho, y retirar el cartucho antes que el tanque para que no gotee resina de la válvula en la impresora.",
+  "cap": 11
+ },
+ {
+  "t": "Plataforma de impresión",
+  "en": "Build Platform",
+  "def": "Base de aluminio a la que se adhieren las piezas durante la impresión; se fija al carro del eje Z. Con el uso se raya, lo que ayuda a la adherencia.",
+  "cap": 10
+ },
+ {
+  "t": "Build Platform 2",
+  "en": "Build Platform 2",
+  "def": "Plataforma de liberación rápida (Quick Release Technology) de la generación Form 3, con una superficie de impresión flexible y magnética que se retira del cuerpo y se dobla para soltar las piezas sin herramientas.",
+  "cap": 10
+ },
+ {
+  "t": "Plataforma de acero inoxidable",
+  "en": "Stainless Steel Build Platform",
+  "def": "Plataforma de acero inoxidable resistente a la corrosión, compatible con la generación Form 3, destinada a las resinas que la exigen.",
+  "cap": 10
+ },
+ {
+  "t": "Finish Kit",
+  "en": "Finish Kit",
+  "def": "Juego de posprocesado que se entrega con la impresora: estación de enjuague con dos cubetas, soporte (jig) para la plataforma, bandeja de acabado y herramientas (espátula, herramienta para retirar piezas, alicates de corte y pinzas).",
+  "cap": 20
+ },
+ {
+  "t": "PreForm",
+  "en": "PreForm",
+  "def": "Software gratuito de Formlabs para preparar los trabajos: importar modelos, elegir impresora y material, orientar, generar soportes, distribuir las piezas y enviar el trabajo a la Form 3+.",
+  "cap": 15
+ },
+ {
+  "t": "Archivo FORM",
+  "en": "FORM file (.form)",
+  "def": "Formato de proyecto de PreForm que guarda los modelos con su orientación, soportes, distribución y ajustes de impresión.",
+  "cap": 16
+ },
+ {
+  "t": "Formatos de malla (STL, OBJ, 3MF)",
+  "en": "STL, OBJ, 3MF",
+  "def": "Formatos de modelo 3D que describen la superficie de la pieza mediante triángulos; son los más usados para importar modelos en PreForm. PreForm también abre formatos CAD neutros como STEP.",
+  "cap": 16
+ },
+ {
+  "t": "Job Setup",
+  "en": "Job Setup",
+  "def": "Ventana de PreForm donde se eligen la impresora (Printer Type), el material, la altura de capa y el ajuste de impresión del trabajo. Solo muestra las combinaciones validadas por Formlabs.",
+  "cap": 15
+ },
+ {
+  "t": "Ajuste de impresión",
+  "en": "Print Setting",
+  "def": "Variante validada del perfil de impresión de un material; el menú solo aparece si el material tiene más de una. Use Default salvo indicación del capítulo del material.",
+  "cap": 15
+ },
+ {
+  "t": "Altura de capa",
+  "en": "Layer height (Layer Thickness)",
+  "def": "Espesor de cada capa, de 25 a 300 µm en la generación Form 3 según el material. Capas más finas dan superficies más suaves en curvas y pendientes, pero alargan la impresión.",
+  "cap": 18
+ },
+ {
+  "t": "Espesor de capa adaptativo",
+  "en": "Adaptive Layer Thickness",
+  "def": "Función de PreForm que varía el espesor de capa según la geometría para ahorrar tiempo. Con el paquete de mejoras de software de la Form 3+ está disponible para todas las resinas.",
+  "cap": 15
+ },
+ {
+  "t": "Orientación",
+  "en": "Orientation",
+  "def": "Posición y ángulo del modelo respecto a la plataforma. Influye en las fuerzas de separación, la deformación, la cantidad de soportes, las marcas, el tiempo y el acabado de las caras visibles; PreForm la propone con Auto-Orient y puede ajustarse a mano.",
+  "cap": 16
+ },
+ {
+  "t": "Soportes",
+  "en": "Supports",
+  "def": "Estructuras que unen la pieza a la plataforma y la sostienen durante la impresión. Constan de la base (raft), la estructura (scaffolding) y los puntos de contacto; PreForm los genera de forma automática y permite editarlos.",
+  "cap": 16
+ },
+ {
+  "t": "Base (raft)",
+  "en": "Raft",
+  "def": "Lámina gruesa que se imprime primero sobre la plataforma y une los soportes para asegurar la adhesión. PreForm ofrece Full Raft (completa), Mini Rafts (pequeñas) o None (sin base).",
+  "cap": 16
+ },
+ {
+  "t": "Estructura de soporte",
+  "en": "Scaffolding",
+  "def": "Conjunto de pilares que conectan la base (raft) con los puntos de contacto de la pieza; es la parte principal del soporte.",
+  "cap": 16
+ },
+ {
+  "t": "Punto de contacto",
+  "en": "Touchpoint",
+  "def": "Unión entre la punta del soporte y la pieza. Su diámetro se ajusta con Touchpoint Size: más grande sujeta mejor; más pequeño se retira mejor y deja menos marca.",
+  "cap": 16
+ },
+ {
+  "t": "Densidad de soportes",
+  "en": "Density",
+  "def": "Cantidad de puntos de contacto por superficie. Más densidad da más estabilidad y exactitud, pero más marcas y consumo de resina; menos densidad aumenta el riesgo de fallo.",
+  "cap": 16
+ },
+ {
+  "t": "Mínimo (isla)",
+  "en": "Minima / Island",
+  "def": "Punto más bajo de una zona del modelo respecto a la plataforma, es decir, la primera parte de esa zona que se imprime. Sin soporte nacería sin nada a qué unirse; PreForm lo marca en rojo con Show Minima y otros programas lo llaman «isla».",
+  "cap": 17
+ },
+ {
+  "t": "Voladizo",
+  "en": "Overhang",
+  "def": "Parte del modelo que sobresale sin apoyo debajo, paralela o casi paralela a la plataforma. Por encima de ciertos límites necesita soportes o un diseño con chaflanes.",
+  "cap": 17
+ },
+ {
+  "t": "Ventosa (efecto ventosa)",
+  "en": "Suction cup / Cup",
+  "def": "Cavidad abierta hacia el fondo del tanque que atrapa aire o resina y genera succión al separar cada capa. Puede deformar o reventar la pieza; PreForm la señala en amarillo con Show Cups.",
+  "cap": 17
+ },
+ {
+  "t": "Vaciado (pieza hueca)",
+  "en": "Hollowing",
+  "def": "Conversión de un modelo macizo en uno hueco con paredes de espesor definido para ahorrar resina. Exige orificios de drenaje y limpieza interior para no dejar resina atrapada.",
+  "cap": 17
+ },
+ {
+  "t": "Orificio de drenaje",
+  "en": "Drain hole",
+  "def": "Abertura en una pieza hueca que deja entrar aire y salir la resina y el solvente; Formlabs recomienda un diámetro mínimo de 2.5 mm.",
+  "cap": 17
+ },
+ {
+  "t": "Holgura",
+  "en": "Clearance",
+  "def": "Separación entre dos piezas o superficies que deben moverse o encajar sin fusionarse al imprimirse. Sus valores mínimos verificados están en el capítulo 17.",
+  "cap": 17
+ },
+ {
+  "t": "Advertencias de imprimibilidad",
+  "en": "Print Validation",
+  "def": "Avisos de PreForm sobre mínimos sin soporte (Unsupported Minima Detected), ventosas (Cup Detected) y otros problemas. No impiden enviar el trabajo: corregirlos es responsabilidad del operador.",
+  "cap": 16
+ },
+ {
+  "t": "Vista por capas",
+  "en": "Slicer",
+  "def": "Control deslizante de PreForm que corta el modelo a la altura elegida y muestra la sección que se imprimirá en esa capa; sirve para detectar zonas aisladas o mal soportadas.",
+  "cap": 16
+ },
+ {
+  "t": "Cola de impresión",
+  "en": "Queue",
+  "def": "Lista de trabajos enviados a la impresora sin iniciarlos (con Upload to Queue). El operador inicia cada trabajo después en la pantalla táctil.",
+  "cap": 16
+ },
+ {
+  "t": "Dashboard",
+  "en": "Dashboard",
+  "def": "Servicio web de Formlabs para supervisar las impresoras registradas, seguir el consumo de material y consultar pedidos. La Form 3+ envía datos a Dashboard cuando está registrada y conectada a internet.",
+  "cap": 32
+ },
+ {
+  "t": "Firmware",
+  "en": "Firmware",
+  "def": "Programa interno que controla la impresora. Formlabs publica actualizaciones que se instalan desde la pantalla o con PreForm; conviene mantenerlo compatible con la versión de PreForm del laboratorio.",
+  "cap": 32
+ },
+ {
+  "t": "Wi-Fi, Ethernet y USB",
+  "en": "Wi-Fi, Ethernet, USB",
+  "def": "Las tres formas de conectar la Form 3+: red inalámbrica, red cableada (puerto RJ-45 en la parte trasera) o cable USB directo a una computadora. Use solo las conexiones autorizadas por la política informática de la institución.",
+  "cap": 32
+ },
+ {
+  "t": "Open Material Mode",
+  "en": "Open Material Mode",
+  "def": "Función de pago de Formlabs (licencia única por impresora) que permite imprimir con cualquier resina fotopolimérica de 405 nm, incluidas las de otros fabricantes. En la generación Form 3 requiere firmware 2.5.0 o posterior y PreForm 3.37.1 o posterior.",
+  "cap": 12
+ },
+ {
+  "t": "One-Click Print",
+  "en": "One-Click Print",
+  "def": "Función de PreForm que prueba distintas orientaciones del modelo y genera sus soportes para dejar el trabajo listo con pocos pasos, si está disponible para la impresora y el material. Revise siempre el resultado antes de imprimir.",
+  "cap": 16
+ },
+ {
+  "t": "Posprocesado",
+  "en": "Post-processing",
+  "def": "Conjunto de pasos que siguen a la impresión: lavado, secado, poscurado y retirada de soportes y acabado. Sin él la pieza conserva resina líquida en la superficie y no alcanza las propiedades del material.",
+  "cap": 1
+ },
+ {
+  "t": "Lavado",
+  "en": "Washing",
+  "def": "Eliminación de la resina líquida de la superficie de la pieza con un solvente, en la Form Wash o con el Finish Kit. El tiempo depende del material, de su versión y del solvente.",
+  "cap": 21
+ },
+ {
+  "t": "Secado",
+  "en": "Drying",
+  "def": "Espera posterior al lavado para que el solvente se evapore por completo antes del poscurado; el manual de la Form 3+ indica al menos 30 minutos tras lavar con IPA.",
+  "cap": 21
+ },
+ {
+  "t": "Poscurado",
+  "en": "Post-curing",
+  "def": "Exposición de la pieza lavada y seca a luz de 405 nm y calor, en la Form Cure, para completar el curado y alcanzar las propiedades mecánicas y térmicas publicadas. Tiempo y temperatura dependen del material, su versión y la generación del equipo.",
+  "cap": 22
+ },
+ {
+  "t": "Form Wash",
+  "en": "Form Wash",
+  "def": "Lavadora automática de Formlabs que agita el solvente para retirar la resina líquida de las piezas, sobre la plataforma o en una cesta. Existen dos generaciones, con accesorios y solventes admitidos distintos.",
+  "cap": 21
+ },
+ {
+  "t": "Form Cure",
+  "en": "Form Cure",
+  "def": "Cámara de poscurado de Formlabs con luz LED de 405 nm, calor controlado y plataforma giratoria. Existen dos generaciones cuyos parámetros de curado no se intercambian.",
+  "cap": 22
+ },
+ {
+  "t": "Alcohol isopropílico (IPA)",
+  "en": "Isopropyl alcohol (IPA)",
+  "def": "Solvente que el manual de la Form 3+ recomienda, con concentración de al menos 90 %, para lavar piezas y limpiar resina líquida. Es muy inflamable: manténgalo cerrado, lejos de fuentes de ignición y con ventilación.",
+  "cap": 4
+ },
+ {
+  "t": "TPM",
+  "en": "Tripropylene glycol monomethyl ether (TPM)",
+  "def": "Tripropilenglicol monometil éter, solvente alternativo al IPA. Formlabs lo describe como poco volátil y no inflamable (punto de inflamación 111 °C) y advierte que evapora muy despacio; tras lavar con TPM, las piezas se enjuagan con agua y se secan antes del poscurado.",
+  "cap": 21
+ },
+ {
+  "t": "Resin Washing Solution",
+  "en": "Formlabs Resin Washing Solution",
+  "def": "Solución de lavado no inflamable de Formlabs, compatible con la Form Wash de 2.ª generación y la Form Wash L. No es compatible con varias resinas, entre ellas la Flame Retardant Resin.",
+  "cap": 21
+ },
+ {
+  "t": "Hidrómetro",
+  "en": "Hydrometer",
+  "def": "Flotador graduado que mide la densidad (gravedad específica) del solvente para estimar cuánta resina disuelta contiene y decidir cuándo sustituirlo, porque el solvente saturado limpia mal y deja piezas pegajosas. El de IPA no sirve para TPM ni para Resin Washing Solution.",
+  "cap": 21
+ },
+ {
+  "t": "Retirada de soportes",
+  "en": "Support removal",
+  "def": "Separación de los soportes de la pieza con alicates de corte al ras, cuchilla o, en piezas cuyo acabado no importa, a mano. Se trabaja con gafas y guantes porque pueden saltar fragmentos.",
+  "cap": 23
+ },
+ {
+  "t": "Marcas de soportes",
+  "en": "Support marks",
+  "def": "Pequeños relieves que quedan donde estaban los puntos de contacto. Se reducen con la orientación y el tamaño del punto de contacto, y se eliminan con lijado.",
+  "cap": 23
+ },
+ {
+  "t": "Acabado",
+  "en": "Finishing",
+  "def": "Trabajos posteriores al poscurado para mejorar el aspecto o la función de la pieza: lijado, pulido, imprimación y pintura. En piezas con propiedades certificadas, como las de Flame Retardant Resin, confirme antes que el tratamiento no las altera.",
+  "cap": 23
+ },
+ {
+  "t": "Grey Resin",
+  "en": "Grey Resin",
+  "def": "Resina estándar gris mate y opaca que muestra bien los detalles y sirve de base para pintar; es la resina de uso general del laboratorio. Para la Form 3+ existen las versiones V4 y V4.1.",
+  "cap": 13
+ },
+ {
+  "t": "Flame Retardant Resin (resina FR)",
+  "en": "Flame Retardant Resin",
+  "def": "Resina de ingeniería autoextinguible y libre de halógenos, certificada UL 94 V-0 a 3 mm, rígida y resistente al calor y a la fluencia. Sus propiedades declaradas solo se obtienen siguiendo el proceso validado de impresión, lavado y poscurado.",
+  "cap": 14
+ },
+ {
+  "t": "UL 94",
+  "en": "UL 94",
+  "def": "Norma de UL que clasifica la inflamabilidad de los plásticos según cómo se extinguen tras aplicarles una llama (por ejemplo, V-0, V-1 o HB). La clasificación de un material vale para el espesor y el proceso con que se ensayó.",
+  "cap": 14
+ },
+ {
+  "t": "Temperatura de flexión bajo carga (HDT)",
+  "en": "Heat Deflection Temperature (HDT)",
+  "def": "Temperatura a la que una probeta del material se deforma una cantidad determinada bajo una carga dada (por ejemplo, 0.45 MPa). Las fichas técnicas la usan para comparar la resistencia al calor de las resinas.",
+  "cap": 12
+ },
+ {
+  "t": "Viscosidad",
+  "en": "Viscosity",
+  "def": "Resistencia de un líquido a fluir. Las resinas viscosas, como la Flame Retardant Resin, fluyen y se dispensan más despacio; la temperatura influye en la viscosidad, y una viscosidad anormalmente alta con grumos indica resina deteriorada.",
+  "cap": 8
+ },
+ {
+  "t": "Ficha técnica (TDS)",
+  "en": "Technical Data Sheet (TDS)",
+  "def": "Documento de Formlabs con las propiedades mecánicas y térmicas de una resina y las condiciones de impresión, lavado y poscurado con que se midieron.",
+  "cap": 12
+ },
+ {
+  "t": "Ficha de datos de seguridad (FDS)",
+  "en": "Safety Data Sheet (SDS)",
+  "def": "Documento legal del fabricante que describe los peligros de un producto químico y cómo controlarlos (EPP, almacenamiento, derrames, primeros auxilios y eliminación). Es la fuente principal de seguridad para cada resina y solvente.",
+  "cap": 4
+ },
+ {
+  "t": "Equipo de protección personal (EPP)",
+  "en": "Personal Protective Equipment (PPE)",
+  "def": "Elementos que protegen a quien trabaja: guantes de nitrilo, gafas de seguridad y la ropa que indique la FDS. Es obligatorio al manipular resina, piezas sin curar y solventes.",
+  "cap": 4
+ },
+ {
+  "t": "Guantes de nitrilo",
+  "en": "Nitrile gloves",
+  "def": "Guantes desechables resistentes a los productos químicos que Formlabs indica (junto con los de neopreno) para manipular resina, solventes y superficies con resina.",
+  "cap": 4
+ },
+ {
+  "t": "Sensibilización cutánea",
+  "en": "Skin sensitization",
+  "def": "Alergia cutánea que puede causar la resina sin curar y que empeora con cada contacto. Se previene evitando todo contacto directo: guantes de nitrilo y gafas siempre que se manipule resina o piezas sin curar.",
+  "cap": 4
+ },
+ {
+  "t": "Residuo peligroso",
+  "en": "Hazardous waste",
+  "def": "Resina sin curar, solvente usado y materiales contaminados con ellos. No se vierten al desagüe ni a la basura común: se entregan al gestor autorizado según la FDS y la política ambiental.",
+  "cap": 4
+ },
+ {
+  "t": "PEC*PAD",
+  "en": "PEC*PAD",
+  "def": "Paños sin pelusa que Formlabs indica para limpiar superficies ópticas, como la ventana óptica y la cara inferior de la película del tanque.",
+  "cap": 25
+ },
+ {
+  "t": "Niveles de intervención",
+  "en": "",
+  "def": "Clasificación del laboratorio que indica quién puede hacer cada tarea: Operador (uso diario), Técnico capacitado (tareas con formación específica) y Servicio especializado (soporte de Formlabs o distribuidor autorizado).",
+  "cap": 4
+ },
+ {
+  "t": "Calibración de fábrica",
+  "en": "Factory calibration",
+  "def": "Ajustes que Formlabs realiza al fabricar la impresora. La Form 3+ no tiene nivelación de cama ni «Z-offset» manual: las calibraciones al alcance del usuario son las que ofrece el menú de la pantalla.",
+  "cap": 24
+ },
+ {
+  "t": "Ajuste fino del eje Z",
+  "en": "Fine tuning",
+  "def": "Ajuste que Formlabs describe para corregir problemas de primeras capas, como la sobrecompresión. Solo se aplica cuando el defecto se ha confirmado; si no, puede introducir otros problemas.",
+  "cap": 24
+ },
+ {
+  "t": "Prueba de ajuste",
+  "en": "Fit Tuning Test",
+  "def": "Pieza de prueba de Formlabs que sirve para evaluar holguras y encajes y modificar la configuración cuando una aplicación exige tolerancias más estrictas que la calibración de fábrica.",
+  "cap": 24
+ },
+ {
+  "t": "Impresión de prueba",
+  "en": "Test print",
+  "def": "Archivo de prueba que Formlabs publica para aislar un problema de impresión. Sus resultados se fotografían con el encuadre que pide Formlabs y se adjuntan al solicitar asistencia.",
+  "cap": 28
+ },
+ {
+  "t": "Registros de diagnóstico",
+  "en": "Diagnostic logs",
+  "def": "Archivos internos de la impresora que el soporte de Formlabs usa para analizar un fallo. Se suben desde la pantalla o, sin internet, se descargan con PreForm antes de contactar con el soporte.",
+  "cap": 27
+ },
+ {
+  "t": "Restablecimiento de fábrica",
+  "en": "Factory reset",
+  "def": "Operación que devuelve la impresora a su configuración original: borra la cola de trabajos, los ajustes personalizados, las conexiones de red y los registros de diagnóstico. El manual pide contactar con el soporte antes de hacerlo.",
+  "cap": 27
+ },
+ {
+  "t": "Grasa de litio",
+  "en": "Lithium grease",
+  "def": "Lubricante que el manual de la Form 3+ indica para los husillos de los ejes X y Z cuando falta grasa o hay ruidos; para el eje Z hay una discrepancia entre fuentes que se explica en el capítulo 25. No use aceites ni sprays de impresoras FDM u otros equipos.",
+  "cap": 25
+ },
+ {
+  "t": "Falta de adhesión",
+  "en": "Non-adherence",
+  "def": "Fallo en que las primeras capas no se unen a la plataforma: la pieza falta por completo y queda una lámina curada en el tanque, o se despega y cae durante la impresión.",
+  "cap": 28
+ },
+ {
+  "t": "Delaminación",
+  "en": "Delamination",
+  "def": "Separación entre capas dentro de la pieza mientras la base sigue unida a la plataforma. Se distingue de la falta de adhesión porque el fallo ocurre en la pieza, no en la base.",
+  "cap": 28
+ },
+ {
+  "t": "Deformación",
+  "en": "Deformation",
+  "def": "Cambio de forma de la pieza durante la impresión o el poscurado por fuerzas de separación, soportes insuficientes o falta de apoyo. Se previene con orientación, soportes y diseño adecuados.",
+  "cap": 28
+ },
+ {
+  "t": "Alabeo (warping)",
+  "en": "Warping",
+  "def": "Curvatura de la pieza causada por la contracción de la resina al curar, sobre todo en piezas largas y delgadas o con cambios bruscos de sección. Se reduce inclinando la pieza respecto a los ejes X e Y.",
+  "cap": 28
+ },
+ {
+  "t": "Rashing",
+  "en": "Rashing",
+  "def": "Textura rugosa o con bultos en una o ambas caras de una pieza que, por lo demás, se imprimió bien. Se debe a luz difundida que extiende el curado más allá del contorno previsto.",
+  "cap": 28
+ },
+ {
+  "t": "Ragging",
+  "en": "Ragging",
+  "def": "Láminas finas de resina curada o parcialmente curada que cuelgan de los costados de la pieza como pequeños estantes. Pueden desprenderse, flotar en el tanque y causar fallos en las capas siguientes.",
+  "cap": 28
+ },
+ {
+  "t": "Característica sin desarrollar",
+  "en": "Undeveloped feature (volume explosion)",
+  "def": "Hueco dentro de la pieza que se ensancha a medida que la impresión avanza, como un cráter. Suele deberse a un fragmento pegado al tanque que bloquea el láser.",
+  "cap": 28
+ },
+ {
+  "t": "Silueta de la base",
+  "en": "Raft silhouetting",
+  "def": "Fallo en que solo se imprimen las primeras capas (la base) y el resto no se forma. Suele indicar contaminación de la ventana óptica o de la película del tanque.",
+  "cap": 28
+ },
+ {
+  "t": "Sobrecompresión",
+  "en": "Overcompression",
+  "def": "Espacio insuficiente entre la plataforma y la película al empezar: la base sale más fina o plana, los soportes más cortos y las piezas cuestan de retirar.",
+  "cap": 28
+ },
+ {
+  "t": "Pie de elefante",
+  "en": "Elephant's foot (build platform flashing)",
+  "def": "Material curado de más alrededor de la base de la pieza, que la ensancha. Puede deberse a sobrecompresión o a parámetros de primeras capas no ajustados.",
+  "cap": 28
+ },
+ {
+  "t": "Reventón por efecto ventosa",
+  "en": "Cupping blowout",
+  "def": "Rotura de la pared de una pieza con forma de cuenco o cavidad causada por la succión del efecto ventosa durante la impresión.",
+  "cap": 28
+ },
+ {
+  "t": "Agujeros o cortes",
+  "en": "Pinholes / cuts",
+  "def": "Pequeña zona de la pieza que no se forma (agujero, túnel o ranura) por residuos o rayaduras en la cara inferior del tanque o en una superficie óptica. Si la obstrucción se mueve con la LPU, el defecto es un corte lineal.",
+  "cap": 28
+ },
+ {
+  "t": "Desplazamiento de capas",
+  "en": "Layer shifting",
+  "def": "Capas desalineadas respecto a las anteriores en el eje X, que se relacionan con problemas de movimiento de la LPU, como el desgaste o la falta de lubricación del husillo del eje X.",
+  "cap": 28
+ },
+ {
+  "t": "Pieza pegajosa",
+  "en": "Tacky part",
+  "def": "Pieza con la superficie pegajosa o cerosa porque el lavado no retiró toda la resina sin curar, por ejemplo con solvente sucio o saturado o con un tiempo de lavado insuficiente.",
+  "cap": 28
+ },
+ {
+  "t": "Acoplamiento óptico",
+  "en": "Optical coupling",
+  "def": "Daño del tanque en que la capa superior de la película está perforada y hay resina entre las dos capas, visible como una mancha transparente. El tanque debe desecharse.",
+  "cap": 8
+ },
+ {
+  "t": "Pulido de la película",
+  "en": "Polishing",
+  "def": "Zona más transparente u opaca de la película causada por el roce repetido; es desgaste normal que no obliga a sustituir el tanque si no afecta la calidad de impresión.",
+  "cap": 8
+ },
+ {
+  "t": "Impresión fallida",
+  "en": "Print failure",
+  "def": "Trabajo que termina sin la pieza esperada o con fragmentos sueltos. Antes de volver a imprimir hay que retirar la plataforma, inspeccionar y limpiar el tanque y buscar la causa.",
+  "cap": 29
+ },
+ {
+  "t": "Form Auto",
+  "en": "Form Auto",
+  "def": "Extensión de automatización para la generación Form 3 que, con la Build Platform 2, retira las piezas terminadas e inicia la siguiente impresión sin intervención del operador.",
+  "cap": 33
+ }
+]

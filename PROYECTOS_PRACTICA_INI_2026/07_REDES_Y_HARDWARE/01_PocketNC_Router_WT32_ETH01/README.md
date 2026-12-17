@@ -11,6 +11,10 @@ Firmware de Arduino para una placa **WT32-ETH01** (ESP32 + Ethernet LAN8720) que
   - equipos vistos por ARP;
   - botón «Abrir Pocket NC» (`/pnc` redirige a la máquina).
 
+![Ilustración del montaje](DOCUMENTACION/ilustracion_pocketnc_inalambrica.png)
+
+*Ilustración del montaje: el celular se conecta a la red Wi-Fi «PocketNC» del WT32-ETH01, que pasa la conexión por Ethernet a la Pocket NC.*
+
 ## Autores y fechas
 - Hecho con Claude Code en el PC de la práctica:
   - **12/11/2026**, sesión `D--router`: diseño, toolchain, firmware y compilación;

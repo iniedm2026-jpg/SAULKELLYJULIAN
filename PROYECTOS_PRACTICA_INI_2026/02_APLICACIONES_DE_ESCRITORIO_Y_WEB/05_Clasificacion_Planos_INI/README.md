@@ -10,6 +10,10 @@ Proceso que identifica, dentro de la bóveda de planos electrónicos de la ACP (
 
 Todo se procesa localmente con un script de Python. No modifica el Excel original ni SharePoint, y no envía planos a servicios externos.
 
+![Vista previa](DOCUMENTACION/vista_previa_resumen_INI.png)
+
+*Vista previa: hoja «Resumen INI» del libro de clasificación, con los indicadores y gráficos de los planos de la división.*
+
 ## Autores y fechas
 
 - Practicante: probablemente **Saúl Barría**: el archivo de entrada se llama `query (5)Saul_`. No se pudo confirmar.

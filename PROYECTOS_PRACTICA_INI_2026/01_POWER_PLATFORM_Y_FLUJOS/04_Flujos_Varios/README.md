@@ -18,6 +18,10 @@ con su propio `README.md`:
 `01_…OPP-S` y `02_Gestion_Entregables_v2` de esta misma categoría: las versiones vigentes de esos flujos están también
 en sus proyectos.
 
+![Vista previa](03_OBS_Calendario_Cumpleanos/DOCUMENTACION/vista_previa_calendario_sin_nombres.png)
+
+*Vista previa: calendario de cumpleaños de diciembre de 2026 para las pantallas, generado por el flujo. Los nombres del personal están difuminados.*
+
 ## Autores y fechas
 
 - Práctica profesional INI 2026 de **Julián Fumarola, Saúl Barría y Kelly Reyes**. No consta quién de los tres pidió

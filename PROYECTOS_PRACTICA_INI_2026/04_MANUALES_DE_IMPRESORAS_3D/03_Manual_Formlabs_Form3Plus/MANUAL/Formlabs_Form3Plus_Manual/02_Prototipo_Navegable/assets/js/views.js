@@ -91,8 +91,8 @@
     let html = crumb([[pt ? 'Parte ' + pt.id + ' · ' + pt.titulo : 'Capítulos', '#/indice'], ['Capítulo ' + n]]);
     html += '<div class="ch-hero' + (fi ? '' : ' no-img') + '"><div class="ch-hero-txt"><div class="ch-header"><div class="ch-num">' + n + '</div><div>' +
       '<div class="eyebrow">' + ic(c.icon || 'book', 'sm') + esc(pt ? 'Parte ' + pt.id + ' · ' + pt.titulo : '') + '</div><h1>' + esc(c.titulo) + '</h1>' +
-      '<p class="lead">' + esc(c.resumen) + '</p><div class="ch-meta"><span class="badge blue">Nivel: ' + esc(c.nivel || 'Todos') + '</span><span class="badge">' + (c.secciones || []).length + ' secciones</span>' +
-      (nProc ? '<span class="badge">' + nProc + ' procedimientos</span>' : '') + (nCl ? '<span class="badge">' + nCl + ' listas de verificación</span>' : '') + '</div>' +
+      '<p class="lead">' + esc(c.resumen) + '</p><div class="ch-meta"><span class="badge blue">Nivel: ' + esc(c.nivel || 'Todos') + '</span><span class="badge">' + (c.secciones || []).length + ((c.secciones || []).length === 1 ? ' sección' : ' secciones') + '</span>' +
+      (nProc ? '<span class="badge">' + nProc + (nProc === 1 ? ' procedimiento' : ' procedimientos') + '</span>' : '') + (nCl ? '<span class="badge">' + nCl + (nCl === 1 ? ' lista de verificación' : ' listas de verificación') + '</span>' : '') + '</div>' +
       '<div class="ch-actions"><button class="btn" data-bm="cap-' + n + '" data-bml="Capítulo ' + n + ' · ' + esc(c.titulo) + '" aria-pressed="' + H.isBookmarked('cap-' + n) + '">' + ic(H.isBookmarked('cap-' + n) ? 'bookmarkFill' : 'bookmark', 'sm') + '</button>' +
       '<button class="btn" id="printCh">' + ic('print', 'sm') + ' Imprimir capítulo</button><a class="btn" href="' + esc(H.PDF_URL) + '" target="_blank" rel="noopener">' + ic('pdf', 'sm') + ' PDF</a></div></div></div></div>' +
       (fi ? '<div class="ch-hero-img">' + H.figure(fi, { noCaption: true }) + '</div>' : '') + '</div>';

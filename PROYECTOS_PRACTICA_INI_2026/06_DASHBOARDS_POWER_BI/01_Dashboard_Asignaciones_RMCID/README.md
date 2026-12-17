@@ -14,6 +14,10 @@ Muestra:
 
 El diseño imita el del «INI - DASHBOARD AF26» (proyecto 02 de esta categoría).
 
+![Vista previa](DOCUMENTACION/vista_previa_maqueta_datos_ejemplo.png)
+
+*Vista previa: maqueta del informe, armada con la definición del reporte (posiciones, colores y títulos de cada visual) y **datos de ejemplo**. No muestra datos reales de asignaciones.*
+
 ## Autores y fechas
 - Hecho con Claude Code el 28 y 29/10/2026, en el PC de la práctica (sesión `D--dashboard-asgrmcid`). La transcripción ya no existe; solo quedan las memorias.
 - No se puede confirmar cuál de los practicantes (Julián Fumarola, Saúl Barría o Kelly Reyes) lo pidió.
