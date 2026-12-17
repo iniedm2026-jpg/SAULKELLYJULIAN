@@ -88,7 +88,11 @@
   });
 
   /* ---------- Tablas de lavado y curado (con filtro opcional por material) ---------- */
-  function filteredMats(o) { const f = (o.material || '').split(',').map((s) => s.trim()).filter(Boolean); return f.length ? mats().filter((m) => f.some((x) => norm(x) === norm(m.id) || norm(m.nombre).indexOf(norm(x)) >= 0)) : mats(); }
+  /* Filtro por material: si el término coincide con un id exacto, solo ese material (así «grey» no incluye Grey Pro);
+     si no, coincidencia dentro del nombre («Grey Resin»). */
+  function filteredMats(o) { const f = (o.material || '').split(',').map((s) => s.trim()).filter(Boolean); if (!f.length) return mats(); const all = mats(); const ids = all.map((m) => norm(m.id));
+    return all.filter((m) => f.some((x) => (ids.indexOf(norm(x)) >= 0 ? norm(x) === norm(m.id) : norm(m.nombre).indexOf(norm(x)) >= 0))); }
+  H.filteredMats = filteredMats;
   H.registerModule('tabla-lavado', {
     t: 'Parámetros oficiales de lavado', icon: 'wash', href: '#/posprocesado',
     render(el, o) {
